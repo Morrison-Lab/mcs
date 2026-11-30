@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 03:26:51 (PST)
+Last modified: 2026-11-29 17:52:18 (PST)
 
 > **NOTE:**
 >
@@ -201,11 +201,47 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The collection of all subsets of a two-element set)** The subsets of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are $\emptyset$, ${\mathopen{}\left\{1\right\}\mathclose{}}$, ${\mathopen{}\left\{2\right\}\mathclose{}}$, and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ ([Theorem 3](#thm-empty-subset) and [Theorem 1](#thm-subset-reflexive) give the first and the last), so the collection of all subsets of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ is
+> **Example 11 (The collection of all subsets of a two-element set)**  
 >
-> $${\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}\right\}\mathclose{}}$$
+> The subsets of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are $\emptyset$, ${\mathopen{}\left\{1\right\}\mathclose{}}$, ${\mathopen{}\left\{2\right\}\mathclose{}}$, and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ ([Theorem 3](#thm-empty-subset) and [Theorem 1](#thm-subset-reflexive) give the first and the last), so the collection of all subsets of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, its [power set](#def-power-set), is
 >
-> It has four elements, each of them a set. The collection ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has one element, the empty set, so it is not equal to $\emptyset$, which has none.
+> $${\mathcal{P}\mathopen{}\left({\mathopen{}\left\{1, 2\right\}\mathclose{}}\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}\right\}\mathclose{}} \tag{1}$$
+>
+> It has four elements, each of them a set.
+
+> **NOTE:**
+>
+> **Exercise 1 (Is the collection containing the empty set equal to the empty set?)** The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$, written in [roster notation](#def-roster-notation), lists one element, the [empty set](#def-empty-set) $\emptyset$. Collections whose elements include $\emptyset$ come up often, since every [power set](#def-power-set) contains $\emptyset$.
+>
+> Is ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ equal to $\emptyset$?
+>
+> > **TIP:**
+> >
+> > Compare the elements of the two sets, using the rule for when two [sets](#def-set) are equal.
+
+> **NOTE:**
+>
+> *Solution 1*. No: ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ is not equal to $\emptyset$. The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has one element, the [empty set](#def-empty-set). The empty set has no elements. The two [sets](#def-set) do not have the same elements, so they are not equal.
+
+> **NOTE:**
+>
+> **Proposition 1 (The collection containing the empty set is not the empty set)** The [collection](#def-collection) whose only element is the [empty set](#def-empty-set) is not the empty set:
+>
+> $${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. The set ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ lists $\emptyset$ in [roster notation](#def-roster-notation), so $\emptyset \in {\mathopen{}\left\{\emptyset\right\}\mathclose{}}$. The empty set has no elements ([Definition 9](#def-empty-set)), so $\emptyset \notin \emptyset$. So ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has an element that $\emptyset$ does not have. Two sets are equal only when they have the same elements ([Definition 1](#def-set)), so ${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset$.
+
+> **NOTE:**
+>
+> **Example 12 (The power set of the empty set)**  
+>
+> The [empty set](#def-empty-set) is a [subset](#def-subset) of itself, by [Theorem 3](#thm-empty-subset). It has no other subset, because every other [set](#def-set) has an element, and that element is not in $\emptyset$. So the [power set](#def-power-set) of $\emptyset$ is
+>
+> $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{3}$$
+>
+> By [Proposition 1](#prp-empty-set-singleton), ${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} \neq \emptyset$: the empty set has no elements, but its power set has one.
 
 > **NOTE:**
 >
@@ -213,7 +249,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Labels)** The numbers $1, 2, 3$ can label three students in a class list. Then “student 2” refers to one particular student. The letters $A$ and $B$ can label two sets.
+> **Example 13 (Labels)** The numbers $1, 2, 3$ can label three students in a class list. Then “student 2” refers to one particular student. The letters $A$ and $B$ can label two sets.
 
 > **NOTE:**
 >
@@ -221,7 +257,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Index sets)** The set $\{1, \ldots, n\}$ labels the entries of a vector with $n$ entries. The set of nonnegative real numbers can label moments in time.
+> **Example 14 (Index sets)** The set $\{1, \ldots, n\}$ labels the entries of a vector with $n$ entries. The set of nonnegative real numbers can label moments in time.
 
 > **NOTE:**
 >
@@ -229,7 +265,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Indexed families)** The entries $x_1, \ldots, x_n$ of a vector are an indexed family of numbers, with index set $\{1, \ldots, n\}$. The functions $f_\theta$, one for each parameter value $\theta$ in a parameter set, are an indexed family of functions.
+> **Example 15 (Indexed families)** The entries $x_1, \ldots, x_n$ of a vector are an indexed family of numbers, with index set $\{1, \ldots, n\}$. The functions $f_\theta$, one for each parameter value $\theta$ in a parameter set, are an indexed family of functions.
 
 # 1 Combining sets
 
@@ -267,7 +303,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
+> **Example 16 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
 >
 > - The complement of the even rolls $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, the odd rolls.
 > - The complement of $S$ itself is $S^c = \emptyset$, and the complement of $\emptyset$ is $\emptyset^c = S$.
@@ -276,7 +312,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Combining sets of die rolls)** Let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ (the even rolls) and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ (the rolls of at most 3). Then:
+> **Example 17 (Combining sets of die rolls)** Let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ (the even rolls) and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ (the rolls of at most 3). Then:
 >
 > - $A \cup B = {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}$, the rolls that are even or at most 3;
 > - $A \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}$, the only roll that is both;
@@ -285,7 +321,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Unions and intersections of many sets)**  
+> **Example 18 (Unions and intersections of many sets)**  
 >
 > - $$\begin{aligned}
 >   \bigcup_{i=1}^{3} {\mathopen{}\left\{i, i + 1\right\}\mathclose{}} &= {\mathopen{}\left\{1, 2\right\}\mathclose{}} \cup {\mathopen{}\left\{2, 3\right\}\mathclose{}} \cup {\mathopen{}\left\{3, 4\right\}\mathclose{}} \\
@@ -322,9 +358,9 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (De Morgan’s law for a union of die rolls)**  
+> **Example 19 (De Morgan’s law for a union of die rolls)**  
 >
-> In $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, as in [Example 16](#exm-set-operations), so $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ and $B^c = {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$. Then
+> In $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, as in [Example 17](#exm-set-operations), so $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ and $B^c = {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$. Then
 >
 > $$\begin{aligned}
 > (A \cup B)^c &= {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}^c \\
@@ -366,9 +402,9 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (De Morgan’s law for an intersection of die rolls)**  
+> **Example 20 (De Morgan’s law for an intersection of die rolls)**  
 >
-> With $S$, $A$ and $B$ as in [Example 18](#exm-de-morgan),
+> With $S$, $A$ and $B$ as in [Example 19](#exm-de-morgan),
 >
 > $$\begin{aligned}
 > (A \cap B)^c &= {\mathopen{}\left\{2\right\}\mathclose{}}^c \\
@@ -392,7 +428,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Two disjoint sets of die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are disjoint: no roll is in both. The sets ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are not, because $2$ is in both.
+> **Example 21 (Two disjoint sets of die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are disjoint: no roll is in both. The sets ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are not, because $2$ is in both.
 
 > **NOTE:**
 >
@@ -402,7 +438,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (Low, middle and high die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are [pairwise disjoint](#def-pairwise-disjoint): no roll is in more than one of them. The sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$ are not, because $2$ is in both the first and the third.
+> **Example 22 (Low, middle and high die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are [pairwise disjoint](#def-pairwise-disjoint): no roll is in more than one of them. The sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$ are not, because $2$ is in both the first and the third.
 
 > **NOTE:**
 >
@@ -416,7 +452,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (Cartesian products)**  
+> **Example 23 (Cartesian products)**  
 >
 > - ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \times {\mathopen{}\left\{5, 6\right\}\mathclose{}} = {\mathopen{}\left\{(1, 5), (1, 6), (2, 5), (2, 6)\right\}\mathclose{}}$. The pair $(5, 1)$ is not in it, because its first entry, $5$, is not in ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$; so $(1, 5) \ne (5, 1)$.
 > - The results of rolling a die twice form ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}} \times {\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$, which has $6 \cdot 6 = 36$ elements, such as $(3, 5)$: a 3 on the first roll and a 5 on the second.
@@ -428,7 +464,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (Dates as tuples)**  
+> **Example 24 (Dates as tuples)**  
 >
 > A calendar date can be written as a $3$-[tuple](#def-tuple) (year, month, day), such as $(2027, 1, 4)$ for 4 January 2027. The $3$-tuples $(2027, 1, 4)$ and $(2027, 4, 1)$ are not the same, because their second entries differ, and they name different days. An [ordered pair](#def-ordered-pair) is a $2$-tuple.
 
@@ -440,7 +476,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 24 (Three coin flips)**  
+> **Example 25 (Three coin flips)**  
 >
 > Let $C = {\mathopen{}\left\{H, T\right\}\mathclose{}}$ be the faces of a coin. The ways three flips can come out form the [Cartesian product](#def-cartesian-product-many) $C \times C \times C$, whose elements are the eight $3$-[tuples](#def-tuple)
 >
@@ -471,7 +507,7 @@ Last modified: 2026-11-29 03:26:51 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (Adding with** $\infty$) In $[0, \infty]$, $2 + 3 = 5$ as usual, while $2 + \infty = \infty$ and $\infty + \infty = \infty$.
+> **Example 26 (Adding with** $\infty$) In $[0, \infty]$, $2 + 3 = 5$ as usual, while $2 + \infty = \infty$ and $\infty + \infty = \infty$.
 
 # 3 Further reading
 

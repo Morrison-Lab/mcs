@@ -6,7 +6,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-11-29 03:26:51 (PST)
+Last modified: 2026-11-29 17:52:18 (PST)
 
 > **NOTE:**
 >
