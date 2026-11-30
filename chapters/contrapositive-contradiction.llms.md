@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
@@ -204,7 +204,7 @@ Last modified: 2026-11-29 17:52:18 (PST)
 > && \text{(divide both sides by } 2 \text{)}
 > \end{aligned}$$
 >
-> The third line uses the [distributive law](https://morrison-lab.github.io/mds/algebra.html#def-distributive). But $j - k$ is an integer, and $\frac{1}{2}$ is not, so the last line is false. So no integer is both even and odd. For example, $6 = 2 \cdot 3$ is even, and $6 = 2k + 1$ would need $k = 2.5$, which is not an integer.
+> The third line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive). But $j - k$ is an integer, and $\frac{1}{2}$ is not, so the last line is false. So no integer is both even and odd. For example, $6 = 2 \cdot 3$ is even, and $6 = 2k + 1$ would need $k = 2.5$, which is not an integer.
 
 > **NOTE:**
 >
@@ -322,7 +322,7 @@ Last modified: 2026-11-29 17:52:18 (PST)
 >
 > **Example 9 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra.html#def-square-root) of $2$, is irrational: no fraction of integers $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026i](#ref-wikipedia_square_root_of_2)).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is irrational: no fraction of integers $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026i](#ref-wikipedia_square_root_of_2)).
 > - $\pi = 3.14159\ldots$ is irrational ([Wikipedia contributors 2026g](#ref-wikipedia_proof_that_pi_is_irrational)).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 

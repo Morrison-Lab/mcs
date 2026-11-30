@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
@@ -44,13 +44,13 @@ Last modified: 2026-11-29 17:52:18 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Least squares versus logistic regression)** Minimizing the [squared-error](https://morrison-lab.github.io/mds/vector-calculus.html#def-squared-error) cost of a [linear](https://morrison-lab.github.io/mds/algebra.html#def-linear-function) model over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ gives the [normal equations](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-normal-equations) ${\mathbf{D}}^{\top} \mathbf{D} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. When ${\mathbf{D}}^{\top} \mathbf{D}$ is [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse), the unique minimizer is
+> **Example 3 (Least squares versus logistic regression)** Minimizing the [squared-error](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-squared-error) cost of a [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) model over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ gives the [normal equations](https://morrison-lab.github.io/mds/linear-algebra-least-squares.html#def-normal-equations) ${\mathbf{D}}^{\top} \mathbf{D} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. When ${\mathbf{D}}^{\top} \mathbf{D}$ is [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse), the unique minimizer is
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1} {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}},$$
 >
-> whose right-hand side is a [closed-form expression](#def-closed-form-expression), so [least squares](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-least-squares) has a [closed-form solution](#def-closed-form-solution).
+> whose right-hand side is a [closed-form expression](#def-closed-form-expression), so [least squares](https://morrison-lab.github.io/mds/linear-algebra-least-squares.html#def-least-squares) has a [closed-form solution](#def-closed-form-solution).
 >
-> For logistic regression, no closed-form expression is known for a minimizer of the negative log-likelihood over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so that problem has no known closed-form solution. When a minimizer exists, an [iterative method](https://morrison-lab.github.io/mds/optimization.html#def-iterative-method) approximates it.
+> For logistic regression, no closed-form expression is known for a minimizer of the negative log-likelihood over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so that problem has no known closed-form solution. When a minimizer exists, an [iterative method](https://morrison-lab.github.io/mds/optimization-newton.html#def-iterative-method) approximates it.
 
 > **NOTE:**
 >

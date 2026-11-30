@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.
 
@@ -16,12 +16,12 @@ Mathematical notation is not standardized. This section states the conventions t
 | $\cup$ | union, “or” | `\cup` |
 | $\cap$ | intersection, “and” | `\cap` |
 | $\mid$ | given, [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | `\mid`, `|` |
-| $\sum$ | [sum](https://morrison-lab.github.io/mds/algebra.html#sec-summation) | `\sum` |
+| $\sum$ | [sum](https://morrison-lab.github.io/mds/algebra-sums.html#sec-summation) | `\sum` |
 | $\prod$ | product | `\prod` |
 | $\mu$ | population mean, $\mathbb{E}[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu` |
 | $\mathbb{E}$ | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | `\mathbb{E}` |
 | $x^{\top}$ | transpose of $x$ | `x\'` |
-| $'$ | transpose or [derivative](https://morrison-lab.github.io/mds/calculus.html#def-derivative)[^1] | `'` |
+| $'$ | transpose or [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)[^1] | `'` |
 | $\perp\!\!\!\perp$ | [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) | `\perp\!\!\!\perp` |
 | $\therefore$ | [therefore](proof-writing.llms.md#def-logical-entailment), thus | `\therefore` |
 | $\eta$ | [linear predictor](https://en.wikipedia.org/wiki/Generalized_linear_model#:~:text=The%20linear%20predictor%20is%20the,data%20through%20the%20link%20function "linear predictor notation") of a generalized linear model[^2] | `\eta` |
@@ -83,4 +83,4 @@ Back to top
 
 [^1]: depending on whether it is applied to a matrix or a function
 
-[^2]: A generalized linear model (GLM) is a regression model in which a chosen function $g$, the link function, of the population mean $\mu$ of the outcome equals the linear predictor $\eta = x^{\top} \beta$, a [linear combination](https://morrison-lab.github.io/mds/linear-algebra.html#def-linear-combination) of the predictor values $x$ with coefficients $\beta$: $g(\mu) = \eta$.
+[^2]: A generalized linear model (GLM) is a regression model in which a chosen function $g$, the link function, of the population mean $\mu$ of the outcome equals the linear predictor $\eta = x^{\top} \beta$, a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the predictor values $x$ with coefficients $\beta$: $g(\mu) = \eta$.

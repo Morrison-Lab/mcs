@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
@@ -117,7 +117,7 @@ Last modified: 2026-11-29 17:52:18 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026f](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
+> *Remark 4* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026f](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -156,7 +156,7 @@ Last modified: 2026-11-29 17:52:18 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (Two meanings of $\mathopen{}\left|\cdot\right|\mathclose{}$). Applied to a set, the bars $\mathopen{}\left|A\right|\mathclose{}$ mean the cardinality of $A$. Applied to a number, $\mathopen{}\left|x\right|\mathclose{}$ means its [absolute value](https://morrison-lab.github.io/mds/algebra.html#def-absolute-value), or its [modulus](https://morrison-lab.github.io/mds/algebra.html#def-complex-modulus) when $x$ is complex. For example, $\mathopen{}\left|{\mathopen{}\left\{-3\right\}\mathclose{}}\right|\mathclose{} = 1$, but $\mathopen{}\left|-3\right|\mathclose{} = 3$.
+> *Remark 5* (Two meanings of $\mathopen{}\left|\cdot\right|\mathclose{}$). Applied to a set, the bars $\mathopen{}\left|A\right|\mathclose{}$ mean the cardinality of $A$. Applied to a number, $\mathopen{}\left|x\right|\mathclose{}$ means its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value), or its [modulus](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-modulus) when $x$ is complex. For example, $\mathopen{}\left|{\mathopen{}\left\{-3\right\}\mathclose{}}\right|\mathclose{} = 1$, but $\mathopen{}\left|-3\right|\mathclose{} = 3$.
 
 > **NOTE:**
 >

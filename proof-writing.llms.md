@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 This page collects general advice on how to write [proofs](#def-proof) and [derivations](#def-derivation). The goal of a proof is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle on this page serves that goal. The symbols for [logical entailment](#def-logical-entailment) are listed under [Definitions for proofs](#sec-proof-definitions) below.
 
@@ -41,7 +41,7 @@ This page collects general advice on how to write [proofs](#def-proof) and [deri
 >
 > **Example 3 (The domain changes the truth value)**  
 >
-> Let $P(x)$ be the [predicate](#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](number-systems.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](number-systems.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra.html#def-square) of the [integers](number-systems.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
+> Let $P(x)$ be the [predicate](#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](number-systems.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](number-systems.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](number-systems.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
 
 > **NOTE:**
 >
@@ -417,7 +417,7 @@ We can use any of:
 
 to denote [logical entailment](#def-logical-entailment). $\Rightarrow$ also writes the connective [“implies”](#def-implies); $P$ entails $Q$ exactly when $P \Rightarrow Q$ is true for every choice of values for the variables in $P$ and $Q$.
 
-Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-lab.github.io/mds/algebra.html#def-convergent-sequence) results.
+Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) results.
 
 > **NOTE:**
 >
@@ -547,7 +547,7 @@ Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-la
 > && \text{(distributive law)}
 > \end{aligned}$$
 >
-> The second line uses the [distributive law](https://morrison-lab.github.io/mds/algebra.html#def-distributive). Since $j + k$ is an integer, $a + b$ is even ([definition](number-systems.llms.md#def-even-odd)). For example,
+> The second line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive). Since $j + k$ is an integer, $a + b$ is even ([definition](number-systems.llms.md#def-even-odd)). For example,
 >
 > $$\begin{aligned}
 > 4 + 10 &= 2 \cdot 2 + 2 \cdot 5 \\
@@ -575,7 +575,7 @@ Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-la
 > && \text{(} 1 > 0 \text{)}
 > \end{aligned}$$
 >
-> The first step uses the [square of a sum](https://morrison-lab.github.io/mds/algebra.html#thm-square-of-a-sum). The steps are $=$, $\ge$, and $>$, so the derivation shows $(x + 1)^2 > 2x$. For example, with $x = 3$: $(3 + 1)^2 = 16$, and $16 > 6 = 2 \cdot 3$.
+> The first step uses the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum). The steps are $=$, $\ge$, and $>$, so the derivation shows $(x + 1)^2 > 2x$. For example, with $x = 3$: $(3 + 1)^2 = 16$, and $16 > 6 = 2 \cdot 3$.
 
 > **NOTE:**
 >
@@ -597,9 +597,9 @@ Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-la
 >
 > This holds in each case:
 >
-> - If $R$ and $S$ are both $=$, then $a = c$ ([equalities are transitive](https://morrison-lab.github.io/mds/algebra.html#thm-equal-trans)).
-> - If exactly one of $R$ and $S$ is $=$, replace $b$ by the equal expression in the other relation ([substitution](https://morrison-lab.github.io/mds/algebra.html#thm-substitution)). This gives the other relation between $a$ and $c$.
-> - If neither is $=$, then each of $a \mathrel{R} b$ and $b \mathrel{S} c$ is $\le$ or $<$, and $\le$ means $<$ or $=$ ([strict](https://morrison-lab.github.io/mds/algebra.html#def-strict-inequality) and [non-strict inequalities](https://morrison-lab.github.io/mds/algebra.html#def-non-strict-inequality)). A case with an $=$ is covered by the previous bullet, and the remaining case is $a < b$ and $b < c$, which gives $a < c$ because $<$ is transitive on the real numbers. So two steps that are each $\le$ or $<$ give $<$ if either is $<$, and they give $\le$ otherwise.
+> - If $R$ and $S$ are both $=$, then $a = c$ ([equalities are transitive](https://morrison-lab.github.io/mds/algebra-basics.html#thm-equal-trans)).
+> - If exactly one of $R$ and $S$ is $=$, replace $b$ by the equal expression in the other relation ([substitution](https://morrison-lab.github.io/mds/algebra-basics.html#thm-substitution)). This gives the other relation between $a$ and $c$.
+> - If neither is $=$, then each of $a \mathrel{R} b$ and $b \mathrel{S} c$ is $\le$ or $<$, and $\le$ means $<$ or $=$ ([strict](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) and [non-strict inequalities](https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality)). A case with an $=$ is covered by the previous bullet, and the remaining case is $a < b$ and $b < c$, which gives $a < c$ because $<$ is transitive on the real numbers. So two steps that are each $\le$ or $<$ give $<$ if either is $<$, and they give $\le$ otherwise.
 >
 > Now let $T_j$ be the relation named by the same rule applied to the first $j$ steps of the chain, with $T_0$ being $=$. We show $E_0 \mathrel{T_j} E_j$ by induction on $j$. For $j = 0$, $E_0 = E_0$. If $E_0 \mathrel{T_j} E_j$, then the step from $E_j$ to $E_{j+1}$ and the fact above give $E_0 \mathrel{T_{j+1}} E_{j+1}$. At $j = n$, $T_n$ is $=$ when every step is $=$, which is part 1. It is $\le$ or $=$ when every step is $=$ or $\le$, and $=$ implies $\le$, which is part 2. It is $<$ when some step is $<$, which is part 3.
 >
@@ -822,7 +822,7 @@ Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-la
 > && \text{(divide both sides by } 2 \text{)}
 > \end{aligned}$$
 >
-> The third line uses the [distributive law](https://morrison-lab.github.io/mds/algebra.html#def-distributive). But $j - k$ is an integer, and $\frac{1}{2}$ is not, so the last line is false. So no integer is both even and odd. For example, $6 = 2 \cdot 3$ is even, and $6 = 2k + 1$ would need $k = 2.5$, which is not an integer.
+> The third line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive). But $j - k$ is an integer, and $\frac{1}{2}$ is not, so the last line is false. So no integer is both even and odd. For example, $6 = 2 \cdot 3$ is even, and $6 = 2k + 1$ would need $k = 2.5$, which is not an integer.
 
 > **NOTE:**
 >
@@ -878,7 +878,7 @@ When you skip steps, you force the reader to reconstruct your reasoning, which i
 
 For each step, note the definition, [theorem](#def-theorem), or algebraic rule that justifies it. A brief annotation to the right of the line is usually enough. Annotations make the proof checkable, and they teach the reader which tool to reach for next time.
 
-For example, here is a derivation that the [hat matrix](https://morrison-lab.github.io/mds/linear-algebra.html#def-hat-matrix) $\mathbf{H} = \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}$ is [idempotent](https://morrison-lab.github.io/mds/linear-algebra.html#def-idempotent-matrix), $\mathbf{H}^2 = \mathbf{H}$, with each step annotated:
+For example, here is a derivation that the [hat matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-hat-matrix) $\mathbf{H} = \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}$ is [idempotent](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-idempotent-matrix), $\mathbf{H}^2 = \mathbf{H}$, with each step annotated:
 
 $$\begin{aligned}
 \mathbf{H}^2
@@ -901,7 +901,7 @@ $$\begin{aligned}
 && \text{(definition of } \mathbf{H} \text{)}
 \end{aligned}$$
 
-The [Linear Algebra](https://morrison-lab.github.io/mds/linear-algebra.html#thm-hat-matrix) page uses this derivation to show that $\mathbf{H}$ is a [projection matrix](https://morrison-lab.github.io/mds/linear-algebra.html#def-projection-matrix). The probability notes derive the variance identity ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}$ [in the same annotated style](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance).
+The [Linear Algebra](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-hat-matrix) page uses this derivation to show that $\mathbf{H}$ is a [projection matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix). The probability notes derive the variance identity ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}$ [in the same annotated style](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance).
 
 # 4 Direct proof
 
@@ -1022,7 +1022,7 @@ Many proofs in these notes show that a statement holds for every [natural number
 >
 > When $P(n)$ is needed only for $n_0 \le n \le r$, it is enough to show the inductive step for $n_0 < n \le r$; the same chain then stops at $P(r)$.
 
-The following example uses [summation notation](https://morrison-lab.github.io/mds/algebra.html#def-summation).
+The following example uses [summation notation](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
 
 > **NOTE:**
 >

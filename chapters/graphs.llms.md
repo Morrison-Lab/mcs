@@ -6,7 +6,7 @@ Vertices and edges, degrees, walks and connectedness, Euler circuits, Hamiltonia
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
@@ -604,7 +604,7 @@ Last modified: 2026-11-29 17:52:18 (PST)
 >
 > **Base case.** A walk of length 1 from $v_i$ to $v_j$ is a sequence $v_i, g, v_j$, where $g$ is an edge with endpoints $v_i$ and $v_j$ (from $v_i$ to $v_j$, in a directed graph). There is one such walk for each such edge, so there are $a_{ij}$ of them, by [Definition 17](#def-adjacency-matrix). A loop $g$ at $v_i$ gives one walk $v_i, g, v_i$, and adds 1 to $a_{ii}$.
 >
-> **Inductive step.** Suppose that $(A_G^r)_{ik}$ is the number of walks of length $r$ from $v_i$ to $v_k$, for all $i$ and $k$. Every walk of length $r + 1$ from $v_i$ to $v_j$ is a walk of length $r$ from $v_i$ to some vertex $v_k$, followed by an edge from $v_k$ to $v_j$ and the vertex $v_j$. Sort these walks by the vertex $v_k$ just before the last edge. For each $k$, a walk is made by choosing one of the $(A_G^r)_{ik}$ walks to $v_k$ and one of the $a_{kj}$ edges, and different choices give different walks, so there are $(A_G^r)_{ik} \, a_{kj}$ walks with that $v_k$. Adding over $k$, and using the definition of the matrix product ([Definition: Matrix multiplication](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-mult)), the number of walks of length $r + 1$ from $v_i$ to $v_j$ is
+> **Inductive step.** Suppose that $(A_G^r)_{ik}$ is the number of walks of length $r$ from $v_i$ to $v_k$, for all $i$ and $k$. Every walk of length $r + 1$ from $v_i$ to $v_j$ is a walk of length $r$ from $v_i$ to some vertex $v_k$, followed by an edge from $v_k$ to $v_j$ and the vertex $v_j$. Sort these walks by the vertex $v_k$ just before the last edge. For each $k$, a walk is made by choosing one of the $(A_G^r)_{ik}$ walks to $v_k$ and one of the $a_{kj}$ edges, and different choices give different walks, so there are $(A_G^r)_{ik} \, a_{kj}$ walks with that $v_k$. Adding over $k$, and using the definition of the matrix product ([Definition: Matrix multiplication](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult)), the number of walks of length $r + 1$ from $v_i$ to $v_j$ is
 >
 > $$\sum_{k = 1}^{n} (A_G^r)_{ik} \, a_{kj} = (A_G^r A_G)_{ij} = (A_G^{r + 1})_{ij}.$$
 >

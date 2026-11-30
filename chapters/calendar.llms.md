@@ -6,7 +6,7 @@ Winter 2027
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 The CSCI 201 calendar now lives with the rest of the course logistics. Read it at the [CSCI 201 calendar](https://morrison-lab.github.io/csci201/chapters/calendar.html).
 

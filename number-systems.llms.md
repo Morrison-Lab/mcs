@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 17:52:18 (PST)
+Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
@@ -250,7 +250,7 @@ Last modified: 2026-11-29 17:52:18 (PST)
 >
 > **Example 12 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra.html#def-square-root) of $2$, is irrational: no fraction of integers $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026m](#ref-wikipedia_square_root_of_2)).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is irrational: no fraction of integers $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026m](#ref-wikipedia_square_root_of_2)).
 > - $\pi = 3.14159\ldots$ is irrational ([Wikipedia contributors 2026j](#ref-wikipedia_proof_that_pi_is_irrational)).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 
