@@ -1,10 +1,10 @@
 ::: {#sol-halving-stops}
 
-First, `k` is a positive integer at every test of the guard.
+First, `k` is a [positive integer](#def-positive-integer) at every test of the guard.
 At the first test $k = n$, a positive integer.
 If $k$ is a positive integer and the guard $k \ge 2$ is true,
 then $k / 2 \ge 1$, so the new value $\floor{k / 2}$ is an integer that is at least 1.
-So, by @thm-loop-invariant, "`k` is a positive integer" is a loop invariant.
+So, by @thm-loop-invariant, "`k` is a positive integer" is a [loop invariant](#def-loop-invariant).
 
 Second, each pass through the body makes `k` smaller:
 the new value is $\floor{k / 2} \le k / 2 < k$, since $k > 0$.
