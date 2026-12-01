@@ -22,7 +22,7 @@ A running time that is $\Theta$ (@def-big-theta) of one of these functions is ca
 - *factorial*, for $n!$.
 
 Other powers of $n$ fit between $n$ and $2^n$.
-For natural numbers $a \le b$, $n^a \le n^b$ for every natural number $n$, so $n^a = O(n^b)$.
+For natural numbers $a \le b$, $n^a \le n^b$ for every positive integer $n$, so $n^a = O(n^b)$.
 Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$:
 for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$.
 We do not prove the general statement here.
