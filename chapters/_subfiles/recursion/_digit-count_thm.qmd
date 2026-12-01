@@ -2,13 +2,15 @@
 #### The function $d$ counts digits
 
 Let $d$ be the function of @exm-digit-count.
-For every natural number $n$,
+For every [positive integer](#def-positive-integer) $n$,
 
 $$
 10^{d(n) - 1} \le n < 10^{d(n)},
 $$
 
 so $n$ has exactly $d(n)$ decimal digits.
+The theorem excludes $n = 0$:
+$0$ has one digit and $d(0) = 1$, but $10^{d(0) - 1} = 1 > 0$.
 
 :::
 
@@ -18,22 +20,22 @@ so $n$ has exactly $d(n)$ decimal digits.
 
 ::: proof
 
-A natural number $n$ has $m$ digits exactly when $10^{m - 1} \le n < 10^m$,
-since $10^{m - 1}$, which is 1 followed by $m - 1$ zeros, is the smallest natural number with $m$ digits,
+A positive integer $n$ has $m$ digits exactly when $n \in [10^{m - 1}, 10^m)$,
+since $10^{m - 1}$, which is 1 followed by $m - 1$ zeros, is the smallest positive integer with $m$ digits,
 and $10^m$, which is 1 followed by $m$ zeros, is the smallest with $m + 1$.
 So the inequalities say that $n$ has $d(n)$ digits.
 
 The recursive rule uses $d\paren{\floor{n / 10}}$, not $d(n - 1)$,
 so we use strong induction (@def-strong-induction).
-Let $n$ be a natural number,
-and suppose the inequalities hold for every natural number less than $n$.
+Let $n$ be a positive integer,
+and suppose the inequalities hold for every positive integer less than $n$.
 
 If $n \le 9$, then $d(n) = 1$, and $10^0 = 1 \le n < 10 = 10^1$.
 
 If $n \ge 10$, let $q = \floor{n / 10}$.
 Then $q \le n / 10 < q + 1$, so $10q \le n < 10q + 10$.
 Also $q \ge 1$, since $n / 10 \ge 1$, and $q < n$,
-so $q$ is a natural number less than $n$, and by the strong induction hypothesis
+so $q$ is a positive integer less than $n$, and by the strong induction hypothesis
 
 $$
 10^{d(q) - 1} \le q < 10^{d(q)}.
@@ -69,7 +71,7 @@ n
 $$
 
 So the inequalities hold for $n$,
-and by strong induction they hold for every natural number $n$.
+and by strong induction they hold for every positive integer $n$.
 
 :::
 
