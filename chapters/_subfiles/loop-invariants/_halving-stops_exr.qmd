@@ -1,11 +1,11 @@
 ::: {#exr-halving-stops}
 #### A loop that halves
 
-The algorithm `halvings` takes a natural number (@def-natural-numbers) $n$
+The algorithm `halvings` takes a [positive integer](#def-positive-integer) $n$
 and counts how many times $n$ can be halved, rounding down, before it reaches 1:
 
 ```text
-procedure halvings(n)    // n is a natural number
+procedure halvings(n)    // n is a positive integer
     k := n
     c := 0
     while k >= 2
@@ -15,6 +15,6 @@ procedure halvings(n)    // n is a natural number
 ```
 
 Here `floor(x)` is the floor $\floor{x}$ (@def-floor) of $x$.
-Explain why the loop stops for every natural number $n$.
+Explain why the loop stops for every positive integer $n$.
 
 :::

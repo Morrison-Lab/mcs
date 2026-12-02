@@ -1,9 +1,13 @@
 ::: {#thm-chocolate}
 #### Breaking a chocolate bar takes one break fewer than its squares
 
-For every natural number (@def-natural-numbers) $n$,
-splitting a bar of chocolate, a row of $n$ squares, into single squares takes exactly $n - 1$ breaks,
-however the breaks are made.
+For every [positive integer](#def-positive-integer) $n$,
+however a bar of chocolate, a row of $n$ squares, is split into single squares,
+the number $m$ of breaks it takes is
+
+$$
+m = n - 1.
+$$ {#eq-chocolate-breaks}
 
 :::
 
@@ -15,7 +19,7 @@ however the breaks are made.
 
 We use strong induction (@def-strong-induction).
 Let $P(n)$ be the claim for a bar of $n$ squares,
-let $n$ be a natural number, and suppose $P(k)$ holds for every natural number $k < n$.
+let $n$ be a positive integer, and suppose $P(k)$ holds for every positive integer $k < n$.
 
 If $n = 1$, the bar is already a single square, so it takes $0 = n - 1$ breaks.
 
