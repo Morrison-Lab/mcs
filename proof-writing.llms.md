@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 23:31:17 (PST)
+Last modified: 2026-12-02 07:36:41 (PST)
 
 This page collects general advice on how to write [proofs](#def-proof) and [derivations](#def-derivation). The goal of a proof is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle on this page serves that goal. The symbols for [logical entailment](#def-logical-entailment) are listed under [Definitions for proofs](#sec-proof-definitions) below.
 
@@ -1137,6 +1137,11 @@ The following example uses [summation notation](https://morrison-lab.github.io/m
 
 - Velleman ([2019](#ref-velleman2019prove)) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](proof-writing.llms.md#def-proof-by-contradiction), and induction.
 - Barker-Plummer et al. ([2011](#ref-barkerplummer2011language)) treats proofs as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
+
+Proof assistants, in which a computer checks every step of a [formal proof](#def-formal-proof):
+
+- [Lean](https://lean-lang.org) is a programming language and proof assistant. Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), teaches how to state and prove theorems in it.
+- [Mathlib](https://leanprover-community.github.io/) is the Lean community’s library of formalized mathematics, from logic and sets to analysis and probability, with [searchable documentation](https://leanprover-community.github.io/mathlib4_docs) and [source code](https://github.com/leanprover-community/mathlib4). The community’s textbook [*Mathematics in Lean*](https://leanprover-community.github.io/mathematics_in_lean/) teaches how to prove theorems with Mathlib.
 
 Free course materials on formal logic:
 

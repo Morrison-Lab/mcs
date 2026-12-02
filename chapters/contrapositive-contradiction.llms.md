@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-01 23:31:17 (PST)
+Last modified: 2026-12-02 07:36:41 (PST)
 
 > **NOTE:**
 >
