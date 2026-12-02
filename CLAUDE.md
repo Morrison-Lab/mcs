@@ -109,6 +109,9 @@ Key points:
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`).
   Fix the flagged source rather than relaxing the check.
+- **Annotation gate**: `annotation-gate.yml` fails a PR on any CI annotation, warnings included,
+  so a warn-only gha check (`check-exm-figures`, `check-results-in-remarks`, `check-avoided-words`) still blocks a PR on lines it touches.
+  An example with nothing to plot takes `<!-- no-figure: reason -->` inside its div (mcs#216).
 - **Cross-references**: `check-unresolvable-refs.yml` flags an `@id` inside math, which prints literally,
   and an `@sec-` reference, which the PDF handout prints as "Section" with no number because it does not number sections.
   Cite outside the math, and link a section as `[text](#sec-id)`.
