@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -33,7 +33,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > - if $\mathbb{N}$ starts at $0$, the set is $\mathopen{}\left\{0, 1, 2\right\}\mathclose{}$;
 > - if $\mathbb{N}$ starts at $1$, the set is $\mathopen{}\left\{1, 2\right\}\mathclose{}$.
 >
-> Both conventions are in common use, so the answer is not the same in every textbook.
+> Both conventions are in common use, so the answer is not the same in every textbook. These notes follow ISO 80000-2 in [defining the natural numbers](#def-natural-numbers), so here the set is $\mathopen{}\left\{0, 1, 2\right\}\mathclose{}$.
 
 > **NOTE:**
 >
@@ -79,36 +79,33 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Natural numbers (our convention))** In these notes, the **natural numbers** ([Wikipedia contributors 2026g](#ref-wikipedia_natural_number)) are the positive integers ([Definition 2](#def-positive-integer)):
+> **Definition 6 (Natural numbers)** The **natural numbers** are $0$ and the [positive integers](#def-positive-integer), as the international standard on mathematical signs and symbols defines them ([International Organization for Standardization 2019](#ref-iso80000_2_2019); [Wikipedia contributors 2026g](#ref-wikipedia_natural_number)):
 >
-> $$\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$$
+> $$\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}$$
 
 > **NOTE:**
 >
-> **Definition 7 (Non-negative integers)** The **non-negative integers** are the natural numbers ([Definition 6](#def-natural-numbers)) together with $0$:
->
-> $$\mathbb{N}_0 \stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} = \mathbb{N}\cup \mathopen{}\left\{0\right\}\mathclose{}$$
+> **Definition 7 (Non-negative integers)** The **non-negative integers** are the [integers](#def-integers) greater than or equal to $0$: $0, 1, 2, 3, \ldots$
 
 > **NOTE:**
 >
 > **Example 3 (Natural numbers in a data analysis)**  
 >
-> - Observation indices start at $1$, so we write $i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ with $n \in \mathbb{N}$.
-> - A count outcome, such as the number of hospital visits in a year, can be $0$, so the set of values it can take is $\mathbb{N}_0$, not $\mathbb{N}$.
+> - A count outcome, such as the number of hospital visits in a year, can be $0$, so the set of values it can take is $\mathbb{N}$.
+> - Observation indices start at $1$, so we write $i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ with $n \in \mathbb{N}$. A data set with $n = 0$ observations has no indices.
 
 > **NOTE:**
 >
-> Other sources may define $\mathbb{N}$ differently, so check each source’s definition before reading its formulas:
+> These notes follow ISO 80000-2, which includes $0$ in $\mathbb{N}$, as the earlier standard ISO 31-11 (1978) did. Other sources may define $\mathbb{N}$ differently, so check each source’s definition before reading its formulas:
 >
-> - Many sources include $0$ in $\mathbb{N}$. The international standard ISO 80000-2 defines $\mathbb{N}$ to include $0$, continuing the earlier standard ISO 31-11 (1978).
-> - Other sources start $\mathbb{N}$ at $1$, as these notes do.
+> - Many sources start $\mathbb{N}$ at $1$ instead.
 > - To remove the ambiguity, some sources write $\mathbb{N}_1$ or $\mathbb{Z}^+$ for $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and $\mathbb{N}_0$ or $\mathbb{Z}^{0+}$ for $\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$.
 > - The words vary too. “Positive integers” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “non-negative integers” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous. “Whole numbers” usually includes $0$, but can also mean all of the integers, negative ones included. “Counting numbers” usually starts at $1$, but some sources include $0$.
 > - Some older texts write $J$ for the natural numbers.
 >
-> When a formula’s meaning depends on whether $0$ is included, we write the set out explicitly, for example $\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$ or $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$.
+> When a statement needs its numbers to start at $1$, these notes say “[positive integer](#def-positive-integer)” instead of “natural number”.
 >
-> Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1375965996), which cites ISO 80000-2:2019 and the textbooks using each notation.
+> Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1388446538), which cites ISO 80000-2:2019 and the textbooks using each notation.
 
 > **NOTE:**
 >
@@ -261,7 +258,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 - [Definition 3 (Negative integers)](#def-negative-integer)
 - [Definition 4 (Even integer)](#def-even-odd)
 - [Definition 5 (Odd integer)](#def-odd)
-- [Definition 6 (Natural numbers (our convention))](#def-natural-numbers)
+- [Definition 6 (Natural numbers)](#def-natural-numbers)
 - [Definition 7 (Non-negative integers)](#def-nonnegative-integers)
 - [Definition 8 (Factorial)](#def-factorial)
 - [Definition 9 (Divides)](#def-divides)
@@ -274,6 +271,8 @@ Last modified: 2026-11-29 18:00:49 (PST)
 - [Definition 16 (Irrational numbers)](#def-irrational-numbers)
 
 # References
+
+International Organization for Standardization. 2019. *ISO 80000-2:2019, Quantities and Units — Part 2: Mathematics*. <https://www.iso.org/standard/64973.html>.
 
 Rudin, Walter. 1976. *Principles of Mathematical Analysis*. 3rd ed. International Series in Pure and Applied Mathematics. McGraw-Hill.
 

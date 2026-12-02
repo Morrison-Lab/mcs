@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -328,7 +328,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >   &= {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}.
 >   \end{aligned}$$
 >
-> - $\bigcup_{i=1}^{\infty} {\mathopen{}\left\{i\right\}\mathclose{}} = \mathbb{N}$: each natural number $n$ is in the set ${\mathopen{}\left\{n\right\}\mathclose{}}$, and each set ${\mathopen{}\left\{i\right\}\mathclose{}}$ contains only the natural number $i$.
+> - $\bigcup_{i=0}^{\infty} {\mathopen{}\left\{i\right\}\mathclose{}} = \mathbb{N}$: each natural number $n$ is in the set ${\mathopen{}\left\{n\right\}\mathclose{}}$, and each set ${\mathopen{}\left\{i\right\}\mathclose{}}$ contains only the natural number $i$.
 >
 > - $\bigcap_{i=1}^{\infty} [0, 1/i] = {\mathopen{}\left\{0\right\}\mathclose{}}$: $0$ is in every interval $[0, 1/i]$; a number $x > 0$ is not in $[0, 1/i]$ once $i > 1/x$; and a number $x < 0$ is in none of them.
 

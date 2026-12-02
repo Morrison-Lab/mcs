@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -56,23 +56,22 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Natural numbers (our convention))** In these notes, the **natural numbers** ([Wikipedia contributors 2026j](#ref-wikipedia_natural_number)) are the positive integers ([Definition: Positive integers](../chapters/direct-proof.llms.md#def-positive-integer)):
+> **Definition 3 (Natural numbers)** The **natural numbers** are $0$ and the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer), as the international standard on mathematical signs and symbols defines them ([International Organization for Standardization 2019](#ref-iso80000_2_2019); [Wikipedia contributors 2026j](#ref-wikipedia_natural_number)):
 >
-> $$\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$$
+> $$\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}$$
 
 > **NOTE:**
 >
-> Other sources may define $\mathbb{N}$ differently, so check each source’s definition before reading its formulas:
+> These notes follow ISO 80000-2, which includes $0$ in $\mathbb{N}$, as the earlier standard ISO 31-11 (1978) did. Other sources may define $\mathbb{N}$ differently, so check each source’s definition before reading its formulas:
 >
-> - Many sources include $0$ in $\mathbb{N}$. The international standard ISO 80000-2 defines $\mathbb{N}$ to include $0$, continuing the earlier standard ISO 31-11 (1978).
-> - Other sources start $\mathbb{N}$ at $1$, as these notes do.
+> - Many sources start $\mathbb{N}$ at $1$ instead.
 > - To remove the ambiguity, some sources write $\mathbb{N}_1$ or $\mathbb{Z}^+$ for $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and $\mathbb{N}_0$ or $\mathbb{Z}^{0+}$ for $\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$.
 > - The words vary too. “Positive integers” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “non-negative integers” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous. “Whole numbers” usually includes $0$, but can also mean all of the integers, negative ones included. “Counting numbers” usually starts at $1$, but some sources include $0$.
 > - Some older texts write $J$ for the natural numbers.
 >
-> When a formula’s meaning depends on whether $0$ is included, we write the set out explicitly, for example $\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$ or $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$.
+> When a statement needs its numbers to start at $1$, these notes say “[positive integer](../chapters/direct-proof.llms.md#def-positive-integer)” instead of “natural number”.
 >
-> Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1375965996), which cites ISO 80000-2:2019 and the textbooks using each notation.
+> Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1388446538), which cites ISO 80000-2:2019 and the textbooks using each notation.
 
 > **NOTE:**
 >
@@ -88,10 +87,10 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >
 > | Symbol | Name | Elements |
 > |:--:|:---|:---|
-> | $\mathbb{N}$ | natural numbers ([Definition 3](#def-natural-numbers)) | $1, 2, 3, \ldots$ |
-> | $\mathbb{Z}$ | integers ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) | $\ldots, -2, -1, 0, 1, 2, \ldots$ |
-> | $\mathbb{Q}$ | rational numbers ([Definition: Rational numbers](../chapters/contrapositive-contradiction.llms.md#def-rational-numbers)) | fractions $\frac{a}{b}$ of integers with $b \ne 0$ |
-> | $\mathbb{R}$ | real numbers ([Definition 4](#def-real-numbers)) | decimal expansions |
+> | $\mathbb{N}$ | [natural numbers](#def-natural-numbers) | $0, 1, 2, \ldots$ |
+> | $\mathbb{Z}$ | [integers](../chapters/direct-proof.llms.md#def-integers) | $\ldots, -2, -1, 0, 1, 2, \ldots$ |
+> | $\mathbb{Q}$ | [rational numbers](../chapters/contrapositive-contradiction.llms.md#def-rational-numbers) | fractions $\frac{a}{b}$ of integers with $b \ne 0$ |
+> | $\mathbb{R}$ | [real numbers](#def-real-numbers) | decimal expansions |
 
 # 2 Set-builder notation
 
@@ -101,7 +100,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. $1$, $2$, $3$ and $4$, whose cubes are $1$, $8$, $27$ and $64$. Every other natural number $n$ has $n \ge 5$, so $n^3 \ge 125$, which is not less than $100$.
+> *Solution 2*. $0$, $1$, $2$, $3$ and $4$, whose cubes are $0$, $1$, $8$, $27$ and $64$. Every other natural number $n$ has $n \ge 5$, so $n^3 \ge 125$, which is not less than $100$.
 
 > **NOTE:**
 >
@@ -131,9 +130,9 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >
 > **Example 5 (Two ways to build a set)**  
 >
-> - The numbers of [Exercise 2](#exr-small-cubes) form the set ${\mathopen{}\left\{n \in \mathbb{N}: n^3 < 100\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ ([Definition 5](#def-set-builder)).
-> - Their cubes form the set ${\mathopen{}\left\{n^3 : n \in {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 8, 27, 64\right\}\mathclose{}}$ ([Definition 7](#def-set-builder-expression)).
-> - ${\mathopen{}\left\{2^k : k \in \mathbb{N}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 8, 16, \ldots\right\}\mathclose{}}$, the powers of $2$ after $2^0$.
+> - The numbers of [Exercise 2](#exr-small-cubes) form the set ${\mathopen{}\left\{n \in \mathbb{N}: n^3 < 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}$, written in [set-builder notation](#def-set-builder).
+> - Their cubes form the set ${\mathopen{}\left\{n^3 : n \in {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 8, 27, 64\right\}\mathclose{}}$, written in [set-builder notation with an expression](#def-set-builder-expression).
+> - ${\mathopen{}\left\{2^k : k \in \mathbb{N}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}$, the powers of $2$.
 > - ${\mathopen{}\left\{(-1)^k : k \in \mathbb{N}\right\}\mathclose{}} = {\mathopen{}\left\{-1, 1\right\}\mathclose{}}$: many values of $k$ give the same value, and each value is one element of the set.
 
 # 3 Cardinality
@@ -169,7 +168,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is finite, with $\mathopen{}\left|{\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\right|\mathclose{} = 3$.
 > - ${\mathopen{}\left\{1, 1, 2\right\}\mathclose{}} = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, so $\mathopen{}\left|{\mathopen{}\left\{1, 1, 2\right\}\mathclose{}}\right|\mathclose{} = 2$: a repeated listing does not count twice.
 > - $\emptyset$ is finite, with $\mathopen{}\left|\emptyset\right|\mathclose{} = 0$.
-> - The natural numbers $\mathbb{N}= {\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}}$ are infinite: for any $n$, a list $a_1, \ldots, a_n$ of natural numbers misses the natural number $a_1 + \cdots + a_n + 1$, which is larger than every number in the list.
+> - The natural numbers $\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}}$ are infinite: for any $n$, a list $a_1, \ldots, a_n$ of natural numbers misses the natural number $a_1 + \cdots + a_n + 1$, which is larger than every number in the list.
 
 > **NOTE:**
 >
@@ -510,7 +509,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 - [Definition 1 (Set)](#def-set)
 - [Definition 2 (Roster notation)](#def-roster-notation)
-- [Definition 3 (Natural numbers (our convention))](#def-natural-numbers)
+- [Definition 3 (Natural numbers)](#def-natural-numbers)
 - [Definition 4 (Real numbers)](#def-real-numbers)
 - [Definition 5 (Set-builder notation)](#def-set-builder)
 - [Definition 6 (Empty set)](#def-empty-set)
@@ -535,6 +534,8 @@ Last modified: 2026-11-29 18:00:49 (PST)
 - [Definition 25 (Binomial coefficient)](#def-binomial-coefficient)
 
 # References
+
+International Organization for Standardization. 2019. *ISO 80000-2:2019, Quantities and Units — Part 2: Mathematics*. <https://www.iso.org/standard/64973.html>.
 
 Rudin, Walter. 1976. *Principles of Mathematical Analysis*. 3rd ed. International Series in Pure and Applied Mathematics. McGraw-Hill.
 

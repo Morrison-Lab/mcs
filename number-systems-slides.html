@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 18:00:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-01 16:03:22 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -367,7 +367,7 @@
 <li>if <span class="math inline">\(\mathbb{N}\)</span> starts at <span class="math inline">\(0\)</span>, the set is <span class="math inline">\(\mathopen{}\left\{0, 1, 2\right\}\mathclose{}\)</span>;</li>
 <li>if <span class="math inline">\(\mathbb{N}\)</span> starts at <span class="math inline">\(1\)</span>, the set is <span class="math inline">\(\mathopen{}\left\{1, 2\right\}\mathclose{}\)</span>.</li>
 </ul>
-<p>Both conventions are in common use, so the answer is not the same in every textbook.</p>
+<p>Both conventions are in common use, so the answer is not the same in every textbook. These notes follow ISO 80000-2 in <a href="#/def-natural-numbers">defining the natural numbers</a>, so here the set is <span class="math inline">\(\mathopen{}\left\{0, 1, 2\right\}\mathclose{}\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -429,15 +429,14 @@
 <section class="slide level2">
 
 <div id="def-natural-numbers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Natural numbers (our convention))</strong></span> In these notes, the <strong>natural numbers</strong> <span class="citation" data-cites="wikipedia_natural_number">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span> are the positive integers (<a href="#/def-positive-integer" class="quarto-xref">Definition&nbsp;2</a>):</p>
-<p><span class="math display">\[\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\]</span></p>
+<p><span class="theorem-title"><strong>Definition 6 (Natural numbers)</strong></span> The <strong>natural numbers</strong> are <span class="math inline">\(0\)</span> and the <a href="#/def-positive-integer">positive integers</a>, as the international standard on mathematical signs and symbols defines them <span class="citation" data-cites="iso80000_2_2019 wikipedia_natural_number">(<a href="#/references" role="doc-biblioref" onclick="">International Organization for Standardization 2019</a>; <a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span>:</p>
+<p><span id="eq-natural-numbers"><span class="math display">\[\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-nonnegative-integers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Non-negative integers)</strong></span> The <strong>non-negative integers</strong> are the natural numbers (<a href="#/def-natural-numbers" class="quarto-xref">Definition&nbsp;6</a>) together with <span class="math inline">\(0\)</span>:</p>
-<p><span class="math display">\[\mathbb{N}_0 \stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} = \mathbb{N}\cup \mathopen{}\left\{0\right\}\mathclose{}\]</span></p>
+<p><span class="theorem-title"><strong>Definition 7 (Non-negative integers)</strong></span> The <strong>non-negative integers</strong> are the <a href="#/def-integers">integers</a> greater than or equal to <span class="math inline">\(0\)</span>: <span class="math inline">\(0, 1, 2, 3, \ldots\)</span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -445,9 +444,10 @@
 <div id="exm-natural-numbers" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Natural numbers in a data analysis)</strong></span> &nbsp;</p>
 <ul>
-<li>Observation indices start at <span class="math inline">\(1\)</span>, so we write <span class="math inline">\(i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span> with <span class="math inline">\(n \in \mathbb{N}\)</span>.</li>
-<li>A count outcome, such as the number of hospital visits in a year, can be <span class="math inline">\(0\)</span>, so the set of values it can take is <span class="math inline">\(\mathbb{N}_0\)</span>, not <span class="math inline">\(\mathbb{N}\)</span>.</li>
+<li>A count outcome, such as the number of hospital visits in a year, can be <span class="math inline">\(0\)</span>, so the set of values it can take is <span class="math inline">\(\mathbb{N}\)</span>.</li>
+<li>Observation indices start at <span class="math inline">\(1\)</span>, so we write <span class="math inline">\(i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span> with <span class="math inline">\(n \in \mathbb{N}\)</span>. A data set with <span class="math inline">\(n = 0\)</span> observations has no indices.</li>
 </ul>
+<!-- no-figure: names the number sets of a data set; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -461,16 +461,15 @@
 <p><strong>Other conventions for the natural numbers</strong></p>
 </div>
 <div class="callout-content">
-<p>Other sources may define <span class="math inline">\(\mathbb{N}\)</span> differently, so check each source’s definition before reading its formulas:</p>
+<p>These notes follow ISO 80000-2, which includes <span class="math inline">\(0\)</span> in <span class="math inline">\(\mathbb{N}\)</span>, as the earlier standard ISO 31-11 (1978) did. Other sources may define <span class="math inline">\(\mathbb{N}\)</span> differently, so check each source’s definition before reading its formulas:</p>
 <ul>
-<li>Many sources include <span class="math inline">\(0\)</span> in <span class="math inline">\(\mathbb{N}\)</span>. The international standard ISO 80000-2 defines <span class="math inline">\(\mathbb{N}\)</span> to include <span class="math inline">\(0\)</span>, continuing the earlier standard ISO 31-11 (1978).</li>
-<li>Other sources start <span class="math inline">\(\mathbb{N}\)</span> at <span class="math inline">\(1\)</span>, as these notes do.</li>
+<li>Many sources start <span class="math inline">\(\mathbb{N}\)</span> at <span class="math inline">\(1\)</span> instead.</li>
 <li>To remove the ambiguity, some sources write <span class="math inline">\(\mathbb{N}_1\)</span> or <span class="math inline">\(\mathbb{Z}^+\)</span> for <span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>, and <span class="math inline">\(\mathbb{N}_0\)</span> or <span class="math inline">\(\mathbb{Z}^{0+}\)</span> for <span class="math inline">\(\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}\)</span>.</li>
 <li>The words vary too. “Positive integers” (<span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>) and “non-negative integers” (<span class="math inline">\(\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}\)</span>) are unambiguous. “Whole numbers” usually includes <span class="math inline">\(0\)</span>, but can also mean all of the integers, negative ones included. “Counting numbers” usually starts at <span class="math inline">\(1\)</span>, but some sources include <span class="math inline">\(0\)</span>.</li>
 <li>Some older texts write <span class="math inline">\(J\)</span> for the natural numbers.</li>
 </ul>
-<p>When a formula’s meaning depends on whether <span class="math inline">\(0\)</span> is included, we write the set out explicitly, for example <span class="math inline">\(\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}\)</span> or <span class="math inline">\(\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span>.</p>
-<p>Source: <a href="https://en.wikipedia.org/w/index.php?title=Natural_number&amp;oldid=1375965996">Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”</a>, which cites ISO 80000-2:2019 and the textbooks using each notation.</p>
+<p>When a statement needs its numbers to start at <span class="math inline">\(1\)</span>, these notes say “<a href="#/def-positive-integer">positive integer</a>” instead of “natural number”.</p>
+<p>Source: <a href="https://en.wikipedia.org/w/index.php?title=Natural_number&amp;oldid=1388446538">Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”</a>, which cites ISO 80000-2:2019 and the textbooks using each notation.</p>
 </div>
 </div>
 </div>
@@ -687,6 +686,9 @@
 <section class="slide level2 smaller scrollable" id="references">
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-iso80000_2_2019" class="csl-entry" role="listitem">
+International Organization for Standardization. 2019. <em><span>ISO</span> 80000-2:2019, Quantities and Units — Part 2: Mathematics</em>. <a href="https://www.iso.org/standard/64973.html">https://www.iso.org/standard/64973.html</a>.
+</div>
 <div id="ref-rudin1976principles" class="csl-entry" role="listitem">
 Rudin, Walter. 1976. <em>Principles of Mathematical Analysis</em>. 3rd ed. International Series in Pure and Applied Mathematics. McGraw-Hill.
 </div>

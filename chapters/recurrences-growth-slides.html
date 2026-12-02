@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 18:00:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-01 16:03:22 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -781,7 +781,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="def-big-o" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-O</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/sets.html#def-natural-numbers">natural number</a> <span class="math inline">\(N\)</span> such that, for every natural number <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 5 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-O</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
 |f(n)| \le c \, |g(n)|.
 \]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most a fixed multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. The “there exist” is an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, and the “for every” is a <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>.</p>
 </div>
@@ -789,7 +789,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="def-witness" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Witnesses)</strong></span> A real number <span class="math inline">\(c &gt; 0\)</span> and a natural number <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a> holds for every natural number (<a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers (our convention)</a>) <span class="math inline">\(n \ge N\)</span> are a pair of <strong>witnesses</strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Witnesses for <span class="math inline">\(f(n) = \Omega(g(n))\)</span> are defined in the same way, from <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;7</a>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 6 (Witnesses)</strong></span> A <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong>witnesses</strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Witnesses for <span class="math inline">\(f(n) = \Omega(g(n))\)</span> are defined in the same way, from <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;7</a>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -831,7 +831,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="def-big-omega" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Omega</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/sets.html#def-natural-numbers">natural number</a> <span class="math inline">\(N\)</span> such that, for every natural number <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 7 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Omega</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
 |f(n)| \ge c \, |g(n)|.
 \]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a>.</p>
 </div>
@@ -856,7 +856,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="def-big-theta" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Big-Theta)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Theta</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>, when both <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o">big-O</a>) and <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega">big-Omega</a>). In words, <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are within fixed multiples of each other, from some point on.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Big-Theta)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Theta</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>, when both <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o">big-O</a>) and <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega">big-Omega</a>). In words, <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are within fixed multiples of each other, from some point on.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -868,7 +868,10 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="thm-sum-rule" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Sums of big-O functions)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> be functions (<a href="../chapters/functional-programming.html#def-function">Definition: Function, map, mapping, transformation</a>) from the natural numbers (<a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers (our convention)</a>) to the real numbers (<a href="../chapters/sets.html#def-real-numbers">Definition: Real numbers</a>). If <span class="math inline">\(f(n) = O(h(n))\)</span> and <span class="math inline">\(g(n) = O(h(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a>), then <span class="math inline">\(f(n) + g(n) = O(h(n))\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 5 (Sums of big-O functions)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. If <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are both <a href="#/def-big-o">big-O</a> of <span class="math inline">\(h(n)\)</span>, then so is their sum:</p>
+<p><span id="eq-sum-rule"><span class="math display">\[
+f(n) + g(n) = O(h(n)).
+\tag{1}\]</span></span></p>
 </div>
 </section></section>
 <section>
@@ -987,7 +990,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="thm-growth-chain" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (A chain of growth rates)</strong></span> For every natural number (<a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers (our convention)</a>) <span class="math inline">\(n \ge 4\)</span>,</p>
+<p><span class="theorem-title"><strong>Theorem 6 (A chain of growth rates)</strong></span> For every natural number (<a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers</a>) <span class="math inline">\(n \ge 4\)</span>,</p>
 <p><span class="math display">\[
 1 \le \log_2 n &lt; n \le n \log_2 n &lt; n^2 \le 2^n \le n!,
 \]</span></p>
@@ -997,7 +1000,9 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="rem-growth-chain" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (The common growth rates). </span>By <a href="#/thm-growth-chain" class="quarto-xref">Theorem&nbsp;6</a>, each function in the chain</p>
+<p><span class="proof-title"><em>Remark 7</em> (The common growth rates). </span></p>
+<!-- check-results-in-remarks: allow -->
+<p>By <a href="#/thm-growth-chain" class="quarto-xref">Theorem&nbsp;6</a>, each function in the chain</p>
 <p><span class="math display">\[
 1, \quad \log_2 n, \quad n, \quad n \log_2 n, \quad n^2, \quad 2^n, \quad n!
 \]</span></p>
@@ -1011,7 +1016,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <li><em>exponential</em>, for <span class="math inline">\(2^n\)</span>;</li>
 <li><em>factorial</em>, for <span class="math inline">\(n!\)</span>.</li>
 </ul>
-<p>Other powers of <span class="math inline">\(n\)</span> fit between <span class="math inline">\(n\)</span> and <span class="math inline">\(2^n\)</span>. For natural numbers <span class="math inline">\(a \le b\)</span>, <span class="math inline">\(n^a \le n^b\)</span> for every natural number <span class="math inline">\(n\)</span>, so <span class="math inline">\(n^a = O(n^b)\)</span>. Every power <span class="math inline">\(n^a\)</span> is also <span class="math inline">\(O(2^n)\)</span>, though the witness <span class="math inline">\(N\)</span> grows with <span class="math inline">\(a\)</span>: for example, <span class="math inline">\(n^4 \le 2^n\)</span> holds for every <span class="math inline">\(n \ge 16\)</span>, where <span class="math inline">\(16^4 = 65536 = 2^{16}\)</span>, but not for <span class="math inline">\(n = 15\)</span>, since <span class="math inline">\(15^4 = 50625 &gt; 32768 = 2^{15}\)</span>. We do not prove the general statement here.</p>
+<p>Other powers of <span class="math inline">\(n\)</span> fit between <span class="math inline">\(n\)</span> and <span class="math inline">\(2^n\)</span>. For <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> <span class="math inline">\(a \le b\)</span>, <span class="math inline">\(n^a \le n^b\)</span> for every <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, so <span class="math inline">\(n^a = O(n^b)\)</span>. Every power <span class="math inline">\(n^a\)</span> is also <span class="math inline">\(O(2^n)\)</span>, though the witness <span class="math inline">\(N\)</span> grows with <span class="math inline">\(a\)</span>: for example, <span class="math inline">\(n^4 \le 2^n\)</span> holds for every <span class="math inline">\(n \ge 16\)</span>, where <span class="math inline">\(16^4 = 65536 = 2^{16}\)</span>, but not for <span class="math inline">\(n = 15\)</span>, since <span class="math inline">\(15^4 = 50625 &gt; 32768 = 2^{15}\)</span>. We do not prove the general statement here.</p>
 </div>
 </section></section>
 <section>

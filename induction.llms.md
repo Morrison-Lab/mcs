@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -45,7 +45,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every $n \in \mathbb{N}$, let $P(n)$ be the [inequality](proof-writing.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 3](#def-strong-induction) with $n_0 = 1$.
+> **Example 3 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](number-systems.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](proof-writing.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 3](#def-strong-induction) with $n_0 = 1$.
 >
 > **[Base cases](proof-writing.llms.md#def-proof-by-induction),** $n = 1$ and $n = 2$. The step below uses the two entries $F_{n-1}$ and $F_{n-2}$ before $F_n$, which do not exist for $n = 1$ and $n = 2$, so these two cases are shown directly:
 >
@@ -77,7 +77,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > && \text{(} 2 \cdot 2^{n-1} = 2^n \text{)}
 > \end{aligned}$$
 >
-> which is $P(n)$. By [Definition 3](#def-strong-induction), $F_n < 2^n$ for every $n \in \mathbb{N}$.
+> which is $P(n)$. By [Definition 3](#def-strong-induction), $F_n < 2^n$ for every positive integer $n$.
 
 # 3 Further reading
 

@@ -6,7 +6,7 @@ Relations between sets, their properties, equivalence relations, partitions and 
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -637,7 +637,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (The graph of a length function)** Let $\operatorname{len}_K : K \to \mathbb{N}$ ([Definition: Function, map, mapping, transformation](../chapters/functional-programming.llms.md#def-function), [Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) give the length of each word of the set $K$ of [Exercise 6](#exr-same-length), so $\operatorname{len}_K(a) = \operatorname{len}(a)$, as in [Example 18](#exm-same-length). Its [domain](#def-domain) is $K$ and its [codomain](#def-codomain) is $\mathbb{N}$. Its graph ([Definition 18](#def-graph)) is the set of six pairs
+> **Example 23 (The graph of a length function)** Let $\operatorname{len}_K : K \to \mathbb{N}$ ([Definition: Function, map, mapping, transformation](../chapters/functional-programming.llms.md#def-function), [Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) give the length of each word of the set $K$ of [Exercise 6](#exr-same-length), so $\operatorname{len}_K(a) = \operatorname{len}(a)$, as in [Example 18](#exm-same-length). Its [domain](#def-domain) is $K$ and its [codomain](#def-codomain) is $\mathbb{N}$. Its graph ([Definition 18](#def-graph)) is the set of six pairs
 >
 > $${\mathopen{}\left\{(\text{if}, 2), (\text{let}, 3), (\text{cond}, 4), (\text{list}, 4), (\text{cons}, 4), (\text{define}, 6)\right\}\mathclose{}},$$
 >
@@ -753,7 +753,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >
 > - The function $\operatorname{dup}$ of [Exercise 9](#exr-dup-odd) is injective. Suppose $\operatorname{dup}(s) = \operatorname{dup}(t)$, so $s s = t t$. The two sides have the same length, so $s$ and $t$ have the same length $n$, and the first $n$ symbols of each side are $s$ on the left and $t$ on the right. So $s = t$.
 > - The function $\operatorname{len}_K$ of [Example 23](#exm-graph-length) is not injective, since $\operatorname{len}_K(\text{cond}) = \operatorname{len}_K(\text{list}) = 4$ but $\text{cond} \ne \text{list}$.
-> - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\cup {\mathopen{}\left\{0\right\}\mathclose{}}$ that gives the length of a string, its number of symbols, as for the length of a list ([Definition: Length of a list](../chapters/recursion.llms.md#def-list-length)), is not injective, since $\operatorname{len}(01) = \operatorname{len}(10) = 2$.
+> - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}$ that gives the length of a [string](../chapters/recursion.llms.md#def-string), its number of symbols, as for the length of a list ([Definition: Length of a list](../chapters/recursion.llms.md#def-list-length)), is not injective, since $\operatorname{len}(01) = \operatorname{len}(10) = 2$.
 
 > **NOTE:**
 >
@@ -763,7 +763,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >
 > **Example 28 (Surjective or not)** A function is surjective ([Definition 22](#def-surjective)) exactly when its image ([Definition 19](#def-image)) is its whole codomain ([Definition 17](#def-codomain)).
 >
-> - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\cup {\mathopen{}\left\{0\right\}\mathclose{}}$ of [Example 27](#exm-injective-or-not) is surjective: for each $n \ge 0$, the string of $n$ zeros has length $n$.
+> - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}$ of [Example 27](#exm-injective-or-not) is surjective: for each $n \ge 0$, the string of $n$ zeros has length $n$.
 > - The function $\operatorname{dup}$ of [Exercise 9](#exr-dup-odd) is not surjective, since $010$ is not in its image ([Solution 9](#sol-dup-odd)).
 > - The function $\operatorname{len}_K$ of [Example 23](#exm-graph-length) is not surjective, since no word of $K$ has length 5.
 

@@ -6,7 +6,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -207,10 +207,10 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (A loop that halves)** The algorithm `halvings` takes a natural number ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) $n$ and counts how many times $n$ can be halved, rounding down, before it reaches 1:
+> **Exercise 3 (A loop that halves)** The algorithm `halvings` takes a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$ and counts how many times $n$ can be halved, rounding down, before it reaches 1:
 >
 > ``` text
-> procedure halvings(n)    // n is a natural number
+> procedure halvings(n)    // n is a positive integer
 >     k := n
 >     c := 0
 >     while k >= 2
@@ -219,11 +219,11 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >     return c
 > ```
 >
-> Here `floor(x)` is the floor $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ ([Definition 1](#def-floor)) of $x$. Explain why the loop stops for every natural number $n$.
+> Here `floor(x)` is the floor $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ ([Definition 1](#def-floor)) of $x$. Explain why the loop stops for every positive integer $n$.
 
 > **NOTE:**
 >
-> *Solution 3*. First, `k` is a natural number at every test of the guard. At the first test $k = n$, a natural number. If $k$ is a natural number and the guard $k \ge 2$ is true, then $k / 2 \ge 1$, so the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is an integer that is at least 1. So, by [Theorem 1](#thm-loop-invariant), “`k` is a natural number” is a loop invariant.
+> *Solution 3*. First, `k` is a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) at every test of the guard. At the first test $k = n$, a positive integer. If $k$ is a positive integer and the guard $k \ge 2$ is true, then $k / 2 \ge 1$, so the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is an integer that is at least 1. So, by [Theorem 1](#thm-loop-invariant), “`k` is a positive integer” is a [loop invariant](#def-loop-invariant).
 >
 > Second, each pass through the body makes `k` smaller: the new value is $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{} \le k / 2 < k$, since $k > 0$. Both values are integers, so `k` decreases by at least 1.
 >

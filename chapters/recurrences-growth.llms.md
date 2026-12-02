@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -391,11 +391,11 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [natural numbers](../chapters/sets.llms.md#def-natural-numbers) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-O** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [natural number](../chapters/sets.llms.md#def-natural-numbers) $N$ such that, for every natural number $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
+> **Definition 5 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-O** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
 
 > **NOTE:**
 >
-> **Definition 6 (Witnesses)** A real number $c > 0$ and a natural number $N$ for which the inequality in [Definition 5](#def-big-o) holds for every natural number ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) $n \ge N$ are a pair of **witnesses** for $f(n) = O(g(n))$. Witnesses for $f(n) = \Omega(g(n))$ are defined in the same way, from [Definition 7](#def-big-omega). Some books write $n_0$ for $N$.
+> **Definition 6 (Witnesses)** A [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ for which the inequality in [Definition 5](#def-big-o) holds for every integer $n \ge N$ are a pair of **witnesses** for $f(n) = O(g(n))$. Witnesses for $f(n) = \Omega(g(n))$ are defined in the same way, from [Definition 7](#def-big-omega). Some books write $n_0$ for $N$.
 
 > **NOTE:**
 >
@@ -431,7 +431,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [natural numbers](../chapters/sets.llms.md#def-natural-numbers) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-Omega** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [natural number](../chapters/sets.llms.md#def-natural-numbers) $N$ such that, for every natural number $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 5](#def-big-o).
+> **Definition 7 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-Omega** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 5](#def-big-o).
 
 > **NOTE:**
 >
@@ -450,7 +450,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Big-Theta)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [natural numbers](../chapters/sets.llms.md#def-natural-numbers) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-Theta** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = \Theta(g(n))$, when both $f(n) = O(g(n))$ ([big-O](#def-big-o)) and $f(n) = \Omega(g(n))$ ([big-Omega](#def-big-omega)). In words, $f(n)$ and $g(n)$ are within fixed multiples of each other, from some point on.
+> **Definition 8 (Big-Theta)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-Theta** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = \Theta(g(n))$, when both $f(n) = O(g(n))$ ([big-O](#def-big-o)) and $f(n) = \Omega(g(n))$ ([big-Omega](#def-big-omega)). In words, $f(n)$ and $g(n)$ are within fixed multiples of each other, from some point on.
 
 > **NOTE:**
 >
@@ -458,7 +458,10 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Sums of big-O functions)** Let $f$, $g$ and $h$ be functions ([Definition: Function, map, mapping, transformation](../chapters/functional-programming.llms.md#def-function)) from the natural numbers ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) to the real numbers ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)). If $f(n) = O(h(n))$ and $g(n) = O(h(n))$ ([Definition 5](#def-big-o)), then $f(n) + g(n) = O(h(n))$.
+> **Theorem 5 (Sums of big-O functions)** Let $f$, $g$ and $h$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). If $f(n)$ and $g(n)$ are both [big-O](#def-big-o) of $h(n)$, then so is their sum:
+>
+> $$f(n) + g(n) = O(h(n)).
+> \tag{1}$$
 
 > **NOTE:**
 >
@@ -546,7 +549,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (A chain of growth rates)** For every natural number ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) $n \ge 4$,
+> **Theorem 6 (A chain of growth rates)** For every natural number ([Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) $n \ge 4$,
 >
 > $$1 \le \log_2 n < n \le n \log_2 n < n^2 \le 2^n \le n!,$$
 >
@@ -588,7 +591,9 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (The common growth rates). By [Theorem 6](#thm-growth-chain), each function in the chain
+> *Remark 7* (The common growth rates).
+>
+> By [Theorem 6](#thm-growth-chain), each function in the chain
 >
 > $$1, \quad \log_2 n, \quad n, \quad n \log_2 n, \quad n^2, \quad 2^n, \quad n!$$
 >
@@ -602,7 +607,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > - *exponential*, for $2^n$;
 > - *factorial*, for $n!$.
 >
-> Other powers of $n$ fit between $n$ and $2^n$. For natural numbers $a \le b$, $n^a \le n^b$ for every natural number $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
+> Other powers of $n$ fit between $n$ and $2^n$. For [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $a \le b$, $n^a \le n^b$ for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
 
 # 9 Counting the steps of loops
 

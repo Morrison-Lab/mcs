@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -588,7 +588,7 @@ Figure 7: The horizontal line $y = 4$ meets the [graph](#def-graph) of $h(x) = 
 
 > **NOTE:**
 >
-> **Definition 18 (Sequence)** A **sequence** in a set $S$ ([Wikipedia contributors 2026s](#ref-wikipedia_sequence)) is a [function](#def-function) $a : \mathbb{N}\to S$ from the [natural numbers](number-systems.llms.md#def-natural-numbers) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
+> **Definition 18 (Sequence)** A **sequence** in a set $S$ ([Wikipedia contributors 2026s](#ref-wikipedia_sequence)) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](number-systems.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
 
 > **NOTE:**
 >
@@ -745,7 +745,7 @@ Figure 9: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ 
 > - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is finite, with $\mathopen{}\left|{\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\right|\mathclose{} = 3$.
 > - ${\mathopen{}\left\{1, 1, 2\right\}\mathclose{}} = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, so $\mathopen{}\left|{\mathopen{}\left\{1, 1, 2\right\}\mathclose{}}\right|\mathclose{} = 2$: a repeated listing does not count twice.
 > - $\emptyset$ is finite, with $\mathopen{}\left|\emptyset\right|\mathclose{} = 0$.
-> - The natural numbers $\mathbb{N}= {\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}}$ are infinite: for any $n$, a list $a_1, \ldots, a_n$ of natural numbers misses the natural number $a_1 + \cdots + a_n + 1$, which is larger than every number in the list.
+> - The natural numbers $\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}}$ are infinite: for any $n$, a list $a_1, \ldots, a_n$ of natural numbers misses the natural number $a_1 + \cdots + a_n + 1$, which is larger than every number in the list.
 
 > **NOTE:**
 >

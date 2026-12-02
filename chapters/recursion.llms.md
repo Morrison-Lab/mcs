@@ -6,7 +6,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -61,11 +61,11 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Removing the last digit)** For a natural number ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) $n$, the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is $n$ with its last decimal digit removed, such as $\mathopen{}\left\lfloor 2026 / 10\right\rfloor\mathclose{} = \mathopen{}\left\lfloor 202.6\right\rfloor\mathclose{} = 202$.
+> **Example 2 (Removing the last digit)** For a natural number ([Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) $n$, the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is $n$ with its last decimal digit removed, such as $\mathopen{}\left\lfloor 2026 / 10\right\rfloor\mathclose{} = \mathopen{}\left\lfloor 202.6\right\rfloor\mathclose{} = 202$.
 
 > **NOTE:**
 >
-> **Example 3 (Counting digits)** Define a function $d$ on the natural numbers ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) by
+> **Example 3 (Counting digits)** Define a function $d$ on the natural numbers ([Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) by
 >
 > $$d(n) =
 > \begin{cases}
@@ -112,7 +112,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The natural numbers, defined recursively)** The natural numbers ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) are a recursively defined set ([Definition 2](#def-recursive-set)). The base case is $1 \in \mathbb{N}$, and the recursive rule is that if $n \in \mathbb{N}$, then $n + 1 \in \mathbb{N}$. The base case gives 1, one application of the rule gives $1 + 1 = 2$, a second gives $2 + 1 = 3$, and so on. The non-negative integers ([Definition: Non-negative integers](../number-systems.llms.md#def-nonnegative-integers)) have the same recursive rule, with the base case $0 \in \mathbb{N}_0$.
+> **Example 4 (The natural numbers, defined recursively)** The natural numbers ([Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) are a recursively defined set ([Definition 2](#def-recursive-set)). The [base case](#def-recursive-set) is $0 \in \mathbb{N}$, and the recursive rule is that if $n \in \mathbb{N}$, then $n + 1 \in \mathbb{N}$. The base case gives 0, one application of the rule gives $0 + 1 = 1$, a second gives $1 + 1 = 2$, and so on. The [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) have the same recursive rule, with the base case 1.
 
 > **NOTE:**
 >
@@ -529,21 +529,21 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The function** $d$ counts digits) Let $d$ be the function of [Example 3](#exm-digit-count). For every natural number $n$,
+> **Theorem 3 (The function** $d$ counts digits) Let $d$ be the function of [Example 3](#exm-digit-count). For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
 >
 > $$10^{d(n) - 1} \le n < 10^{d(n)},$$
 >
-> so $n$ has exactly $d(n)$ decimal digits.
+> so $n$ has exactly $d(n)$ decimal digits. The theorem excludes $n = 0$: $0$ has one digit and $d(0) = 1$, but $10^{d(0) - 1} = 1 > 0$.
 
 > **NOTE:**
 >
-> *Proof*. A natural number $n$ has $m$ digits exactly when $10^{m - 1} \le n < 10^m$, since $10^{m - 1}$, which is 1 followed by $m - 1$ zeros, is the smallest natural number with $m$ digits, and $10^m$, which is 1 followed by $m$ zeros, is the smallest with $m + 1$. So the inequalities say that $n$ has $d(n)$ digits.
+> *Proof*. A positive integer $n$ has $m$ digits exactly when $n \in [10^{m - 1}, 10^m)$, since $10^{m - 1}$, which is 1 followed by $m - 1$ zeros, is the smallest positive integer with $m$ digits, and $10^m$, which is 1 followed by $m$ zeros, is the smallest with $m + 1$. So the inequalities say that $n$ has $d(n)$ digits.
 >
-> The recursive rule uses $d\mathopen{}\left(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\right)\mathclose{}$, not $d(n - 1)$, so we use strong induction ([Definition: Proof by strong induction](../chapters/induction.llms.md#def-strong-induction)). Let $n$ be a natural number, and suppose the inequalities hold for every natural number less than $n$.
+> The recursive rule uses $d\mathopen{}\left(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\right)\mathclose{}$, not $d(n - 1)$, so we use strong induction ([Definition: Proof by strong induction](../chapters/induction.llms.md#def-strong-induction)). Let $n$ be a positive integer, and suppose the inequalities hold for every positive integer less than $n$.
 >
 > If $n \le 9$, then $d(n) = 1$, and $10^0 = 1 \le n < 10 = 10^1$.
 >
-> If $n \ge 10$, let $q = \mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$. Then $q \le n / 10 < q + 1$, so $10q \le n < 10q + 10$. Also $q \ge 1$, since $n / 10 \ge 1$, and $q < n$, so $q$ is a natural number less than $n$, and by the strong induction hypothesis
+> If $n \ge 10$, let $q = \mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$. Then $q \le n / 10 < q + 1$, so $10q \le n < 10q + 10$. Also $q \ge 1$, since $n / 10 \ge 1$, and $q < n$, so $q$ is a positive integer less than $n$, and by the strong induction hypothesis
 >
 > $$10^{d(q) - 1} \le q < 10^{d(q)}.$$
 >
@@ -571,7 +571,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > && \text{(} d(n) = 1 + d(q) \text{)}
 > \end{aligned}$$
 >
-> So the inequalities hold for $n$, and by strong induction they hold for every natural number $n$.
+> So the inequalities hold for $n$, and by strong induction they hold for every positive integer $n$.
 
 # Definitions on this page
 

@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 > **NOTE:**
 >
@@ -23,7 +23,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Adding unit fractions of neighbors)** Consider the claim that for every natural number ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) $n$,
+> **Exercise 1 (Adding unit fractions of neighbors)** Consider the claim that for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
 >
 > $$\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{n(n + 1)} = \frac{n}{n + 1}.$$
 >
@@ -35,7 +35,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (From one natural number to the next)** Continuing from [Exercise 1](#exr-unit-fractions), suppose the claim holds for some natural number $k$. Add the next term, $\frac{1}{(k + 1)(k + 2)}$, to both sides, and show that the claim then holds for $k + 1$.
+> **Exercise 2 (From one positive integer to the next)** Continuing from [Exercise 1](#exr-unit-fractions), suppose the claim holds for some [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $k$. Add the next term, $\frac{1}{(k + 1)(k + 2)}$, to both sides, and show that the claim then holds for $k + 1$.
 
 > **NOTE:**
 >
@@ -56,7 +56,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 >
 > which is the claim for $k + 1$.
 >
-> [Solution 1](#sol-unit-fractions) shows the claim for $n = 1$, and this step carries it from each natural number to the next, so it holds for $n = 2, 3, 4, \ldots$ in turn.
+> [Solution 1](#sol-unit-fractions) shows the claim for $n = 1$, and this step carries it from each positive integer to the next, so it holds for $n = 2, 3, 4, \ldots$ in turn.
 
 > **NOTE:**
 >
@@ -89,7 +89,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (A sum of products of neighbors)** Claim: for every natural number $n$,
+> **Example 1 (A sum of products of neighbors)** Claim: for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
 >
 > $$1 \cdot 2 + 2 \cdot 3 + \cdots + n(n + 1) = \frac{n(n + 1)(n + 2)}{3}.$$
 >
@@ -117,7 +117,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > && \text{(factor out } (k + 1)(k + 2) \text{)}
 > \end{aligned}$$
 >
-> So $P(k + 1)$ holds, and by induction $P(n)$ holds for every natural number $n$.
+> So $P(k + 1)$ holds, and by induction $P(n)$ holds for every positive integer $n$.
 
 # 2 Starting at another integer
 
@@ -179,11 +179,14 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Breaking a chocolate bar takes one break fewer than its squares)** For every natural number ([Definition: Natural numbers (our convention)](../chapters/sets.llms.md#def-natural-numbers)) $n$, splitting a bar of chocolate, a row of $n$ squares, into single squares takes exactly $n - 1$ breaks, however the breaks are made.
+> **Theorem 1 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
+>
+> $$m = n - 1.
+> \tag{1}$$
 
 > **NOTE:**
 >
-> *Proof*. We use strong induction ([Definition 2](#def-strong-induction)). Let $P(n)$ be the claim for a bar of $n$ squares, let $n$ be a natural number, and suppose $P(k)$ holds for every natural number $k < n$.
+> *Proof*. We use strong induction ([Definition 2](#def-strong-induction)). Let $P(n)$ be the claim for a bar of $n$ squares, let $n$ be a positive integer, and suppose $P(k)$ holds for every positive integer $k < n$.
 >
 > If $n = 1$, the bar is already a single square, so it takes $0 = n - 1$ breaks.
 >
@@ -224,7 +227,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every $n \in \mathbb{N}$, let $P(n)$ be the [inequality](../proof-writing.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
+> **Example 5 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../proof-writing.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
 >
 > **[Base cases](../chapters/induction.llms.md#def-proof-by-induction),** $n = 1$ and $n = 2$. The step below uses the two entries $F_{n-1}$ and $F_{n-2}$ before $F_n$, which do not exist for $n = 1$ and $n = 2$, so these two cases are shown directly:
 >
@@ -256,7 +259,7 @@ Last modified: 2026-11-29 18:00:49 (PST)
 > && \text{(} 2 \cdot 2^{n-1} = 2^n \text{)}
 > \end{aligned}$$
 >
-> which is $P(n)$. By [Definition 2](#def-strong-induction), $F_n < 2^n$ for every $n \in \mathbb{N}$.
+> which is $P(n)$. By [Definition 2](#def-strong-induction), $F_n < 2^n$ for every positive integer $n$.
 
 # 4 A proof by induction that fails
 

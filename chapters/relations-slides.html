@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 18:00:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-01 16:03:22 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1096,7 +1096,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-graph-length" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (The graph of a length function)</strong></span> Let <span class="math inline">\(\operatorname{len}_K : K \to \mathbb{N}\)</span> (<a href="../chapters/functional-programming.html#def-function">Definition: Function, map, mapping, transformation</a>, <a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers (our convention)</a>) give the length of each word of the set <span class="math inline">\(K\)</span> of <a href="#/exr-same-length" class="quarto-xref">Exercise&nbsp;6</a>, so <span class="math inline">\(\operatorname{len}_K(a) = \operatorname{len}(a)\)</span>, as in <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;18</a>. Its <a href="#/def-domain">domain</a> is <span class="math inline">\(K\)</span> and its <a href="#/def-codomain">codomain</a> is <span class="math inline">\(\mathbb{N}\)</span>. Its graph (<a href="#/def-graph" class="quarto-xref">Definition&nbsp;18</a>) is the set of six pairs</p>
+<p><span class="theorem-title"><strong>Example 23 (The graph of a length function)</strong></span> Let <span class="math inline">\(\operatorname{len}_K : K \to \mathbb{N}\)</span> (<a href="../chapters/functional-programming.html#def-function">Definition: Function, map, mapping, transformation</a>, <a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers</a>) give the length of each word of the set <span class="math inline">\(K\)</span> of <a href="#/exr-same-length" class="quarto-xref">Exercise&nbsp;6</a>, so <span class="math inline">\(\operatorname{len}_K(a) = \operatorname{len}(a)\)</span>, as in <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;18</a>. Its <a href="#/def-domain">domain</a> is <span class="math inline">\(K\)</span> and its <a href="#/def-codomain">codomain</a> is <span class="math inline">\(\mathbb{N}\)</span>. Its graph (<a href="#/def-graph" class="quarto-xref">Definition&nbsp;18</a>) is the set of six pairs</p>
 <p><span class="math display">\[
 {\mathopen{}\left\{(\text{if}, 2), (\text{let}, 3), (\text{cond}, 4), (\text{list}, 4), (\text{cons}, 4), (\text{define}, 6)\right\}\mathclose{}},
 \]</span></p>
@@ -1224,8 +1224,9 @@ x - z
 <ul>
 <li>The function <span class="math inline">\(\operatorname{dup}\)</span> of <a href="#/exr-dup-odd" class="quarto-xref">Exercise&nbsp;9</a> is injective. Suppose <span class="math inline">\(\operatorname{dup}(s) = \operatorname{dup}(t)\)</span>, so <span class="math inline">\(s s = t t\)</span>. The two sides have the same length, so <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> have the same length <span class="math inline">\(n\)</span>, and the first <span class="math inline">\(n\)</span> symbols of each side are <span class="math inline">\(s\)</span> on the left and <span class="math inline">\(t\)</span> on the right. So <span class="math inline">\(s = t\)</span>.</li>
 <li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;23</a> is not injective, since <span class="math inline">\(\operatorname{len}_K(\text{cond}) = \operatorname{len}_K(\text{list}) = 4\)</span> but <span class="math inline">\(\text{cond} \ne \text{list}\)</span>.</li>
-<li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\cup {\mathopen{}\left\{0\right\}\mathclose{}}\)</span> that gives the length of a string, its number of symbols, as for the length of a list (<a href="../chapters/recursion.html#def-list-length">Definition: Length of a list</a>), is not injective, since <span class="math inline">\(\operatorname{len}(01) = \operatorname{len}(10) = 2\)</span>.</li>
+<li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\)</span> that gives the length of a <a href="../chapters/recursion.html#def-string">string</a>, its number of symbols, as for the length of a list (<a href="../chapters/recursion.html#def-list-length">Definition: Length of a list</a>), is not injective, since <span class="math inline">\(\operatorname{len}(01) = \operatorname{len}(10) = 2\)</span>.</li>
 </ul>
+<!-- no-figure: short yes-or-no cases; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -1239,10 +1240,11 @@ x - z
 <div id="exm-surjective-or-not" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (Surjective or not)</strong></span> A function is surjective (<a href="#/def-surjective" class="quarto-xref">Definition&nbsp;22</a>) exactly when its image (<a href="#/def-image" class="quarto-xref">Definition&nbsp;19</a>) is its whole codomain (<a href="#/def-codomain" class="quarto-xref">Definition&nbsp;17</a>).</p>
 <ul>
-<li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\cup {\mathopen{}\left\{0\right\}\mathclose{}}\)</span> of <a href="#/exm-injective-or-not" class="quarto-xref">Example&nbsp;27</a> is surjective: for each <span class="math inline">\(n \ge 0\)</span>, the string of <span class="math inline">\(n\)</span> zeros has length <span class="math inline">\(n\)</span>.</li>
+<li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\)</span> of <a href="#/exm-injective-or-not" class="quarto-xref">Example&nbsp;27</a> is surjective: for each <span class="math inline">\(n \ge 0\)</span>, the string of <span class="math inline">\(n\)</span> zeros has length <span class="math inline">\(n\)</span>.</li>
 <li>The function <span class="math inline">\(\operatorname{dup}\)</span> of <a href="#/exr-dup-odd" class="quarto-xref">Exercise&nbsp;9</a> is not surjective, since <span class="math inline">\(010\)</span> is not in its image (<a href="#/sol-dup-odd" class="quarto-xref">Solution&nbsp;9</a>).</li>
 <li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;23</a> is not surjective, since no word of <span class="math inline">\(K\)</span> has length 5.</li>
 </ul>
+<!-- no-figure: short yes-or-no cases; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">

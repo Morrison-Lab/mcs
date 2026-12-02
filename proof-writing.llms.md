@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:00:49 (PST)
+Last modified: 2026-12-01 16:03:22 (PST)
 
 This page collects general advice on how to write [proofs](#def-proof) and [derivations](#def-derivation). The goal of a proof is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle on this page serves that goal. The symbols for [logical entailment](#def-logical-entailment) are listed under [Definitions for proofs](#sec-proof-definitions) below.
 
@@ -1026,7 +1026,7 @@ The following example uses [summation notation](https://morrison-lab.github.io/m
 
 > **NOTE:**
 >
-> **Example 48 (Sum of the first** $n$ natural numbers) For every $n \in \mathbb{N}$,
+> **Example 48 (Sum of the first** $n$ positive integers) For every [positive integer](number-systems.llms.md#def-positive-integer) $n$,
 >
 > $$\sum_{i=1}^ni = \frac{n(n+1)}{2}.$$
 >
@@ -1095,7 +1095,7 @@ The following example uses [summation notation](https://morrison-lab.github.io/m
 > && \text{(commutative law)}
 > \end{aligned}$$
 >
-> which is $P(n)$. By [Definition 42](#def-proof-by-induction), the equation holds for every $n \in \mathbb{N}$.
+> which is $P(n)$. By [Definition 42](#def-proof-by-induction), the equation holds for every positive integer $n$.
 
 # 9 Formal logic
 

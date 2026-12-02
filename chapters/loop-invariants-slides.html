@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 18:00:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-01 16:03:22 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -601,21 +601,21 @@ n &lt; (r + 1)^2,
 <section class="slide level2">
 
 <div id="exr-halving-stops" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a natural number (<a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers (our convention)</a>) <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>procedure halvings(n)    // n is a natural number</span>
+<p><span class="theorem-title"><strong>Exercise 3 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>procedure halvings(n)    // n is a positive integer</span>
 <span id="cb3-2"><a aria-label="2"></a>    k := n</span>
 <span id="cb3-3"><a aria-label="3"></a>    c := 0</span>
 <span id="cb3-4"><a aria-label="4"></a>    while k &gt;= 2</span>
 <span id="cb3-5"><a aria-label="5"></a>        k := floor(k / 2)</span>
 <span id="cb3-6"><a aria-label="6"></a>        c := c + 1</span>
 <span id="cb3-7"><a aria-label="7"></a>    return c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here <code>floor(x)</code> is the floor <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> (<a href="#/def-floor" class="quarto-xref">Definition&nbsp;1</a>) of <span class="math inline">\(x\)</span>. Explain why the loop stops for every natural number <span class="math inline">\(n\)</span>.</p>
+<p>Here <code>floor(x)</code> is the floor <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> (<a href="#/def-floor" class="quarto-xref">Definition&nbsp;1</a>) of <span class="math inline">\(x\)</span>. Explain why the loop stops for every positive integer <span class="math inline">\(n\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-halving-stops" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>First, <code>k</code> is a natural number at every test of the guard. At the first test <span class="math inline">\(k = n\)</span>, a natural number. If <span class="math inline">\(k\)</span> is a natural number and the guard <span class="math inline">\(k \ge 2\)</span> is true, then <span class="math inline">\(k / 2 \ge 1\)</span>, so the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is an integer that is at least 1. So, by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, “<code>k</code> is a natural number” is a loop invariant.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>First, <code>k</code> is a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> at every test of the guard. At the first test <span class="math inline">\(k = n\)</span>, a positive integer. If <span class="math inline">\(k\)</span> is a positive integer and the guard <span class="math inline">\(k \ge 2\)</span> is true, then <span class="math inline">\(k / 2 \ge 1\)</span>, so the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is an integer that is at least 1. So, by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, “<code>k</code> is a positive integer” is a <a href="#/def-loop-invariant">loop invariant</a>.</p>
 <p>Second, each pass through the body makes <code>k</code> smaller: the new value is <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{} \le k / 2 &lt; k\)</span>, since <span class="math inline">\(k &gt; 0\)</span>. Both values are integers, so <code>k</code> decreases by at least 1.</p>
 <p>So, if the body runs at least <span class="math inline">\(j\)</span> times, then at the test after the first <span class="math inline">\(j\)</span> passes, <span class="math inline">\(1 \le k \le n - j\)</span>, and so <span class="math inline">\(j \le n - 1\)</span>. The body runs at most <span class="math inline">\(n - 1\)</span> times, and the loop stops.</p>
 </div>
