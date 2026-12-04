@@ -1,0 +1,30 @@
+::: {#exm-log-linear-limit}
+#### Comparing $\ln n$ with $n$ by a limit
+
+<!-- no-figure: a symbolic limit; the derivatives are the display -->
+
+To find the limit in @thm-limit-test,
+we can replace $n$ with a real variable $x$
+and use @thm-lhopital.
+Let $f(n) = \ln n$ and $g(n) = n$,
+with $F(x) = \ln x$ and $G(x) = x$ for $x \ge 1$.
+Both $F(x)$ and $G(x)$ tend to $\infty$ as $x \to \infty$.
+Their derivatives give
+
+$$
+\ba
+\frac{F'(x)}{G'(x)}
+&= \frac{1 / x}{1}
+&& \text{(the derivatives of } \ln x \text{ and } x \text{)}
+\\
+&= \frac{1}{x},
+&& \text{(dividing by } 1 \text{)}
+\ea
+$$ {#eq-log-linear-derivatives}
+
+which tends to $0$ as $x \to \infty$.
+By @thm-lhopital, $\ln n / n \to 0$.
+Then part 1 of @thm-limit-test gives $\ln n = O(n)$,
+and part 3 shows that $\ln n = \Omega(n)$ is false.
+
+:::
