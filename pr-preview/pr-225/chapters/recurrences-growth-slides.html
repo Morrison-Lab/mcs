@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 15:15:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 15:34:58 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -789,7 +789,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <section class="slide level2">
 
 <div id="def-witness" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Witnesses)</strong></span> A <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong>witnesses</strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Witnesses for <span class="math inline">\(f(n) = \Omega(g(n))\)</span> are defined in the same way, from <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;7</a>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 6 (Witnesses)</strong></span> A <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong>witnesses</strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -833,7 +833,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <div id="def-big-omega" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functional-programming.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Omega</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
 |f(n)| \ge c \, |g(n)|.
-\]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a>.</p>
+\]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. As for big-O, such <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> are a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;6</a>) for <span class="math inline">\(f(n) = \Omega(g(n))\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;5</a>.</p>
 </div>
 </section>
 <section class="slide level2">
