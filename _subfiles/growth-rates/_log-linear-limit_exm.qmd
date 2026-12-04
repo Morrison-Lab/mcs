@@ -1,0 +1,34 @@
+::: {#exm-log-linear-limit}
+#### Comparing $\ln n$ with $n$ by a limit
+
+<!-- no-figure: a symbolic limit; the derivatives are the display -->
+
+To find the limit in @thm-limit-test, it can help to replace $n$ with a real variable $x$.
+If $F$ and $G$ are functions of a real variable with $F(n) = \abs{f(n)}$ and $G(n) = \abs{g(n)}$ at every positive integer $n$,
+and $F(x) / G(x) \to L$ as $x \to \infty$,
+then $\abs{f(n)} / \abs{g(n)} \to L$ too.
+**L'Hôpital's rule** [@wikipedia_lhopitals_rule] finds many such limits:
+if $F(x) \to \infty$ and $G(x) \to \infty$ as $x \to \infty$,
+both are differentiable with $G'(x) \ne 0$ from some point on,
+and $F'(x) / G'(x) \to L$,
+then $F(x) / G(x) \to L$.
+
+Let $f(n) = \ln n$ and $g(n) = n$, with $F(x) = \ln x$ and $G(x) = x$ for $x \ge 1$.
+Both tend to $\infty$, and
+
+$$
+\ba
+\frac{F'(x)}{G'(x)}
+&= \frac{1 / x}{1}
+&& \text{(the derivatives of } \ln x \text{ and } x \text{)}
+\\
+&= \frac{1}{x},
+&& \text{(dividing by } 1 \text{)}
+\ea
+$$
+
+which tends to $0$ as $x \to \infty$.
+So $\ln n / n \to 0$.
+By parts 1 and 3 of @thm-limit-test, $\ln n = O(n)$, and $\ln n = \Omega(n)$ is false.
+
+:::
