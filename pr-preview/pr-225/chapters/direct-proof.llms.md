@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-04 14:55:25 (PST)
+Last modified: 2026-12-04 15:15:48 (PST)
 
 > **NOTE:**
 >

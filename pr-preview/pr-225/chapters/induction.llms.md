@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-04 14:55:25 (PST)
+Last modified: 2026-12-04 15:15:48 (PST)
 
 > **NOTE:**
 >
@@ -280,7 +280,7 @@ Last modified: 2026-12-04 14:55:25 (PST)
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers induction, including strong induction, in Chapter 10.
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers induction and strong induction in Chapter 4, beside sequences and recurrences.
-> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CS 202, cover induction and recursion together in Chapter 5.
+> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.
 
 # Definitions on this page
 

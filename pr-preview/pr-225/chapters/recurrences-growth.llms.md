@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-04 14:55:25 (PST)
+Last modified: 2026-12-04 15:15:48 (PST)
 
 > **NOTE:**
 >
@@ -686,7 +686,7 @@ Last modified: 2026-12-04 14:55:25 (PST)
 >
 > *Remark 9* (Further reading).
 >
-> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CS 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.
+> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers rates of growth and solving recurrence relations in Chapter 4.
 > - Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) finds the order of growth of recursive Scheme procedures.
 
