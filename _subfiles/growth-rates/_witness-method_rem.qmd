@@ -3,10 +3,11 @@
 
 To prove $f(n) = O(g(n))$ (@def-big-o),
 name a pair of witnesses (@def-witness) $c$ and $N$,
-then verify that $\abs{f(n)} \le c \abs{g(n)}$ for every integer $n \ge N$,
-as @exm-big-o does.
-A proof of $f(n) = \Omega(g(n))$ (@def-big-omega) works the same way with the inequality reversed,
-as @exm-big-omega does.
+then verify that $\abs{f(n)} \le c \abs{g(n)}$ for every integer $n \ge N$.
+@exm-big-o does this.
+A proof of $f(n) = \Omega(g(n))$ (@def-big-omega) works the same way,
+with the inequality reversed.
+@exm-big-omega does this.
 To disprove $f(n) = O(g(n))$, show that no pair of witnesses works:
 for every $c > 0$ and every $N$,
 find an integer $n \ge N$ with $\abs{f(n)} > c \abs{g(n)}$ (@rem-disprove-big-o).

@@ -3,18 +3,13 @@
 
 <!-- no-figure: a symbolic limit; the derivatives are the display -->
 
-To find the limit in @thm-limit-test, it can help to replace $n$ with a real variable $x$.
-If $F$ and $G$ are functions of a real variable with $F(n) = \abs{f(n)}$ and $G(n) = \abs{g(n)}$ at every positive integer $n$,
-and $F(x) / G(x) \to L$ as $x \to \infty$,
-then $\abs{f(n)} / \abs{g(n)} \to L$ too.
-**L'Hôpital's rule** [@wikipedia_lhopitals_rule] finds many such limits:
-if $F(x) \to \infty$ and $G(x) \to \infty$ as $x \to \infty$,
-both are differentiable with $G'(x) \ne 0$ from some point on,
-and $F'(x) / G'(x) \to L$,
-then $F(x) / G(x) \to L$.
-
-Let $f(n) = \ln n$ and $g(n) = n$, with $F(x) = \ln x$ and $G(x) = x$ for $x \ge 1$.
-Both tend to $\infty$, and
+To find the limit in @thm-limit-test,
+we can replace $n$ with a real variable $x$
+and use @thm-lhopital.
+Let $f(n) = \ln n$ and $g(n) = n$,
+with $F(x) = \ln x$ and $G(x) = x$ for $x \ge 1$.
+Both $F(x)$ and $G(x)$ tend to $\infty$ as $x \to \infty$.
+Their derivatives give
 
 $$
 \ba
@@ -28,7 +23,8 @@ $$
 $$ {#eq-log-linear-derivatives}
 
 which tends to $0$ as $x \to \infty$.
-So $\ln n / n \to 0$.
-By parts 1 and 3 of @thm-limit-test, $\ln n = O(n)$, and $\ln n = \Omega(n)$ is false.
+By @thm-lhopital, $\ln n / n \to 0$.
+Then part 1 of @thm-limit-test gives $\ln n = O(n)$,
+and part 3 shows that $\ln n = \Omega(n)$ is false.
 
 :::

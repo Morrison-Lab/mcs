@@ -1,11 +1,14 @@
 ::: {#rem-limit-test}
 #### Limits are a shortcut, not a replacement
 
-@thm-limit-test turns a limit into witnesses (@def-witness),
-so when the limit is easy to find, it saves choosing $c$ and $N$ by hand.
-It says nothing when the limit does not exist, and a bound can still hold then.
+@thm-limit-test turns a limit into witnesses (@def-witness).
+When the limit is easy to find,
+it saves choosing $c$ and $N$ by hand.
+It says nothing when the limit does not exist,
+and a bound can still hold then.
 For $f(n) = \paren{2 + (-1)^n} n$ and $g(n) = n$,
-the ratio $\abs{f(n)} / \abs{g(n)}$ alternates between $1$ and $3$, so it has no limit.
+the ratio $\abs{f(n)} / \abs{g(n)}$ alternates between $1$ and $3$,
+so it has no limit.
 Yet $c = 3$, $N = 1$ are witnesses for $f(n) = O(n)$,
 and $c = 1$, $N = 1$ are witnesses for $f(n) = \Omega(n)$,
 so $f(n) = \Theta(n)$ (@def-big-theta).
