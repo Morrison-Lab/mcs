@@ -269,7 +269,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-03 22:28:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 15:27:03 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -285,15 +285,23 @@
 <section class="slide level2">
 
 <div id="def-big-o" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./functions.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-O</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="./number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 1 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./functions.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-O</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="./number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
 |f(n)| \le c \, |g(n)|.
 \]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most a fixed multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. The “there exist” is an <a href="./proof-writing.html#def-existential-quantifier">existential quantifier</a>, and the “for every” is a <a href="./proof-writing.html#def-universal-quantifier">universal quantifier</a>.</p>
 </div>
 </section>
 <section class="slide level2">
 
+<div id="def-witness" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Witnesses)</strong></span> A <a href="chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong>witnesses</strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+
 <div id="exm-big-o" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The function <span class="math inline">\(3n + 5\)</span> is big-O of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = O(g(n))\)</span> by <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>, choose <span class="math inline">\(c = 4\)</span> and <span class="math inline">\(N = 5\)</span>. For every <a href="./number-systems.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 5\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 1 (The function <span class="math inline">\(3n + 5\)</span> is big-O of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
+<!-- no-figure: a chain of inequalities checks the witnesses; the display is the content -->
+<p>Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = O(g(n))\)</span> by <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>, choose the witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c = 4\)</span> and <span class="math inline">\(N = 5\)</span>. For every <a href="./number-systems.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 5\)</span>,</p>
 <p><span class="math display">\[
 \begin{aligned}
 |f(n)|
@@ -321,15 +329,17 @@
 <section class="slide level2">
 
 <div id="def-big-omega" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./functions.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Omega</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="./number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./functions.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Omega</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="./number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span class="math display">\[
 |f(n)| \ge c \, |g(n)|.
-\]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>.</p>
+\]</span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. As for big-O, such <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> are a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) for <span class="math inline">\(f(n) = \Omega(g(n))\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-big-omega" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The function <span class="math inline">\(3n + 5\)</span> is big-Omega of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = \Omega(g(n))\)</span> by <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;2</a>, choose <span class="math inline">\(c = 3\)</span> and <span class="math inline">\(N = 1\)</span>. For every <a href="./number-systems.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 1\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 2 (The function <span class="math inline">\(3n + 5\)</span> is big-Omega of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
+<!-- no-figure: a chain of inequalities checks the witnesses; the display is the content -->
+<p>Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = \Omega(g(n))\)</span> by <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>, choose the witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c = 3\)</span> and <span class="math inline">\(N = 1\)</span>. For every <a href="./number-systems.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 1\)</span>,</p>
 <p><span class="math display">\[
 \begin{aligned}
 |f(n)|
@@ -343,7 +353,7 @@
 &amp;&amp; \text{(} n = |n| \text{, since } n \ge 0 \text{)}
 \end{aligned}
 \]</span></p>
-<p>which is the <a href="./proof-writing.html#def-inequality">inequality</a> in <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;2</a> with <span class="math inline">\(c = 3\)</span>. Hence <span class="math inline">\(3n + 5 = \Omega(n)\)</span>.</p>
+<p>which is the <a href="./proof-writing.html#def-inequality">inequality</a> in <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a> with <span class="math inline">\(c = 3\)</span>. Hence <span class="math inline">\(3n + 5 = \Omega(n)\)</span>.</p>
 </div>
 </section></section>
 <section>
@@ -354,13 +364,79 @@
 <section class="slide level2">
 
 <div id="def-big-theta" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Big-Theta)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./functions.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Theta</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>, when both <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o">big-O</a>) and <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega">big-Omega</a>). In words, <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are within fixed multiples of each other, from some point on.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Big-Theta)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="./functions.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>big-Theta</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>, when both <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o">big-O</a>) and <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega">big-Omega</a>). In words, <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are within fixed multiples of each other, from some point on.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-big-theta" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The function <span class="math inline">\(3n + 5\)</span> is big-Theta of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. By <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(f(n) = O(n)\)</span>, and by <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(f(n) = \Omega(n)\)</span>. Therefore <span class="math inline">\(f(n) = \Theta(n)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;3</a>.</p>
+<p><span class="theorem-title"><strong>Example 3 (The function <span class="math inline">\(3n + 5\)</span> is big-Theta of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. By <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(f(n) = O(n)\)</span>, and by <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(f(n) = \Omega(n)\)</span>. Therefore <span class="math inline">\(f(n) = \Theta(n)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>.</p>
+</div>
+</section></section>
+<section>
+<section id="proving-and-checking-bounds" class="title-slide slide level1 center" data-number="4">
+<h1><span class="header-section-number">4</span> Proving and checking bounds</h1>
+
+</section>
+<section class="slide level2">
+
+<div id="rem-witness-method" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Proving a bound with witnesses). </span>To prove <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>), name a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>, then verify that <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for every integer <span class="math inline">\(n \ge N\)</span>. <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;1</a> does this. A proof of <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>) works the same way, with the inequality reversed. <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;2</a> does this. To disprove <span class="math inline">\(f(n) = O(g(n))\)</span>, show that no pair of witnesses works: for every <span class="math inline">\(c &gt; 0\)</span> and every <span class="math inline">\(N\)</span>, find an integer <span class="math inline">\(n \ge N\)</span> with <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} &gt; c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>. The <a href="./chapters/recurrences-growth.html">Recurrence Relations and Growth Rates</a> chapter, a separate page, works one such disproof and explains why it cannot fix <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> in advance (<a href="chapters/recurrences-growth.html#rem-disprove-big-o">Remark: How to disprove a big-O bound</a>).</p>
+</div>
+</section>
+<section class="slide level2 scrollable">
+
+<div id="thm-limit-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Limit test: a finite limit of <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> makes <span class="math inline">\(f(n) = O(g(n))\)</span>)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="chapters/functional-programming.html#def-function">functions</a> from the <a href="chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="chapters/sets.html#def-real-numbers">real numbers</a>, with <span class="math inline">\(g(n)\)</span> nonzero (<span class="math inline">\(g(n) \ne 0\)</span>) for every <span class="math inline">\(n\)</span> from some point on, and let <span class="math inline">\(r(n) = \mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for those <span class="math inline">\(n\)</span>. Write <span class="math inline">\(r(n) \to L\)</span> when <span class="math inline">\(L\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">limit</a> of <span class="math inline">\(r(n)\)</span> as <span class="math inline">\(n \to \infty\)</span>. If the ratio <span class="math inline">\(r(n)\)</span> has a finite limit, then <span class="math inline">\(f(n)\)</span> is big-O of <span class="math inline">\(g(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>):</p>
+<p><span id="eq-limit-test"><span class="math display">\[
+\mathopen{}\left(r(n) \to L \text{ for a real number } L\right)\mathclose{}
+\implies
+f(n) = O(g(n)).
+\tag{1}\]</span></span></p>
+<p>More precisely:</p>
+<ol type="1">
+<li>If <span class="math inline">\(r(n) \to L\)</span> for a real number <span class="math inline">\(L\)</span>, then <span class="math inline">\(f(n) = O(g(n))\)</span>, as in <a href="#/eq-limit-test" class="quarto-xref">Equation&nbsp;1</a>.</li>
+<li>If <span class="math inline">\(r(n) \to L\)</span> for a real number <span class="math inline">\(L &gt; 0\)</span>, then <span class="math inline">\(f(n) = \Theta(g(n))\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>).</li>
+<li>If <span class="math inline">\(r(n) \to 0\)</span>, then <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>) is false.</li>
+<li>If <span class="math inline">\(r(n) \to \infty\)</span>, meaning that for every real number <span class="math inline">\(M\)</span> there is an <span class="math inline">\(N\)</span> with <span class="math inline">\(r(n) &gt; M\)</span> for every <span class="math inline">\(n \ge N\)</span>, then <span class="math inline">\(f(n) = O(g(n))\)</span> is false.</li>
+</ol>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-limit-test" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Limits are a shortcut, not a replacement). </span><a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;1</a> turns a limit into witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>). When the limit is easy to find, it saves choosing <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> by hand. It says nothing when the limit does not exist, and a bound can still hold then. For <span class="math inline">\(f(n) = \mathopen{}\left(2 + (-1)^n\right)\mathclose{} n\)</span> and <span class="math inline">\(g(n) = n\)</span>, the ratio <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> alternates between <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>, so it has no limit. Yet <span class="math inline">\(c = 3\)</span>, <span class="math inline">\(N = 1\)</span> are witnesses for <span class="math inline">\(f(n) = O(n)\)</span>, and <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span> are witnesses for <span class="math inline">\(f(n) = \Omega(n)\)</span>, so <span class="math inline">\(f(n) = \Theta(n)\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>). In such cases, the witness method (<a href="#/rem-witness-method" class="quarto-xref">Remark&nbsp;1</a>) settles the bound.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="thm-lhopital" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (L’Hôpital’s rule: if <span class="math inline">\(F'(x) / G'(x) \to L\)</span>, then <span class="math inline">\(F(x) / G(x) \to L\)</span>)</strong></span> Let <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> be <a href="chapters/functional-programming.html#def-function">functions</a> of a real variable <span class="math inline">\(x\)</span> that tend to infinity (<span class="math inline">\(F(x) \to \infty\)</span> and <span class="math inline">\(G(x) \to \infty\)</span>) as <span class="math inline">\(x \to \infty\)</span>. Suppose both are <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable">differentiable</a> from some point on, with <span class="math inline">\(G'(x)\)</span> nonzero (<span class="math inline">\(G'(x) \ne 0\)</span>) there, and suppose <span class="math inline">\(F'(x) / G'(x) \to L\)</span> as <span class="math inline">\(x \to \infty\)</span> for a real number <span class="math inline">\(L\)</span>. Then the ratio <span class="math inline">\(F(x) / G(x)\)</span> has the same limit <span class="citation" data-cites="wikipedia_lhopitals_rule">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>:</p>
+<p><span id="eq-lhopital"><span class="math display">\[
+\frac{F'(x)}{G'(x)} \to L
+\implies
+\frac{F(x)}{G(x)} \to L.
+\tag{2}\]</span></span></p>
+<p>In particular, the values at the positive integers have that limit too: <span class="math inline">\(F(n) / G(n) \to L\)</span> as <span class="math inline">\(n \to \infty\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exm-log-linear-limit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Comparing <span class="math inline">\(\ln n\)</span> with <span class="math inline">\(n\)</span> by a limit)</strong></span> &nbsp;</p>
+<!-- no-figure: a symbolic limit; the derivatives are the display -->
+<p>To find the limit in <a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;1</a>, we can replace <span class="math inline">\(n\)</span> with a real variable <span class="math inline">\(x\)</span> and use <a href="#/thm-lhopital" class="quarto-xref">Theorem&nbsp;2</a>. Let <span class="math inline">\(f(n) = \ln n\)</span> and <span class="math inline">\(g(n) = n\)</span>, with <span class="math inline">\(F(x) = \ln x\)</span> and <span class="math inline">\(G(x) = x\)</span> for <span class="math inline">\(x \ge 1\)</span>. Both <span class="math inline">\(F(x)\)</span> and <span class="math inline">\(G(x)\)</span> tend to <span class="math inline">\(\infty\)</span> as <span class="math inline">\(x \to \infty\)</span>. Their derivatives give</p>
+<p><span id="eq-log-linear-derivatives"><span class="math display">\[
+\begin{aligned}
+\frac{F'(x)}{G'(x)}
+&amp;= \frac{1 / x}{1}
+&amp;&amp; \text{(the derivatives of } \ln x \text{ and } x \text{)}
+\\
+&amp;= \frac{1}{x},
+&amp;&amp; \text{(dividing by } 1 \text{)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>which tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(x \to \infty\)</span>. By <a href="#/thm-lhopital" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(\ln n / n \to 0\)</span>. Then part 1 of <a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;1</a> gives <span class="math inline">\(\ln n = O(n)\)</span>, and part 3 shows that <span class="math inline">\(\ln n = \Omega(n)\)</span> is false.</p>
 </div>
 </section></section>
 <section>
@@ -372,7 +448,10 @@
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-wikipedia_big_o_notation" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026. <em>Big <span>O</span> Notation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Big_O_notation">https://en.wikipedia.org/wiki/Big_O_notation</a>.
+Wikipedia contributors. 2026a. <em>Big <span>O</span> Notation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Big_O_notation">https://en.wikipedia.org/wiki/Big_O_notation</a>.
+</div>
+<div id="ref-wikipedia_lhopitals_rule" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026b. <em><span class="nocase">L’H<span class="nocase">ô</span>pital’s</span> Rule — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule">https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule</a>.
 </div>
 </div>
 

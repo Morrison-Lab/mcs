@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-03 22:28:09 (PST)
+Last modified: 2026-12-04 15:27:03 (PST)
 
 > **NOTE:**
 >
@@ -395,7 +395,7 @@ Last modified: 2026-12-03 22:28:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Witnesses)** A [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ for which the inequality in [Definition 5](#def-big-o) holds for every integer $n \ge N$ are a pair of **witnesses** for $f(n) = O(g(n))$. Witnesses for $f(n) = \Omega(g(n))$ are defined in the same way, from [Definition 7](#def-big-omega). Some books write $n_0$ for $N$.
+> **Definition 6 (Witnesses)** A [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ for which the inequality in [Definition 5](#def-big-o) holds for every integer $n \ge N$ are a pair of **witnesses** for $f(n) = O(g(n))$. Some books write $n_0$ for $N$.
 
 > **NOTE:**
 >
@@ -431,7 +431,7 @@ Last modified: 2026-12-03 22:28:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-Omega** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 5](#def-big-o).
+> **Definition 7 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functional-programming.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **big-Omega** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation)), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. As for big-O, such $c$ and $N$ are a pair of witnesses ([Definition 6](#def-witness)) for $f(n) = \Omega(g(n))$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 5](#def-big-o).
 
 > **NOTE:**
 >
