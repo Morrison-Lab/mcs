@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -382,6 +382,13 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > | $5$ |      F      |            F            |       T       |
 >
 > By [Definition 10](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
+
+> **NOTE:**
+>
+> *Remark 7* (Further reading).
+>
+> - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook on propositional and first-order logic, with truth tables and natural deduction.
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers logic in Chapter 2, as a tool for writing proofs.
 
 # Definitions on this page
 

@@ -6,7 +6,7 @@ State machines and their state diagrams, runs, deterministic finite automata and
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -643,6 +643,14 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > ```
 >
 > `"3.14"` and `"2026"` are numerals, and the others are not. The letter d in `"d.d"` is classified `'other`, not `'digit`, and so is the one character of `"\u00BD"`, the fraction one half, even though Racket’s `char-numeric?` counts it as numeric.
+
+> **NOTE:**
+>
+> *Remark 5* (Further reading).
+>
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html) covers state diagrams in Chapter 19.
+> - Jeff Erickson’s [*Models of Computation* notes](https://jeffe.cs.illinois.edu/teaching/algorithms/), for the University of Illinois course CS 374, cover strings, regular languages, and deterministic and nondeterministic finite automata in more depth.
+> - Alan Doerr and Kenneth Levasseur’s [*Applied Discrete Structures*](https://discretemath.org/) treats automata as algebraic structures in Chapter 14.
 
 # Definitions on this page
 

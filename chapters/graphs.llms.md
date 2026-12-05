@@ -6,7 +6,7 @@ Vertices and edges, degrees, walks and connectedness, Euler circuits, Hamiltonia
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -1070,6 +1070,14 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > (dfs office 'a)
 > ; '(a b c e d f)
 > ```
+
+> **NOTE:**
+>
+> *Remark 7* (Further reading). These free textbooks cover the same graphs with more examples and exercises:
+>
+> - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html), Chapter 2, covers graph theory, including Euler paths, coloring and matching.
+> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover graphs in Chapter 10.
+> - Alan Doerr and Kenneth Levasseur’s [*Applied Discrete Structures*](https://discretemath.org/) covers graphs in Chapter 9, with computations in SageMath.
 
 # Definitions on this page
 

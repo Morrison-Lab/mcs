@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -681,6 +681,14 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > - $f(n) \ge 1$ since $n \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the definition of the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)), so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ ([Definition 7](#def-big-omega)) with $c = \frac{1}{2}$, $N = 1$.
 >
 > So $f(n) = \Theta(\sqrt{n})$ ([Definition 8](#def-big-theta)). Since $\sqrt{n} \le n$ for $n \ge 1$, the body of `root` runs no more times than the body of a loop with $n$ passes: on $n = 10^6$, its body runs $1000$ times.
+
+> **NOTE:**
+>
+> *Remark 9* (Further reading).
+>
+> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.
+> - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers rates of growth and solving recurrence relations in Chapter 4.
+> - Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) finds the order of growth of recursive Scheme procedures.
 
 # Definitions on this page
 

@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 15:27:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 15:55:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1092,6 +1092,17 @@ f(n) + g(n) = O(h(n)).
 <li><span class="math inline">\(f(n) \ge 1\)</span> since <span class="math inline">\(n \ge 1\)</span>, and <span class="math inline">\(\sqrt{n} &lt; f(n) + 1 \le 2 f(n)\)</span> by the definition of the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), so <span class="math inline">\(f(n) &gt; \frac{1}{2} \sqrt{n}\)</span>, and <span class="math inline">\(f(n) = \Omega(\sqrt{n})\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;7</a>) with <span class="math inline">\(c = \frac{1}{2}\)</span>, <span class="math inline">\(N = 1\)</span>.</li>
 </ul>
 <p>So <span class="math inline">\(f(n) = \Theta(\sqrt{n})\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;8</a>). Since <span class="math inline">\(\sqrt{n} \le n\)</span> for <span class="math inline">\(n \ge 1\)</span>, the body of <code>root</code> runs no more times than the body of a loop with <span class="math inline">\(n\)</span> passes: on <span class="math inline">\(n = 10^6\)</span>, its body runs <span class="math inline">\(1000\)</span> times.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-recurrences-growth-further-reading" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Further reading). </span></p>
+<ul>
+<li>James Aspnes’s <a href="http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf"><em>Notes on Discrete Mathematics</em></a>, for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.</li>
+<li>Oscar Levin’s <a href="https://discrete.openmathbooks.org/dmoi4.html"><em>Discrete Mathematics: An Open Introduction</em></a> covers rates of growth and solving recurrence relations in Chapter 4.</li>
+<li>Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> finds the order of growth of recursive Scheme procedures.</li>
+</ul>
 </div>
 </section></section>
 <section>

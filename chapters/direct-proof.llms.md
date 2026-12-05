@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -279,6 +279,13 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > **NOTE:**
 >
 > *Remark 7* (Without loss of generality). [Solution 6](#sol-max-min) is a proof by cases ([Definition 12](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
+
+> **NOTE:**
+>
+> *Remark 8* (Further reading).
+>
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.
+> - Stanford’s [CS 103](https://web.stanford.edu/class/cs103/) posts short guides to writing proofs, among them a guide to proofs and a proofwriting checklist.
 
 # Definitions on this page
 

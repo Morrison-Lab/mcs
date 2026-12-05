@@ -6,7 +6,7 @@ Trees and forests, rooted trees, binary trees, preorder, inorder, postorder and 
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -1071,6 +1071,14 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > [![Seven points, a to f at the corners of a hexagon and g in the middle, joined by the nine roads of the town graph. Six edges are drawn thick: a to b, b to c, c to d, d to e, e to f, and e to g. The other three edges, f to a, g to a, and g to c, are drawn dashed.](../images/trees-hub-dfs.png)](../images/trees-hub-dfs.png "Figure 12: The depth-first search tree of the town graph from a, in thick lines.")
 >
 > Figure 12: The depth-first search tree of the town graph from $a$, in thick lines.
+
+> **NOTE:**
+>
+> *Remark 11* (Further reading).
+>
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html) covers trees in Chapter 13, after recursive definitions in Chapter 12.
+> - Alan Doerr and Kenneth Levasseur’s [*Applied Discrete Structures*](https://discretemath.org/) covers trees in Chapter 10.
+> - Section 2.3.4 of Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) builds Huffman encoding trees in Scheme, a language close to Racket.
 
 # Definitions on this page
 

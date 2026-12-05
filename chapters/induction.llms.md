@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-04 15:27:03 (PST)
+Last modified: 2026-12-04 15:55:37 (PST)
 
 > **NOTE:**
 >
@@ -273,6 +273,14 @@ Last modified: 2026-12-04 15:27:03 (PST)
 > - **Inductive step.** Suppose every group of $k$ horses is all one color, and take a group of $k + 1$ horses. Leaving out the first horse leaves $k$ horses, which are all one color, and leaving out the last horse leaves $k$ horses, which are all one color. The horses in the middle are in both groups, so the two colors are the same, and all $k + 1$ horses are one color.
 >
 > The inductive step fails for $k = 1$: a group of 2 horses splits into two groups of 1 horse with no horse in both, so nothing links the two colors. So $P(1)$ does not imply $P(2)$, and the chain of implications breaks at its first link. An inductive step has to work for *every* $k \ge n_0$, including the smallest.
+
+> **NOTE:**
+>
+> *Remark 4* (Further reading).
+>
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers induction, including strong induction, in Chapter 10.
+> - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers induction and strong induction in Chapter 4, beside sequences and recurrences.
+> - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.
 
 # Definitions on this page
 
