@@ -1,0 +1,39 @@
+::: {#exr-token-world}
+#### Tokens on a shelf
+
+Five tokens sit on a shelf, one in each of five numbered slots:
+
+| Token | Slot | Shape | Color |
+|---|---|---|---|
+| $a$ | 1 | circle | red |
+| $b$ | 2 | square | blue |
+| $c$ | 3 | triangle | red |
+| $d$ | 4 | circle | blue |
+| $e$ | 5 | square | red |
+
+::: {#fig-token-world}
+
+![](../images/token-world.png){fig-alt="A shelf with five tokens in a row, labeled a to e above and slot 1 to slot 5 below.
+Token a is a red circle, b a blue square, c a red triangle, d a blue circle and e a red square.
+The color of each token is also written under its slot number." width="70%"}
+
+The shelf of tokens.
+
+:::
+
+The variables range over these five tokens.
+$\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has.
+$\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is.
+$\text{Before}(x, y)$ says
+that $x$ sits in a lower-numbered slot than $y$.
+Consider these five sentences:
+
+- $S_1$: $\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$
+- $S_2$: $\exists x, (\text{Square}(x) \land \text{Red}(x))$
+- $S_3$: $\exists x, (\text{Triangle}(x) \land \text{Blue}(x))$
+- $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
+- $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
+
+Which of them are true on this shelf?
+
+:::
