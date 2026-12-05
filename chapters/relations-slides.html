@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 17:33:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 20:26:52 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -664,8 +664,19 @@ Figure&nbsp;3: The directed graph of the relation “shares a letter with” on 
 </section>
 <section class="slide level2">
 
+<div id="exm-transitive" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A transitive relation and one that is not)</strong></span> &nbsp;</p>
+<ul>
+<li><span class="math inline">\(\le\)</span> is <a href="#/def-transitive">transitive</a>: for example, <span class="math inline">\(1 \le 2\)</span> and <span class="math inline">\(2 \le 5\)</span>, and indeed <span class="math inline">\(1 \le 5\)</span>.</li>
+<li><span class="math inline">\(\ne\)</span> is not transitive: <span class="math inline">\(1 \ne 2\)</span> and <span class="math inline">\(2 \ne 1\)</span>, but <span class="math inline">\(1 \ne 1\)</span> is false.</li>
+</ul>
+<!-- no-figure: the example checks two relations on three numbers -->
+</div>
+</section>
+<section class="slide level2">
+
 <div id="exm-transitive-or-not" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Transitive or not)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Transitive or not)</strong></span> &nbsp;</p>
 <ul>
 <li>The relation <span class="math inline">\(B\)</span> of <a href="#/exm-beats" class="quarto-xref">Example&nbsp;4</a> is not transitive (<a href="#/def-transitive" class="quarto-xref">Definition&nbsp;9</a>), as <a href="#/sol-beats-transitive" class="quarto-xref">Solution&nbsp;3</a> found.</li>
 <li>The relation <span class="math inline">\(T\)</span> of <a href="#/exm-shares-letter" class="quarto-xref">Example&nbsp;8</a> is not transitive: <span class="math inline">\(\text{cat} \mathrel{T} \text{cow}\)</span> and <span class="math inline">\(\text{cow} \mathrel{T} \text{dog}\)</span>, but <span class="math inline">\((\text{cat}, \text{dog}) \notin T\)</span>.</li>
@@ -732,7 +743,7 @@ Figure&nbsp;3: The directed graph of the relation “shares a letter with” on 
 <section class="slide level2">
 
 <div id="exm-racket-properties" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Checking properties in Racket)</strong></span> The predicate <code>related?</code> turns the answer of <code>member</code> into <code>#t</code> or <code>#f</code>:</p>
+<p><span class="theorem-title"><strong>Example 14 (Checking properties in Racket)</strong></span> The predicate <code>related?</code> turns the answer of <code>member</code> into <code>#t</code> or <code>#f</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>related? R a b<span class="op">)</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span><span class="kw">member</span> <span class="op">(</span><span class="kw">list</span> a b<span class="op">)</span> R<span class="op">)</span> <span class="dv">#t</span> <span class="dv">#f</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -758,7 +769,7 @@ Figure&nbsp;3: The directed graph of the relation “shares a letter with” on 
 <li><code>symmetric?</code> checks, for each pair <span class="math inline">\((a, b)\)</span> in <code>R</code>, that <span class="math inline">\((b, a)\)</span> is in <code>R</code> too (<a href="#/def-symmetric-relation" class="quarto-xref">Definition&nbsp;7</a>).</li>
 <li><code>transitive?</code> checks, for every two pairs <span class="math inline">\((a, b)\)</span> and <span class="math inline">\((b', c)\)</span> of <code>R</code>, the conditional “if <span class="math inline">\(b = b'\)</span>, then <span class="math inline">\(a \mathrel{R} c\)</span>” (<a href="#/def-transitive" class="quarto-xref">Definition&nbsp;9</a>), written as an <code>or</code> by <a href="../chapters/equivalence-negation.html#cor-conditional-as-or">Corollary: A conditional without the arrow</a>.</li>
 </ul>
-<p>All three return <code>#f</code> for <code>beats</code>, as <a href="#/exm-reflexive-or-not" class="quarto-xref">Example&nbsp;9</a>, <a href="#/exm-symmetric-or-not" class="quarto-xref">Example&nbsp;10</a> and <a href="#/exm-transitive-or-not" class="quarto-xref">Example&nbsp;12</a> found:</p>
+<p>All three return <code>#f</code> for <code>beats</code>, as <a href="#/exm-reflexive-or-not" class="quarto-xref">Example&nbsp;9</a>, <a href="#/exm-symmetric-or-not" class="quarto-xref">Example&nbsp;10</a> and <a href="#/exm-transitive-or-not" class="quarto-xref">Example&nbsp;13</a> found:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span>reflexive? <span class="op">(</span><span class="kw">list</span> 'rock 'paper 'scissors<span class="op">)</span> beats<span class="op">)</span></span>
 <span id="cb5-2"><a aria-label="2"></a><span class="co">; #f</span></span>
@@ -803,7 +814,7 @@ R^{-1} \stackrel{\text{def}}{=}{\mathopen{}\left\{(b, a) : (a, b) \in R\right\}\
 <section class="slide level2">
 
 <div id="exm-inverse-relation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Reversing pairs)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 15 (Reversing pairs)</strong></span> &nbsp;</p>
 <ul>
 <li><p>The inverse (<a href="#/def-inverse-relation" class="quarto-xref">Definition&nbsp;10</a>) of the relation <span class="math inline">\(P\)</span> of <a href="#/exm-parent" class="quarto-xref">Example&nbsp;3</a> is the relation “is a child of”,</p>
 <p><span class="math display">\[
@@ -843,13 +854,13 @@ Q \circ R \stackrel{\text{def}}{=}{\mathopen{}\left\{(a, e) \in A \times E : a \
 <section class="slide level2">
 
 <div id="exm-relation-composition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Grandparents and siblings)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 16 (Grandparents and siblings)</strong></span> &nbsp;</p>
 <ul>
 <li><p>The grandparent relation of <a href="#/exr-grandparent" class="quarto-xref">Exercise&nbsp;5</a> is the composition (<a href="#/def-relation-composition" class="quarto-xref">Definition&nbsp;11</a>) of the relation <span class="math inline">\(P\)</span> of <a href="#/exm-parent" class="quarto-xref">Example&nbsp;3</a> with itself:</p>
 <p><span class="math display">\[
 P \circ P = {\mathopen{}\left\{(\text{Ada}, \text{Dev}), (\text{Ada}, \text{Eva})\right\}\mathclose{}}.
 \]</span></p></li>
-<li><p>In <span class="math inline">\(P \circ P^{-1}\)</span>, a person <span class="math inline">\(a\)</span> is related to <span class="math inline">\(c\)</span> when some <span class="math inline">\(b\)</span> has <span class="math inline">\(a \mathrel{P^{-1}} b\)</span> and <span class="math inline">\(b \mathrel{P} c\)</span>, that is, when <span class="math inline">\(b\)</span> is a parent of <span class="math inline">\(a\)</span> and of <span class="math inline">\(c\)</span> (<a href="#/exm-inverse-relation" class="quarto-xref">Example&nbsp;14</a>). So <span class="math inline">\(P \circ P^{-1}\)</span> is the relation “has a parent in common with”:</p>
+<li><p>In <span class="math inline">\(P \circ P^{-1}\)</span>, a person <span class="math inline">\(a\)</span> is related to <span class="math inline">\(c\)</span> when some <span class="math inline">\(b\)</span> has <span class="math inline">\(a \mathrel{P^{-1}} b\)</span> and <span class="math inline">\(b \mathrel{P} c\)</span>, that is, when <span class="math inline">\(b\)</span> is a parent of <span class="math inline">\(a\)</span> and of <span class="math inline">\(c\)</span> (<a href="#/exm-inverse-relation" class="quarto-xref">Example&nbsp;15</a>). So <span class="math inline">\(P \circ P^{-1}\)</span> is the relation “has a parent in common with”:</p>
 <p><span class="math display">\[
 \begin{aligned}
 P \circ P^{-1}
@@ -874,16 +885,16 @@ P \circ P^{-1}
 <section class="slide level2">
 
 <div id="exm-relation-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Powers of “beats”)</strong></span> For the relation <span class="math inline">\(B\)</span> of <a href="#/exm-beats" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(B^2 = B \circ B\)</span> (<a href="#/def-relation-power" class="quarto-xref">Definition&nbsp;12</a>) relates <span class="math inline">\(a\)</span> to <span class="math inline">\(c\)</span> when <span class="math inline">\(a\)</span> beats something that beats <span class="math inline">\(c\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 17 (Powers of “beats”)</strong></span> For the relation <span class="math inline">\(B\)</span> of <a href="#/exm-beats" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(B^2 = B \circ B\)</span> (<a href="#/def-relation-power" class="quarto-xref">Definition&nbsp;12</a>) relates <span class="math inline">\(a\)</span> to <span class="math inline">\(c\)</span> when <span class="math inline">\(a\)</span> beats something that beats <span class="math inline">\(c\)</span>:</p>
 <p><span class="math display">\[
 B^2 = {\mathopen{}\left\{(\text{rock}, \text{paper}), (\text{scissors}, \text{rock}), (\text{paper}, \text{scissors})\right\}\mathclose{}},
 \]</span></p>
-<p>which is the inverse <span class="math inline">\(B^{-1}\)</span> of <a href="#/exm-inverse-relation" class="quarto-xref">Example&nbsp;14</a>. Then <span class="math inline">\(B^3 = B^2 \circ B\)</span> relates each element to itself:</p>
+<p>which is the inverse <span class="math inline">\(B^{-1}\)</span> of <a href="#/exm-inverse-relation" class="quarto-xref">Example&nbsp;15</a>. Then <span class="math inline">\(B^3 = B^2 \circ B\)</span> relates each element to itself:</p>
 <p><span class="math display">\[
 B^3 = {\mathopen{}\left\{(\text{rock}, \text{rock}), (\text{paper}, \text{paper}), (\text{scissors}, \text{scissors})\right\}\mathclose{}},
 \]</span></p>
 <p>as following three arrows of <a href="#/fig-beats" class="quarto-xref">Figure&nbsp;2</a> leads back to the start. So <span class="math inline">\(B^4 = B^3 \circ B = B\)</span>, and the powers of <span class="math inline">\(B\)</span> repeat after every three steps.</p>
-<p>For the relation <span class="math inline">\(P\)</span> of <a href="#/exm-parent" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(P^2\)</span> is the grandparent relation of <a href="#/exm-relation-composition" class="quarto-xref">Example&nbsp;15</a>, and <span class="math inline">\(P^3 = \emptyset\)</span>, since no one in <span class="math inline">\(F\)</span> has a great-grandchild in <span class="math inline">\(F\)</span>.</p>
+<p>For the relation <span class="math inline">\(P\)</span> of <a href="#/exm-parent" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(P^2\)</span> is the grandparent relation of <a href="#/exm-relation-composition" class="quarto-xref">Example&nbsp;16</a>, and <span class="math inline">\(P^3 = \emptyset\)</span>, since no one in <span class="math inline">\(F\)</span> has a great-grandchild in <span class="math inline">\(F\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -895,9 +906,9 @@ B^3 = {\mathopen{}\left\{(\text{rock}, \text{rock}), (\text{paper}, \text{paper}
 <section class="slide level2">
 
 <div id="exm-transitive-composition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Checking transitivity with a square)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 18 (Checking transitivity with a square)</strong></span> &nbsp;</p>
 <ul>
-<li>For the relation <span class="math inline">\(B\)</span> of <a href="#/exm-beats" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(B^2 = B^{-1}\)</span> by <a href="#/exm-relation-power" class="quarto-xref">Example&nbsp;16</a>, and <span class="math inline">\(B^2\)</span> has no pair in common with <span class="math inline">\(B\)</span>. So <span class="math inline">\(B^2 \not\subseteq B\)</span>, and <span class="math inline">\(B\)</span> is not transitive, by <a href="#/thm-transitive-composition" class="quarto-xref">Theorem&nbsp;2</a>, as <a href="#/sol-beats-transitive" class="quarto-xref">Solution&nbsp;3</a> found.</li>
+<li>For the relation <span class="math inline">\(B\)</span> of <a href="#/exm-beats" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(B^2 = B^{-1}\)</span> by <a href="#/exm-relation-power" class="quarto-xref">Example&nbsp;17</a>, and <span class="math inline">\(B^2\)</span> has no pair in common with <span class="math inline">\(B\)</span>. So <span class="math inline">\(B^2 \not\subseteq B\)</span>, and <span class="math inline">\(B\)</span> is not transitive, by <a href="#/thm-transitive-composition" class="quarto-xref">Theorem&nbsp;2</a>, as <a href="#/sol-beats-transitive" class="quarto-xref">Solution&nbsp;3</a> found.</li>
 <li>For the relation <span class="math inline">\(T\)</span> of <a href="#/exm-shares-letter" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\(T^2\)</span> holds <span class="math inline">\((\text{cat}, \text{dog})\)</span>, since <span class="math inline">\(\text{cat} \mathrel{T} \text{cow}\)</span> and <span class="math inline">\(\text{cow} \mathrel{T} \text{dog}\)</span>. That pair is not in <span class="math inline">\(T\)</span>, so <span class="math inline">\(T\)</span> is not transitive.</li>
 </ul>
 </div>
@@ -928,11 +939,11 @@ B^3 = {\mathopen{}\left\{(\text{rock}, \text{rock}), (\text{paper}, \text{paper}
 <section class="slide level2">
 
 <div id="exm-same-length" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Having the same length is an equivalence relation)</strong></span> The relation <span class="math inline">\(\sim\)</span> of <a href="#/exr-same-length" class="quarto-xref">Exercise&nbsp;6</a> is an equivalence relation (<a href="#/def-equivalence-relation" class="quarto-xref">Definition&nbsp;13</a>). Write <span class="math inline">\(\operatorname{len}(a)\)</span> for the length of the word <span class="math inline">\(a\)</span>, its number of letters, as for the length of a list (<a href="../chapters/recursion.html#def-list-length">Definition: Length of a list</a>), so that <span class="math inline">\(a \sim b\)</span> means <span class="math inline">\(\operatorname{len}(a) = \operatorname{len}(b)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 19 (Having the same length is an equivalence relation)</strong></span> The relation <span class="math inline">\(\sim\)</span> of <a href="#/exr-same-length" class="quarto-xref">Exercise&nbsp;6</a> is an equivalence relation (<a href="#/def-equivalence-relation" class="quarto-xref">Definition&nbsp;13</a>). Write <span class="math inline">\(\operatorname{len}(a)\)</span> for the length of the word <span class="math inline">\(a\)</span>, its number of letters, as for the length of a list (<a href="../chapters/recursion.html#def-list-length">Definition: Length of a list</a>), so that <span class="math inline">\(a \sim b\)</span> means <span class="math inline">\(\operatorname{len}(a) = \operatorname{len}(b)\)</span>.</p>
 <p><strong>Reflexive.</strong> For each word <span class="math inline">\(a\)</span>, <span class="math inline">\(\operatorname{len}(a) = \operatorname{len}(a)\)</span>, so <span class="math inline">\(a \sim a\)</span> (<a href="#/def-reflexive" class="quarto-xref">Definition&nbsp;6</a>).</p>
 <p><strong>Symmetric.</strong> If <span class="math inline">\(\operatorname{len}(a) = \operatorname{len}(b)\)</span>, then <span class="math inline">\(\operatorname{len}(b) = \operatorname{len}(a)\)</span>, so <span class="math inline">\(a \sim b\)</span> implies <span class="math inline">\(b \sim a\)</span> (<a href="#/def-symmetric-relation" class="quarto-xref">Definition&nbsp;7</a>).</p>
 <p><strong>Transitive.</strong> If <span class="math inline">\(\operatorname{len}(a) = \operatorname{len}(b)\)</span> and <span class="math inline">\(\operatorname{len}(b) = \operatorname{len}(c)\)</span>, then <span class="math inline">\(\operatorname{len}(a) = \operatorname{len}(c)\)</span> (<a href="https://morrison-lab.github.io/mds/algebra-basics.html#thm-equal-trans">Theorem: Equalities are transitive</a>), so <span class="math inline">\(a \sim b\)</span> and <span class="math inline">\(b \sim c\)</span> imply <span class="math inline">\(a \sim c\)</span> (<a href="#/def-transitive" class="quarto-xref">Definition&nbsp;9</a>).</p>
-<p>The relation <span class="math inline">\(T\)</span> of <a href="#/exm-shares-letter" class="quarto-xref">Example&nbsp;8</a> is not an equivalence relation, since it is not transitive (<a href="#/exm-transitive-or-not" class="quarto-xref">Example&nbsp;12</a>).</p>
+<p>The relation <span class="math inline">\(T\)</span> of <a href="#/exm-shares-letter" class="quarto-xref">Example&nbsp;8</a> is not an equivalence relation, since it is not transitive (<a href="#/exm-transitive-or-not" class="quarto-xref">Example&nbsp;13</a>).</p>
 </div>
 </section>
 <section class="slide level2">
@@ -944,7 +955,7 @@ B^3 = {\mathopen{}\left\{(\text{rock}, \text{rock}), (\text{paper}, \text{paper}
 <section class="slide level2">
 
 <div id="exm-integer-difference" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Real numbers that differ by an integer)</strong></span> On the real numbers <span class="math inline">\(\mathbb{R}\)</span>, let <span class="math inline">\(x \sim y\)</span> when <span class="math inline">\(x - y\)</span> is an integer (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>). For example, <span class="math inline">\(3.25 \sim 0.25\)</span>, since <span class="math inline">\(3.25 - 0.25 = 3\)</span>, but <span class="math inline">\(0.75 \not\sim 0.25\)</span>, since <span class="math inline">\(0.75 - 0.25 = 0.5\)</span>. The relation <span class="math inline">\(\sim\)</span> is an equivalence relation (<a href="#/def-equivalence-relation" class="quarto-xref">Definition&nbsp;13</a>).</p>
+<p><span class="theorem-title"><strong>Example 20 (Real numbers that differ by an integer)</strong></span> On the real numbers <span class="math inline">\(\mathbb{R}\)</span>, let <span class="math inline">\(x \sim y\)</span> when <span class="math inline">\(x - y\)</span> is an integer (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>). For example, <span class="math inline">\(3.25 \sim 0.25\)</span>, since <span class="math inline">\(3.25 - 0.25 = 3\)</span>, but <span class="math inline">\(0.75 \not\sim 0.25\)</span>, since <span class="math inline">\(0.75 - 0.25 = 0.5\)</span>. The relation <span class="math inline">\(\sim\)</span> is an equivalence relation (<a href="#/def-equivalence-relation" class="quarto-xref">Definition&nbsp;13</a>).</p>
 <p><strong>Reflexive.</strong> For every real number <span class="math inline">\(x\)</span>, <span class="math inline">\(x - x = 0\)</span>, which is an integer, so <span class="math inline">\(x \sim x\)</span>.</p>
 <p><strong>Symmetric.</strong> Suppose <span class="math inline">\(x \sim y\)</span>, so <span class="math inline">\(x - y = n\)</span> for some integer <span class="math inline">\(n\)</span>. Then <span class="math inline">\(y - x = -(x - y) = -n\)</span>, which is an integer, so <span class="math inline">\(y \sim x\)</span>.</p>
 <p><strong>Transitive.</strong> Suppose <span class="math inline">\(x \sim y\)</span> and <span class="math inline">\(y \sim z\)</span>, so <span class="math inline">\(x - y = m\)</span> and <span class="math inline">\(y - z = n\)</span> for some integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>. Then</p>
@@ -973,14 +984,14 @@ x - z
 <section class="slide level2">
 
 <div id="exm-equivalence-classes" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (Equivalence classes of two relations)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 21 (Equivalence classes of two relations)</strong></span> &nbsp;</p>
 <ul>
-<li><p>For the relation <span class="math inline">\(\sim\)</span> of <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;18</a>, the equivalence class (<a href="#/def-equivalence-class" class="quarto-xref">Definition&nbsp;14</a>) of cond is the set found in <a href="#/sol-same-length" class="quarto-xref">Solution&nbsp;6</a>,</p>
+<li><p>For the relation <span class="math inline">\(\sim\)</span> of <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;19</a>, the equivalence class (<a href="#/def-equivalence-class" class="quarto-xref">Definition&nbsp;14</a>) of cond is the set found in <a href="#/sol-same-length" class="quarto-xref">Solution&nbsp;6</a>,</p>
 <p><span class="math display">\[
 [\text{cond}] = {\mathopen{}\left\{\text{cond}, \text{list}, \text{cons}\right\}\mathclose{}},
 \]</span></p>
 <p>and <span class="math inline">\([\text{list}]\)</span> and <span class="math inline">\([\text{cons}]\)</span> are the same set. The other classes are <span class="math inline">\([\text{if}] = {\mathopen{}\left\{\text{if}\right\}\mathclose{}}\)</span>, <span class="math inline">\([\text{let}] = {\mathopen{}\left\{\text{let}\right\}\mathclose{}}\)</span> and <span class="math inline">\([\text{define}] = {\mathopen{}\left\{\text{define}\right\}\mathclose{}}\)</span>, so the relation has four different equivalence classes.</p></li>
-<li><p>For the relation <span class="math inline">\(\sim\)</span> of <a href="#/exm-integer-difference" class="quarto-xref">Example&nbsp;19</a>, the class of <span class="math inline">\(0.25\)</span> holds the real numbers <span class="math inline">\(y\)</span> with <span class="math inline">\(y - 0.25\)</span> an integer:</p>
+<li><p>For the relation <span class="math inline">\(\sim\)</span> of <a href="#/exm-integer-difference" class="quarto-xref">Example&nbsp;20</a>, the class of <span class="math inline">\(0.25\)</span> holds the real numbers <span class="math inline">\(y\)</span> with <span class="math inline">\(y - 0.25\)</span> an integer:</p>
 <p><span class="math display">\[
 [0.25] = {\mathopen{}\left\{0.25 + n : n \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{\ldots, -1.75, -0.75, 0.25, 1.25, 2.25, \ldots\right\}\mathclose{}}.
 \]</span></p>
@@ -1030,7 +1041,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-set-partition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (Partitions and collections that are not partitions)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 22 (Partitions and collections that are not partitions)</strong></span> &nbsp;</p>
 <ul>
 <li>The four groups of <a href="#/sol-first-letter" class="quarto-xref">Solution&nbsp;7</a> are a partition (<a href="#/def-set-partition" class="quarto-xref">Definition&nbsp;15</a>) of <span class="math inline">\(K\)</span>.</li>
 <li>The collection <span class="math inline">\({\mathopen{}\left\{{\mathopen{}\left\{\text{if}, \text{let}\right\}\mathclose{}}, {\mathopen{}\left\{\text{let}, \text{list}, \text{cond}, \text{cons}, \text{define}\right\}\mathclose{}}\right\}\mathclose{}}\)</span> is not a partition of <span class="math inline">\(K\)</span>, since let is in both of its sets.</li>
@@ -1054,7 +1065,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-first-letter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (Starting with the same letter)</strong></span> By <a href="#/thm-partition-equivalence" class="quarto-xref">Theorem&nbsp;6</a>, the partition of <span class="math inline">\(K\)</span> in <a href="#/sol-first-letter" class="quarto-xref">Solution&nbsp;7</a> gives the equivalence relation “starts with the same letter as”, whose equivalence classes are the four groups. For example, <span class="math inline">\([\text{let}] = {\mathopen{}\left\{\text{let}, \text{list}\right\}\mathclose{}}\)</span>. By <a href="#/thm-classes-partition" class="quarto-xref">Theorem&nbsp;5</a>, the relation “has the same length as” of <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;18</a> gives the partition of <span class="math inline">\(K\)</span> into its four classes from <a href="#/exm-equivalence-classes" class="quarto-xref">Example&nbsp;20</a>, which is a different partition of the same set.</p>
+<p><span class="theorem-title"><strong>Example 23 (Starting with the same letter)</strong></span> By <a href="#/thm-partition-equivalence" class="quarto-xref">Theorem&nbsp;6</a>, the partition of <span class="math inline">\(K\)</span> in <a href="#/sol-first-letter" class="quarto-xref">Solution&nbsp;7</a> gives the equivalence relation “starts with the same letter as”, whose equivalence classes are the four groups. For example, <span class="math inline">\([\text{let}] = {\mathopen{}\left\{\text{let}, \text{list}\right\}\mathclose{}}\)</span>. By <a href="#/thm-classes-partition" class="quarto-xref">Theorem&nbsp;5</a>, the relation “has the same length as” of <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;19</a> gives the partition of <span class="math inline">\(K\)</span> into its four classes from <a href="#/exm-equivalence-classes" class="quarto-xref">Example&nbsp;21</a>, which is a different partition of the same set.</p>
 </div>
 </section></section>
 <section>
@@ -1096,7 +1107,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-graph-length" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (The graph of a length function)</strong></span> Let <span class="math inline">\(\operatorname{len}_K : K \to \mathbb{N}\)</span> (<a href="../chapters/functional-programming.html#def-function">Definition: Function, map, mapping, transformation</a>, <a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers</a>) give the length of each word of the set <span class="math inline">\(K\)</span> of <a href="#/exr-same-length" class="quarto-xref">Exercise&nbsp;6</a>, so <span class="math inline">\(\operatorname{len}_K(a) = \operatorname{len}(a)\)</span>, as in <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;18</a>. Its <a href="#/def-domain">domain</a> is <span class="math inline">\(K\)</span> and its <a href="#/def-codomain">codomain</a> is <span class="math inline">\(\mathbb{N}\)</span>. Its graph (<a href="#/def-graph" class="quarto-xref">Definition&nbsp;18</a>) is the set of six pairs</p>
+<p><span class="theorem-title"><strong>Example 24 (The graph of a length function)</strong></span> Let <span class="math inline">\(\operatorname{len}_K : K \to \mathbb{N}\)</span> (<a href="../chapters/functional-programming.html#def-function">Definition: Function, map, mapping, transformation</a>, <a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers</a>) give the length of each word of the set <span class="math inline">\(K\)</span> of <a href="#/exr-same-length" class="quarto-xref">Exercise&nbsp;6</a>, so <span class="math inline">\(\operatorname{len}_K(a) = \operatorname{len}(a)\)</span>, as in <a href="#/exm-same-length" class="quarto-xref">Example&nbsp;19</a>. Its <a href="#/def-domain">domain</a> is <span class="math inline">\(K\)</span> and its <a href="#/def-codomain">codomain</a> is <span class="math inline">\(\mathbb{N}\)</span>. Its graph (<a href="#/def-graph" class="quarto-xref">Definition&nbsp;18</a>) is the set of six pairs</p>
 <p><span class="math display">\[
 {\mathopen{}\left\{(\text{if}, 2), (\text{let}, 3), (\text{cond}, 4), (\text{list}, 4), (\text{cons}, 4), (\text{define}, 6)\right\}\mathclose{}},
 \]</span></p>
@@ -1136,7 +1147,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-function-or-not" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Relations that are functions and relations that are not)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 25 (Relations that are functions and relations that are not)</strong></span> &nbsp;</p>
 <ul>
 <li>The relation <span class="math inline">\(B\)</span> of <a href="#/exm-beats" class="quarto-xref">Example&nbsp;4</a> relates each element of <span class="math inline">\(G\)</span> to exactly one element, as <a href="#/sol-beats-one" class="quarto-xref">Solution&nbsp;8</a> found. By <a href="#/thm-function-relation" class="quarto-xref">Theorem&nbsp;7</a>, it is the graph of a function <span class="math inline">\(b : G \to G\)</span>, with <span class="math inline">\(b(\text{rock}) = \text{scissors}\)</span>, <span class="math inline">\(b(\text{scissors}) = \text{paper}\)</span> and <span class="math inline">\(b(\text{paper}) = \text{rock}\)</span>.</li>
 <li>The relation <span class="math inline">\(H\)</span> of <a href="#/exm-word-letters" class="quarto-xref">Example&nbsp;1</a> is not the graph of a function from <span class="math inline">\(W\)</span> to <span class="math inline">\(L\)</span>, since cat is related to two letters, c and t.</li>
@@ -1147,7 +1158,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-racket-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Checking for one output per input in Racket)</strong></span> <code>(for/sum ([x L]) body)</code> evaluates <code>body</code> once for each element <code>x</code> of the list <code>L</code>, and returns the sum of the values. With a finite relation stored as a list of pairs, as in <a href="#/exr-racket-member" class="quarto-xref">Exercise&nbsp;4</a>, <code>count-outputs</code> uses it to count the pairs whose first entry is <code>a</code>, and <code>function?</code> uses <code>for/and</code> (<a href="#/exm-racket-properties" class="quarto-xref">Example&nbsp;13</a>) to check the condition of <a href="#/thm-function-relation" class="quarto-xref">Theorem&nbsp;7</a> for each element of the list <code>A</code>:</p>
+<p><span class="theorem-title"><strong>Example 26 (Checking for one output per input in Racket)</strong></span> <code>(for/sum ([x L]) body)</code> evaluates <code>body</code> once for each element <code>x</code> of the list <code>L</code>, and returns the sum of the values. With a finite relation stored as a list of pairs, as in <a href="#/exr-racket-member" class="quarto-xref">Exercise&nbsp;4</a>, <code>count-outputs</code> uses it to count the pairs whose first entry is <code>a</code>, and <code>function?</code> uses <code>for/and</code> (<a href="#/exm-racket-properties" class="quarto-xref">Example&nbsp;14</a>) to check the condition of <a href="#/thm-function-relation" class="quarto-xref">Theorem&nbsp;7</a> for each element of the list <code>A</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>count-outputs R a<span class="op">)</span></span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span>for/sum <span class="op">([</span>p R<span class="op">])</span></span>
@@ -1157,7 +1168,7 @@ x - z
 <span id="cb6-6"><a aria-label="6"></a>  <span class="op">(</span>for/and <span class="op">([</span>a A<span class="op">])</span></span>
 <span id="cb6-7"><a aria-label="7"></a>    <span class="op">(=</span> <span class="op">(</span>count-outputs R a<span class="op">)</span> <span class="dv">1</span><span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>(count-outputs beats a)</code> is 1 for each of the three elements, so <code>function?</code> returns <code>#t</code>, as <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;24</a> found:</p>
+<p><code>(count-outputs beats a)</code> is 1 for each of the three elements, so <code>function?</code> returns <code>#t</code>, as <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;25</a> found:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span>count-outputs beats 'rock<span class="op">)</span></span>
 <span id="cb7-2"><a aria-label="2"></a><span class="co">; 1</span></span>
@@ -1181,10 +1192,10 @@ x - z
 <section class="slide level2">
 
 <div id="exm-domain-image" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (The images of two functions)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 27 (The images of two functions)</strong></span> &nbsp;</p>
 <ul>
-<li>The function <span class="math inline">\(\operatorname{len}_K : K \to \mathbb{N}\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;23</a> has the image (<a href="#/def-image" class="quarto-xref">Definition&nbsp;19</a>) <span class="math inline">\(\operatorname{len}_K(K) = {\mathopen{}\left\{2, 3, 4, 6\right\}\mathclose{}}\)</span>, the lengths that occur. Most natural numbers, such as 1 and 5, are in its codomain (<a href="#/def-codomain" class="quarto-xref">Definition&nbsp;17</a>) <span class="math inline">\(\mathbb{N}\)</span> but not in its image.</li>
-<li>The function <span class="math inline">\(b : G \to G\)</span> of <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;24</a> has <a href="#/def-domain">domain</a> and codomain <span class="math inline">\(G\)</span>, and its image is all of <span class="math inline">\(G\)</span>, since each element of <span class="math inline">\(G\)</span> is beaten by some element.</li>
+<li>The function <span class="math inline">\(\operatorname{len}_K : K \to \mathbb{N}\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;24</a> has the image (<a href="#/def-image" class="quarto-xref">Definition&nbsp;19</a>) <span class="math inline">\(\operatorname{len}_K(K) = {\mathopen{}\left\{2, 3, 4, 6\right\}\mathclose{}}\)</span>, the lengths that occur. Most natural numbers, such as 1 and 5, are in its codomain (<a href="#/def-codomain" class="quarto-xref">Definition&nbsp;17</a>) <span class="math inline">\(\mathbb{N}\)</span> but not in its image.</li>
+<li>The function <span class="math inline">\(b : G \to G\)</span> of <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;25</a> has <a href="#/def-domain">domain</a> and codomain <span class="math inline">\(G\)</span>, and its image is all of <span class="math inline">\(G\)</span>, since each element of <span class="math inline">\(G\)</span> is beaten by some element.</li>
 </ul>
 </div>
 </section>
@@ -1220,10 +1231,10 @@ x - z
 <section class="slide level2">
 
 <div id="exm-injective-or-not" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Injective or not)</strong></span> By its contrapositive (<a href="../chapters/contrapositive-contradiction.html#def-contrapositive">Definition: Contrapositive</a>), a function is injective (<a href="#/def-injective" class="quarto-xref">Definition&nbsp;21</a>) exactly when different inputs always give different outputs.</p>
+<p><span class="theorem-title"><strong>Example 28 (Injective or not)</strong></span> By its contrapositive (<a href="../chapters/contrapositive-contradiction.html#def-contrapositive">Definition: Contrapositive</a>), a function is injective (<a href="#/def-injective" class="quarto-xref">Definition&nbsp;21</a>) exactly when different inputs always give different outputs.</p>
 <ul>
 <li>The function <span class="math inline">\(\operatorname{dup}\)</span> of <a href="#/exr-dup-odd" class="quarto-xref">Exercise&nbsp;9</a> is injective. Suppose <span class="math inline">\(\operatorname{dup}(s) = \operatorname{dup}(t)\)</span>, so <span class="math inline">\(s s = t t\)</span>. The two sides have the same length, so <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> have the same length <span class="math inline">\(n\)</span>, and the first <span class="math inline">\(n\)</span> symbols of each side are <span class="math inline">\(s\)</span> on the left and <span class="math inline">\(t\)</span> on the right. So <span class="math inline">\(s = t\)</span>.</li>
-<li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;23</a> is not injective, since <span class="math inline">\(\operatorname{len}_K(\text{cond}) = \operatorname{len}_K(\text{list}) = 4\)</span> but <span class="math inline">\(\text{cond} \ne \text{list}\)</span>.</li>
+<li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;24</a> is not injective, since <span class="math inline">\(\operatorname{len}_K(\text{cond}) = \operatorname{len}_K(\text{list}) = 4\)</span> but <span class="math inline">\(\text{cond} \ne \text{list}\)</span>.</li>
 <li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\)</span> that gives the length of a <a href="../chapters/recursion.html#def-string">string</a>, its number of symbols, as for the length of a list (<a href="../chapters/recursion.html#def-list-length">Definition: Length of a list</a>), is not injective, since <span class="math inline">\(\operatorname{len}(01) = \operatorname{len}(10) = 2\)</span>.</li>
 </ul>
 <!-- no-figure: short yes-or-no cases; nothing to plot -->
@@ -1238,11 +1249,11 @@ x - z
 <section class="slide level2">
 
 <div id="exm-surjective-or-not" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Surjective or not)</strong></span> A function is surjective (<a href="#/def-surjective" class="quarto-xref">Definition&nbsp;22</a>) exactly when its image (<a href="#/def-image" class="quarto-xref">Definition&nbsp;19</a>) is its whole codomain (<a href="#/def-codomain" class="quarto-xref">Definition&nbsp;17</a>).</p>
+<p><span class="theorem-title"><strong>Example 29 (Surjective or not)</strong></span> A function is surjective (<a href="#/def-surjective" class="quarto-xref">Definition&nbsp;22</a>) exactly when its image (<a href="#/def-image" class="quarto-xref">Definition&nbsp;19</a>) is its whole codomain (<a href="#/def-codomain" class="quarto-xref">Definition&nbsp;17</a>).</p>
 <ul>
-<li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\)</span> of <a href="#/exm-injective-or-not" class="quarto-xref">Example&nbsp;27</a> is surjective: for each <span class="math inline">\(n \ge 0\)</span>, the string of <span class="math inline">\(n\)</span> zeros has length <span class="math inline">\(n\)</span>.</li>
+<li>The function <span class="math inline">\(\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}\)</span> of <a href="#/exm-injective-or-not" class="quarto-xref">Example&nbsp;28</a> is surjective: for each <span class="math inline">\(n \ge 0\)</span>, the string of <span class="math inline">\(n\)</span> zeros has length <span class="math inline">\(n\)</span>.</li>
 <li>The function <span class="math inline">\(\operatorname{dup}\)</span> of <a href="#/exr-dup-odd" class="quarto-xref">Exercise&nbsp;9</a> is not surjective, since <span class="math inline">\(010\)</span> is not in its image (<a href="#/sol-dup-odd" class="quarto-xref">Solution&nbsp;9</a>).</li>
-<li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;23</a> is not surjective, since no word of <span class="math inline">\(K\)</span> has length 5.</li>
+<li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;24</a> is not surjective, since no word of <span class="math inline">\(K\)</span> has length 5.</li>
 </ul>
 <!-- no-figure: short yes-or-no cases; nothing to plot -->
 </div>
@@ -1256,11 +1267,11 @@ x - z
 <section class="slide level2">
 
 <div id="exm-bijective-or-not" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (Bijective or not)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 30 (Bijective or not)</strong></span> &nbsp;</p>
 <ul>
 <li>Let <span class="math inline">\(\operatorname{flip} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span> change every 0 of a string to 1 and every 1 to 0, so that <span class="math inline">\(\operatorname{flip}(0010) = 1101\)</span>. Flipping twice changes each symbol back, so <span class="math inline">\(\operatorname{flip}(\operatorname{flip}(s)) = s\)</span> for every <span class="math inline">\(s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span>. It follows that <span class="math inline">\(\operatorname{flip}\)</span> is bijective (<a href="#/def-bijective" class="quarto-xref">Definition&nbsp;23</a>). It is injective, since <span class="math inline">\(\operatorname{flip}(s) = \operatorname{flip}(t)\)</span> gives <span class="math inline">\(s = \operatorname{flip}(\operatorname{flip}(s)) = \operatorname{flip}(\operatorname{flip}(t)) = t\)</span>. It is surjective, since each <span class="math inline">\(s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span> is <span class="math inline">\(\operatorname{flip}(t)\)</span> for <span class="math inline">\(t = \operatorname{flip}(s)\)</span>.</li>
-<li>The function <span class="math inline">\(b : G \to G\)</span> of <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;24</a> is bijective: its three values are the three different elements of <span class="math inline">\(G\)</span>.</li>
-<li>The functions <span class="math inline">\(\operatorname{dup}\)</span>, <span class="math inline">\(\operatorname{len}\)</span> and <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-injective-or-not" class="quarto-xref">Example&nbsp;27</a> are not bijective, since each fails to be injective or fails to be surjective.</li>
+<li>The function <span class="math inline">\(b : G \to G\)</span> of <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;25</a> is bijective: its three values are the three different elements of <span class="math inline">\(G\)</span>.</li>
+<li>The functions <span class="math inline">\(\operatorname{dup}\)</span>, <span class="math inline">\(\operatorname{len}\)</span> and <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-injective-or-not" class="quarto-xref">Example&nbsp;28</a> are not bijective, since each fails to be injective or fails to be surjective.</li>
 </ul>
 </div>
 </section></section>
@@ -1272,7 +1283,7 @@ x - z
 <section class="slide level2">
 
 <div id="exr-flip-twice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Flipping twice)</strong></span> With <span class="math inline">\(\operatorname{flip}\)</span> as in <a href="#/exm-bijective-or-not" class="quarto-xref">Example&nbsp;29</a>, what is <span class="math inline">\(\operatorname{flip}(\operatorname{flip}(0110))\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Flipping twice)</strong></span> With <span class="math inline">\(\operatorname{flip}\)</span> as in <a href="#/exm-bijective-or-not" class="quarto-xref">Example&nbsp;30</a>, what is <span class="math inline">\(\operatorname{flip}(\operatorname{flip}(0110))\)</span>?</p>
 </div>
 </section>
 <section class="slide level2">
@@ -1290,10 +1301,10 @@ x - z
 <section class="slide level2">
 
 <div id="exm-identity-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (Identity functions)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 31 (Identity functions)</strong></span> &nbsp;</p>
 <ul>
 <li>Flipping twice is the identity function (<a href="#/def-identity-function" class="quarto-xref">Definition&nbsp;24</a>) on <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span>: <span class="math inline">\(\operatorname{flip}(\operatorname{flip}(s)) = s\)</span> for every <span class="math inline">\(s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span>, as <a href="#/sol-flip-twice" class="quarto-xref">Solution&nbsp;10</a> found for <span class="math inline">\(s = 0110\)</span>.</li>
-<li>The graph (<a href="#/def-graph" class="quarto-xref">Definition&nbsp;18</a>) of <span class="math inline">\(\operatorname{id}_G\)</span> is the relation <span class="math inline">\(B^3\)</span> of <a href="#/exm-relation-power" class="quarto-xref">Example&nbsp;16</a>, which relates each element of <span class="math inline">\(G\)</span> to itself.</li>
+<li>The graph (<a href="#/def-graph" class="quarto-xref">Definition&nbsp;18</a>) of <span class="math inline">\(\operatorname{id}_G\)</span> is the relation <span class="math inline">\(B^3\)</span> of <a href="#/exm-relation-power" class="quarto-xref">Example&nbsp;17</a>, which relates each element of <span class="math inline">\(G\)</span> to itself.</li>
 </ul>
 </div>
 </section>
@@ -1317,11 +1328,11 @@ x - z
 <section class="slide level2">
 
 <div id="exm-inverse-strings" class="theorem example">
-<p><span class="theorem-title"><strong>Example 31 (Inverse functions of strings and games)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 32 (Inverse functions of strings and games)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(\operatorname{flip}\)</span> is its own inverse function (<a href="#/def-inverse-function" class="quarto-xref">Definition&nbsp;25</a>), <span class="math inline">\(\operatorname{flip}^{-1} = \operatorname{flip}\)</span>, since <span class="math inline">\(\operatorname{flip}(\operatorname{flip}(s)) = s\)</span> for every <span class="math inline">\(s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span> (<a href="#/exm-identity-function" class="quarto-xref">Example&nbsp;30</a>).</li>
-<li>The function <span class="math inline">\(b : G \to G\)</span> of <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;24</a> has the inverse function “the element that beats <span class="math inline">\(a\)</span>”, with <span class="math inline">\(b^{-1}(\text{scissors}) = \text{rock}\)</span>, <span class="math inline">\(b^{-1}(\text{paper}) = \text{scissors}\)</span> and <span class="math inline">\(b^{-1}(\text{rock}) = \text{paper}\)</span>. Its graph is the inverse relation <span class="math inline">\(B^{-1}\)</span> of <a href="#/exm-inverse-relation" class="quarto-xref">Example&nbsp;14</a>.</li>
-<li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;23</a> has no inverse function, since an inverse <span class="math inline">\(g\)</span> would need <span class="math inline">\(g(4)\)</span> to be cond, list and cons at once.</li>
+<li><span class="math inline">\(\operatorname{flip}\)</span> is its own inverse function (<a href="#/def-inverse-function" class="quarto-xref">Definition&nbsp;25</a>), <span class="math inline">\(\operatorname{flip}^{-1} = \operatorname{flip}\)</span>, since <span class="math inline">\(\operatorname{flip}(\operatorname{flip}(s)) = s\)</span> for every <span class="math inline">\(s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span> (<a href="#/exm-identity-function" class="quarto-xref">Example&nbsp;31</a>).</li>
+<li>The function <span class="math inline">\(b : G \to G\)</span> of <a href="#/exm-function-or-not" class="quarto-xref">Example&nbsp;25</a> has the inverse function “the element that beats <span class="math inline">\(a\)</span>”, with <span class="math inline">\(b^{-1}(\text{scissors}) = \text{rock}\)</span>, <span class="math inline">\(b^{-1}(\text{paper}) = \text{scissors}\)</span> and <span class="math inline">\(b^{-1}(\text{rock}) = \text{paper}\)</span>. Its graph is the inverse relation <span class="math inline">\(B^{-1}\)</span> of <a href="#/exm-inverse-relation" class="quarto-xref">Example&nbsp;15</a>.</li>
+<li>The function <span class="math inline">\(\operatorname{len}_K\)</span> of <a href="#/exm-graph-length" class="quarto-xref">Example&nbsp;24</a> has no inverse function, since an inverse <span class="math inline">\(g\)</span> would need <span class="math inline">\(g(4)\)</span> to be cond, list and cons at once.</li>
 </ul>
 </div>
 </section>
@@ -1362,7 +1373,7 @@ x - z
 <section class="slide level2">
 
 <div id="exm-function-composition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 32 (Composing functions of strings and games)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 33 (Composing functions of strings and games)</strong></span> &nbsp;</p>
 <ul>
 <li><p>Let <span class="math inline">\(\operatorname{pad} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span> put a 0 at the end of a string, so <span class="math inline">\(\operatorname{pad}(s) = s 0\)</span>, the string <span class="math inline">\(s\)</span> followed by <span class="math inline">\(0\)</span>. The order of a composition (<a href="#/def-composition" class="quarto-xref">Definition&nbsp;26</a>) matters:</p>
 <p><span class="math display">\[
@@ -1373,7 +1384,7 @@ x - z
 \end{aligned}
 \]</span></p></li>
 <li><p><span class="math inline">\(\operatorname{len}(\operatorname{dup}(s)) = 2 \operatorname{len}(s)\)</span> for every <span class="math inline">\(s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*\)</span>, so <span class="math inline">\(\operatorname{len} \circ \operatorname{dup}\)</span> doubles the length of a string.</p></li>
-<li><p>The graph of <span class="math inline">\(b\)</span> is <span class="math inline">\(B\)</span>, so by <a href="#/thm-composition-graph" class="quarto-xref">Theorem&nbsp;9</a> the graph of <span class="math inline">\(b \circ b\)</span> is <span class="math inline">\(B \circ B = B^2\)</span>, which is <span class="math inline">\(B^{-1}\)</span> by <a href="#/exm-relation-power" class="quarto-xref">Example&nbsp;16</a>. By <a href="#/thm-inverse-bijective" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(B^{-1}\)</span> is also the graph of <span class="math inline">\(b^{-1}\)</span>, and by <a href="#/thm-function-relation" class="quarto-xref">Theorem&nbsp;7</a> only one function has that graph, so <span class="math inline">\(b \circ b = b^{-1}\)</span>, the inverse function of <a href="#/exm-inverse-strings" class="quarto-xref">Example&nbsp;31</a>: the element that <span class="math inline">\(a\)</span>’s victim beats is the element that beats <span class="math inline">\(a\)</span>.</p></li>
+<li><p>The graph of <span class="math inline">\(b\)</span> is <span class="math inline">\(B\)</span>, so by <a href="#/thm-composition-graph" class="quarto-xref">Theorem&nbsp;9</a> the graph of <span class="math inline">\(b \circ b\)</span> is <span class="math inline">\(B \circ B = B^2\)</span>, which is <span class="math inline">\(B^{-1}\)</span> by <a href="#/exm-relation-power" class="quarto-xref">Example&nbsp;17</a>. By <a href="#/thm-inverse-bijective" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(B^{-1}\)</span> is also the graph of <span class="math inline">\(b^{-1}\)</span>, and by <a href="#/thm-function-relation" class="quarto-xref">Theorem&nbsp;7</a> only one function has that graph, so <span class="math inline">\(b \circ b = b^{-1}\)</span>, the inverse function of <a href="#/exm-inverse-strings" class="quarto-xref">Example&nbsp;32</a>: the element that <span class="math inline">\(a\)</span>’s victim beats is the element that beats <span class="math inline">\(a\)</span>.</p></li>
 </ul>
 </div>
 </section></section>

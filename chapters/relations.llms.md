@@ -6,7 +6,7 @@ Relations between sets, their properties, equivalence relations, partitions and 
 
 Published
 
-Last modified: 2026-12-04 17:33:37 (PST)
+Last modified: 2026-12-04 20:26:52 (PST)
 
 > **NOTE:**
 >
@@ -233,7 +233,14 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Transitive or not)**  
+> **Example 12 (A transitive relation and one that is not)**  
+>
+> - $\le$ is [transitive](#def-transitive): for example, $1 \le 2$ and $2 \le 5$, and indeed $1 \le 5$.
+> - $\ne$ is not transitive: $1 \ne 2$ and $2 \ne 1$, but $1 \ne 1$ is false.
+
+> **NOTE:**
+>
+> **Example 13 (Transitive or not)**  
 >
 > - The relation $B$ of [Example 4](#exm-beats) is not transitive ([Definition 9](#def-transitive)), as [Solution 3](#sol-beats-transitive) found.
 > - The relation $T$ of [Example 8](#exm-shares-letter) is not transitive: $\text{cat} \mathrel{T} \text{cow}$ and $\text{cow} \mathrel{T} \text{dog}$, but $(\text{cat}, \text{dog}) \notin T$.
@@ -289,7 +296,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Checking properties in Racket)** The predicate `related?` turns the answer of `member` into `#t` or `#f`:
+> **Example 14 (Checking properties in Racket)** The predicate `related?` turns the answer of `member` into `#t` or `#f`:
 >
 > ``` racket
 > (define (related? R a b)
@@ -318,7 +325,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 > - `symmetric?` checks, for each pair $(a, b)$ in `R`, that $(b, a)$ is in `R` too ([Definition 7](#def-symmetric-relation)).
 > - `transitive?` checks, for every two pairs $(a, b)$ and $(b', c)$ of `R`, the conditional “if $b = b'$, then $a \mathrel{R} c$” ([Definition 9](#def-transitive)), written as an `or` by [Corollary: A conditional without the arrow](../chapters/equivalence-negation.llms.md#cor-conditional-as-or).
 >
-> All three return `#f` for `beats`, as [Example 9](#exm-reflexive-or-not), [Example 10](#exm-symmetric-or-not) and [Example 12](#exm-transitive-or-not) found:
+> All three return `#f` for `beats`, as [Example 9](#exm-reflexive-or-not), [Example 10](#exm-symmetric-or-not) and [Example 13](#exm-transitive-or-not) found:
 >
 > ``` racket
 > (reflexive? (list 'rock 'paper 'scissors) beats)
@@ -352,7 +359,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Reversing pairs)**  
+> **Example 15 (Reversing pairs)**  
 >
 > - The inverse ([Definition 10](#def-inverse-relation)) of the relation $P$ of [Example 3](#exm-parent) is the relation “is a child of”,
 >
@@ -394,13 +401,13 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Grandparents and siblings)**  
+> **Example 16 (Grandparents and siblings)**  
 >
 > - The grandparent relation of [Exercise 5](#exr-grandparent) is the composition ([Definition 11](#def-relation-composition)) of the relation $P$ of [Example 3](#exm-parent) with itself:
 >
 >   $$P \circ P = {\mathopen{}\left\{(\text{Ada}, \text{Dev}), (\text{Ada}, \text{Eva})\right\}\mathclose{}}.$$
 >
-> - In $P \circ P^{-1}$, a person $a$ is related to $c$ when some $b$ has $a \mathrel{P^{-1}} b$ and $b \mathrel{P} c$, that is, when $b$ is a parent of $a$ and of $c$ ([Example 14](#exm-inverse-relation)). So $P \circ P^{-1}$ is the relation “has a parent in common with”:
+> - In $P \circ P^{-1}$, a person $a$ is related to $c$ when some $b$ has $a \mathrel{P^{-1}} b$ and $b \mathrel{P} c$, that is, when $b$ is a parent of $a$ and of $c$ ([Example 15](#exm-inverse-relation)). So $P \circ P^{-1}$ is the relation “has a parent in common with”:
 >
 >   $$\begin{aligned}
 >   P \circ P^{-1}
@@ -419,17 +426,17 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Powers of “beats”)** For the relation $B$ of [Example 4](#exm-beats), $B^2 = B \circ B$ ([Definition 12](#def-relation-power)) relates $a$ to $c$ when $a$ beats something that beats $c$:
+> **Example 17 (Powers of “beats”)** For the relation $B$ of [Example 4](#exm-beats), $B^2 = B \circ B$ ([Definition 12](#def-relation-power)) relates $a$ to $c$ when $a$ beats something that beats $c$:
 >
 > $$B^2 = {\mathopen{}\left\{(\text{rock}, \text{paper}), (\text{scissors}, \text{rock}), (\text{paper}, \text{scissors})\right\}\mathclose{}},$$
 >
-> which is the inverse $B^{-1}$ of [Example 14](#exm-inverse-relation). Then $B^3 = B^2 \circ B$ relates each element to itself:
+> which is the inverse $B^{-1}$ of [Example 15](#exm-inverse-relation). Then $B^3 = B^2 \circ B$ relates each element to itself:
 >
 > $$B^3 = {\mathopen{}\left\{(\text{rock}, \text{rock}), (\text{paper}, \text{paper}), (\text{scissors}, \text{scissors})\right\}\mathclose{}},$$
 >
 > as following three arrows of [Figure 2](#fig-beats) leads back to the start. So $B^4 = B^3 \circ B = B$, and the powers of $B$ repeat after every three steps.
 >
-> For the relation $P$ of [Example 3](#exm-parent), $P^2$ is the grandparent relation of [Example 15](#exm-relation-composition), and $P^3 = \emptyset$, since no one in $F$ has a great-grandchild in $F$.
+> For the relation $P$ of [Example 3](#exm-parent), $P^2$ is the grandparent relation of [Example 16](#exm-relation-composition), and $P^3 = \emptyset$, since no one in $F$ has a great-grandchild in $F$.
 
 > **NOTE:**
 >
@@ -443,9 +450,9 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Checking transitivity with a square)**  
+> **Example 18 (Checking transitivity with a square)**  
 >
-> - For the relation $B$ of [Example 4](#exm-beats), $B^2 = B^{-1}$ by [Example 16](#exm-relation-power), and $B^2$ has no pair in common with $B$. So $B^2 \not\subseteq B$, and $B$ is not transitive, by [Theorem 2](#thm-transitive-composition), as [Solution 3](#sol-beats-transitive) found.
+> - For the relation $B$ of [Example 4](#exm-beats), $B^2 = B^{-1}$ by [Example 17](#exm-relation-power), and $B^2$ has no pair in common with $B$. So $B^2 \not\subseteq B$, and $B$ is not transitive, by [Theorem 2](#thm-transitive-composition), as [Solution 3](#sol-beats-transitive) found.
 > - For the relation $T$ of [Example 8](#exm-shares-letter), $T^2$ holds $(\text{cat}, \text{dog})$, since $\text{cat} \mathrel{T} \text{cow}$ and $\text{cow} \mathrel{T} \text{dog}$. That pair is not in $T$, so $T$ is not transitive.
 
 # 6 Equivalence relations
@@ -464,7 +471,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (Having the same length is an equivalence relation)** The relation $\sim$ of [Exercise 6](#exr-same-length) is an equivalence relation ([Definition 13](#def-equivalence-relation)). Write $\operatorname{len}(a)$ for the length of the word $a$, its number of letters, as for the length of a list ([Definition: Length of a list](../chapters/recursion.llms.md#def-list-length)), so that $a \sim b$ means $\operatorname{len}(a) = \operatorname{len}(b)$.
+> **Example 19 (Having the same length is an equivalence relation)** The relation $\sim$ of [Exercise 6](#exr-same-length) is an equivalence relation ([Definition 13](#def-equivalence-relation)). Write $\operatorname{len}(a)$ for the length of the word $a$, its number of letters, as for the length of a list ([Definition: Length of a list](../chapters/recursion.llms.md#def-list-length)), so that $a \sim b$ means $\operatorname{len}(a) = \operatorname{len}(b)$.
 >
 > **Reflexive.** For each word $a$, $\operatorname{len}(a) = \operatorname{len}(a)$, so $a \sim a$ ([Definition 6](#def-reflexive)).
 >
@@ -472,7 +479,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 >
 > **Transitive.** If $\operatorname{len}(a) = \operatorname{len}(b)$ and $\operatorname{len}(b) = \operatorname{len}(c)$, then $\operatorname{len}(a) = \operatorname{len}(c)$ ([Theorem: Equalities are transitive](https://morrison-lab.github.io/mds/algebra-basics.html#thm-equal-trans)), so $a \sim b$ and $b \sim c$ imply $a \sim c$ ([Definition 9](#def-transitive)).
 >
-> The relation $T$ of [Example 8](#exm-shares-letter) is not an equivalence relation, since it is not transitive ([Example 12](#exm-transitive-or-not)).
+> The relation $T$ of [Example 8](#exm-shares-letter) is not an equivalence relation, since it is not transitive ([Example 13](#exm-transitive-or-not)).
 
 > **NOTE:**
 >
@@ -480,7 +487,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The steps of [Example 18](#exm-same-length) work for any function in place of $\operatorname{len}$.
+> *Proof*. The steps of [Example 19](#exm-same-length) work for any function in place of $\operatorname{len}$.
 >
 > **Reflexive.** For each $a \in A$, $f(a) = f(a)$, so $a \sim a$.
 >
@@ -490,7 +497,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (Real numbers that differ by an integer)** On the real numbers $\mathbb{R}$, let $x \sim y$ when $x - y$ is an integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)). For example, $3.25 \sim 0.25$, since $3.25 - 0.25 = 3$, but $0.75 \not\sim 0.25$, since $0.75 - 0.25 = 0.5$. The relation $\sim$ is an equivalence relation ([Definition 13](#def-equivalence-relation)).
+> **Example 20 (Real numbers that differ by an integer)** On the real numbers $\mathbb{R}$, let $x \sim y$ when $x - y$ is an integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)). For example, $3.25 \sim 0.25$, since $3.25 - 0.25 = 3$, but $0.75 \not\sim 0.25$, since $0.75 - 0.25 = 0.5$. The relation $\sim$ is an equivalence relation ([Definition 13](#def-equivalence-relation)).
 >
 > **Reflexive.** For every real number $x$, $x - x = 0$, which is an integer, so $x \sim x$.
 >
@@ -517,15 +524,15 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Equivalence classes of two relations)**  
+> **Example 21 (Equivalence classes of two relations)**  
 >
-> - For the relation $\sim$ of [Example 18](#exm-same-length), the equivalence class ([Definition 14](#def-equivalence-class)) of cond is the set found in [Solution 6](#sol-same-length),
+> - For the relation $\sim$ of [Example 19](#exm-same-length), the equivalence class ([Definition 14](#def-equivalence-class)) of cond is the set found in [Solution 6](#sol-same-length),
 >
 >   $$[\text{cond}] = {\mathopen{}\left\{\text{cond}, \text{list}, \text{cons}\right\}\mathclose{}},$$
 >
 >   and $[\text{list}]$ and $[\text{cons}]$ are the same set. The other classes are $[\text{if}] = {\mathopen{}\left\{\text{if}\right\}\mathclose{}}$, $[\text{let}] = {\mathopen{}\left\{\text{let}\right\}\mathclose{}}$ and $[\text{define}] = {\mathopen{}\left\{\text{define}\right\}\mathclose{}}$, so the relation has four different equivalence classes.
 >
-> - For the relation $\sim$ of [Example 19](#exm-integer-difference), the class of $0.25$ holds the real numbers $y$ with $y - 0.25$ an integer:
+> - For the relation $\sim$ of [Example 20](#exm-integer-difference), the class of $0.25$ holds the real numbers $y$ with $y - 0.25$ an integer:
 >
 >   $$[0.25] = {\mathopen{}\left\{0.25 + n : n \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{\ldots, -1.75, -0.75, 0.25, 1.25, 2.25, \ldots\right\}\mathclose{}}.$$
 >
@@ -570,7 +577,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (Partitions and collections that are not partitions)**  
+> **Example 22 (Partitions and collections that are not partitions)**  
 >
 > - The four groups of [Solution 7](#sol-first-letter) are a partition ([Definition 15](#def-set-partition)) of $K$.
 > - The collection ${\mathopen{}\left\{{\mathopen{}\left\{\text{if}, \text{let}\right\}\mathclose{}}, {\mathopen{}\left\{\text{let}, \text{list}, \text{cond}, \text{cons}, \text{define}\right\}\mathclose{}}\right\}\mathclose{}}$ is not a partition of $K$, since let is in both of its sets.
@@ -609,7 +616,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (Starting with the same letter)** By [Theorem 6](#thm-partition-equivalence), the partition of $K$ in [Solution 7](#sol-first-letter) gives the equivalence relation “starts with the same letter as”, whose equivalence classes are the four groups. For example, $[\text{let}] = {\mathopen{}\left\{\text{let}, \text{list}\right\}\mathclose{}}$. By [Theorem 5](#thm-classes-partition), the relation “has the same length as” of [Example 18](#exm-same-length) gives the partition of $K$ into its four classes from [Example 20](#exm-equivalence-classes), which is a different partition of the same set.
+> **Example 23 (Starting with the same letter)** By [Theorem 6](#thm-partition-equivalence), the partition of $K$ in [Solution 7](#sol-first-letter) gives the equivalence relation “starts with the same letter as”, whose equivalence classes are the four groups. For example, $[\text{let}] = {\mathopen{}\left\{\text{let}, \text{list}\right\}\mathclose{}}$. By [Theorem 5](#thm-classes-partition), the relation “has the same length as” of [Example 19](#exm-same-length) gives the partition of $K$ into its four classes from [Example 21](#exm-equivalence-classes), which is a different partition of the same set.
 
 # 8 Functions as relations
 
@@ -637,7 +644,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (The graph of a length function)** Let $\operatorname{len}_K : K \to \mathbb{N}$ ([Definition: Function, map, mapping, transformation](../chapters/functional-programming.llms.md#def-function), [Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) give the length of each word of the set $K$ of [Exercise 6](#exr-same-length), so $\operatorname{len}_K(a) = \operatorname{len}(a)$, as in [Example 18](#exm-same-length). Its [domain](#def-domain) is $K$ and its [codomain](#def-codomain) is $\mathbb{N}$. Its graph ([Definition 18](#def-graph)) is the set of six pairs
+> **Example 24 (The graph of a length function)** Let $\operatorname{len}_K : K \to \mathbb{N}$ ([Definition: Function, map, mapping, transformation](../chapters/functional-programming.llms.md#def-function), [Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) give the length of each word of the set $K$ of [Exercise 6](#exr-same-length), so $\operatorname{len}_K(a) = \operatorname{len}(a)$, as in [Example 19](#exm-same-length). Its [domain](#def-domain) is $K$ and its [codomain](#def-codomain) is $\mathbb{N}$. Its graph ([Definition 18](#def-graph)) is the set of six pairs
 >
 > $${\mathopen{}\left\{(\text{if}, 2), (\text{let}, 3), (\text{cond}, 4), (\text{list}, 4), (\text{cons}, 4), (\text{define}, 6)\right\}\mathclose{}},$$
 >
@@ -678,7 +685,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 24 (Relations that are functions and relations that are not)**  
+> **Example 25 (Relations that are functions and relations that are not)**  
 >
 > - The relation $B$ of [Example 4](#exm-beats) relates each element of $G$ to exactly one element, as [Solution 8](#sol-beats-one) found. By [Theorem 7](#thm-function-relation), it is the graph of a function $b : G \to G$, with $b(\text{rock}) = \text{scissors}$, $b(\text{scissors}) = \text{paper}$ and $b(\text{paper}) = \text{rock}$.
 > - The relation $H$ of [Example 1](#exm-word-letters) is not the graph of a function from $W$ to $L$, since cat is related to two letters, c and t.
@@ -686,7 +693,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (Checking for one output per input in Racket)** `(for/sum ([x L]) body)` evaluates `body` once for each element `x` of the list `L`, and returns the sum of the values. With a finite relation stored as a list of pairs, as in [Exercise 4](#exr-racket-member), `count-outputs` uses it to count the pairs whose first entry is `a`, and `function?` uses `for/and` ([Example 13](#exm-racket-properties)) to check the condition of [Theorem 7](#thm-function-relation) for each element of the list `A`:
+> **Example 26 (Checking for one output per input in Racket)** `(for/sum ([x L]) body)` evaluates `body` once for each element `x` of the list `L`, and returns the sum of the values. With a finite relation stored as a list of pairs, as in [Exercise 4](#exr-racket-member), `count-outputs` uses it to count the pairs whose first entry is `a`, and `function?` uses `for/and` ([Example 14](#exm-racket-properties)) to check the condition of [Theorem 7](#thm-function-relation) for each element of the list `A`:
 >
 > ``` racket
 > (define (count-outputs R a)
@@ -698,7 +705,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 >     (= (count-outputs R a) 1)))
 > ```
 >
-> `(count-outputs beats a)` is 1 for each of the three elements, so `function?` returns `#t`, as [Example 24](#exm-function-or-not) found:
+> `(count-outputs beats a)` is 1 for each of the three elements, so `function?` returns `#t`, as [Example 25](#exm-function-or-not) found:
 >
 > ``` racket
 > (count-outputs beats 'rock)
@@ -721,10 +728,10 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 26 (The images of two functions)**  
+> **Example 27 (The images of two functions)**  
 >
-> - The function $\operatorname{len}_K : K \to \mathbb{N}$ of [Example 23](#exm-graph-length) has the image ([Definition 19](#def-image)) $\operatorname{len}_K(K) = {\mathopen{}\left\{2, 3, 4, 6\right\}\mathclose{}}$, the lengths that occur. Most natural numbers, such as 1 and 5, are in its codomain ([Definition 17](#def-codomain)) $\mathbb{N}$ but not in its image.
-> - The function $b : G \to G$ of [Example 24](#exm-function-or-not) has [domain](#def-domain) and codomain $G$, and its image is all of $G$, since each element of $G$ is beaten by some element.
+> - The function $\operatorname{len}_K : K \to \mathbb{N}$ of [Example 24](#exm-graph-length) has the image ([Definition 19](#def-image)) $\operatorname{len}_K(K) = {\mathopen{}\left\{2, 3, 4, 6\right\}\mathclose{}}$, the lengths that occur. Most natural numbers, such as 1 and 5, are in its codomain ([Definition 17](#def-codomain)) $\mathbb{N}$ but not in its image.
+> - The function $b : G \to G$ of [Example 25](#exm-function-or-not) has [domain](#def-domain) and codomain $G$, and its image is all of $G$, since each element of $G$ is beaten by some element.
 
 > **NOTE:**
 >
@@ -749,10 +756,10 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 27 (Injective or not)** By its contrapositive ([Definition: Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive)), a function is injective ([Definition 21](#def-injective)) exactly when different inputs always give different outputs.
+> **Example 28 (Injective or not)** By its contrapositive ([Definition: Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive)), a function is injective ([Definition 21](#def-injective)) exactly when different inputs always give different outputs.
 >
 > - The function $\operatorname{dup}$ of [Exercise 9](#exr-dup-odd) is injective. Suppose $\operatorname{dup}(s) = \operatorname{dup}(t)$, so $s s = t t$. The two sides have the same length, so $s$ and $t$ have the same length $n$, and the first $n$ symbols of each side are $s$ on the left and $t$ on the right. So $s = t$.
-> - The function $\operatorname{len}_K$ of [Example 23](#exm-graph-length) is not injective, since $\operatorname{len}_K(\text{cond}) = \operatorname{len}_K(\text{list}) = 4$ but $\text{cond} \ne \text{list}$.
+> - The function $\operatorname{len}_K$ of [Example 24](#exm-graph-length) is not injective, since $\operatorname{len}_K(\text{cond}) = \operatorname{len}_K(\text{list}) = 4$ but $\text{cond} \ne \text{list}$.
 > - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}$ that gives the length of a [string](../chapters/recursion.llms.md#def-string), its number of symbols, as for the length of a list ([Definition: Length of a list](../chapters/recursion.llms.md#def-list-length)), is not injective, since $\operatorname{len}(01) = \operatorname{len}(10) = 2$.
 
 > **NOTE:**
@@ -761,11 +768,11 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 28 (Surjective or not)** A function is surjective ([Definition 22](#def-surjective)) exactly when its image ([Definition 19](#def-image)) is its whole codomain ([Definition 17](#def-codomain)).
+> **Example 29 (Surjective or not)** A function is surjective ([Definition 22](#def-surjective)) exactly when its image ([Definition 19](#def-image)) is its whole codomain ([Definition 17](#def-codomain)).
 >
-> - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}$ of [Example 27](#exm-injective-or-not) is surjective: for each $n \ge 0$, the string of $n$ zeros has length $n$.
+> - The function $\operatorname{len} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to \mathbb{N}$ of [Example 28](#exm-injective-or-not) is surjective: for each $n \ge 0$, the string of $n$ zeros has length $n$.
 > - The function $\operatorname{dup}$ of [Exercise 9](#exr-dup-odd) is not surjective, since $010$ is not in its image ([Solution 9](#sol-dup-odd)).
-> - The function $\operatorname{len}_K$ of [Example 23](#exm-graph-length) is not surjective, since no word of $K$ has length 5.
+> - The function $\operatorname{len}_K$ of [Example 24](#exm-graph-length) is not surjective, since no word of $K$ has length 5.
 
 > **NOTE:**
 >
@@ -773,17 +780,17 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 29 (Bijective or not)**  
+> **Example 30 (Bijective or not)**  
 >
 > - Let $\operatorname{flip} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$ change every 0 of a string to 1 and every 1 to 0, so that $\operatorname{flip}(0010) = 1101$. Flipping twice changes each symbol back, so $\operatorname{flip}(\operatorname{flip}(s)) = s$ for every $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$. It follows that $\operatorname{flip}$ is bijective ([Definition 23](#def-bijective)). It is injective, since $\operatorname{flip}(s) = \operatorname{flip}(t)$ gives $s = \operatorname{flip}(\operatorname{flip}(s)) = \operatorname{flip}(\operatorname{flip}(t)) = t$. It is surjective, since each $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$ is $\operatorname{flip}(t)$ for $t = \operatorname{flip}(s)$.
-> - The function $b : G \to G$ of [Example 24](#exm-function-or-not) is bijective: its three values are the three different elements of $G$.
-> - The functions $\operatorname{dup}$, $\operatorname{len}$ and $\operatorname{len}_K$ of [Example 27](#exm-injective-or-not) are not bijective, since each fails to be injective or fails to be surjective.
+> - The function $b : G \to G$ of [Example 25](#exm-function-or-not) is bijective: its three values are the three different elements of $G$.
+> - The functions $\operatorname{dup}$, $\operatorname{len}$ and $\operatorname{len}_K$ of [Example 28](#exm-injective-or-not) are not bijective, since each fails to be injective or fails to be surjective.
 
 # 9 Inverse functions and composition
 
 > **NOTE:**
 >
-> **Exercise 10 (Flipping twice)** With $\operatorname{flip}$ as in [Example 29](#exm-bijective-or-not), what is $\operatorname{flip}(\operatorname{flip}(0110))$?
+> **Exercise 10 (Flipping twice)** With $\operatorname{flip}$ as in [Example 30](#exm-bijective-or-not), what is $\operatorname{flip}(\operatorname{flip}(0110))$?
 
 > **NOTE:**
 >
@@ -795,10 +802,10 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 30 (Identity functions)**  
+> **Example 31 (Identity functions)**  
 >
 > - Flipping twice is the identity function ([Definition 24](#def-identity-function)) on ${\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$: $\operatorname{flip}(\operatorname{flip}(s)) = s$ for every $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$, as [Solution 10](#sol-flip-twice) found for $s = 0110$.
-> - The graph ([Definition 18](#def-graph)) of $\operatorname{id}_G$ is the relation $B^3$ of [Example 16](#exm-relation-power), which relates each element of $G$ to itself.
+> - The graph ([Definition 18](#def-graph)) of $\operatorname{id}_G$ is the relation $B^3$ of [Example 17](#exm-relation-power), which relates each element of $G$ to itself.
 
 > **NOTE:**
 >
@@ -815,11 +822,11 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 31 (Inverse functions of strings and games)**  
+> **Example 32 (Inverse functions of strings and games)**  
 >
-> - $\operatorname{flip}$ is its own inverse function ([Definition 25](#def-inverse-function)), $\operatorname{flip}^{-1} = \operatorname{flip}$, since $\operatorname{flip}(\operatorname{flip}(s)) = s$ for every $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$ ([Example 30](#exm-identity-function)).
-> - The function $b : G \to G$ of [Example 24](#exm-function-or-not) has the inverse function “the element that beats $a$”, with $b^{-1}(\text{scissors}) = \text{rock}$, $b^{-1}(\text{paper}) = \text{scissors}$ and $b^{-1}(\text{rock}) = \text{paper}$. Its graph is the inverse relation $B^{-1}$ of [Example 14](#exm-inverse-relation).
-> - The function $\operatorname{len}_K$ of [Example 23](#exm-graph-length) has no inverse function, since an inverse $g$ would need $g(4)$ to be cond, list and cons at once.
+> - $\operatorname{flip}$ is its own inverse function ([Definition 25](#def-inverse-function)), $\operatorname{flip}^{-1} = \operatorname{flip}$, since $\operatorname{flip}(\operatorname{flip}(s)) = s$ for every $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$ ([Example 31](#exm-identity-function)).
+> - The function $b : G \to G$ of [Example 25](#exm-function-or-not) has the inverse function “the element that beats $a$”, with $b^{-1}(\text{scissors}) = \text{rock}$, $b^{-1}(\text{paper}) = \text{scissors}$ and $b^{-1}(\text{rock}) = \text{paper}$. Its graph is the inverse relation $B^{-1}$ of [Example 15](#exm-inverse-relation).
+> - The function $\operatorname{len}_K$ of [Example 24](#exm-graph-length) has no inverse function, since an inverse $g$ would need $g(4)$ to be cond, list and cons at once.
 
 > **NOTE:**
 >
@@ -863,7 +870,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
-> **Example 32 (Composing functions of strings and games)**  
+> **Example 33 (Composing functions of strings and games)**  
 >
 > - Let $\operatorname{pad} : {\mathopen{}\left\{0, 1\right\}\mathclose{}}^* \to {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$ put a 0 at the end of a string, so $\operatorname{pad}(s) = s 0$, the string $s$ followed by $0$. The order of a composition ([Definition 26](#def-composition)) matters:
 >
@@ -875,7 +882,7 @@ Last modified: 2026-12-04 17:33:37 (PST)
 >
 > - $\operatorname{len}(\operatorname{dup}(s)) = 2 \operatorname{len}(s)$ for every $s \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^*$, so $\operatorname{len} \circ \operatorname{dup}$ doubles the length of a string.
 >
-> - The graph of $b$ is $B$, so by [Theorem 9](#thm-composition-graph) the graph of $b \circ b$ is $B \circ B = B^2$, which is $B^{-1}$ by [Example 16](#exm-relation-power). By [Theorem 8](#thm-inverse-bijective), $B^{-1}$ is also the graph of $b^{-1}$, and by [Theorem 7](#thm-function-relation) only one function has that graph, so $b \circ b = b^{-1}$, the inverse function of [Example 31](#exm-inverse-strings): the element that $a$’s victim beats is the element that beats $a$.
+> - The graph of $b$ is $B$, so by [Theorem 9](#thm-composition-graph) the graph of $b \circ b$ is $B \circ B = B^2$, which is $B^{-1}$ by [Example 17](#exm-relation-power). By [Theorem 8](#thm-inverse-bijective), $B^{-1}$ is also the graph of $b^{-1}$, and by [Theorem 7](#thm-function-relation) only one function has that graph, so $b \circ b = b^{-1}$, the inverse function of [Example 32](#exm-inverse-strings): the element that $a$’s victim beats is the element that beats $a$.
 
 # Definitions on this page
 
