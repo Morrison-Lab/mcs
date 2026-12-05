@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-04 16:35:59 (PST)
+Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >

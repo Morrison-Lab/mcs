@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 16:35:59 (PST)
+Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
@@ -30,7 +30,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 >
 > **Example 2 (Rosters of vowels and odd integers)**  
 >
-> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the [odd integers](number-systems.llms.md#def-odd) from $1$ to $99$ are ${\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}$, where the ellipsis stands for the odd integers from $7$ to $97$. Listing an element twice does not add an element: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
+> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the [odd integers](number-systems.llms.md#def-odd) from $1$ to $99$ are ${\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}$, where the ellipsis stands for the odd integers from $7$ to $97$. Listing an element twice does not add an element, and the order of the list does not matter: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$, ${\mathopen{}\left\{e, a\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
 
 > **NOTE:**
 >

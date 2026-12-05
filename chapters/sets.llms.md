@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-12-04 16:35:59 (PST)
+Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
@@ -52,7 +52,9 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Order and repetition do not matter)** The sets ${\mathopen{}\left\{3, 1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 1, 2, 3, 3\right\}\mathclose{}}$ are equal, because each has exactly the elements $1$, $2$ and $3$ ([Definition 1](#def-set)). A roster can list any objects, not only numbers: ${\mathopen{}\left\{\text{red}, \text{green}, \text{blue}\right\}\mathclose{}}$ is a set with three elements.
+> **Example 2 (Rosters of vowels and odd integers)**  
+>
+> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the [odd integers](../chapters/direct-proof.llms.md#def-odd) from $1$ to $99$ are ${\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}$, where the ellipsis stands for the odd integers from $7$ to $97$. Listing an element twice does not add an element, and the order of the list does not matter: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$, ${\mathopen{}\left\{e, a\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
 
 > **NOTE:**
 >
@@ -128,12 +130,21 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Two ways to build a set)**  
+> **Example 5 (Squaring die rolls)**  
+>
+> Squaring each possible roll of a six-sided die gives the [set](#def-set)
+>
+> $${\mathopen{}\left\{x^2 : x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 4, 9, 16, 25, 36\right\}\mathclose{}},$$
+>
+> written in [set-builder notation with an expression](#def-set-builder-expression). Two choices of $x$ can give the same $x^2$, and that object is then one element of the set: ${\mathopen{}\left\{x^2 : x \in {\mathopen{}\left\{-2, -1, 0, 1, 2\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 4\right\}\mathclose{}}$, since $(-2)^2 = 2^2$ and $(-1)^2 = 1^2$.
+
+> **NOTE:**
+>
+> **Example 6 (Two ways to build a set)**  
 >
 > - The numbers of [Exercise 2](#exr-small-cubes) form the set ${\mathopen{}\left\{n \in \mathbb{N}: n^3 < 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}$, written in [set-builder notation](#def-set-builder).
 > - Their cubes form the set ${\mathopen{}\left\{n^3 : n \in {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 8, 27, 64\right\}\mathclose{}}$, written in [set-builder notation with an expression](#def-set-builder-expression).
 > - ${\mathopen{}\left\{2^k : k \in \mathbb{N}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}$, the powers of $2$.
-> - ${\mathopen{}\left\{(-1)^k : k \in \mathbb{N}\right\}\mathclose{}} = {\mathopen{}\left\{-1, 1\right\}\mathclose{}}$: many values of $k$ give the same value, and each value is one element of the set.
 
 # 3 Cardinality
 
@@ -163,7 +174,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Finite and infinite sets)**  
+> **Example 7 (Finite and infinite sets)**  
 >
 > - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is finite, with $\mathopen{}\left|{\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\right|\mathclose{} = 3$.
 > - ${\mathopen{}\left\{1, 1, 2\right\}\mathclose{}} = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, so $\mathopen{}\left|{\mathopen{}\left\{1, 1, 2\right\}\mathclose{}}\right|\mathclose{} = 2$: a repeated listing does not count twice.
@@ -184,7 +195,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Countable and uncountable sets)**  
+> **Example 8 (Countable and uncountable sets)**  
 >
 > - ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ is countable, because it is finite.
 > - The [non-negative integers](../number-systems.llms.md#def-nonnegative-integers) ${\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}}$ are countably infinite: the sequence $0, 1, 2, \ldots$ lists them.
@@ -200,7 +211,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Suppose, for contradiction ([Definition: Proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)), that $\mathbb{R}$ is countable. $\mathbb{R}$ is not finite, because it contains the natural numbers, and a list of every real number would include a list of every natural number, which cannot be finite ([Example 6](#exm-finite-set)). So the elements of $\mathbb{R}$ can be listed as a sequence $r_1, r_2, r_3, \ldots$ in which every real number appears. Write each $r_n$ as a decimal expansion, choosing one if $r_n$ has two. Let $d$ be the number between $0$ and $1$ whose $n$th decimal place is
+> *Proof*. Suppose, for contradiction ([Definition: Proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)), that $\mathbb{R}$ is countable. $\mathbb{R}$ is not finite, because it contains the natural numbers, and a list of every real number would include a list of every natural number, which cannot be finite ([Example 7](#exm-finite-set)). So the elements of $\mathbb{R}$ can be listed as a sequence $r_1, r_2, r_3, \ldots$ in which every real number appears. Write each $r_n$ as a decimal expansion, choosing one if $r_n$ has two. Let $d$ be the number between $0$ and $1$ whose $n$th decimal place is
 >
 > - $5$, if the $n$th decimal place of $r_n$ is not $5$;
 > - $4$, if the $n$th decimal place of $r_n$ is $5$.
@@ -209,7 +220,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The diagonal number for a list)** Suppose a list of real numbers starts
+> **Example 9 (The diagonal number for a list)** Suppose a list of real numbers starts
 >
 > $$\begin{aligned}
 > r_1 &= 0.\mathbf{7}071\ldots \\
@@ -236,7 +247,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Even die rolls)** The even die rolls form a subset of the possible rolls: ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because each of $2$, $4$, and $6$ is a possible roll. The set ${\mathopen{}\left\{2, 4, 7\right\}\mathclose{}}$ is not a subset of ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because $7$ is not a possible roll.
+> **Example 10 (Even die rolls)** The even die rolls form a subset of the possible rolls: ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because each of $2$, $4$, and $6$ is a possible roll. The set ${\mathopen{}\left\{2, 4, 7\right\}\mathclose{}}$ is not a subset of ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because $7$ is not a possible roll.
 
 > **NOTE:**
 >
@@ -248,9 +259,9 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Strict subsets)**  
+> **Example 11 (Strict subsets)**  
 >
-> - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subsetneq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([Example 9](#exm-subset)), and $1$ is in the second set but not the first.
+> - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subsetneq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([Example 10](#exm-subset)), and $1$ is in the second set but not the first.
 > - $\mathbb{N}\subsetneq \mathbb{Z}$, because every natural number is an integer, and $-1$ is an integer that is not a natural number.
 > - $\mathbb{Z} \subseteq \mathbb{Z}$, because every integer is an integer, but $\mathbb{Z}$ is not a strict subset of itself.
 
@@ -278,9 +289,13 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The subsets of a three-element set)** $$\mathcal{P}({\mathopen{}\left\{a, b, c\right\}\mathclose{}}) = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{a\right\}\mathclose{}}, {\mathopen{}\left\{b\right\}\mathclose{}}, {\mathopen{}\left\{c\right\}\mathclose{}}, {\mathopen{}\left\{a, b\right\}\mathclose{}}, {\mathopen{}\left\{a, c\right\}\mathclose{}}, {\mathopen{}\left\{b, c\right\}\mathclose{}}, {\mathopen{}\left\{a, b, c\right\}\mathclose{}}\right\}\mathclose{}}.$$
+> **Example 12 (The power set of a two-element set)**  
 >
-> Each element of $\mathcal{P}({\mathopen{}\left\{a, b, c\right\}\mathclose{}})$ is a set. For example, ${\mathopen{}\left\{a\right\}\mathclose{}} \in \mathcal{P}({\mathopen{}\left\{a, b, c\right\}\mathclose{}})$, but $a \notin \mathcal{P}({\mathopen{}\left\{a, b, c\right\}\mathclose{}})$. The list includes $\emptyset$ ([Theorem 2](#thm-empty-subset)) and ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ itself ([Theorem 3](#thm-subset-reflexive)).
+> The [power set](#def-power-set) of ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ has four elements:
+>
+> $${\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{0\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{0, 1\right\}\mathclose{}}\right\}\mathclose{}}$$
+>
+> It contains the [empty set](#def-empty-set), since the empty set is a [subset](#def-subset) of every [set](#def-set) by [Theorem 2](#thm-empty-subset), and it contains ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ itself, by [Theorem 3](#thm-subset-reflexive). Its elements are [sets](#def-set): ${\mathopen{}\left\{0\right\}\mathclose{}} \in {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$, but $0 \notin {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$.
 
 # 5 Ordered pairs and Cartesian products
 
@@ -302,7 +317,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Tuples are not sets)**  
+> **Example 13 (Tuples are not sets)**  
 >
 > - $(1, 2) \ne (2, 1)$, because their first entries differ, but ${\mathopen{}\left\{1, 2\right\}\mathclose{}} = {\mathopen{}\left\{2, 1\right\}\mathclose{}}$, because order does not matter in a set ([Definition 1](#def-set)).
 > - $(4, 4, 1)$ is a $3$-tuple whose first two entries are equal, but ${\mathopen{}\left\{4, 4, 1\right\}\mathclose{}} = {\mathopen{}\left\{1, 4\right\}\mathclose{}}$ has two elements.
@@ -321,10 +336,10 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Cartesian products)**  
+> **Example 14 (Cartesian products)**  
 >
 > - The choices in [Exercise 5](#exr-menu) are the Cartesian product ${\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}}$ ([Definition 18](#def-cartesian-product)).
-> - ${\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}}$ is a different set: it holds $(\text{ham}, \text{rye})$, which is not $(\text{rye}, \text{ham})$ ([Example 12](#exm-tuple)).
+> - ${\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}}$ is a different set: it holds $(\text{ham}, \text{rye})$, which is not $(\text{rye}, \text{ham})$ ([Example 13](#exm-tuple-not-set)).
 > - $\mathbb{R}\times \mathbb{R}$ is the set of points $(x, y)$ in the plane.
 > - Adding a choice of drink gives $3$-tuples ([Definition 19](#def-cartesian-product-many)), such as $(\text{rye}, \text{ham}, \text{tea}) \in {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{tea}, \text{juice}\right\}\mathclose{}}$.
 
@@ -362,7 +377,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Combining sets of die rolls)** Let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ (the even rolls) and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ (the rolls of at most 3). Then:
+> **Example 15 (Combining sets of die rolls)** Let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ (the even rolls) and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ (the rolls of at most 3). Then:
 >
 > - $A \cup B = {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}$, the rolls that are even or at most 3;
 > - $A \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}$, the only roll that is both;
@@ -381,7 +396,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
+> **Example 16 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
 >
 > - The complement of the even rolls $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, the odd rolls.
 > - The complement of $S$ itself is $S^c = \emptyset$, and the complement of $\emptyset$ is $\emptyset^c = S$.
@@ -396,7 +411,7 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Letters of two words)** Let $L$ be the set of letters in the word LOGIC, and $M$ the set of letters in the word MAGIC, inside the set $S$ of the 26 letters of the alphabet. [Figure 1](#fig-venn-letters) draws them.
+> **Example 17 (Letters of two words)** Let $L$ be the set of letters in the word LOGIC, and $M$ the set of letters in the word MAGIC, inside the set $S$ of the 26 letters of the alphabet. [Figure 1](#fig-venn-letters) draws them.
 >
 > [![A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C.](../images/venn-letters.png)](../images/venn-letters.png "Figure 1: The letters of LOGIC (L) and of MAGIC (M), with L \cap M shaded.")
 >
@@ -438,15 +453,15 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Subsets of** ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ by size)  
+> **Example 18 (Subsets of** ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ by size)  
 >
 > The [set](#def-set) ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ has $3$ elements. Its subsets with exactly $2$ elements are ${\mathopen{}\left\{a, b\right\}\mathclose{}}$, ${\mathopen{}\left\{a, c\right\}\mathclose{}}$ and ${\mathopen{}\left\{b, c\right\}\mathclose{}}$, so ${\binom{3}{2}} = 3$. Its only subset with $0$ elements is the [empty set](#def-empty-set), so ${\binom{3}{0}} = 1$, and its only subset with $3$ elements is ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ itself, so ${\binom{3}{3}} = 1$.
 
 > **NOTE:**
 >
-> **Example 18 (Ordered pairs are not subsets)**  
+> **Example 19 (Ordered pairs are not subsets)**  
 >
-> The [set](#def-set) ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ has $6$ [ordered pairs](#def-ordered-pair) of different elements: $(a, b)$, $(b, a)$, $(a, c)$, $(c, a)$, $(b, c)$ and $(c, b)$. That count is not ${\binom{3}{2}}$, because $(a, b)$ and $(b, a)$ are different pairs but give the same [subset](#def-subset) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$. The [binomial coefficient](#def-binomial-coefficient) ${\binom{3}{2}} = 3$ counts subsets, which ignore order ([Example 17](#exm-binomial-coefficient)).
+> The [set](#def-set) ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ has $6$ [ordered pairs](#def-ordered-pair) of different elements: $(a, b)$, $(b, a)$, $(a, c)$, $(c, a)$, $(b, c)$ and $(c, b)$. That count is not ${\binom{3}{2}}$, because $(a, b)$ and $(b, a)$ are different pairs but give the same [subset](#def-subset) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$. The [binomial coefficient](#def-binomial-coefficient) ${\binom{3}{2}} = 3$ counts subsets, which ignore order ([Example 18](#exm-binomial-coefficient)).
 
 > **NOTE:**
 >
@@ -462,9 +477,9 @@ Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (Pairs from three and from five elements)**  
+> **Example 20 (Pairs from three and from five elements)**  
 >
-> By [Theorem 4](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 17](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 7](#sol-toppings).
+> By [Theorem 4](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 18](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 7](#sol-toppings).
 
 > **NOTE:**
 >
