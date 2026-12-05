@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 15:55:37 (PST)
+Last modified: 2026-12-04 16:35:59 (PST)
 
 This page collects general advice on how to write [proofs](#def-proof) and [derivations](#def-derivation). The goal of a proof is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle on this page serves that goal. The symbols for [logical entailment](#def-logical-entailment) are listed under [Definitions for proofs](#sec-proof-definitions) below.
 
@@ -1148,6 +1148,13 @@ Free course materials on formal logic:
 - Thomas Icard’s [Phil 150/250, Mathematical Logic course notes](https://web.stanford.edu/~icard/phil150) (Stanford) review sets, relations and functions, then cover propositional, modal and first-order logic.
 - John Wilcox’s [logic handouts (archived copy)](http://web.archive.org/web/20260919135840/https://www.johnwilcox.org/logic.html) supplement the same Stanford course, with a handout per week on the syntax and semantics of propositional and first-order logic, natural deduction and metalogic.
 - Eric Pacuit’s [Phil 151: First Order Logic](https://cs.stanford.edu/~epacuit/classes/phil151winter09.html) (Stanford, Winter 2009) posts a syllabus, a modal logic study guide and problem sets.
+
+Courses at Western Washington University:
+
+- [PHIL 201, Logic I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166946) builds a symbolic language and a [formal proof](#def-formal-proof) system, and uses them to assess arguments.
+- [PHIL 202, Logic II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164752) extends PHIL 201 to natural deduction with [quantifiers](#def-quantifier), [predicates](#def-predicate), [relations](relations.llms.md), and identity.
+- [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](number-systems.llms.md#def-integers), [prime numbers](number-systems.llms.md#def-prime), the Euclidean [algorithm](expressions-algorithms.llms.md#def-algorithm), and congruences.
+- [MATH 309, Introduction to Proof in Discrete Mathematics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165293) teaches proof writing through logic, sets, functions, [sequences](functions.llms.md#def-sequence), counting, and [graph](chapters/graphs.llms.md) theory.
 
 # Definitions on this page
 

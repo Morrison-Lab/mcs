@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-04 15:55:37 (PST)
+Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
@@ -286,6 +286,7 @@ Last modified: 2026-12-04 15:55:37 (PST)
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.
 > - Stanford’s [CS 103](https://web.stanford.edu/class/cs103/) posts short guides to writing proofs, among them a guide to proofs and a proofwriting checklist.
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) teaches informal proof beside formal proof, with methods of proof for quantifiers in Chapter 12. It is optional reading, since the book is not free.
 
 # Definitions on this page
 

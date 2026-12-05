@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-04 15:55:37 (PST)
+Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
@@ -244,6 +244,95 @@ Last modified: 2026-12-04 15:55:37 (PST)
 >     \exists m \in \ell,\
 >     \forall x \in \ell,\
 >     x \le m.$$ Here “$m \in \ell$” means “$m$ is an element of the list $\ell$”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.
+
+# 6 Sentences about a small world
+
+> **NOTE:**
+>
+> **Exercise 8 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots:
+>
+> | Token | Slot | Shape    | Color |
+> |-------|------|----------|-------|
+> | $a$   | 1    | circle   | red   |
+> | $b$   | 2    | square   | blue  |
+> | $c$   | 3    | triangle | red   |
+> | $d$   | 4    | circle   | blue  |
+> | $e$   | 5    | square   | red   |
+>
+> [![A shelf with five tokens in a row, labeled a to e above and slot 1 to slot 5 below. Token a is a red circle, b a blue square, c a red triangle, d a blue circle and e a red square. The color of each token is also written under its slot number.](../images/token-world.png)](../images/token-world.png "Figure 1: The shelf of tokens.")
+>
+> Figure 1: The shelf of tokens.
+>
+> The variables range over these five tokens. $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. $\text{Before}(x, y)$ says that $x$ sits in a lower-numbered slot than $y$. Consider these five sentences:
+>
+> - $S_1$: $\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$
+> - $S_2$: $\exists x, (\text{Square}(x) \land \text{Red}(x))$
+> - $S_3$: $\exists x, (\text{Triangle}(x) \land \text{Blue}(x))$
+> - $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
+> - $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
+>
+> Which of them are true on this shelf?
+
+> **NOTE:**
+>
+> *Solution 8*.
+>
+> $S_2$, $S_4$ and $S_5$ are true; $S_1$ and $S_3$ are false.
+>
+> - $S_1$ says “every circle is red”. It is false: token $d$ is a blue circle, so $d$ is a counterexample.
+> - $S_2$ says “some square is red”. It is true: token $e$ is a red square.
+> - $S_3$ says “some triangle is blue”. It is false: the only triangle is $c$, and $c$ is red.
+> - $S_4$ says “some token comes before every other token”. It is true: token $a$ sits in slot 1, so $a$ comes before $b$, $c$, $d$ and $e$.
+> - $S_5$ says “every blue token has a red token somewhere before it”. It is true: the blue tokens are $b$ and $d$, and the red token $a$ comes before both of them.
+>
+> To show that a “for all” sentence is false, one counterexample is enough. To show that a “there exists” sentence is false, we check every token, as we did for $S_3$.
+
+> **NOTE:**
+>
+> **Exercise 9 (Change one token)** Change the shape or the color of exactly one token on the shelf of [Exercise 8](#exr-token-world) so that all five sentences $S_1$ to $S_5$ are true.
+
+> **NOTE:**
+>
+> *Solution 9*.
+>
+> Make $d$ a triangle, and keep it blue. No other single change works.
+>
+> $S_1$ is false only because of $d$, a blue circle, so the change must be to $d$: either $d$ becomes red, or $d$ stops being a circle. $S_3$ needs a blue triangle. If $d$ becomes red, the shelf has no blue triangle, because $c$ is the only triangle and $c$ is red. If $d$ becomes a square, the shelf still has no triangle but $c$. So the only change that works is to make $d$ a blue triangle.
+>
+> That change keeps $S_2$, $S_4$ and $S_5$ true: $e$ is still a red square, $a$ still sits in slot 1, and $d$ is still blue, with the red token $a$ before it.
+
+> **NOTE:**
+>
+> **Exercise 10 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 8](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+
+> **NOTE:**
+>
+> *Solution 10*.
+>
+> One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.
+>
+> The blue circle makes “some token is a circle” true. The red square makes “some token is red” true. But no token is both a circle and red. Any shelf works that has a circle and a red token but no red circle.
+>
+> The two parts of the first sentence may have different witnesses. The second sentence needs one token that is both a circle and red.
+
+> **NOTE:**
+>
+> **Exercise 11 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
+
+> **NOTE:**
+>
+> *Solution 11*.
+>
+> No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.
+>
+> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 10](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
+
+> **NOTE:**
+>
+> *Remark 8* (Further reading).
+>
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 8](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
+> - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.
 
 # Definitions on this page
 

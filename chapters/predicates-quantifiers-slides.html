@@ -9,7 +9,10 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <title>Math for Computer Science – Predicates and Quantifiers</title>
@@ -338,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 15:55:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 16:35:59 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -696,6 +699,151 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 x \le m.
 \]</span> Here “<span class="math inline">\(m \in \ell\)</span>” means “<span class="math inline">\(m\)</span> is an element of the list <span class="math inline">\(\ell\)</span>”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.</li>
 </ol>
+</div>
+</section></section>
+<section>
+<section id="sec-small-world" class="title-slide slide level1 center" data-number="6">
+<h1><span class="header-section-number">6</span> Sentences about a small world</h1>
+
+</section>
+<section class="slide level2">
+
+<div id="exr-token-world" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Token</th>
+<th>Slot</th>
+<th>Shape</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(a\)</span></td>
+<td>1</td>
+<td>circle</td>
+<td>red</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(b\)</span></td>
+<td>2</td>
+<td>square</td>
+<td>blue</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(c\)</span></td>
+<td>3</td>
+<td>triangle</td>
+<td>red</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(d\)</span></td>
+<td>4</td>
+<td>circle</td>
+<td>blue</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(e\)</span></td>
+<td>5</td>
+<td>square</td>
+<td>red</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-token-world" class="quarto-float quarto-figure quarto-figure-center" alt="A shelf with five tokens in a row, labeled a to e above and slot 1 to slot 5 below. Token a is a red circle, b a blue square, c a red triangle, d a blue circle and e a red square. The color of each token is also written under its slot number.">
+<figure class="quarto-float quarto-float-fig">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-token-world-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The shelf of tokens.
+</figcaption>
+<div aria-describedby="fig-token-world-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../images/token-world.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The shelf of tokens."><img data-src="../images/token-world.png" style="width:70.0%" alt="A shelf with five tokens in a row, labeled a to e above and slot 1 to slot 5 below. Token a is a red circle, b a blue square, c a red triangle, d a blue circle and e a red square. The color of each token is also written under its slot number."></a>
+</div>
+</figure>
+</div>
+<p>The variables range over these five tokens. <span class="math inline">\(\text{Circle}(x)\)</span>, <span class="math inline">\(\text{Square}(x)\)</span> and <span class="math inline">\(\text{Triangle}(x)\)</span> say what shape <span class="math inline">\(x\)</span> has. <span class="math inline">\(\text{Red}(x)\)</span> and <span class="math inline">\(\text{Blue}(x)\)</span> say what color <span class="math inline">\(x\)</span> is. <span class="math inline">\(\text{Before}(x, y)\)</span> says that <span class="math inline">\(x\)</span> sits in a lower-numbered slot than <span class="math inline">\(y\)</span>. Consider these five sentences:</p>
+<ul>
+<li><span class="math inline">\(S_1\)</span>: <span class="math inline">\(\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))\)</span></li>
+<li><span class="math inline">\(S_2\)</span>: <span class="math inline">\(\exists x, (\text{Square}(x) \land \text{Red}(x))\)</span></li>
+<li><span class="math inline">\(S_3\)</span>: <span class="math inline">\(\exists x, (\text{Triangle}(x) \land \text{Blue}(x))\)</span></li>
+<li><span class="math inline">\(S_4\)</span>: <span class="math inline">\(\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))\)</span></li>
+<li><span class="math inline">\(S_5\)</span>: <span class="math inline">\(\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))\)</span></li>
+</ul>
+<p>Which of them are true on this shelf?</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-token-world" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span></p>
+<!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world just above -->
+<p><span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> are true; <span class="math inline">\(S_1\)</span> and <span class="math inline">\(S_3\)</span> are false.</p>
+<ul>
+<li><span class="math inline">\(S_1\)</span> says “every circle is red”. It is false: token <span class="math inline">\(d\)</span> is a blue circle, so <span class="math inline">\(d\)</span> is a counterexample.</li>
+<li><span class="math inline">\(S_2\)</span> says “some square is red”. It is true: token <span class="math inline">\(e\)</span> is a red square.</li>
+<li><span class="math inline">\(S_3\)</span> says “some triangle is blue”. It is false: the only triangle is <span class="math inline">\(c\)</span>, and <span class="math inline">\(c\)</span> is red.</li>
+<li><span class="math inline">\(S_4\)</span> says “some token comes before every other token”. It is true: token <span class="math inline">\(a\)</span> sits in slot 1, so <span class="math inline">\(a\)</span> comes before <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, <span class="math inline">\(d\)</span> and <span class="math inline">\(e\)</span>.</li>
+<li><span class="math inline">\(S_5\)</span> says “every blue token has a red token somewhere before it”. It is true: the blue tokens are <span class="math inline">\(b\)</span> and <span class="math inline">\(d\)</span>, and the red token <span class="math inline">\(a\)</span> comes before both of them.</li>
+</ul>
+<p>To show that a “for all” sentence is false, one counterexample is enough. To show that a “there exists” sentence is false, we check every token, as we did for <span class="math inline">\(S_3\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exr-token-world-change" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (Change one token)</strong></span> Change the shape or the color of exactly one token on the shelf of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;8</a> so that all five sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_5\)</span> are true.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-token-world-change" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span></p>
+<!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world -->
+<p>Make <span class="math inline">\(d\)</span> a triangle, and keep it blue. No other single change works.</p>
+<p><span class="math inline">\(S_1\)</span> is false only because of <span class="math inline">\(d\)</span>, a blue circle, so the change must be to <span class="math inline">\(d\)</span>: either <span class="math inline">\(d\)</span> becomes red, or <span class="math inline">\(d\)</span> stops being a circle. <span class="math inline">\(S_3\)</span> needs a blue triangle. If <span class="math inline">\(d\)</span> becomes red, the shelf has no blue triangle, because <span class="math inline">\(c\)</span> is the only triangle and <span class="math inline">\(c\)</span> is red. If <span class="math inline">\(d\)</span> becomes a square, the shelf still has no triangle but <span class="math inline">\(c\)</span>. So the only change that works is to make <span class="math inline">\(d\)</span> a blue triangle.</p>
+<p>That change keeps <span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> true: <span class="math inline">\(e\)</span> is still a red square, <span class="math inline">\(a\)</span> still sits in slot 1, and <span class="math inline">\(d\)</span> is still blue, with the red token <span class="math inline">\(a\)</span> before it.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exr-token-world-build" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;8</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-token-world-build" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span></p>
+<!-- no-figure: "circle" names a token's shape, not a geometric object; the three-token shelf is listed in words -->
+<p>One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.</p>
+<p>The blue circle makes “some token is a circle” true. The red square makes “some token is red” true. But no token is both a circle and red. Any shelf works that has a circle and a red token but no red circle.</p>
+<p>The two parts of the first sentence may have different witnesses. The second sentence needs one token that is both a circle and red.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exr-token-world-converse" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 11 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-token-world-converse" class="proof solution">
+<p><span class="proof-title"><em>Solution 11</em>. </span></p>
+<!-- no-figure: "circle" names a token's shape, and the argument holds for every shelf, so no one shelf shows it -->
+<p>No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.</p>
+<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#/exr-token-world-build" class="quarto-xref">Exercise&nbsp;10</a> shows a shelf where the implication in the other direction fails.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-predicates-quantifiers-further-reading" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Further reading). </span></p>
+<ul>
+<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;8</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
+<li><a href="https://forallx.openlogicproject.org/"><em>forall x: Calgary</em></a>, by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.</li>
+</ul>
 </div>
 </section></section>
 <section>
@@ -1406,6 +1554,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         }
       });
       </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
     
 
 </body></html>

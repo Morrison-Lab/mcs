@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 15:55:37 (PST)
+Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
@@ -517,6 +517,10 @@ These books and articles treat sets and the logic behind them in more depth.
 - Halmos ([1974](#ref-halmos1974naive)) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
 - Enderton ([2001](#ref-enderton2001logic)) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
 - Barker-Plummer et al. ([2011](#ref-barkerplummer2011language)) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
+
+Courses at Western Washington University:
+
+- [CSCI 301, Formal Languages and Functional Programming](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165288) covers sets, [trees](chapters/trees.llms.md#def-tree), functions, and relations, then regular and context-free languages and their machines, with programming in a functional language.
 
 # Definitions on this page
 

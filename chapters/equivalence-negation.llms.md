@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-04 15:55:37 (PST)
+Last modified: 2026-12-04 16:35:59 (PST)
 
 > **NOTE:**
 >
@@ -450,6 +450,13 @@ Last modified: 2026-12-04 15:55:37 (PST)
 > **NOTE:**
 >
 > *Solution 8*. The original is true, so its negation is false. For any word $s$, let $t$ be $s$ written backwards; then $s t$ reads the same backwards. For example, for $s = \text{aab}$, $t = \text{baa}$ and $s t = \text{aabbaa}$.
+
+> **NOTE:**
+>
+> *Remark 6* (Further reading).
+>
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) treats equivalence of sentences with connectives in Part I. It treats equivalence and negation of quantified sentences in Part II. The book is not free. Its software needs a paid registration for each student, so it is optional reading.
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers logical equivalence and negating quantified statements in Chapter 2.
 
 # Definitions on this page
 
