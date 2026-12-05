@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 17:20:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 17:33:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -353,10 +353,11 @@
 </section>
 <section class="slide level2">
 
-<div id="exm-rule-of-inference" class="theorem example">
+<div id="exm-modus-ponens-pattern" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Modus ponens)</strong></span> Argument 1 of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;1</a> follows the pattern <span class="math display">\[
 \frac{P \Rightarrow Q, \quad P}{Q},
 \]</span> called modus ponens. It is a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;3</a>): by <a href="#/sol-valid-arguments" class="quarto-xref">Solution&nbsp;1</a>, its premises entail its conclusion for any propositions <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, not only for tests and builds.</p>
+<!-- no-figure: the inference pattern is the display -->
 </div>
 </section>
 <section class="slide level2 scrollable">
@@ -387,8 +388,9 @@
 </section>
 <section class="slide level2">
 
-<div id="exm-inference-rules" class="theorem example">
+<div id="exm-slow-page-tollens" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Modus tollens on a slow page)</strong></span> “If the cache is warm, then the page loads in under a second” and “the page did not load in under a second” together give “the cache is not warm”, by modus tollens (<a href="#/thm-inference-rules" class="quarto-xref">Theorem&nbsp;1</a>).</p>
+<!-- no-figure: a one-step argument in words; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -506,14 +508,15 @@
 <section class="slide level2">
 
 <div id="exm-divides" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Divisors)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (Divisors and non-divisors)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(3 \mid 12\)</span>, because <span class="math inline">\(12 = 3 \cdot 4\)</span>.</li>
+<li><span class="math inline">\(3\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(12\)</span>, <span class="math inline">\(3 \mid 12\)</span>, because <span class="math inline">\(12 = 3 \cdot 4\)</span> and <span class="math inline">\(4\)</span> is an <a href="#/def-integers">integer</a>.</li>
 <li><span class="math inline">\(-2 \mid 6\)</span>, because <span class="math inline">\(6 = (-2) \cdot (-3)\)</span>.</li>
 <li><span class="math inline">\(3 \nmid 13\)</span>: <span class="math inline">\(3 c\)</span> increases with <span class="math inline">\(c\)</span>, <span class="math inline">\(3 \cdot 4 = 12\)</span> and <span class="math inline">\(3 \cdot 5 = 15\)</span>, and there is no integer between <span class="math inline">\(4\)</span> and <span class="math inline">\(5\)</span>, so no integer <span class="math inline">\(c\)</span> gives <span class="math inline">\(3 c = 13\)</span>.</li>
-<li>Every integer <span class="math inline">\(a\)</span> divides <span class="math inline">\(0\)</span>, because <span class="math inline">\(0 = a \cdot 0\)</span>.</li>
-<li><span class="math inline">\(0\)</span> divides only <span class="math inline">\(0\)</span>, because <span class="math inline">\(0 \cdot c = 0\)</span> for every integer <span class="math inline">\(c\)</span>.</li>
+<li>Every integer <span class="math inline">\(a\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(0\)</span>, because <span class="math inline">\(0 = a \cdot 0\)</span>.</li>
+<li><span class="math inline">\(0\)</span> <a href="#/def-divides">divides</a> only <span class="math inline">\(0\)</span>, because <span class="math inline">\(0 \cdot c = 0\)</span> for every integer <span class="math inline">\(c\)</span>.</li>
 </ul>
+<!-- no-figure: single divisibility facts -->
 </div>
 </section>
 <section class="slide level2">
@@ -586,8 +589,9 @@
 </section>
 <section class="slide level2">
 
-<div id="exm-direct-proof" class="theorem example">
+<div id="exm-odd-linear-direct" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;3</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;11</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
+<!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -663,8 +667,9 @@ n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k 
 </section>
 <section class="slide level2">
 
-<div id="exm-proof-by-cases" class="theorem example">
+<div id="exm-two-cases" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;5</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;12</a>): every integer is even or odd (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;3</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
+<!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">

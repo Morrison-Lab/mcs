@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -166,13 +166,13 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Divisors)**  
+> **Example 6 (Divisors and non-divisors)**  
 >
-> - $3 \mid 12$, because $12 = 3 \cdot 4$.
+> - $3$ [divides](#def-divides) $12$, $3 \mid 12$, because $12 = 3 \cdot 4$ and $4$ is an [integer](#def-integers).
 > - $-2 \mid 6$, because $6 = (-2) \cdot (-3)$.
 > - $3 \nmid 13$: $3 c$ increases with $c$, $3 \cdot 4 = 12$ and $3 \cdot 5 = 15$, and there is no integer between $4$ and $5$, so no integer $c$ gives $3 c = 13$.
-> - Every integer $a$ divides $0$, because $0 = a \cdot 0$.
-> - $0$ divides only $0$, because $0 \cdot c = 0$ for every integer $c$.
+> - Every integer $a$ [divides](#def-divides) $0$, because $0 = a \cdot 0$.
+> - $0$ [divides](#def-divides) only $0$, because $0 \cdot c = 0$ for every integer $c$.
 
 > **NOTE:**
 >

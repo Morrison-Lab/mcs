@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -117,6 +117,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 >
 > - ${{3}!} = 1 \cdot 2 \cdot 3 = 6$.
 > - ${{4}!} = 1 \cdot 2 \cdot 3 \cdot 4 = 24$.
+> - ${{5}!} = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$, which is the number of orders in which $5$ different books can stand on a shelf: $5$ choices for the first, then $4$ for the second, and so on.
 > - ${{0}!} = 1$, by the [definition of the factorial](#def-factorial).
 
 # 2 Divisibility, primes and congruence
@@ -130,8 +131,10 @@ Last modified: 2026-12-04 17:20:20 (PST)
 > **Example 5 (Divisors and non-divisors)**  
 >
 > - $3$ [divides](#def-divides) $12$, $3 \mid 12$, because $12 = 3 \cdot 4$ and $4$ is an [integer](#def-integers).
-> - $5 \nmid 12$, because $5 \cdot 2 = 10 < 12 < 15 = 5 \cdot 3$, so no integer $c$ has $5 c = 12$.
+> - $-2 \mid 6$, because $6 = (-2) \cdot (-3)$.
+> - $3 \nmid 13$: $3 c$ increases with $c$, $3 \cdot 4 = 12$ and $3 \cdot 5 = 15$, and there is no integer between $4$ and $5$, so no integer $c$ gives $3 c = 13$.
 > - Every integer $a$ [divides](#def-divides) $0$, because $0 = a \cdot 0$.
+> - $0$ [divides](#def-divides) only $0$, because $0 \cdot c = 0$ for every integer $c$.
 
 > **NOTE:**
 >
@@ -141,7 +144,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 >
 > **Example 6 (Primes and non-primes)**  
 >
-> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](#def-divides) $7$, and no [integer](#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$.
+> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](#def-divides) $7$, and no [integer](#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
 > - $9$ is not prime, because $3$ divides $9$.
 > - $1$ is not prime, because the definition requires $n \ge 2$.
 

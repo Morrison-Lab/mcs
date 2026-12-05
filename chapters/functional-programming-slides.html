@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 17:20:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 17:33:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -509,7 +509,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </section>
 <section class="slide level2">
 
-<div id="exm-substitution" class="theorem example">
+<div id="exm-racket-substitution" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Replacing a parameter by its argument)</strong></span> With <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>, <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a> evaluates <code>(h 5)</code> in four steps:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a>(h 5)</span>
 <span id="cb6-2"><a aria-label="2"></a>= (- (* 5 5) (* 2 5))</span>
@@ -517,6 +517,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <span id="cb6-4"><a aria-label="4"></a>= (- 25 10)</span>
 <span id="cb6-5"><a aria-label="5"></a>= 15</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The first step replaces <code>x</code> by 5 in the body of <code>h</code>, just as computing <span class="math inline">\(h(5)\)</span> replaces <span class="math inline">\(x\)</span> by 5 in <span class="math inline">\(x^2 - 2x\)</span>. Each later step replaces one application by its value (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;2</a>).</p>
+<!-- no-figure: the evaluation steps are the display -->
 </div>
 </section></section>
 <section>
@@ -688,7 +689,7 @@ x &amp; \text{otherwise}
 <section class="slide level2">
 
 <div id="rem-replace-by-value" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;11</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="#/exm-substitution" class="quarto-xref">Example&nbsp;1</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;11</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="#/exm-racket-substitution" class="quarto-xref">Example&nbsp;1</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
 <p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;5</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
 </div>
 </section></section>
@@ -880,7 +881,7 @@ x &amp; \text{otherwise}
 <section class="slide level2">
 
 <div id="rem-lambda-calculus" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Where the name comes from). </span>The word <code>lambda</code> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="#/exm-substitution" class="quarto-xref">Example&nbsp;1</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;11</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Where the name comes from). </span>The word <code>lambda</code> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="#/exm-racket-substitution" class="quarto-xref">Example&nbsp;1</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;11</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
 <p><em>Media:</em> Will Crichton’s <a href="https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus">notes on the lambda calculus</a>, from Stanford’s CS 242, <em>Programming Languages</em>, go further <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>.</p>
 </div>
 </section>

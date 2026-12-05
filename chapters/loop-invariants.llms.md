@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -68,11 +78,34 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Some floors)** By [Definition 1](#def-floor),
+> **Example 1 (Floors)**  
 >
-> - $\mathopen{}\left\lfloor 3.7\right\rfloor\mathclose{} = 3$, since 3 is an integer at most 3.7 and 4 is not;
-> - $\mathopen{}\left\lfloor 5\right\rfloor\mathclose{} = 5$, since 5 is already an integer;
-> - $\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2$, since $-2$ is at most $-1.5$ and $-1$ is not.
+> - $\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2$, by the [definition of the floor](#def-floor).
+> - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/direct-proof.llms.md#def-integers).
+> - $\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2$, because $-2 \le -1.5 < -1$.
+>
+> The [graph](../chapters/relations.llms.md#def-graph) of $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is a staircase: each step starts at an integer, with a filled dot, and stops before the next integer, at an open dot.
+>
+> Show code
+>
+> ``` r
+> # one step per integer k, from x = k to x = k + 1 at height k
+> k <- -3:2
+> steps <- tibble::tibble(x = k, xend = k + 1, y = k)
+>
+> floor_plot <- ggplot2::ggplot(steps) +
+>   ggplot2::geom_segment(ggplot2::aes(x = x, xend = xend, y = y, yend = y)) +
+>   ggplot2::geom_point(ggplot2::aes(x = x, y = y), size = 2) +
+>   ggplot2::geom_point(
+>     ggplot2::aes(x = xend, y = y),
+>     size = 2, shape = 21, fill = "white"
+>   ) +
+>   ggplot2::labs(x = "x", y = "floor of x")
+>
+> floor_plot
+> ```
+>
+> [![The graph of the floor function from -3 to 3. It is a staircase of horizontal steps one unit long. Each step starts with a filled dot at an integer k at height k and ends with an open dot at k + 1.](loop-invariants_files/figure-html/unnamed-chunk-1-1.png)](loop-invariants_files/figure-html/unnamed-chunk-1-1.png)
 
 > **NOTE:**
 >

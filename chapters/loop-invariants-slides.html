@@ -9,7 +9,10 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <title>Math for Computer Science – Loop Invariants</title>
@@ -323,6 +326,8 @@
     }
   })();
   </script>
+  <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+  <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
   <meta name="rainbow-parens" data-math="true" data-code="*">
 </head>
 <body class="quarto-light">
@@ -336,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 17:20:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 17:33:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -451,12 +456,39 @@
 <section class="slide level2">
 
 <div id="exm-floor" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Some floors)</strong></span> By <a href="#/def-floor" class="quarto-xref">Definition&nbsp;1</a>,</p>
+<p><span class="theorem-title"><strong>Example 1 (Floors)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(\mathopen{}\left\lfloor 3.7\right\rfloor\mathclose{} = 3\)</span>, since 3 is an integer at most 3.7 and 4 is not;</li>
-<li><span class="math inline">\(\mathopen{}\left\lfloor 5\right\rfloor\mathclose{} = 5\)</span>, since 5 is already an integer;</li>
-<li><span class="math inline">\(\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2\)</span>, since <span class="math inline">\(-2\)</span> is at most <span class="math inline">\(-1.5\)</span> and <span class="math inline">\(-1\)</span> is not.</li>
+<li><span class="math inline">\(\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2\)</span>, by the <a href="#/def-floor">definition of the floor</a>.</li>
+<li><span class="math inline">\(\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3\)</span>, because <span class="math inline">\(3\)</span> is already an <a href="../chapters/direct-proof.html#def-integers">integer</a>.</li>
+<li><span class="math inline">\(\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2\)</span>, because <span class="math inline">\(-2 \le -1.5 &lt; -1\)</span>.</li>
 </ul>
+<p>The <a href="../chapters/relations.html#def-graph">graph</a> of <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is a staircase: each step starts at an integer, with a filled dot, and stops before the next integer, at an open dot.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[Code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># one step per integer k, from x = k to x = k + 1 at height k</span></span>
+<span id="cb2-2"><a aria-label="2"></a>k <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">3</span><span class="sc">:</span><span class="dv">2</span></span>
+<span id="cb2-3"><a aria-label="3"></a>steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> k, <span class="at">xend =</span> k <span class="sc">+</span> <span class="dv">1</span>, <span class="at">y =</span> k)</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a>floor_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(steps) <span class="sc">+</span></span>
+<span id="cb2-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">xend =</span> xend, <span class="at">y =</span> y, <span class="at">yend =</span> y)) <span class="sc">+</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb2-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb2-9"><a aria-label="9"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> xend, <span class="at">y =</span> y),</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="at">size =</span> <span class="dv">2</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"floor of x"</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a></span>
+<span id="cb2-14"><a aria-label="14"></a>floor_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="loop-invariants_files/figure-html/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="loop-invariants_files/figure-html/unnamed-chunk-1-1.png" alt="The graph of the floor function from -3 to 3. It is a staircase of horizontal steps one unit long. Each step starts with a filled dot at an integer k at height k and ends with an open dot at k + 1." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
 </div>
 </section>
 <section class="slide level2">
@@ -496,6 +528,7 @@
 <div id="exm-root-off-by-one" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A version of <code>root</code> that is not correct)</strong></span> Change <code>r := 0</code> in <code>root</code> to <code>r := 1</code>, and keep the rest. On the input <span class="math inline">\(n = 0\)</span>, which satisfies the precondition of <a href="#/exm-root-spec" class="quarto-xref">Example&nbsp;2</a>, the condition <span class="math inline">\((1 + 1)^2 \le 0\)</span> is false at the first test, so the loop body never runs and the algorithm returns <span class="math inline">\(r = 1\)</span>. But <span class="math inline">\(1^2 = 1 &gt; 0\)</span>, so the postcondition <span class="math inline">\(r^2 \le n\)</span> is false. One input is enough to show that this version is not correct (<a href="#/def-correct-algorithm" class="quarto-xref">Definition&nbsp;4</a>), even though it returns the right value for every <span class="math inline">\(n \ge 1\)</span>.</p>
 <p>To show that an algorithm <em>is</em> correct, we need an argument that covers every input at once.</p>
+<!-- no-figure: a single counterexample input, traced in one line -->
 </div>
 </section></section>
 <section>
@@ -535,10 +568,10 @@
 <div id="exm-for-as-while" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (The guard of a <code>for</code> loop)</strong></span> The guard (<a href="#/def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) of <code>root</code> (<a href="#/exr-root-trace" class="quarto-xref">Exercise&nbsp;1</a>) is <span class="math inline">\((r + 1)^2 \le n\)</span>.</p>
 <p>A <code>for</code> loop is a <code>while</code> loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither <code>i</code> nor <code>b</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a aria-label="1"></a>for i := a to b              i := a</span>
-<span id="cb2-2"><a aria-label="2"></a>    body                     while i &lt;= b</span>
-<span id="cb2-3"><a aria-label="3"></a>                                 body</span>
-<span id="cb2-4"><a aria-label="4"></a>                                 i := i + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>for i := a to b              i := a</span>
+<span id="cb3-2"><a aria-label="2"></a>    body                     while i &lt;= b</span>
+<span id="cb3-3"><a aria-label="3"></a>                                 body</span>
+<span id="cb3-4"><a aria-label="4"></a>                                 i := i + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>So the guard of <code>for i := a to b</code> is <span class="math inline">\(i \le b\)</span>, and the loop stops at the first test where <span class="math inline">\(i = b + 1\)</span>, or at once if <span class="math inline">\(a &gt; b\)</span>.</p>
 </div>
 </section>
@@ -602,13 +635,13 @@ n &lt; (r + 1)^2,
 
 <div id="exr-halving-stops" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>procedure halvings(n)    // n is a positive integer</span>
-<span id="cb3-2"><a aria-label="2"></a>    k := n</span>
-<span id="cb3-3"><a aria-label="3"></a>    c := 0</span>
-<span id="cb3-4"><a aria-label="4"></a>    while k &gt;= 2</span>
-<span id="cb3-5"><a aria-label="5"></a>        k := floor(k / 2)</span>
-<span id="cb3-6"><a aria-label="6"></a>        c := c + 1</span>
-<span id="cb3-7"><a aria-label="7"></a>    return c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a>procedure halvings(n)    // n is a positive integer</span>
+<span id="cb4-2"><a aria-label="2"></a>    k := n</span>
+<span id="cb4-3"><a aria-label="3"></a>    c := 0</span>
+<span id="cb4-4"><a aria-label="4"></a>    while k &gt;= 2</span>
+<span id="cb4-5"><a aria-label="5"></a>        k := floor(k / 2)</span>
+<span id="cb4-6"><a aria-label="6"></a>        c := c + 1</span>
+<span id="cb4-7"><a aria-label="7"></a>    return c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here <code>floor(x)</code> is the floor <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> (<a href="#/def-floor" class="quarto-xref">Definition&nbsp;1</a>) of <span class="math inline">\(x\)</span>. Explain why the loop stops for every positive integer <span class="math inline">\(n\)</span>.</p>
 </div>
 </section>
@@ -643,14 +676,14 @@ n &lt; (r + 1)^2,
 
 <div id="exm-countdown" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (A countdown timer)</strong></span> The algorithm <code>countdown</code> counts down a timer that starts at <span class="math inline">\(x\)</span> minutes and 0 seconds, one second per pass:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a>procedure countdown(x)   // x is a non-negative integer</span>
-<span id="cb4-2"><a aria-label="2"></a>    y := 0               // x is the minutes, y the seconds</span>
-<span id="cb4-3"><a aria-label="3"></a>    while x &gt; 0 or y &gt; 0</span>
-<span id="cb4-4"><a aria-label="4"></a>        if y &gt; 0</span>
-<span id="cb4-5"><a aria-label="5"></a>            y := y - 1</span>
-<span id="cb4-6"><a aria-label="6"></a>        else</span>
-<span id="cb4-7"><a aria-label="7"></a>            x := x - 1</span>
-<span id="cb4-8"><a aria-label="8"></a>            y := 59</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a>procedure countdown(x)   // x is a non-negative integer</span>
+<span id="cb5-2"><a aria-label="2"></a>    y := 0               // x is the minutes, y the seconds</span>
+<span id="cb5-3"><a aria-label="3"></a>    while x &gt; 0 or y &gt; 0</span>
+<span id="cb5-4"><a aria-label="4"></a>        if y &gt; 0</span>
+<span id="cb5-5"><a aria-label="5"></a>            y := y - 1</span>
+<span id="cb5-6"><a aria-label="6"></a>        else</span>
+<span id="cb5-7"><a aria-label="7"></a>            x := x - 1</span>
+<span id="cb5-8"><a aria-label="8"></a>            y := 59</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Neither <code>x</code> nor <code>y</code> is a loop variant (<a href="#/def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>): <code>x</code> stays the same while <code>y</code> counts down, and <code>y</code> jumps from 0 to 59 when <code>x</code> goes down. The total number of seconds left, <span class="math inline">\(60x + y\)</span>, is one.</p>
 <p>To see this, first let <span class="math inline">\(I\)</span> be the statement “<code>x</code> and <code>y</code> are integers with <span class="math inline">\(x \ge 0\)</span> and <span class="math inline">\(0 \le y \le 59\)</span>”. At the first test, <span class="math inline">\(x \ge 0\)</span> and <span class="math inline">\(y = 0\)</span>, so <span class="math inline">\(I\)</span> is true. Suppose <span class="math inline">\(I\)</span> and the guard are true at a test. If <span class="math inline">\(y &gt; 0\)</span>, the body replaces <code>y</code> with <span class="math inline">\(y - 1\)</span>, which is between 0 and 58, and leaves <code>x</code> alone. Otherwise <span class="math inline">\(y = 0\)</span>, so the guard says <span class="math inline">\(x &gt; 0\)</span>, and the body replaces <code>x</code> with <span class="math inline">\(x - 1 \ge 0\)</span> and <code>y</code> with 59. Either way <span class="math inline">\(I\)</span> is true at the next test, so by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(I\)</span> is a loop invariant.</p>
 <p>So <span class="math inline">\(60x + y \ge 0\)</span> at every test. Each pass through the body lowers <span class="math inline">\(60x + y\)</span> by exactly 1: if <span class="math inline">\(y &gt; 0\)</span>, the new value is <span class="math inline">\(60x + (y - 1)\)</span>, and if <span class="math inline">\(y = 0\)</span>, the new value is</p>
@@ -669,11 +702,11 @@ n &lt; (r + 1)^2,
 
 <div id="rem-collatz-loop" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (A loop nobody knows how to stop). </span>The process of <a href="../chapters/propositional-logic.html#exm-collatz">Example: A proposition whose truth value nobody knows</a> is the loop</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a>while n != 1</span>
-<span id="cb5-2"><a aria-label="2"></a>    if n is even</span>
-<span id="cb5-3"><a aria-label="3"></a>        n := n / 2</span>
-<span id="cb5-4"><a aria-label="4"></a>    else</span>
-<span id="cb5-5"><a aria-label="5"></a>        n := 3 * n + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a>while n != 1</span>
+<span id="cb6-2"><a aria-label="2"></a>    if n is even</span>
+<span id="cb6-3"><a aria-label="3"></a>        n := n / 2</span>
+<span id="cb6-4"><a aria-label="4"></a>    else</span>
+<span id="cb6-5"><a aria-label="5"></a>        n := 3 * n + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>on a positive integer <span class="math inline">\(n\)</span>. Nobody knows whether it stops for every positive integer <span class="math inline">\(n\)</span>: that is the Collatz conjecture <span class="citation" data-cites="wikipedia_collatz_conjecture">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>. So nobody has found a loop variant (<a href="#/def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) for it, since <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.</p>
 </div>
 </section></section>
@@ -686,13 +719,13 @@ n &lt; (r + 1)^2,
 
 <div id="exr-reverse-sum" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (The two ends of a reversal)</strong></span> The algorithm <code>reverse</code> reverses an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 0\)</span>, by swapping its outermost entries and moving inward:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a>procedure reverse(A, n)  // A[1..n] is an array, n &gt;= 0</span>
-<span id="cb6-2"><a aria-label="2"></a>    i := 1</span>
-<span id="cb6-3"><a aria-label="3"></a>    j := n</span>
-<span id="cb6-4"><a aria-label="4"></a>    while i &lt; j</span>
-<span id="cb6-5"><a aria-label="5"></a>        swap A[i] and A[j]</span>
-<span id="cb6-6"><a aria-label="6"></a>        i := i + 1</span>
-<span id="cb6-7"><a aria-label="7"></a>        j := j - 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a aria-label="1"></a>procedure reverse(A, n)  // A[1..n] is an array, n &gt;= 0</span>
+<span id="cb7-2"><a aria-label="2"></a>    i := 1</span>
+<span id="cb7-3"><a aria-label="3"></a>    j := n</span>
+<span id="cb7-4"><a aria-label="4"></a>    while i &lt; j</span>
+<span id="cb7-5"><a aria-label="5"></a>        swap A[i] and A[j]</span>
+<span id="cb7-6"><a aria-label="6"></a>        i := i + 1</span>
+<span id="cb7-7"><a aria-label="7"></a>        j := j - 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Show that <span class="math inline">\(i + j = n + 1\)</span> is a loop invariant (<a href="#/def-loop-invariant" class="quarto-xref">Definition&nbsp;6</a>) of its loop.</p>
 </div>
 </section>
@@ -759,13 +792,13 @@ A[j] = B[i] = B[n + 1 - j],
 
 <div id="exr-repeat-trace" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Looking for a repeated entry)</strong></span> The algorithm <code>has_repeat</code> decides whether some value appears twice in an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 1\)</span>, by comparing every pair of positions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a aria-label="1"></a>procedure has_repeat(A, n)   // A[1..n] is an array, n &gt;= 1</span>
-<span id="cb7-2"><a aria-label="2"></a>    found := false</span>
-<span id="cb7-3"><a aria-label="3"></a>    for i := 1 to n - 1</span>
-<span id="cb7-4"><a aria-label="4"></a>        for j := i + 1 to n</span>
-<span id="cb7-5"><a aria-label="5"></a>            if A[i] = A[j]</span>
-<span id="cb7-6"><a aria-label="6"></a>                found := true</span>
-<span id="cb7-7"><a aria-label="7"></a>    return found</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a aria-label="1"></a>procedure has_repeat(A, n)   // A[1..n] is an array, n &gt;= 1</span>
+<span id="cb8-2"><a aria-label="2"></a>    found := false</span>
+<span id="cb8-3"><a aria-label="3"></a>    for i := 1 to n - 1</span>
+<span id="cb8-4"><a aria-label="4"></a>        for j := i + 1 to n</span>
+<span id="cb8-5"><a aria-label="5"></a>            if A[i] = A[j]</span>
+<span id="cb8-6"><a aria-label="6"></a>                found := true</span>
+<span id="cb8-7"><a aria-label="7"></a>    return found</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run <code>has_repeat</code> on the array <span class="math inline">\(A = (3, 1, 4, 1)\)</span>, with <span class="math inline">\(n = 4\)</span>. List the pairs <span class="math inline">\((i, j)\)</span> that the inner loop compares, in order, and give the first pair at which <code>found</code> becomes true.</p>
 </div>
 </section>
@@ -1566,6 +1599,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         }
       });
       </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
     
 
 </body></html>

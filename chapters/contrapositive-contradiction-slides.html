@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 17:20:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 17:33:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -332,11 +332,19 @@
 <section class="slide level2">
 
 <div id="exm-congruence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Congruences)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1 (Clock arithmetic)</strong></span> &nbsp;</p>
 <ul>
-<li>By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;1</a>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</li>
-<li>A 24-hour clock that reads <span class="math inline">\(19\)</span> shows the same hour as a 12-hour clock that reads <span class="math inline">\(7\)</span>, and <span class="math inline">\(19 \equiv 7 \pmod{12}\)</span>, because <span class="math inline">\(19 - 7 = 12 = 12 \cdot 1\)</span>.</li>
+<li><span class="math inline">\(17\)</span> is <a href="#/def-congruence">congruent to <span class="math inline">\(5\)</span> modulo <span class="math inline">\(12\)</span></a>, <span class="math inline">\(17 \equiv 5 \pmod{12}\)</span>, because <span class="math inline">\(17 - 5 = 12\)</span> and <span class="math inline">\(12 \mid 12\)</span>. On a 12-hour clock, hour 17 is 5 o’clock.</li>
+<li><span class="math inline">\(17 \not\equiv 4 \pmod{12}\)</span>, because <span class="math inline">\(17 - 4 = 13\)</span> and <span class="math inline">\(12 \nmid 13\)</span>.</li>
 </ul>
+<!-- no-figure: two single congruences -->
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exm-minus-eight-congruences" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;1</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
+<!-- no-figure: four single congruences -->
 </div>
 </section>
 <section class="slide level2">
@@ -374,12 +382,13 @@
 </section>
 <section class="slide level2">
 
-<div id="exm-contrapositive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Contrapositives)</strong></span> &nbsp;</p>
+<div id="exm-mammal-contrapositive" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Contrapositives)</strong></span> &nbsp;</p>
 <ul>
 <li>The contrapositive of “if <span class="math inline">\(x\)</span> is a human, then <span class="math inline">\(x\)</span> is a mammal” is “if <span class="math inline">\(x\)</span> is not a mammal, then <span class="math inline">\(x\)</span> is not a human”.</li>
 <li>In <a href="#/exr-sum-odd" class="quarto-xref">Exercise&nbsp;2</a>, <span class="math inline">\(P\)</span> is “<span class="math inline">\(x + y\)</span> is odd” and <span class="math inline">\(Q\)</span> is “<span class="math inline">\(x \ne y\)</span>”. The negation of <span class="math inline">\(Q\)</span> is “<span class="math inline">\(x = y\)</span>” (<a href="../chapters/propositional-logic.html#def-not">Definition: Not</a>), so the contrapositive is “if <span class="math inline">\(x = y\)</span>, then <span class="math inline">\(x + y\)</span> is not odd”, which is what <a href="#/sol-sum-odd" class="quarto-xref">Solution&nbsp;2</a> proved.</li>
 </ul>
+<!-- no-figure: two reworded conditionals; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -394,7 +403,7 @@
 <section class="slide level2">
 
 <div id="exm-contrapositive-not-converse" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A proposition and its contrapositive)</strong></span> Take “if today is Saturday, then today is a weekend day”, which is true.</p>
+<p><span class="theorem-title"><strong>Example 4 (A proposition and its contrapositive)</strong></span> Take “if today is Saturday, then today is a weekend day”, which is true.</p>
 <p>Its contrapositive is “if today is not a weekend day, then today is not Saturday”. It is also true, as <a href="#/thm-contrapositive" class="quarto-xref">Theorem&nbsp;1</a> says it must be: Monday through Friday are the days that are not weekend days, and none of them is Saturday.</p>
 </div>
 </section>
@@ -407,7 +416,7 @@
 <section class="slide level2">
 
 <div id="exm-five-product" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (A product not divisible by <span class="math inline">\(5\)</span>)</strong></span> Claim: let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be integers. If <span class="math inline">\(5 \nmid xy\)</span>, then <span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (A product not divisible by <span class="math inline">\(5\)</span>)</strong></span> Claim: let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be integers. If <span class="math inline">\(5 \nmid xy\)</span>, then <span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>.</p>
 <p>A direct proof would start from <span class="math inline">\(5 \nmid xy\)</span>, which says only that <span class="math inline">\(xy\)</span> is not <span class="math inline">\(5\)</span> times an integer, and gives no equation to work with. By <a href="../chapters/equivalence-negation.html#thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, the negation of “<span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>” is “<span class="math inline">\(5 \mid x\)</span> or <span class="math inline">\(5 \mid y\)</span>”, so the contrapositive (<a href="#/def-contrapositive" class="quarto-xref">Definition&nbsp;2</a>) is “if <span class="math inline">\(5 \mid x\)</span> or <span class="math inline">\(5 \mid y\)</span>, then <span class="math inline">\(5 \mid xy\)</span>”. We prove it by cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
 <p><strong>Case 1: <span class="math inline">\(5 \mid x\)</span>.</strong> Then <span class="math inline">\(x = 5c\)</span> for some integer <span class="math inline">\(c\)</span> (<a href="../chapters/direct-proof.html#def-divides">Definition: Divides</a>), so</p>
 <p><span class="math display">\[
@@ -499,7 +508,7 @@ n^2
 <section class="slide level2">
 
 <div id="exm-proof-by-contradiction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (No integer is both even and odd)</strong></span> Suppose, for contradiction, that some integer <span class="math inline">\(n\)</span> is both even and odd (<a href="../chapters/direct-proof.html#def-even-odd">definition</a>). Then <span class="math inline">\(n = 2j\)</span> and <span class="math inline">\(n = 2k + 1\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
+<p><span class="theorem-title"><strong>Example 6 (No integer is both even and odd)</strong></span> Suppose, for contradiction, that some integer <span class="math inline">\(n\)</span> is both even and odd (<a href="../chapters/direct-proof.html#def-even-odd">definition</a>). Then <span class="math inline">\(n = 2j\)</span> and <span class="math inline">\(n = 2k + 1\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
 <p><span class="math display">\[
 \begin{aligned}
 2j &amp;= 2k + 1
@@ -530,7 +539,7 @@ P \equiv \mathopen{}\left(\neg P \Rightarrow (C \land \neg C)\right)\mathclose{}
 <section class="slide level2">
 
 <div id="exm-contradiction-works" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (The six and nine proof, read through the theorem)</strong></span> In <a href="#/sol-six-nine" class="quarto-xref">Solution&nbsp;4</a>, <span class="math inline">\(P\)</span> is “there are no integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 9n = 1\)</span>”, and <span class="math inline">\(C\)</span> is “<span class="math inline">\(3 \mid 1\)</span>”. The solution assumed <span class="math inline">\(\neg P\)</span>, that such integers exist, and derived both <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span>. That proves <span class="math inline">\(\neg P \Rightarrow (C \land \neg C)\)</span>, so, by <a href="#/thm-contradiction-works" class="quarto-xref">Theorem&nbsp;2</a>, it proves <span class="math inline">\(P\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (The six and nine proof, read through the theorem)</strong></span> In <a href="#/sol-six-nine" class="quarto-xref">Solution&nbsp;4</a>, <span class="math inline">\(P\)</span> is “there are no integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 9n = 1\)</span>”, and <span class="math inline">\(C\)</span> is “<span class="math inline">\(3 \mid 1\)</span>”. The solution assumed <span class="math inline">\(\neg P\)</span>, that such integers exist, and derived both <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span>. That proves <span class="math inline">\(\neg P \Rightarrow (C \land \neg C)\)</span>, so, by <a href="#/thm-contradiction-works" class="quarto-xref">Theorem&nbsp;2</a>, it proves <span class="math inline">\(P\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -560,7 +569,7 @@ Therefore <span class="math inline">\(C\)</span> and <span class="math inline">\
 <section class="slide level2">
 
 <div id="exm-number-plus-reciprocal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A number plus its reciprocal)</strong></span> Claim: let <span class="math inline">\(x\)</span> be a real number. If <span class="math inline">\(x &gt; 0\)</span>, then <span class="math inline">\(x + \frac{1}{x} \ge 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (A number plus its reciprocal)</strong></span> Claim: let <span class="math inline">\(x\)</span> be a real number. If <span class="math inline">\(x &gt; 0\)</span>, then <span class="math inline">\(x + \frac{1}{x} \ge 2\)</span>.</p>
 <p>Suppose, for contradiction, that <span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(x + \frac{1}{x} &lt; 2\)</span>. Since <span class="math inline">\(x &gt; 0\)</span>, multiplying both sides by <span class="math inline">\(x\)</span> keeps the inequality, so</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -629,7 +638,7 @@ x^2 - 2x + 1
 <section class="slide level2">
 
 <div id="exm-rational-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Rational numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Rational numbers)</strong></span> &nbsp;</p>
 <ul>
 <li><span class="math inline">\(\frac{3}{4}\)</span> is rational, with <span class="math inline">\(a = 3\)</span> and <span class="math inline">\(b = 4\)</span>.</li>
 <li><span class="math inline">\(0.75\)</span> is rational, because <span class="math inline">\(0.75 = \frac{3}{4}\)</span>.</li>
@@ -647,7 +656,7 @@ x^2 - 2x + 1
 <section class="slide level2">
 
 <div id="exm-irrational-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Irrational numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Irrational numbers)</strong></span> &nbsp;</p>
 <ul>
 <li><span class="math inline">\(\sqrt{2} = 1.41421\ldots\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of <span class="math inline">\(2\)</span>, is irrational: no fraction of integers <span class="math inline">\(\frac{a}{b}\)</span> squares to <span class="math inline">\(2\)</span> <span class="citation" data-cites="wikipedia_square_root_of_2">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026i</a>)</span>.</li>
 <li><span class="math inline">\(\pi = 3.14159\ldots\)</span> is irrational <span class="citation" data-cites="wikipedia_proof_that_pi_is_irrational">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span>.</li>
@@ -674,7 +683,7 @@ x^2 - 2x + 1
 <section class="slide level2">
 
 <div id="exm-sqrt-two-step" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The step in the proof, on a fraction near <span class="math inline">\(\sqrt{2}\)</span>)</strong></span> The proof of <a href="#/thm-sqrt-two" class="quarto-xref">Theorem&nbsp;3</a> turns a fraction <span class="math inline">\(\frac{a}{b}\)</span> into <span class="math inline">\(\frac{2b - a}{a - b}\)</span>. Applied to <span class="math inline">\(\frac{7}{5} = 1.4\)</span>, whose square is <span class="math inline">\(\frac{49}{25} = 1.96\)</span>, it gives <span class="math inline">\(\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5\)</span>, whose square is <span class="math inline">\(\frac{9}{4} = 2.25\)</span>. Neither fraction is exactly <span class="math inline">\(\sqrt{2}\)</span>, and the step moved from denominator <span class="math inline">\(5\)</span> to the smaller denominator <span class="math inline">\(2\)</span>. If some fraction were exactly <span class="math inline">\(\sqrt{2}\)</span>, the step would give another fraction exactly equal to <span class="math inline">\(\sqrt{2}\)</span>, with a smaller positive denominator, and a smallest positive denominator could not exist.</p>
+<p><span class="theorem-title"><strong>Example 11 (The step in the proof, on a fraction near <span class="math inline">\(\sqrt{2}\)</span>)</strong></span> The proof of <a href="#/thm-sqrt-two" class="quarto-xref">Theorem&nbsp;3</a> turns a fraction <span class="math inline">\(\frac{a}{b}\)</span> into <span class="math inline">\(\frac{2b - a}{a - b}\)</span>. Applied to <span class="math inline">\(\frac{7}{5} = 1.4\)</span>, whose square is <span class="math inline">\(\frac{49}{25} = 1.96\)</span>, it gives <span class="math inline">\(\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5\)</span>, whose square is <span class="math inline">\(\frac{9}{4} = 2.25\)</span>. Neither fraction is exactly <span class="math inline">\(\sqrt{2}\)</span>, and the step moved from denominator <span class="math inline">\(5\)</span> to the smaller denominator <span class="math inline">\(2\)</span>. If some fraction were exactly <span class="math inline">\(\sqrt{2}\)</span>, the step would give another fraction exactly equal to <span class="math inline">\(\sqrt{2}\)</span>, with a smaller positive denominator, and a smallest positive denominator could not exist.</p>
 </div>
 </section></section>
 <section>
@@ -708,12 +717,13 @@ x^2 - 2x + 1
 <section class="slide level2">
 
 <div id="exm-prime" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Prime and not prime)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (Primes and non-primes)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(7\)</span>, <span class="math inline">\(11\)</span> and <span class="math inline">\(13\)</span> are prime.</li>
-<li><span class="math inline">\(9\)</span> is not prime, because <span class="math inline">\(3 \mid 9\)</span>, and <span class="math inline">\(3\)</span> is neither <span class="math inline">\(1\)</span> nor <span class="math inline">\(9\)</span>.</li>
-<li><span class="math inline">\(1\)</span> is not prime, because <a href="#/def-prime" class="quarto-xref">Definition&nbsp;7</a> applies only to integers <span class="math inline">\(n \ge 2\)</span>.</li>
+<li><span class="math inline">\(7\)</span> is <a href="#/def-prime">prime</a>: none of <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(6\)</span> <a href="../chapters/direct-proof.html#def-divides">divides</a> <span class="math inline">\(7\)</span>, and no <a href="../chapters/direct-proof.html#def-integers">integer</a> above <span class="math inline">\(7\)</span> does, so its only positive divisors are <span class="math inline">\(1\)</span> and <span class="math inline">\(7\)</span>. The primes below <span class="math inline">\(15\)</span> are <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(7\)</span>, <span class="math inline">\(11\)</span> and <span class="math inline">\(13\)</span>.</li>
+<li><span class="math inline">\(9\)</span> is not prime, because <span class="math inline">\(3\)</span> divides <span class="math inline">\(9\)</span>.</li>
+<li><span class="math inline">\(1\)</span> is not prime, because the definition requires <span class="math inline">\(n \ge 2\)</span>.</li>
 </ul>
+<!-- no-figure: three single numbers -->
 </div>
 </section>
 <section class="slide level2">
@@ -735,7 +745,7 @@ x^2 - 2x + 1
 <section class="slide level2">
 
 <div id="exm-euclid-number" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (The number <span class="math inline">\(N\)</span> in the proof)</strong></span> The proof of <a href="#/thm-infinitely-many-primes" class="quarto-xref">Theorem&nbsp;4</a> does not claim that <span class="math inline">\(N\)</span> is prime.</p>
+<p><span class="theorem-title"><strong>Example 13 (The number <span class="math inline">\(N\)</span> in the proof)</strong></span> The proof of <a href="#/thm-infinitely-many-primes" class="quarto-xref">Theorem&nbsp;4</a> does not claim that <span class="math inline">\(N\)</span> is prime.</p>
 <ul>
 <li>From the list <span class="math inline">\(2, 3, 5\)</span>, <span class="math inline">\(N = 2 \cdot 3 \cdot 5 + 1 = 31\)</span>, which is prime.</li>
 <li>From the list <span class="math inline">\(2, 3, 5, 7, 11, 13\)</span>, <span class="math inline">\(N = 30030 + 1 = 30031 = 59 \cdot 509\)</span>, which is not prime. Its prime divisors <span class="math inline">\(59\)</span> and <span class="math inline">\(509\)</span> are not in the list, which is what the proof needs: every list of primes misses some prime.</li>

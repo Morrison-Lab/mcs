@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -545,7 +545,12 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Some factorials)** By [Definition 10](#def-factorial), $1! = 1$, $3! = 1 \cdot 2 \cdot 3 = 6$ and $5! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$. The number of orders in which 5 different books can stand on a shelf is $5! = 120$: 5 choices for the first, then 4 for the second, and so on.
+> **Example 11 (Factorials)**  
+>
+> - ${{3}!} = 1 \cdot 2 \cdot 3 = 6$.
+> - ${{4}!} = 1 \cdot 2 \cdot 3 \cdot 4 = 24$.
+> - ${{5}!} = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$, which is the number of orders in which $5$ different books can stand on a shelf: $5$ choices for the first, then $4$ for the second, and so on.
+> - ${{0}!} = 1$, by the [definition of the factorial](#def-factorial).
 
 > **NOTE:**
 >

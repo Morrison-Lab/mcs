@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -46,10 +46,14 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Congruences)**  
+> **Example 1 (Clock arithmetic)**  
 >
-> - By [Solution 1](#sol-minus-eight), $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
-> - A 24-hour clock that reads $19$ shows the same hour as a 12-hour clock that reads $7$, and $19 \equiv 7 \pmod{12}$, because $19 - 7 = 12 = 12 \cdot 1$.
+> - $17$ is [congruent to](#def-congruence) $5$ modulo $12$, $17 \equiv 5 \pmod{12}$, because $17 - 5 = 12$ and $12 \mid 12$. On a 12-hour clock, hour 17 is 5 o’clock.
+> - $17 \not\equiv 4 \pmod{12}$, because $17 - 4 = 13$ and $12 \nmid 13$.
+
+> **NOTE:**
+>
+> **Example 2 (Congruences to** $8$ modulo $5$) By [Solution 1](#sol-minus-eight), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
 
 > **NOTE:**
 >
@@ -79,7 +83,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Contrapositives)**  
+> **Example 3 (Contrapositives)**  
 >
 > - The contrapositive of “if $x$ is a human, then $x$ is a mammal” is “if $x$ is not a mammal, then $x$ is not a human”.
 > - In [Exercise 2](#exr-sum-odd), $P$ is “$x + y$ is odd” and $Q$ is “$x \ne y$”. The negation of $Q$ is “$x = y$” ([Definition: Not](../chapters/propositional-logic.llms.md#def-not)), so the contrapositive is “if $x = y$, then $x + y$ is not odd”, which is what [Solution 2](#sol-sum-odd) proved.
@@ -96,7 +100,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (A proposition and its contrapositive)** Take “if today is Saturday, then today is a weekend day”, which is true.
+> **Example 4 (A proposition and its contrapositive)** Take “if today is Saturday, then today is a weekend day”, which is true.
 >
 > Its contrapositive is “if today is not a weekend day, then today is not Saturday”. It is also true, as [Theorem 1](#thm-contrapositive) says it must be: Monday through Friday are the days that are not weekend days, and none of them is Saturday.
 
@@ -106,7 +110,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (A product not divisible by** $5$) Claim: let $x$ and $y$ be integers. If $5 \nmid xy$, then $5 \nmid x$ and $5 \nmid y$.
+> **Example 5 (A product not divisible by** $5$) Claim: let $x$ and $y$ be integers. If $5 \nmid xy$, then $5 \nmid x$ and $5 \nmid y$.
 >
 > A direct proof would start from $5 \nmid xy$, which says only that $xy$ is not $5$ times an integer, and gives no equation to work with. By [De Morgan’s law for a conjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-logic), the negation of “$5 \nmid x$ and $5 \nmid y$” is “$5 \mid x$ or $5 \mid y$”, so the contrapositive ([Definition 2](#def-contrapositive)) is “if $5 \mid x$ or $5 \mid y$, then $5 \mid xy$”. We prove it by cases ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
 >
@@ -188,7 +192,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/direct-proof.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
+> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/direct-proof.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
 >
 > $$\begin{aligned}
 > 2j &= 2k + 1
@@ -227,7 +231,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The six and nine proof, read through the theorem)** In [Solution 4](#sol-six-nine), $P$ is “there are no integers $m$ and $n$ with $6m + 9n = 1$”, and $C$ is “$3 \mid 1$”. The solution assumed $\neg P$, that such integers exist, and derived both $C$ and $\neg C$. That proves $\neg P \Rightarrow (C \land \neg C)$, so, by [Theorem 2](#thm-contradiction-works), it proves $P$.
+> **Example 7 (The six and nine proof, read through the theorem)** In [Solution 4](#sol-six-nine), $P$ is “there are no integers $m$ and $n$ with $6m + 9n = 1$”, and $C$ is “$3 \mid 1$”. The solution assumed $\neg P$, that such integers exist, and derived both $C$ and $\neg C$. That proves $\neg P \Rightarrow (C \land \neg C)$, so, by [Theorem 2](#thm-contradiction-works), it proves $P$.
 
 > **NOTE:**
 >
@@ -251,7 +255,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (A number plus its reciprocal)** Claim: let $x$ be a real number. If $x > 0$, then $x + \frac{1}{x} \ge 2$.
+> **Example 8 (A number plus its reciprocal)** Claim: let $x$ be a real number. If $x > 0$, then $x + \frac{1}{x} \ge 2$.
 >
 > Suppose, for contradiction, that $x > 0$ and $x + \frac{1}{x} < 2$. Since $x > 0$, multiplying both sides by $x$ keeps the inequality, so
 >
@@ -307,7 +311,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Rational numbers)**  
+> **Example 9 (Rational numbers)**  
 >
 > - $\frac{3}{4}$ is rational, with $a = 3$ and $b = 4$.
 > - $0.75$ is rational, because $0.75 = \frac{3}{4}$.
@@ -320,7 +324,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Irrational numbers)**  
+> **Example 10 (Irrational numbers)**  
 >
 > - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is irrational: no fraction of integers $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026i](#ref-wikipedia_square_root_of_2)).
 > - $\pi = 3.14159\ldots$ is irrational ([Wikipedia contributors 2026g](#ref-wikipedia_proof_that_pi_is_irrational)).
@@ -362,7 +366,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (The step in the proof, on a fraction near** $\sqrt{2}$) The proof of [Theorem 3](#thm-sqrt-two) turns a fraction $\frac{a}{b}$ into $\frac{2b - a}{a - b}$. Applied to $\frac{7}{5} = 1.4$, whose square is $\frac{49}{25} = 1.96$, it gives $\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5$, whose square is $\frac{9}{4} = 2.25$. Neither fraction is exactly $\sqrt{2}$, and the step moved from denominator $5$ to the smaller denominator $2$. If some fraction were exactly $\sqrt{2}$, the step would give another fraction exactly equal to $\sqrt{2}$, with a smaller positive denominator, and a smallest positive denominator could not exist.
+> **Example 11 (The step in the proof, on a fraction near** $\sqrt{2}$) The proof of [Theorem 3](#thm-sqrt-two) turns a fraction $\frac{a}{b}$ into $\frac{2b - a}{a - b}$. Applied to $\frac{7}{5} = 1.4$, whose square is $\frac{49}{25} = 1.96$, it gives $\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5$, whose square is $\frac{9}{4} = 2.25$. Neither fraction is exactly $\sqrt{2}$, and the step moved from denominator $5$ to the smaller denominator $2$. If some fraction were exactly $\sqrt{2}$, the step would give another fraction exactly equal to $\sqrt{2}$, with a smaller positive denominator, and a smallest positive denominator could not exist.
 
 # 5 Infinitely many primes
 
@@ -384,11 +388,11 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Prime and not prime)**  
+> **Example 12 (Primes and non-primes)**  
 >
-> - $2$, $3$, $5$, $7$, $11$ and $13$ are prime.
-> - $9$ is not prime, because $3 \mid 9$, and $3$ is neither $1$ nor $9$.
-> - $1$ is not prime, because [Definition 7](#def-prime) applies only to integers $n \ge 2$.
+> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/direct-proof.llms.md#def-divides) $7$, and no [integer](../chapters/direct-proof.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
+> - $9$ is not prime, because $3$ divides $9$.
+> - $1$ is not prime, because the definition requires $n \ge 2$.
 
 > **NOTE:**
 >
@@ -424,7 +428,7 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The number** $N$ in the proof) The proof of [Theorem 4](#thm-infinitely-many-primes) does not claim that $N$ is prime.
+> **Example 13 (The number** $N$ in the proof) The proof of [Theorem 4](#thm-infinitely-many-primes) does not claim that $N$ is prime.
 >
 > - From the list $2, 3, 5$, $N = 2 \cdot 3 \cdot 5 + 1 = 31$, which is prime.
 > - From the list $2, 3, 5, 7, 11, 13$, $N = 30030 + 1 = 30031 = 59 \cdot 509$, which is not prime. Its prime divisors $59$ and $509$ are not in the list, which is what the proof needs: every list of primes misses some prime.

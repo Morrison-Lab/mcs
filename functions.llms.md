@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -769,11 +769,45 @@ Figure 9: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ 
 
 > **NOTE:**
 >
-> **Theorem 1 (The unit interval is not countable)** The interval $[0, 1]$ is not [countable](#def-countable-set).
+> *Remark 8* (Numbers with only one decimal expansion). These notes use one more fact about the real numbers without proving it. A real number has two decimal expansions only if one of them ends in repeating $9$s and the other in repeating $0$s, as $0.999\ldots$ and $1.000\ldots$ do ([Remark: A working definition](chapters/sets.llms.md#rem-real-numbers-working-definition)). So a number whose decimal places are all $4$s and $5$s, such as $0.545454\ldots$, has only one decimal expansion.
 
 > **NOTE:**
 >
-> *Remark 8* (Cantor’s diagonal argument). The standard [proof](proof-writing.llms.md#def-proof) is Cantor’s diagonal argument: given any sequence of numbers in $[0, 1]$, it builds a number in $[0, 1]$ whose [decimal expansion](number-systems.llms.md#def-real-numbers) differs from the $n$th number’s in the $n$th digit (its $n$th decimal place, one of $0, 1, \ldots, 9$), so the sequence misses it ([Wikipedia contributors 2026b](#ref-wikipedia_cantors_diagonal_argument)). One way to choose the $n$th digit is to use $5$, unless the $n$th number’s $n$th digit is $5$, in which case use $4$. For example, if the sequence starts $0.1234\ldots$, $0.3579\ldots$, $0.2468\ldots$, the diagonal digits are $1$, $5$, and $6$, so the new number starts $0.545\ldots$, which differs from the first number in the first digit, from the second in the second digit, and from the third in the third digit.
+> **Theorem 1 (The real numbers are not countable)** The set of real numbers $\mathbb{R}$ ([Definition: Real numbers](chapters/sets.llms.md#def-real-numbers)) is not countable ([Definition 26](#def-countable-set)) ([Wikipedia contributors 2026b](#ref-wikipedia_cantors_diagonal_argument)).
+
+> **NOTE:**
+>
+> *Proof*. Suppose, for contradiction ([Definition: Proof by contradiction](chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)), that $\mathbb{R}$ is countable. $\mathbb{R}$ is not finite, because it contains the natural numbers, and a list of every real number would include a list of every natural number, which cannot be finite ([Example 17](#exm-finite-set)). So the elements of $\mathbb{R}$ can be listed as a sequence $r_1, r_2, r_3, \ldots$ in which every real number appears. Write each $r_n$ as a decimal expansion, choosing one if $r_n$ has two. Let $d$ be the number between $0$ and $1$ whose $n$th decimal place is
+>
+> - $5$, if the $n$th decimal place of $r_n$ is not $5$;
+> - $4$, if the $n$th decimal place of $r_n$ is $5$.
+>
+> Then $d$ is a real number, so $d = r_m$ for some $m$. The decimal places of $d$ are all $4$s and $5$s, so $d$ has only one decimal expansion ([Remark 8](#rem-unique-expansion)), and the expansion chosen for $r_m$ must be that one. But the two expansions differ in the $m$th decimal place, by the choice of $d$. That is a contradiction, so $\mathbb{R}$ is not countable.
+
+> **NOTE:**
+>
+> **Example 19 (The diagonal number for a list)** Suppose a list of real numbers starts
+>
+> $$\begin{aligned}
+> r_1 &= 0.\mathbf{7}071\ldots \\
+> r_2 &= 3.1\mathbf{4}15\ldots \\
+> r_3 &= -2.71\mathbf{8}2\ldots \\
+> r_4 &= 0.555\mathbf{5}\ldots
+> \end{aligned}$$
+>
+> The bold digits are the $n$th decimal places of the $r_n$: $7$, $4$, $8$ and $5$. The proof of [Theorem 1](#thm-reals-uncountable) builds $d = 0.5554\ldots$, which differs from $r_1$ in the first decimal place, from $r_2$ in the second, from $r_3$ in the third, and from $r_4$ in the fourth. However the list continues, $d$ is not on it.
+
+> **NOTE:**
+>
+> **Theorem 2 (The unit interval is not countable)** The interval $[0, 1]$ is not [countable](#def-countable-set).
+
+> **NOTE:**
+>
+> *Proof*. The proof of [Theorem 1](#thm-reals-uncountable) works with $[0, 1]$ in place of $\mathbb{R}$. The interval $[0, 1]$ is not finite, since it contains the number $\frac{1}{n}$ for every positive integer $n$. The number $d$ that the proof builds has decimal places that are all $4$s and $5$s, so it has only one decimal expansion ([Remark 8](#rem-unique-expansion)), and $d \in [0.4, 0.6] \subseteq [0, 1]$. So no sequence of the numbers in $[0, 1]$ lists all of them.
+
+> **NOTE:**
+>
+> *Remark 9* (Cantor’s diagonal argument). The proofs of [Theorem 1](#thm-reals-uncountable) and [Theorem 2](#thm-interval-uncountable) are Cantor’s diagonal argument ([Wikipedia contributors 2026b](#ref-wikipedia_cantors_diagonal_argument)). Given a list of numbers, each proof builds a number $d$ that differs from the $n$th number of the list in its $n$th decimal place, as the bold digits in [Example 19](#exm-reals-uncountable) show.
 
 # Definitions on this page
 

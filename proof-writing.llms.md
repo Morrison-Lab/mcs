@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 This page collects general advice on how to write [proofs](#def-proof) and [derivations](#def-derivation). The goal of a proof is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle on this page serves that goal. The symbols for [logical entailment](#def-logical-entailment) are listed under [Definitions for proofs](#sec-proof-definitions) below.
 
@@ -171,8 +171,8 @@ This page collects general advice on how to write [proofs](#def-proof) and [deri
 >
 > Let $n$ be an [integer](number-systems.llms.md#def-integers). By [a biconditional is two conditionals](#thm-biconditional-split), to prove “$n$ is [even](number-systems.llms.md#def-even-odd) [if and only if](#def-iff) $n + 2$ is even”, it is enough to prove both conditionals:
 >
-> - If $n = 2m$, then $n + 2 = 2(m + 1)$, which is even.
-> - If $n + 2 = 2m$, then $n = 2(m - 1)$, which is even.
+> - If $n$ is even, then $n = 2m$ for some integer $m$, so $n + 2 = 2m + 2 = 2(m + 1)$, which is even, since $m + 1$ is an integer.
+> - If $n + 2$ is even, then $n + 2 = 2m$ for some integer $m$, so $n = 2m - 2 = 2(m - 1)$, which is even, since $m - 1$ is an integer.
 
 > **NOTE:**
 >

@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 17:20:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 17:33:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -338,11 +338,12 @@ x^2
 <section class="slide level2">
 
 <div id="exm-biconditional-split" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Proving both directions)</strong></span> Claim: let <span class="math inline">\(n\)</span> be an integer. Then <span class="math inline">\(n\)</span> is even if and only if <span class="math inline">\(n + 2\)</span> is even.</p>
-<p>By <a href="#/thm-biconditional-split" class="quarto-xref">Theorem&nbsp;1</a>, it is enough to prove two conditionals.</p>
+<p><span class="theorem-title"><strong>Example 1 (Proving an “if and only if” in two parts)</strong></span> &nbsp;</p>
+<!-- no-figure: two short conditionals; nothing to plot -->
+<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>. By <a href="#/thm-biconditional-split">a biconditional is two conditionals</a>, to prove “<span class="math inline">\(n\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> <span class="math inline">\(n + 2\)</span> is even”, it is enough to prove both conditionals:</p>
 <ul>
-<li>If <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span> (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>), so <span class="math inline">\(n + 2 = 2k + 2 = 2(k + 1)\)</span>, and <span class="math inline">\(k + 1\)</span> is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>). So <span class="math inline">\(n + 2\)</span> is even.</li>
-<li>If <span class="math inline">\(n + 2\)</span> is even, then <span class="math inline">\(n + 2 = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n = 2m - 2 = 2(m - 1)\)</span>, and <span class="math inline">\(m - 1\)</span> is an integer. So <span class="math inline">\(n\)</span> is even.</li>
+<li>If <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n + 2 = 2m + 2 = 2(m + 1)\)</span>, which is even, since <span class="math inline">\(m + 1\)</span> is an integer.</li>
+<li>If <span class="math inline">\(n + 2\)</span> is even, then <span class="math inline">\(n + 2 = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n = 2m - 2 = 2(m - 1)\)</span>, which is even, since <span class="math inline">\(m - 1\)</span> is an integer.</li>
 </ul>
 </div>
 </section>
@@ -370,7 +371,7 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 </section>
 <section class="slide level2">
 
-<div id="exm-equivalent-cycle" class="theorem example">
+<div id="exm-three-ways-odd" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Three ways to say “odd”)</strong></span> Let <span class="math inline">\(n\)</span> be an integer, and consider</p>
 <ul>
 <li><span class="math inline">\(P_1\)</span>: <span class="math inline">\(n\)</span> is odd;</li>
@@ -384,6 +385,7 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <li><span class="math inline">\(P_3 \Rightarrow P_1\)</span>: if <span class="math inline">\(n - 1 = 2j\)</span>, then <span class="math inline">\(n = 2j + 1\)</span>.</li>
 </ul>
 <p>In each step the new multiplier, <span class="math inline">\(k + 1\)</span>, <span class="math inline">\(m - 1\)</span> or <span class="math inline">\(j\)</span>, is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>). Proving all six conditionals between pairs would have taken twice as many steps.</p>
+<!-- no-figure: a chain of three conditionals; nothing to plot -->
 </div>
 </section></section>
 <section>
@@ -417,7 +419,7 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 </section>
 <section class="slide level2">
 
-<div id="exm-constructive-proof" class="theorem example">
+<div id="exm-half-positive" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Half of a positive number)</strong></span> Claim: for every positive real number <span class="math inline">\(x\)</span>, there is a positive real number <span class="math inline">\(y\)</span> with <span class="math inline">\(y &lt; x\)</span>.</p>
 <p>Let <span class="math inline">\(x\)</span> be a positive real number. We give a constructive proof of “there is a positive real number <span class="math inline">\(y\)</span> with <span class="math inline">\(y &lt; x\)</span>” for this <span class="math inline">\(x\)</span>: take <span class="math inline">\(y = \frac{x}{2}\)</span>. Then <span class="math inline">\(y &gt; 0\)</span>, because <span class="math inline">\(x &gt; 0\)</span>, and</p>
 <p><span class="math display">\[
@@ -433,6 +435,7 @@ x - y
 \]</span></p>
 <p>so <span class="math inline">\(y &lt; x\)</span>. The element named, <span class="math inline">\(\frac{x}{2}\)</span>, depends on <span class="math inline">\(x\)</span>, which a “for every <span class="math inline">\(x\)</span>, there is a <span class="math inline">\(y\)</span>” statement allows.</p>
 <p>The solution to <a href="#/exr-five-three" class="quarto-xref">Exercise&nbsp;2</a> is also a constructive proof: it names the integers <span class="math inline">\(2\)</span> and <span class="math inline">\(-3\)</span>.</p>
+<!-- no-figure: a written proof; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -443,7 +446,7 @@ x - y
 </section>
 <section class="slide level2">
 
-<div id="exm-nonconstructive-proof" class="theorem example">
+<div id="exm-irrational-power" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (An irrational power of an irrational number)</strong></span> Claim: there are irrational numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> (<a href="../chapters/contrapositive-contradiction.html#def-irrational-numbers">Definition: Irrational numbers</a>) for which <span class="math inline">\(x^y\)</span> is rational (<a href="../chapters/contrapositive-contradiction.html#def-rational-numbers">Definition: Rational numbers</a>).</p>
 <p>The number <span class="math inline">\(\sqrt{2}\)</span> is irrational (<a href="../chapters/contrapositive-contradiction.html#thm-sqrt-two">Theorem: <span class="math inline">\(\sqrt{2}\)</span> is irrational</a>). Consider <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span>, and take two cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
 <p><strong>Case 1: <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is rational.</strong> Then <span class="math inline">\(x = \sqrt{2}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span> work.</p>
@@ -462,6 +465,7 @@ x^y
 \]</span></p>
 <p>which is rational, since <span class="math inline">\(2 = \frac{2}{1}\)</span>.</p>
 <p>Every number is rational or irrational, so one of the cases holds, and the claim is true. The proof does not say which case holds, so it does not name a pair <span class="math inline">\(x, y\)</span> that works.</p>
+<!-- no-figure: a written proof by cases; nothing to plot -->
 </div>
 </section></section>
 <section>
@@ -489,13 +493,14 @@ x^y
 </section>
 <section class="slide level2">
 
-<div id="exm-disproof" class="theorem example">
+<div id="exm-no-integer-root-two" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (No integer squares to two)</strong></span> Claim to disprove: there is an integer <span class="math inline">\(n\)</span> with <span class="math inline">\(n^2 = 2\)</span>.</p>
 <p>By <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a>, its negation is “for every integer <span class="math inline">\(n\)</span>, <span class="math inline">\(n^2 \ne 2\)</span>”. We prove the negation by cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>). Let <span class="math inline">\(n\)</span> be an integer.</p>
 <ul>
 <li>If <span class="math inline">\(n\)</span> is <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, then <span class="math inline">\(n^2\)</span> is <span class="math inline">\(1\)</span>, <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, which is not <span class="math inline">\(2\)</span>.</li>
 <li>Otherwise <span class="math inline">\(n \le -2\)</span> or <span class="math inline">\(n \ge 2\)</span>, so <span class="math inline">\(\mathopen{}\left|n\right|\mathclose{} \ge 2\)</span>, and <span class="math inline">\(n^2 = \mathopen{}\left|n\right|\mathclose{}^2 \ge 2^2 = 4\)</span>, so <span class="math inline">\(n^2 \ne 2\)</span>.</li>
 </ul>
+<!-- no-figure: a written proof by cases; nothing to plot -->
 </div>
 </section>
 <section class="slide level2">

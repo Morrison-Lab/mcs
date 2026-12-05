@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -66,12 +66,12 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Proving both directions)** Claim: let $n$ be an integer. Then $n$ is even if and only if $n + 2$ is even.
+> **Example 1 (Proving an “if and only if” in two parts)**  
 >
-> By [Theorem 1](#thm-biconditional-split), it is enough to prove two conditionals.
+> Let $n$ be an [integer](../chapters/direct-proof.llms.md#def-integers). By [a biconditional is two conditionals](#thm-biconditional-split), to prove “$n$ is [even](../chapters/direct-proof.llms.md#def-even-odd) [if and only if](../chapters/propositional-logic.llms.md#def-iff) $n + 2$ is even”, it is enough to prove both conditionals:
 >
-> - If $n$ is even, then $n = 2k$ for some integer $k$ ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)), so $n + 2 = 2k + 2 = 2(k + 1)$, and $k + 1$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)). So $n + 2$ is even.
-> - If $n + 2$ is even, then $n + 2 = 2m$ for some integer $m$, so $n = 2m - 2 = 2(m - 1)$, and $m - 1$ is an integer. So $n$ is even.
+> - If $n$ is even, then $n = 2m$ for some integer $m$, so $n + 2 = 2m + 2 = 2(m + 1)$, which is even, since $m + 1$ is an integer.
+> - If $n + 2$ is even, then $n + 2 = 2m$ for some integer $m$, so $n = 2m - 2 = 2(m - 1)$, which is even, since $m - 1$ is an integer.
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-04 17:20:20 (PST)
+Last modified: 2026-12-04 17:33:37 (PST)
 
 > **NOTE:**
 >
@@ -82,12 +82,16 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (A tautology)** $P \lor \neg P$ is a tautology ([Definition 2](#def-tautology)):
+> **Example 2 (**$P \lor \neg P$ is a tautology)  
+>
+> By the definitions of [or](../chapters/propositional-logic.llms.md#def-or) and [not](../chapters/propositional-logic.llms.md#def-not), the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $P \lor \neg P$ is:
 >
 > | $P$ | $\neg P$ | $P \lor \neg P$ |
 > |:---:|:--------:|:---------------:|
 > |  T  |    F     |        T        |
 > |  F  |    T     |        T        |
+>
+> The last column is true in every row, so $P \lor \neg P$ is a [tautology](#def-tautology).
 
 > **NOTE:**
 >
@@ -95,12 +99,16 @@ Last modified: 2026-12-04 17:20:20 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (A contradiction)** $P \land \neg P$ is a contradiction ([Definition 3](#def-contradiction)):
+> **Example 3 (**$P \land \neg P$ is a contradiction)  
+>
+> By the definitions of [and](../chapters/propositional-logic.llms.md#def-and) and [not](../chapters/propositional-logic.llms.md#def-not), the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $P \land \neg P$ is:
 >
 > | $P$ | $\neg P$ | $P \land \neg P$ |
 > |:---:|:--------:|:----------------:|
 > |  T  |    F     |        F         |
 > |  F  |    T     |        F         |
+>
+> The last column is false in every row, so $P \land \neg P$ is a [contradiction](#def-contradiction).
 
 > **NOTE:**
 >
