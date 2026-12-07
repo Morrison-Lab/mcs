@@ -4,8 +4,8 @@
 <!-- no-figure: a one-line inequality chain checks the witness; the display is the content -->
 
 Let $f(n) = n^2$ and $g(n) = n^3$,
-and let $\varepsilon > 0$.
-Choose a [positive integer](#def-positive-integer) $N \ge 1 / \varepsilon$.
+and let $\eps > 0$.
+Choose a [positive integer](#def-positive-integer) $N \ge 1 / \eps$.
 For every integer $n \ge N$,
 
 $$
@@ -20,15 +20,15 @@ $$
 &\le \frac{1}{N} \, n^3
 && \text{(} n \ge N \text{)}
 \\
-&\le \varepsilon \, n^3
-&& \text{(} N \ge 1 / \varepsilon \text{)}
+&\le \eps \, n^3
+&& \text{(} N \ge 1 / \eps \text{)}
 \\
-&= \varepsilon \, |g(n)|.
+&= \eps \, |g(n)|.
 && \text{(} n^3 \ge 0 \text{)}
 \ea
 $$ {#eq-cubic-dominates-quadratic}
 
-So for every $\varepsilon > 0$ there is such an $N$,
+So for every $\eps > 0$ there is such an $N$,
 and $n^2 = o(n^3)$ by @def-little-o:
 $n^3$ dominates $n^2$.
 
