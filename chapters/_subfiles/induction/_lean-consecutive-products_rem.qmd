@@ -1,0 +1,24 @@
+::: {#rem-lean-consecutive-products .callout-note appearance="simple" collapse="true"}
+#### The same induction, checked by Lean
+
+This is the induction of @exm-consecutive-products, written in
+[Verbose Lean 4](https://reservoir.lean-lang.org/@PatrickMassot/verbose),
+which reads like a paper proof but is checked by a computer.
+The statement multiplies both sides by 3 to avoid division,
+and starts at $n = 0$, where the empty sum is $0$.
+Continuous integration compiles this code.
+
+<!-- lean: lean/Pilot/Induction.lean consecutive-products -->
+```lean
+/-- Sum of products of neighbors, without division. -/
+example : ∀ n : ℕ, 3 * ∑ i ∈ Finset.range n, (i + 1) * (i + 2) = n * (n + 1) * (n + 2) := by
+  Let's prove by induction H : ∀ k : ℕ, 3 * ∑ i ∈ Finset.range k, (i + 1) * (i + 2) = k * (k + 1) * (k + 2)
+  · -- base case: the empty sum is 0
+    simp
+  · -- inductive step: assume the claim for k
+    intro k hk
+    rw [Finset.sum_range_succ, mul_add, hk]
+    ring
+```
+
+:::
