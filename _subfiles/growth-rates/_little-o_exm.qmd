@@ -1,0 +1,20 @@
+:::{#exm-cubic-dominates-quadratic}
+#### A cubic dominates a quadratic
+
+<!-- no-figure: a one-line inequality chain checks the witness; the display is the content -->
+
+Let $f(n) = n^2$ and $g(n) = n^3$,
+and let $\varepsilon > 0$.
+Choose a [positive integer](#def-positive-integer) $N \ge 1 / \varepsilon$.
+For every integer $n \ge N$,
+we have $1 / n \le 1 / N \le \varepsilon$, so
+
+$$
+|f(n)| = n^2 = \frac{1}{n} \, n^3 \le \varepsilon \, n^3 = \varepsilon \, |g(n)|.
+$$
+
+So for every $\varepsilon > 0$ there is such an $N$,
+and $n^2 = o(n^3)$ by @def-little-o:
+$n^3$ dominates $n^2$.
+
+:::
