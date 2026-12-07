@@ -27,5 +27,15 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
+          # The pilot has no lake-manifest.json yet (Verbose is required at
+          # master), so run lake by hand below instead of auto-configuring.
+          auto-config: false
+          use-github-cache: false
+      - name: Build the Lean proofs
+        working-directory: lean
+        run: |
+          lake update
+          lake exe cache get
+          lake build
       - name: Check the page shows the checked code
         run: python3 tools/check_lean_blocks.py
