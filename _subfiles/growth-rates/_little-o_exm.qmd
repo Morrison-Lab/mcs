@@ -7,11 +7,26 @@ Let $f(n) = n^2$ and $g(n) = n^3$,
 and let $\varepsilon > 0$.
 Choose a [positive integer](#def-positive-integer) $N \ge 1 / \varepsilon$.
 For every integer $n \ge N$,
-we have $1 / n \le 1 / N \le \varepsilon$, so
 
 $$
-|f(n)| = n^2 = \frac{1}{n} \, n^3 \le \varepsilon \, n^3 = \varepsilon \, |g(n)|.
-$$
+\ba
+|f(n)|
+&= n^2
+&& \text{(} n^2 \ge 0 \text{)}
+\\
+&= \frac{1}{n} \, n^3
+&& \text{(} n \ne 0 \text{)}
+\\
+&\le \frac{1}{N} \, n^3
+&& \text{(} n \ge N \text{)}
+\\
+&\le \varepsilon \, n^3
+&& \text{(} N \ge 1 / \varepsilon \text{)}
+\\
+&= \varepsilon \, |g(n)|.
+&& \text{(} n^3 \ge 0 \text{)}
+\ea
+$$ {#eq-cubic-dominates-quadratic}
 
 So for every $\varepsilon > 0$ there is such an $N$,
 and $n^2 = o(n^3)$ by @def-little-o:
