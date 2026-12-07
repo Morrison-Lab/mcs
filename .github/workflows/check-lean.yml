@@ -24,8 +24,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # lean-action requires a lake-manifest.json, which the pilot lacks (Verbose
-      # is required at master), so install elan and run lake directly.
+      # lean-action is not used because Verbose is a git dependency and the
+      # manifest in lean/ pins it. To update Verbose or Mathlib, run
+      # `lake update` in lean/ and commit the new lake-manifest.json.
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -33,9 +34,7 @@ jobs:
       - name: Build the Lean proofs
         working-directory: lean
         run: |
-          lake update
           lake exe cache get
           lake build
-          echo MANIFEST-BEGIN; cat lake-manifest.json; echo MANIFEST-END
       - name: Check the page shows the checked code
         run: python3 tools/check_lean_blocks.py
