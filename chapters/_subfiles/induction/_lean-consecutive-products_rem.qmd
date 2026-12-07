@@ -12,7 +12,7 @@ Continuous integration compiles this code.
 ```lean
 /-- Sum of products of neighbors, without division. -/
 example : ∀ n : ℕ, 3 * ∑ i ∈ Finset.range n, (i + 1) * (i + 2) = n * (n + 1) * (n + 2) := by
-  Let's prove by induction H : ∀ k : ℕ, 3 * ∑ i ∈ Finset.range k, (i + 1) * (i + 2) = k * (k + 1) * (k + 2)
+  Let's prove by induction that ∀ k : ℕ, 3 * ∑ i ∈ Finset.range k, (i + 1) * (i + 2) = k * (k + 1) * (k + 2)
   · -- base case: the empty sum is 0
     simp
   · -- inductive step: assume the claim for k
