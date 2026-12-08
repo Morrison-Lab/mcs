@@ -2,33 +2,12 @@
 title: "Growth Rates"
 format:
   html: default
-  revealjs:
-    output-file: growth-rates-slides.html
-  pdf:
-    output-file: growth-rates-handout.pdf
-  docx:
-    output-file: growth-rates.docx
 ---
 
-{{< include _growth-rates.qmd >}}
+This page's definitions and results now live in the course chapters,
+with the same ids,
+so a link to one of them, such as `growth-rates.html#def-...`,
+opens the chapter that holds it:
+the site looks the id up in its anchor index and forwards the link.
 
-# Further reading {#sec-further-reading}
-
-The [Computational Complexity for Data Science](https://morrison-lab.github.io/ccds/) notes
-use this notation to sort problems
-by how hard they are to solve:
-
-- [P and NP](https://morrison-lab.github.io/ccds/p-and-np.html)
-  defines the problems that an algorithm can solve in polynomial time,
-  and the problems whose solutions an algorithm can check in polynomial time.
-- [Reductions](https://morrison-lab.github.io/ccds/reductions.html)
-  turns one problem into another,
-  to show that the first is no harder than the second.
-- [Kolmogorov complexity](https://morrison-lab.github.io/ccds/kolmogorov-complexity.html)
-  measures the information in a string
-  by the length of the shortest program that prints it.
-
-# References {.unnumbered}
-
-::: {#refs}
-:::
+- the [Recurrence Relations and Growth Rates](chapters/recurrences-growth.qmd) chapter: big-O, big-Omega, big-Theta and little-o notation, and the limit test
