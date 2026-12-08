@@ -23,6 +23,9 @@ jobs:
     with:
       # Non-renv repo: install the packages the pages' chunks load.
       use-renv: false
+      # downlit and xml2: `code-link: true` in _quarto-website.yml needs them;
+      # without them every page with R code warns that they are required for
+      # code linking, and renders without function links.
       r-packages: |
         any::knitr
         any::rmarkdown
@@ -31,6 +34,8 @@ jobs:
         any::plotly
         any::htmltools
         any::reticulate
+        any::downlit
+        any::xml2
       # This repo has a DESCRIPTION for lintr and tooling, but pages do not
       # call its functions, and the old workflow never installed it.
       install-package: false
