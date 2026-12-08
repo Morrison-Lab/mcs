@@ -29,6 +29,9 @@ Authoritative style guides:
   (from [`Morrison-Lab/rainbow-parens`](https://github.com/Morrison-Lab/rainbow-parens);
   update it with `quarto add Morrison-Lab/rainbow-parens`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
+- `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
+  It is a check beside the prose proofs, and no page shows it.
+  Pin updates: run `lake update` in `lean/` and commit `lake-manifest.json`
 - `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), whose definition fragments the chapters include;
   excluded from the render (`!mds/`), with `mds/references.bib` in the bibliography
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;

@@ -1,0 +1,12 @@
+name = "mcs_lean"
+defaultTargets = ["Pilot"]
+
+# Verbose Lean 4 requires Mathlib itself, at the version it pins, so do not
+# require Mathlib here. Keep lean-toolchain equal to Verbose's.
+[[require]]
+name = "verbose"
+git = "https://github.com/PatrickMassot/verbose-lean4.git"
+rev = "master"
+
+[[lean_lib]]
+name = "Pilot"
