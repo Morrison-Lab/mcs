@@ -6,7 +6,9 @@ The same conventions apply to GitHub Copilot --- see [`.github/copilot-instructi
 ## Project context
 
 `mcs` holds the lecture notes for CSCI 201, math for computer science, as a [Quarto](https://quarto.org/) website.
-It was created from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template, and general mathematics lives in [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), which these notes include (from the `mds/` submodule, with `{{< include ../mds/_subfiles/... >}}`) or link to, rather than duplicate.
+It was created from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template.
+The general mathematics several courses share (logic and proof, sets, functions, relations, induction, growth rates) is defined here, in the chapters,
+and [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds) and the other notes link to it rather than duplicate it.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
 `chapters/syllabus.qmd` and `chapters/calendar.qmd` here are link-out pages to that site, so edit the originals there.
@@ -32,12 +34,15 @@ Authoritative style guides:
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
   Pin updates: run `lake update` in `lean/` and commit `lake-manifest.json`
-- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), whose definition fragments the chapters include;
-  excluded from the render (`!mds/`), with `mds/references.bib` in the bibliography
+- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), kept for `mds/references.bib`, which is in the bibliography;
+  excluded from the render (`!mds/`)
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
   its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
-- `_subfiles/<topic>/` --- the shared basics being moved here from `mds` (Morrison-Lab/mcs#60):
+- `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
   logic and proof writing, sets, functions, relations, induction, growth rates and the rest.
+  The chapters include them (Morrison-Lab/mcs#246).
+  The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
+  keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
   They are named `_<stem>_<type>.qmd`, like the chapter subfiles (`_big-o_def.qmd`).
   They began as verbatim copies of the `mds` files, which are named `_<type>-<stem>.qmd`;
   the rename changed no content, so every `#id` survives
