@@ -7,7 +7,32 @@ format:
 This page's definitions and results now live in the course chapters,
 with the same ids,
 so a link to one of them, such as `relations.html#def-...`,
-opens the chapter that holds it:
-the site looks the id up in its anchor index and forwards the link.
+opens the chapter that holds it,
+which is now on another site.
 
-- the [Relations](chapters/relations.qmd) chapter: reflexive, symmetric and equivalence relations, and equivalence classes
+- the [Relations](https://morrison-lab.github.io/dsc/chapters/relations.html) chapter of [*Discrete Structures for Computing*](https://morrison-lab.github.io/dsc/): reflexive, symmetric and equivalence relations, and equivalence classes
+
+```{=html}
+<script>
+// Send a reader on to the chapter's new home, keeping the #id.
+// An id that mcs still holds on another page (anchor-index.json lists it)
+// is left to anchor-landing.html, which forwards it within this site.
+(function () {
+  var dest = "https://morrison-lab.github.io/dsc/chapters/relations.html";
+  var hash = location.hash;
+  var id = "";
+  try { id = decodeURIComponent(hash.slice(1).replace(/:~:.*$/, "")); } catch (e) {}
+  function go() { location.replace(dest + hash); }
+  if (!id || !window.fetch) { go(); return; }
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var root = new URL(meta ? meta.getAttribute("content") : "./", location.href);
+  fetch(new URL("anchor-index.json", root))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (data) {
+      var ids = data && data.ids;
+      if (!(ids && Object.prototype.hasOwnProperty.call(ids, id))) go();
+    });
+})();
+</script>
+```

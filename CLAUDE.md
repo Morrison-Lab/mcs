@@ -9,6 +9,10 @@ The same conventions apply to GitHub Copilot --- see [`.github/copilot-instructi
 It was created from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template.
 The general mathematics several courses share (logic and proof, sets, functions, relations, induction, growth rates) is defined here, in the chapters,
 and [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds) and the other notes link to it rather than duplicate it.
+On 2026-12-08 the Functional Programming chapter moved to [`Morrison-Lab/fp`](https://github.com/Morrison-Lab/fp),
+and the Relations, Graphs, State Machines and Finite Automata, and Trees chapters to [`Morrison-Lab/dsc`](https://github.com/Morrison-Lab/dsc).
+Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, expressions, algorithms, domains, composition and the rest) are in `chapters/functions.qmd`.
+fp and dsc have mcs as a submodule and include `_subfiles/` from it, so a file there may be included by those sites even when no page here includes it.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
 `chapters/syllabus.qmd` and `chapters/calendar.qmd` here are link-out pages to that site, so edit the originals there.
@@ -38,8 +42,13 @@ Authoritative style guides:
   excluded from the render (`!mds/`)
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
   its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
+  (`chapters/functions.qmd` is the exception:
+  it has no units of its own and includes only shared `_subfiles/` files;
+  `functional-programming`, `relations`, `graphs`, `automata` and `trees` are redirects to fp and dsc)
 - `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
   logic and proof writing, sets, functions, relations, induction, growth rates and the rest.
+  Some of them, such as most of `_subfiles/relations/`, are included only by dsc or fp, not by any page here;
+  keep them.
   The chapters include them (Morrison-Lab/mcs#246).
   The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
   keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
