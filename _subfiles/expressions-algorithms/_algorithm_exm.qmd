@@ -1,7 +1,7 @@
 :::{#exm-algorithm}
 #### Two algorithms for one function
 
-Take the [function](functions.qmd#def-function) that @exm-expression writes two ways.
+Take the [function](#def-function) that @exm-expression writes two ways.
 Evaluating the tree of $a x^2 + b x + c$, with $x^2$ computed as $x \cdot x$,
 takes three multiplications and two additions.
 Evaluating the tree of Horner's form $(a x + b)\,x + c$
@@ -11,7 +11,7 @@ and give each intermediate quantity a name.
 (The code calls $c$ `c0`,
 because `c` is a built-in function in R.)
 The two [algorithms](#def-algorithm) [compute](#def-computes) the same function,
-so the two [values](functions.qmd#def-value) must agree.
+so the two [values](#def-value) must agree.
 
 ::: {.panel-tabset}
 
@@ -59,6 +59,6 @@ print(inner, horner)
 
 The expanded form adds `{r} square_term`, `{r} linear_term` and `{r} c0` to reach `{r} expanded`.
 Horner's form multiplies `{r} inner` by `{r} x` and adds `{r} c0` to reach `{r} horner`.
-Different steps give the same [value](functions.qmd#def-value).
+Different steps give the same [value](#def-value).
 
 :::
