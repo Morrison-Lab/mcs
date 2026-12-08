@@ -27,7 +27,11 @@ jobs:
       # `lake update` in lean/ and commit the new lake-manifest.json.
       - name: Install elan
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          # Pinned to the v4.5.0 tag and checked against its SHA-256, so the
+          # installer cannot change between runs.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh -o elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum --check
+          sh elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build the Lean proofs
         working-directory: lean

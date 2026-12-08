@@ -3,9 +3,10 @@ import Verbose.English.All
 
 open Verbose English Verbose.NameLess
 
--- Lean versions of examples in chapters/induction.qmd (the sum of products
--- of neighbors, @exm-consecutive-products). The prose proofs there are the
--- ones students read; CI only checks that these compile.
+-- The first example is the Lean version of @exm-consecutive-products in
+-- chapters/induction.qmd (the sum of products of neighbors); the second has
+-- no counterpart in the chapter. The prose proofs there are the ones students
+-- read; CI only checks that these compile.
 
 /-- Sum of products of neighbors, without division. -/
 example : ∀ n : ℕ, 3 * ∑ i ∈ Finset.range n, (i + 1) * (i + 2) = n * (n + 1) * (n + 2) := by
@@ -24,4 +25,3 @@ example : ∀ n : ℕ, n < 2 ^ n := by
   · intro k hk
     rw [pow_succ]
     omega
-
