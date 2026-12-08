@@ -23,6 +23,20 @@ logistic_curve <- data.frame(eta = eta_grid, sigmoid = plogis(eta_grid))
 logistic_points <- data.frame(eta = c(-2, 0, 2), sigmoid = plogis(c(-2, 0, 2)))
 logistic_points$label <- sprintf("%.3f", logistic_points$sigmoid)
 
+# plotly shows the Unicode letter; the PDF device cannot encode it and warns,
+# so the other formats write eta as plotmath
+logistic_axis_labels <- if (knitr::is_html_output()) {
+  ggplot2::labs(
+    x = paste0("Log-odds, ", eta_symbol),
+    y = paste0("Probability, logistic(", eta_symbol, ")")
+  )
+} else {
+  ggplot2::labs(
+    x = quote("Log-odds, " * eta),
+    y = quote("Probability, logistic(" * eta * ")")
+  )
+}
+
 logistic_function_plot <- ggplot2::ggplot() +
   ggplot2::geom_hline(
     yintercept = c(0, 1),
@@ -48,10 +62,7 @@ logistic_function_plot <- ggplot2::ggplot() +
     hjust = 0
   ) +
   ggplot2::scale_x_continuous(breaks = seq(-6, 6, 2)) +
-  ggplot2::labs(
-    x = paste0("Log-odds, ", eta_symbol),
-    y = paste0("Probability, logistic(", eta_symbol, ")")
-  ) +
+  logistic_axis_labels +
   ggplot2::theme_minimal()
 
 if (knitr::is_html_output()) {
