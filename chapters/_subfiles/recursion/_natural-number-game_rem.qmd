@@ -1,0 +1,13 @@
+::: {#rem-natural-number-game-recursion}
+#### The nonnegative integers in Lean
+
+The [Natural Number Game](#rem-natural-number-game) builds $\nonnegints$
+the way @exm-natural-numbers-recursive does:
+from a base element `0` and a function `succ`,
+where `succ n` stands for $n + 1$.
+It then defines addition recursively, on the second argument:
+$a + 0 = a$, and $a + \operatorname{succ}(b) = \operatorname{succ}(a + b)$.
+Its Multiplication and Power Worlds define multiplication and powers the same way,
+and prove facts about them by induction.
+
+:::

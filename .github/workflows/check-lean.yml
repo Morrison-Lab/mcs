@@ -1,0 +1,40 @@
+# Compiles the Verbose Lean 4 pilot in lean/. The proofs are a CI-only check
+# for now and do not appear on student-facing pages.
+#
+# Why it exists: the prose proofs in the notes are hand-written, and Lean
+# checks a matching version beside them.
+
+name: Check Lean proofs
+
+on:
+  pull_request:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/check-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # lean-action is not used because Verbose is a git dependency and the
+      # manifest in lean/ pins it. To update Verbose or Mathlib, run
+      # `lake update` in lean/ and commit the new lake-manifest.json.
+      - name: Install elan
+        run: |
+          # Pinned to the v4.5.0 tag and checked against its SHA-256, so the
+          # installer cannot change between runs.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh -o elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum --check
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the Lean proofs
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build

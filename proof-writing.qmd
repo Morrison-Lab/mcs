@@ -2,72 +2,18 @@
 title: "Proof Writing"
 format:
   html: default
-  revealjs:
-    output-file: proof-writing-slides.html
-  pdf:
-    output-file: proof-writing-handout.pdf
-  docx:
-    output-file: proof-writing.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+This page's definitions and results now live in the course chapters,
+with the same ids,
+so a link to one of them, such as `proof-writing.html#def-...`,
+opens the chapter that holds it:
+the site looks the id up in its anchor index and forwards the link.
 
-{{< include _proof-writing.qmd >}}
-
-# Further reading {#sec-further-reading}
-
-- @velleman2019prove
-  is a structured introduction to proof techniques
-  such as [direct proof](#def-direct-proof), [proof by contradiction](proof-writing.qmd#def-proof-by-contradiction), and induction.
-- @barkerplummer2011language
-  treats proofs as [formal proofs](#def-formal-proof)
-  in [propositional logic](#def-propositional-logic)
-  and [first-order logic](#def-first-order-logic).
-
-Proof assistants, in which a computer checks every step of a [formal proof](#def-formal-proof):
-
-- [Lean](https://lean-lang.org) is a programming language and proof assistant.
-  Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/),
-  teaches how to state and prove theorems in it.
-- [Mathlib](https://leanprover-community.github.io/) is the Lean community's library of formalized mathematics,
-  from logic and sets to analysis and probability,
-  with [searchable documentation](https://leanprover-community.github.io/mathlib4_docs)
-  and [source code](https://github.com/leanprover-community/mathlib4).
-  The community's textbook [*Mathematics in Lean*](https://leanprover-community.github.io/mathematics_in_lean/)
-  teaches how to prove theorems with Mathlib.
-
-Free course materials on formal logic:
-
-- Thomas Icard's [Phil 150/250, Mathematical Logic course notes](https://web.stanford.edu/~icard/phil150)
-  (Stanford) review sets, relations and functions,
-  then cover propositional, modal and first-order logic.
-- John Wilcox's [logic handouts (archived copy)](http://web.archive.org/web/20260919135840/https://www.johnwilcox.org/logic.html)
-  supplement the same Stanford course,
-  with a handout per week on the syntax and semantics of propositional and first-order logic, natural deduction and metalogic.
-- Eric Pacuit's [Phil 151: First Order Logic](https://cs.stanford.edu/~epacuit/classes/phil151winter09.html)
-  (Stanford, Winter 2009) posts a syllabus, a modal logic study guide and problem sets.
-
-Courses at Western Washington University:
-
-- [PHIL 201, Logic I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166946)
-  builds a symbolic language and a [formal proof](#def-formal-proof) system,
-  and uses them to assess arguments. <!-- check-term-links: allow: arguments in the logical sense, not the argument of a function -->
-- [PHIL 202, Logic II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164752)
-  extends PHIL 201 to natural deduction with [quantifiers](#def-quantifier), [predicates](#def-predicate), [relations](relations.qmd), and identity. <!-- check-term-links: allow: identity is the logical equality relation, not an identity function -->
-- [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348)
-  teaches proof writing through the properties of [integers](number-systems.qmd#def-integers),
-  [prime numbers](number-systems.qmd#def-prime),
-  the Euclidean [algorithm](expressions-algorithms.qmd#def-algorithm),
-  and congruences.
-- [MATH 309, Introduction to Proof in Discrete Mathematics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165293)
-  teaches proof writing through logic,
-  sets,
-  functions,
-  [sequences](functions.qmd#def-sequence),
-  counting,
-  and [graph](chapters/graphs.qmd) theory.
-
-# References {.unnumbered}
-
-::: {#refs}
-:::
+- the [Propositional Logic](chapters/propositional-logic.qmd) chapter: propositions, connectives, truth tables, conditionals, and necessary and sufficient conditions
+- the [Predicates and Quantifiers](chapters/predicates-quantifiers.qmd) chapter: domains of discourse, quantifiers and counterexamples
+- the [Logical Equivalence and Negation](chapters/equivalence-negation.qmd) chapter: logical equivalence, tautologies, contradictions and negation
+- the [Inference and Direct Proof](chapters/direct-proof.qmd) chapter: arguments, rules of inference, proofs, derivations, theorems, advice on writing proofs, and formal logic
+- the [Contrapositive and Contradiction](chapters/contrapositive-contradiction.qmd) chapter: proof by contrapositive and proof by contradiction
+- the [Proving Non-Conditional Statements](chapters/iff-existence-disproof.qmd) chapter: proving if and only if, constructive and nonconstructive proofs, and disproof
+- the [Mathematical Induction](chapters/induction.qmd) chapter: proof by induction

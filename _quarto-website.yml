@@ -9,10 +9,10 @@ project:
   # A third-party extension with no license is fetched, not vendored.
   # See tools/install-extensions.py.
   # Then writes dependency-graph.json: the prerequisite graph of the
-  # definitions and results on the Math Reference pages (the top-level pages).
+  # definitions and results in the chapters.
   pre-render:
     - tools/install-extensions.py
-    - python3 tools/build_dependency_graph.py --pages . --site mcs --out dependency-graph.json
+    - python3 tools/build_dependency_graph.py --pages chapters --site mcs --out dependency-graph.json
   resources:
     - dependency-graph.js
     - dependency-graph.json
@@ -117,24 +117,8 @@ website:
       # (Morrison-Lab/mcs#60); keep them in the sidebar's order.
       - text: "Math Reference"
         menu:
-          - text: "Growth Rates"
-            href: growth-rates.qmd
-          - text: "Induction"
-            href: induction.qmd
           - text: "Notation"
             href: notation.qmd
-          - text: "Relations"
-            href: relations.qmd
-          - text: "Number Systems"
-            href: number-systems.qmd
-          - text: "Sets"
-            href: sets.qmd
-          - text: "Functions"
-            href: functions.qmd
-          - text: "Expressions and Algorithms"
-            href: expressions-algorithms.qmd
-          - text: "Proof Writing"
-            href: proof-writing.qmd
           - text: "Dependency Tree"
             href: dependency-tree.qmd
     right:
@@ -194,15 +178,7 @@ website:
           - chapters/trees.qmd
       - section: "Math Reference"
         contents:
-          - growth-rates.qmd
-          - induction.qmd
           - notation.qmd
-          - relations.qmd
-          - number-systems.qmd
-          - sets.qmd
-          - functions.qmd
-          - expressions-algorithms.qmd
-          - proof-writing.qmd
           - dependency-tree.qmd
 
 callouty-theorem:
@@ -295,11 +271,22 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
+  videos:
+    title: "Watch"
+    icon-symbol: "fa-circle-play"
+    color: "#283593"  # indigo
+  reading:
+    title: "Read"
+    icon-symbol: "fa-book-open"
+    color: "#00695C"  # dark teal
 
 format:
   html:
     filters:
       - Morrison-Lab/callouty-theorem
+      # Folds and anchors each Watch (`.videos`) and Read (`.reading`) callout;
+      # must precede custom-callout. A copy of lds's filter.
+      - filters/watch-callouts.lua
       # custom-callout is listed by path, not as an extension name: Quarto looks
       # extensions up before a `pre-render` script runs, so the copy that
       # tools/install-extensions.py fetches would not be found by name.
