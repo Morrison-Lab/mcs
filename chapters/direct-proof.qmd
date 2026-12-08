@@ -23,12 +23,6 @@ the observation that a definition's "if" means "if and only if",
 the template for a direct proof,
 and the ideas of proof by cases and "without loss of generality" come from those notes;
 the exercises are new.
-
-The definitions of logical entailment and proof are on the
-[proof writing](../proof-writing.qmd) page,
-and those of the integers and of even and odd integers are on the
-[number systems](../number-systems.qmd) page.
-The other data science notes link to both pages.
 :::
 
 # Rules of inference {#sec-inference}
@@ -45,6 +39,18 @@ The other data science notes link to both pages.
 
 {{< slidebreak >}}
 
+{{< include ../_subfiles/proof-writing/_premise_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_conclusion_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_logical-argument_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/direct-proof/_argument_rem.qmd >}}
 
 {{< slidebreak >}}
@@ -57,6 +63,14 @@ The other data science notes link to both pages.
 
 {{< slidebreak >}}
 
+{{< include ../_subfiles/proof-writing/_logical-entailment_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_entailment-symbols_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ../_subfiles/proof-writing/_rule-of-inference_def.qmd >}}
 
 {{< slidebreak >}}
@@ -65,11 +79,43 @@ The other data science notes link to both pages.
 
 {{< slidebreak >}}
 
+{{< include ../_subfiles/proof-writing/_rule-of-inference_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/direct-proof/_inference-rules_thm.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/direct-proof/_inference-rules_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_modus-ponens_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_modus-tollens_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_disjunctive-syllogism_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_addition-rule_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_simplification_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_conjunction-rule_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_inference-rules_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -90,6 +136,14 @@ The other data science notes link to both pages.
 {{< slidebreak >}}
 
 {{< include ../_subfiles/number-systems/_integers_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_inequality_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_inequality_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -137,11 +191,71 @@ The other data science notes link to both pages.
 
 {{< slidebreak >}}
 
+{{< include ../_subfiles/proof-writing/_proof_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_derivation_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_derivation_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_derivation-chain_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_derivation-chain_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_result_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_result_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_proposition-as-result_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_theorem_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_theorem-sum-evens_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_lemma_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_lemma_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_corollary_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_theorem_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ../_subfiles/proof-writing/_direct-proof_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/direct-proof/_direct-proof_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_direct-proof_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -154,6 +268,46 @@ The other data science notes link to both pages.
 {{< slidebreak >}}
 
 {{< include _subfiles/direct-proof/_divides-transitive_sol.qmd >}}
+
+# Writing proofs {#sec-proof-definitions}
+
+{{< include ../_subfiles/proof-writing/_proof-goal_rem.qmd >}}
+
+## Don't skip steps {#sec-dont-skip-steps}
+
+{{< include ../_subfiles/proof-writing/_dont-skip-steps_sec.qmd >}}
+
+## Annotate each step {#sec-annotate-each-step}
+
+{{< include ../_subfiles/proof-writing/_annotate-each-step_sec.qmd >}}
+
+## Follow the golden rule {#sec-golden-rule}
+
+{{< include ../_subfiles/proof-writing/_golden-rule_sec.qmd >}}
+
+# Formal logic {#sec-formal-logic}
+
+{{< include ../_subfiles/proof-writing/_propositional-logic_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_propositional-logic_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_first-order-logic_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_first-order-logic_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_formal-proof_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_formal-proof_exm.qmd >}}
 
 # Proof by cases {#sec-proof-by-cases}
 
@@ -173,6 +327,10 @@ The other data science notes link to both pages.
 
 {{< slidebreak >}}
 
+{{< include ../_subfiles/proof-writing/_proof-by-cases_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/direct-proof/_max-min_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -186,6 +344,10 @@ The other data science notes link to both pages.
 {{< slidebreak >}}
 
 {{< include _subfiles/direct-proof/_further-reading_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/direct-proof/_proofs-further-reading_rem.qmd >}}
 
 # References {.unnumbered}
 

@@ -1,0 +1,61 @@
+<!-- Outtake (mcs#246): prose from the removed Proof Writing reference page
+that no chapter took. The annotated derivation is about linear algebra,
+which CSCI 201 does not cover; the induction lead-in duplicates the
+Mathematical Induction chapter's own introduction. -->
+
+## Annotate each step: a worked derivation
+
+For example,
+here is a derivation that the
+[hat matrix](linear-algebra.qmd#def-hat-matrix)
+$\matr{H} = \mX(\tp{\mX}\mX)^{-1}\tp{\mX}$
+is [idempotent](linear-algebra.qmd#def-idempotent-matrix), $\matr{H}^2 = \matr{H}$,
+with each step annotated:
+
+$$
+\ba
+\matr{H}^2
+&= \matr{H}\matr{H}
+&& \text{(definition of a matrix power)}
+\\
+&= \mX(\tp{\mX}\mX)^{-1}\tp{\mX}\,\mX(\tp{\mX}\mX)^{-1}\tp{\mX}
+&& \text{(definition of } \matr{H} \text{)}
+\\
+&= \mX(\tp{\mX}\mX)^{-1}(\tp{\mX}\mX)(\tp{\mX}\mX)^{-1}\tp{\mX}
+&& \text{(regroup; matrix multiplication is associative)}
+\\
+&= \mX\,\matr{I}_p\,(\tp{\mX}\mX)^{-1}\tp{\mX}
+&& \text{(a matrix inverse times the matrix is } \matr{I}_p \text{)}
+\\
+&= \mX(\tp{\mX}\mX)^{-1}\tp{\mX}
+&& \text{(the identity matrix changes nothing)}
+\\
+&= \matr{H}
+&& \text{(definition of } \matr{H} \text{)}
+\ea
+$$
+
+The [Linear Algebra](linear-algebra.qmd#thm-hat-matrix) page
+uses this derivation to show that $\matr{H}$ is a
+[projection matrix](linear-algebra.qmd#def-projection-matrix).
+The probability notes derive the variance identity
+$\Var{X} = \E{X^2} - \sqf{\E{X}}$
+[in the same annotated style](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance).
+
+## Proof by induction: lead-in
+
+Many proofs in these notes show that a statement holds
+for every [natural number](#def-natural-numbers) $n$,
+or for every integer $n$ from some starting value on.
+Checking the statement one $n$ at a time would never finish;
+induction proves it for all of them with two arguments.
+
+{{< include _subfiles/proof-writing/_proof-by-induction_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proof-writing/_induction-why_rem.qmd >}}
+
+{{< slidebreak >}}
+
+The following example uses [summation notation](algebra.qmd#def-summation).
