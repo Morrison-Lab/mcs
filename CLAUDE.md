@@ -9,6 +9,10 @@ The same conventions apply to GitHub Copilot --- see [`.github/copilot-instructi
 It was created from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template.
 The general mathematics several courses share (logic and proof, sets, functions, relations, induction, growth rates) is defined here, in the chapters,
 and [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds) and the other notes link to it rather than duplicate it.
+On 2026-12-08 the Functional Programming chapter moved to [`Morrison-Lab/fp`](https://github.com/Morrison-Lab/fp),
+and the Relations, Graphs, State Machines and Finite Automata, and Trees chapters to [`Morrison-Lab/dsc`](https://github.com/Morrison-Lab/dsc).
+Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, expressions, algorithms, domains, composition and the rest) are in `chapters/functions.qmd`.
+fp and dsc have mcs as a submodule and include `_subfiles/` from it, so a file there may be included by those sites even when no page here includes it.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
 `chapters/syllabus.qmd` and `chapters/calendar.qmd` here are link-out pages to that site, so edit the originals there.
