@@ -42,11 +42,13 @@ Authoritative style guides:
   excluded from the render (`!mds/`)
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
   its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
-  (`chapters/functions.qmd` is the exception: it has no units of its own and includes only shared `_subfiles/` files;
+  (`chapters/functions.qmd` is the exception:
+  it has no units of its own and includes only shared `_subfiles/` files;
   `functional-programming`, `relations`, `graphs`, `automata` and `trees` are redirects to fp and dsc)
 - `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
   logic and proof writing, sets, functions, relations, induction, growth rates and the rest.
-  Some of them (most of `_subfiles/relations/`, for example) no page here includes, only dsc or fp; keep them.
+  Some of them, such as most of `_subfiles/relations/`, are included only by dsc or fp, not by any page here;
+  keep them.
   The chapters include them (Morrison-Lab/mcs#246).
   The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
   keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
