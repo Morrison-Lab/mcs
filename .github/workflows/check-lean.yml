@@ -1,8 +1,8 @@
-# Compiles the Verbose Lean 4 pilot in lean/ and checks that the Lean code
-# shown on the induction page matches the checked file.
+# Compiles the Verbose Lean 4 pilot in lean/. The proofs are a CI-only check
+# for now and do not appear on student-facing pages.
 #
-# Why it exists: the pilot's claim is that the proofs shown in the notes are
-# machine-checked, so CI must both build them and keep the page in sync.
+# Why it exists: the prose proofs in the notes are hand-written, and Lean
+# checks a matching version beside them.
 
 name: Check Lean proofs
 
@@ -10,8 +10,6 @@ on:
   pull_request:
     paths:
       - 'lean/**'
-      - 'chapters/_subfiles/induction/_lean-*.qmd'
-      - 'tools/check_lean_blocks.py'
       - '.github/workflows/check-lean.yml'
   workflow_dispatch:
 
@@ -36,5 +34,3 @@ jobs:
         run: |
           lake exe cache get
           lake build
-      - name: Check the page shows the checked code
-        run: python3 tools/check_lean_blocks.py
