@@ -23,6 +23,9 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/quarto-publish.yml@v3
     with:
       setup-r: true
+      # downlit and xml2: `code-link: true` in _quarto-website.yml needs them;
+      # without them every page with R code warns that they are required for
+      # code linking, and renders without function links.
       r-packages: |
         any::knitr
         any::rmarkdown
@@ -31,6 +34,8 @@ jobs:
         any::plotly
         any::htmltools
         any::reticulate
+        any::downlit
+        any::xml2
       tinytex: true
       # Racket runs the pages' racket chunks (tools/racket-engine.R, mcs#131).
       apt-packages: racket
