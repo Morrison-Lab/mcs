@@ -14,6 +14,7 @@ The loop is correct on most inputs,
 so testing it on typical dates does not reveal the bug.
 An argument that a loop is correct has to show that the loop stops.
 One way is to find a quantity that every pass through the body makes smaller,
+a [loop variant](#def-loop-variant),
 and `days` is not such a quantity here
 (see the [Termination](#sec-termination) section below).
 The argument also has to show that the loop returns the right answer when it does stop.

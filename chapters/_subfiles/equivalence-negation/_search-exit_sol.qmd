@@ -1,6 +1,6 @@
 ::: {#sol-search-exit}
 
-The loop stops when its condition `i < n and a[i] != t` is false.
+The loop stops when its [guard](#def-loop-guard) `i < n and a[i] != t` is false.
 That condition is false when at least one of its two parts is false.
 So when the loop stops,
 `i >= n` or `a[i] = t`.
@@ -9,9 +9,9 @@ The loop does not tell you which one happened.
 Code after the loop that reads `a[i]` as the value it found is wrong when `t` is not in the array,
 because then `i = n`,
 and `a[n]` is past the end of the array.
-Writing down the opposite of a condition is negation
+Writing down the opposite of a condition is [negation](#def-not)
 (see the [Negation](#sec-negation) section below).
-Checking that two ways of writing a condition are true for the same values is logical equivalence
+Checking that two ways of writing a condition are true for the same values is [logical equivalence](#def-logically-equivalent)
 (see the [Logical equivalence](#sec-logical-equivalence) section below).
 
 :::

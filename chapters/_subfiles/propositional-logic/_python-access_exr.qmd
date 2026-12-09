@@ -1,14 +1,14 @@
 ::: {#exr-python-access}
 #### Who gets in?
 
-A web app decides who may edit a page with this line of Python:
+A [web app](https://en.wikipedia.org/wiki/Web_application) decides who may edit a page with this line of [Python](https://en.wikipedia.org/wiki/Python_(programming_language)):
 
 ```python
 if is_admin or is_owner and not is_locked:
     allow_edit()
 ```
 
-Python evaluates `not` first,
+Python's [order of operations](https://en.wikipedia.org/wiki/Order_of_operations) evaluates `not` first,
 then `and`,
 then `or`
 [@python_operator_precedence].
