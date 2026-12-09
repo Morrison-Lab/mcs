@@ -73,7 +73,7 @@ Authoritative style guides:
   listing the courses whose topics link to the page's topics.
   It reads `data/course-connections.yml` from the default branch of `Morrison-Lab/csci201` at render time and matches a page by the topics' `url`, so no page carries a course list;
   edit the data there, not the pages.
-  fp and dsc, which have mcs as a submodule, call it as `mcs/course-notes.lua` with `course-notes-repo` set to their own name
+  ifp (formerly fp) and dsc, which have mcs as a submodule, call it as `mcs/course-notes.lua` with `course-notes-repo` set to their own name (`ifp`, `dsc`)
 - `label-first.lua` --- PDF only, after Quarto's own filters: moves the `\label` of each remark and solution from the end of its environment to just after its title,
   because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
