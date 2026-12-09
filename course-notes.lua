@@ -62,8 +62,9 @@ local function related_courses(meta, mine)
     for _, from in ipairs(as_list(link["from"])) do
       for _, to in ipairs(as_list(link["to"])) do
         local function add(list, seen, topic_id)
-          local cid = str(by_topic[topic_id].course)
-          if not seen[cid] and cid ~= "csci201" then
+          local topic = by_topic[topic_id]
+          local cid = topic and str(topic.course)
+          if cid and by_course[cid] and not seen[cid] and cid ~= "csci201" then
             seen[cid] = true
             list[#list + 1] = by_course[cid]
           end
@@ -85,7 +86,7 @@ local function course_inlines(courses, term)
   return out
 end
 
-function Pandoc(doc)
+local function add_note(doc)
   if not FORMAT:match("html") then return nil end
   local stem = page_stem()
   if not stem then return nil end
@@ -131,4 +132,16 @@ function Pandoc(doc)
   end
   table.insert(doc.blocks, pos, note)
   return doc
+end
+
+-- The data lives in another repository, so a mistake there (a link that names
+-- a topic the data does not define) must not stop the render of every page
+-- that uses this filter: report it and leave the page without the note.
+function Pandoc(doc)
+  local ok, result = pcall(add_note, doc)
+  if not ok then
+    io.stderr:write("course-notes.lua: " .. tostring(result) .. "; no WWU courses note\n")
+    return nil
+  end
+  return result
 end
