@@ -42,7 +42,9 @@ local function load_data()
 end
 
 local function page_stem()
-  local input = PANDOC_STATE.input_files[1] or ""
+  -- Quarto hands pandoc a temporary file, so ask Quarto for the page's own path.
+  local input = (quarto and quarto.doc and quarto.doc.input_file)
+    or PANDOC_STATE.input_files[1] or ""
   return input:match("([^/\\]+)%.%w+$")
 end
 
@@ -115,7 +117,6 @@ local function add_note(doc)
     items[#items + 1] = { pandoc.Plain(pandoc.Inlines({ pandoc.Strong("After this: ") }) .. course_inlines(after, term)) }
   end
   local blocks = {
-    pandoc.Header(2, "WWU courses", pandoc.Attr("", { "unnumbered" })),
     pandoc.BulletList(items),
     pandoc.Para({
       pandoc.Str("Each link opens the course's catalog entry. "),
@@ -124,7 +125,13 @@ local function add_note(doc)
       pandoc.Str("."),
     }),
   }
-  local note = pandoc.Div(blocks, pandoc.Attr("", { "callout-note" }, { appearance = "simple", collapse = "true" }))
+  local note = quarto.Callout({
+    type = "note",
+    title = "WWU courses",
+    appearance = "simple",
+    collapse = true,
+    content = blocks,
+  })
   -- Before the References heading when the page has one, else at the end.
   local pos = #doc.blocks + 1
   for i, b in ipairs(doc.blocks) do
