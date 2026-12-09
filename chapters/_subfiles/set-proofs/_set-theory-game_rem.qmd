@@ -1,0 +1,36 @@
+::: {#rem-set-theory-game}
+#### Optional practice: the Set Theory Game
+
+The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4)
+is a free browser game
+in which you prove facts about sets
+in [Lean](https://lean-lang.org/), a programming language that checks proofs.
+Like the Natural Number Game,
+you play it without installing anything,
+and it saves your progress only in your browser.
+It is optional practice, not an assignment.
+
+Each of its worlds matches part of these notes:
+
+- Subset World proves that [every set is a subset of itself](#thm-subset-reflexive)
+  and that [a subset of a subset is a subset](#thm-subset-transitive),
+  using the definition of a [subset](#def-subset).
+- Complement World works with [complements](#def-complement),
+  taken in a fixed universal set,
+  and proves that $A \subseteq B$ if and only if $B^c \subseteq A^c$.
+- Intersection World and Union World prove facts
+  about [intersections](#def-intersection) and [unions](#def-union),
+  such as $A \cap B = B \cap A$,
+  each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
+- Combination World proves
+  [De Morgan's law for a union](#thm-de-morgan),
+  [De Morgan's law for an intersection](#thm-de-morgan-intersection),
+  and the distributive laws for $\cap$ and $\cup$.
+- Family Intersection World, Family Union World and Family Combination World
+  take the [intersection](#def-indexed-intersection) and the [union](#def-indexed-union)
+  of a [family of sets](#def-collection).
+  The game takes them over the sets in a family $F$
+  rather than over an index set $I$;
+  the result is the same set when $F = \set{A_i : i \in I}$.
+
+:::
