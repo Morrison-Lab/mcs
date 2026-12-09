@@ -1,11 +1,12 @@
 ::: {#exr-leap-day-loop}
 #### A music player that froze
 
-On December 31, 2008, Microsoft Zune 30 music players froze.
+Microsoft Zune 30 music players froze on December 31, 2008.
 Microsoft said that a clock driver mishandled the last day of a leap year
 ([the Wikipedia article on the Zune 30](https://en.wikipedia.org/wiki/Zune_30)).
-The loop below turns a day number `days`, counting January 1, 1980 as day 1, into a year,
-and it fails in the same way:
+The loop below turns a day number `days` into a year,
+counting January 1, 1980 as day 1.
+It fails in the same way:
 
 ```text
 year := 1980
@@ -20,7 +21,8 @@ while days > 365
 return year
 ```
 
-Run the loop by hand with `days` equal to 366, the count for December 31, 1980.
+Run the loop by hand with `days` equal to 366,
+the day number of December 31, 1980.
 What happens?
 
 :::

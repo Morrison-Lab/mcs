@@ -1,17 +1,23 @@
 ::: {#sol-python-access}
 
 Yes.
-For this user, `is_admin` is true, `is_owner` is false and `is_locked` is true.
+For this user, `is_admin` is true,
+`is_owner` is false,
+and `is_locked` is true.
 Python groups the condition as `is_admin or (is_owner and (not is_locked))`.
-The part in parentheses is false, because `is_owner` is false,
-but `is_admin` is true,
-so the whole condition is true and the locked administrator may edit.
+The part in parentheses is false,
+because `is_owner` is false.
+But `is_admin` is true,
+so the whole condition is true,
+and the locked administrator may edit.
 
 A programmer who meant "an administrator or the owner, as long as the account is not locked"
 needed `(is_admin or is_owner) and not is_locked`,
 which is false for this user.
-The two conditions are built from the same three true-or-false pieces and differ only in how they are grouped.
-Propositional logic names those pieces and the ways of combining them,
-and computes the truth value of a combination from the truth values of its pieces.
+The two conditions are built from the same three true-or-false pieces.
+They differ only in how the pieces are grouped.
+Propositional logic names those pieces and the ways of combining them
+(see the [Logical connectives](#sec-connectives) section below).
+It computes the truth value of a combination from the truth values of its pieces.
 
 :::

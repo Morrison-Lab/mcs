@@ -1,15 +1,19 @@
 ::: {#sol-leap-year-tests}
 
-The year 1900 is divisible by 4, so `is_leap(1900)` returns true.
-But 1900 is divisible by 100 and not by 400, so 1900 was not a leap year.
+The year 1900 is divisible by 4,
+so `is_leap(1900)` returns true.
+But 1900 is divisible by 100 and not by 400,
+so 1900 was not a leap year.
 
-The four passing tests show that `is_leap` is right for some years,
-and the one year 1900 shows that it is not right for every year.
+The four passing tests show that `is_leap` is right for some years.
+The one year 1900 shows that it is not right for every year.
 "Right for some years" and "right for every year" are different claims,
 and a test suite can only check the first.
-Lotus 1-2-3 made the same mistake about 1900,
-and Microsoft Excel kept it so that its dates would match those of Lotus 1-2-3
+Lotus 1-2-3 made the same mistake about 1900.
+Microsoft Excel kept the mistake,
+so that its dates would match those of Lotus 1-2-3
 ([Microsoft's support article](https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/wrongly-assumes-1900-is-leap-year)).
-Predicates and quantifiers are the notation for writing "for some" and "for every" precisely.
+Predicates and quantifiers are the notation for writing "for some" and "for every" precisely
+(see the [Quantifiers](#sec-quantifiers) section below).
 
 :::

@@ -2,12 +2,14 @@
 #### A safer middle index
 
 The binary search in Java's standard library used to compute the middle of a range with `mid = (low + high) / 2`.
-When `low` and `high` are both large, the sum `low + high` is larger than the largest `int`, $2^{31} - 1$,
-so it wraps around to a negative number and the search fails with an error
+When `low` and `high` are both large,
+the sum `low + high` is larger than the largest `int`, $2^{31} - 1$.
+The sum then wraps around to a negative number,
+and the search fails with an error
 ([Joshua Bloch's 2006 account of the bug](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/)).
-The fix computes `mid = low + (high - low) / 2`,
-where `/` divides and rounds the result down to an integer.
-If `low` and `high` are integers with $0 \le \text{low} \le \text{high}$,
-is `mid` always between `low` and `high`?
+The fix computes `mid = low + (high - low) / 2`.
+Here `/` divides and rounds the result down to an integer.
+Let `low` and `high` be non-negative integers with $\text{low} \le \text{high}$.
+Is `mid` always in the interval $[\text{low}, \text{high}]$?
 
 :::

@@ -1,17 +1,23 @@
 ::: {#sol-leap-day-loop}
 
 The loop never stops.
-At the first test, `days` is 366, which is greater than 365, so the loop body runs.
-The year 1980 is a leap year, and `days > 366` is false,
+At the first test, `days` is 366.
+That is greater than 365,
+so the loop body runs.
+The year 1980 is a leap year,
+and `days > 366` is false,
 so the body changes neither `days` nor `year`.
-The next test sees the same values, and so does every test after it.
+The next test sees the same values,
+and so does every test after it.
 
 The loop is correct on most inputs,
 so testing it on typical dates does not reveal the bug.
-An argument that a loop is correct has to show that it stops,
-for instance by finding a quantity that every pass through the body makes smaller,
-and `days` is not such a quantity here.
-It also has to show that the loop returns the right answer when it does stop.
-A loop invariant is the tool for that second part.
+An argument that a loop is correct has to show that the loop stops.
+One way is to find a quantity that every pass through the body makes smaller,
+and `days` is not such a quantity here
+(see the [Termination](#sec-termination) section below).
+The argument also has to show that the loop returns the right answer when it does stop.
+A [loop invariant](#def-loop-invariant) is the tool for that second part
+(see the [Loop invariants](#sec-loop-invariants) section below).
 
 :::
