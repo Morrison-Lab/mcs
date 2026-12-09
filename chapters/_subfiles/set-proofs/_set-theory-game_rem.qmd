@@ -12,24 +12,23 @@ It is optional practice, not an assignment.
 
 Each of its worlds matches part of these notes:
 
-- Subset World proves that every set is a subset of itself
-  (@thm-subset-reflexive)
-  and that $\subseteq$ is transitive
-  (@thm-subset-transitive),
-  using @def-subset.
-- Complement World works with complements (@def-complement),
+- Subset World proves that [every set is a subset of itself](#thm-subset-reflexive)
+  and that [a subset of a subset is a subset](#thm-subset-transitive),
+  using the definition of a [subset](#def-subset).
+- Complement World works with [complements](#def-complement),
   taken in a fixed universal set,
   and proves that $A \subseteq B$ if and only if $B^c \subseteq A^c$.
-- Intersection World and Union World prove facts such as $A \cap B = B \cap A$
-  from @def-intersection and @def-union,
-  each equality by showing that each side is a subset of the other
-  (@thm-double-inclusion).
-- Combination World proves De Morgan's laws
-  (@thm-de-morgan, @thm-de-morgan-intersection)
+- Intersection World and Union World prove facts
+  about [intersections](#def-intersection) and [unions](#def-union),
+  such as $A \cap B = B \cap A$,
+  each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
+- Combination World proves
+  [De Morgan's law for a union](#thm-de-morgan),
+  [De Morgan's law for an intersection](#thm-de-morgan-intersection),
   and the distributive laws for $\cap$ and $\cup$.
 - Family Intersection World, Family Union World and Family Combination World
-  take the intersection and the union of a family of sets
-  (@def-collection, @def-indexed-intersection, @def-indexed-union).
+  take the [intersection](#def-indexed-intersection) and the [union](#def-indexed-union)
+  of a [family of sets](#def-collection).
   The game takes them over the sets in a family $F$
   rather than over an index set $I$;
   the result is the same set when $F = \set{A_i : i \in I}$.
