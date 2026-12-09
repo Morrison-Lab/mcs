@@ -1,0 +1,15 @@
+::: {#exr-python-access}
+#### Who gets in?
+
+A web app decides who may edit a page with this line of Python:
+
+```python
+if is_admin or is_owner and not is_locked:
+    allow_edit()
+```
+
+Python evaluates `not` first, then `and`, then `or`
+([Python's operator precedence table](https://docs.python.org/3/reference/expressions.html#operator-precedence)).
+Does a user whose account is locked, who is an administrator but not the page's owner, get to edit the page?
+
+:::

@@ -1,0 +1,17 @@
+::: {#sol-midpoint}
+
+Yes.
+Let $d = \text{high} - \text{low}$, so $d \ge 0$.
+Dividing $d$ by 2 and rounding down gives an integer $h$ with $0 \le h \le d$.
+Adding `low` to each part gives $\text{low} \le \text{low} + h \le \text{low} + d$,
+and $\text{low} + h$ is `mid` and $\text{low} + d$ is `high`.
+So $\text{low} \le \text{mid} \le \text{high}$.
+
+No test could check every pair of integers,
+but the argument covers all of them at once.
+It starts from what is assumed ($0 \le \text{low} \le \text{high}$),
+and each step follows from the one before it,
+until it reaches the claim.
+An argument of that shape is a direct proof.
+
+:::

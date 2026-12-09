@@ -1,0 +1,18 @@
+::: {#sol-flag-combinations}
+
+You need 2, 4 and 8 tests.
+With one option, it is on or off.
+Each combination of $n + 1$ options is a combination of the first $n$ options
+together with the last option on or off,
+so adding an option doubles the count:
+$2 \cdot 2 = 4$, then $2 \cdot 4 = 8$.
+
+The same doubling step goes from any $n$ to $n + 1$,
+which suggests that $n$ options have $2^n$ combinations for every positive integer $n$.
+Checking more values of $n$ cannot show that for every $n$:
+a program with 64 options has $2^{64}$ combinations,
+more than anyone could list.
+A proof by induction turns the doubling step, together with the case $n = 1$,
+into a proof for every $n$.
+
+:::
