@@ -11,7 +11,8 @@ The general mathematics several courses share (logic and proof, sets, functions,
 and [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds) and the other notes link to it rather than duplicate it.
 On 2026-12-08 the Functional Programming chapter moved to [`Morrison-Lab/ifp`](https://github.com/Morrison-Lab/ifp),
 and the Relations, Graphs, State Machines and Finite Automata, and Trees chapters to [`Morrison-Lab/dsc`](https://github.com/Morrison-Lab/dsc).
-Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, expressions, algorithms, domains, composition and the rest) are in `chapters/functions.qmd`.
+Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, domains, composition and the rest) are in `chapters/functions.qmd`,
+and expressions, parse trees and algorithms in `chapters/expressions-algorithms.qmd`.
 fp and dsc have mcs as a submodule and include `_subfiles/` from it, so a file there may be included by those sites even when no page here includes it.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
@@ -42,8 +43,8 @@ Authoritative style guides:
   excluded from the render (`!mds/`)
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
   its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
-  (`chapters/functions.qmd` is the exception:
-  it has no units of its own and includes only shared `_subfiles/` files;
+  (`chapters/functions.qmd` and `chapters/expressions-algorithms.qmd` are the exceptions:
+  they have no units of their own and include only shared `_subfiles/` files;
   `functional-programming`, `relations`, `graphs`, `automata` and `trees` are redirects to fp and dsc)
 - `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
   logic and proof writing, sets, functions, relations, induction, growth rates and the rest.
