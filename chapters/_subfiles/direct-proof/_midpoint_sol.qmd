@@ -1,0 +1,22 @@
+::: {#sol-midpoint}
+
+Yes.
+Let $d = \text{high} - \text{low}$,
+so $d \ge 0$.
+Dividing $d$ by 2 and rounding down gives an integer $h$ with $h \in [0, d]$.
+Adding `low` to $h$ and to each end of that interval gives $\text{low} + h \in [\text{low}, \text{low} + d]$.
+Here $\text{low} + h$ is `mid`,
+and $\text{low} + d$ is `high`.
+So $\text{mid} \in [\text{low}, \text{high}]$.
+
+No test could check every pair of integers,
+but the argument covers all of them at once.
+It starts from what is assumed:
+`low` and `high` are non-negative integers,
+and $\text{low} \le \text{high}$.
+Each step follows from the one before it,
+until the argument reaches the claim.
+An argument of that shape is a [direct proof](#def-direct-proof),
+defined in the [Direct proof](#sec-direct-proof) section below.
+
+:::
