@@ -37,7 +37,7 @@ Authoritative style guides:
   update it with `quarto add Morrison-Lab/rainbow-parens`, not by hand),
   and `Morrison-Lab/racket-doc-links`, which links Racket names to their definitions in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R:
   names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
-  a name the page binds itself is not linked
+  a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros)
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
