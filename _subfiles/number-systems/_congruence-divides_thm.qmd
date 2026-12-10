@@ -25,10 +25,10 @@ By @thm-quotient-remainder,
 $a = q n + r$ and $b = q' n + r'$
 for some integers $q$ and $q'$,
 where $r = a \bmod n$ and $r' = b \bmod n$ (@def-remainder),
-so $0 \le r < n$ and $0 \le r' < n$.
+so $r$ and $r'$ are both in $\set{0, 1, \ldots, n - 1}$.
 
 Suppose first that $a \equiv b \pmod{n}$,
-so $r = r'$ (@def-congruence).
+so $r = r'$ by the [definition of congruence](#def-congruence).
 Then
 
 $$
@@ -41,7 +41,7 @@ a - b
 \\&= (q - q') n.
 && \text{(} r = r' \text{)}
 \ea
-$$
+$$ {#eq-congruence-divides-difference}
 
 Since $q - q'$ is an integer (@rem-integer-closure),
 $n \mid (a - b)$ (@def-divides).
@@ -60,13 +60,13 @@ b
 \\&= (q - k) n + r.
 && \text{(regroup)}
 \ea
-$$
+$$ {#eq-congruence-divides-b}
 
-Since $q - k$ is an integer and $0 \le r < n$,
+Since $q - k$ is an integer and $r \in \set{0, 1, \ldots, n - 1}$,
 the pair $q - k$ and $r$ satisfies @eq-quotient-remainder for $b$.
 That pair is unique by @thm-quotient-remainder,
 so $r' = r$,
-and $a \equiv b \pmod{n}$ (@def-congruence).
+and [$a \equiv b \pmod{n}$](#def-congruence).
 
 :::
 
