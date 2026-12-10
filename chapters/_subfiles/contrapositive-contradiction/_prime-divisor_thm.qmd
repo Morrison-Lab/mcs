@@ -1,0 +1,40 @@
+::: {#thm-prime-divisor}
+#### Every integer above one has a prime divisor
+
+For every [integer](#def-integers) $n \ge 2$,
+some [prime](#def-prime) $p$ [divides](#def-divides) $n$:
+
+$$
+p \mid n.
+$$ {#eq-prime-divisor}
+
+For example, $91$ is divisible by the primes $7$ and $13$, since $91 = 7 \cd 13$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $n \ge 2$ be an integer,
+and let $D$ be the set of integers $d \ge 2$ with $d \mid n$.
+Since $n = n \cd 1$, $n \mid n$, so $n$ is an element of $D$.
+So $D$ is a set of positive integers with at least one element,
+and by @rem-well-ordering it has a smallest element.
+Let $p$ be that smallest element.
+
+Suppose, for contradiction, that $p$ is not prime.
+Then by @def-prime some positive integer $c$ other than $1$ and $p$ divides $p$:
+$p = c k$ for some integer $k$.
+Since $p > 0$ and $c > 0$, $k > 0$, so $k \ge 1$ and $p = c k \ge c$.
+Since $c \ne 1$, $c \ge 2$, and since $c \ne p$, $c < p$.
+By @sol-divides-transitive, $c \mid p$ and $p \mid n$ give $c \mid n$,
+so $c$ is an element of $D$ that is smaller than $p$.
+That contradicts the choice of $p$ as the smallest element of $D$.
+So $p$ is prime, and $p \mid n$.
+
+:::
+
+:::
