@@ -11,7 +11,8 @@ n = p_1 p_2 \cdots p_k,
 $$ {#eq-fundamental-arithmetic}
 
 and if also $n = q_1 q_2 \cdots q_l$ for primes $q_1 \le q_2 \le \cdots \le q_l$,
-then $l = k$ and $q_i = p_i$ for every $i$.
+then $l = k$
+and $q_i = p_i$ for every $i$.
 
 :::
 
@@ -22,51 +23,72 @@ then $l = k$ and $q_i = p_i$ for every $i$.
 ::: proof
 
 *Existence.*
-We use [strong induction](#def-strong-induction) on $n$, starting at $n_0 = 2$.
+We use [strong induction](#def-strong-induction) on $n$,
+starting at $n_0 = 2$.
 Let $P(n)$ be the claim that $n$ has a prime factorization,
 let $n \ge 2$ be an integer,
 and suppose $P(k)$ holds for every integer $k \in \set{2, \ldots, n - 1}$.
 
-If $n$ is prime, the list $n$ of one prime is a prime factorization of $n$.
+If $n$ is prime,
+the list $n$ of one prime is a prime factorization of $n$.
 
 If $n$ is not prime,
 then by @def-prime some positive integer $a$ other than $1$ and $n$ divides $n$:
 $n = a b$ for some integer $b$.
-Since $n > 0$ and $a > 0$, $b > 0$, so $b \ge 1$ and $n = a b \ge a$.
-Since $a \ne 1$ and $a \ne n$, $a \ge 2$ and $a < n$.
-Then $b = n / a > 1$ because $a < n$,
-and $b = n / a \le n / 2 < n$ because $a \ge 2$.
-So $a$ and $b$ are each in $\set{2, \ldots, n - 1}$,
-and by the strong induction hypothesis $a$ and $b$ each have a prime factorization.
+Since $n > 0$ and $a > 0$,
+$b > 0$,
+so $b \ge 1$
+and $n = a b \ge a$.
+Since $a \ne 1$,
+$a \ge 2$.
+Since $a \ne n$,
+$a < n$.
+Then $b = n / a > 1$,
+because $a < n$,
+and $b = n / a \le n / 2 < n$,
+because $a \ge 2$.
+So $a$ and $b$ are each in $\set{2, \ldots, n - 1}$.
+By the strong induction hypothesis,
+$a$ and $b$ each have a prime factorization.
 Put the two lists together and sort them.
 The result is a list of primes whose product is $a b = n$,
 a prime factorization of $n$.
 
 *Uniqueness.*
 Call two prime factorizations different when they are not the same sorted list.
-Suppose, for contradiction, that some integer $n \ge 2$ has two different prime factorizations.
+Suppose, for contradiction,
+that some integer $n \ge 2$ has two different prime factorizations.
 By @rem-well-ordering there is a smallest such $n$.
 Let $p_1, \ldots, p_k$ and $q_1, \ldots, q_l$ be two different prime factorizations of that smallest $n$.
 
 First, no prime is on both lists.
-If a prime $p$ were on both,
-removing one copy of $p$ from each list would leave two different lists,
+Suppose a prime $p$ were on both.
+Removing one copy of $p$ from each list would leave two different lists,
 each with product $n / p$.
-A list of one or more primes has product at least $2$,
-so if either remaining list were empty, then $n / p = 1$ and the other would be empty too,
+A list of one or more primes has product at least $2$.
+So if either remaining list were empty,
+then $n / p = 1$,
+the other remaining list would be empty too,
 and the original lists would both be the single prime $p$.
-So $n / p \ge 2$, and $n / p$ would be an integer smaller than $n$ with two different prime factorizations.
+So $n / p \ge 2$,
+and $n / p$ would be an integer smaller than $n$ with two different prime factorizations.
 
 Second, $k \ge 2$ and $l \ge 2$.
-If $k = 1$, then $n = p_1$ is prime,
-and $q_1$ is a positive divisor of $n$ other than $1$,
-so $q_1 = n = p_1$ by @def-prime: a prime on both lists.
+Suppose $k = 1$.
+Then $n = p_1$ is prime.
+The prime $q_1$ is a positive divisor of $n$ other than $1$,
+so $q_1 = n$ by @def-prime.
+Then $q_1 = p_1$ is a prime on both lists.
 The same argument with the lists swapped gives $l \ge 2$.
 
 So $p_1 \ne q_1$.
-Swapping the names of the two lists if needed, suppose $p_1 < q_1$.
-Let $Q = q_2 \cdots q_l$, a product of $l - 1 \ge 1$ primes, so $Q \ge 2$,
-and let
+If $p_1 > q_1$,
+swap the names of the two lists,
+so that $p_1 < q_1$.
+Let $Q = q_2 \cdots q_l$.
+It is a product of $l - 1 \ge 1$ primes,
+so $Q \ge 2$.
+Let
 
 $$
 m = n - p_1 Q.
@@ -84,8 +106,10 @@ m
 \ea
 $$ {#eq-fundamental-arithmetic-m-q}
 
-Since $q_1 - p_1 \ge 1$ and $Q \ge 2$, $m \ge 2$,
-and since $p_1 Q > 0$, $m < n$.
+Since $q_1 - p_1 \ge 1$ and $Q \ge 2$,
+$m \ge 2$.
+Since $p_1 Q > 0$,
+$m < n$.
 Also
 
 $$
@@ -98,25 +122,33 @@ m
 \ea
 $$ {#eq-fundamental-arithmetic-m-p}
 
-where $r = p_2 \cdots p_k - Q$ is an integer (@rem-integer-closure),
+where $r = p_2 \cdots p_k - Q$.
+The number $r$ is an integer (@rem-integer-closure),
 and $r = m / p_1 > 0$.
 
-Now we build two prime factorizations of $m$, each sorted after its parts are put together.
+Now we build two prime factorizations of $m$.
+Each is sorted after its parts are put together.
 The first is $p_1$ together with a prime factorization of $r$ when $r \ge 2$,
-which exists by the existence part, or $p_1$ alone when $r = 1$;
-it has $p_1$ on it.
+which exists by the existence part,
+or $p_1$ alone when $r = 1$.
+It has $p_1$ on it.
 The second is $q_2, \ldots, q_l$ together with a prime factorization of $q_1 - p_1$ when $q_1 - p_1 \ge 2$,
 or $q_2, \ldots, q_l$ alone when $q_1 - p_1 = 1$.
-None of $q_2, \ldots, q_l$ is $p_1$, since no prime is on both of the original lists.
-If $p_1$ were on the prime factorization of $q_1 - p_1$,
-then $q_1 - p_1 = p_1 t$ for some integer $t$, so $q_1 = p_1 (t + 1)$ and $p_1 \mid q_1$;
-since $q_1$ is prime and $p_1 \ge 2$, that would make $p_1 = q_1$, which is false.
+None of $q_2, \ldots, q_l$ is $p_1$,
+since no prime is on both of the original lists.
+Suppose $p_1$ were on the prime factorization of $q_1 - p_1$.
+Then $q_1 - p_1 = p_1 t$ for some integer $t$,
+so $q_1 = p_1 (t + 1)$,
+and $p_1 \mid q_1$.
+Since $q_1$ is prime and $p_1 \ge 2$,
+that would make $p_1 = q_1$,
+which is false.
 So $p_1$ is not on the second prime factorization of $m$,
 and the two prime factorizations of $m$ are different.
 
 So $m$ is an integer in $\set{2, \ldots, n - 1}$ with two different prime factorizations.
-That contradicts the choice of $n$ as the smallest such integer,
-so every integer $n \ge 2$ has only one prime factorization.
+That contradicts the choice of $n$ as the smallest such integer.
+So every integer $n \ge 2$ has only one prime factorization.
 
 :::
 
