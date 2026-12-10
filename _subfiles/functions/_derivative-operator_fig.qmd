@@ -1,0 +1,51 @@
+::: {#fig-derivative-operator}
+
+```{r}
+#| label: derivative-operator-alt
+#| include: false
+fig_alt <- paste(
+  "Two curves for inputs x from -2 to 2.",
+  "An upward parabola, labeled f(x) = x^2, has its lowest point at the origin.",
+  "A straight line through the origin with slope 2, labeled (D f)(x) = 2x,",
+  "is the function the derivative operator maps f to."
+)
+```
+
+```{r}
+#| label: derivative-operator-plot
+#| fig-alt: !expr fig_alt
+x_grid <- seq(-2, 2, length.out = 201)
+operator_data <- rbind(
+  data.frame(x = x_grid, value = x_grid^2, curve = "f(x) = x^2"),
+  data.frame(x = x_grid, value = 2 * x_grid, curve = "(D f)(x) = 2x")
+)
+
+derivative_operator_plot <- ggplot2::ggplot(
+  operator_data,
+  ggplot2::aes(x = x, y = value, colour = curve, linetype = curve)
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(
+    values = c("f(x) = x^2" = "#0072B2", "(D f)(x) = 2x" = "#D55E00")
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c("f(x) = x^2" = "solid", "(D f)(x) = 2x" = "dashed")
+  ) +
+  ggplot2::labs(x = "x", y = "Value", colour = NULL, linetype = NULL) +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "img",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(derivative_operator_plot)
+  )
+} else {
+  derivative_operator_plot
+}
+```
+
+The derivative operator $D$ of @exm-operator maps the function $f(x) = x^2$ (solid) to the function $(D f)(x) = 2x$ (dashed):
+one whole function in, one whole function out.
+
+:::
