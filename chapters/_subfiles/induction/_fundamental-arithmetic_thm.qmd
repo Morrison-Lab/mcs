@@ -22,10 +22,10 @@ then $l = k$ and $q_i = p_i$ for every $i$.
 ::: proof
 
 *Existence.*
-We use strong induction (@def-strong-induction) on $n$, starting at $n_0 = 2$.
+We use [strong induction](#def-strong-induction) on $n$, starting at $n_0 = 2$.
 Let $P(n)$ be the claim that $n$ has a prime factorization,
 let $n \ge 2$ be an integer,
-and suppose $P(k)$ holds for every integer $k$ with $2 \le k < n$.
+and suppose $P(k)$ holds for every integer $k \in \set{2, \ldots, n - 1}$.
 
 If $n$ is prime, the list $n$ of one prime is a prime factorization of $n$.
 
@@ -36,7 +36,7 @@ Since $n > 0$ and $a > 0$, $b > 0$, so $b \ge 1$ and $n = a b \ge a$.
 Since $a \ne 1$ and $a \ne n$, $a \ge 2$ and $a < n$.
 Then $b = n / a > 1$ because $a < n$,
 and $b = n / a \le n / 2 < n$ because $a \ge 2$.
-So $2 \le a < n$ and $2 \le b < n$,
+So $a$ and $b$ are each in $\set{2, \ldots, n - 1}$,
 and by the strong induction hypothesis $a$ and $b$ each have a prime factorization.
 Put the two lists together and sort them.
 The result is a list of primes whose product is $a b = n$,
@@ -46,7 +46,7 @@ a prime factorization of $n$.
 Call two prime factorizations different when they are not the same sorted list.
 Suppose, for contradiction, that some integer $n \ge 2$ has two different prime factorizations.
 By @rem-well-ordering there is a smallest such $n$.
-Let $p_1 \le \cdots \le p_k$ and $q_1 \le \cdots \le q_l$ be two different prime factorizations of that smallest $n$.
+Let $p_1, \ldots, p_k$ and $q_1, \ldots, q_l$ be two different prime factorizations of that smallest $n$.
 
 First, no prime is on both lists.
 If a prime $p$ were on both,
@@ -114,7 +114,7 @@ since $q_1$ is prime and $p_1 \ge 2$, that would make $p_1 = q_1$, which is fals
 So $p_1$ is not on the second prime factorization of $m$,
 and the two prime factorizations of $m$ are different.
 
-So $m$ is an integer with $2 \le m < n$ and two different prime factorizations.
+So $m$ is an integer in $\set{2, \ldots, n - 1}$ with two different prime factorizations.
 That contradicts the choice of $n$ as the smallest such integer,
 so every integer $n \ge 2$ has only one prime factorization.
 
