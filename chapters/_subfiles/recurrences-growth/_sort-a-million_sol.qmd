@@ -1,0 +1,24 @@
+::: {#sol-sort-a-million}
+
+Insertion sort makes at most $10^6 (10^6 - 1)/2$ comparisons,
+which is slightly less than $5 \times 10^{11}$.
+At $10^9$ comparisons per second,
+that takes about 500 seconds,
+a little over 8 minutes.
+
+The power $2^{19} = 524288$ is less than $10^6$,
+and $2^{20} = 1048576$ is at least $10^6$.
+So $\ceil{\log_2 10^6} = 20$,
+and merge sort makes at most $20 \times 10^6 = 2 \times 10^7$ comparisons.
+That takes about $0.02$ seconds.
+
+A faster computer divides both times by the same factor.
+It leaves merge sort about 25000 times faster on this list.
+How the number of steps grows with $n$ decides the comparison,
+not the speed of the machine.
+A [recurrence relation](#def-recurrence-relation) often counts the steps of an [algorithm](#def-algorithm)
+(see the [Recurrence relations](#sec-recurrence-relations) section below).
+[Big-O notation](#def-big-o) compares how fast those counts grow
+(see the [Asymptotic notation](#sec-asymptotic-notation) section below).
+
+:::
