@@ -19,7 +19,10 @@ curve_data <- data.frame(x = seq(0, 1, length.out = 101))
 curve_data$value <- curve_data$x^2
 evaluation_point <- data.frame(x = 0, value = 0, label = "f(0) = 0")
 
-functionals_plot <- ggplot2::ggplot(curve_data, ggplot2::aes(x = x, y = value)) +
+functionals_plot <- ggplot2::ggplot(
+  curve_data,
+  ggplot2::aes(x = x, y = value)
+) +
   ggplot2::geom_area(fill = "#56B4E9", alpha = 0.4) +
   ggplot2::geom_line(colour = "#0072B2") +
   ggplot2::geom_point(data = evaluation_point, size = 3) +
