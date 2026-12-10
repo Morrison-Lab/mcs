@@ -1,0 +1,35 @@
+::: {#rem-first-order-name}
+#### Why "first order"
+
+The variables of [first-order logic](#def-first-order-logic) stand for elements of a [set](#def-set),
+so its [quantifiers](#def-quantifier) range over those elements:
+$\forall x$ means "for every element $x$".
+First-order logic has no variables that stand for [predicates](#def-predicate),
+so it cannot say "for every predicate $P$".
+The "order" of a logic counts these levels:
+elements are the first level,
+and predicates about elements are the second.
+
+- [Second-order logic](https://en.wikipedia.org/wiki/Second-order_logic)
+  adds variables for predicates,
+  and quantifiers over them.
+- [Higher-order logic](https://plato.stanford.edu/entries/logic-higher-order/)
+  adds variables for predicates about predicates,
+  and so on up.
+
+For example,
+[proof by induction](#def-proof-by-induction)
+rests on a statement about every predicate $P$ about the [nonnegative integers](#def-integers):
+if $P(0)$ is true,
+and $P(n)$ [implies](#def-implies) $P(n + 1)$ for every $n \in \nonnegints$,
+then $P(n)$ is true for every $n \in \nonnegints$.
+That statement quantifies over $P$,
+so it is a second-order statement.
+First-order logic can only state it as a schema:
+one separate axiom for each predicate that a formula can write down.
+
+Proof assistants such as [Lean](https://lean-lang.org)
+are built on a higher-order logic,
+so a Lean theorem can quantify over predicates directly.
+
+:::
