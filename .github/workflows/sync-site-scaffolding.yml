@@ -3,6 +3,8 @@
 # upstream commit, records the commits and sha256 hashes in the manifest,
 # and opens a PR only when something changed (gha#1796).
 # Do not hand-edit these files here; edit them in qwt.
+# The reader issue forms come from qwt so every course site shares one copy
+# (Morrison-Lab/csci201#112).
 name: Sync site scaffolding
 
 on:
@@ -25,6 +27,9 @@ jobs:
         anchor-index.py=anchor-index.py
         revealjs-html-links.lua=revealjs-html-links.lua
         qwt-reveal-toggle.html=qwt-reveal-toggle.html
+        cross-site-xrefs.lua=cross-site-xrefs.lua
+        .github/ISSUE_TEMPLATE/report-an-error.yml=.github/ISSUE_TEMPLATE/report-an-error.yml
+        .github/ISSUE_TEMPLATE/request-a-change.yml=.github/ISSUE_TEMPLATE/request-a-change.yml
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
