@@ -91,9 +91,12 @@ website:
             href: chapters/sets.qmd
           - text: "Proofs with Sets"
             href: chapters/set-proofs.qmd
-      # A one-page module is a direct link, not a menu of one (psw, "Navigation groups").
       - text: "Functions"
-        href: chapters/functions.qmd
+        menu:
+          - text: "Functions"
+            href: chapters/functions.qmd
+          - text: "Expressions and Algorithms"
+            href: chapters/expressions-algorithms.qmd
       - text: "Induction and Recursion"
         menu:
           - text: "Induction"
@@ -160,7 +163,10 @@ website:
         contents:
           - chapters/sets.qmd
           - chapters/set-proofs.qmd
-      - chapters/functions.qmd
+      - section: "Functions"
+        contents:
+          - chapters/functions.qmd
+          - chapters/expressions-algorithms.qmd
       - section: "Induction and Recursion"
         contents:
           - chapters/induction.qmd
