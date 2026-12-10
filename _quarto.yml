@@ -20,6 +20,11 @@ execute:
   cache: false
   freeze: auto
 
+# Read by topic-neighborhoods.lua (vendored from qwt): csci201 publishes one
+# diagram per notes page, from its data/course-connections.yml (csci201#129).
+topic-neighborhoods:
+  url: "https://morrison-lab.github.io/csci201/topic-neighborhoods.json"
+
 filters:
   # Turns @mcs:def-function, a label on another lab notes site, into a link
   # to it (qwt#230); first, so later filters see links, not citations.
@@ -27,6 +32,9 @@ filters:
   # Runs first, so a cited id on another page becomes a link before
   # Quarto's cross-reference filter marks it unresolved.
   - cross-page-refs.lua
+  # Puts a "how this page connects" diagram, from the CSCI 201 topic map,
+  # at the top of each page that teaches a CSCI 201 topic (HTML only).
+  - topic-neighborhoods.lua
   - div-anchors
   - slidebreak
   - equation-anchors
