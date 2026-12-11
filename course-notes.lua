@@ -32,9 +32,52 @@ local function as_list(v)
   return { str(v) }
 end
 
+local function read_file(file)
+  local f = io.open(file, "r")
+  if not f then return nil end
+  local text = f:read("a")
+  f:close()
+  return text
+end
+
+local function write_file(file, text)
+  local f = io.open(file, "w")
+  if not f then return end
+  f:write(text)
+  f:close()
+end
+
+-- The data is cached in .quarto/course-notes/, so a site render fetches it
+-- once an hour rather than once per page, as topic-neighborhoods.lua does.
+-- The stamp records the last attempt, failed or not, so after a failure the
+-- other pages do not each wait on the network again; with no network a cached
+-- copy of any age is used.
+local MAX_AGE = 3600
+
+local function fetch_data()
+  local root = quarto and quarto.project and quarto.project.directory
+  local dir = root and pandoc.path.join({ root, ".quarto", "course-notes" })
+  local cache = dir and pandoc.path.join({ dir, "course-connections.yml" })
+  local stamp_file = dir and pandoc.path.join({ dir, "course-connections.time" })
+  local text = cache and read_file(cache)
+  local stamp = stamp_file and tonumber(read_file(stamp_file) or "")
+  if not stamp or os.time() - stamp > MAX_AGE then
+    local ok, _, contents = pcall(pandoc.mediabag.fetch, DATA_URL)
+    if dir then
+      pandoc.system.make_directory(dir, true)
+      write_file(stamp_file, tostring(os.time()))
+    end
+    if ok and contents then
+      text = contents
+      if cache then write_file(cache, text) end
+    end
+  end
+  return text
+end
+
 local function load_data()
-  local ok, _, contents = pcall(pandoc.mediabag.fetch, DATA_URL)
-  if not ok or not contents then
+  local contents = fetch_data()
+  if not contents then
     io.stderr:write("course-notes.lua: could not read " .. DATA_URL .. "; no WWU courses note\n")
     return nil
   end

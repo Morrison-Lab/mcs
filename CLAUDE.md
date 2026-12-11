@@ -87,7 +87,7 @@ Authoritative style guides:
   `.lintr.R` registers the engine name too, because lintr lints a chunk with an engine knitr does not know as R
 - `course-notes.lua` --- HTML only: adds a "WWU courses" note to the end of a chapter page,
   listing the courses whose topics link to the page's topics.
-  It reads `data/course-connections.yml` from the default branch of `Morrison-Lab/csci201` at render time and matches a page by the topics' `url`, so no page carries a course list;
+  It reads `data/course-connections.yml` from the default branch of `Morrison-Lab/csci201` at render time (cached for an hour in `.quarto/course-notes/`) and matches a page by the topics' `url`, so no page carries a course list;
   edit the data there, not the pages.
   ifp (formerly fp) and dsc, which have mcs as a submodule, call it as `mcs/course-notes.lua` with `course-notes-repo` set to their own name (`ifp`, `dsc`)
 - `label-first.lua` --- PDF only, after Quarto's own filters: moves the `\label` of each remark and solution from the end of its environment to just after its title,
