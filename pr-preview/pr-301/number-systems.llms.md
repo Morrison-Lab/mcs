@@ -1,0 +1,17 @@
+# Number Systems
+
+Code
+
+Published
+
+Last modified: 2026-12-10 21:15:17 (PST)
+
+This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `number-systems.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
+
+- the [Sets](chapters/sets.llms.md) chapter: the natural, non-negative integer and real numbers, and reciprocals
+- the [Inference and Direct Proof](chapters/direct-proof.llms.md) chapter: the integers, even and odd integers, divisibility, and congruence
+- the [Contrapositive and Contradiction](chapters/contrapositive-contradiction.llms.md) chapter: primes, and rational and irrational numbers
+- the [Loop Invariants](chapters/loop-invariants.llms.md) chapter: the floor of a real number
+- the [Recurrence Relations and Growth Rates](chapters/recurrences-growth.llms.md) chapter: the factorial
+
+Back to top
