@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 16:38:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 02:19:17 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -297,6 +297,19 @@
 </div>
 </div>
 </section>
+<section class="slide level2">
+
+<div id="exr-pentium-division" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (One wrong quotient)</strong></span> In 1994, <a href="https://en.wikipedia.org/wiki/Thomas_Nicely">Thomas Nicely</a> found that early <a href="https://en.wikipedia.org/wiki/Intel">Intel</a> <a href="https://en.wikipedia.org/wiki/Pentium_(original)">Pentium</a> processors gave <span class="math inline">\(1.333739068902037589\)</span> as the value of <span class="math inline">\(4195835 / 3145727\)</span>, while the correct value begins <span class="math inline">\(1.333820449136241002\)</span> <span class="citation" data-cites="wikipedia_pentium_fdiv_bug">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>. Consider the claim “for every pair of numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(b \ne 0\)</span>, the Pentium computes <span class="math inline">\(a / b\)</span> correctly”. What does this one pair of numbers show about the claim?</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-pentium-division" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The pair shows that the claim is false. The claim says that something holds for every pair, so a single pair for which it fails is enough to disprove it, however many other pairs the processor divides correctly. Intel recalled the faulty processors in December 1994.</p>
+<p>To disprove a claim, prove its <a href="../chapters/propositional-logic.html#def-not">negation</a>. The negation of “for every pair, the division is correct” is “there is a pair for which the division is wrong” (<a href="../chapters/equivalence-negation.html#thm-negate-quantifiers">negating quantified propositions</a>). Naming the pair <span class="math inline">\(4195835\)</span> and <span class="math inline">\(3145727\)</span> proves that negation. The pair is a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a>. The <a href="#/sec-disproof">Disproof</a> section below works this way.</p>
+</div>
+</section>
 <section>
 <section id="sec-iff-proofs" class="title-slide slide level1 center" data-number="1">
 <h1><span class="header-section-number">1</span> Proving if and only if</h1>
@@ -305,14 +318,14 @@
 <section class="slide level2">
 
 <div id="exr-squares-zero" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A sum of squares equal to zero)</strong></span> Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Prove: <span class="math inline">\(x^2 + y^2 = 0\)</span> if and only if <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span> (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 2 (A sum of squares equal to zero)</strong></span> Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Prove: <span class="math inline">\(x^2 + y^2 = 0\)</span> if and only if <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span> (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if</a>).</p>
 <p>Hint: prove the two directions one at a time.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-squares-zero" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><strong>If <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, then <span class="math inline">\(x^2 + y^2 = 0\)</span>.</strong> Suppose <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>. Then <span class="math inline">\(x^2 + y^2 = 0^2 + 0^2 = 0\)</span>.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span><strong>If <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, then <span class="math inline">\(x^2 + y^2 = 0\)</span>.</strong> Suppose <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>. Then <span class="math inline">\(x^2 + y^2 = 0^2 + 0^2 = 0\)</span>.</p>
 <p><strong>If <span class="math inline">\(x^2 + y^2 = 0\)</span>, then <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>.</strong> Suppose <span class="math inline">\(x^2 + y^2 = 0\)</span>. A square of a real number is never negative, so <span class="math inline">\(y^2 \ge 0\)</span>, and</p>
 <p><span id="eqn-e174ed4f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -410,19 +423,19 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <section class="slide level2">
 
 <div id="exr-five-three" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (A solution in integers)</strong></span> Show that there are integers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(5x + 3y = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A solution in integers)</strong></span> Show that there are integers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(5x + 3y = 1\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-five-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Take <span class="math inline">\(x = 2\)</span> and <span class="math inline">\(y = -3\)</span>. Then <span class="math inline">\(5x + 3y = 5 \cdot 2 + 3 \cdot(-3) = 10 - 9 = 1\)</span>. So integers with <span class="math inline">\(5x + 3y = 1\)</span> exist (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>). Other pairs work too, such as <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(y = 2\)</span>.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Take <span class="math inline">\(x = 2\)</span> and <span class="math inline">\(y = -3\)</span>. Then <span class="math inline">\(5x + 3y = 5 \cdot 2 + 3 \cdot(-3) = 10 - 9 = 1\)</span>. So integers with <span class="math inline">\(5x + 3y = 1\)</span> exist (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>). Other pairs work too, such as <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(y = 2\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-constructive-proof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Constructive proof)</strong></span> A <strong>constructive proof</strong> <span class="citation" data-cites="wikipedia_constructive_proof">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(\exists x \in S,\ P(x)\)</span> with an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a> names a particular element of <span class="math inline">\(S\)</span> and shows that <span class="math inline">\(P\)</span> is true of it.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Constructive proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Constructive_proof">constructive proof</a></strong> <span class="citation" data-cites="wikipedia_constructive_proof">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(\exists x \in S,\ P(x)\)</span> with an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a> names a particular element of <span class="math inline">\(S\)</span> and shows that <span class="math inline">\(P\)</span> is true of it.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -448,7 +461,7 @@ x - y
 \end{aligned}
 \]</span></span></p>
 <p>so <span class="math inline">\(y &lt; x\)</span>. The element named, <span class="math inline">\(\frac{x}{2}\)</span>, depends on <span class="math inline">\(x\)</span>, which a “for every <span class="math inline">\(x\)</span>, there is a <span class="math inline">\(y\)</span>” statement allows.</p>
-<p>The solution to <a href="#/exr-five-three" class="quarto-xref">Exercise&nbsp;2</a> is also a constructive proof: it names the integers <span class="math inline">\(2\)</span> and <span class="math inline">\(-3\)</span>.</p>
+<p>The solution to <a href="#/exr-five-three" class="quarto-xref">Exercise&nbsp;3</a> is also a constructive proof: it names the integers <span class="math inline">\(2\)</span> and <span class="math inline">\(-3\)</span>.</p>
 <!-- no-figure: a written proof; nothing to plot -->
 </div>
 </section>
@@ -463,7 +476,7 @@ x - y
 <section class="slide level2">
 
 <div id="def-nonconstructive-proof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Non-constructive proof)</strong></span> A <strong>non-constructive proof</strong> <span class="citation" data-cites="wikipedia_constructive_proof">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(\exists x \in S,\ P(x)\)</span> shows that it is true without naming any element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span> for which <span class="math inline">\(P(x)\)</span> is true. It is a <a href="../chapters/direct-proof.html#def-proof">proof</a> that is not a <a href="#/def-constructive-proof">constructive proof</a>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Non-constructive proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Non-constructive_proof">non-constructive proof</a></strong> <span class="citation" data-cites="wikipedia_constructive_proof">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(\exists x \in S,\ P(x)\)</span> shows that it is true without naming any element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span> for which <span class="math inline">\(P(x)\)</span> is true. It is a <a href="../chapters/direct-proof.html#def-proof">proof</a> that is not a <a href="#/def-constructive-proof">constructive proof</a>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -506,19 +519,19 @@ x^y
 <section class="slide level2">
 
 <div id="exr-squares-gt-one" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Prove or disprove)</strong></span> Prove or disprove: for every real number <span class="math inline">\(x\)</span>, if <span class="math inline">\(x^2 &gt; 1\)</span>, then <span class="math inline">\(x &gt; 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Prove or disprove)</strong></span> Prove or disprove: for every real number <span class="math inline">\(x\)</span>, if <span class="math inline">\(x^2 &gt; 1\)</span>, then <span class="math inline">\(x &gt; 1\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-squares-gt-one" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>The proposition is false. Take <span class="math inline">\(x = -2\)</span>. Then <span class="math inline">\(x^2 = 4 &gt; 1\)</span>, but <span class="math inline">\(x &gt; 1\)</span> is false. So <span class="math inline">\(x = -2\)</span> makes “if <span class="math inline">\(x^2 &gt; 1\)</span>, then <span class="math inline">\(x &gt; 1\)</span>” false (<a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a>), and so it is a counterexample (<a href="../chapters/predicates-quantifiers.html#def-counterexample">Definition: Counterexample</a>) to the proposition.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>The proposition is false. Take <span class="math inline">\(x = -2\)</span>. Then <span class="math inline">\(x^2 = 4 &gt; 1\)</span>, but <span class="math inline">\(x &gt; 1\)</span> is false. So <span class="math inline">\(x = -2\)</span> makes “if <span class="math inline">\(x^2 &gt; 1\)</span>, then <span class="math inline">\(x &gt; 1\)</span>” false (<a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a>), and so it is a counterexample (<a href="../chapters/predicates-quantifiers.html#def-counterexample">Definition: Counterexample</a>) to the proposition.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-disproof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Disproof)</strong></span> A <strong>disproof</strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(P\)</span> is a <a href="../chapters/direct-proof.html#def-proof">proof</a> of its <a href="../chapters/propositional-logic.html#def-not">negation</a>, <span class="math inline">\(\neg P\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Disproof)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/disproof">disproof</a></strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(P\)</span> is a <a href="../chapters/direct-proof.html#def-proof">proof</a> of its <a href="../chapters/propositional-logic.html#def-not">negation</a>, <span class="math inline">\(\neg P\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -544,25 +557,25 @@ x^y
 <section class="slide level2">
 
 <div id="exr-six-four-two" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (An equation with a solution)</strong></span> Prove or disprove: there are integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 4n = 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (An equation with a solution)</strong></span> Prove or disprove: there are integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 4n = 2\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-six-four-two" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>The proposition is true. Take <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(n = -1\)</span>. Then <span class="math inline">\(6m + 4n = 6 - 4 = 2\)</span>.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>The proposition is true. Take <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(n = -1\)</span>. Then <span class="math inline">\(6m + 4n = 6 - 4 = 2\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exr-six-four-three" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (An equation without a solution)</strong></span> Prove or disprove: there are integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 4n = 3\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (An equation without a solution)</strong></span> Prove or disprove: there are integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 4n = 3\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-six-four-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>The proposition is false. Applying <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a> to each of its two quantifiers in turn, its negation is “for all integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>, <span class="math inline">\(6m + 4n \ne 3\)</span>”, and we prove that. Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers. Then <span class="math inline">\(6m + 4n = 2(3m + 2n)\)</span>, and <span class="math inline">\(3m + 2n\)</span> is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>), so <span class="math inline">\(6m + 4n\)</span> is even (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>). But <span class="math inline">\(3 = 2 \cdot 1 + 1\)</span> is odd (<a href="../chapters/direct-proof.html#def-odd">Definition: Odd integer</a>), and no integer is both even and odd (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>), so <span class="math inline">\(6m + 4n \ne 3\)</span>.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The proposition is false. Applying <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a> to each of its two quantifiers in turn, its negation is “for all integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>, <span class="math inline">\(6m + 4n \ne 3\)</span>”, and we prove that. Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers. Then <span class="math inline">\(6m + 4n = 2(3m + 2n)\)</span>, and <span class="math inline">\(3m + 2n\)</span> is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>), so <span class="math inline">\(6m + 4n\)</span> is even (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>). But <span class="math inline">\(3 = 2 \cdot 1 + 1\)</span> is odd (<a href="../chapters/direct-proof.html#def-odd">Definition: Odd integer</a>), and no integer is both even and odd (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>), so <span class="math inline">\(6m + 4n \ne 3\)</span>.</p>
 </div>
 </section></section>
 <section>
@@ -574,7 +587,10 @@ x^y
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-wikipedia_constructive_proof" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026. <em>Constructive Proof — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Constructive_proof">https://en.wikipedia.org/wiki/Constructive_proof</a>.
+Wikipedia contributors. 2026a. <em>Constructive Proof — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Constructive_proof">https://en.wikipedia.org/wiki/Constructive_proof</a>.
+</div>
+<div id="ref-wikipedia_pentium_fdiv_bug" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026b. <em>Pentium <span>FDIV</span> Bug — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Pentium_FDIV_bug">https://en.wikipedia.org/wiki/Pentium_FDIV_bug</a>.
 </div>
 </div>
 

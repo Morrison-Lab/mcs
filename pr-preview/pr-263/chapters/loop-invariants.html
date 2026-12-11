@@ -85,8 +85,8 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/recursion.html" rel="next">
-<link href="../chapters/induction.html" rel="prev">
+<link href="../chapters/recurrences-growth.html" rel="next">
+<link href="../chapters/recursion.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -102,11 +102,14 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quarto-diagram/mermaid.min.js"></script>
+<link href="../site_libs/quarto-contrib/quarto-diagram/mermaid.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/xref-previews-1.0.0/xref-previews.js"></script>
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -198,60 +201,16 @@ div.csl-indent {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<style>
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+<script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -262,6 +221,16 @@ div.callout-proof.callout-style-default .callout-header {
 div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -283,6 +252,50 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -293,25 +306,15 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -601,10 +604,10 @@ window.Quarto = {
     </ul>
 </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets-and-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sets and Functions</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sets</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
 <li>
     <a class="dropdown-item" href="../chapters/sets.html">
  <span class="dropdown-text">Sets</span></a>
@@ -613,9 +616,20 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/set-proofs.html">
  <span class="dropdown-text">Proofs with Sets</span></a>
   </li>  
-        <li>
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Functions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">
+<li>
     <a class="dropdown-item" href="../chapters/functions.html">
  <span class="dropdown-text">Functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/expressions-algorithms.html">
+ <span class="dropdown-text">Expressions and Algorithms</span></a>
   </li>  
     </ul>
 </li>
@@ -629,12 +643,19 @@ window.Quarto = {
  <span class="dropdown-text">Induction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../chapters/loop-invariants.html">
- <span class="dropdown-text">Loop Invariants</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../chapters/recursion.html">
  <span class="dropdown-text">Recursion</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algorithm-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Algorithm Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algorithm-analysis">
+<li>
+    <a class="dropdown-item" href="../chapters/loop-invariants.html">
+ <span class="dropdown-text">Loop Invariants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/recurrences-growth.html">
@@ -648,8 +669,8 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-more-notes">
 <li>
-    <a class="dropdown-item" href="https://morrison-lab.github.io/fp/">
- <span class="dropdown-text">Functional Programming (fp)</span></a>
+    <a class="dropdown-item" href="https://morrison-lab.github.io/ifp/">
+ <span class="dropdown-text">Introduction to Functional Programming (IFP)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="https://morrison-lab.github.io/dsc/">
@@ -688,7 +709,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/induction.html">Induction and Recursion</a></li><li class="breadcrumb-item"><a href="../chapters/loop-invariants.html">Loop Invariants</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/loop-invariants.html">Algorithm Analysis</a></li><li class="breadcrumb-item"><a href="../chapters/loop-invariants.html">Loop Invariants</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -783,7 +804,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Sets and Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
@@ -798,20 +819,34 @@ window.Quarto = {
  <span class="menu-text">Proofs with Sets</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/expressions-algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Expressions and Algorithms</span></a>
   </div>
 </li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/induction.html" class="sidebar-item-text sidebar-link">
@@ -820,14 +855,22 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Loop Invariants</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../chapters/recursion.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recursion</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Algorithm Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Loop Invariants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -871,7 +914,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
+        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="expressions-algorithms.html">Expressions and Algorithms</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -883,7 +926,7 @@ window.Quarto = {
         <strong>📋 Other Formats:</strong> <a href="loop-invariants-tracked-changes.docx" download>📝 MS Word (tracked changes)</a> | <a href="loop-invariants-slides.html">🎞️ Slides</a>
     </p>
 </div>
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/induction.html">Induction and Recursion</a></li><li class="breadcrumb-item"><a href="../chapters/loop-invariants.html">Loop Invariants</a></li></ol></nav><div class="quarto-title">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/loop-invariants.html">Algorithm Analysis</a></li><li class="breadcrumb-item"><a href="../chapters/loop-invariants.html">Loop Invariants</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Loop Invariants</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 <p class="subtitle lead">Proving that an algorithm with a loop is correct</p>
 </div>
@@ -896,7 +939,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-08 16:38:15 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 02:19:17 (PST)</p>
     </div>
   </div>
   
@@ -905,7 +948,19 @@ window.Quarto = {
   
 
 
-</header><div class="callout callout-style-simple callout-note callout-titled">
+</header><div class="topic-neighborhood">
+<p>What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the <a href="https://morrison-lab.github.io/csci201/chapters/topic-map.html">full topic map</a>.</p>
+<pre class="mermaid mermaid-js">%% generated by tools/course_connections.py from data/course-connections.yml; do not edit
+flowchart TB
+  t_induction["induction"]
+  t_loop_invariants["loop invariants"]
+  t_induction --&gt; t_loop_invariants
+  style t_induction fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  style t_loop_invariants fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  click t_induction "https://morrison-lab.github.io/mcs/chapters/induction.html#sec-induction" "Open the notes" _blank
+</pre>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -929,6 +984,48 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-leap-day-loop" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A music player that froze)</strong></span> Microsoft <a href="https://en.wikipedia.org/wiki/Zune">Zune</a> 30 music players froze on December 31, 2008. Microsoft said that a clock <a href="https://en.wikipedia.org/wiki/Device_driver">driver</a> mishandled the last day of a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> <span class="citation" data-cites="wikipedia_zune_30">(<a href="#ref-wikipedia_zune_30" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span>. The loop below turns a day number <code>days</code> into a year, counting January 1, 1980 as day 1. It fails in the same way:</p>
+<pre class="text"><code>year := 1980
+while days &gt; 365
+    if year is a leap year
+        if days &gt; 366
+            days := days - 366
+            year := year + 1
+    else
+        days := days - 365
+        year := year + 1
+return year</code></pre>
+<p>Run the loop by hand with <code>days</code> equal to 366, the day number of December 31, 1980. What happens?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-leap-day-loop" class="quarto-xref">Solution&nbsp;1</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-leap-day-loop" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The loop never stops. At the first test, <code>days</code> is 366. That is greater than 365, so the loop body runs. The year 1980 is a leap year, and <code>days &gt; 366</code> is false, so the body changes neither <code>days</code> nor <code>year</code>. The next test sees the same values, and so does every test after it.</p>
+<p>The loop is correct on most inputs, so testing it on typical dates does not reveal the bug. An argument that a loop is correct has to show that the loop stops. One way is to find a quantity that every pass through the body makes smaller, a <a href="#def-loop-variant">loop variant</a>, and <code>days</code> is not such a quantity here (see the <a href="#sec-termination">Termination</a> section below). The argument also has to show that the loop returns the right answer when it does stop. A <a href="#def-loop-invariant">loop invariant</a> is the tool for that second part (see the <a href="#sec-loop-invariants">Loop invariants</a> section below).</p>
+</div>
+</div>
+</div>
+</div>
 <section id="sec-pre-post" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> Preconditions and postconditions</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
@@ -938,7 +1035,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exr-root-trace" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Tracing a square-root loop)</strong></span> The algorithm <code>root</code> takes a non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>:</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Tracing a square-root loop)</strong></span> The algorithm <code>root</code> takes a non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>:</p>
 <pre class="text"><code>procedure root(n)        // n is a non-negative integer
     r := 0
     while (r + 1) * (r + 1) &lt;= n
@@ -950,19 +1047,19 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;1</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;2</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-root-trace" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: center;">Test</th>
@@ -1016,7 +1113,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="rem-pseudocode" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (How to read the pseudocode in this chapter). </span>The algorithms (<a href="../chapters/functions.html#def-algorithm">Definition: Algorithm</a>) in this chapter are written in pseudocode, not in a particular programming language:</p>
+<p><span class="proof-title"><em>Remark 1</em> (How to read the pseudocode in this chapter). </span>The algorithms (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>) in this chapter are written in pseudocode, not in a particular programming language:</p>
 <ul>
 <li>
 <code>x := e</code> sets the variable <code>x</code> to the value of the expression <code>e</code>;</li>
@@ -1027,7 +1124,7 @@ window.Quarto = {
 <code>A[1..n]</code> is an array of <span class="math inline">\(n\)</span> entries <code>A[1]</code>, …, <code>A[n]</code>;</li>
 <li>text after <code>//</code> is a comment, which the algorithm ignores.</li>
 </ul>
-<p>In <a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;1</a>, the body of <code>root</code> runs four times, and its condition is tested five times: once before each pass through the body, and once more when the loop stops.</p>
+<p>In <a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;2</a>, the body of <code>root</code> runs four times, and its condition is tested five times: once before each pass through the body, and once more when the loop stops.</p>
 </div>
 </div>
 </div>
@@ -1039,7 +1136,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-floor" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Floor)</strong></span> The <strong>floor</strong> <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> of a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_floor_ceiling">(<a href="#ref-wikipedia_floor_ceiling" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span> is the largest <a href="../chapters/direct-proof.html#def-integers">integer</a> that is at most <span class="math inline">\(x\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Floor)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/floor">floor</a></strong> <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> of a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_floor_ceiling">(<a href="#ref-wikipedia_floor_ceiling" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span> is the largest <a href="../chapters/direct-proof.html#def-integers">integer</a> that is at most <span class="math inline">\(x\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1062,7 +1159,7 @@ window.Quarto = {
 </ul>
 <p>The <a href="../chapters/functions.html#def-graph">graph</a> of <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is a staircase: each step starts at an integer, with a filled dot, and stops before the next integer, at an open dot.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># one step per integer k, from x = k to x = k + 1 at height k</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># one step per integer k, from x = k to x = k + 1 at height k</span></span>
 <span><span class="va">k</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">3</span><span class="op">:</span><span class="fl">2</span></span>
 <span><span class="va">steps</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">k</span>, xend <span class="op">=</span> <span class="va">k</span> <span class="op">+</span> <span class="fl">1</span>, y <span class="op">=</span> <span class="va">k</span><span class="op">)</span></span>
 <span></span>
@@ -1094,7 +1191,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-precondition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Precondition)</strong></span> A <strong>precondition</strong> of an algorithm (<a href="../chapters/functions.html#def-algorithm">Definition: Algorithm</a>) is a condition on its input that the algorithm assumes is true when it starts.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Precondition)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/precondition">precondition</a></strong> of an algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>) is a condition on its input that the algorithm assumes is true when it starts.</p>
 </div>
 </div>
 </div>
@@ -1106,7 +1203,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-postcondition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Postcondition)</strong></span> A <strong>postcondition</strong> of an algorithm is a condition on its input and its output that is required to be true when the algorithm stops, provided that its precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>) was true when it started.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Postcondition)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/postcondition">postcondition</a></strong> of an algorithm is a condition on its input and its output that is required to be true when the algorithm stops, provided that its precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>) was true when it started.</p>
 </div>
 </div>
 </div>
@@ -1118,7 +1215,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-root-spec" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (What <code>root</code> promises)</strong></span> For <code>root</code> from <a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;1</a>, the precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>) is</p>
+<p><span class="theorem-title"><strong>Example 2 (What <code>root</code> promises)</strong></span> For <code>root</code> from <a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>, the precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>) is</p>
 <blockquote class="blockquote">
 <p><span class="math inline">\(n\)</span> is a non-negative integer,</p>
 </blockquote>
@@ -1126,7 +1223,7 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>the returned value <span class="math inline">\(r\)</span> is a non-negative integer with <span class="math inline">\(r^2 \le n &lt; (r + 1)^2\)</span>.</p>
 </blockquote>
-<p>For a non-negative integer <span class="math inline">\(r\)</span>, the two inequalities <span class="math inline">\(r^2 \le n &lt; (r + 1)^2\)</span> say that <span class="math inline">\(r \le \sqrt{n} &lt; r + 1\)</span>, so the postcondition says that <span class="math inline">\(r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span> (<a href="#def-floor" class="quarto-xref">Definition&nbsp;1</a>), the largest integer whose square is at most <span class="math inline">\(n\)</span>. <a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;1</a> checks it for <span class="math inline">\(n = 20\)</span>, where <span class="math inline">\(r = 4\)</span>.</p>
+<p>For a non-negative integer <span class="math inline">\(r\)</span>, the two inequalities <span class="math inline">\(r^2 \le n &lt; (r + 1)^2\)</span> say that <span class="math inline">\(r \le \sqrt{n} &lt; r + 1\)</span>, so the postcondition says that <span class="math inline">\(r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span> (<a href="#def-floor" class="quarto-xref">Definition&nbsp;1</a>), the largest integer whose square is at most <span class="math inline">\(n\)</span>. <a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;2</a> checks it for <span class="math inline">\(n = 20\)</span>, where <span class="math inline">\(r = 4\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1166,25 +1263,25 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exr-root-step" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (One pass through the body of <code>root</code>)</strong></span> In <code>root</code> (<a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;1</a>), suppose that at some test of the condition after <code>while</code>, <code>r</code> is an integer with <span class="math inline">\(r^2 \le n\)</span>, and the condition <span class="math inline">\((r + 1)^2 \le n\)</span> is true. Show that <span class="math inline">\(r^2 \le n\)</span> is true again at the next test.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (One pass through the body of <code>root</code>)</strong></span> In <code>root</code> (<a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>), suppose that at some test of the condition after <code>while</code>, <code>r</code> is an integer with <span class="math inline">\(r^2 \le n\)</span>, and the condition <span class="math inline">\((r + 1)^2 \le n\)</span> is true. Show that <span class="math inline">\(r^2 \le n\)</span> is true again at the next test.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-root-step" class="quarto-xref">Solution&nbsp;2</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-root-step" class="quarto-xref">Solution&nbsp;3</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-root-step" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Since the condition is true, the body runs once and replaces <code>r</code> with <span class="math inline">\(r' = r + 1\)</span>, and then the condition is tested again. At that next test,</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Since the condition is true, the body runs once and replaces <code>r</code> with <span class="math inline">\(r' = r + 1\)</span>, and then the condition is tested again. At that next test,</p>
 <p><span id="eqn-c5bc68bb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (r')^2
@@ -1217,8 +1314,8 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-for-as-while" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The guard of a <code>for</code> loop)</strong></span> The guard (<a href="#def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) of <code>root</code> (<a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;1</a>) is <span class="math inline">\((r + 1)^2 \le n\)</span>.</p>
-<p>A <code>for</code> loop is a <code>while</code> loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither <code>i</code> nor <code>b</code>:</p>
+<p><span class="theorem-title"><strong>Example 4 (The guard of a <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> loop)</strong></span> The guard (<a href="#def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) of <code>root</code> (<a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>) is <span class="math inline">\((r + 1)^2 \le n\)</span>.</p>
+<p>A <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> loop is a <code>while</code> loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither <code>i</code> nor <code>b</code>:</p>
 <pre class="text"><code>for i := a to b              i := a
     body                     while i &lt;= b
                                  body
@@ -1235,7 +1332,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-loop-invariant" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Loop invariant)</strong></span> A <strong>loop invariant</strong> of a loop is a statement about the loop’s variables that is true every time the loop’s guard (<a href="#def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) is tested, before the first pass through the body and after each pass, for every input that satisfies the algorithm’s precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>).</p>
+<p><span class="theorem-title"><strong>Definition 6 (Loop invariant)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/loop_invariant">loop invariant</a></strong> of a loop is a statement about the loop’s variables that is true every time the loop’s guard (<a href="#def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) is tested, before the first pass through the body and after each pass, for every input that satisfies the algorithm’s precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>).</p>
 </div>
 </div>
 </div>
@@ -1247,7 +1344,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-root-invariant" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A statement that holds at every test of <code>root</code>)</strong></span> In the run of <code>root(20)</code> in <a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;1</a>, <code>r</code> takes the values 0, 1, 2, 3 and 4 at the five tests of the guard. The statement “<span class="math inline">\(r^2 \le n\)</span>” is true at all five tests, as a loop invariant (<a href="#def-loop-invariant" class="quarto-xref">Definition&nbsp;6</a>) must be, and <a href="#sol-root-step" class="quarto-xref">Solution&nbsp;2</a> shows, for every <span class="math inline">\(n\)</span>, that a pass through the body never turns it from true to false. The statement “<span class="math inline">\(r &lt; 4\)</span>”, by contrast, is true at the first four tests but false at the fifth, so it is not a loop invariant of <code>root</code>.</p>
+<p><span class="theorem-title"><strong>Example 5 (A statement that holds at every test of <code>root</code>)</strong></span> In the run of <code>root(20)</code> in <a href="#sol-root-trace" class="quarto-xref">Solution&nbsp;2</a>, <code>r</code> takes the values 0, 1, 2, 3 and 4 at the five tests of the guard. The statement “<span class="math inline">\(r^2 \le n\)</span>” is true at all five tests, as a loop invariant (<a href="#def-loop-invariant" class="quarto-xref">Definition&nbsp;6</a>) must be, and <a href="#sol-root-step" class="quarto-xref">Solution&nbsp;3</a> shows, for every <span class="math inline">\(n\)</span>, that a pass through the body never turns it from true to false. The statement “<span class="math inline">\(r &lt; 4\)</span>”, by contrast, is true at the first four tests but false at the fifth, so it is not a loop invariant of <code>root</code>.</p>
 </div>
 </div>
 </div>
@@ -1271,7 +1368,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1280,7 +1377,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We use induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>) on the number of passes through the body. For each non-negative integer <span class="math inline">\(k\)</span>, let <span class="math inline">\(P(k)\)</span> be the claim</p>
@@ -1318,12 +1415,12 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-root-correct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (<code>root</code> is correct)</strong></span> We show that <code>root</code> (<a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;1</a>) is correct (<a href="#def-correct-algorithm" class="quarto-xref">Definition&nbsp;4</a>) for the precondition and postcondition of <a href="#exm-root-spec" class="quarto-xref">Example&nbsp;2</a>. Let <span class="math inline">\(n\)</span> be a non-negative integer, and let <span class="math inline">\(I\)</span> be the statement</p>
+<p><span class="theorem-title"><strong>Example 6 (<code>root</code> is correct)</strong></span> We show that <code>root</code> (<a href="#exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>) is correct (<a href="#def-correct-algorithm" class="quarto-xref">Definition&nbsp;4</a>) for the precondition and postcondition of <a href="#exm-root-spec" class="quarto-xref">Example&nbsp;2</a>. Let <span class="math inline">\(n\)</span> be a non-negative integer, and let <span class="math inline">\(I\)</span> be the statement</p>
 <blockquote class="blockquote">
 <p><code>r</code> is a non-negative integer and <span class="math inline">\(r^2 \le n\)</span>.</p>
 </blockquote>
 <p><strong>Initialization.</strong> At the first test, <span class="math inline">\(r = 0\)</span>, which is a non-negative integer, and <span class="math inline">\(r^2 = 0 \le n\)</span>, since <span class="math inline">\(n \ge 0\)</span>.</p>
-<p><strong>Maintenance.</strong> Suppose <span class="math inline">\(I\)</span> and the guard <span class="math inline">\((r + 1)^2 \le n\)</span> are true at a test. The body replaces <code>r</code> with <span class="math inline">\(r + 1\)</span>, which is again a non-negative integer, and <a href="#sol-root-step" class="quarto-xref">Solution&nbsp;2</a> shows that <span class="math inline">\((r + 1)^2 \le n\)</span>. So <span class="math inline">\(I\)</span> is true at the next test.</p>
+<p><strong>Maintenance.</strong> Suppose <span class="math inline">\(I\)</span> and the guard <span class="math inline">\((r + 1)^2 \le n\)</span> are true at a test. The body replaces <code>r</code> with <span class="math inline">\(r + 1\)</span>, which is again a non-negative integer, and <a href="#sol-root-step" class="quarto-xref">Solution&nbsp;3</a> shows that <span class="math inline">\((r + 1)^2 \le n\)</span>. So <span class="math inline">\(I\)</span> is true at the next test.</p>
 <p><strong>Termination.</strong> By <a href="#thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(I\)</span> is true at every test. A non-negative integer <span class="math inline">\(r\)</span> satisfies <span class="math inline">\(r \le r^2\)</span> (if <span class="math inline">\(r = 0\)</span>, both sides are <span class="math inline">\(0\)</span>, and if <span class="math inline">\(r \ge 1\)</span>, then <span class="math inline">\(r^2 = r \cdot r \ge r \cdot 1\)</span>), so <span class="math inline">\(r \le r^2 \le n\)</span> at every test. Each pass through the body increases <code>r</code> by 1, starting from 0, so if the body runs at least <span class="math inline">\(k\)</span> times, then <span class="math inline">\(r = k\)</span> at the test after the first <span class="math inline">\(k\)</span> passes, and so <span class="math inline">\(k \le n\)</span>. So the body runs at most <span class="math inline">\(n\)</span> times, and the loop stops. When it stops, <span class="math inline">\(I\)</span> is true and the guard is false, so</p>
 <p><span id="eqn-7d7b8b8b" class="equation-anchor-auto"><span class="math display">\[
 r^2 \le n
@@ -1344,7 +1441,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-body-container">
 <div id="exr-halving-stops" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
+<p><span class="theorem-title"><strong>Exercise 4 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
 <pre class="text"><code>procedure halvings(n)    // n is a positive integer
     k := n
     c := 0
@@ -1358,19 +1455,19 @@ n &lt; (r + 1)^2,
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-halving-stops" class="quarto-xref">Solution&nbsp;3</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-halving-stops" class="quarto-xref">Solution&nbsp;4</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-halving-stops" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>First, <code>k</code> is a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> at every test of the guard. At the first test <span class="math inline">\(k = n\)</span>, a positive integer. If <span class="math inline">\(k\)</span> is a positive integer and the guard <span class="math inline">\(k \ge 2\)</span> is true, then <span class="math inline">\(k / 2 \ge 1\)</span>, so the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is an integer that is at least 1. So, by <a href="#thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, “<code>k</code> is a positive integer” is a <a href="#def-loop-invariant">loop invariant</a>.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>First, <code>k</code> is a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> at every test of the guard. At the first test <span class="math inline">\(k = n\)</span>, a positive integer. If <span class="math inline">\(k\)</span> is a positive integer and the guard <span class="math inline">\(k \ge 2\)</span> is true, then <span class="math inline">\(k / 2 \ge 1\)</span>, so the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is an integer that is at least 1. So, by <a href="#thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, “<code>k</code> is a positive integer” is a <a href="#def-loop-invariant">loop invariant</a>.</p>
 <p>Second, each pass through the body makes <code>k</code> smaller: the new value is <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{} \le k / 2 &lt; k\)</span>, since <span class="math inline">\(k &gt; 0\)</span>. Both values are integers, so <code>k</code> decreases by at least 1.</p>
 <p>So, if the body runs at least <span class="math inline">\(j\)</span> times, then at the test after the first <span class="math inline">\(j\)</span> passes, <span class="math inline">\(1 \le k \le n - j\)</span>, and so <span class="math inline">\(j \le n - 1\)</span>. The body runs at most <span class="math inline">\(n - 1\)</span> times, and the loop stops.</p>
 </div>
@@ -1384,7 +1481,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-body-container">
 <div id="def-loop-variant" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Loop variant)</strong></span> A <strong>loop variant</strong> of a loop is an integer-valued expression in the loop’s variables that is at least 0 at every test of the loop’s guard (<a href="#def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>), and that is smaller after each pass through the body than it was before that pass, for every input that satisfies the algorithm’s precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>).</p>
+<p><span class="theorem-title"><strong>Definition 7 (Loop variant)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Loop_variant">loop variant</a></strong> of a loop is an integer-valued expression in the loop’s variables that is at least 0 at every test of the loop’s guard (<a href="#def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>), and that is smaller after each pass through the body than it was before that pass, for every input that satisfies the algorithm’s precondition (<a href="#def-precondition" class="quarto-xref">Definition&nbsp;2</a>).</p>
 </div>
 </div>
 </div>
@@ -1396,7 +1493,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-body-container">
 <div id="exm-root-variant" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Loop variants of <code>halvings</code> and <code>root</code>)</strong></span> <a href="#sol-halving-stops" class="quarto-xref">Solution&nbsp;3</a> shows that <code>k</code> is a loop variant (<a href="#def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) of <code>halvings</code>: it is an integer that is at least 1, and so at least 0, at every test, and each pass through the body makes it smaller. A loop can have more than one loop variant: <code>k - 1</code> is another one, since it is at least 0 at every test and decreases by the same amount as <code>k</code>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Loop variants of <code>halvings</code> and <code>root</code>)</strong></span> <a href="#sol-halving-stops" class="quarto-xref">Solution&nbsp;4</a> shows that <code>k</code> is a loop variant (<a href="#def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) of <code>halvings</code>: it is an integer that is at least 1, and so at least 0, at every test, and each pass through the body makes it smaller. A loop can have more than one loop variant: <code>k - 1</code> is another one, since it is at least 0 at every test and decreases by the same amount as <code>k</code>.</p>
 <p>The termination part of <a href="#exm-root-correct" class="quarto-xref">Example&nbsp;6</a> is an argument about the loop variant <span class="math inline">\(n - r\)</span> of <code>root</code>. It is an integer, it is at least 0 at every test because <span class="math inline">\(r \le n\)</span> there, and each pass through the body increases <code>r</code> by 1, so it decreases <span class="math inline">\(n - r\)</span> by 1.</p>
 </div>
 </div>
@@ -1415,7 +1512,7 @@ n &lt; (r + 1)^2,
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1424,7 +1521,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(v\)</span> for the loop variant. For each non-negative integer <span class="math inline">\(k\)</span>, let <span class="math inline">\(P(k)\)</span> be the claim</p>
@@ -1498,7 +1595,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-body-container">
 <div id="exr-reverse-sum" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The two ends of a reversal)</strong></span> The algorithm <code>reverse</code> reverses an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 0\)</span>, by swapping its outermost entries and moving inward:</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The two ends of a reversal)</strong></span> The algorithm <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29" class="racket-doc-link" title="reverse in the Racket documentation"><code>reverse</code></a> reverses an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 0\)</span>, by swapping its outermost entries and moving inward:</p>
 <pre class="text"><code>procedure reverse(A, n)  // A[1..n] is an array, n &gt;= 0
     i := 1
     j := n
@@ -1512,19 +1609,19 @@ n &lt; (r + 1)^2,
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-reverse-sum" class="quarto-xref">Solution&nbsp;4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-reverse-sum" class="quarto-xref">Solution&nbsp;5</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-reverse-sum" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>We check the two hypotheses of <a href="#thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>We check the two hypotheses of <a href="#thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 <p><strong>Initialization.</strong> At the first test, <span class="math inline">\(i = 1\)</span> and <span class="math inline">\(j = n\)</span>, so <span class="math inline">\(i + j = n + 1\)</span>.</p>
 <p><strong>Maintenance.</strong> Suppose <span class="math inline">\(i + j = n + 1\)</span> and the guard <span class="math inline">\(i &lt; j\)</span> are true at a test. The swap does not change <code>i</code> or <code>j</code>, and the body then replaces <code>i</code> with <span class="math inline">\(i + 1\)</span> and <code>j</code> with <span class="math inline">\(j - 1\)</span>. At the next test,</p>
 <p><span id="eqn-d8c4ba94" class="equation-anchor-auto"><span class="math display">\[
@@ -1546,7 +1643,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-body-container">
 <div id="rem-weak-invariant" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (A true invariant can be too weak). </span>The postcondition (<a href="#def-postcondition" class="quarto-xref">Definition&nbsp;3</a>) of <code>reverse</code> is about the entries of <code>A</code>: writing <code>B[1..n]</code> for the array as it was before the loop, it says that <span class="math inline">\(A[k] = B[n + 1 - k]\)</span> for every <span class="math inline">\(k\)</span> with <span class="math inline">\(1 \le k \le n\)</span>. The loop invariant <span class="math inline">\(i + j = n + 1\)</span> of <a href="#sol-reverse-sum" class="quarto-xref">Solution&nbsp;4</a> is true, but it says nothing about <code>A</code>, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.</p>
+<p><span class="proof-title"><em>Remark 4</em> (A true invariant can be too weak). </span>The postcondition (<a href="#def-postcondition" class="quarto-xref">Definition&nbsp;3</a>) of <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29" class="racket-doc-link" title="reverse in the Racket documentation"><code>reverse</code></a> is about the entries of <code>A</code>: writing <code>B[1..n]</code> for the array as it was before the loop, it says that <span class="math inline">\(A[k] = B[n + 1 - k]\)</span> for every <span class="math inline">\(k\)</span> with <span class="math inline">\(1 \le k \le n\)</span>. The loop invariant <span class="math inline">\(i + j = n + 1\)</span> of <a href="#sol-reverse-sum" class="quarto-xref">Solution&nbsp;5</a> is true, but it says nothing about <code>A</code>, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.</p>
 <p>The invariant, together with the guard being false, has to imply the postcondition. Here the guard mentions only <code>i</code> and <code>j</code>, so the invariant itself has to say something about the entries of <code>A</code>. A good way to find one is to ask what the loop has finished so far, and what it has not touched yet, at a test partway through the loop.</p>
 </div>
 </div>
@@ -1559,7 +1656,7 @@ n &lt; (r + 1)^2,
 </div>
 <div class="callout-body-container">
 <div id="exm-reverse-correct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (<code>reverse</code> is correct)</strong></span> Let <code>B[1..n]</code> be the array <code>A</code> as it was before the loop of <a href="#exr-reverse-sum" class="quarto-xref">Exercise&nbsp;4</a>. At a test partway through, the loop has swapped the entries outside positions <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, and has not touched the entries from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>. So let <span class="math inline">\(I\)</span> be the statement made of these three parts:</p>
+<p><span class="theorem-title"><strong>Example 9 (<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29" class="racket-doc-link" title="reverse in the Racket documentation"><code>reverse</code></a> is correct)</strong></span> Let <code>B[1..n]</code> be the array <code>A</code> as it was before the loop of <a href="#exr-reverse-sum" class="quarto-xref">Exercise&nbsp;5</a>. At a test partway through, the loop has swapped the entries outside positions <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, and has not touched the entries from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>. So let <span class="math inline">\(I\)</span> be the statement made of these three parts:</p>
 <ul>
 <li>
 <strong>(a)</strong> <span class="math inline">\(i + j = n + 1\)</span> and <span class="math inline">\(i \le j + 1\)</span>;</li>
@@ -1577,7 +1674,7 @@ A[j] = B[i] = B[n + 1 - j],
 \]</span></span></p>
 <p>and no other entry changes. The body then replaces <code>i</code> with <span class="math inline">\(i' = i + 1\)</span> and <code>j</code> with <span class="math inline">\(j' = j - 1\)</span>.</p>
 <ul>
-<li>Part (a): <span class="math inline">\(i' + j' = i + j = n + 1\)</span>, as in <a href="#sol-reverse-sum" class="quarto-xref">Solution&nbsp;4</a>. Since <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are integers and <span class="math inline">\(i &lt; j\)</span>, we have <span class="math inline">\(i + 1 \le j\)</span>, so <span class="math inline">\(i' \le j = j' + 1\)</span>.</li>
+<li>Part (a): <span class="math inline">\(i' + j' = i + j = n + 1\)</span>, as in <a href="#sol-reverse-sum" class="quarto-xref">Solution&nbsp;5</a>. Since <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are integers and <span class="math inline">\(i &lt; j\)</span>, we have <span class="math inline">\(i + 1 \le j\)</span>, so <span class="math inline">\(i' \le j = j' + 1\)</span>.</li>
 <li>Part (b): a <span class="math inline">\(k\)</span> with <span class="math inline">\(k &lt; i'\)</span> has <span class="math inline">\(k &lt; i\)</span>, where the swap did not change <span class="math inline">\(A[k]\)</span> and (b) already held, or <span class="math inline">\(k = i\)</span>, just shown. A <span class="math inline">\(k\)</span> with <span class="math inline">\(k &gt; j'\)</span> has <span class="math inline">\(k &gt; j\)</span> or <span class="math inline">\(k = j\)</span>, in the same way.</li>
 <li>Part (c): a <span class="math inline">\(k\)</span> with <span class="math inline">\(i' \le k \le j'\)</span> has <span class="math inline">\(i &lt; k &lt; j\)</span>, so the swap did not change <span class="math inline">\(A[k]\)</span>, and <span class="math inline">\(A[k] = B[k]\)</span> by (c).</li>
 </ul>
@@ -1601,7 +1698,7 @@ A[j] = B[i] = B[n + 1 - j],
 </div>
 <div class="callout-body-container">
 <div id="exr-repeat-trace" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Looking for a repeated entry)</strong></span> The algorithm <code>has_repeat</code> decides whether some value appears twice in an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 1\)</span>, by comparing every pair of positions:</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Looking for a repeated entry)</strong></span> The algorithm <code>has_repeat</code> decides whether some value appears twice in an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 1\)</span>, by comparing every pair of positions:</p>
 <pre class="text"><code>procedure has_repeat(A, n)   // A[1..n] is an array, n &gt;= 1
     found := false
     for i := 1 to n - 1
@@ -1615,19 +1712,19 @@ A[j] = B[i] = B[n + 1 - j],
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-repeat-trace" class="quarto-xref">Solution&nbsp;5</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-repeat-trace" class="quarto-xref">Solution&nbsp;6</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-repeat-trace" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\((i, j)\)</span></th>
@@ -1693,7 +1790,7 @@ A[j] = B[i] = B[n + 1 - j],
 <li>read off what the inner loop has done when it stops;</li>
 <li>use that in the maintenance step of the outer loop’s invariant.</li>
 </ol>
-<p>Each <code>for</code> loop is a <code>while</code> loop (<a href="#exm-for-as-while" class="quarto-xref">Example&nbsp;4</a>), so each invariant is a statement about the tests of that loop’s guard.</p>
+<p>Each <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> loop is a <code>while</code> loop (<a href="#exm-for-as-while" class="quarto-xref">Example&nbsp;4</a>), so each invariant is a statement about the tests of that loop’s guard.</p>
 </div>
 </div>
 </div>
@@ -1705,7 +1802,7 @@ A[j] = B[i] = B[n + 1 - j],
 </div>
 <div class="callout-body-container">
 <div id="exm-repeat-correct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (<code>has_repeat</code> is correct)</strong></span> In <code>has_repeat</code> (<a href="#exr-repeat-trace" class="quarto-xref">Exercise&nbsp;5</a>), call a pair of positions <span class="math inline">\((p, q)\)</span> a <em>match</em> if <span class="math inline">\(1 \le p &lt; q \le n\)</span> and <span class="math inline">\(A[p] = A[q]\)</span>. The postcondition is that <code>has_repeat</code> returns true if <code>A</code> has a match, and false if it has none. The algorithm never changes <code>A</code>. We follow <a href="#rem-inner-first" class="quarto-xref">Remark&nbsp;5</a>.</p>
+<p><span class="theorem-title"><strong>Example 10 (<code>has_repeat</code> is correct)</strong></span> In <code>has_repeat</code> (<a href="#exr-repeat-trace" class="quarto-xref">Exercise&nbsp;6</a>), call a pair of positions <span class="math inline">\((p, q)\)</span> a <em>match</em> if <span class="math inline">\(1 \le p &lt; q \le n\)</span> and <span class="math inline">\(A[p] = A[q]\)</span>. The postcondition is that <code>has_repeat</code> returns true if <code>A</code> has a match, and false if it has none. The algorithm never changes <code>A</code>. We follow <a href="#rem-inner-first" class="quarto-xref">Remark&nbsp;5</a>.</p>
 <p><strong>The inner loop.</strong> Fix a pass of the outer loop with index <span class="math inline">\(i\)</span>, where <span class="math inline">\(1 \le i \le n - 1\)</span>, and suppose that, when the inner loop starts,</p>
 <blockquote class="blockquote">
 <p><code>found</code> is true exactly when there is a match <span class="math inline">\((p, q)\)</span> with <span class="math inline">\(p &lt; i\)</span>,</p>
@@ -1737,6 +1834,42 @@ A[j] = B[i] = B[n + 1 - j],
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-program-verification-game" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Checking invariants with a computer). </span><a href="https://adam.math.hhu.de/g/githubavailable/programverificationgame">Introduction to Program Verification</a> is a free browser game in which you prove that programs meet their specifications in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The <a href="#def-precondition">precondition</a>, <a href="#def-postcondition">postcondition</a> and <a href="#def-loop-invariant">loop invariant</a> of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>WWU courses
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>
+<strong>Before this: </strong><a href="https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&amp;subj_code_in=CSCI&amp;crse_numb_in=141">CSCI 141</a>
+</li>
+<li>
+<strong>After this: </strong><a href="https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&amp;subj_code_in=CSCI&amp;crse_numb_in=305">CSCI 305</a>
+</li>
+</ul>
+<p>Each link opens the course's catalog entry. The topic-by-topic links are on <a href="https://morrison-lab.github.io/csci201/chapters/course-connections.html">Where CSCI 201 Fits</a>.</p>
+</div>
+</div>
+</div>
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-floor"><span class="quarto-xref">Definition&nbsp;1</span> (Floor)</a></li>
@@ -1753,6 +1886,9 @@ Wikipedia contributors. 2026a. <em>Collatz Conjecture — <span>Wikipedia</span>
 </div>
 <div id="ref-wikipedia_floor_ceiling" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026b. <em>Floor and Ceiling Functions — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Floor_and_ceiling_functions">https://en.wikipedia.org/wiki/Floor_and_ceiling_functions</a>.
+</div>
+<div id="ref-wikipedia_zune_30" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026c. <em><span>Zune</span> 30 — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Zune_30">https://en.wikipedia.org/wiki/Zune_30</a>.
 </div>
 </div>
 
@@ -3128,186 +3264,198 @@ document.addEventListener("DOMContentLoaded", function () {
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../chapters/induction.html" class="pagination-link" aria-label="Mathematical Induction">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Mathematical Induction</span>
+      <a href="../chapters/recursion.html" class="pagination-link" aria-label="Recursion">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Recursion</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/recursion.html" class="pagination-link" aria-label="Recursion">
-        <span class="nav-page-text">Recursion</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/recurrences-growth.html" class="pagination-link" aria-label="Recurrence Relations and Growth Rates">
+        <span class="nav-page-text">Recurrence Relations and Growth Rates</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Loop Invariants"</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Proving that an algorithm with a loop is correct"</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: loop-invariants-slides.html</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: loop-invariants-handout.pdf</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: loop-invariants.docx</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance='simple' collapse=true}</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>The topics of this chapter follow Kameron Decker Harris's Fall 2026 worksheet on loop invariants:</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>what a loop invariant is;</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the three parts of a loop invariant proof: initialization, maintenance and termination;</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>proving that a loop stops;</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>choosing an invariant strong enough to give the result;</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>invariants for a loop inside another loop.</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>Everything else is new:</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>the algorithms, the exercises, the examples, the theorems and their proofs.</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Preconditions and postconditions {#sec-pre-post}</span></span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-trace_exr.qmd &gt;}}</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-trace_sol.qmd &gt;}}</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_pseudocode_rem.qmd &gt;}}</span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_floor_def.qmd &gt;}}</span>
-<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_floor_exm.qmd &gt;}}</span>
-<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_precondition_def.qmd &gt;}}</span>
-<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_postcondition_def.qmd &gt;}}</span>
-<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-spec_exm.qmd &gt;}}</span>
-<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_correct-algorithm_def.qmd &gt;}}</span>
-<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-off-by-one_exm.qmd &gt;}}</span>
-<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a><span class="fu"># Loop invariants {#sec-loop-invariants}</span></span>
-<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-step_exr.qmd &gt;}}</span>
-<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-step_sol.qmd &gt;}}</span>
-<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-guard_def.qmd &gt;}}</span>
-<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_for-as-while_exm.qmd &gt;}}</span>
-<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-invariant_def.qmd &gt;}}</span>
-<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-invariant_exm.qmd &gt;}}</span>
-<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-invariant_thm.qmd &gt;}}</span>
-<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_invariant-parts_rem.qmd &gt;}}</span>
-<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-correct_exm.qmd &gt;}}</span>
-<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a><span class="fu"># Termination {#sec-termination}</span></span>
-<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_halving-stops_exr.qmd &gt;}}</span>
-<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_halving-stops_sol.qmd &gt;}}</span>
-<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-variant_def.qmd &gt;}}</span>
-<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-variant_exm.qmd &gt;}}</span>
-<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_variant-terminates_thm.qmd &gt;}}</span>
-<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_countdown_exm.qmd &gt;}}</span>
-<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_collatz-loop_rem.qmd &gt;}}</span>
-<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a><span class="fu"># Choosing a strong enough invariant {#sec-strong-invariants}</span></span>
-<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_reverse-sum_exr.qmd &gt;}}</span>
-<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_reverse-sum_sol.qmd &gt;}}</span>
-<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_weak-invariant_rem.qmd &gt;}}</span>
-<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_reverse-correct_exm.qmd &gt;}}</span>
-<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a><span class="fu"># Nested loops {#sec-nested-loops}</span></span>
-<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_repeat-trace_exr.qmd &gt;}}</span>
-<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_repeat-trace_sol.qmd &gt;}}</span>
-<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_inner-first_rem.qmd &gt;}}</span>
-<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_repeat-correct_exm.qmd &gt;}}</span>
-<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Loop Invariants"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Proving that an algorithm with a loop is correct"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: loop-invariants-slides.html</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: loop-invariants-handout.pdf</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: loop-invariants.docx</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance='simple' collapse=true}</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>The topics of this chapter follow Kameron Decker Harris's Fall 2026 worksheet on loop invariants:</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>what a loop invariant is;</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the three parts of a loop invariant proof: initialization, maintenance and termination;</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>proving that a loop stops;</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>choosing an invariant strong enough to give the result;</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>invariants for a loop inside another loop.</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>Everything else is new:</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>the algorithms, the exercises, the examples, the theorems and their proofs.</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_leap-day-loop_exr.qmd &gt;}}</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_leap-day-loop_sol.qmd &gt;}}</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># Preconditions and postconditions {#sec-pre-post}</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-trace_exr.qmd &gt;}}</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-trace_sol.qmd &gt;}}</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_pseudocode_rem.qmd &gt;}}</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_floor_def.qmd &gt;}}</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_floor_exm.qmd &gt;}}</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_precondition_def.qmd &gt;}}</span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_postcondition_def.qmd &gt;}}</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-spec_exm.qmd &gt;}}</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_correct-algorithm_def.qmd &gt;}}</span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-off-by-one_exm.qmd &gt;}}</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a><span class="fu"># Loop invariants {#sec-loop-invariants}</span></span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-step_exr.qmd &gt;}}</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-step_sol.qmd &gt;}}</span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-guard_def.qmd &gt;}}</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_for-as-while_exm.qmd &gt;}}</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-invariant_def.qmd &gt;}}</span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-invariant_exm.qmd &gt;}}</span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-invariant_thm.qmd &gt;}}</span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_invariant-parts_rem.qmd &gt;}}</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-correct_exm.qmd &gt;}}</span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a><span class="fu"># Termination {#sec-termination}</span></span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_halving-stops_exr.qmd &gt;}}</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_halving-stops_sol.qmd &gt;}}</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_loop-variant_def.qmd &gt;}}</span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_root-variant_exm.qmd &gt;}}</span>
+<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_variant-terminates_thm.qmd &gt;}}</span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_countdown_exm.qmd &gt;}}</span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_collatz-loop_rem.qmd &gt;}}</span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a><span class="fu"># Choosing a strong enough invariant {#sec-strong-invariants}</span></span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_reverse-sum_exr.qmd &gt;}}</span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_reverse-sum_sol.qmd &gt;}}</span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_weak-invariant_rem.qmd &gt;}}</span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_reverse-correct_exm.qmd &gt;}}</span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a><span class="fu"># Nested loops {#sec-nested-loops}</span></span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_repeat-trace_exr.qmd &gt;}}</span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_repeat-trace_sol.qmd &gt;}}</span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_inner-first_rem.qmd &gt;}}</span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_repeat-correct_exm.qmd &gt;}}</span>
+<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/loop-invariants/_program-verification-game_rem.qmd &gt;}}</span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
@@ -3365,4 +3513,5 @@ document.addEventListener("DOMContentLoaded", function () {
           </script>
 
 
+<script src="../site_libs/quarto-contrib/quarto-diagram/mermaid-init.js"></script>
 </body></html>

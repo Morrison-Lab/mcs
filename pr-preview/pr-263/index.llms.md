@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 16:38:15 (PST)
+Last modified: 2026-12-11 02:19:17 (PST)
 
 # Welcome
 
@@ -16,7 +16,7 @@ General mathematics that several courses share, such as logic, sets and function
 
 The course’s other topics have notes of their own:
 
-- [*Multilingual Functional Programming*](https://morrison-lab.github.io/fp/), with examples in Racket and R;
+- [*Introduction to Functional Programming*](https://morrison-lab.github.io/ifp/), with examples in Racket and R, including [what a functional style does well and what it does less well](https://morrison-lab.github.io/ifp/chapters/conclusions.html#sec-why-functional-programming);
 - [*Discrete Structures for Computing*](https://morrison-lab.github.io/dsc/): relations, graphs, state machines and finite automata, and trees.
 
 The notes are available in multiple formats:
@@ -26,7 +26,7 @@ The notes are available in multiple formats:
 - **PDF Handouts**: Each chapter can generate a PDF handout with `-handout.pdf` suffix
 - **DOCX Documents**: Each chapter can generate a Microsoft Word document with `.docx` extension
 
-# 1 License
+# License
 
 The notes are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0), and their code under the MIT License; the `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/mcs) says which covers what.
 

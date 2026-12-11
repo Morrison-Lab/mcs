@@ -9,7 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Math for Computer Science – Recursion</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +323,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"racket":{"+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","<":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29","append":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29","cons":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","empty":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty%29%29","empty?":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29","first":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","length":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._length%29%29","number->string":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._number-~3estring%29%29","quotient":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._quotient%29%29","remainder":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29","string-append":"https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -333,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 16:38:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 02:19:17 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -356,14 +358,26 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
+</section><section class="slide level2"><div id="exr-folder-size" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (How big is a folder?)</strong></span> A project <a href="https://en.wikipedia.org/wiki/Directory_(computing)">folder</a> holds files and other folders (sizes in <a href="https://en.wikipedia.org/wiki/Kilobyte">kilobytes</a>, KB):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a aria-label="1"></a>project/        files directly inside: 4 KB</span>
+<span id="cb1-2"><a aria-label="2"></a>    src/        files directly inside: 30 KB</span>
+<span id="cb1-3"><a aria-label="3"></a>        util/   files directly inside: 6 KB</span>
+<span id="cb1-4"><a aria-label="4"></a>    docs/       files directly inside: 10 KB</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>How much space does <code>project</code> take up, counting everything inside it?</p>
+</div>
+</section><section class="slide level2"><div id="sol-folder-size" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The folder <code>util</code> takes 6 KB, because it holds no folders. The folder <code>src</code> takes <span class="math inline">\(30 + 6 = 36\)</span> KB: its own files plus the folder <code>util</code>. The folder <code>docs</code> takes 10 KB. So <code>project</code> takes <span class="math inline">\(4 + 36 + 10 = 50\)</span> KB.</p>
+<p>The size of a folder is the size of the files directly inside it, plus the sizes of the folders directly inside it. Each of those sizes is found the same way. The rule stops at a folder that holds no folders. The <a href="https://en.wikipedia.org/wiki/Unix">Unix</a> command <a href="https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html"><code>du</code></a> measures disk usage by this rule. A rule that defines a value in terms of the same kind of value for smaller pieces, and stops at pieces with no smaller parts, is a <a href="#/def-recursive-definition">recursive definition</a> (see the <a href="#/sec-recursive-definitions">Recursive definitions</a> section below).</p>
+</div>
 </section><section><section id="sec-recursive-definitions" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Recursive definitions</h1>
 
 </section><section class="slide level2"><div id="exr-doubling-terms" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Double and subtract one)</strong></span> A sequence (<a href="../chapters/induction.html#def-sequence">Definition: Sequence</a>) starts with <span class="math inline">\(a_0 = 2\)</span>, and each later term is twice the term before it, minus 1. Find <span class="math inline">\(a_1\)</span>, <span class="math inline">\(a_2\)</span>, <span class="math inline">\(a_3\)</span>, <span class="math inline">\(a_4\)</span> and <span class="math inline">\(a_5\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Double and subtract one)</strong></span> A sequence (<a href="../chapters/induction.html#def-sequence">Definition: Sequence</a>) starts with <span class="math inline">\(a_0 = 2\)</span>, and each later term is twice the term before it, minus 1. Find <span class="math inline">\(a_1\)</span>, <span class="math inline">\(a_2\)</span>, <span class="math inline">\(a_3\)</span>, <span class="math inline">\(a_4\)</span> and <span class="math inline">\(a_5\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-doubling-terms" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Each term comes from the one before it:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Each term comes from the one before it:</p>
 <p><span id="eqn-085a45ba" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a_1 &amp;= 2 \cdot 2 - 1 = 3,
@@ -376,7 +390,7 @@ a_1 &amp;= 2 \cdot 2 - 1 = 3,
 <p>To find <span class="math inline">\(a_5\)</span> this way, we had to find <span class="math inline">\(a_1\)</span> through <span class="math inline">\(a_4\)</span> first.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-recursive-definition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Recursive definition)</strong></span> Let <span class="math inline">\(n_0\)</span> be an integer (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>). A <strong>recursive definition</strong> <span class="citation" data-cites="wikipedia_recursive_definition">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> of a function (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) <span class="math inline">\(f\)</span> on the integers <span class="math inline">\(n \ge n_0\)</span> has two parts:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Recursive definition)</strong></span> Let <span class="math inline">\(n_0\)</span> be an integer (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>). A <strong><a href="https://en.wiktionary.org/wiki/recursive_definition">recursive definition</a></strong> <span class="citation" data-cites="wikipedia_recursive_definition">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> of a function (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) <span class="math inline">\(f\)</span> on the integers <span class="math inline">\(n \ge n_0\)</span> has two parts:</p>
 <ol type="1">
 <li>
 <em>Base case:</em> the value of <span class="math inline">\(f\)</span> is given directly at <span class="math inline">\(n_0\)</span>, and possibly at a few more of the smallest inputs.</li>
@@ -385,7 +399,7 @@ a_1 &amp;= 2 \cdot 2 - 1 = 3,
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-doubling-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The double-minus-one sequence, defined recursively)</strong></span> The sequence of <a href="#/exr-doubling-terms" class="quarto-xref">Exercise&nbsp;1</a> has a recursive definition (<a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>) with <span class="math inline">\(n_0 = 0\)</span>. Its base case is</p>
+<p><span class="theorem-title"><strong>Example 1 (The double-minus-one sequence, defined recursively)</strong></span> The sequence of <a href="#/exr-doubling-terms" class="quarto-xref">Exercise&nbsp;2</a> has a recursive definition (<a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>) with <span class="math inline">\(n_0 = 0\)</span>. Its base case is</p>
 <p><span id="eqn-179d47e2" class="equation-anchor-auto"><span class="math display">\[
 a_0 = 2,
 \]</span></span></p>
@@ -425,7 +439,7 @@ d(2026)
 <span class="header-section-number">2</span> Recursively defined sets</h1>
 
 </section><section class="slide level2"><div id="exr-odd-set" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Building a set of integers)</strong></span> A set (<a href="../chapters/sets.html#def-set">Definition: Set</a>) <span class="math inline">\(S\)</span> of integers is built by two rules:</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Building a set of integers)</strong></span> A set (<a href="../chapters/sets.html#def-set">Definition: Set</a>) <span class="math inline">\(S\)</span> of integers is built by two rules:</p>
 <ul>
 <li>
 <span class="math inline">\(1 \in S\)</span>;</li>
@@ -434,10 +448,10 @@ d(2026)
 <p>Every element of <span class="math inline">\(S\)</span> comes from these two rules. Find every element of <span class="math inline">\(S\)</span> that is less than 12.</p>
 </div>
 </section><section class="slide level2"><div id="sol-odd-set" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Starting from 1 and adding 2 again and again gives <span class="math inline">\(1, 3, 5, 7, 9, 11\)</span>, so all six are in <span class="math inline">\(S\)</span>. Tripling gives nothing new below 12: <span class="math inline">\(3 \cdot 1 = 3\)</span> and <span class="math inline">\(3 \cdot 3 = 9\)</span> are already in the list, and tripling 5 or more gives at least 15. Both rules turn an odd number into an odd number, so no even number is in <span class="math inline">\(S\)</span>. So the elements of <span class="math inline">\(S\)</span> less than 12 are <span class="math inline">\(1, 3, 5, 7, 9\)</span> and <span class="math inline">\(11\)</span>.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Starting from 1 and adding 2 again and again gives <span class="math inline">\(1, 3, 5, 7, 9, 11\)</span>, so all six are in <span class="math inline">\(S\)</span>. Tripling gives nothing new below 12: <span class="math inline">\(3 \cdot 1 = 3\)</span> and <span class="math inline">\(3 \cdot 3 = 9\)</span> are already in the list, and tripling 5 or more gives at least 15. Both rules turn an odd number into an odd number, so no even number is in <span class="math inline">\(S\)</span>. So the elements of <span class="math inline">\(S\)</span> less than 12 are <span class="math inline">\(1, 3, 5, 7, 9\)</span> and <span class="math inline">\(11\)</span>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-recursive-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Recursively defined set)</strong></span> A <strong>recursively defined set</strong> <span class="citation" data-cites="wikipedia_recursive_definition">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> is a set (<a href="../chapters/sets.html#def-set">Definition: Set</a>) given by two parts, named as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Recursively defined set)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Recursively_defined">recursively defined</a> <a href="https://en.wiktionary.org/wiki/set">set</a></strong> <span class="citation" data-cites="wikipedia_recursive_definition">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> is a set (<a href="../chapters/sets.html#def-set">Definition: Set</a>) given by two parts, named as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>:</p>
 <ol type="1">
 <li>a base case, which names some elements of the set directly;</li>
 <li>a recursive rule, which says how to build new elements of the set from elements already in it.</li>
@@ -452,7 +466,7 @@ d(2026)
 <p><span class="proof-title"><em>Remark 1</em> (The nonnegative integers in Lean). </span>The <a href="../chapters/induction.html#rem-natural-number-game">Natural Number Game</a> builds <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span> the way <a href="#/exm-natural-numbers-recursive" class="quarto-xref">Example&nbsp;4</a> does: from a base element <code>0</code> and a function <code>succ</code>, where <code>succ n</code> stands for <span class="math inline">\(n + 1\)</span>. It then defines addition recursively, on the second argument: <span class="math inline">\(a + 0 = a\)</span>, and <span class="math inline">\(a + \operatorname{succ}(b) = \operatorname{succ}(a + b)\)</span>. Its Multiplication and Power Worlds define multiplication and powers the same way, and prove facts about them by induction.</p>
 </div>
 </section><section class="slide level2"><div id="def-alphabet" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Alphabet)</strong></span> An <strong>alphabet</strong> <span class="citation" data-cites="wikipedia_alphabet_formal_languages">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a finite, non-empty set (<a href="../chapters/sets.html#def-set">Definition: Set</a>), whose elements are called its symbols. An alphabet is often written <span class="math inline">\(\Sigma\)</span>, the capital Greek letter sigma.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Alphabet)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/alphabet">alphabet</a></strong> <span class="citation" data-cites="wikipedia_alphabet_formal_languages">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a finite, non-empty set (<a href="../chapters/sets.html#def-set">Definition: Set</a>), whose elements are called its symbols. An alphabet is often written <span class="math inline">\(\Sigma\)</span>, the capital Greek letter sigma.</p>
 </div>
 </section><section class="slide level2"><div id="exm-alphabet" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Three alphabets)</strong></span> Each of these sets is an alphabet (<a href="#/def-alphabet" class="quarto-xref">Definition&nbsp;3</a>):</p>
@@ -487,7 +501,7 @@ d(2026)
 <p>The string <span class="math inline">\(\mathtt{GAU}\)</span> is not in <span class="math inline">\(\Sigma^*\)</span>, since the rule adds only symbols of <span class="math inline">\(\Sigma\)</span>, and <span class="math inline">\(\mathtt{U} \notin \Sigma\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-palindrome" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Palindrome)</strong></span> A <strong>palindrome</strong> <span class="citation" data-cites="wikipedia_palindrome">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> is a string (<a href="#/def-string" class="quarto-xref">Definition&nbsp;4</a>) that reads the same backward as forward: its <span class="math inline">\(i\)</span>th symbol equals its <span class="math inline">\(i\)</span>th symbol from the end, for every <span class="math inline">\(i\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Palindrome)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/palindrome">palindrome</a></strong> <span class="citation" data-cites="wikipedia_palindrome">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> is a string (<a href="#/def-string" class="quarto-xref">Definition&nbsp;4</a>) that reads the same backward as forward: its <span class="math inline">\(i\)</span>th symbol equals its <span class="math inline">\(i\)</span>th symbol from the end, for every <span class="math inline">\(i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-palindrome" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Some palindromes)</strong></span> Over the alphabet of lowercase letters, <span class="math inline">\(\mathtt{noon}\)</span> and <span class="math inline">\(\mathtt{racecar}\)</span> are palindromes (<a href="#/def-palindrome" class="quarto-xref">Definition&nbsp;5</a>), and so is <span class="math inline">\(\mathtt{abba}\)</span>, from <a href="../chapters/equivalence-negation.html#exr-palindrome">Exercise: Completing a palindrome</a>. The string <span class="math inline">\(\mathtt{recur}\)</span> is not a palindrome: backward it reads <span class="math inline">\(\mathtt{rucer}\)</span>. The empty string and every string of one symbol are palindromes.</p>
@@ -496,50 +510,50 @@ d(2026)
 <span class="header-section-number">3</span> Recursion in Racket</h1>
 
 </section><section class="slide level2"><div id="exr-binary-trace" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Tracing a recursive Racket function)</strong></span> The Racket function <code>binary</code> takes a non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <code>n</code> and returns a string:</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Tracing a recursive Racket function)</strong></span> The Racket function <code>binary</code> takes a non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <code>n</code> and returns a string:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>binary n<span class="op">)</span></span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> n <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb1-3"><a aria-label="3"></a>      <span class="op">(</span><span class="kw">number-&gt;string</span> n<span class="op">)</span></span>
-<span id="cb1-4"><a aria-label="4"></a>      <span class="op">(</span><span class="kw">string-append</span> <span class="op">(</span>binary <span class="op">(</span><span class="kw">quotient</span> n <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb1-5"><a aria-label="5"></a>                     <span class="op">(</span><span class="kw">number-&gt;string</span> <span class="op">(</span><span class="kw">remainder</span> n <span class="dv">2</span><span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>binary n<span class="op">)</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> n <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb2-3"><a aria-label="3"></a>      <span class="op">(</span><span class="kw">number-&gt;string</span> n<span class="op">)</span></span>
+<span id="cb2-4"><a aria-label="4"></a>      <span class="op">(</span><span class="kw">string-append</span> <span class="op">(</span>binary <span class="op">(</span><span class="kw">quotient</span> n <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb2-5"><a aria-label="5"></a>                     <span class="op">(</span><span class="kw">number-&gt;string</span> <span class="op">(</span><span class="kw">remainder</span> n <span class="dv">2</span><span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Here</p>
 <ul>
 <li>
-<code>(if test a b)</code> returns <code>a</code> when <code>test</code> is true and <code>b</code> when it is false;</li>
+<a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> returns <code>a</code> when <a href="https://docs.python.org/3.14/library/test.html#module-test" class="racket-doc-link python-doc-link" title="test in the Python documentation"><code>test</code></a> is true and <code>b</code> when it is false;</li>
 <li>
-<code>(quotient n 2)</code> is <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(n / 2\)</span>;</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._quotient%29%29" class="racket-doc-link" title="quotient in the Racket documentation"><code>(quotient n 2)</code></a> is <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(n / 2\)</span>;</li>
 <li>
-<code>(remainder n 2)</code> is the remainder, 0 or 1, left after dividing <code>n</code> by 2;</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder n 2)</code></a> is the remainder, 0 or 1, left after dividing <code>n</code> by 2;</li>
 <li>
-<code>number-&gt;string</code> turns a number into the string of its digits;</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._number-~3estring%29%29" class="racket-doc-link" title="number->string in the Racket documentation"><code>number-&gt;string</code></a> turns a number into the string of its digits;</li>
 <li>
-<code>string-append</code> joins two strings into one.</li>
+<a href="https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29" class="racket-doc-link" title="string-append in the Racket documentation"><code>string-append</code></a> joins two strings into one.</li>
 </ul>
 <p>Run <code>(binary 6)</code> by hand: write down each call of <code>binary</code> that it makes, and the string that each call returns.</p>
 </div>
 </section><section class="slide level2"><div id="sol-binary-trace" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>Since <span class="math inline">\(6 \ge 2\)</span>, <code>(binary 6)</code> calls <code>(binary 3)</code>, because <span class="math inline">\(\mathopen{}\left\lfloor 6 / 2\right\rfloor\mathclose{} = 3\)</span>, and puts <code>"0"</code>, the remainder of 6 divided by 2, after its result. Since <span class="math inline">\(3 \ge 2\)</span>, <code>(binary 3)</code> calls <code>(binary 1)</code> and puts <code>"1"</code> after its result. Since <span class="math inline">\(1 &lt; 2\)</span>, <code>(binary 1)</code> returns <code>"1"</code> without calling <code>binary</code> again. Replacing each call with what it returns:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a aria-label="1"></a>(binary 6)</span>
-<span id="cb2-2"><a aria-label="2"></a>= (string-append (binary 3) "0")</span>
-<span id="cb2-3"><a aria-label="3"></a>= (string-append (string-append (binary 1) "1") "0")</span>
-<span id="cb2-4"><a aria-label="4"></a>= (string-append (string-append "1" "1") "0")</span>
-<span id="cb2-5"><a aria-label="5"></a>= (string-append "11" "0")</span>
-<span id="cb2-6"><a aria-label="6"></a>= "110"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="proof-title"><em>Solution 4</em>. </span>Since <span class="math inline">\(6 \ge 2\)</span>, <code>(binary 6)</code> calls <code>(binary 3)</code>, because <span class="math inline">\(\mathopen{}\left\lfloor 6 / 2\right\rfloor\mathclose{} = 3\)</span>, and puts <code>"0"</code>, the remainder of 6 divided by 2, after its result. Since <span class="math inline">\(3 \ge 2\)</span>, <code>(binary 3)</code> calls <code>(binary 1)</code> and puts <code>"1"</code> after its result. Since <span class="math inline">\(1 &lt; 2\)</span>, <code>(binary 1)</code> returns <code>"1"</code> without calling <code>binary</code> again. Replacing each call with what it returns:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>(binary 6)</span>
+<span id="cb3-2"><a aria-label="2"></a>= (string-append (binary 3) "0")</span>
+<span id="cb3-3"><a aria-label="3"></a>= (string-append (string-append (binary 1) "1") "0")</span>
+<span id="cb3-4"><a aria-label="4"></a>= (string-append (string-append "1" "1") "0")</span>
+<span id="cb3-5"><a aria-label="5"></a>= (string-append "11" "0")</span>
+<span id="cb3-6"><a aria-label="6"></a>= "110"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>So <code>(binary 1)</code> returns <code>"1"</code>, <code>(binary 3)</code> returns <code>"11"</code>, and <code>(binary 6)</code> returns <code>"110"</code>. That is 6 written in base 2, since <span class="math inline">\(1 \cdot 4 + 1 \cdot 2 + 0 \cdot 1 = 6\)</span>.</p>
 <p>Racket returns the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span>binary <span class="dv">1</span><span class="op">)</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="co">; "1"</span></span>
-<span id="cb3-3"><a aria-label="3"></a><span class="op">(</span>binary <span class="dv">3</span><span class="op">)</span></span>
-<span id="cb3-4"><a aria-label="4"></a><span class="co">; "11"</span></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="op">(</span>binary <span class="dv">6</span><span class="op">)</span></span>
-<span id="cb3-6"><a aria-label="6"></a><span class="co">; "110"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span>binary <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">; "1"</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="op">(</span>binary <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">; "11"</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="op">(</span>binary <span class="dv">6</span><span class="op">)</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co">; "110"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-racket-recursion" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Three questions for writing a recursive function). </span>A Racket function that calls itself, such as <code>binary</code> in <a href="#/exr-binary-trace" class="quarto-xref">Exercise&nbsp;3</a>, answers three questions:</p>
+<p><span class="proof-title"><em>Remark 2</em> (Three questions for writing a recursive function). </span>A Racket function that calls itself, such as <code>binary</code> in <a href="#/exr-binary-trace" class="quarto-xref">Exercise&nbsp;4</a>, answers three questions:</p>
 <ul>
 <li>
 <strong>Base case.</strong> Which inputs does it answer directly? For <code>binary</code>, the inputs 0 and 1, whose base-2 form is the single digit <code>"0"</code> or <code>"1"</code>.</li>
@@ -548,15 +562,15 @@ d(2026)
 <li>
 <strong>Combination.</strong> How does it turn the result of the recursive call into its own answer? For <code>binary</code>, it puts the last base-2 digit of <span class="math inline">\(n\)</span>, the remainder of <span class="math inline">\(n\)</span> divided by 2, after the result.</li>
 </ul>
-<p>The base case is the branch of the <code>if</code> that does not call the function, and the recursive call and the combination make up the other branch.</p>
+<p>The base case is the branch of the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> that does not call the function, and the recursive call and the combination make up the other branch.</p>
 </div>
 </section><section class="slide level2"><div id="exm-digits-racket" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Counting digits in Racket)</strong></span> The recursive definition of <span class="math inline">\(d\)</span> in <a href="#/exm-digit-count" class="quarto-xref">Example&nbsp;3</a> becomes a Racket function line by line:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>digits n<span class="op">)</span></span>
-<span id="cb4-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> n <span class="dv">10</span><span class="op">)</span></span>
-<span id="cb4-3"><a aria-label="3"></a>      <span class="dv">1</span></span>
-<span id="cb4-4"><a aria-label="4"></a>      <span class="op">(+</span> <span class="dv">1</span> <span class="op">(</span>digits <span class="op">(</span><span class="kw">quotient</span> n <span class="dv">10</span><span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>digits n<span class="op">)</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> n <span class="dv">10</span><span class="op">)</span></span>
+<span id="cb5-3"><a aria-label="3"></a>      <span class="dv">1</span></span>
+<span id="cb5-4"><a aria-label="4"></a>      <span class="op">(+</span> <span class="dv">1</span> <span class="op">(</span>digits <span class="op">(</span><span class="kw">quotient</span> n <span class="dv">10</span><span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Following <a href="#/rem-racket-recursion" class="quarto-xref">Remark&nbsp;2</a>:</p>
 <ul>
@@ -566,31 +580,31 @@ d(2026)
 </ul>
 <p><code>(digits 2026)</code> calls <code>(digits 202)</code>, <code>(digits 20)</code> and <code>(digits 2)</code> in turn, as in <a href="#/exm-digit-count" class="quarto-xref">Example&nbsp;3</a>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span>digits <span class="dv">2026</span><span class="op">)</span></span>
-<span id="cb5-2"><a aria-label="2"></a><span class="co">; 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span>digits <span class="dv">2026</span><span class="op">)</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="co">; 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section></section><section><section id="sec-lists" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Lists</h1>
 
 </section><section class="slide level2"><div id="exr-cons-list" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Building a list with <code>cons</code>)</strong></span> In Racket, <code>empty</code> is the list with no elements, and <code>(cons x xs)</code> is the list whose first element is <code>x</code>, followed by the elements of the list <code>xs</code>. For example, <code>(cons 5 empty)</code> is the one-element list <code>'(5)</code>. Write the list <code>'(7 2 9)</code> using only <code>cons</code>, <code>empty</code> and numbers.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Building a list with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a>)</strong></span> In Racket, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty%29%29" class="racket-doc-link" title="empty in the Racket documentation"><code>empty</code></a> is the list with no elements, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons x xs)</code></a> is the list whose first element is <code>x</code>, followed by the elements of the list <code>xs</code>. For example, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons 5 empty)</code></a> is the one-element list <code>'(5)</code>. Write the list <code>'(7 2 9)</code> using only <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty%29%29" class="racket-doc-link" title="empty in the Racket documentation"><code>empty</code></a> and numbers.</p>
 </div>
 </section><section class="slide level2"><div id="sol-cons-list" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Build the list from its last element forward:</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>Build the list from its last element forward:</p>
 <ul>
 <li>
-<code>(cons 9 empty)</code> is <code>'(9)</code>;</li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons 9 empty)</code></a> is <code>'(9)</code>;</li>
 <li>
-<code>(cons 2 (cons 9 empty))</code> is <code>'(2 9)</code>;</li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons 2 (cons 9 empty))</code></a> is <code>'(2 9)</code>;</li>
 <li>
-<code>(cons 7 (cons 2 (cons 9 empty)))</code> is <code>'(7 2 9)</code>.</li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons 7 (cons 2 (cons 9 empty)))</code></a> is <code>'(7 2 9)</code>.</li>
 </ul>
-<p>So <code>'(7 2 9)</code> is <code>(cons 7 (cons 2 (cons 9 empty)))</code>.</p>
+<p>So <code>'(7 2 9)</code> is <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons 7 (cons 2 (cons 9 empty)))</code></a>.</p>
 <p>Racket prints it the same way:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cons</span> <span class="dv">7</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">2</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">9</span> empty<span class="op">)))</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="co">; '(7 2 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cons</span> <span class="dv">7</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">2</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">9</span> empty<span class="op">)))</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="co">; '(7 2 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-list" class="theorem definition">
@@ -599,27 +613,27 @@ d(2026)
 <li>base case: the empty list, written <span class="math inline">\(\mathtt{empty}\)</span>, is a list;</li>
 <li>recursive rule: if <span class="math inline">\(x \in A\)</span> and <span class="math inline">\(L\)</span> is a list, then <span class="math inline">\(\operatorname{cons}(x, L)\)</span> is a list, whose <em>first</em> element is <span class="math inline">\(x\)</span> and whose <em>rest</em> is <span class="math inline">\(L\)</span>.</li>
 </ul>
-<p>Racket writes the empty list as <code>empty</code> or <code>'()</code>, and <span class="math inline">\(\operatorname{cons}(x, L)\)</span> as <code>(cons x L)</code>, and <code>(first L)</code> and <code>(rest L)</code> return the two parts of a list that is not empty. Racket also has the older names <code>car</code> for <code>first</code> and <code>cdr</code> for <code>rest</code>. Python writes the empty list <code>[]</code>.</p>
+<p>Racket writes the empty list as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty%29%29" class="racket-doc-link" title="empty in the Racket documentation"><code>empty</code></a> or <code>'()</code>, and <span class="math inline">\(\operatorname{cons}(x, L)\)</span> as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons x L)</code></a>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>(first L)</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest L)</code></a> return the two parts of a list that is not empty. Racket also has the older names <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29" class="racket-doc-link" title="car in the Racket documentation"><code>car</code></a> for <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29" class="racket-doc-link" title="cdr in the Racket documentation"><code>cdr</code></a> for <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>. Python writes the empty list <code>[]</code>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-first-rest" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Taking a list apart)</strong></span> Let <code>L</code> be the list <code>'(7 2 9)</code> (<a href="#/def-list" class="quarto-xref">Definition&nbsp;6</a>), which <a href="#/sol-cons-list" class="quarto-xref">Solution&nbsp;4</a> builds as <code>(cons 7 (cons 2 (cons 9 empty)))</code>. Then <code>first</code> and <code>rest</code> take it apart:</p>
+<p><span class="theorem-title"><strong>Example 9 (Taking a list apart)</strong></span> Let <code>L</code> be the list <code>'(7 2 9)</code> (<a href="#/def-list" class="quarto-xref">Definition&nbsp;6</a>), which <a href="#/sol-cons-list" class="quarto-xref">Solution&nbsp;5</a> builds as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons 7 (cons 2 (cons 9 empty)))</code></a>. Then <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a> take it apart:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> L </span><span class="op">(</span><span class="kw">cons</span> <span class="dv">7</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">2</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">9</span> empty<span class="op">))))</span></span>
-<span id="cb7-2"><a aria-label="2"></a><span class="op">(</span>first L<span class="op">)</span></span>
-<span id="cb7-3"><a aria-label="3"></a><span class="co">; 7</span></span>
-<span id="cb7-4"><a aria-label="4"></a><span class="op">(</span>rest L<span class="op">)</span></span>
-<span id="cb7-5"><a aria-label="5"></a><span class="co">; '(2 9)</span></span>
-<span id="cb7-6"><a aria-label="6"></a><span class="op">(</span>first <span class="op">(</span>rest L<span class="op">))</span></span>
-<span id="cb7-7"><a aria-label="7"></a><span class="co">; 2</span></span>
-<span id="cb7-8"><a aria-label="8"></a><span class="op">(</span>rest <span class="op">(</span>rest <span class="op">(</span>rest L<span class="op">)))</span></span>
-<span id="cb7-9"><a aria-label="9"></a><span class="co">; '()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> L </span><span class="op">(</span><span class="kw">cons</span> <span class="dv">7</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">2</span> <span class="op">(</span><span class="kw">cons</span> <span class="dv">9</span> empty<span class="op">))))</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="op">(</span>first L<span class="op">)</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co">; 7</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="op">(</span>rest L<span class="op">)</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="co">; '(2 9)</span></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="op">(</span>first <span class="op">(</span>rest L<span class="op">))</span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="co">; 2</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="op">(</span>rest <span class="op">(</span>rest <span class="op">(</span>rest L<span class="op">)))</span></span>
+<span id="cb8-9"><a aria-label="9"></a><span class="co">; '()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The last value, <code>'()</code>, is how Racket prints <code>empty</code>. <code>(first empty)</code> raises an error, since the empty list is not built by <code>cons</code> and has no first element:</p>
+<p>The last value, <code>'()</code>, is how Racket prints <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty%29%29" class="racket-doc-link" title="empty in the Racket documentation"><code>empty</code></a>. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>(first empty)</code></a> raises an error, since the empty list is not built by <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a> and has no first element:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span>first empty<span class="op">)</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="co">; first: contract violation</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="co">;   expected: (and/c list? (not/c empty?))</span></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="co">;   given: '()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(</span>first empty<span class="op">)</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="co">; first: contract violation</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="co">;   expected: (and/c list? (not/c empty?))</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="co">;   given: '()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-list-length" class="theorem definition">
@@ -634,24 +648,24 @@ d(2026)
 </section><section class="slide level2"><div id="exm-list-length" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (The length of <code>'(7 2 9)</code>)</strong></span> In Racket, the definition of length (<a href="#/def-list-length" class="quarto-xref">Definition&nbsp;7</a>) is</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>len L<span class="op">)</span></span>
-<span id="cb9-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? L<span class="op">)</span></span>
-<span id="cb9-3"><a aria-label="3"></a>      <span class="dv">0</span></span>
-<span id="cb9-4"><a aria-label="4"></a>      <span class="op">(+</span> <span class="dv">1</span> <span class="op">(</span>len <span class="op">(</span>rest L<span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>len L<span class="op">)</span></span>
+<span id="cb10-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? L<span class="op">)</span></span>
+<span id="cb10-3"><a aria-label="3"></a>      <span class="dv">0</span></span>
+<span id="cb10-4"><a aria-label="4"></a>      <span class="op">(+</span> <span class="dv">1</span> <span class="op">(</span>len <span class="op">(</span>rest L<span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>where <code>(empty? L)</code> tests whether <code>L</code> is the empty list. Replacing each call with the recursive rule:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a aria-label="1"></a>(len '(7 2 9))</span>
-<span id="cb10-2"><a aria-label="2"></a>= (+ 1 (len '(2 9)))</span>
-<span id="cb10-3"><a aria-label="3"></a>= (+ 1 (+ 1 (len '(9))))</span>
-<span id="cb10-4"><a aria-label="4"></a>= (+ 1 (+ 1 (+ 1 (len '()))))</span>
-<span id="cb10-5"><a aria-label="5"></a>= (+ 1 (+ 1 (+ 1 0)))</span>
-<span id="cb10-6"><a aria-label="6"></a>= 3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Racket’s built-in <code>length</code> gives the same values:</p>
+<p>where <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29" class="racket-doc-link" title="empty? in the Racket documentation"><code>(empty? L)</code></a> tests whether <code>L</code> is the empty list. Replacing each call with the recursive rule:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a aria-label="1"></a>(len '(7 2 9))</span>
+<span id="cb11-2"><a aria-label="2"></a>= (+ 1 (len '(2 9)))</span>
+<span id="cb11-3"><a aria-label="3"></a>= (+ 1 (+ 1 (len '(9))))</span>
+<span id="cb11-4"><a aria-label="4"></a>= (+ 1 (+ 1 (+ 1 (len '()))))</span>
+<span id="cb11-5"><a aria-label="5"></a>= (+ 1 (+ 1 (+ 1 0)))</span>
+<span id="cb11-6"><a aria-label="6"></a>= 3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Racket’s built-in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._length%29%29" class="racket-doc-link" title="length in the Racket documentation"><code>length</code></a> gives the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span>len '<span class="op">(</span><span class="dv">7</span> <span class="dv">2</span> <span class="dv">9</span><span class="op">))</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="co">; 3</span></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">length</span> '<span class="op">(</span><span class="dv">7</span> <span class="dv">2</span> <span class="dv">9</span><span class="op">))</span></span>
-<span id="cb11-4"><a aria-label="4"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span>len '<span class="op">(</span><span class="dv">7</span> <span class="dv">2</span> <span class="dv">9</span><span class="op">))</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co">; 3</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">length</span> '<span class="op">(</span><span class="dv">7</span> <span class="dv">2</span> <span class="dv">9</span><span class="op">))</span></span>
+<span id="cb12-4"><a aria-label="4"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-append" class="theorem definition">
@@ -666,40 +680,40 @@ d(2026)
 </section><section class="slide level2"><div id="exm-append" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Appending <code>'(1 2)</code> and <code>'(3)</code>)</strong></span> In Racket, the definition of append (<a href="#/def-append" class="quarto-xref">Definition&nbsp;8</a>) is</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>app L M<span class="op">)</span></span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? L<span class="op">)</span></span>
-<span id="cb12-3"><a aria-label="3"></a>      M</span>
-<span id="cb12-4"><a aria-label="4"></a>      <span class="op">(</span><span class="kw">cons</span> <span class="op">(</span>first L<span class="op">)</span> <span class="op">(</span>app <span class="op">(</span>rest L<span class="op">)</span> M<span class="op">))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>app L M<span class="op">)</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? L<span class="op">)</span></span>
+<span id="cb13-3"><a aria-label="3"></a>      M</span>
+<span id="cb13-4"><a aria-label="4"></a>      <span class="op">(</span><span class="kw">cons</span> <span class="op">(</span>first L<span class="op">)</span> <span class="op">(</span>app <span class="op">(</span>rest L<span class="op">)</span> M<span class="op">))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The recursion takes <code>L</code> apart and leaves <code>M</code> alone:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a aria-label="1"></a>(app '(1 2) '(3))</span>
-<span id="cb13-2"><a aria-label="2"></a>= (cons 1 (app '(2) '(3)))</span>
-<span id="cb13-3"><a aria-label="3"></a>= (cons 1 (cons 2 (app '() '(3))))</span>
-<span id="cb13-4"><a aria-label="4"></a>= (cons 1 (cons 2 '(3)))</span>
-<span id="cb13-5"><a aria-label="5"></a>= '(1 2 3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Racket’s built-in <code>append</code> gives the same values:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a aria-label="1"></a>(app '(1 2) '(3))</span>
+<span id="cb14-2"><a aria-label="2"></a>= (cons 1 (app '(2) '(3)))</span>
+<span id="cb14-3"><a aria-label="3"></a>= (cons 1 (cons 2 (app '() '(3))))</span>
+<span id="cb14-4"><a aria-label="4"></a>= (cons 1 (cons 2 '(3)))</span>
+<span id="cb14-5"><a aria-label="5"></a>= '(1 2 3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Racket’s built-in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29" class="racket-doc-link" title="append in the Racket documentation"><code>append</code></a> gives the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a aria-label="1"></a><span class="op">(</span>app '<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> '<span class="op">(</span><span class="dv">3</span><span class="op">))</span></span>
-<span id="cb14-2"><a aria-label="2"></a><span class="co">; '(1 2 3)</span></span>
-<span id="cb14-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">append</span> '<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> '<span class="op">(</span><span class="dv">3</span><span class="op">))</span></span>
-<span id="cb14-4"><a aria-label="4"></a><span class="co">; '(1 2 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(</span>app '<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> '<span class="op">(</span><span class="dv">3</span><span class="op">))</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="co">; '(1 2 3)</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">append</span> '<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> '<span class="op">(</span><span class="dv">3</span><span class="op">))</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="co">; '(1 2 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section></section><section><section id="sec-recursive-algorithms" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Recursive algorithms</h1>
 
 </section><section class="slide level2"><div id="exr-palindrome-trace" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Is it a palindrome?)</strong></span> The algorithm <code>pal</code>, in the pseudocode of <a href="../chapters/loop-invariants.html#rem-pseudocode">Remark: How to read the pseudocode in this chapter</a>, tests whether a string is a palindrome (<a href="#/def-palindrome" class="quarto-xref">Definition&nbsp;5</a>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a aria-label="1"></a>procedure pal(s)        // s is a string s[1] s[2] ... s[n] of n symbols</span>
-<span id="cb15-2"><a aria-label="2"></a>    if n &lt;= 1</span>
-<span id="cb15-3"><a aria-label="3"></a>        return true</span>
-<span id="cb15-4"><a aria-label="4"></a>    if s[1] != s[n]</span>
-<span id="cb15-5"><a aria-label="5"></a>        return false</span>
-<span id="cb15-6"><a aria-label="6"></a>    return pal(s[2..n-1])   // s without its first and last symbols</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Exercise 6 (Is it a palindrome?)</strong></span> The algorithm <code>pal</code>, in the pseudocode of <a href="../chapters/loop-invariants.html#rem-pseudocode">Remark: How to read the pseudocode in this chapter</a>, tests whether a string is a palindrome (<a href="#/def-palindrome" class="quarto-xref">Definition&nbsp;5</a>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a aria-label="1"></a>procedure pal(s)        // s is a string s[1] s[2] ... s[n] of n symbols</span>
+<span id="cb16-2"><a aria-label="2"></a>    if n &lt;= 1</span>
+<span id="cb16-3"><a aria-label="3"></a>        return true</span>
+<span id="cb16-4"><a aria-label="4"></a>    if s[1] != s[n]</span>
+<span id="cb16-5"><a aria-label="5"></a>        return false</span>
+<span id="cb16-6"><a aria-label="6"></a>    return pal(s[2..n-1])   // s without its first and last symbols</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here <code>!=</code> means <span class="math inline">\(\ne\)</span>, and <code>s[2..n-1]</code> is the string of the symbols <code>s[2]</code> through <code>s[n-1]</code>, which is the empty string when <span class="math inline">\(n = 2\)</span>, since the range <code>2..1</code> is empty. Run <code>pal(level)</code> by hand: write down each call of <code>pal</code> that it makes, and what each call returns.</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome-trace" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;">Call</th>
@@ -737,20 +751,20 @@ d(2026)
 <p><code>pal(v)</code> returns true, so <code>pal(eve)</code> returns true, and so <code>pal(level)</code> returns true: <span class="math inline">\(\mathtt{level}\)</span> is a palindrome.</p>
 </div>
 </section><section class="slide level2"><div id="def-recursive-algorithm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Recursive algorithm)</strong></span> An algorithm (<a href="../chapters/functions.html#def-algorithm">Definition: Algorithm</a>) is <strong>recursive</strong> <span class="citation" data-cites="wikipedia_recursion_computer_science">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> if it solves a problem by calling itself on smaller inputs of the same problem and using what those calls return. The inputs that it answers without calling itself are its base cases, as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Recursive algorithm)</strong></span> An algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>) is <strong>recursive</strong> <span class="citation" data-cites="wikipedia_recursion_computer_science">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> if it solves a problem by calling itself on smaller inputs of the same problem and using what those calls return. The inputs that it answers without calling itself are its base cases, as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-palindrome-recursive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (<code>pal</code> is recursive)</strong></span> The algorithm <code>pal</code> of <a href="#/exr-palindrome-trace" class="quarto-xref">Exercise&nbsp;5</a> is recursive (<a href="#/def-recursive-algorithm" class="quarto-xref">Definition&nbsp;9</a>). On a string of <span class="math inline">\(n \ge 2\)</span> symbols whose first and last symbols match, it calls itself on the string without those two symbols, which has <span class="math inline">\(n - 2\)</span> symbols, and returns what that call returns.</p>
+<p><span class="theorem-title"><strong>Example 12 (<code>pal</code> is recursive)</strong></span> The algorithm <code>pal</code> of <a href="#/exr-palindrome-trace" class="quarto-xref">Exercise&nbsp;6</a> is recursive (<a href="#/def-recursive-algorithm" class="quarto-xref">Definition&nbsp;9</a>). On a string of <span class="math inline">\(n \ge 2\)</span> symbols whose first and last symbols match, it calls itself on the string without those two symbols, which has <span class="math inline">\(n - 2\)</span> symbols, and returns what that call returns.</p>
 <p>It answers directly in two cases: when <span class="math inline">\(n \le 1\)</span>, since the empty string and a single symbol read the same backward, and when the first and last symbols differ. For example, <code>pal(recur)</code> finds that the first and last symbols are both <code>r</code>, and calls <code>pal(ecu)</code>. That call finds <code>e</code> and <code>u</code>, which differ, and returns false, so <code>pal(recur)</code> returns false.</p>
 </div>
 </section></section><section><section id="sec-recursive-proofs" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Proofs about recursive definitions</h1>
 
 </section><section class="slide level2"><div id="exr-doubling-guess" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Guessing a formula)</strong></span> Compare each term <span class="math inline">\(a_0, a_1, \ldots, a_5\)</span> of the sequence in <a href="#/sol-doubling-terms" class="quarto-xref">Solution&nbsp;1</a> with the power <span class="math inline">\(2^n\)</span>, and guess a formula for <span class="math inline">\(a_n\)</span> that does not use the earlier terms.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Guessing a formula)</strong></span> Compare each term <span class="math inline">\(a_0, a_1, \ldots, a_5\)</span> of the sequence in <a href="#/sol-doubling-terms" class="quarto-xref">Solution&nbsp;2</a> with the power <span class="math inline">\(2^n\)</span>, and guess a formula for <span class="math inline">\(a_n\)</span> that does not use the earlier terms.</p>
 </div>
 </section><section class="slide level2"><div id="sol-doubling-guess" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(n\)</span></th>
@@ -788,7 +802,7 @@ d(2026)
 <p><span class="theorem-title"><strong>Theorem 1 (A formula for the double-minus-one sequence)</strong></span> Let <span class="math inline">\(a_0, a_1, \ldots\)</span> be the sequence with <span class="math inline">\(a_0 = 2\)</span> and <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span> for every integer <span class="math inline">\(n \ge 1\)</span> (<a href="#/exm-doubling-sequence" class="quarto-xref">Example&nbsp;1</a>). Then <span class="math inline">\(a_n = 2^n + 1\)</span> for every non-negative integer <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-structural-induction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Structural induction)</strong></span> <strong>Structural induction</strong> <span class="citation" data-cites="wikipedia_structural_induction">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span> is a way to prove that every element of a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) has a property <span class="math inline">\(P\)</span>, in two steps:</p>
+<p><span class="theorem-title"><strong>Definition 10 (Structural induction)</strong></span> <strong><a href="https://en.wikipedia.org/wiki/Structural_induction">Structural induction</a></strong> <span class="citation" data-cites="wikipedia_structural_induction">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span> is a way to prove that every element of a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) has a property <span class="math inline">\(P\)</span>, in two steps:</p>
 <ol type="1">
 <li>
 <strong>Base case.</strong> Show that every element that the set’s base case names has <span class="math inline">\(P\)</span>.</li>
@@ -797,7 +811,7 @@ d(2026)
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-odd-set-odd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Every element of <span class="math inline">\(S\)</span> is odd)</strong></span> Let <span class="math inline">\(S\)</span> be the set of <a href="#/exr-odd-set" class="quarto-xref">Exercise&nbsp;2</a>. It is a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>), with base case <span class="math inline">\(1 \in S\)</span> and recursive rule that if <span class="math inline">\(x \in S\)</span>, then <span class="math inline">\(x + 2 \in S\)</span> and <span class="math inline">\(3x \in S\)</span>. We use structural induction (<a href="#/def-structural-induction" class="quarto-xref">Definition&nbsp;10</a>) to show that every element of <span class="math inline">\(S\)</span> is a positive odd (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>) integer.</p>
+<p><span class="theorem-title"><strong>Example 13 (Every element of <span class="math inline">\(S\)</span> is odd)</strong></span> Let <span class="math inline">\(S\)</span> be the set of <a href="#/exr-odd-set" class="quarto-xref">Exercise&nbsp;3</a>. It is a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>), with base case <span class="math inline">\(1 \in S\)</span> and recursive rule that if <span class="math inline">\(x \in S\)</span>, then <span class="math inline">\(x + 2 \in S\)</span> and <span class="math inline">\(3x \in S\)</span>. We use structural induction (<a href="#/def-structural-induction" class="quarto-xref">Definition&nbsp;10</a>) to show that every element of <span class="math inline">\(S\)</span> is a positive odd (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>) integer.</p>
 <p><strong>Base case.</strong> The base case names 1, and <span class="math inline">\(1 = 2 \cdot 0 + 1\)</span> is positive and odd.</p>
 <p><strong>Inductive step.</strong> Let <span class="math inline">\(x \in S\)</span> be a positive odd integer, so <span class="math inline">\(x = 2j + 1\)</span> for some integer <span class="math inline">\(j \ge 0\)</span>. The recursive rule builds <span class="math inline">\(x + 2\)</span> and <span class="math inline">\(3x\)</span> from <span class="math inline">\(x\)</span>, and</p>
 <p><span id="eqn-60ef140a" class="equation-anchor-auto"><span class="math display">\[
@@ -807,7 +821,7 @@ x + 2 &amp;= 2(j + 1) + 1,
 \end{aligned}
 \]</span></span></p>
 <p>which are positive and odd, since <span class="math inline">\(j + 1\)</span> and <span class="math inline">\(3j + 1\)</span> are non-negative integers.</p>
-<p>So every element of <span class="math inline">\(S\)</span> is a positive odd integer. Every positive odd integer <span class="math inline">\(2j + 1\)</span> is in <span class="math inline">\(S\)</span> too, since it comes from 1 by adding 2 a total of <span class="math inline">\(j\)</span> times. So <span class="math inline">\(S\)</span> is the set of positive odd integers, as <a href="#/sol-odd-set" class="quarto-xref">Solution&nbsp;2</a> found for the elements less than 12.</p>
+<p>So every element of <span class="math inline">\(S\)</span> is a positive odd integer. Every positive odd integer <span class="math inline">\(2j + 1\)</span> is in <span class="math inline">\(S\)</span> too, since it comes from 1 by adding 2 a total of <span class="math inline">\(j\)</span> times. So <span class="math inline">\(S\)</span> is the set of positive odd integers, as <a href="#/sol-odd-set" class="quarto-xref">Solution&nbsp;3</a> found for the elements less than 12.</p>
 </div>
 </section><section class="slide level2"><div id="rem-structural-induction" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Why structural induction works). </span>Every element of a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) comes from the base case by applying the recursive rule some number <span class="math inline">\(k \ge 0\)</span> of times. Let <span class="math inline">\(Q(k)\)</span> be the claim that every element built with <span class="math inline">\(k\)</span> applications of the rule has the property <span class="math inline">\(P\)</span>. Strong induction (<a href="../chapters/induction.html#def-strong-induction">Definition: Proof by strong induction</a>) on <span class="math inline">\(k\)</span> proves <span class="math inline">\(Q(k)\)</span> for every <span class="math inline">\(k \ge 0\)</span>:</p>
@@ -1721,4 +1735,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>
