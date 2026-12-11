@@ -1,14 +1,20 @@
 :::{#exm-collection}
-#### The collection of all subsets of a two-element set
-<!-- no-figure: a short list of four sets; nothing to plot -->
+#### A collection that is not a power set
+<!-- no-figure: a short list of three sets; nothing to plot -->
 
-The subsets of $\set{1, 2}$ are $\emptyset$, $\set{1}$, $\set{2}$, and $\set{1, 2}$
-(@thm-empty-subset and @thm-subset-reflexive give the first and the last),
-so the collection of all subsets of $\set{1, 2}$,
-its [power set](#def-power-set), is
+The set
 
-$$\powerset{\set{1, 2}} = \set{\emptyset, \set{1}, \set{2}, \set{1, 2}}$$ {#eq-power-set-one-two}
+$$C = \set{\set{1}, \set{1, 2}, \set{1, 2, 3}}$$ {#eq-nested-collection}
 
-It has four elements, each of them a set.
+is a [collection](#def-collection):
+each of its three elements is a [set](#def-set).
+It is not the [power set](#def-power-set) of any set,
+because every power set contains the [empty set](#def-empty-set)
+(@thm-empty-subset),
+and $\emptyset \notin C$.
+Its elements are sets,
+but its elements' elements are numbers:
+$\set{1} \in C$,
+but $1 \notin C$.
 
 :::
