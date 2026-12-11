@@ -8,13 +8,14 @@ and $m$ and $b$ are constants of $f$:
 $f(1) = m + b$ and $f(2) = 2m + b$ use the same $m$ and $b$.
 
 Whether a symbol is a constant depends on which symbols the function takes as arguments.
-Fitting a line to the data points $(x_1, y_1), \ldots, (x_n, y_n)$,
-the squared error is the function
+Suppose we fit a line to the data points
+$(\predvar_1, \outvar_1), \ldots, (\predvar_n, \outvar_n)$.
+The squared error of the fit is the function
 
-$$L(m, b) = \sum_{i=1}^{n} (y_i - (m x_i + b))^2$$ {#eq-squared-error-constants}
+$$\lossf{m, b} = \sumin (\outvar_i - (m \predvar_i + b))^2$$ {#eq-squared-error-constants}
 
 whose arguments are $m$ and $b$.
-There $m$ and $b$ are not constants of $L$,
-and the data $x_1, \ldots, x_n$ and $y_1, \ldots, y_n$ are.
+There $m$ and $b$ are not constants of $\loss$,
+and the data $\predvar_1, \ldots, \predvar_n$ and $\outvar_1, \ldots, \outvar_n$ are.
 
 :::
