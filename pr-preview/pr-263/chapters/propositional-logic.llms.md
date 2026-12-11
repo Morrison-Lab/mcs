@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-11 04:02:29 (PST)
+Last modified: 2026-12-11 04:12:05 (PST)
 
 > **NOTE:**
 >
