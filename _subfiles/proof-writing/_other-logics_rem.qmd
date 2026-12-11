@@ -1,0 +1,46 @@
+::: {#rem-other-logics}
+#### Other logics
+
+[Propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic)
+are not the only logics.
+Each logic below adds to or changes one of them,
+and each has uses in computer science.
+This course does not teach them;
+the links lead to free introductions.
+
+- [Modal logic](https://plato.stanford.edu/entries/logic-modal/)
+  adds two operators to propositional logic:
+  $\Box p$, read "necessarily $p$",
+  and $\Diamond p$, read "possibly $p$".
+  The name comes from the *mode*
+  in which a [proposition](#def-proposition) is true:
+  necessarily, or only possibly.
+  Temporal, epistemic and dynamic logic
+  are modal logics that read $\Box$ in other ways.
+- [Temporal logic](https://plato.stanford.edu/entries/logic-temporal/)
+  reads its operators as statements about time,
+  such as "$p$ is true from now on" and "$p$ will be true at some point".
+  [Model checking](https://en.wikipedia.org/wiki/Model_checking) tools
+  state what a program or circuit must do
+  in [linear temporal logic](https://en.wikipedia.org/wiki/Linear_temporal_logic),
+  such as "every request is answered at some point",
+  and check that statement in every state the system can reach.
+- [Epistemic logic](https://plato.stanford.edu/entries/logic-epistemic/)
+  reads $\Box p$ as "the agent knows $p$".
+  It is used to reason about what each computer in a network knows
+  about the others.
+- [Dynamic logic](https://plato.stanford.edu/entries/logic-dynamic/)
+  gives one operator to each program $\alpha$:
+  $[\alpha] p$ says that $p$ is true after every run of $\alpha$ that halts.
+  It is used to prove that programs meet their specifications.
+- [Intuitionistic logic](https://plato.stanford.edu/entries/logic-intuitionistic/)
+  is not a modal logic.
+  It drops the law of the excluded middle, the [tautology](#def-tautology) $p \lor (\neg p)$,
+  so a proof that some $x$ exists must name or build that $x$.
+  A later chapter calls such a proof a [constructive proof](#def-constructive-proof).
+  The [Curry--Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence)
+  matches its proofs with programs
+  and its propositions with the types of those programs,
+  which ties it to the [functional programming](https://morrison-lab.github.io/ifp/) part of this course.
+
+:::
