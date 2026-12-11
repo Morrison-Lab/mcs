@@ -105,8 +105,10 @@ div.csl-indent {
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/xref-previews-1.0.0/xref-previews.js"></script>
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -198,27 +200,7 @@ div.csl-indent {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<style>
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
+<script type="application/json" id="racket-doc-links-map">{"racket":{"and":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29","equal?":"https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29","for*/and":"https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29","not":"https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29","or":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -228,56 +210,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-reading.callout {
   border-left-color: #00695C;
@@ -293,6 +225,66 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   content: '\f518' !important;
   background-image: none;
 }
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -302,6 +294,16 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -317,15 +319,15 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -601,10 +603,10 @@ window.Quarto = {
     </ul>
 </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets-and-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sets and Functions</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sets</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
 <li>
     <a class="dropdown-item" href="../chapters/sets.html">
  <span class="dropdown-text">Sets</span></a>
@@ -613,9 +615,20 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/set-proofs.html">
  <span class="dropdown-text">Proofs with Sets</span></a>
   </li>  
-        <li>
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Functions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">
+<li>
     <a class="dropdown-item" href="../chapters/functions.html">
  <span class="dropdown-text">Functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/expressions-algorithms.html">
+ <span class="dropdown-text">Expressions and Algorithms</span></a>
   </li>  
     </ul>
 </li>
@@ -629,12 +642,19 @@ window.Quarto = {
  <span class="dropdown-text">Induction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../chapters/loop-invariants.html">
- <span class="dropdown-text">Loop Invariants</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../chapters/recursion.html">
  <span class="dropdown-text">Recursion</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algorithm-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Algorithm Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algorithm-analysis">
+<li>
+    <a class="dropdown-item" href="../chapters/loop-invariants.html">
+ <span class="dropdown-text">Loop Invariants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/recurrences-growth.html">
@@ -783,7 +803,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Sets and Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
@@ -798,20 +818,34 @@ window.Quarto = {
  <span class="menu-text">Proofs with Sets</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/expressions-algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Expressions and Algorithms</span></a>
   </div>
 </li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/induction.html" class="sidebar-item-text sidebar-link">
@@ -820,14 +854,22 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Loop Invariants</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../chapters/recursion.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recursion</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Algorithm Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loop Invariants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -869,7 +911,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
+        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="expressions-algorithms.html">Expressions and Algorithms</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -894,7 +936,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-09 15:00:09 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 01:28:19 (PST)</p>
     </div>
   </div>
   
@@ -921,17 +963,18 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<section id="sec-logical-equivalence" class="level1" data-number="1"><h1 data-number="1">
-<span class="header-section-number">1</span> Logical equivalence</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<div id="exr-absorption" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A rule with a redundant part)</strong></span> A server grants access to a user who is an administrator, or who is an administrator and is on the office network. Let <span class="math inline">\(P\)</span> be “the user is an administrator” and <span class="math inline">\(Q\)</span> be “the user is on the office network”.</p>
-<p>Make a truth table for <span class="math inline">\(P \lor (P \land Q)\)</span>. In which rows does it have the same truth value as <span class="math inline">\(P\)</span>?</p>
+<div id="exr-search-exit" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Why did the loop stop?)</strong></span> This loop <a href="https://en.wikipedia.org/wiki/Linear_search">looks for</a> the value <code>t</code> in an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> <code>a</code> of length <code>n</code>:</p>
+<pre class="text"><code>i := 0
+while i &lt; n and a[i] != t
+    i := i + 1</code></pre>
+<p>When the loop stops, what can you say about <code>i</code> and <code>a[i]</code>?</p>
 </div>
 </div>
 </div>
@@ -942,14 +985,48 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-absorption" class="quarto-xref">Solution&nbsp;1</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-search-exit" class="quarto-xref">Solution&nbsp;1</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<div id="sol-search-exit" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The loop stops when its <a href="../chapters/loop-invariants.html#def-loop-guard">guard</a> <code>i &lt; n and a[i] != t</code> is false. That condition is false when at least one of its two parts is false. So when the loop stops, <code>i &gt;= n</code> or <code>a[i] = t</code>.</p>
+<p>The loop does not tell you which one happened. Code after the loop that reads <code>a[i]</code> as the value it found is wrong when <code>t</code> is not in the array, because then <code>i = n</code>, and <code>a[n]</code> is past the end of the array. Writing down the opposite of a condition is <a href="../chapters/propositional-logic.html#def-not">negation</a> (see the <a href="#sec-negation">Negation</a> section below). Checking that two ways of writing a condition are true for the same values is <a href="#def-logically-equivalent">logical equivalence</a> (see the <a href="#sec-logical-equivalence">Logical equivalence</a> section below).</p>
+</div>
+</div>
+</div>
+</div>
+<section id="sec-logical-equivalence" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Logical equivalence</h1>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-absorption" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (A rule with a redundant part)</strong></span> A server grants access to a user who is an administrator, or who is an administrator and is on the office network. Let <span class="math inline">\(P\)</span> be “the user is an administrator” and <span class="math inline">\(Q\)</span> be “the user is on the office network”.</p>
+<p>Make a truth table for <span class="math inline">\(P \lor (P \land Q)\)</span>. In which rows does it have the same truth value as <span class="math inline">\(P\)</span>?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-absorption" class="quarto-xref">Solution&nbsp;2</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div id="sol-absorption" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(P\)</span></th>
@@ -996,7 +1073,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="def-logically-equivalent" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Logically equivalent)</strong></span> Two <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, each built from some or all of the propositions <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>, are <strong>logically equivalent</strong> <span class="citation" data-cites="wikipedia_logical_equivalence">(<a href="#ref-wikipedia_logical_equivalence" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>, written <span class="math inline">\(A \equiv B\)</span>, when they have the same truth value <!-- check-term-links: allow --> in every row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> on <span class="math inline">\(P_1, \ldots, P_n\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Logically equivalent)</strong></span> Two <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, each built from some or all of the propositions <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>, are <strong><a href="https://en.wikipedia.org/wiki/Logically_equivalent">logically equivalent</a></strong> <span class="citation" data-cites="wikipedia_logical_equivalence">(<a href="#ref-wikipedia_logical_equivalence" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>, written <span class="math inline">\(A \equiv B\)</span>, when they have the same truth value <!-- check-term-links: allow --> in every row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> on <span class="math inline">\(P_1, \ldots, P_n\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1060,7 +1137,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="exm-logical-equivalence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (An equivalence)</strong></span> By <a href="#exr-absorption" class="quarto-xref">Exercise&nbsp;1</a>, <span class="math inline">\(P \lor (P \land Q)\)</span> is <a href="#def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(P\)</span>: the truth table of <span class="math inline">\(P \lor (P \land Q)\)</span> has the same column as <span class="math inline">\(P\)</span>, in a table with columns for both <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 2 (An equivalence)</strong></span> By <a href="#exr-absorption" class="quarto-xref">Exercise&nbsp;2</a>, <span class="math inline">\(P \lor (P \land Q)\)</span> is <a href="#def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(P\)</span>: the truth table of <span class="math inline">\(P \lor (P \land Q)\)</span> has the same column as <span class="math inline">\(P\)</span>, in a table with columns for both <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1085,26 +1162,26 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="exr-not-and" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Not both)</strong></span> A continuous integration server runs two test suites. Let <span class="math inline">\(P\)</span> be “the unit tests pass” and <span class="math inline">\(Q\)</span> be “the integration tests pass”.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Not both)</strong></span> A continuous integration server runs two test suites. Let <span class="math inline">\(P\)</span> be “the unit tests pass” and <span class="math inline">\(Q\)</span> be “the integration tests pass”.</p>
 <p>Is “it is not the case that both suites pass”, <span class="math inline">\(\neg (P \land Q)\)</span>, <a href="#def-logically-equivalent">logically equivalent</a> to “neither suite passes”, <span class="math inline">\(\neg P \land \neg Q\)</span>?</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-not-and" class="quarto-xref">Solution&nbsp;2</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-not-and" class="quarto-xref">Solution&nbsp;3</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-not-and" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -1175,7 +1252,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="def-tautology" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Tautology)</strong></span> A <strong>tautology</strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is true in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Tautology)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/tautology">tautology</a></strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is true in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
 </div>
 </div>
 </div>
@@ -1221,7 +1298,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="def-contradiction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Contradiction)</strong></span> A <strong>contradiction</strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is false in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Contradiction)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/contradiction">contradiction</a></strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is false in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
 </div>
 </div>
 </div>
@@ -1285,7 +1362,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1294,7 +1371,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="../chapters/propositional-logic.html#def-iff">if and only if</a>, <span class="math inline">\(A \Leftrightarrow B\)</span> is true in a row of the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> exactly when <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> have the same truth value in that row. <!-- check-term-links: allow --> So <span class="math inline">\(A \Leftrightarrow B\)</span> is true in every row exactly when <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> have the same truth value in every row, which is the definition of <span class="math inline">\(A \equiv B\)</span>.</p>
@@ -1383,25 +1460,25 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="exr-or-distributes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Does “or” distribute over “and”?)</strong></span> In arithmetic, multiplication distributes over addition: <span class="math inline">\(a (b + c) = a b + a c\)</span>. Use a truth table to decide whether “or” distributes over “and”: is <span class="math inline">\(A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Does “or” distribute over “and”?)</strong></span> In arithmetic, multiplication distributes over addition: <span class="math inline">\(a (b + c) = a b + a c\)</span>. Use a truth table to decide whether “or” distributes over “and”: is <span class="math inline">\(A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)\)</span>?</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-or-distributes" class="quarto-xref">Solution&nbsp;3</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-or-distributes" class="quarto-xref">Solution&nbsp;4</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-or-distributes" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -1530,7 +1607,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1539,7 +1616,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definitions of <a href="../chapters/propositional-logic.html#def-and">and</a> and <a href="../chapters/propositional-logic.html#def-or">or</a>, the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> for the first law is:</p>
@@ -1716,21 +1793,21 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-body-container">
 <div id="rem-racket-equivalence" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Checking an equivalence in Racket). </span>A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, <code>for*/and</code> runs its body for every combination of <code>p</code> and <code>q</code>, and returns <code>#f</code> as soon as the body returns <code>#f</code>, and <code>#t</code> if it never does:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>for*/and <span class="op">([</span>p '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)]</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>           <span class="op">[</span>q '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)])</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">or</span> p <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> p<span class="op">))</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The result agrees with <a href="#exr-absorption" class="quarto-xref">Exercise&nbsp;1</a>. With a new body, the same loop checks whether the two statements of <a href="#exr-not-and" class="quarto-xref">Exercise&nbsp;2</a> are equivalent:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Checking an equivalence in Racket). </span>A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29" class="racket-doc-link" title="for*/and in the Racket documentation"><code>for*/and</code></a> runs its body for every combination of <code>p</code> and <code>q</code>, and returns <code>#f</code> as soon as the body returns <code>#f</code>, and <code>#t</code> if it never does:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>for*/and <span class="op">([</span>p '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)]</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>           <span class="op">[</span>q '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)])</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">not</span> <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> <span class="op">(</span><span class="kw">and</span> <span class="op">(</span><span class="kw">not</span> p<span class="op">)</span> <span class="op">(</span><span class="kw">not</span> q<span class="op">))))</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">; #f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">or</span> p <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> p<span class="op">))</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This result agrees with <a href="#exr-not-and" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+<p>The result agrees with <a href="#exr-absorption" class="quarto-xref">Exercise&nbsp;2</a>. With a new body, the same loop checks whether the two statements of <a href="#exr-not-and" class="quarto-xref">Exercise&nbsp;3</a> are equivalent:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>for*/and <span class="op">([</span>p '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)]</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="op">[</span>q '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)])</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">not</span> <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> <span class="op">(</span><span class="kw">and</span> <span class="op">(</span><span class="kw">not</span> p<span class="op">)</span> <span class="op">(</span><span class="kw">not</span> q<span class="op">))))</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">; #f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This result agrees with <a href="#exr-not-and" class="quarto-xref">Exercise&nbsp;3</a>.</p>
 </div>
 </div>
 </div>
@@ -1744,26 +1821,26 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-body-container">
 <div id="exr-badge-check" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (When is the door locked?)</strong></span> A door opens when the badge is valid, the PIN is correct, and it is a weekday. Let <span class="math inline">\(B\)</span> be “the badge is valid”, <span class="math inline">\(N\)</span> be “the PIN is correct” and <span class="math inline">\(W\)</span> be “it is a weekday”, so the door stays locked when <span class="math inline">\(\neg (B \land N \land W)\)</span> is true.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (When is the door locked?)</strong></span> A door opens when the badge is valid, the PIN is correct, and it is a weekday. Let <span class="math inline">\(B\)</span> be “the badge is valid”, <span class="math inline">\(N\)</span> be “the PIN is correct” and <span class="math inline">\(W\)</span> be “it is a weekday”, so the door stays locked when <span class="math inline">\(\neg (B \land N \land W)\)</span> is true.</p>
 <p>Describe when the door stays locked with a sentence that puts “not” only in front of <span class="math inline">\(B\)</span>, <span class="math inline">\(N\)</span> or <span class="math inline">\(W\)</span>, never in front of a compound proposition.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-badge-check" class="quarto-xref">Solution&nbsp;4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-badge-check" class="quarto-xref">Solution&nbsp;5</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-badge-check" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>The door stays locked when the badge is not valid, the PIN is not correct, or it is not a weekday: <span class="math inline">\(\neg B \lor \neg N \lor \neg W\)</span>. <span class="math inline">\(B \land N \land W\)</span> is false exactly when at least one of <span class="math inline">\(B\)</span>, <span class="math inline">\(N\)</span> and <span class="math inline">\(W\)</span> is false.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>The door stays locked when the badge is not valid, the PIN is not correct, or it is not a weekday: <span class="math inline">\(\neg B \lor \neg N \lor \neg W\)</span>. <span class="math inline">\(B \land N \land W\)</span> is false exactly when at least one of <span class="math inline">\(B\)</span>, <span class="math inline">\(N\)</span> and <span class="math inline">\(W\)</span> is false.</p>
 </div>
 </div>
 </div>
@@ -1784,7 +1861,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1793,7 +1870,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="../chapters/propositional-logic.html#def-not">not</a>, the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> is:</p>
@@ -1861,7 +1938,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1870,7 +1947,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The truth value of <span class="math inline">\(F\)</span> in a row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> <!-- check-term-links: allow --> is computed from the truth values of its parts in that row, <!-- check-term-links: allow --> using the truth table of each connective. <span class="math inline">\(F'\)</span> is computed the same way, except that <span class="math inline">\(B\)</span> takes the place of <span class="math inline">\(A\)</span>. <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> have the same truth value in every row, <!-- check-term-links: allow --> so each step of the computation gives the same value for <span class="math inline">\(F'\)</span> as for <span class="math inline">\(F\)</span>. So <span class="math inline">\(F\)</span> and <span class="math inline">\(F'\)</span> have the same truth value in every row. <!-- check-term-links: allow --></p>
@@ -1923,7 +2000,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1932,7 +2009,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Each side is built from <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, so by <a href="#def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a> it is enough to compare the two sides in each of the four rows of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>:</p>
@@ -1984,7 +2061,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <div id="exm-de-morgan-conjunction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Not both coordinates positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> or <span class="math inline">\(y \le 0\)</span>”. The plot that follows shades the points <span class="math inline">\((x, y)\)</span> where both sentences are true: every point except those with both coordinates positive.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the region x &lt;= 0 or y &lt;= 0, as two rectangles:</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the region x &lt;= 0 or y &lt;= 0, as two rectangles:</span></span>
 <span><span class="co"># the left half, and the bottom right quarter</span></span>
 <span><span class="va">regions</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  xmin <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span>,</span>
@@ -2032,7 +2109,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2041,7 +2118,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Each side is built from <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, so by <a href="#def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a> it is enough to compare the two sides in each of the four rows of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>:</p>
@@ -2103,26 +2180,26 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-body-container">
 <div id="exr-negate-conditional" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A broken deployment rule)</strong></span> A team’s rule is “if the tests pass, then the build is deployed”. Let <span class="math inline">\(P\)</span> be “the tests pass” and <span class="math inline">\(Q\)</span> be “the build is deployed”. The rule is broken on the days when <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> is true.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (A broken deployment rule)</strong></span> A team’s rule is “if the tests pass, then the build is deployed”. Let <span class="math inline">\(P\)</span> be “the tests pass” and <span class="math inline">\(Q\)</span> be “the build is deployed”. The rule is broken on the days when <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> is true.</p>
 <p>Write <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> without <span class="math inline">\(\Rightarrow\)</span>, and in English.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-negate-conditional" class="quarto-xref">Solution&nbsp;5</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-negate-conditional" class="quarto-xref">Solution&nbsp;6</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-negate-conditional" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>The rule is broken on a day when the tests pass and the build is not deployed: <span class="math inline">\(P \land \neg Q\)</span>. On a day when the tests fail, the rule is not broken, whether or not the build is deployed.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The rule is broken on a day when the tests pass and the build is not deployed: <span class="math inline">\(P \land \neg Q\)</span>. On a day when the tests fail, the rule is not broken, whether or not the build is deployed.</p>
 <p>“If the tests pass, then the build is not deployed”, <span class="math inline">\(P \Rightarrow \neg Q\)</span>, is not the negation: on a day when the tests fail, it is true, and so is the rule.</p>
 </div>
 </div>
@@ -2144,7 +2221,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2153,7 +2230,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="../chapters/propositional-logic.html#def-implies">implies</a>, <span class="math inline">\(P \Rightarrow Q\)</span> is false exactly when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false. So <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> is true exactly in that row of the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>. By the definition of <a href="../chapters/propositional-logic.html#def-and">and</a>, <span class="math inline">\(P \land \neg Q\)</span> is true exactly when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(\neg Q\)</span> is true. That is the same row.</p>
@@ -2189,7 +2266,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2198,7 +2275,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
@@ -2233,26 +2310,26 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-body-container">
 <div id="exr-negate-forall" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Not every test passes)</strong></span> Let <span class="math inline">\(T\)</span> be the set of tests in a test suite, and let <span class="math inline">\(P(t)\)</span> be “test <span class="math inline">\(t\)</span> passes”. The report “every test passes” is <span class="math inline">\(\forall t \in T, P(t)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Not every test passes)</strong></span> Let <span class="math inline">\(T\)</span> be the set of tests in a test suite, and let <span class="math inline">\(P(t)\)</span> be “test <span class="math inline">\(t\)</span> passes”. The report “every test passes” is <span class="math inline">\(\forall t \in T, P(t)\)</span>.</p>
 <p>Write the negation of this report in English and in symbols, without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-negate-forall" class="quarto-xref">Solution&nbsp;6</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-negate-forall" class="quarto-xref">Solution&nbsp;7</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-negate-forall" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>“Some test fails”: <span class="math inline">\(\exists t \in T, \neg P(t)\)</span>. “Every test passes” is false exactly when at least one test does not pass.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>“Some test fails”: <span class="math inline">\(\exists t \in T, \neg P(t)\)</span>. “Every test passes” is false exactly when at least one test does not pass.</p>
 <p>“Every test fails”, <span class="math inline">\(\forall t \in T, \neg P(t)\)</span>, is not the negation: when some tests pass and some fail, both it and “every test passes” are false.</p>
 </div>
 </div>
@@ -2274,7 +2351,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2283,7 +2360,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of the <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>, <span class="math inline">\(\forall x \in S, P(x)\)</span> is false exactly when <span class="math inline">\(P(x)\)</span> is false for at least one <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>. By the definition of the <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, that is exactly when <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> is true.</p>
@@ -2307,7 +2384,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2316,7 +2393,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of the <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, <span class="math inline">\(\exists x \in S, P(x)\)</span> is false exactly when <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>. By the definition of the <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>, that is exactly when <span class="math inline">\(\forall x \in S, \neg P(x)\)</span> is true.</p>
@@ -2372,7 +2449,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <div id="rem-quantifier-de-morgan" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (De Morgan’s laws for quantifiers). </span><a href="#thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a> are often written <span class="math inline">\(\neg \forall x, P(x) \equiv \exists x, \neg P(x)\)</span> and <span class="math inline">\(\neg \exists x, P(x) \equiv \forall x, \neg P(x)\)</span>. These notes say “has the same truth value” instead, because <span class="math inline">\(P(x)\)</span> is a predicate, not a proposition, so <a href="#def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a>, which compares truth tables, does not apply.</p>
 <p>On a finite set <span class="math inline">\(S = \{a, b\}\)</span>, <span class="math inline">\(\forall x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \land P(b)\)</span>, and <span class="math inline">\(\exists x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \lor P(b)\)</span>, so these two theorems are De Morgan’s laws for a conjunction and a disjunction (<a href="#thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, <a href="#thm-de-morgan-disjunction" class="quarto-xref">Theorem&nbsp;6</a>) applied to <span class="math inline">\(P(a)\)</span> and <span class="math inline">\(P(b)\)</span>.</p>
-<p>Racket shows the same pattern on a list: <code>(not (andmap even? (list 2 4 5)))</code> and <code>(ormap odd? (list 2 4 5))</code> both return <code>#t</code>.</p>
+<p>Racket shows the same pattern on a list: <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>(not (andmap even? (list 2 4 5)))</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>(ormap odd? (list 2 4 5))</code></a> both return <code>#t</code>.</p>
 </div>
 </div>
 </div>
@@ -2403,7 +2480,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-body-container">
 <div id="exr-palindrome" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
 <p>Write the negation of <span id="eqn-1b47b1ad" class="equation-anchor-auto"><span class="math display">\[
 \forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}
 \]</span></span> without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
@@ -2412,19 +2489,19 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-palindrome" class="quarto-xref">Solution&nbsp;7</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-palindrome" class="quarto-xref">Solution&nbsp;8</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-palindrome" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Push the negation inward, from the outside in. First, by <a href="#thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a>, the negation has the truth value of <span id="eqn-b4386a51" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 8</em>. </span>Push the negation inward, from the outside in. First, by <a href="#thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a>, the negation has the truth value of <span id="eqn-b4386a51" class="equation-anchor-auto"><span class="math display">\[
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 \]</span></span> For each word <span class="math inline">\(s\)</span>, <a href="#thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a> says that <span class="math inline">\(\neg (\exists t \in W,\ s t \text{ is a palindrome})\)</span> has the truth value of <span class="math inline">\(\forall t \in W,\ s t \text{ is not a palindrome}\)</span>. These have the same truth value for every <span class="math inline">\(s\)</span>, so the <span class="math inline">\(\exists s\)</span> propositions built from them do too (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>), and the negation has the truth value of <span id="eqn-20ad8982" class="equation-anchor-auto"><span class="math display">\[
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
@@ -2440,25 +2517,25 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="callout-body-container">
 <div id="exr-palindrome-truth" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#exr-palindrome" class="quarto-xref">Exercise&nbsp;7</a>, or its negation?</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#exr-palindrome" class="quarto-xref">Exercise&nbsp;8</a>, or its negation?</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-palindrome-truth" class="quarto-xref">Solution&nbsp;8</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-palindrome-truth" class="quarto-xref">Solution&nbsp;9</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-palindrome-truth" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -3876,248 +3953,256 @@ document.addEventListener("DOMContentLoaded", function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Logical Equivalence and Negation"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "When two propositions say the same thing, and how to say the opposite"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: equivalence-negation-slides.html</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: equivalence-negation-handout.pdf</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: equivalence-negation.docx</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/_racket-setup.qmd &gt;}}</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance='simple' collapse=true}</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Logic 3",</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>The truth table for the distributive law of "and" over "or" comes from those notes;</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>the exercises are new.</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="fu"># Logical equivalence {#sec-logical-equivalence}</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_absorption_exr.qmd &gt;}}</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_absorption_sol.qmd &gt;}}</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_logically-equivalent_def.qmd &gt;}}</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_logically-equivalent_exm.qmd &gt;}}</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_logical-equivalence_exm.qmd &gt;}}</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_equivalence-notation_rem.qmd &gt;}}</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_not-and_exr.qmd &gt;}}</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_not-and_sol.qmd &gt;}}</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_tautology_def.qmd &gt;}}</span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_tautology_exm.qmd &gt;}}</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contradiction_def.qmd &gt;}}</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contradiction_exm.qmd &gt;}}</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_contradiction-names_rem.qmd &gt;}}</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_equivalence-iff_thm.qmd &gt;}}</span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_equivalence-iff_exm.qmd &gt;}}</span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_equivalence-iff_exm.qmd &gt;}}</span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_or-distributes_exr.qmd &gt;}}</span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_or-distributes_sol.qmd &gt;}}</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_distributive_thm.qmd &gt;}}</span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_distributive_exm.qmd &gt;}}</span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_racket-equivalence_rem.qmd &gt;}}</span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="fu"># Negation {#sec-negation}</span></span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_badge-check_exr.qmd &gt;}}</span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_badge-check_sol.qmd &gt;}}</span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_double-negation_thm.qmd &gt;}}</span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_double-negation_exm.qmd &gt;}}</span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_double-negation_exm.qmd &gt;}}</span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_substitution-logic_thm.qmd &gt;}}</span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_substitution_exm.qmd &gt;}}</span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_substitution-logic_exm.qmd &gt;}}</span>
-<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_de-morgan-logic_thm.qmd &gt;}}</span>
-<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_de-morgan-conjunction_exm.qmd &gt;}}</span>
-<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_de-morgan-disjunction_thm.qmd &gt;}}</span>
-<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_de-morgan_exm.qmd &gt;}}</span>
-<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-conditional_exr.qmd &gt;}}</span>
-<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-conditional_sol.qmd &gt;}}</span>
-<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-conditional_thm.qmd &gt;}}</span>
-<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-conditional_exm.qmd &gt;}}</span>
-<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_conditional-as-or_cor.qmd &gt;}}</span>
-<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_conditional-as-or_exm.qmd &gt;}}</span>
-<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a><span class="fu"># Negating quantified propositions {#sec-negating-quantifiers}</span></span>
-<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-forall_exr.qmd &gt;}}</span>
-<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-forall_sol.qmd &gt;}}</span>
-<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-quantifiers_thm.qmd &gt;}}</span>
-<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-existential_thm.qmd &gt;}}</span>
-<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-quantifiers_exm.qmd &gt;}}</span>
-<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-quantifiers_rem.qmd &gt;}}</span>
-<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-quantifiers_exm.qmd &gt;}}</span>
-<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_quantifier-de-morgan_rem.qmd &gt;}}</span>
-<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negation-procedure_rem.qmd &gt;}}</span>
-<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome_exr.qmd &gt;}}</span>
-<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome_sol.qmd &gt;}}</span>
-<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome-truth_exr.qmd &gt;}}</span>
-<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome-truth_sol.qmd &gt;}}</span>
-<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-237"><a href="#cb4-237" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_further-reading_rem.qmd &gt;}}</span>
-<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-239"><a href="#cb4-239" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-241"><a href="#cb4-241" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Logical Equivalence and Negation"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "When two propositions say the same thing, and how to say the opposite"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: equivalence-negation-slides.html</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: equivalence-negation-handout.pdf</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: equivalence-negation.docx</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/_racket-setup.qmd &gt;}}</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance='simple' collapse=true}</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Logic 3",</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>The truth table for the distributive law of "and" over "or" comes from those notes;</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>the exercises are new.</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_search-exit_exr.qmd &gt;}}</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_search-exit_sol.qmd &gt;}}</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># Logical equivalence {#sec-logical-equivalence}</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_absorption_exr.qmd &gt;}}</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_absorption_sol.qmd &gt;}}</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_logically-equivalent_def.qmd &gt;}}</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_logically-equivalent_exm.qmd &gt;}}</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_logical-equivalence_exm.qmd &gt;}}</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_equivalence-notation_rem.qmd &gt;}}</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_not-and_exr.qmd &gt;}}</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_not-and_sol.qmd &gt;}}</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_tautology_def.qmd &gt;}}</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_tautology_exm.qmd &gt;}}</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contradiction_def.qmd &gt;}}</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contradiction_exm.qmd &gt;}}</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_contradiction-names_rem.qmd &gt;}}</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_equivalence-iff_thm.qmd &gt;}}</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_equivalence-iff_exm.qmd &gt;}}</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_equivalence-iff_exm.qmd &gt;}}</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_or-distributes_exr.qmd &gt;}}</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_or-distributes_sol.qmd &gt;}}</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_distributive_thm.qmd &gt;}}</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_distributive_exm.qmd &gt;}}</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_racket-equivalence_rem.qmd &gt;}}</span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a><span class="fu"># Negation {#sec-negation}</span></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_badge-check_exr.qmd &gt;}}</span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_badge-check_sol.qmd &gt;}}</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_double-negation_thm.qmd &gt;}}</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_double-negation_exm.qmd &gt;}}</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_double-negation_exm.qmd &gt;}}</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_substitution-logic_thm.qmd &gt;}}</span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_substitution_exm.qmd &gt;}}</span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_substitution-logic_exm.qmd &gt;}}</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_de-morgan-logic_thm.qmd &gt;}}</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_de-morgan-conjunction_exm.qmd &gt;}}</span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_de-morgan-disjunction_thm.qmd &gt;}}</span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_de-morgan_exm.qmd &gt;}}</span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-conditional_exr.qmd &gt;}}</span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-conditional_sol.qmd &gt;}}</span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-conditional_thm.qmd &gt;}}</span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-conditional_exm.qmd &gt;}}</span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_conditional-as-or_cor.qmd &gt;}}</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_conditional-as-or_exm.qmd &gt;}}</span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a><span class="fu"># Negating quantified propositions {#sec-negating-quantifiers}</span></span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-forall_exr.qmd &gt;}}</span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-forall_sol.qmd &gt;}}</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-quantifiers_thm.qmd &gt;}}</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-existential_thm.qmd &gt;}}</span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negate-quantifiers_exm.qmd &gt;}}</span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-quantifiers_rem.qmd &gt;}}</span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_negate-quantifiers_exm.qmd &gt;}}</span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_quantifier-de-morgan_rem.qmd &gt;}}</span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_negation-procedure_rem.qmd &gt;}}</span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome_exr.qmd &gt;}}</span>
+<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome_sol.qmd &gt;}}</span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome-truth_exr.qmd &gt;}}</span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_palindrome-truth_sol.qmd &gt;}}</span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/equivalence-negation/_further-reading_rem.qmd &gt;}}</span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
@@ -4175,4 +4260,7 @@ document.addEventListener("DOMContentLoaded", function () {
           </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>

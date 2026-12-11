@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-09 15:00:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 01:28:19 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -295,6 +295,19 @@
 </div>
 </div>
 </section>
+<section class="slide level2">
+
+<div id="exr-filter-order" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Filter in either order)</strong></span> A <a href="https://en.wikipedia.org/wiki/Pipeline_(software)">data pipeline</a> takes the <a href="../chapters/recursion.html#def-list">list</a> of <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(3, 8, 12, 15, 20, 27, 30\)</span> and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the <a href="../chapters/direct-proof.html#def-odd">odd</a> numbers among those (each step is a <a href="https://en.wikipedia.org/wiki/Filter_(higher-order_function)">filter</a>). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-filter-order" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Yes. The first version keeps <span class="math inline">\(12, 15, 20, 27, 30\)</span>, and then <span class="math inline">\(15, 27\)</span>. The second version keeps <span class="math inline">\(3, 15, 27\)</span>, and then <span class="math inline">\(15, 27\)</span>. Both keep <span class="math inline">\(15\)</span> and <span class="math inline">\(27\)</span>.</p>
+<p>A programmer who wants to run the faster filter first needs more than one list: the two versions should agree on every list. Each version keeps the numbers that are greater than 10 and odd. So the claim is that two <a href="../chapters/sets.html#def-set">sets</a> described in different ways are equal. A proof of set equality shows that every element of each set is an element of the other (see the <a href="#/sec-set-equality">Proving set equality</a> section below).</p>
+</div>
+</section>
 <section>
 <section id="sec-membership" class="title-slide slide level1 center" data-number="1">
 <h1><span class="header-section-number">1</span> Proving membership</h1>
@@ -303,13 +316,13 @@
 <section class="slide level2">
 
 <div id="exr-three-k-plus-two" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (In or out)</strong></span> Let <span class="math inline">\(T = {\mathopen{}\left\{3k + 2 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#def-set-builder-expression">Definition: Set-builder notation with an expression</a>). Prove that <span class="math inline">\(17 \in T\)</span> and that <span class="math inline">\(19 \notin T\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (In or out)</strong></span> Let <span class="math inline">\(T = {\mathopen{}\left\{3k + 2 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#def-set-builder-expression">Definition: Set-builder notation with an expression</a>). Prove that <span class="math inline">\(17 \in T\)</span> and that <span class="math inline">\(19 \notin T\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-three-k-plus-two" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><strong><span class="math inline">\(17 \in T\)</span>.</strong> An element of <span class="math inline">\(T\)</span> is a number of the form <span class="math inline">\(3k + 2\)</span> with <span class="math inline">\(k\)</span> an integer. Take <span class="math inline">\(k = 5\)</span>, which is an integer. Then <span class="math inline">\(3k + 2 = 3 \cdot 5 + 2 = 17\)</span>, so <span class="math inline">\(17 \in T\)</span>.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span><strong><span class="math inline">\(17 \in T\)</span>.</strong> An element of <span class="math inline">\(T\)</span> is a number of the form <span class="math inline">\(3k + 2\)</span> with <span class="math inline">\(k\)</span> an integer. Take <span class="math inline">\(k = 5\)</span>, which is an integer. Then <span class="math inline">\(3k + 2 = 3 \cdot 5 + 2 = 17\)</span>, so <span class="math inline">\(17 \in T\)</span>.</p>
 <p><strong><span class="math inline">\(19 \notin T\)</span>.</strong> Suppose, for contradiction, that <span class="math inline">\(19 \in T\)</span> (<a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">Definition: Proof by contradiction</a>). Then <span class="math inline">\(19 = 3k + 2\)</span> for some integer <span class="math inline">\(k\)</span>. Subtracting 2 from both sides gives <span class="math inline">\(3k = 17\)</span>, so <span class="math inline">\(k = 17/3\)</span>. But <span class="math inline">\(17/3\)</span> is not an integer, since <span class="math inline">\(3 \cdot 5 = 15 &lt; 17 &lt; 18 = 3 \cdot 6\)</span>. This contradicts that <span class="math inline">\(k\)</span> is an integer, so <span class="math inline">\(19 \notin T\)</span>.</p>
 </div>
 </section>
@@ -322,7 +335,7 @@
 <li>for <span class="math inline">\(S = {\mathopen{}\left\{x : P(x)\right\}\mathclose{}}\)</span>, the same notation with no set <span class="math inline">\(A\)</span> named, show that <span class="math inline">\(P(a)\)</span> is true;</li>
 <li>for <span class="math inline">\(S = {\mathopen{}\left\{f(k) : k \in A\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#def-set-builder-expression">Definition: Set-builder notation with an expression</a>), find some <span class="math inline">\(k \in A\)</span> with <span class="math inline">\(f(k) = a\)</span>.</li>
 </ul>
-<p>The last case is an existence proof, so it usually names the <span class="math inline">\(k\)</span> (<a href="../chapters/iff-existence-disproof.html#def-constructive-proof">Definition: Constructive proof</a>). To prove that <span class="math inline">\(a \notin S\)</span>, prove the negation of the test, often by contradiction, as in <a href="#/sol-three-k-plus-two" class="quarto-xref">Solution&nbsp;1</a>.</p>
+<p>The last case is an existence proof, so it usually names the <span class="math inline">\(k\)</span> (<a href="../chapters/iff-existence-disproof.html#def-constructive-proof">Definition: Constructive proof</a>). To prove that <span class="math inline">\(a \notin S\)</span>, prove the negation of the test, often by contradiction, as in <a href="#/sol-three-k-plus-two" class="quarto-xref">Solution&nbsp;2</a>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -348,13 +361,13 @@
 <section class="slide level2">
 
 <div id="exr-disk-square" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (A disk inside a square)</strong></span> Let <span class="math inline">\(D = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x^2 + y^2 \le 1\right\}\mathclose{}}\)</span>, the points of the plane at distance at most 1 from the origin. Prove that <span class="math inline">\(D \subseteq [-1, 1] \times [-1, 1]\)</span>, where <span class="math inline">\([-1, 1] = {\mathopen{}\left\{x \in \mathbb{R}: -1 \le x \le 1\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#def-subset">Definition: Subset</a>, <a href="../chapters/sets.html#def-cartesian-product">Definition: Cartesian product</a>, <a href="../chapters/sets.html#def-closed-interval">Definition: Closed interval</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A disk inside a square)</strong></span> Let <span class="math inline">\(D = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x^2 + y^2 \le 1\right\}\mathclose{}}\)</span>, the points of the plane at distance at most 1 from the origin. Prove that <span class="math inline">\(D \subseteq [-1, 1] \times [-1, 1]\)</span>, where <span class="math inline">\([-1, 1] = {\mathopen{}\left\{x \in \mathbb{R}: -1 \le x \le 1\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#def-subset">Definition: Subset</a>, <a href="../chapters/sets.html#def-cartesian-product">Definition: Cartesian product</a>, <a href="../chapters/sets.html#def-closed-interval">Definition: Closed interval</a>).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-disk-square" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Let <span class="math inline">\((a, b) \in D\)</span>, so <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are real numbers with <span class="math inline">\(a^2 + b^2 \le 1\)</span>. Then</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Let <span class="math inline">\((a, b) \in D\)</span>, so <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are real numbers with <span class="math inline">\(a^2 + b^2 \le 1\)</span>. Then</p>
 <p><span id="eqn-6edd3043" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a^2
@@ -404,7 +417,7 @@ So <span class="math inline">\(A \subseteq B\)</span>.</div>
 <section class="slide level2">
 
 <div id="exm-subset-transitive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A chain of subsets)</strong></span> Let <span class="math inline">\(D\)</span> be the disk of <a href="#/exr-disk-square" class="quarto-xref">Exercise&nbsp;2</a>, and let <span class="math inline">\(H = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y \le 2\right\}\mathclose{}}\)</span>. <a href="#/sol-disk-square" class="quarto-xref">Solution&nbsp;2</a> shows that <span class="math inline">\(D \subseteq [-1, 1] \times [-1, 1]\)</span>. Every point <span class="math inline">\((x, y)\)</span> of <span class="math inline">\([-1, 1] \times [-1, 1]\)</span> has <span class="math inline">\(x \le 1\)</span> and <span class="math inline">\(y \le 1\)</span>, so <span class="math inline">\(x + y \le 2\)</span>, and so <span class="math inline">\([-1, 1] \times [-1, 1] \subseteq H\)</span>. By <a href="#/thm-subset-transitive" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(D \subseteq H\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3 (A chain of subsets)</strong></span> Let <span class="math inline">\(D\)</span> be the disk of <a href="#/exr-disk-square" class="quarto-xref">Exercise&nbsp;3</a>, and let <span class="math inline">\(H = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y \le 2\right\}\mathclose{}}\)</span>. <a href="#/sol-disk-square" class="quarto-xref">Solution&nbsp;3</a> shows that <span class="math inline">\(D \subseteq [-1, 1] \times [-1, 1]\)</span>. Every point <span class="math inline">\((x, y)\)</span> of <span class="math inline">\([-1, 1] \times [-1, 1]\)</span> has <span class="math inline">\(x \le 1\)</span> and <span class="math inline">\(y \le 1\)</span>, so <span class="math inline">\(x + y \le 2\)</span>, and so <span class="math inline">\([-1, 1] \times [-1, 1] \subseteq H\)</span>. By <a href="#/thm-subset-transitive" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(D \subseteq H\)</span>.</p>
 </div>
 </section></section>
 <section>
@@ -415,14 +428,14 @@ So <span class="math inline">\(A \subseteq B\)</span>.</div>
 <section class="slide level2">
 
 <div id="exr-set-absorption" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Absorbing an intersection)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. Prove that <span class="math inline">\(A \cup (A \cap B) = A\)</span> (<a href="../chapters/sets.html#def-union">Definition: Union</a>, <a href="../chapters/sets.html#def-intersection">Definition: Intersection</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Absorbing an intersection)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. Prove that <span class="math inline">\(A \cup (A \cap B) = A\)</span> (<a href="../chapters/sets.html#def-union">Definition: Union</a>, <a href="../chapters/sets.html#def-intersection">Definition: Intersection</a>).</p>
 <p>Hint: prove that each side is a subset of the other.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-set-absorption" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><strong><span class="math inline">\(A \cup (A \cap B) \subseteq A\)</span>.</strong> Let <span class="math inline">\(x \in A \cup (A \cap B)\)</span>. Then <span class="math inline">\(x \in A\)</span> or <span class="math inline">\(x \in A \cap B\)</span>. In the first case, <span class="math inline">\(x \in A\)</span>. In the second case, <span class="math inline">\(x \in A\)</span> and <span class="math inline">\(x \in B\)</span>, so again <span class="math inline">\(x \in A\)</span>. Either way, <span class="math inline">\(x \in A\)</span> (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><strong><span class="math inline">\(A \cup (A \cap B) \subseteq A\)</span>.</strong> Let <span class="math inline">\(x \in A \cup (A \cap B)\)</span>. Then <span class="math inline">\(x \in A\)</span> or <span class="math inline">\(x \in A \cap B\)</span>. In the first case, <span class="math inline">\(x \in A\)</span>. In the second case, <span class="math inline">\(x \in A\)</span> and <span class="math inline">\(x \in B\)</span>, so again <span class="math inline">\(x \in A\)</span>. Either way, <span class="math inline">\(x \in A\)</span> (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
 <p><strong><span class="math inline">\(A \subseteq A \cup (A \cap B)\)</span>.</strong> Let <span class="math inline">\(x \in A\)</span>. Then “<span class="math inline">\(x \in A\)</span> or <span class="math inline">\(x \in A \cap B\)</span>” is true, since its first part is true (<a href="../chapters/propositional-logic.html#def-or">Definition: Or</a>), so <span class="math inline">\(x \in A \cup (A \cap B)\)</span>.</p>
 <p>Each side is a subset of the other, so an element is in one side exactly when it is in the other, and the two sets are equal (<a href="../chapters/sets.html#def-set">Definition: Set</a>).</p>
 </div>
@@ -597,13 +610,13 @@ A^c \cup B^c &amp;= {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}} \cup {\matho
 <section class="slide level2">
 
 <div id="exr-difference-regroup" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Regrouping differences)</strong></span> Show that the claim “for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, <span class="math inline">\({A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}\)</span>” is false (<a href="../chapters/sets.html#def-set-difference">Definition: Set difference</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Regrouping differences)</strong></span> Show that the claim “for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, <span class="math inline">\({A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}\)</span>” is false (<a href="../chapters/sets.html#def-set-difference">Definition: Set difference</a>).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-difference-regroup" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>A counterexample (<a href="../chapters/predicates-quantifiers.html#def-counterexample">Definition: Counterexample</a>) is one choice of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> for which the two sides differ. Let <span class="math inline">\(A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>. Then</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>A counterexample (<a href="../chapters/predicates-quantifiers.html#def-counterexample">Definition: Counterexample</a>) is one choice of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> for which the two sides differ. Let <span class="math inline">\(A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>. Then</p>
 <p><span id="eqn-8ba2b553" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}}

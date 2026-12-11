@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-09 15:00:09 (PST)
+Last modified: 2026-12-11 01:28:19 (PST)
 
 > **NOTE:**
 >
@@ -21,17 +21,27 @@ Last modified: 2026-12-09 15:00:09 (PST)
 >
 > The exercises are new.
 
+> **NOTE:**
+>
+> **Exercise 1 (One wrong quotient)** In 1994, [Thomas Nicely](https://en.wikipedia.org/wiki/Thomas_Nicely) found that early [Intel](https://en.wikipedia.org/wiki/Intel) [Pentium](https://en.wikipedia.org/wiki/Pentium_(original)) processors gave $1.333739068902037589$ as the value of $4195835 / 3145727$, while the correct value begins $1.333820449136241002$ ([Wikipedia contributors 2026b](#ref-wikipedia_pentium_fdiv_bug)). Consider the claim “for every pair of numbers $a$ and $b$ with $b \ne 0$, the Pentium computes $a / b$ correctly”. What does this one pair of numbers show about the claim?
+
+> **NOTE:**
+>
+> *Solution 1*. The pair shows that the claim is false. The claim says that something holds for every pair, so a single pair for which it fails is enough to disprove it, however many other pairs the processor divides correctly. Intel recalled the faulty processors in December 1994.
+>
+> To disprove a claim, prove its [negation](../chapters/propositional-logic.llms.md#def-not). The negation of “for every pair, the division is correct” is “there is a pair for which the division is wrong” ([negating quantified propositions](../chapters/equivalence-negation.llms.md#thm-negate-quantifiers)). Naming the pair $4195835$ and $3145727$ proves that negation. The pair is a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample). The [Disproof](#sec-disproof) section below works this way.
+
 # 1 Proving if and only if
 
 > **NOTE:**
 >
-> **Exercise 1 (A sum of squares equal to zero)** Let $x$ and $y$ be real numbers. Prove: $x^2 + y^2 = 0$ if and only if $x = 0$ and $y = 0$ ([Definition: If and only if](../chapters/propositional-logic.llms.md#def-iff)).
+> **Exercise 2 (A sum of squares equal to zero)** Let $x$ and $y$ be real numbers. Prove: $x^2 + y^2 = 0$ if and only if $x = 0$ and $y = 0$ ([Definition: If and only if](../chapters/propositional-logic.llms.md#def-iff)).
 >
 > Hint: prove the two directions one at a time.
 
 > **NOTE:**
 >
-> *Solution 1*. **If** $x = 0$ and $y = 0$, then $x^2 + y^2 = 0$. Suppose $x = 0$ and $y = 0$. Then $x^2 + y^2 = 0^2 + 0^2 = 0$.
+> *Solution 2*. **If** $x = 0$ and $y = 0$, then $x^2 + y^2 = 0$. Suppose $x = 0$ and $y = 0$. Then $x^2 + y^2 = 0^2 + 0^2 = 0$.
 >
 > **If** $x^2 + y^2 = 0$, then $x = 0$ and $y = 0$. Suppose $x^2 + y^2 = 0$. A square of a real number is never negative, so $y^2 \ge 0$, and
 >
@@ -130,15 +140,15 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (A solution in integers)** Show that there are integers $x$ and $y$ with $5x + 3y = 1$.
+> **Exercise 3 (A solution in integers)** Show that there are integers $x$ and $y$ with $5x + 3y = 1$.
 
 > **NOTE:**
 >
-> *Solution 2*. Take $x = 2$ and $y = -3$. Then $5x + 3y = 5 \cdot 2 + 3 \cdot(-3) = 10 - 9 = 1$. So integers with $5x + 3y = 1$ exist ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)). Other pairs work too, such as $x = -1$ and $y = 2$.
+> *Solution 3*. Take $x = 2$ and $y = -3$. Then $5x + 3y = 5 \cdot 2 + 3 \cdot(-3) = 10 - 9 = 1$. So integers with $5x + 3y = 1$ exist ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)). Other pairs work too, such as $x = -1$ and $y = 2$.
 
 > **NOTE:**
 >
-> **Definition 1 (Constructive proof)** A **constructive proof** ([Wikipedia contributors 2026](#ref-wikipedia_constructive_proof)) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ with an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) names a particular element of $S$ and shows that $P$ is true of it.
+> **Definition 1 (Constructive proof)** A **[constructive proof](https://en.wikipedia.org/wiki/Constructive_proof)** ([Wikipedia contributors 2026a](#ref-wikipedia_constructive_proof)) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ with an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) names a particular element of $S$ and shows that $P$ is true of it.
 
 > **NOTE:**
 >
@@ -162,7 +172,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 >
 > so $y < x$. The element named, $\frac{x}{2}$, depends on $x$, which a “for every $x$, there is a $y$” statement allows.
 >
-> The solution to [Exercise 2](#exr-five-three) is also a constructive proof: it names the integers $2$ and $-3$.
+> The solution to [Exercise 3](#exr-five-three) is also a constructive proof: it names the integers $2$ and $-3$.
 
 > **NOTE:**
 >
@@ -174,7 +184,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Non-constructive proof)** A **non-constructive proof** ([Wikipedia contributors 2026](#ref-wikipedia_constructive_proof)) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ shows that it is true without naming any element $x$ of $S$ for which $P(x)$ is true. It is a [proof](../chapters/direct-proof.llms.md#def-proof) that is not a [constructive proof](#def-constructive-proof).
+> **Definition 2 (Non-constructive proof)** A **[non-constructive proof](https://en.wikipedia.org/wiki/Non-constructive_proof)** ([Wikipedia contributors 2026a](#ref-wikipedia_constructive_proof)) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ shows that it is true without naming any element $x$ of $S$ for which $P(x)$ is true. It is a [proof](../chapters/direct-proof.llms.md#def-proof) that is not a [constructive proof](#def-constructive-proof).
 
 > **NOTE:**
 >
@@ -213,15 +223,15 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Prove or disprove)** Prove or disprove: for every real number $x$, if $x^2 > 1$, then $x > 1$.
+> **Exercise 4 (Prove or disprove)** Prove or disprove: for every real number $x$, if $x^2 > 1$, then $x > 1$.
 
 > **NOTE:**
 >
-> *Solution 3*. The proposition is false. Take $x = -2$. Then $x^2 = 4 > 1$, but $x > 1$ is false. So $x = -2$ makes “if $x^2 > 1$, then $x > 1$” false ([Definition: Implies](../chapters/propositional-logic.llms.md#def-implies)), and so it is a counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) to the proposition.
+> *Solution 4*. The proposition is false. Take $x = -2$. Then $x^2 = 4 > 1$, but $x > 1$ is false. So $x = -2$ makes “if $x^2 > 1$, then $x > 1$” false ([Definition: Implies](../chapters/propositional-logic.llms.md#def-implies)), and so it is a counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) to the proposition.
 
 > **NOTE:**
 >
-> **Definition 3 (Disproof)** A **disproof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$ is a [proof](../chapters/direct-proof.llms.md#def-proof) of its [negation](../chapters/propositional-logic.llms.md#def-not), $\neg P$.
+> **Definition 3 (Disproof)** A **[disproof](https://en.wiktionary.org/wiki/disproof)** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$ is a [proof](../chapters/direct-proof.llms.md#def-proof) of its [negation](../chapters/propositional-logic.llms.md#def-not), $\neg P$.
 
 > **NOTE:**
 >
@@ -242,19 +252,19 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (An equation with a solution)** Prove or disprove: there are integers $m$ and $n$ with $6m + 4n = 2$.
+> **Exercise 5 (An equation with a solution)** Prove or disprove: there are integers $m$ and $n$ with $6m + 4n = 2$.
 
 > **NOTE:**
 >
-> *Solution 4*. The proposition is true. Take $m = 1$ and $n = -1$. Then $6m + 4n = 6 - 4 = 2$.
+> *Solution 5*. The proposition is true. Take $m = 1$ and $n = -1$. Then $6m + 4n = 6 - 4 = 2$.
 
 > **NOTE:**
 >
-> **Exercise 5 (An equation without a solution)** Prove or disprove: there are integers $m$ and $n$ with $6m + 4n = 3$.
+> **Exercise 6 (An equation without a solution)** Prove or disprove: there are integers $m$ and $n$ with $6m + 4n = 3$.
 
 > **NOTE:**
 >
-> *Solution 5*. The proposition is false. Applying [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential) to each of its two quantifiers in turn, its negation is “for all integers $m$ and $n$, $6m + 4n \ne 3$”, and we prove that. Let $m$ and $n$ be integers. Then $6m + 4n = 2(3m + 2n)$, and $3m + 2n$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). But $3 = 2 \cdot 1 + 1$ is odd ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), and no integer is both even and odd ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n \ne 3$.
+> *Solution 6*. The proposition is false. Applying [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential) to each of its two quantifiers in turn, its negation is “for all integers $m$ and $n$, $6m + 4n \ne 3$”, and we prove that. Let $m$ and $n$ be integers. Then $6m + 4n = 2(3m + 2n)$, and $3m + 2n$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). But $3 = 2 \cdot 1 + 1$ is odd ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), and no integer is both even and odd ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n \ne 3$.
 
 # Definitions on this page
 
@@ -264,6 +274,8 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 # References
 
-Wikipedia contributors. 2026. *Constructive Proof — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Constructive_proof>.
+Wikipedia contributors. 2026a. *Constructive Proof — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Constructive_proof>.
+
+Wikipedia contributors. 2026b. *Pentium FDIV Bug — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Pentium_FDIV_bug>.
 
 Back to top

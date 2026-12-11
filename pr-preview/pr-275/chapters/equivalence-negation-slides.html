@@ -10,6 +10,7 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -325,6 +326,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"racket":{"and":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29","equal?":"https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29","for*/and":"https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29","not":"https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29","or":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -336,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-09 15:00:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 01:28:19 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -352,15 +354,26 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
+</section><section class="slide level2"><div id="exr-search-exit" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Why did the loop stop?)</strong></span> This loop <a href="https://en.wikipedia.org/wiki/Linear_search">looks for</a> the value <code>t</code> in an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> <code>a</code> of length <code>n</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a aria-label="1"></a>i := 0</span>
+<span id="cb1-2"><a aria-label="2"></a>while i &lt; n and a[i] != t</span>
+<span id="cb1-3"><a aria-label="3"></a>    i := i + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When the loop stops, what can you say about <code>i</code> and <code>a[i]</code>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-search-exit" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The loop stops when its <a href="../chapters/loop-invariants.html#def-loop-guard">guard</a> <code>i &lt; n and a[i] != t</code> is false. That condition is false when at least one of its two parts is false. So when the loop stops, <code>i &gt;= n</code> or <code>a[i] = t</code>.</p>
+<p>The loop does not tell you which one happened. Code after the loop that reads <code>a[i]</code> as the value it found is wrong when <code>t</code> is not in the array, because then <code>i = n</code>, and <code>a[n]</code> is past the end of the array. Writing down the opposite of a condition is <a href="../chapters/propositional-logic.html#def-not">negation</a> (see the <a href="#/sec-negation">Negation</a> section below). Checking that two ways of writing a condition are true for the same values is <a href="#/def-logically-equivalent">logical equivalence</a> (see the <a href="#/sec-logical-equivalence">Logical equivalence</a> section below).</p>
+</div>
 </section><section><section id="sec-logical-equivalence" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Logical equivalence</h1>
 
 </section><section class="slide level2"><div id="exr-absorption" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A rule with a redundant part)</strong></span> A server grants access to a user who is an administrator, or who is an administrator and is on the office network. Let <span class="math inline">\(P\)</span> be “the user is an administrator” and <span class="math inline">\(Q\)</span> be “the user is on the office network”.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (A rule with a redundant part)</strong></span> A server grants access to a user who is an administrator, or who is an administrator and is on the office network. Let <span class="math inline">\(P\)</span> be “the user is an administrator” and <span class="math inline">\(Q\)</span> be “the user is on the office network”.</p>
 <p>Make a truth table for <span class="math inline">\(P \lor (P \land Q)\)</span>. In which rows does it have the same truth value as <span class="math inline">\(P\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-absorption" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(P\)</span></th>
@@ -398,7 +411,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The last column matches the <span class="math inline">\(P\)</span> column in every row, so the rule grants access exactly to the administrators, and the part about the office network changes nothing.</p>
 </div>
 </section><section class="slide level2"><div id="def-logically-equivalent" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Logically equivalent)</strong></span> Two <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, each built from some or all of the propositions <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>, are <strong>logically equivalent</strong> <span class="citation" data-cites="wikipedia_logical_equivalence">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>, written <span class="math inline">\(A \equiv B\)</span>, when they have the same truth value <!-- check-term-links: allow --> in every row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> on <span class="math inline">\(P_1, \ldots, P_n\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Logically equivalent)</strong></span> Two <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, each built from some or all of the propositions <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>, are <strong><a href="https://en.wikipedia.org/wiki/Logically_equivalent">logically equivalent</a></strong> <span class="citation" data-cites="wikipedia_logical_equivalence">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>, written <span class="math inline">\(A \equiv B\)</span>, when they have the same truth value <!-- check-term-links: allow --> in every row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> on <span class="math inline">\(P_1, \ldots, P_n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logically-equivalent" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (<span class="math inline">\(P \Rightarrow Q\)</span> is logically equivalent to <span class="math inline">\(\neg P \lor Q\)</span>)</strong></span> Adding a column for <span class="math inline">\(\neg P \lor Q\)</span> to the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> of <a href="../chapters/propositional-logic.html#exm-truth-table">Example: A truth table for <span class="math inline">\(P \Rightarrow Q\)</span></a> gives:</p>
@@ -444,18 +457,18 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The last two columns agree in every row, so <span class="math inline">\((P \Rightarrow Q) \equiv (\neg P \lor Q)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logical-equivalence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (An equivalence)</strong></span> By <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;1</a>, <span class="math inline">\(P \lor (P \land Q)\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(P\)</span>: the truth table of <span class="math inline">\(P \lor (P \land Q)\)</span> has the same column as <span class="math inline">\(P\)</span>, in a table with columns for both <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 2 (An equivalence)</strong></span> By <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a>, <span class="math inline">\(P \lor (P \land Q)\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(P\)</span>: the truth table of <span class="math inline">\(P \lor (P \land Q)\)</span> has the same column as <span class="math inline">\(P\)</span>, in a table with columns for both <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-equivalence-notation" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Notation for logical equivalence). </span><span class="math inline">\(A \equiv B\)</span>, read “<span class="math inline">\(A\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(B\)</span>”, is a claim about <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, not a new proposition built from them with a logical connective (<a href="../chapters/propositional-logic.html#def-logical-connective">Definition: Logical connective</a>). Some books write <span class="math inline">\(A \Leftrightarrow B\)</span> or <span class="math inline">\(A \iff B\)</span> for it instead, which is easy to confuse with the biconditional (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if</a>); these notes use <span class="math inline">\(\equiv\)</span>.</p>
 <p>Logical equivalence can be chained: if <span class="math inline">\(A \equiv B\)</span> and <span class="math inline">\(B \equiv C\)</span>, then <span class="math inline">\(A \equiv C\)</span>, since in each row <span class="math inline">\(A\)</span> has the value of <span class="math inline">\(B\)</span>, which has the value of <span class="math inline">\(C\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-not-and" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Not both)</strong></span> A continuous integration server runs two test suites. Let <span class="math inline">\(P\)</span> be “the unit tests pass” and <span class="math inline">\(Q\)</span> be “the integration tests pass”.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Not both)</strong></span> A continuous integration server runs two test suites. Let <span class="math inline">\(P\)</span> be “the unit tests pass” and <span class="math inline">\(Q\)</span> be “the integration tests pass”.</p>
 <p>Is “it is not the case that both suites pass”, <span class="math inline">\(\neg (P \land Q)\)</span>, <a href="#/def-logically-equivalent">logically equivalent</a> to “neither suite passes”, <span class="math inline">\(\neg P \land \neg Q\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-not-and" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%">
@@ -517,7 +530,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>No. The two columns differ in the second and third rows, where exactly one suite passes: then it is true that not both pass, but false that neither passes.</p>
 </div>
 </section><section class="slide level2"><div id="def-tautology" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Tautology)</strong></span> A <strong>tautology</strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is true in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Tautology)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/tautology">tautology</a></strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is true in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-tautology" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (<span class="math inline">\(P \lor \neg P\)</span> is a tautology)</strong></span> &nbsp;</p>
@@ -545,7 +558,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The last column is true in every row, so <span class="math inline">\(P \lor \neg P\)</span> is a <a href="#/def-tautology">tautology</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-contradiction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Contradiction)</strong></span> A <strong>contradiction</strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is false in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Contradiction)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/contradiction">contradiction</a></strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is false in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-contradiction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (<span class="math inline">\(P \land \neg P\)</span> is a contradiction)</strong></span> &nbsp;</p>
@@ -635,10 +648,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The last column is true in every row, so the biconditional is a <a href="#/def-tautology">tautology</a>, as <a href="#/thm-equivalence-iff">equivalence as a tautological biconditional</a> says it must be.</p>
 </div>
 </section><section class="slide level2"><div id="exr-or-distributes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Does “or” distribute over “and”?)</strong></span> In arithmetic, multiplication distributes over addition: <span class="math inline">\(a (b + c) = a b + a c\)</span>. Use a truth table to decide whether “or” distributes over “and”: is <span class="math inline">\(A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Does “or” distribute over “and”?)</strong></span> In arithmetic, multiplication distributes over addition: <span class="math inline">\(a (b + c) = a b + a c\)</span>. Use a truth table to decide whether “or” distributes over “and”: is <span class="math inline">\(A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-or-distributes" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 12%">
@@ -758,31 +771,31 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p><span class="theorem-title"><strong>Example 7 (Distributing “and”)</strong></span> For an integer <span class="math inline">\(x\)</span>, “<span class="math inline">\(x\)</span> is even, and <span class="math inline">\(x &gt; 0\)</span> or <span class="math inline">\(x &lt; 0\)</span>” is logically equivalent, by law 1 of <a href="#/thm-distributive" class="quarto-xref">Theorem&nbsp;2</a>, to “<span class="math inline">\(x\)</span> is even and <span class="math inline">\(x &gt; 0\)</span>, or <span class="math inline">\(x\)</span> is even and <span class="math inline">\(x &lt; 0\)</span>”.</p>
 </div>
 </section><section class="slide level2"><div id="rem-racket-equivalence" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Checking an equivalence in Racket). </span>A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, <code>for*/and</code> runs its body for every combination of <code>p</code> and <code>q</code>, and returns <code>#f</code> as soon as the body returns <code>#f</code>, and <code>#t</code> if it never does:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span>for*/and <span class="op">([</span>p '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)]</span></span>
-<span id="cb1-2"><a aria-label="2"></a>           <span class="op">[</span>q '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)])</span></span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">or</span> p <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> p<span class="op">))</span></span>
-<span id="cb1-4"><a aria-label="4"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The result agrees with <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;1</a>. With a new body, the same loop checks whether the two statements of <a href="#/exr-not-and" class="quarto-xref">Exercise&nbsp;2</a> are equivalent:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Checking an equivalence in Racket). </span>A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29" class="racket-doc-link" title="for*/and in the Racket documentation"><code>for*/and</code></a> runs its body for every combination of <code>p</code> and <code>q</code>, and returns <code>#f</code> as soon as the body returns <code>#f</code>, and <code>#t</code> if it never does:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span>for*/and <span class="op">([</span>p '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)]</span></span>
 <span id="cb2-2"><a aria-label="2"></a>           <span class="op">[</span>q '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)])</span></span>
-<span id="cb2-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">not</span> <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> <span class="op">(</span><span class="kw">and</span> <span class="op">(</span><span class="kw">not</span> p<span class="op">)</span> <span class="op">(</span><span class="kw">not</span> q<span class="op">))))</span></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="co">; #f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">or</span> p <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> p<span class="op">))</span></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This result agrees with <a href="#/exr-not-and" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+<p>The result agrees with <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a>. With a new body, the same loop checks whether the two statements of <a href="#/exr-not-and" class="quarto-xref">Exercise&nbsp;3</a> are equivalent:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span>for*/and <span class="op">([</span>p '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)]</span></span>
+<span id="cb3-2"><a aria-label="2"></a>           <span class="op">[</span>q '<span class="op">(</span><span class="dv">#t</span> <span class="dv">#f</span><span class="op">)])</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">equal?</span> <span class="op">(</span><span class="kw">not</span> <span class="op">(</span><span class="kw">and</span> p q<span class="op">))</span> <span class="op">(</span><span class="kw">and</span> <span class="op">(</span><span class="kw">not</span> p<span class="op">)</span> <span class="op">(</span><span class="kw">not</span> q<span class="op">))))</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co">; #f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This result agrees with <a href="#/exr-not-and" class="quarto-xref">Exercise&nbsp;3</a>.</p>
 </div>
 </section></section><section><section id="sec-negation" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Negation</h1>
 
 </section><section class="slide level2"><div id="exr-badge-check" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (When is the door locked?)</strong></span> A door opens when the badge is valid, the PIN is correct, and it is a weekday. Let <span class="math inline">\(B\)</span> be “the badge is valid”, <span class="math inline">\(N\)</span> be “the PIN is correct” and <span class="math inline">\(W\)</span> be “it is a weekday”, so the door stays locked when <span class="math inline">\(\neg (B \land N \land W)\)</span> is true.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (When is the door locked?)</strong></span> A door opens when the badge is valid, the PIN is correct, and it is a weekday. Let <span class="math inline">\(B\)</span> be “the badge is valid”, <span class="math inline">\(N\)</span> be “the PIN is correct” and <span class="math inline">\(W\)</span> be “it is a weekday”, so the door stays locked when <span class="math inline">\(\neg (B \land N \land W)\)</span> is true.</p>
 <p>Describe when the door stays locked with a sentence that puts “not” only in front of <span class="math inline">\(B\)</span>, <span class="math inline">\(N\)</span> or <span class="math inline">\(W\)</span>, never in front of a compound proposition.</p>
 </div>
 </section><section class="slide level2"><div id="sol-badge-check" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>The door stays locked when the badge is not valid, the PIN is not correct, or it is not a weekday: <span class="math inline">\(\neg B \lor \neg N \lor \neg W\)</span>. <span class="math inline">\(B \land N \land W\)</span> is false exactly when at least one of <span class="math inline">\(B\)</span>, <span class="math inline">\(N\)</span> and <span class="math inline">\(W\)</span> is false.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>The door stays locked when the badge is not valid, the PIN is not correct, or it is not a weekday: <span class="math inline">\(\neg B \lor \neg N \lor \neg W\)</span>. <span class="math inline">\(B \land N \land W\)</span> is false exactly when at least one of <span class="math inline">\(B\)</span>, <span class="math inline">\(N\)</span> and <span class="math inline">\(W\)</span> is false.</p>
 </div>
 </section><section class="slide level2"><div id="thm-double-negation" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Double negation)</strong></span> For a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(P\)</span>,</p>
@@ -860,27 +873,27 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </section><section class="slide level2"><div id="exm-de-morgan-conjunction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Not both coordinates positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> or <span class="math inline">\(y \le 0\)</span>”. The plot that follows shades the points <span class="math inline">\((x, y)\)</span> where both sentences are true: every point except those with both coordinates positive.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># the region x &lt;= 0 or y &lt;= 0, as two rectangles:</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="co"># the left half, and the bottom right quarter</span></span>
-<span id="cb3-3"><a aria-label="3"></a>regions <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="at">xmin =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>),</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="at">xmax =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>),</span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="at">ymin =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="sc">-</span><span class="dv">2</span>),</span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="at">ymax =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>)</span>
-<span id="cb3-8"><a aria-label="8"></a>)</span>
-<span id="cb3-9"><a aria-label="9"></a></span>
-<span id="cb3-10"><a aria-label="10"></a>region_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(regions) <span class="sc">+</span></span>
-<span id="cb3-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
-<span id="cb3-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> xmin, <span class="at">xmax =</span> xmax, <span class="at">ymin =</span> ymin, <span class="at">ymax =</span> ymax),</span>
-<span id="cb3-13"><a aria-label="13"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>    <span class="at">alpha =</span> <span class="fl">0.4</span></span>
-<span id="cb3-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb3-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
-<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"y"</span>)</span>
-<span id="cb3-20"><a aria-label="20"></a></span>
-<span id="cb3-21"><a aria-label="21"></a>region_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># the region x &lt;= 0 or y &lt;= 0, as two rectangles:</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co"># the left half, and the bottom right quarter</span></span>
+<span id="cb4-3"><a aria-label="3"></a>regions <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">xmin =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>),</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">xmax =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>),</span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="at">ymin =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="sc">-</span><span class="dv">2</span>),</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="at">ymax =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>)</span>
+<span id="cb4-8"><a aria-label="8"></a>)</span>
+<span id="cb4-9"><a aria-label="9"></a></span>
+<span id="cb4-10"><a aria-label="10"></a>region_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(regions) <span class="sc">+</span></span>
+<span id="cb4-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
+<span id="cb4-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> xmin, <span class="at">xmax =</span> xmax, <span class="at">ymin =</span> ymin, <span class="at">ymax =</span> ymax),</span>
+<span id="cb4-13"><a aria-label="13"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="at">alpha =</span> <span class="fl">0.4</span></span>
+<span id="cb4-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"y"</span>)</span>
+<span id="cb4-20"><a aria-label="20"></a></span>
+<span id="cb4-21"><a aria-label="21"></a>region_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure><p><a href="equivalence-negation_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="equivalence-negation_files/figure-html/unnamed-chunk-3-1.png" alt="The square from -2 to 2 on both axes, with the axes drawn through the origin. The left half (x at most 0) and the bottom half (y at most 0) are shaded; only the upper right quadrant, where x and y are both positive, is left blank." width="672"></a></p>
@@ -937,11 +950,11 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p><span class="theorem-title"><strong>Example 13 (Neither coordinate positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-disjunction">De Morgan’s law for a disjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> or <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> and <span class="math inline">\(y \le 0\)</span>”.</p>
 </div>
 </section><section class="slide level2"><div id="exr-negate-conditional" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A broken deployment rule)</strong></span> A team’s rule is “if the tests pass, then the build is deployed”. Let <span class="math inline">\(P\)</span> be “the tests pass” and <span class="math inline">\(Q\)</span> be “the build is deployed”. The rule is broken on the days when <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> is true.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (A broken deployment rule)</strong></span> A team’s rule is “if the tests pass, then the build is deployed”. Let <span class="math inline">\(P\)</span> be “the tests pass” and <span class="math inline">\(Q\)</span> be “the build is deployed”. The rule is broken on the days when <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> is true.</p>
 <p>Write <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> without <span class="math inline">\(\Rightarrow\)</span>, and in English.</p>
 </div>
 </section><section class="slide level2"><div id="sol-negate-conditional" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>The rule is broken on a day when the tests pass and the build is not deployed: <span class="math inline">\(P \land \neg Q\)</span>. On a day when the tests fail, the rule is not broken, whether or not the build is deployed.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The rule is broken on a day when the tests pass and the build is not deployed: <span class="math inline">\(P \land \neg Q\)</span>. On a day when the tests fail, the rule is not broken, whether or not the build is deployed.</p>
 <p>“If the tests pass, then the build is not deployed”, <span class="math inline">\(P \Rightarrow \neg Q\)</span>, is not the negation: on a day when the tests fail, it is true, and so is the rule.</p>
 </div>
 </section><section class="slide level2"><div id="thm-negate-conditional" class="theorem">
@@ -975,11 +988,11 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <span class="header-section-number">3</span> Negating quantified propositions</h1>
 
 </section><section class="slide level2"><div id="exr-negate-forall" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Not every test passes)</strong></span> Let <span class="math inline">\(T\)</span> be the set of tests in a test suite, and let <span class="math inline">\(P(t)\)</span> be “test <span class="math inline">\(t\)</span> passes”. The report “every test passes” is <span class="math inline">\(\forall t \in T, P(t)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Not every test passes)</strong></span> Let <span class="math inline">\(T\)</span> be the set of tests in a test suite, and let <span class="math inline">\(P(t)\)</span> be “test <span class="math inline">\(t\)</span> passes”. The report “every test passes” is <span class="math inline">\(\forall t \in T, P(t)\)</span>.</p>
 <p>Write the negation of this report in English and in symbols, without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
 </div>
 </section><section class="slide level2"><div id="sol-negate-forall" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>“Some test fails”: <span class="math inline">\(\exists t \in T, \neg P(t)\)</span>. “Every test passes” is false exactly when at least one test does not pass.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>“Some test fails”: <span class="math inline">\(\exists t \in T, \neg P(t)\)</span>. “Every test passes” is false exactly when at least one test does not pass.</p>
 <p>“Every test fails”, <span class="math inline">\(\forall t \in T, \neg P(t)\)</span>, is not the negation: when some tests pass and some fail, both it and “every test passes” are false.</p>
 </div>
 </section><section class="slide level2"><div id="thm-negate-quantifiers" class="theorem">
@@ -1015,7 +1028,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </section><section class="slide level2"><div id="rem-quantifier-de-morgan" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (De Morgan’s laws for quantifiers). </span><a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a> are often written <span class="math inline">\(\neg \forall x, P(x) \equiv \exists x, \neg P(x)\)</span> and <span class="math inline">\(\neg \exists x, P(x) \equiv \forall x, \neg P(x)\)</span>. These notes say “has the same truth value” instead, because <span class="math inline">\(P(x)\)</span> is a predicate, not a proposition, so <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a>, which compares truth tables, does not apply.</p>
 <p>On a finite set <span class="math inline">\(S = \{a, b\}\)</span>, <span class="math inline">\(\forall x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \land P(b)\)</span>, and <span class="math inline">\(\exists x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \lor P(b)\)</span>, so these two theorems are De Morgan’s laws for a conjunction and a disjunction (<a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, <a href="#/thm-de-morgan-disjunction" class="quarto-xref">Theorem&nbsp;6</a>) applied to <span class="math inline">\(P(a)\)</span> and <span class="math inline">\(P(b)\)</span>.</p>
-<p>Racket shows the same pattern on a list: <code>(not (andmap even? (list 2 4 5)))</code> and <code>(ormap odd? (list 2 4 5))</code> both return <code>#t</code>.</p>
+<p>Racket shows the same pattern on a list: <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>(not (andmap even? (list 2 4 5)))</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>(ormap odd? (list 2 4 5))</code></a> both return <code>#t</code>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-negation-procedure" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (Pushing a negation inward). </span>To negate a proposition built with <span class="math inline">\(\neg\)</span>, <span class="math inline">\(\land\)</span>, <span class="math inline">\(\lor\)</span>, <span class="math inline">\(\Rightarrow\)</span> and quantifiers, move the <span class="math inline">\(\neg\)</span> inward one step at a time:</p>
@@ -1028,23 +1041,23 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p>Stop when every <span class="math inline">\(\neg\)</span> sits in front of a proposition with no connective or quantifier inside it. The result is easier to read and to check than a <span class="math inline">\(\neg\)</span> in front of the whole proposition.</p>
 </div>
 </section><section class="slide level2"><div id="exr-palindrome" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
 <p>Write the negation of <span id="eqn-1b47b1ad" class="equation-anchor-auto"><span class="math display">\[
 \forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}
 \]</span></span> without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Push the negation inward, from the outside in. First, by <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a>, the negation has the truth value of <span id="eqn-b4386a51" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 8</em>. </span>Push the negation inward, from the outside in. First, by <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a>, the negation has the truth value of <span id="eqn-b4386a51" class="equation-anchor-auto"><span class="math display">\[
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 \]</span></span> For each word <span class="math inline">\(s\)</span>, <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a> says that <span class="math inline">\(\neg (\exists t \in W,\ s t \text{ is a palindrome})\)</span> has the truth value of <span class="math inline">\(\forall t \in W,\ s t \text{ is not a palindrome}\)</span>. These have the same truth value for every <span class="math inline">\(s\)</span>, so the <span class="math inline">\(\exists s\)</span> propositions built from them do too (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>), and the negation has the truth value of <span id="eqn-20ad8982" class="equation-anchor-auto"><span class="math display">\[
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
 \]</span></span> In English: some word cannot be made into a palindrome by adding letters at its end.</p>
 </div>
 </section><section class="slide level2"><div id="exr-palindrome-truth" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;7</a>, or its negation?</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;8</a>, or its negation?</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome-truth" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-equivalence-negation-further-reading" class="proof remark">
 <p><span class="proof-title"><em>Remark 7</em> (Further reading). </span></p>
@@ -1959,4 +1972,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
               </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>

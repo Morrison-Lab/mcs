@@ -16,23 +16,41 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-09 15:00:09 (PST)
+Last modified: 2026-12-11 01:28:19 (PST)
 
 > **NOTE:**
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The truth table for the distributive law of “and” over “or” comes from those notes; the exercises are new.
 
+> **NOTE:**
+>
+> **Exercise 1 (Why did the loop stop?)** This loop [looks for](https://en.wikipedia.org/wiki/Linear_search) the value `t` in an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) `a` of length `n`:
+>
+> ``` text
+> i := 0
+> while i < n and a[i] != t
+>     i := i + 1
+> ```
+>
+> When the loop stops, what can you say about `i` and `a[i]`?
+
+> **NOTE:**
+>
+> *Solution 1*. The loop stops when its [guard](../chapters/loop-invariants.llms.md#def-loop-guard) `i < n and a[i] != t` is false. That condition is false when at least one of its two parts is false. So when the loop stops, `i >= n` or `a[i] = t`.
+>
+> The loop does not tell you which one happened. Code after the loop that reads `a[i]` as the value it found is wrong when `t` is not in the array, because then `i = n`, and `a[n]` is past the end of the array. Writing down the opposite of a condition is [negation](../chapters/propositional-logic.llms.md#def-not) (see the [Negation](#sec-negation) section below). Checking that two ways of writing a condition are true for the same values is [logical equivalence](#def-logically-equivalent) (see the [Logical equivalence](#sec-logical-equivalence) section below).
+
 # 1 Logical equivalence
 
 > **NOTE:**
 >
-> **Exercise 1 (A rule with a redundant part)** A server grants access to a user who is an administrator, or who is an administrator and is on the office network. Let $P$ be “the user is an administrator” and $Q$ be “the user is on the office network”.
+> **Exercise 2 (A rule with a redundant part)** A server grants access to a user who is an administrator, or who is an administrator and is on the office network. Let $P$ be “the user is an administrator” and $Q$ be “the user is on the office network”.
 >
 > Make a truth table for $P \lor (P \land Q)$. In which rows does it have the same truth value as $P$?
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > | $P$ | $Q$ | $P \land Q$ | $P \lor (P \land Q)$ |
 > |:---:|:---:|:-----------:|:--------------------:|
@@ -45,7 +63,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Logically equivalent)** Two [propositions](../chapters/propositional-logic.llms.md#def-proposition) $A$ and $B$, each built from some or all of the propositions $P_1, \ldots, P_n$ with [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective), are **logically equivalent** ([Wikipedia contributors 2026b](#ref-wikipedia_logical_equivalence)), written $A \equiv B$, when they have the same truth value in every row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) on $P_1, \ldots, P_n$.
+> **Definition 1 (Logically equivalent)** Two [propositions](../chapters/propositional-logic.llms.md#def-proposition) $A$ and $B$, each built from some or all of the propositions $P_1, \ldots, P_n$ with [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective), are **[logically equivalent](https://en.wikipedia.org/wiki/Logically_equivalent)** ([Wikipedia contributors 2026b](#ref-wikipedia_logical_equivalence)), written $A \equiv B$, when they have the same truth value in every row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) on $P_1, \ldots, P_n$.
 
 > **NOTE:**
 >
@@ -62,7 +80,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (An equivalence)** By [Exercise 1](#exr-absorption), $P \lor (P \land Q)$ is [logically equivalent](#def-logically-equivalent) to $P$: the truth table of $P \lor (P \land Q)$ has the same column as $P$, in a table with columns for both $P$ and $Q$.
+> **Example 2 (An equivalence)** By [Exercise 2](#exr-absorption), $P \lor (P \land Q)$ is [logically equivalent](#def-logically-equivalent) to $P$: the truth table of $P \lor (P \land Q)$ has the same column as $P$, in a table with columns for both $P$ and $Q$.
 
 > **NOTE:**
 >
@@ -72,13 +90,13 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Not both)** A continuous integration server runs two test suites. Let $P$ be “the unit tests pass” and $Q$ be “the integration tests pass”.
+> **Exercise 3 (Not both)** A continuous integration server runs two test suites. Let $P$ be “the unit tests pass” and $Q$ be “the integration tests pass”.
 >
 > Is “it is not the case that both suites pass”, $\neg (P \land Q)$, [logically equivalent](#def-logically-equivalent) to “neither suite passes”, $\neg P \land \neg Q$?
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 3*.
 >
 > | $P$ | $Q$ | $P \land Q$ | $\neg (P \land Q)$ | $\neg P$ | $\neg Q$ | $\neg P \land \neg Q$ |
 > |:---:|:---:|:-----------:|:------------------:|:--------:|:--------:|:---------------------:|
@@ -91,7 +109,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Tautology)** A **tautology** is a [proposition](../chapters/propositional-logic.llms.md#def-proposition) that is true in every row of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table).
+> **Definition 2 (Tautology)** A **[tautology](https://en.wiktionary.org/wiki/tautology)** is a [proposition](../chapters/propositional-logic.llms.md#def-proposition) that is true in every row of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table).
 
 > **NOTE:**
 >
@@ -108,7 +126,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Contradiction)** A **contradiction** is a [proposition](../chapters/propositional-logic.llms.md#def-proposition) that is false in every row of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table).
+> **Definition 3 (Contradiction)** A **[contradiction](https://en.wiktionary.org/wiki/contradiction)** is a [proposition](../chapters/propositional-logic.llms.md#def-proposition) that is false in every row of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table).
 
 > **NOTE:**
 >
@@ -156,11 +174,11 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Does “or” distribute over “and”?)** In arithmetic, multiplication distributes over addition: $a (b + c) = a b + a c$. Use a truth table to decide whether “or” distributes over “and”: is $A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)$?
+> **Exercise 4 (Does “or” distribute over “and”?)** In arithmetic, multiplication distributes over addition: $a (b + c) = a b + a c$. Use a truth table to decide whether “or” distributes over “and”: is $A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)$?
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*.
 >
 > | $A$ | $B$ | $C$ | $B \land C$ | $A \lor (B \land C)$ | $A \lor B$ | $A \lor C$ | $(A \lor B) \land (A \lor C)$ |
 > |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -220,7 +238,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Checking an equivalence in Racket). A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, `for*/and` runs its body for every combination of `p` and `q`, and returns `#f` as soon as the body returns `#f`, and `#t` if it never does:
+> *Remark 3* (Checking an equivalence in Racket). A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, [`for*/and`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29 "for*/and in the Racket documentation") runs its body for every combination of `p` and `q`, and returns `#f` as soon as the body returns `#f`, and `#t` if it never does:
 >
 > ``` racket
 > (for*/and ([p '(#t #f)]
@@ -229,7 +247,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 > ; #t
 > ```
 >
-> The result agrees with [Exercise 1](#exr-absorption). With a new body, the same loop checks whether the two statements of [Exercise 2](#exr-not-and) are equivalent:
+> The result agrees with [Exercise 2](#exr-absorption). With a new body, the same loop checks whether the two statements of [Exercise 3](#exr-not-and) are equivalent:
 >
 > ``` racket
 > (for*/and ([p '(#t #f)]
@@ -238,19 +256,19 @@ Last modified: 2026-12-09 15:00:09 (PST)
 > ; #f
 > ```
 >
-> This result agrees with [Exercise 2](#exr-not-and).
+> This result agrees with [Exercise 3](#exr-not-and).
 
 # 2 Negation
 
 > **NOTE:**
 >
-> **Exercise 4 (When is the door locked?)** A door opens when the badge is valid, the PIN is correct, and it is a weekday. Let $B$ be “the badge is valid”, $N$ be “the PIN is correct” and $W$ be “it is a weekday”, so the door stays locked when $\neg (B \land N \land W)$ is true.
+> **Exercise 5 (When is the door locked?)** A door opens when the badge is valid, the PIN is correct, and it is a weekday. Let $B$ be “the badge is valid”, $N$ be “the PIN is correct” and $W$ be “it is a weekday”, so the door stays locked when $\neg (B \land N \land W)$ is true.
 >
 > Describe when the door stays locked with a sentence that puts “not” only in front of $B$, $N$ or $W$, never in front of a compound proposition.
 
 > **NOTE:**
 >
-> *Solution 4*. The door stays locked when the badge is not valid, the PIN is not correct, or it is not a weekday: $\neg B \lor \neg N \lor \neg W$. $B \land N \land W$ is false exactly when at least one of $B$, $N$ and $W$ is false.
+> *Solution 5*. The door stays locked when the badge is not valid, the PIN is not correct, or it is not a weekday: $\neg B \lor \neg N \lor \neg W$. $B \land N \land W$ is false exactly when at least one of $B$, $N$ and $W$ is false.
 
 > **NOTE:**
 >
@@ -375,13 +393,13 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (A broken deployment rule)** A team’s rule is “if the tests pass, then the build is deployed”. Let $P$ be “the tests pass” and $Q$ be “the build is deployed”. The rule is broken on the days when $\neg (P \Rightarrow Q)$ is true.
+> **Exercise 6 (A broken deployment rule)** A team’s rule is “if the tests pass, then the build is deployed”. Let $P$ be “the tests pass” and $Q$ be “the build is deployed”. The rule is broken on the days when $\neg (P \Rightarrow Q)$ is true.
 >
 > Write $\neg (P \Rightarrow Q)$ without $\Rightarrow$, and in English.
 
 > **NOTE:**
 >
-> *Solution 5*. The rule is broken on a day when the tests pass and the build is not deployed: $P \land \neg Q$. On a day when the tests fail, the rule is not broken, whether or not the build is deployed.
+> *Solution 6*. The rule is broken on a day when the tests pass and the build is not deployed: $P \land \neg Q$. On a day when the tests fail, the rule is not broken, whether or not the build is deployed.
 >
 > “If the tests pass, then the build is not deployed”, $P \Rightarrow \neg Q$, is not the negation: on a day when the tests fail, it is true, and so is the rule.
 
@@ -422,13 +440,13 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (Not every test passes)** Let $T$ be the set of tests in a test suite, and let $P(t)$ be “test $t$ passes”. The report “every test passes” is $\forall t \in T, P(t)$.
+> **Exercise 7 (Not every test passes)** Let $T$ be the set of tests in a test suite, and let $P(t)$ be “test $t$ passes”. The report “every test passes” is $\forall t \in T, P(t)$.
 >
 > Write the negation of this report in English and in symbols, without putting $\neg$ in front of a quantifier.
 
 > **NOTE:**
 >
-> *Solution 6*. “Some test fails”: $\exists t \in T, \neg P(t)$. “Every test passes” is false exactly when at least one test does not pass.
+> *Solution 7*. “Some test fails”: $\exists t \in T, \neg P(t)$. “Every test passes” is false exactly when at least one test does not pass.
 >
 > “Every test fails”, $\forall t \in T, \neg P(t)$, is not the negation: when some tests pass and some fail, both it and “every test passes” are false.
 
@@ -472,7 +490,7 @@ Last modified: 2026-12-09 15:00:09 (PST)
 >
 > On a finite set $S = \{a, b\}$, $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$, and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$, so these two theorems are De Morgan’s laws for a conjunction and a disjunction ([Theorem 5](#thm-de-morgan-logic), [Theorem 6](#thm-de-morgan-disjunction)) applied to $P(a)$ and $P(b)$.
 >
-> Racket shows the same pattern on a list: `(not (andmap even? (list 2 4 5)))` and `(ormap odd? (list 2 4 5))` both return `#t`.
+> Racket shows the same pattern on a list: [`(not (andmap even? (list 2 4 5)))`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") and [`(ormap odd? (list 2 4 5))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29 "ormap in the Racket documentation") both return `#t`.
 
 > **NOTE:**
 >
@@ -487,21 +505,21 @@ Last modified: 2026-12-09 15:00:09 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Completing a palindrome)** Let $W$ be the set of words made of the letters a and b, including the empty word, and write $s t$ for word $s$ followed by word $t$. A palindrome is a word that reads the same forwards and backwards, such as abba.
+> **Exercise 8 (Completing a palindrome)** Let $W$ be the set of words made of the letters a and b, including the empty word, and write $s t$ for word $s$ followed by word $t$. A palindrome is a word that reads the same forwards and backwards, such as abba.
 >
 > Write the negation of $$\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}$$ without putting $\neg$ in front of a quantifier.
 
 > **NOTE:**
 >
-> *Solution 7*. Push the negation inward, from the outside in. First, by [Theorem 8](#thm-negate-quantifiers), the negation has the truth value of $$\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).$$ For each word $s$, [Theorem 9](#thm-negate-existential) says that $\neg (\exists t \in W,\ s t \text{ is a palindrome})$ has the truth value of $\forall t \in W,\ s t \text{ is not a palindrome}$. These have the same truth value for every $s$, so the $\exists s$ propositions built from them do too ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)), and the negation has the truth value of $$\exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.$$ In English: some word cannot be made into a palindrome by adding letters at its end.
+> *Solution 8*. Push the negation inward, from the outside in. First, by [Theorem 8](#thm-negate-quantifiers), the negation has the truth value of $$\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).$$ For each word $s$, [Theorem 9](#thm-negate-existential) says that $\neg (\exists t \in W,\ s t \text{ is a palindrome})$ has the truth value of $\forall t \in W,\ s t \text{ is not a palindrome}$. These have the same truth value for every $s$, so the $\exists s$ propositions built from them do too ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)), and the negation has the truth value of $$\exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.$$ In English: some word cannot be made into a palindrome by adding letters at its end.
 
 > **NOTE:**
 >
-> **Exercise 8 (Which one is true?)** Which is true: $\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}$, from [Exercise 7](#exr-palindrome), or its negation?
+> **Exercise 9 (Which one is true?)** Which is true: $\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}$, from [Exercise 8](#exr-palindrome), or its negation?
 
 > **NOTE:**
 >
-> *Solution 8*. The original is true, so its negation is false. For any word $s$, let $t$ be $s$ written backwards; then $s t$ reads the same backwards. For example, for $s = \text{aab}$, $t = \text{baa}$ and $s t = \text{aabbaa}$.
+> *Solution 9*. The original is true, so its negation is false. For any word $s$, let $t$ be $s$ written backwards; then $s t$ reads the same backwards. For example, for $s = \text{aab}$, $t = \text{baa}$ and $s t = \text{aabbaa}$.
 
 > **NOTE:**
 >

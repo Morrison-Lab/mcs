@@ -85,8 +85,8 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/loop-invariants.html" rel="next">
-<link href="../chapters/functions.html" rel="prev">
+<link href="../chapters/recursion.html" rel="next">
+<link href="../chapters/expressions-algorithms.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -102,11 +102,14 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quarto-diagram/mermaid.min.js"></script>
+<link href="../site_libs/quarto-contrib/quarto-diagram/mermaid.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/xref-previews-1.0.0/xref-previews.js"></script>
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -198,7 +201,51 @@ div.csl-indent {
 <script src="../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="../site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
 <script src="../site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<style>
+<script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -223,26 +270,6 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -252,50 +279,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -307,16 +290,6 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -326,6 +299,36 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -601,10 +604,10 @@ window.Quarto = {
     </ul>
 </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets-and-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sets and Functions</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sets</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
 <li>
     <a class="dropdown-item" href="../chapters/sets.html">
  <span class="dropdown-text">Sets</span></a>
@@ -613,9 +616,20 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/set-proofs.html">
  <span class="dropdown-text">Proofs with Sets</span></a>
   </li>  
-        <li>
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Functions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">
+<li>
     <a class="dropdown-item" href="../chapters/functions.html">
  <span class="dropdown-text">Functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/expressions-algorithms.html">
+ <span class="dropdown-text">Expressions and Algorithms</span></a>
   </li>  
     </ul>
 </li>
@@ -629,12 +643,19 @@ window.Quarto = {
  <span class="dropdown-text">Induction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../chapters/loop-invariants.html">
- <span class="dropdown-text">Loop Invariants</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../chapters/recursion.html">
  <span class="dropdown-text">Recursion</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algorithm-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Algorithm Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algorithm-analysis">
+<li>
+    <a class="dropdown-item" href="../chapters/loop-invariants.html">
+ <span class="dropdown-text">Loop Invariants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/recurrences-growth.html">
@@ -783,7 +804,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Sets and Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
@@ -798,20 +819,34 @@ window.Quarto = {
  <span class="menu-text">Proofs with Sets</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/expressions-algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Expressions and Algorithms</span></a>
   </div>
 </li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/induction.html" class="sidebar-item-text sidebar-link active">
@@ -820,14 +855,22 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Loop Invariants</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../chapters/recursion.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recursion</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Algorithm Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loop Invariants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -870,7 +913,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
+        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="expressions-algorithms.html">Expressions and Algorithms</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -908,7 +951,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-09 15:00:09 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 01:28:19 (PST)</p>
     </div>
   </div>
   
@@ -917,7 +960,22 @@ window.Quarto = {
   
 
 
-</header><div class="callout callout-style-simple callout-note callout-titled">
+</header><div class="topic-neighborhood">
+<p>What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the <a href="https://morrison-lab.github.io/csci201/chapters/topic-map.html">full topic map</a>.</p>
+<pre class="mermaid mermaid-js">%% generated by tools/course_connections.py from data/course-connections.yml; do not edit
+flowchart TB
+  t_proof_contradiction["proofs by contradiction"]
+  t_induction["induction"]
+  t_strong_induction["strong induction"]
+  t_proof_contradiction --&gt; t_induction
+  t_induction --&gt; t_strong_induction
+  style t_proof_contradiction fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  style t_induction fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  style t_strong_induction fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  click t_proof_contradiction "https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html" "Open the notes" _blank
+</pre>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -936,7 +994,43 @@ window.Quarto = {
 <li>the chocolate bar example of strong induction, with its proof;</li>
 <li>the false claim that all horses are the same color, and where an induction proof of it fails.</li>
 </ul>
-<p>The exercises, the other examples and the text of the false proof are new.</p>
+<p>These are new:</p>
+<ul>
+<li>the exercises and the other examples;</li>
+<li>the fundamental theorem of arithmetic and its proof;</li>
+<li>the text of the false proof.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-flag-combinations" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Testing every combination of flags)</strong></span> A <a href="https://en.wikipedia.org/wiki/Command-line_interface">command-line</a> program has <span class="math inline">\(n\)</span> on-or-off <a href="https://en.wikipedia.org/wiki/Command-line_argument_parsing">options</a>. To test it on every combination of settings, you need one test for each way of turning each option on or off. How many tests do you need when <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(n = 2\)</span> and <span class="math inline">\(n = 3\)</span>?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-flag-combinations" class="quarto-xref">Solution&nbsp;1</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-flag-combinations" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>You need 2, 4 and 8 tests. With one option, it is on or off. Each combination of <span class="math inline">\(n + 1\)</span> options is a combination of the first <span class="math inline">\(n\)</span> options, together with the last option on or off. So adding an option doubles the count: <span class="math inline">\(2 \cdot 2 = 4\)</span>, then <span class="math inline">\(2 \cdot 4 = 8\)</span>.</p>
+<p>The same doubling step goes from any <span class="math inline">\(n\)</span> to <span class="math inline">\(n + 1\)</span>. That suggests that <span class="math inline">\(n\)</span> options have <span class="math inline">\(2^n\)</span> combinations for every positive integer <span class="math inline">\(n\)</span>. Checking more values of <span class="math inline">\(n\)</span> cannot show that for every <span class="math inline">\(n\)</span>. A program with 64 options has <span class="math inline">\(2^{64}\)</span> combinations, more than anyone could list. A <a href="#def-proof-by-induction">proof by induction</a> turns the doubling step, together with the case <span class="math inline">\(n = 1\)</span>, into a proof for every <span class="math inline">\(n\)</span> (see the <a href="#sec-induction">Proof by induction</a> section below).</p>
+</div>
 </div>
 </div>
 </div>
@@ -949,7 +1043,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exr-unit-fractions" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Adding unit fractions of neighbors)</strong></span> Consider the claim that for every <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Adding unit fractions of neighbors)</strong></span> Consider the claim that for every <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
 <p><span id="eqn-44b82a2b" class="equation-anchor-auto"><span class="math display">\[
 \frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{n(n + 1)} = \frac{n}{n + 1}.
 \]</span></span></p>
@@ -959,19 +1053,19 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-unit-fractions" class="quarto-xref">Solution&nbsp;1</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-unit-fractions" class="quarto-xref">Solution&nbsp;2</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-unit-fractions" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>For <span class="math inline">\(n = 1\)</span>, the left side is <span class="math inline">\(\frac{1}{2}\)</span> and the right side is <span class="math inline">\(\frac{1}{2}\)</span>. For <span class="math inline">\(n = 2\)</span>, the left side is <span class="math inline">\(\frac{1}{2} + \frac{1}{6} = \frac{2}{3}\)</span> and the right side is <span class="math inline">\(\frac{2}{3}\)</span>. For <span class="math inline">\(n = 3\)</span>, the left side is <span class="math inline">\(\frac{2}{3} + \frac{1}{12} = \frac{3}{4}\)</span> and the right side is <span class="math inline">\(\frac{3}{4}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>For <span class="math inline">\(n = 1\)</span>, the left side is <span class="math inline">\(\frac{1}{2}\)</span> and the right side is <span class="math inline">\(\frac{1}{2}\)</span>. For <span class="math inline">\(n = 2\)</span>, the left side is <span class="math inline">\(\frac{1}{2} + \frac{1}{6} = \frac{2}{3}\)</span> and the right side is <span class="math inline">\(\frac{2}{3}\)</span>. For <span class="math inline">\(n = 3\)</span>, the left side is <span class="math inline">\(\frac{2}{3} + \frac{1}{12} = \frac{3}{4}\)</span> and the right side is <span class="math inline">\(\frac{3}{4}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -983,25 +1077,25 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exr-unit-fractions-step" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (From one positive integer to the next)</strong></span> Continuing from <a href="#exr-unit-fractions" class="quarto-xref">Exercise&nbsp;1</a>, suppose the claim holds for some <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(k\)</span>. Add the next term, <span class="math inline">\(\frac{1}{(k + 1)(k + 2)}\)</span>, to both sides, and show that the claim then holds for <span class="math inline">\(k + 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (From one positive integer to the next)</strong></span> Continuing from <a href="#exr-unit-fractions" class="quarto-xref">Exercise&nbsp;2</a>, suppose the claim holds for some <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(k\)</span>. Add the next term, <span class="math inline">\(\frac{1}{(k + 1)(k + 2)}\)</span>, to both sides, and show that the claim then holds for <span class="math inline">\(k + 1\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-unit-fractions-step" class="quarto-xref">Solution&nbsp;2</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-unit-fractions-step" class="quarto-xref">Solution&nbsp;3</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-unit-fractions-step" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Suppose <span class="math inline">\(\frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} = \frac{k}{k + 1}\)</span>. Then</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Suppose <span class="math inline">\(\frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} = \frac{k}{k + 1}\)</span>. Then</p>
 <p><span id="eqn-1dab667f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 &amp; \frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} + \frac{1}{(k + 1)(k + 2)}
@@ -1017,7 +1111,7 @@ window.Quarto = {
 \end{aligned}
 \]</span></span></p>
 <p>which is the claim for <span class="math inline">\(k + 1\)</span>.</p>
-<p><a href="#sol-unit-fractions" class="quarto-xref">Solution&nbsp;1</a> shows the claim for <span class="math inline">\(n = 1\)</span>, and this step carries it from each positive integer to the next, so it holds for <span class="math inline">\(n = 2, 3, 4, \ldots\)</span> in turn.</p>
+<p><a href="#sol-unit-fractions" class="quarto-xref">Solution&nbsp;2</a> shows the claim for <span class="math inline">\(n = 1\)</span>, and this step carries it from each positive integer to the next, so it holds for <span class="math inline">\(n = 2, 3, 4, \ldots\)</span> in turn.</p>
 </div>
 </div>
 </div>
@@ -1029,7 +1123,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-proof-by-induction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Proof by induction)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>, and let <span class="math inline">\(P(n)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the integers <span class="math inline">\(n \ge n_0\)</span>. A <strong>proof by induction</strong> <span class="citation" data-cites="wikipedia_mathematical_induction">(<a href="#ref-wikipedia_mathematical_induction" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span> on <span class="math inline">\(n\)</span> shows that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> by showing two things:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Proof by induction)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>, and let <span class="math inline">\(P(n)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the integers <span class="math inline">\(n \ge n_0\)</span>. A <strong><a href="https://en.wikipedia.org/wiki/Proof_by_induction">proof by induction</a></strong> <span class="citation" data-cites="wikipedia_mathematical_induction">(<a href="#ref-wikipedia_mathematical_induction" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span> on <span class="math inline">\(n\)</span> shows that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> by showing two things:</p>
 <ol type="1">
 <li>
 <strong>Base case:</strong> <span class="math inline">\(P(n_0)\)</span> holds.</li>
@@ -1141,7 +1235,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="rem-step-forms" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Stepping from <span class="math inline">\(k\)</span> to <span class="math inline">\(k + 1\)</span>). </span><a href="#def-proof-by-induction" class="quarto-xref">Definition&nbsp;1</a> states the inductive step as “if <span class="math inline">\(P(n - 1)\)</span>, then <span class="math inline">\(P(n)\)</span>, for every <span class="math inline">\(n &gt; n_0\)</span>”. Many sources, and <a href="#sol-unit-fractions-step" class="quarto-xref">Solution&nbsp;2</a>, state it as “if <span class="math inline">\(P(k)\)</span>, then <span class="math inline">\(P(k + 1)\)</span>, for every <span class="math inline">\(k \ge n_0\)</span>”. The two say the same thing, with <span class="math inline">\(k = n - 1\)</span>, and the rest of this chapter uses the second form.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Stepping from <span class="math inline">\(k\)</span> to <span class="math inline">\(k + 1\)</span>). </span><a href="#def-proof-by-induction" class="quarto-xref">Definition&nbsp;1</a> states the inductive step as “if <span class="math inline">\(P(n - 1)\)</span>, then <span class="math inline">\(P(n)\)</span>, for every <span class="math inline">\(n &gt; n_0\)</span>”. Many sources, and <a href="#sol-unit-fractions-step" class="quarto-xref">Solution&nbsp;3</a>, state it as “if <span class="math inline">\(P(k)\)</span>, then <span class="math inline">\(P(k + 1)\)</span>, for every <span class="math inline">\(k \ge n_0\)</span>”. The two say the same thing, with <span class="math inline">\(k = n - 1\)</span>, and the rest of this chapter uses the second form.</p>
 <p>Writing the goal <span class="math inline">\(P(k + 1)\)</span> correctly is a common place to go wrong: replace <em>every</em> <span class="math inline">\(n\)</span> in <span class="math inline">\(P(n)\)</span> with <span class="math inline">\(k + 1\)</span>, including in the last term of a sum and on the other side of the equation.</p>
 </div>
 </div>
@@ -1232,25 +1326,25 @@ So <span class="math inline">\(P(n)\)</span> holds for every integer <span class
 </div>
 <div class="callout-body-container">
 <div id="exr-squares-powers" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (When does <span class="math inline">\(2^n\)</span> catch up with <span class="math inline">\(n^2\)</span>?)</strong></span> Compare <span class="math inline">\(n^2\)</span> with <span class="math inline">\(2^n\)</span> for <span class="math inline">\(n = 1, 2, \ldots, 6\)</span>. Find the smallest natural number <span class="math inline">\(n_0\)</span> such that <span class="math inline">\(n^2 \le 2^n\)</span> holds for <span class="math inline">\(n_0\)</span> and for every <span class="math inline">\(n\)</span> you checked after it.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (When does <span class="math inline">\(2^n\)</span> catch up with <span class="math inline">\(n^2\)</span>?)</strong></span> Compare <span class="math inline">\(n^2\)</span> with <span class="math inline">\(2^n\)</span> for <span class="math inline">\(n = 1, 2, \ldots, 6\)</span>. Find the smallest natural number <span class="math inline">\(n_0\)</span> such that <span class="math inline">\(n^2 \le 2^n\)</span> holds for <span class="math inline">\(n_0\)</span> and for every <span class="math inline">\(n\)</span> you checked after it.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-squares-powers" class="quarto-xref">Solution&nbsp;3</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-squares-powers" class="quarto-xref">Solution&nbsp;4</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-squares-powers" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(n\)</span></th>
@@ -1295,7 +1389,7 @@ So <span class="math inline">\(P(n)\)</span> holds for every integer <span class
 <div class="callout-body-container">
 <div id="exm-squares-powers" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (An induction that starts at 4)</strong></span> Claim: <span class="math inline">\(n^2 \le 2^n\)</span> for every integer (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>) <span class="math inline">\(n \ge 4\)</span>.</p>
-<p>Let <span class="math inline">\(P(n)\)</span> be the inequality <span class="math inline">\(n^2 \le 2^n\)</span> (<a href="../chapters/direct-proof.html#def-inequality">Definition: Inequality</a>), and follow <a href="#rem-induction-template" class="quarto-xref">Remark&nbsp;3</a> with <span class="math inline">\(n_0 = 4\)</span>. <a href="#sol-squares-powers" class="quarto-xref">Solution&nbsp;3</a> shows that <span class="math inline">\(n_0 = 1\)</span> would not work, since <span class="math inline">\(P(3)\)</span> is false.</p>
+<p>Let <span class="math inline">\(P(n)\)</span> be the inequality <span class="math inline">\(n^2 \le 2^n\)</span> (<a href="../chapters/direct-proof.html#def-inequality">Definition: Inequality</a>), and follow <a href="#rem-induction-template" class="quarto-xref">Remark&nbsp;3</a> with <span class="math inline">\(n_0 = 4\)</span>. <a href="#sol-squares-powers" class="quarto-xref">Solution&nbsp;4</a> shows that <span class="math inline">\(n_0 = 1\)</span> would not work, since <span class="math inline">\(P(3)\)</span> is false.</p>
 <p><strong>Base case.</strong> <span class="math inline">\(4^2 = 16 \le 16 = 2^4\)</span>.</p>
 <p><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge 4\)</span>, and suppose <span class="math inline">\(k^2 \le 2^k\)</span>. The goal is <span class="math inline">\((k + 1)^2 \le 2^{k + 1}\)</span>. Since <span class="math inline">\(k \ge 4\)</span>, we have <span class="math inline">\(k^2 \ge 4k = 2k + 2k \ge 2k + 8 &gt; 2k + 1\)</span>. So</p>
 <p><span id="eqn-186f3bac" class="equation-anchor-auto"><span class="math display">\[
@@ -1324,25 +1418,25 @@ So <span class="math inline">\(P(n)\)</span> holds for every integer <span class
 </div>
 <div class="callout-body-container">
 <div id="exr-chocolate-small" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Breaking a chocolate bar)</strong></span> A chocolate bar is a row of <span class="math inline">\(n\)</span> squares. One break splits one piece into two pieces along a line between squares. How many breaks does it take to split a bar of 1, 2, 3 or 4 squares into single squares? Does the answer depend on where you break first?</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Breaking a chocolate bar)</strong></span> A chocolate bar is a row of <span class="math inline">\(n\)</span> squares. One break splits one piece into two pieces along a line between squares. How many breaks does it take to split a bar of 1, 2, 3 or 4 squares into single squares? Does the answer depend on where you break first?</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-chocolate-small" class="quarto-xref">Solution&nbsp;4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-chocolate-small" class="quarto-xref">Solution&nbsp;5</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-chocolate-small" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>A bar of 1 square takes 0 breaks, 2 squares take 1, 3 squares take 2, and 4 squares take 3. For 4 squares, breaking first in the middle gives two pieces of 2 squares, which take 1 break each, for <span class="math inline">\(1 + 1 + 1 = 3\)</span> breaks; breaking first at one end gives pieces of 1 and 3 squares, which take 0 and 2 breaks, for <span class="math inline">\(1 + 0 + 2 = 3\)</span> breaks. For these bars, the answer does not depend on where you break first.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>A bar of 1 square takes 0 breaks, 2 squares take 1, 3 squares take 2, and 4 squares take 3. For 4 squares, breaking first in the middle gives two pieces of 2 squares, which take 1 break each, for <span class="math inline">\(1 + 1 + 1 = 3\)</span> breaks; breaking first at one end gives pieces of 1 and 3 squares, which take 0 and 2 breaks, for <span class="math inline">\(1 + 0 + 2 = 3\)</span> breaks. For these bars, the answer does not depend on where you break first.</p>
 </div>
 </div>
 </div>
@@ -1354,7 +1448,7 @@ So <span class="math inline">\(P(n)\)</span> holds for every integer <span class
 </div>
 <div class="callout-body-container">
 <div id="def-strong-induction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Proof by strong induction)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>, and let <span class="math inline">\(P(n)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(n \ge n_0\)</span>. A <strong>proof by strong induction</strong> <span class="citation" data-cites="wikipedia_mathematical_induction">(<a href="#ref-wikipedia_mathematical_induction" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span> on <span class="math inline">\(n\)</span> shows that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> by showing one thing: for every integer <span class="math inline">\(n \ge n_0\)</span>, if <span class="math inline">\(P(k)\)</span> holds for every integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n_0 \le k &lt; n\)</span>, then <span class="math inline">\(P(n)\)</span> holds.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Proof by strong induction)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>, and let <span class="math inline">\(P(n)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(n \ge n_0\)</span>. A <strong><a href="https://en.wiktionary.org/wiki/proof">proof</a> by <a href="https://en.wikipedia.org/wiki/Strong_induction">strong induction</a></strong> <span class="citation" data-cites="wikipedia_mathematical_induction">(<a href="#ref-wikipedia_mathematical_induction" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span> on <span class="math inline">\(n\)</span> shows that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> by showing one thing: for every integer <span class="math inline">\(n \ge n_0\)</span>, if <span class="math inline">\(P(k)\)</span> holds for every integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n_0 \le k &lt; n\)</span>, then <span class="math inline">\(P(n)\)</span> holds.</p>
 <p>The assumption that <span class="math inline">\(P(k)\)</span> holds for every integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n_0 \le k &lt; n\)</span> is the <strong>strong induction hypothesis</strong>.</p>
 <p>For <span class="math inline">\(n = n_0\)</span> no integer <span class="math inline">\(k\)</span> satisfies <span class="math inline">\(n_0 \le k &lt; n\)</span>, so the strong induction hypothesis is <a href="../chapters/predicates-quantifiers.html#def-vacuous-truth">vacuously true</a>, and the proof for <span class="math inline">\(n = n_0\)</span> is a <a href="#def-proof-by-induction">base case</a>. When the proof for <span class="math inline">\(n\)</span> needs particular earlier cases that do not exist for the first few <span class="math inline">\(n\)</span>, those few cases are shown separately as further <a href="#def-proof-by-induction">base cases</a>.</p>
 </div>
@@ -1377,7 +1471,7 @@ m = n - 1.
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1386,7 +1480,7 @@ m = n - 1.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We use strong induction (<a href="#def-strong-induction" class="quarto-xref">Definition&nbsp;2</a>). Let <span class="math inline">\(P(n)\)</span> be the claim for a bar of <span class="math inline">\(n\)</span> squares, let <span class="math inline">\(n\)</span> be a positive integer, and suppose <span class="math inline">\(P(k)\)</span> holds for every positive integer <span class="math inline">\(k &lt; n\)</span>.</p>
@@ -1416,6 +1510,139 @@ m = n - 1.
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-factor-360" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Splitting 360 two ways)</strong></span> Start once from <span class="math inline">\(360 = 8 \cdot 45\)</span> and once from <span class="math inline">\(360 = 12 \cdot 30\)</span>. Each time, split every factor that is not <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> into a product of two smaller factors above <span class="math inline">\(1\)</span>, and repeat until every factor is prime. Compare the lists of primes that the two starts give.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-factor-360" class="quarto-xref">Solution&nbsp;6</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-factor-360" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>From <span class="math inline">\(360 = 8 \cdot 45\)</span>: <span class="math inline">\(8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2\)</span> and <span class="math inline">\(45 = 5 \cdot 9 = 5 \cdot 3 \cdot 3\)</span>, so</p>
+<p><span id="eq-factor-360-first"><span class="math display">\[
+360 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 3 \cdot 3.
+\tag{2}\]</span></span></p>
+<p>From <span class="math inline">\(360 = 12 \cdot 30\)</span>: <span class="math inline">\(12 = 2 \cdot 6 = 2 \cdot 2 \cdot 3\)</span> and <span class="math inline">\(30 = 2 \cdot 15 = 2 \cdot 3 \cdot 5\)</span>, so</p>
+<p><span id="eq-factor-360-second"><span class="math display">\[
+360 = 2 \cdot 2 \cdot 3 \cdot 2 \cdot 3 \cdot 5.
+\tag{3}\]</span></span></p>
+<p>Sorted from smallest to largest, both lists are <span class="math inline">\(2, 2, 2, 3, 3, 5\)</span>: three <span class="math inline">\(2\)</span>s, two <span class="math inline">\(3\)</span>s and one <span class="math inline">\(5\)</span>. Each split gives factors smaller than the number split, so the splitting has to stop. Different starts gave the same primes, the same number of times each.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-prime-factorization" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Prime factorization)</strong></span> Let <span class="math inline">\(n \ge 2\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>. A <strong><a href="https://en.wiktionary.org/wiki/prime_factorization">prime factorization</a></strong> of <span class="math inline">\(n\)</span> is a list <span class="math inline">\(p_1, p_2, \ldots, p_k\)</span> of one or more <a href="../chapters/contrapositive-contradiction.html#def-prime">primes</a>, sorted so that <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span>, whose product is <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-prime-factorization"><span class="math display">\[
+n = p_1 p_2 \cdots p_k.
+\tag{4}\]</span></span></p>
+<p>A prime <span class="math inline">\(n\)</span> has the prime factorization <span class="math inline">\(n\)</span>, a list of one prime. In <a href="#sol-factor-360" class="quarto-xref">Solution&nbsp;6</a>, both starts give the prime factorization <span class="math inline">\(2, 2, 2, 3, 3, 5\)</span> of <span class="math inline">\(360\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-lem no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="thm-fundamental-arithmetic" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)</strong></span> Every <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span> has a <a href="#def-prime-factorization">prime factorization</a>, and only one <span class="citation" data-cites="wikipedia_fundamental_theorem_of_arithmetic">(<a href="#ref-wikipedia_fundamental_theorem_of_arithmetic" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>: there are <a href="../chapters/contrapositive-contradiction.html#def-prime">primes</a> <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span> with</p>
+<p><span id="eq-fundamental-arithmetic"><span class="math display">\[
+n = p_1 p_2 \cdots p_k,
+\tag{5}\]</span></span></p>
+<p>and if also <span class="math inline">\(n = q_1 q_2 \cdots q_l\)</span> for primes <span class="math inline">\(q_1 \le q_2 \le \cdots \le q_l\)</span>, then <span class="math inline">\(l = k\)</span> and <span class="math inline">\(q_i = p_i\)</span> for every <span class="math inline">\(i\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Existence.</em> We use <a href="#def-strong-induction">strong induction</a> on <span class="math inline">\(n\)</span>, starting at <span class="math inline">\(n_0 = 2\)</span>. Let <span class="math inline">\(P(n)\)</span> be the claim that <span class="math inline">\(n\)</span> has a prime factorization, let <span class="math inline">\(n \ge 2\)</span> be an integer, and suppose <span class="math inline">\(P(k)\)</span> holds for every integer <span class="math inline">\(k \in {\mathopen{}\left\{2, \ldots, n - 1\right\}\mathclose{}}\)</span>.</p>
+<p>If <span class="math inline">\(n\)</span> is prime, the list <span class="math inline">\(n\)</span> of one prime is a prime factorization of <span class="math inline">\(n\)</span>.</p>
+<p>If <span class="math inline">\(n\)</span> is not prime, then by <a href="../chapters/contrapositive-contradiction.html#def-prime">Definition: Prime number</a> some positive integer <span class="math inline">\(a\)</span> other than <span class="math inline">\(1\)</span> and <span class="math inline">\(n\)</span> divides <span class="math inline">\(n\)</span>: <span class="math inline">\(n = a b\)</span> for some integer <span class="math inline">\(b\)</span>. Since <span class="math inline">\(n &gt; 0\)</span> and <span class="math inline">\(a &gt; 0\)</span>, <span class="math inline">\(b &gt; 0\)</span>, so <span class="math inline">\(b \ge 1\)</span> and <span class="math inline">\(n = a b \ge a\)</span>. Since <span class="math inline">\(a \ne 1\)</span>, <span class="math inline">\(a \ge 2\)</span>. Since <span class="math inline">\(a \ne n\)</span>, <span class="math inline">\(a &lt; n\)</span>. Then <span class="math inline">\(b = n / a &gt; 1\)</span>, because <span class="math inline">\(a &lt; n\)</span>, and <span class="math inline">\(b = n / a \le n / 2 &lt; n\)</span>, because <span class="math inline">\(a \ge 2\)</span>. So <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are each in <span class="math inline">\({\mathopen{}\left\{2, \ldots, n - 1\right\}\mathclose{}}\)</span>. By the strong induction hypothesis, <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> each have a prime factorization. Put the two lists together and sort them. The result is a list of primes whose product is <span class="math inline">\(a b = n\)</span>, a prime factorization of <span class="math inline">\(n\)</span>.</p>
+<p><em>Uniqueness.</em> Call two prime factorizations different when they are not the same sorted list. Suppose, for contradiction, that some integer <span class="math inline">\(n \ge 2\)</span> has two different prime factorizations. By <a href="../chapters/contrapositive-contradiction.html#rem-well-ordering">Remark: Smallest elements</a> there is a smallest such <span class="math inline">\(n\)</span>. Let <span class="math inline">\(p_1, \ldots, p_k\)</span> and <span class="math inline">\(q_1, \ldots, q_l\)</span> be two different prime factorizations of that smallest <span class="math inline">\(n\)</span>.</p>
+<p>First, no prime is on both lists. Suppose a prime <span class="math inline">\(p\)</span> were on both. Removing one copy of <span class="math inline">\(p\)</span> from each list would leave two different lists, each with product <span class="math inline">\(n / p\)</span>. A list of one or more primes has product at least <span class="math inline">\(2\)</span>. So if either remaining list were empty, then <span class="math inline">\(n / p = 1\)</span>, the other remaining list would be empty too, and the original lists would both be the single prime <span class="math inline">\(p\)</span>. So <span class="math inline">\(n / p \ge 2\)</span>, and <span class="math inline">\(n / p\)</span> would be an integer smaller than <span class="math inline">\(n\)</span> with two different prime factorizations.</p>
+<p>Second, <span class="math inline">\(k \ge 2\)</span> and <span class="math inline">\(l \ge 2\)</span>. Suppose <span class="math inline">\(k = 1\)</span>. Then <span class="math inline">\(n = p_1\)</span> is prime. The prime <span class="math inline">\(q_1\)</span> is a positive divisor of <span class="math inline">\(n\)</span> other than <span class="math inline">\(1\)</span>, so <span class="math inline">\(q_1 = n\)</span> by <a href="../chapters/contrapositive-contradiction.html#def-prime">Definition: Prime number</a>. Then <span class="math inline">\(q_1 = p_1\)</span> is a prime on both lists. The same argument with the lists swapped gives <span class="math inline">\(l \ge 2\)</span>.</p>
+<p>So <span class="math inline">\(p_1 \ne q_1\)</span>. If <span class="math inline">\(p_1 &gt; q_1\)</span>, swap the names of the two lists, so that <span class="math inline">\(p_1 &lt; q_1\)</span>. Let <span class="math inline">\(Q = q_2 \cdots q_l\)</span>. It is a product of <span class="math inline">\(l - 1 \ge 1\)</span> primes, so <span class="math inline">\(Q \ge 2\)</span>. Let</p>
+<p><span id="eq-fundamental-arithmetic-m"><span class="math display">\[
+m = n - p_1 Q.
+\tag{6}\]</span></span></p>
+<p>Then</p>
+<p><span id="eq-fundamental-arithmetic-m-q"><span class="math display">\[
+\begin{aligned}
+m
+&amp;= q_1 Q - p_1 Q
+&amp;&amp; \text{(} n = q_1 Q \text{)}
+\\&amp;= (q_1 - p_1) Q.
+&amp;&amp; \text{(distributive law)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>Since <span class="math inline">\(q_1 - p_1 \ge 1\)</span> and <span class="math inline">\(Q \ge 2\)</span>, <span class="math inline">\(m \ge 2\)</span>. Since <span class="math inline">\(p_1 Q &gt; 0\)</span>, <span class="math inline">\(m &lt; n\)</span>. Also</p>
+<p><span id="eq-fundamental-arithmetic-m-p"><span class="math display">\[
+\begin{aligned}
+m
+&amp;= p_1 p_2 \cdots p_k - p_1 Q
+&amp;&amp; \text{(} n = p_1 p_2 \cdots p_k \text{)}
+\\&amp;= p_1 r,
+&amp;&amp; \text{(distributive law)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>where <span class="math inline">\(r = p_2 \cdots p_k - Q\)</span>. The number <span class="math inline">\(r\)</span> is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used without proof</a>), and <span class="math inline">\(r = m / p_1 &gt; 0\)</span>.</p>
+<p>Now we build two prime factorizations of <span class="math inline">\(m\)</span>. Each is sorted after its parts are put together. The first is <span class="math inline">\(p_1\)</span> together with a prime factorization of <span class="math inline">\(r\)</span> when <span class="math inline">\(r \ge 2\)</span>, which exists by the existence part, or <span class="math inline">\(p_1\)</span> alone when <span class="math inline">\(r = 1\)</span>. It has <span class="math inline">\(p_1\)</span> on it. The second is <span class="math inline">\(q_2, \ldots, q_l\)</span> together with a prime factorization of <span class="math inline">\(q_1 - p_1\)</span> when <span class="math inline">\(q_1 - p_1 \ge 2\)</span>, or <span class="math inline">\(q_2, \ldots, q_l\)</span> alone when <span class="math inline">\(q_1 - p_1 = 1\)</span>. None of <span class="math inline">\(q_2, \ldots, q_l\)</span> is <span class="math inline">\(p_1\)</span>, since no prime is on both of the original lists. Suppose <span class="math inline">\(p_1\)</span> were on the prime factorization of <span class="math inline">\(q_1 - p_1\)</span>. Then <span class="math inline">\(q_1 - p_1 = p_1 t\)</span> for some integer <span class="math inline">\(t\)</span>, so <span class="math inline">\(q_1 = p_1 (t + 1)\)</span>, and <span class="math inline">\(p_1 \mid q_1\)</span>. Since <span class="math inline">\(q_1\)</span> is prime and <span class="math inline">\(p_1 \ge 2\)</span>, that would make <span class="math inline">\(p_1 = q_1\)</span>, which is false. So <span class="math inline">\(p_1\)</span> is not on the second prime factorization of <span class="math inline">\(m\)</span>, and the two prime factorizations of <span class="math inline">\(m\)</span> are different.</p>
+<p>So <span class="math inline">\(m\)</span> is an integer in <span class="math inline">\({\mathopen{}\left\{2, \ldots, n - 1\right\}\mathclose{}}\)</span> with two different prime factorizations. That contradicts the choice of <span class="math inline">\(n\)</span> as the smallest such integer. So every integer <span class="math inline">\(n \ge 2\)</span> has only one prime factorization.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-fundamental-arithmetic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Using uniqueness of prime factorizations)</strong></span> Since <span class="math inline">\(84 = 4 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7\)</span>, the prime factorization of <span class="math inline">\(84\)</span> is <span class="math inline">\(2, 2, 3, 7\)</span>. By <a href="#thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;2</a>, that is its only prime factorization. So every way of writing <span class="math inline">\(84\)</span> as a product of primes uses two <span class="math inline">\(2\)</span>s, one <span class="math inline">\(3\)</span> and one <span class="math inline">\(7\)</span>. For example, <span class="math inline">\(84 = 12 \cdot 7 = 2 \cdot 6 \cdot 7 = 2 \cdot 2 \cdot 3 \cdot 7\)</span> ends at the same list, and no product of primes that includes <span class="math inline">\(5\)</span> equals <span class="math inline">\(84\)</span>.</p>
+<!-- no-figure: a few products of small numbers -->
+</div>
+</div>
+</div>
+</div>
 <div class="callout callout-style-simple callout-def no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1423,7 +1650,7 @@ m = n - 1.
 </div>
 <div class="callout-body-container">
 <div id="def-sequence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Sequence)</strong></span> A <strong>sequence</strong> in a set <span class="math inline">\(S\)</span> <span class="citation" data-cites="wikipedia_sequence">(<a href="#ref-wikipedia_sequence" role="doc-biblioref">Wikipedia contributors 2026d</a>)</span> is a <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S\)</span> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to <span class="math inline">\(S\)</span>. Its value <span class="math inline">\(a(n)\)</span> is written <span class="math inline">\(a_n\)</span>, and the sequence is written <span class="math inline">\((a_n)\)</span> or <span class="math inline">\(a_1, a_2, a_3, \ldots\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Sequence)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/sequence">sequence</a></strong> in a set <span class="math inline">\(S\)</span> <span class="citation" data-cites="wikipedia_sequence">(<a href="#ref-wikipedia_sequence" role="doc-biblioref">Wikipedia contributors 2026e</a>)</span> is a <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S\)</span> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to <span class="math inline">\(S\)</span>. Its value <span class="math inline">\(a(n)\)</span> is written <span class="math inline">\(a_n\)</span>, and the sequence is written <span class="math inline">\((a_n)\)</span> or <span class="math inline">\(a_1, a_2, a_3, \ldots\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1435,7 +1662,7 @@ m = n - 1.
 </div>
 <div class="callout-body-container">
 <div id="def-sequence-term" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Term of a sequence)</strong></span> The value <span class="math inline">\(a_n\)</span> of a sequence <span class="math inline">\((a_n)\)</span> (<a href="#def-sequence" class="quarto-xref">Definition&nbsp;3</a>) is called its <span class="math inline">\(n\)</span>th <strong>term</strong>.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Term of a sequence)</strong></span> The value <span class="math inline">\(a_n\)</span> of a sequence <span class="math inline">\((a_n)\)</span> (<a href="#def-sequence" class="quarto-xref">Definition&nbsp;4</a>) is called its <span class="math inline">\(n\)</span>th <strong>term</strong>.</p>
 </div>
 </div>
 </div>
@@ -1447,7 +1674,7 @@ m = n - 1.
 </div>
 <div class="callout-body-container">
 <div id="exm-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Sequences)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Sequences)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <span class="math inline">\(a_n = \frac{1}{n}\)</span> is the sequence <span class="math inline">\(1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \ldots\)</span>; its third term is <span class="math inline">\(a_3 = \frac{1}{3}\)</span>.</li>
@@ -1489,13 +1716,13 @@ m = n - 1.
 <span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-sequences" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sequences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a href="#def-sequence">sequences</a> <span class="math inline">\(a_n = 1/n\)</span> and <span class="math inline">\(b_n = (-1)^n\)</span> of <a href="#exm-sequence" class="quarto-xref">Example&nbsp;4</a>, plotted against <span class="math inline">\(n\)</span>. The terms of <span class="math inline">\(b_n\)</span> take only two <a href="../chapters/functions.html#def-value">values</a>.
+Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a href="#def-sequence">sequences</a> <span class="math inline">\(a_n = 1/n\)</span> and <span class="math inline">\(b_n = (-1)^n\)</span> of <a href="#exm-sequence" class="quarto-xref">Example&nbsp;5</a>, plotted against <span class="math inline">\(n\)</span>. The terms of <span class="math inline">\(b_n\)</span> take only two <a href="../chapters/functions.html#def-value">values</a>.
 </figcaption><div aria-describedby="fig-sequences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div role="img" aria-label="Two panels of points plotted against the index n from 1 to 10. In the first, the terms 1 over n fall from 1 toward 0, getting closer together. In the second, the terms of (-1) to the n alternate between -1 and 1.">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-d5011cf46d2a74993954" style="width:100%;height:400px;"></div>
-<script type="application/json" data-for="htmlwidget-d5011cf46d2a74993954">{"x":{"data":[{"x":[1,2,3,4,5,6,7,8,9,10],"y":[1,0.5,0.33333333333333331,0.25,0.20000000000000001,0.16666666666666666,0.14285714285714285,0.125,0.1111111111111111,0.10000000000000001],"text":["n:  1<br />term:  1.0000000","n:  2<br />term:  0.5000000","n:  3<br />term:  0.3333333","n:  4<br />term:  0.2500000","n:  5<br />term:  0.2000000","n:  6<br />term:  0.1666667","n:  7<br />term:  0.1428571","n:  8<br />term:  0.1250000","n:  9<br />term:  0.1111111","n: 10<br />term:  0.1000000"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,114,178,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,114,178,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,2,3,4,5,6,7,8,9,10],"y":[-1,1,-1,1,-1,1,-1,1,-1,1],"text":["n:  1<br />term: -1.0000000","n:  2<br />term:  1.0000000","n:  3<br />term: -1.0000000","n:  4<br />term:  1.0000000","n:  5<br />term: -1.0000000","n:  6<br />term:  1.0000000","n:  7<br />term: -1.0000000","n:  8<br />term:  1.0000000","n:  9<br />term: -1.0000000","n: 10<br />term:  1.0000000"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,114,178,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,114,178,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":34.995433789954348,"r":7.3059360730593621,"b":37.260273972602747,"l":48.949771689497723},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,0.48287671232876711],"automargin":true,"type":"linear","autorange":false,"range":[0.55000000000000004,10.449999999999999],"tickmode":"array","ticktext":["1","2","3","4","5","6","7","8","9","10"],"tickvals":[1,2,3,4,5,6,7,7.9999999999999991,9,10],"categoryorder":"array","categoryarray":["1","2","3","4","5","6","7","8","9","10"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":"","hoverformat":".2f"},"annotations":[{"text":"Index, n","x":0.5,"y":0,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"top","annotationType":"axis","yshift":-21.917808219178088},{"text":"Term value","x":0,"y":0.5,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-90,"xanchor":"right","yanchor":"center","annotationType":"axis","xshift":-33.607305936073068},{"text":"a_n = 1/n","x":0.24143835616438356,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"b_n = (-1)^n","x":0.75856164383561642,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"}],"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.055,1.0449999999999999],"tickmode":"array","ticktext":["0.25","0.50","0.75","1.00"],"tickvals":[0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0.25","0.50","0.75","1.00"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":"","hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":0.48287671232876711,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0.51712328767123283,"x1":1,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"}],"xaxis2":{"type":"linear","autorange":false,"range":[0.55000000000000004,10.449999999999999],"tickmode":"array","ticktext":["1","2","3","4","5","6","7","8","9","10"],"tickvals":[1,2,3,4,5,6,7,7.9999999999999991,9,10],"categoryorder":"array","categoryarray":["1","2","3","4","5","6","7","8","9","10"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0.51712328767123283,1],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y2","title":"","hoverformat":".2f"},"yaxis2":{"type":"linear","autorange":false,"range":[-1.1000000000000001,1.1000000000000001],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,1],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0,1],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x2","title":"","hoverformat":".2f"},"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"2cb4464a2ee2":{"x":{},"y":{},"type":"scatter"}},"cur_data":"2cb4464a2ee2","visdat":{"2cb4464a2ee2":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-9e2da643a8d2eafe38a1" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-9e2da643a8d2eafe38a1">{"x":{"data":[{"x":[1,2,3,4,5,6,7,8,9,10],"y":[1,0.5,0.33333333333333331,0.25,0.20000000000000001,0.16666666666666666,0.14285714285714285,0.125,0.1111111111111111,0.10000000000000001],"text":["n:  1<br />term:  1.0000000","n:  2<br />term:  0.5000000","n:  3<br />term:  0.3333333","n:  4<br />term:  0.2500000","n:  5<br />term:  0.2000000","n:  6<br />term:  0.1666667","n:  7<br />term:  0.1428571","n:  8<br />term:  0.1250000","n:  9<br />term:  0.1111111","n: 10<br />term:  0.1000000"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,114,178,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,114,178,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,2,3,4,5,6,7,8,9,10],"y":[-1,1,-1,1,-1,1,-1,1,-1,1],"text":["n:  1<br />term: -1.0000000","n:  2<br />term:  1.0000000","n:  3<br />term: -1.0000000","n:  4<br />term:  1.0000000","n:  5<br />term: -1.0000000","n:  6<br />term:  1.0000000","n:  7<br />term: -1.0000000","n:  8<br />term:  1.0000000","n:  9<br />term: -1.0000000","n: 10<br />term:  1.0000000"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,114,178,1)","opacity":1,"size":9.4488188976377963,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,114,178,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":34.995433789954348,"r":7.3059360730593621,"b":37.260273972602747,"l":48.949771689497723},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,0.48287671232876711],"automargin":true,"type":"linear","autorange":false,"range":[0.55000000000000004,10.449999999999999],"tickmode":"array","ticktext":["1","2","3","4","5","6","7","8","9","10"],"tickvals":[1,2,3,4,5,6,7,7.9999999999999991,9,10],"categoryorder":"array","categoryarray":["1","2","3","4","5","6","7","8","9","10"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":"","hoverformat":".2f"},"annotations":[{"text":"Index, n","x":0.5,"y":0,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"top","annotationType":"axis","yshift":-21.917808219178088},{"text":"Term value","x":0,"y":0.5,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-90,"xanchor":"right","yanchor":"center","annotationType":"axis","xshift":-33.607305936073068},{"text":"a_n = 1/n","x":0.24143835616438356,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"b_n = (-1)^n","x":0.75856164383561642,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"}],"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.055,1.0449999999999999],"tickmode":"array","ticktext":["0.25","0.50","0.75","1.00"],"tickvals":[0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0.25","0.50","0.75","1.00"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":"","hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":0.48287671232876711,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0.51712328767123283,"x1":1,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"}],"xaxis2":{"type":"linear","autorange":false,"range":[0.55000000000000004,10.449999999999999],"tickmode":"array","ticktext":["1","2","3","4","5","6","7","8","9","10"],"tickvals":[1,2,3,4,5,6,7,7.9999999999999991,9,10],"categoryorder":"array","categoryarray":["1","2","3","4","5","6","7","8","9","10"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0.51712328767123283,1],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y2","title":"","hoverformat":".2f"},"yaxis2":{"type":"linear","autorange":false,"range":[-1.1000000000000001,1.1000000000000001],"tickmode":"array","ticktext":["-1.0","-0.5","0.0","0.5","1.0"],"tickvals":[-1,-0.5,0,0.5,1],"categoryorder":"array","categoryarray":["-1.0","-0.5","0.0","0.5","1.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0,1],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x2","title":"","hoverformat":".2f"},"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"328c259eca96":{"x":{},"y":{},"type":"scatter"}},"cur_data":"328c259eca96","visdat":{"328c259eca96":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </div>
@@ -1509,7 +1736,7 @@ Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a hr
 </div>
 <div class="callout-body-container">
 <div id="def-finite-sequence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Finite sequence)</strong></span> Let <span class="math inline">\(S\)</span> be a set. A <strong>finite sequence</strong> of length <span class="math inline">\(n\)</span> is a function from <span class="math inline">\({\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}\)</span> to <span class="math inline">\(S\)</span>, written <span class="math inline">\(a_1, \ldots, a_n\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 6 (Finite sequence)</strong></span> Let <span class="math inline">\(S\)</span> be a set. A <strong><a href="https://en.wikipedia.org/wiki/Finite_sequence">finite sequence</a></strong> of length <span class="math inline">\(n\)</span> is a function from <span class="math inline">\({\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}\)</span> to <span class="math inline">\(S\)</span>, written <span class="math inline">\(a_1, \ldots, a_n\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1521,7 +1748,7 @@ Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a hr
 </div>
 <div class="callout-body-container">
 <div id="def-recursive-sequence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Recursively defined sequence)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a> and <span class="math inline">\(m\)</span> a positive integer. A <a href="#def-sequence">sequence</a> <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> is <strong>recursively defined</strong> <span class="citation" data-cites="wikipedia_recurrence_relation">(<a href="#ref-wikipedia_recurrence_relation" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span> by two things:</p>
+<p><span class="theorem-title"><strong>Definition 7 (Recursively defined sequence)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a> and <span class="math inline">\(m\)</span> a positive integer. A <a href="#def-sequence">sequence</a> <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> is <strong>recursively defined</strong> <span class="citation" data-cites="wikipedia_recurrence_relation">(<a href="#ref-wikipedia_recurrence_relation" role="doc-biblioref">Wikipedia contributors 2026d</a>)</span> by two things:</p>
 <ol type="1">
 <li>
 <strong>Initial <a href="#def-sequence-term">terms</a>:</strong> specific <a href="../chapters/functions.html#def-value">values</a> for <span class="math inline">\(a_{n_0}, \ldots, a_{n_0 + m - 1}\)</span>.</li>
@@ -1540,7 +1767,7 @@ Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a hr
 </div>
 <div class="callout-body-container">
 <div id="exm-recursive-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Powers of 3)</strong></span> The <a href="#def-sequence">sequence</a> <span class="math inline">\(a_0, a_1, \ldots\)</span> with initial <a href="#def-sequence-term">term</a> <span class="math inline">\(a_0 = 1\)</span> and recurrence <span class="math inline">\(a_n = 3 a_{n-1}\)</span> for <span class="math inline">\(n \ge 1\)</span> has <span class="math inline">\(m = 1\)</span>, and its <a href="#def-sequence-term">terms</a> are <span class="math inline">\(1, 3, 9, 27, \ldots\)</span> A <a href="#def-proof-by-induction">proof by induction</a> shows <span class="math inline">\(a_n = 3^n\)</span> for every <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 0\)</span>, using the recurrence in the inductive step: if <span class="math inline">\(a_{n-1} = 3^{n-1}\)</span>, then <span class="math inline">\(a_n = 3 \cdot 3^{n-1} = 3^n\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 6 (Powers of 3)</strong></span> The <a href="#def-sequence">sequence</a> <span class="math inline">\(a_0, a_1, \ldots\)</span> with initial <a href="#def-sequence-term">term</a> <span class="math inline">\(a_0 = 1\)</span> and recurrence <span class="math inline">\(a_n = 3 a_{n-1}\)</span> for <span class="math inline">\(n \ge 1\)</span> has <span class="math inline">\(m = 1\)</span>, and its <a href="#def-sequence-term">terms</a> are <span class="math inline">\(1, 3, 9, 27, \ldots\)</span> A <a href="#def-proof-by-induction">proof by induction</a> shows <span class="math inline">\(a_n = 3^n\)</span> for every <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 0\)</span>, using the recurrence in the inductive step: if <span class="math inline">\(a_{n-1} = 3^{n-1}\)</span>, then <span class="math inline">\(a_n = 3 \cdot 3^{n-1} = 3^n\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1552,7 +1779,7 @@ Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a hr
 </div>
 <div class="callout-body-container">
 <div id="def-fibonacci-sequence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Fibonacci sequence)</strong></span> The <strong>Fibonacci sequence</strong> <span class="math inline">\(F_1, F_2, \ldots\)</span> <span class="citation" data-cites="wikipedia_fibonacci_sequence">(<a href="#ref-wikipedia_fibonacci_sequence" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span> is the <a href="#def-recursive-sequence">recursively defined sequence</a> with <span class="math inline">\(m = 2\)</span>, initial <a href="#def-sequence-term">terms</a> <span class="math inline">\(F_1 = 1\)</span> and <span class="math inline">\(F_2 = 1\)</span>, and recurrence <span class="math inline">\(F_n = F_{n-1} + F_{n-2}\)</span> for every <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 3\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Fibonacci sequence)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/Fibonacci_sequence">Fibonacci sequence</a></strong> <span class="math inline">\(F_1, F_2, \ldots\)</span> <span class="citation" data-cites="wikipedia_fibonacci_sequence">(<a href="#ref-wikipedia_fibonacci_sequence" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span> is the <a href="#def-recursive-sequence">recursively defined sequence</a> with <span class="math inline">\(m = 2\)</span>, initial <a href="#def-sequence-term">terms</a> <span class="math inline">\(F_1 = 1\)</span> and <span class="math inline">\(F_2 = 1\)</span>, and recurrence <span class="math inline">\(F_n = F_{n-1} + F_{n-2}\)</span> for every <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 3\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1564,7 +1791,7 @@ Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a hr
 </div>
 <div class="callout-body-container">
 <div id="exm-fibonacci-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (The first Fibonacci numbers)</strong></span> <span class="math inline">\(F_3 = F_2 + F_1 = 1 + 1 = 2\)</span>, <span class="math inline">\(F_4 = F_3 + F_2 = 2 + 1 = 3\)</span>, <span class="math inline">\(F_5 = F_4 + F_3 = 3 + 2 = 5\)</span>, and <span class="math inline">\(F_6 = F_5 + F_4 = 5 + 3 = 8\)</span>. So the <a href="#def-sequence">sequence</a> begins <span class="math inline">\(1, 1, 2, 3, 5, 8, \ldots\)</span></p>
+<p><span class="theorem-title"><strong>Example 7 (The first Fibonacci numbers)</strong></span> <span class="math inline">\(F_3 = F_2 + F_1 = 1 + 1 = 2\)</span>, <span class="math inline">\(F_4 = F_3 + F_2 = 2 + 1 = 3\)</span>, <span class="math inline">\(F_5 = F_4 + F_3 = 3 + 2 = 5\)</span>, and <span class="math inline">\(F_6 = F_5 + F_4 = 5 + 3 = 8\)</span>. So the <a href="#def-sequence">sequence</a> begins <span class="math inline">\(1, 1, 2, 3, 5, 8, \ldots\)</span></p>
 </div>
 </div>
 </div>
@@ -1576,7 +1803,7 @@ Figure&nbsp;1: The first ten <a href="#def-sequence-term">terms</a> of the <a hr
 </div>
 <div class="callout-body-container">
 <div id="exm-strong-induction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Every term of the Fibonacci sequence is less than a power of 2)</strong></span> Let <span class="math inline">\(F_1, F_2, \ldots\)</span> be the <a href="#def-fibonacci-sequence">Fibonacci sequence</a>. To prove <span class="math inline">\(F_n &lt; 2^n\)</span> for every <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, let <span class="math inline">\(P(n)\)</span> be the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> <span class="math inline">\(F_n &lt; 2^n\)</span> and use <a href="#def-strong-induction" class="quarto-xref">Definition&nbsp;2</a> with <span class="math inline">\(n_0 = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (Every term of the Fibonacci sequence is less than a power of 2)</strong></span> Let <span class="math inline">\(F_1, F_2, \ldots\)</span> be the <a href="#def-fibonacci-sequence">Fibonacci sequence</a>. To prove <span class="math inline">\(F_n &lt; 2^n\)</span> for every <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, let <span class="math inline">\(P(n)\)</span> be the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> <span class="math inline">\(F_n &lt; 2^n\)</span> and use <a href="#def-strong-induction" class="quarto-xref">Definition&nbsp;2</a> with <span class="math inline">\(n_0 = 1\)</span>.</p>
 <p><strong><a href="#def-proof-by-induction">Base cases</a>, <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(n = 2\)</span>.</strong> The step below uses the two entries <span class="math inline">\(F_{n-1}\)</span> and <span class="math inline">\(F_{n-2}\)</span> before <span class="math inline">\(F_n\)</span>, which do not exist for <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(n = 2\)</span>, so these two cases are shown directly:</p>
 <p><span id="eqn-197fcd53" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1622,7 +1849,7 @@ F_n
 </div>
 <div class="callout-body-container">
 <div id="exm-all-horses" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A proof by induction that fails)</strong></span> Claim (false): in every group of <span class="math inline">\(n \ge 1\)</span> horses, all the horses are the same color.</p>
+<p><span class="theorem-title"><strong>Example 9 (A proof by induction that fails)</strong></span> Claim (false): in every group of <span class="math inline">\(n \ge 1\)</span> horses, all the horses are the same color.</p>
 <p>“Proof”:</p>
 <ul>
 <li>
@@ -1649,6 +1876,7 @@ F_n
 <li>
 <span class="citation" data-cites="velleman2019prove">Velleman (<a href="#ref-velleman2019prove" role="doc-biblioref">2019</a>)</span> is a structured introduction to proof techniques, including <a href="#def-proof-by-induction">proof by induction</a>.</li>
 <li>James Aspnes’s <a href="http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf"><em>Notes on Discrete Mathematics</em></a>, for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.</li>
+<li>Stanford’s CS 103 posts an <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist">induction proofwriting checklist</a> of what to check in a proof by induction.</li>
 <li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) covers inductive definitions and induction in Chapter 16. It is optional reading, since the book is not free.</li>
 </ul>
 </div>
@@ -1656,7 +1884,7 @@ F_n
 </div>
 </div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1665,7 +1893,7 @@ F_n
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">
@@ -1676,15 +1904,38 @@ F_n
 </div>
 </div>
 </div>
+<div class="topic-neighborhood">
+<p>What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. See the <a href="https://morrison-lab.github.io/csci201/chapters/topic-map.html">full topic map</a>.</p>
+<pre class="mermaid mermaid-js">%% generated by tools/course_connections.py from data/course-connections.yml; do not edit
+flowchart TB
+  t_induction["induction"]
+  t_strong_induction["strong induction"]
+  t_loop_invariants["loop invariants"]
+  t_recursion["recursion"]
+  t_recurrences["recurrence relations"]
+  t_induction --&gt; t_loop_invariants
+  t_induction --&gt; t_recursion
+  t_induction -.-&gt; t_recurrences
+  style t_induction fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  style t_strong_induction fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  style t_loop_invariants fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  style t_recursion fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  style t_recurrences fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  click t_loop_invariants "https://morrison-lab.github.io/mcs/chapters/loop-invariants.html" "Open the notes" _blank
+  click t_recursion "https://morrison-lab.github.io/mcs/chapters/recursion.html" "Open the notes" _blank
+  click t_recurrences "https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#sec-recurrence-relations" "Open the notes" _blank
+</pre>
+</div>
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-proof-by-induction"><span class="quarto-xref">Definition&nbsp;1</span> (Proof by induction)</a></li>
 <li><a href="#def-strong-induction"><span class="quarto-xref">Definition&nbsp;2</span> (Proof by strong induction)</a></li>
-<li><a href="#def-sequence"><span class="quarto-xref">Definition&nbsp;3</span> (Sequence)</a></li>
-<li><a href="#def-sequence-term"><span class="quarto-xref">Definition&nbsp;4</span> (Term of a sequence)</a></li>
-<li><a href="#def-finite-sequence"><span class="quarto-xref">Definition&nbsp;5</span> (Finite sequence)</a></li>
-<li><a href="#def-recursive-sequence"><span class="quarto-xref">Definition&nbsp;6</span> (Recursively defined sequence)</a></li>
-<li><a href="#def-fibonacci-sequence"><span class="quarto-xref">Definition&nbsp;7</span> (Fibonacci sequence)</a></li>
+<li><a href="#def-prime-factorization"><span class="quarto-xref">Definition&nbsp;3</span> (Prime factorization)</a></li>
+<li><a href="#def-sequence"><span class="quarto-xref">Definition&nbsp;4</span> (Sequence)</a></li>
+<li><a href="#def-sequence-term"><span class="quarto-xref">Definition&nbsp;5</span> (Term of a sequence)</a></li>
+<li><a href="#def-finite-sequence"><span class="quarto-xref">Definition&nbsp;6</span> (Finite sequence)</a></li>
+<li><a href="#def-recursive-sequence"><span class="quarto-xref">Definition&nbsp;7</span> (Recursively defined sequence)</a></li>
+<li><a href="#def-fibonacci-sequence"><span class="quarto-xref">Definition&nbsp;8</span> (Fibonacci sequence)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-velleman2019prove" class="csl-entry" role="listitem">
@@ -1693,14 +1944,17 @@ Velleman, Daniel J. 2019. <em>How to Prove It: A Structured Approach</em>. 3rd e
 <div id="ref-wikipedia_fibonacci_sequence" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Fibonacci Sequence — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Fibonacci_sequence">https://en.wikipedia.org/wiki/Fibonacci_sequence</a>.
 </div>
+<div id="ref-wikipedia_fundamental_theorem_of_arithmetic" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026b. <em>Fundamental Theorem of Arithmetic — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic">https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic</a>.
+</div>
 <div id="ref-wikipedia_mathematical_induction" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026b. <em>Mathematical Induction — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Mathematical_induction">https://en.wikipedia.org/wiki/Mathematical_induction</a>.
+Wikipedia contributors. 2026c. <em>Mathematical Induction — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Mathematical_induction">https://en.wikipedia.org/wiki/Mathematical_induction</a>.
 </div>
 <div id="ref-wikipedia_recurrence_relation" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026c. <em>Recurrence Relation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Recurrence_relation">https://en.wikipedia.org/wiki/Recurrence_relation</a>.
+Wikipedia contributors. 2026d. <em>Recurrence Relation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Recurrence_relation">https://en.wikipedia.org/wiki/Recurrence_relation</a>.
 </div>
 <div id="ref-wikipedia_sequence" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em>Sequence — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Sequence">https://en.wikipedia.org/wiki/Sequence</a>.
+Wikipedia contributors. 2026e. <em>Sequence — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Sequence">https://en.wikipedia.org/wiki/Sequence</a>.
 </div>
 </div>
 
@@ -3076,13 +3330,13 @@ document.addEventListener("DOMContentLoaded", function () {
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../chapters/functions.html" class="pagination-link" aria-label="Functions">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Functions</span>
+      <a href="../chapters/expressions-algorithms.html" class="pagination-link" aria-label="Expressions and Algorithms">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Expressions and Algorithms</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/loop-invariants.html" class="pagination-link" aria-label="Loop Invariants">
-        <span class="nav-page-text">Loop Invariants</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/recursion.html" class="pagination-link" aria-label="Recursion">
+        <span class="nav-page-text">Recursion</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
@@ -3113,137 +3367,169 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the chocolate bar example of strong induction, with its proof;</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the false claim that all horses are the same color, and where an induction proof of it fails.</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>The exercises, the other examples and the text of the false proof are new.</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proof by induction {#sec-induction}</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions_exr.qmd &gt;}}</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>These are new:</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the exercises and the other examples;</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the fundamental theorem of arithmetic and its proof;</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the text of the false proof.</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions_sol.qmd &gt;}}</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_flag-combinations_exr.qmd &gt;}}</span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions-step_exr.qmd &gt;}}</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_flag-combinations_sol.qmd &gt;}}</span>
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proof by induction {#sec-induction}</span></span>
 <span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions-step_sol.qmd &gt;}}</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions_exr.qmd &gt;}}</span>
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-induction_def.qmd &gt;}}</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions_sol.qmd &gt;}}</span>
 <span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_induction-why_rem.qmd &gt;}}</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions-step_exr.qmd &gt;}}</span>
 <span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_induction-sum_exm.qmd &gt;}}</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_unit-fractions-step_sol.qmd &gt;}}</span>
 <span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_step-forms_rem.qmd &gt;}}</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-induction_def.qmd &gt;}}</span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_induction-template_rem.qmd &gt;}}</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_induction-why_rem.qmd &gt;}}</span>
 <span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_consecutive-products_exm.qmd &gt;}}</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_induction-sum_exm.qmd &gt;}}</span>
 <span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_natural-number-game_rem.qmd &gt;}}</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_step-forms_rem.qmd &gt;}}</span>
 <span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="fu"># Starting at another integer {#sec-induction-start}</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_squares-powers_exr.qmd &gt;}}</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_induction-template_rem.qmd &gt;}}</span>
 <span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_squares-powers_sol.qmd &gt;}}</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_consecutive-products_exm.qmd &gt;}}</span>
 <span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_squares-powers_exm.qmd &gt;}}</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_natural-number-game_rem.qmd &gt;}}</span>
 <span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="fu"># Strong induction {#sec-strong-induction}</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="fu"># Starting at another integer {#sec-induction-start}</span></span>
 <span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate-small_exr.qmd &gt;}}</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_squares-powers_exr.qmd &gt;}}</span>
 <span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate-small_sol.qmd &gt;}}</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_squares-powers_sol.qmd &gt;}}</span>
 <span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_strong-induction_def.qmd &gt;}}</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_squares-powers_exm.qmd &gt;}}</span>
 <span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="fu"># Strong induction {#sec-strong-induction}</span></span>
 <span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate_thm.qmd &gt;}}</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate-small_exr.qmd &gt;}}</span>
 <span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate-strong_rem.qmd &gt;}}</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate-small_sol.qmd &gt;}}</span>
 <span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequence_def.qmd &gt;}}</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_strong-induction_def.qmd &gt;}}</span>
 <span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequence-term_def.qmd &gt;}}</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate_thm.qmd &gt;}}</span>
 <span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequence_exm.qmd &gt;}}</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_chocolate-strong_rem.qmd &gt;}}</span>
 <span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequences_fig.qmd &gt;}}</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_factor-360_exr.qmd &gt;}}</span>
 <span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_finite-sequence_def.qmd &gt;}}</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_factor-360_sol.qmd &gt;}}</span>
 <span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_recursive-sequence_def.qmd &gt;}}</span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_prime-factorization_def.qmd &gt;}}</span>
 <span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_recursive-sequence_exm.qmd &gt;}}</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_fundamental-arithmetic_thm.qmd &gt;}}</span>
 <span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_fibonacci-sequence_def.qmd &gt;}}</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_fundamental-arithmetic_exm.qmd &gt;}}</span>
 <span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_fibonacci-sequence_exm.qmd &gt;}}</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequence_def.qmd &gt;}}</span>
 <span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_strong-induction_exm.qmd &gt;}}</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequence-term_def.qmd &gt;}}</span>
 <span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="fu"># A proof by induction that fails {#sec-induction-fails}</span></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_all-horses_exm.qmd &gt;}}</span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequence_exm.qmd &gt;}}</span>
 <span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_further-reading_rem.qmd &gt;}}</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_sequences_fig.qmd &gt;}}</span>
 <span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/functions/_finite-sequence_def.qmd &gt;}}</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_recursive-sequence_def.qmd &gt;}}</span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_recursive-sequence_exm.qmd &gt;}}</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_fibonacci-sequence_def.qmd &gt;}}</span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_fibonacci-sequence_exm.qmd &gt;}}</span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/induction/_strong-induction_exm.qmd &gt;}}</span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="fu"># A proof by induction that fails {#sec-induction-fails}</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_all-horses_exm.qmd &gt;}}</span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/induction/_further-reading_rem.qmd &gt;}}</span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
@@ -3270,4 +3556,5 @@ document.addEventListener("DOMContentLoaded", function () {
 </footer>
 
 
+<script src="../site_libs/quarto-contrib/quarto-diagram/mermaid-init.js"></script>
 </body></html>

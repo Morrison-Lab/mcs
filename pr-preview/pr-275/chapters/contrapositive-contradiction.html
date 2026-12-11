@@ -102,11 +102,14 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quarto-diagram/mermaid.min.js"></script>
+<link href="../site_libs/quarto-contrib/quarto-diagram/mermaid.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/xref-previews-1.0.0/xref-previews.js"></script>
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -195,7 +198,61 @@ div.csl-indent {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<style>
+<script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -205,6 +262,36 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-reading.callout {
   border-left-color: #00695C;
@@ -219,56 +306,6 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   font-style: normal;
   content: '\f518' !important;
   background-image: none;
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -289,40 +326,6 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -598,10 +601,10 @@ window.Quarto = {
     </ul>
 </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets-and-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sets and Functions</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sets</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
 <li>
     <a class="dropdown-item" href="../chapters/sets.html">
  <span class="dropdown-text">Sets</span></a>
@@ -610,9 +613,20 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/set-proofs.html">
  <span class="dropdown-text">Proofs with Sets</span></a>
   </li>  
-        <li>
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Functions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">
+<li>
     <a class="dropdown-item" href="../chapters/functions.html">
  <span class="dropdown-text">Functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/expressions-algorithms.html">
+ <span class="dropdown-text">Expressions and Algorithms</span></a>
   </li>  
     </ul>
 </li>
@@ -626,12 +640,19 @@ window.Quarto = {
  <span class="dropdown-text">Induction</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../chapters/loop-invariants.html">
- <span class="dropdown-text">Loop Invariants</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../chapters/recursion.html">
  <span class="dropdown-text">Recursion</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algorithm-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Algorithm Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algorithm-analysis">
+<li>
+    <a class="dropdown-item" href="../chapters/loop-invariants.html">
+ <span class="dropdown-text">Loop Invariants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/recurrences-growth.html">
@@ -780,7 +801,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Sets and Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
@@ -795,20 +816,34 @@ window.Quarto = {
  <span class="menu-text">Proofs with Sets</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/expressions-algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Expressions and Algorithms</span></a>
   </div>
 </li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/induction.html" class="sidebar-item-text sidebar-link">
@@ -817,14 +852,22 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Loop Invariants</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../chapters/recursion.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Recursion</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Algorithm Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loop Invariants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -855,12 +898,11 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#sec-congruence" id="toc-sec-congruence" class="nav-link active" data-scroll-target="#sec-congruence"><span class="header-section-number">1</span> Congruence modulo <span class="math inline">\(n\)</span></a></li>
-  <li><a href="#sec-proof-by-contrapositive" id="toc-sec-proof-by-contrapositive" class="nav-link" data-scroll-target="#sec-proof-by-contrapositive"><span class="header-section-number">2</span> Proof by contrapositive</a></li>
-  <li><a href="#sec-proof-by-contradiction" id="toc-sec-proof-by-contradiction" class="nav-link" data-scroll-target="#sec-proof-by-contradiction"><span class="header-section-number">3</span> Proof by contradiction</a></li>
-  <li><a href="#sec-irrational" id="toc-sec-irrational" class="nav-link" data-scroll-target="#sec-irrational"><span class="header-section-number">4</span> Irrational numbers</a></li>
-  <li><a href="#sec-primes" id="toc-sec-primes" class="nav-link" data-scroll-target="#sec-primes"><span class="header-section-number">5</span> Infinitely many primes</a></li>
-  <li><a href="#sec-choosing-method" id="toc-sec-choosing-method" class="nav-link" data-scroll-target="#sec-choosing-method"><span class="header-section-number">6</span> Choosing a method</a></li>
+<li><a href="#sec-proof-by-contrapositive" id="toc-sec-proof-by-contrapositive" class="nav-link active" data-scroll-target="#sec-proof-by-contrapositive"><span class="header-section-number">1</span> Proof by contrapositive</a></li>
+  <li><a href="#sec-proof-by-contradiction" id="toc-sec-proof-by-contradiction" class="nav-link" data-scroll-target="#sec-proof-by-contradiction"><span class="header-section-number">2</span> Proof by contradiction</a></li>
+  <li><a href="#sec-irrational" id="toc-sec-irrational" class="nav-link" data-scroll-target="#sec-irrational"><span class="header-section-number">3</span> Irrational numbers</a></li>
+  <li><a href="#sec-primes" id="toc-sec-primes" class="nav-link" data-scroll-target="#sec-primes"><span class="header-section-number">4</span> Infinitely many primes</a></li>
+  <li><a href="#sec-choosing-method" id="toc-sec-choosing-method" class="nav-link" data-scroll-target="#sec-choosing-method"><span class="header-section-number">5</span> Choosing a method</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mcs/edit/main/chapters/contrapositive-contradiction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mcs/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mcs/blob/main/chapters/contrapositive-contradiction.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="contrapositive-contradiction-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="contrapositive-contradiction-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="contrapositive-contradiction.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
@@ -869,7 +911,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
+        <strong>📋 Changes in this PR:</strong> <a href="automata.html">State Machines and Finite Automata</a>, <a href="calendar.html">Calendar</a>, <a href="contrapositive-contradiction.html">Contrapositive and Contradiction</a>, <a href="direct-proof.html">Inference and Direct Proof</a>, <a href="equivalence-negation.html">Logical Equivalence and Negation</a>, <a href="expressions-algorithms.html">Expressions and Algorithms</a>, <a href="functional-programming.html">Functional Programming</a>, <a href="functions.html">Functions</a>, <a href="graphs.html">Graphs</a>, <a href="iff-existence-disproof.html">Proving Non-Conditional Statements</a>, <a href="induction.html">Mathematical Induction</a>, <a href="loop-invariants.html">Loop Invariants</a>, <a href="predicates-quantifiers.html">Predicates and Quantifiers</a>, <a href="prerequisite-self-test.html">Prerequisite Self-Test</a>, <a href="propositional-logic.html">Propositional Logic</a>, <a href="recurrences-growth.html">Recurrence Relations and Growth Rates</a>, <a href="recursion.html">Recursion</a>, <a href="relations.html">Relations</a>, <a href="set-proofs.html">Proofs with Sets</a>, <a href="sets.html">Sets</a>, <a href="syllabus.html">WWU CSCI 201 Syllabus</a>, <a href="trees.html">Trees</a>, <a href="../dependency-tree.html">Dependency Tree</a>, <a href="../expressions-algorithms.html">Expressions and Algorithms</a>, <a href="../functions.html">Functions</a>, <a href="../growth-rates.html">Growth Rates</a>, <a href="../index.html">Math for Computer Science</a>, <a href="../induction.html">Induction</a>, <a href="../notation.html">Notation</a>, <a href="../number-systems.html">Number Systems</a>, <a href="../proof-writing.html">Proof Writing</a>, <a href="../relations.html">Relations</a>, <a href="../sets.html">Sets</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -881,6 +923,19 @@ window.Quarto = {
         <strong>📋 Other Formats:</strong> <a href="contrapositive-contradiction-tracked-changes.docx" download>📝 MS Word (tracked changes)</a> | <a href="contrapositive-contradiction-slides.html">🎞️ Slides</a>
     </p>
 </div>
+
+<!-- gha-preview-page-banner:start -->
+<div class="preview-page-changes-banner" style="background: #f8f9fa; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px;">
+    <p style="margin: 0;">
+        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~1% of content changed).
+        <br>
+        <strong>🎨 Highlighting Legend:</strong> 
+        <mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 3px; border-radius: 2px;">Modified text (yellow)</mark> shows changed words/phrases, 
+        <mark class="preview-text-added" style="background-color: #d1e7dd; color: inherit; padding: 1px 3px; border-radius: 2px;">added text (green)</mark> shows new content, and 
+        <mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 3px; border-radius: 2px;">new sections (blue)</mark> highlight entirely new paragraphs.
+    </p>
+</div>
+<!-- gha-preview-page-banner:end -->
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/direct-proof.html">Proofs</a></li><li class="breadcrumb-item"><a href="../chapters/contrapositive-contradiction.html">Contrapositive and Contradiction</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Contrapositive and Contradiction</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 <p class="subtitle lead">Proving a statement by way of its negation</p>
@@ -894,7 +949,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-09 15:00:09 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 01:28:19 (PST)</p>
     </div>
   </div>
   
@@ -903,7 +958,27 @@ window.Quarto = {
   
 
 
-</header><div class="callout callout-style-simple callout-note callout-titled">
+</header><div class="topic-neighborhood">
+<p>What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the <a href="https://morrison-lab.github.io/csci201/chapters/topic-map.html">full topic map</a>.</p>
+<pre class="mermaid mermaid-js">%% generated by tools/course_connections.py from data/course-connections.yml; do not edit
+flowchart TB
+  t_logic["propositional logic"]
+  t_proof_direct["direct proofs"]
+  t_proof_contrapositive["contrapositive proofs"]
+  t_proof_contradiction["proofs by contradiction"]
+  t_proof_direct --&gt; t_proof_contrapositive
+  t_proof_contrapositive --&gt; t_proof_contradiction
+  t_logic -.-&gt; t_proof_contrapositive
+  t_logic -.-&gt; t_proof_contradiction
+  style t_logic fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  style t_proof_direct fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  style t_proof_contrapositive fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  style t_proof_contradiction fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  click t_logic "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html" "Open the notes" _blank
+  click t_proof_direct "https://morrison-lab.github.io/mcs/chapters/direct-proof.html" "Open the notes" _blank
+</pre>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -917,12 +992,11 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Contrapositive Proof” and “Proof by Contradiction”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. These come from those notes:</p>
 <ul>
-<li>the definition of congruence modulo <span class="math inline">\(n\)</span>, and the point that it is not the mod operator;</li>
 <li>the human and mammal illustration of a contrapositive;</li>
 <li>the example of a product not divisible by <span class="math inline">\(5\)</span>;</li>
 <li>the truth table showing why a proof by contradiction works;</li>
 <li>the outlines of a proof by contrapositive, a proof by contradiction, and a proof of a conditional by contradiction;</li>
-<li>the definition and examples of a prime number, and the fact that every integer above one has a prime divisor;</li>
+<li>the definition and examples of a prime number, and the fact that every integer above one has a prime divisor (the proof here is new);</li>
 <li>the statement that <span class="math inline">\(\sqrt{2}\)</span> is irrational (the proof here is different);</li>
 <li>Euclid’s proof that there are infinitely many primes.</li>
 </ul>
@@ -930,17 +1004,14 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<section id="sec-congruence" class="level1" data-number="1"><h1 data-number="1">
-<span class="header-section-number">1</span> Congruence modulo <span class="math inline">\(n\)</span>
-</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<div id="exr-minus-eight" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="../chapters/direct-proof.html#def-divides">Definition: Divides</a>).</p>
+<div id="exr-download-hash" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A download that does not match)</strong></span> Every <a href="https://en.wikipedia.org/wiki/Ubuntu">Ubuntu</a> download <a href="https://en.wikipedia.org/wiki/Mirror_site">mirror</a> publishes a file listing the <a href="https://en.wikipedia.org/wiki/SHA-2">SHA-256 hash</a> of each installer file <span class="citation" data-cites="canonical_verify_ubuntu">(<a href="#ref-canonical_verify_ubuntu" role="doc-biblioref">Canonical 2026</a>)</span>. A hash is a 64-digit <a href="https://en.wikipedia.org/wiki/Hexadecimal">hexadecimal</a> number computed from the file’s bytes. The <a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">hash function</a> is a <a href="../chapters/functions.html#def-function">function</a>, so the same bytes always give the same hash. You download an installer and compute its hash. You get a different number from the one the mirror lists. What can you conclude about the file you downloaded?</p>
 </div>
 </div>
 </div>
@@ -951,87 +1022,22 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-minus-eight" class="quarto-xref">Solution&nbsp;1</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-download-hash" class="quarto-xref">Solution&nbsp;1</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="sol-minus-eight" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
-<ul>
-<li>
-<span class="math inline">\(23 - 8 = 15 = 5 \cdot 3\)</span>, so <span class="math inline">\(5 \mid (23 - 8)\)</span>.</li>
-<li>
-<span class="math inline">\(38 - 8 = 30 = 5 \cdot 6\)</span>, so <span class="math inline">\(5 \mid (38 - 8)\)</span>.</li>
-<li>
-<span class="math inline">\(50 - 8 = 42\)</span>. Since <span class="math inline">\(5 \cdot 8 = 40 &lt; 42 &lt; 45 = 5 \cdot 9\)</span>, no integer <span class="math inline">\(c\)</span> has <span class="math inline">\(5c = 42\)</span>, so <span class="math inline">\(5 \nmid (50 - 8)\)</span>.</li>
-<li>
-<span class="math inline">\(-7 - 8 = -15 = 5 \cdot(-3)\)</span>, so <span class="math inline">\(5 \mid (-7 - 8)\)</span>.</li>
-</ul>
+<div id="sol-download-hash" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Your file is not the file Ubuntu published. At least one of its bytes differs, because the download was cut short, corrupted or tampered with.</p>
+<p>The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the <a href="#def-contrapositive">contrapositive</a> of the <a href="../chapters/propositional-logic.html#def-implies">conditional</a>, “if the hashes differ, then the bytes differ”, which is true whenever the conditional is. The <a href="#sec-proof-by-contrapositive">Proof by contrapositive</a> section below builds on that fact.</p>
+<p>Matching hashes would not prove that the files are the same in the same way. “Same hash, so same bytes” is the <a href="../chapters/propositional-logic.html#def-converse">converse</a> of the conditional, not its contrapositive. Checking a download relies on a separate fact about SHA-256: no practical method is known for finding two different files with the same hash (SHA-256 is <a href="https://en.wikipedia.org/wiki/Collision_resistance">collision resistant</a>).</p>
 </div>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-def no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="def-congruence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Congruence modulo <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/direct-proof.html#def-integers">integers</a>, and let <span class="math inline">\(n\)</span> be a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a>. We say that <span class="math inline">\(a\)</span> is <strong>congruent to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\(a \equiv b \pmod{n}\)</span>, if <span class="math inline">\(n\)</span> <a href="../chapters/direct-proof.html#def-divides">divides</a> <span class="math inline">\(a - b\)</span>, written <span class="math inline">\(n \mid (a - b)\)</span>, <span class="citation" data-cites="wikipedia_modular_arithmetic">(<a href="#ref-wikipedia_modular_arithmetic" role="doc-biblioref">Wikipedia contributors 2026d</a>)</span>. When <span class="math inline">\(a\)</span> is not congruent to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span>, we write <span class="math inline">\(a \not\equiv b \pmod{n}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-exm no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="exm-congruence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Clock arithmetic)</strong></span> &nbsp;</p>
-<ul>
-<li>
-<span class="math inline">\(17\)</span> is <a href="#def-congruence">congruent to <span class="math inline">\(5\)</span> modulo <span class="math inline">\(12\)</span></a>, <span class="math inline">\(17 \equiv 5 \pmod{12}\)</span>, because <span class="math inline">\(17 - 5 = 12\)</span> and <span class="math inline">\(12 \mid 12\)</span>. On a 12-hour clock, hour 17 is 5 o’clock.</li>
-<li>
-<span class="math inline">\(17 \not\equiv 4 \pmod{12}\)</span>, because <span class="math inline">\(17 - 4 = 13\)</span> and <span class="math inline">\(12 \nmid 13\)</span>.</li>
-</ul>
-<!-- no-figure: two single congruences -->
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-exm no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="exm-minus-eight-congruences" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#sol-minus-eight" class="quarto-xref">Solution&nbsp;1</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
-<!-- no-figure: four single congruences -->
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-remark no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="rem-congruence-notation" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Two meanings of <span class="math inline">\(\equiv\)</span>, and the mod operator). </span>The symbol <span class="math inline">\(\equiv\)</span> also means <a href="../chapters/equivalence-negation.html#def-logically-equivalent">logical equivalence</a>. The “<span class="math inline">\((\operatorname{mod} n)\)</span>” after it says which meaning is in use: <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a statement about two integers, and <span class="math inline">\(P \equiv Q\)</span> is a statement about two propositions.</p>
-<p>Congruence is related to the mod operator of a programming language, but it is not the same thing. In Racket, <code>(modulo 23 5)</code> is the number <span class="math inline">\(3\)</span>, while <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>), which is true or false.</p>
-</div>
-</div>
-</div>
-</div>
-</section><section id="sec-proof-by-contrapositive" class="level1" data-number="2"><h1 data-number="2">
-<span class="header-section-number">2</span> Proof by contrapositive</h1>
+<section id="sec-proof-by-contrapositive" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Proof by contrapositive</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1072,7 +1078,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-contrapositive" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Contrapositive)</strong></span> The <strong>contrapositive</strong> <span class="citation" data-cites="wikipedia_contraposition">(<a href="#ref-wikipedia_contraposition" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span> of the <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is the proposition “if <span class="math inline">\(\neg Q\)</span>, then <span class="math inline">\(\neg P\)</span>”.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Contrapositive)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/contrapositive">contrapositive</a></strong> <span class="citation" data-cites="wikipedia_contraposition">(<a href="#ref-wikipedia_contraposition" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span> of the <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is the proposition “if <span class="math inline">\(\neg Q\)</span>, then <span class="math inline">\(\neg P\)</span>”.</p>
 </div>
 </div>
 </div>
@@ -1084,7 +1090,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-mammal-contrapositive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Contrapositives)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1 (Contrapositives)</strong></span> &nbsp;</p>
 <ul>
 <li>The contrapositive of “if <span class="math inline">\(x\)</span> is a human, then <span class="math inline">\(x\)</span> is a mammal” is “if <span class="math inline">\(x\)</span> is not a mammal, then <span class="math inline">\(x\)</span> is not a human”.</li>
 <li>In <a href="#exr-sum-odd" class="quarto-xref">Exercise&nbsp;2</a>, <span class="math inline">\(P\)</span> is “<span class="math inline">\(x + y\)</span> is odd” and <span class="math inline">\(Q\)</span> is “<span class="math inline">\(x \ne y\)</span>”. The negation of <span class="math inline">\(Q\)</span> is “<span class="math inline">\(x = y\)</span>” (<a href="../chapters/propositional-logic.html#def-not">Definition: Not</a>), so the contrapositive is “if <span class="math inline">\(x = y\)</span>, then <span class="math inline">\(x + y\)</span> is not odd”, which is what <a href="#sol-sum-odd" class="quarto-xref">Solution&nbsp;2</a> proved.</li>
@@ -1101,10 +1107,10 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-contrapositive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The contrapositive versus the converse)</strong></span> The <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” from <a href="../chapters/propositional-logic.html#exm-converse">Example: A true proposition with a false converse</a> has:</p>
+<p><span class="theorem-title"><strong>Example 2 (The contrapositive versus the converse)</strong></span> The <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” from <a href="../chapters/propositional-logic.html#exm-converse">Example: A true proposition with a false converse</a> has:</p>
 <ul>
 <li>converse (<a href="../chapters/propositional-logic.html#def-converse">Definition: Converse</a>): “if <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>”, which is false;</li>
-<li>contrapositive (<a href="#def-contrapositive" class="quarto-xref">Definition&nbsp;2</a>): “if <span class="math inline">\(n\)</span> is not even, then <span class="math inline">\(n\)</span> is not a multiple of <span class="math inline">\(4\)</span>”, which is true, by <a href="#thm-contrapositive" class="quarto-xref">Theorem&nbsp;1</a>, because the original proposition is true.</li>
+<li>contrapositive (<a href="#def-contrapositive" class="quarto-xref">Definition&nbsp;1</a>): “if <span class="math inline">\(n\)</span> is not even, then <span class="math inline">\(n\)</span> is not a multiple of <span class="math inline">\(4\)</span>”, which is true, by <a href="#thm-contrapositive" class="quarto-xref">Theorem&nbsp;1</a>, because the original proposition is true.</li>
 </ul>
 </div>
 </div>
@@ -1150,7 +1156,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-contrapositive-not-converse" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A proposition and its contrapositive)</strong></span> Take “if today is Saturday, then today is a weekend day”, which is true.</p>
+<p><span class="theorem-title"><strong>Example 3 (A proposition and its contrapositive)</strong></span> Take “if today is Saturday, then today is a weekend day”, which is true.</p>
 <p>Its contrapositive is “if today is not a weekend day, then today is not Saturday”. It is also true, as <a href="#thm-contrapositive" class="quarto-xref">Theorem&nbsp;1</a> says it must be: Monday through Friday are the days that are not weekend days, and none of them is Saturday.</p>
 </div>
 </div>
@@ -1163,7 +1169,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-proof-by-contrapositive" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Proof by contrapositive)</strong></span> A <strong>proof by contrapositive</strong> <span class="citation" data-cites="wikipedia_contraposition">(<a href="#ref-wikipedia_contraposition" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is a <a href="../chapters/direct-proof.html#def-direct-proof">direct proof</a> of its <a href="#def-contrapositive">contrapositive</a>, “if <span class="math inline">\(\neg Q\)</span>, then <span class="math inline">\(\neg P\)</span>”: it assumes that <span class="math inline">\(Q\)</span> is false and reaches the conclusion that <span class="math inline">\(P\)</span> is false. By <a href="#thm-contrapositive" class="quarto-xref">Theorem&nbsp;1</a>, proving the contrapositive proves the original proposition.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Proof by contrapositive)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Proof_by_contrapositive">proof by contrapositive</a></strong> <span class="citation" data-cites="wikipedia_contraposition">(<a href="#ref-wikipedia_contraposition" role="doc-biblioref">Wikipedia contributors 2026a</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is a <a href="../chapters/direct-proof.html#def-direct-proof">direct proof</a> of its <a href="#def-contrapositive">contrapositive</a>, “if <span class="math inline">\(\neg Q\)</span>, then <span class="math inline">\(\neg P\)</span>”: it assumes that <span class="math inline">\(Q\)</span> is false and reaches the conclusion that <span class="math inline">\(P\)</span> is false. By <a href="#thm-contrapositive" class="quarto-xref">Theorem&nbsp;1</a>, proving the contrapositive proves the original proposition.</p>
 </div>
 </div>
 </div>
@@ -1175,8 +1181,8 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-five-product" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A product not divisible by <span class="math inline">\(5\)</span>)</strong></span> Claim: let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be integers. If <span class="math inline">\(5 \nmid xy\)</span>, then <span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>.</p>
-<p>A direct proof would start from <span class="math inline">\(5 \nmid xy\)</span>, which says only that <span class="math inline">\(xy\)</span> is not <span class="math inline">\(5\)</span> times an integer, and gives no equation to work with. By <a href="../chapters/equivalence-negation.html#thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, the negation of “<span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>” is “<span class="math inline">\(5 \mid x\)</span> or <span class="math inline">\(5 \mid y\)</span>”, so the contrapositive (<a href="#def-contrapositive" class="quarto-xref">Definition&nbsp;2</a>) is “if <span class="math inline">\(5 \mid x\)</span> or <span class="math inline">\(5 \mid y\)</span>, then <span class="math inline">\(5 \mid xy\)</span>”. We prove it by cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
+<p><span class="theorem-title"><strong>Example 4 (A product not divisible by <span class="math inline">\(5\)</span>)</strong></span> Claim: let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be integers. If <span class="math inline">\(5 \nmid xy\)</span>, then <span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>.</p>
+<p>A direct proof would start from <span class="math inline">\(5 \nmid xy\)</span>, which says only that <span class="math inline">\(xy\)</span> is not <span class="math inline">\(5\)</span> times an integer, and gives no equation to work with. By <a href="../chapters/equivalence-negation.html#thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, the negation of “<span class="math inline">\(5 \nmid x\)</span> and <span class="math inline">\(5 \nmid y\)</span>” is “<span class="math inline">\(5 \mid x\)</span> or <span class="math inline">\(5 \mid y\)</span>”, so the contrapositive (<a href="#def-contrapositive" class="quarto-xref">Definition&nbsp;1</a>) is “if <span class="math inline">\(5 \mid x\)</span> or <span class="math inline">\(5 \mid y\)</span>, then <span class="math inline">\(5 \mid xy\)</span>”. We prove it by cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
 <p><strong>Case 1: <span class="math inline">\(5 \mid x\)</span>.</strong> Then <span class="math inline">\(x = 5c\)</span> for some integer <span class="math inline">\(c\)</span> (<a href="../chapters/direct-proof.html#def-divides">Definition: Divides</a>), so</p>
 <p><span id="eqn-a4b74fe9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1201,8 +1207,8 @@ xy
 </div>
 <div class="callout-body-container">
 <div id="exm-proof-by-contrapositive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (If <span class="math inline">\(x^2 + 3x &lt; 0\)</span>, then <span class="math inline">\(x &lt; 0\)</span>)</strong></span> Claim: for every <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span>, if <span class="math inline">\(x^2 + 3x &lt; 0\)</span>, then <span class="math inline">\(x &lt; 0\)</span>.</p>
-<p>A <a href="../chapters/direct-proof.html#def-direct-proof">direct proof</a> would have to start from the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> <span class="math inline">\(x^2 + 3x &lt; 0\)</span>, which says little about <span class="math inline">\(x\)</span> on its own. The contrapositive (<a href="#def-contrapositive" class="quarto-xref">Definition&nbsp;2</a>) is “if <span class="math inline">\(x \ge 0\)</span>, then <span class="math inline">\(x^2 + 3x \ge 0\)</span>”, and its assumption is easier to use.</p>
+<p><span class="theorem-title"><strong>Example 5 (If <span class="math inline">\(x^2 + 3x &lt; 0\)</span>, then <span class="math inline">\(x &lt; 0\)</span>)</strong></span> Claim: for every <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span>, if <span class="math inline">\(x^2 + 3x &lt; 0\)</span>, then <span class="math inline">\(x &lt; 0\)</span>.</p>
+<p>A <a href="../chapters/direct-proof.html#def-direct-proof">direct proof</a> would have to start from the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> <span class="math inline">\(x^2 + 3x &lt; 0\)</span>, which says little about <span class="math inline">\(x\)</span> on its own. The contrapositive (<a href="#def-contrapositive" class="quarto-xref">Definition&nbsp;1</a>) is “if <span class="math inline">\(x \ge 0\)</span>, then <span class="math inline">\(x^2 + 3x \ge 0\)</span>”, and its assumption is easier to use.</p>
 <p>Suppose <span class="math inline">\(x \ge 0\)</span>. Then <span class="math inline">\(x^2 = x \cdot x \ge 0\)</span>, because a product of two nonnegative numbers is nonnegative, <!-- check-term-links: allow --> and <span class="math inline">\(3x \ge 0\)</span>, because <span class="math inline">\(3 &gt; 0\)</span> and <span class="math inline">\(x \ge 0\)</span>. So</p>
 <p><span id="eqn-f3ea24fa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1225,7 +1231,7 @@ x^2 + 3x
 </div>
 <div class="callout-body-container">
 <div id="rem-contrapositive-template" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The shape of a proof by contrapositive). </span>A proof by contrapositive (<a href="#def-proof-by-contrapositive" class="quarto-xref">Definition&nbsp;3</a>) of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” has this shape:</p>
+<p><span class="proof-title"><em>Remark 1</em> (The shape of a proof by contrapositive). </span>A proof by contrapositive (<a href="#def-proof-by-contrapositive" class="quarto-xref">Definition&nbsp;2</a>) of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” has this shape:</p>
 <blockquote class="blockquote">
 <div class="line-block">Suppose <span class="math inline">\(\neg Q\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
 Therefore <span class="math inline">\(\neg P\)</span>.</div>
@@ -1260,7 +1266,7 @@ Therefore <span class="math inline">\(\neg P\)</span>.</div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-square-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>We prove the contrapositive (<a href="#def-proof-by-contrapositive" class="quarto-xref">Definition&nbsp;3</a>): if <span class="math inline">\(3 \mid n\)</span>, then <span class="math inline">\(3 \mid n^2\)</span>.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>We prove the contrapositive (<a href="#def-proof-by-contrapositive" class="quarto-xref">Definition&nbsp;2</a>): if <span class="math inline">\(3 \mid n\)</span>, then <span class="math inline">\(3 \mid n^2\)</span>.</p>
 <p>Suppose <span class="math inline">\(3 \mid n\)</span>. Then <span class="math inline">\(n = 3c\)</span> for some integer <span class="math inline">\(c\)</span> (<a href="../chapters/direct-proof.html#def-divides">Definition: Divides</a>), so</p>
 <p><span id="eqn-0929821a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1278,8 +1284,8 @@ n^2
 </div>
 </div>
 </div>
-</section><section id="sec-proof-by-contradiction" class="level1" data-number="3"><h1 data-number="3">
-<span class="header-section-number">3</span> Proof by contradiction</h1>
+</section><section id="sec-proof-by-contradiction" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Proof by contradiction</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1329,7 +1335,7 @@ n^2
 </div>
 <div class="callout-body-container">
 <div id="def-proof-by-contradiction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Proof by contradiction)</strong></span> A <strong>proof by contradiction</strong> <span class="citation" data-cites="wikipedia_proof_by_contradiction">(<a href="#ref-wikipedia_proof_by_contradiction" role="doc-biblioref">Wikipedia contributors 2026f</a>)</span> of a proposition <span class="math inline">\(P\)</span> assumes that <span class="math inline">\(P\)</span> is false, and derives from that assumption a proposition that is known to be false.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Proof by contradiction)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/proof_by_contradiction">proof by contradiction</a></strong> <span class="citation" data-cites="wikipedia_proof_by_contradiction">(<a href="#ref-wikipedia_proof_by_contradiction" role="doc-biblioref">Wikipedia contributors 2026e</a>)</span> of a proposition <span class="math inline">\(P\)</span> assumes that <span class="math inline">\(P\)</span> is false, and derives from that assumption a proposition that is known to be false.</p>
 </div>
 </div>
 </div>
@@ -1341,7 +1347,7 @@ n^2
 </div>
 <div class="callout-body-container">
 <div id="exm-proof-by-contradiction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (No integer is both even and odd)</strong></span> Suppose, for contradiction, that some integer <span class="math inline">\(n\)</span> is both even and odd (<a href="../chapters/direct-proof.html#def-even-odd">definition</a>). Then <span class="math inline">\(n = 2j\)</span> and <span class="math inline">\(n = 2k + 1\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
+<p><span class="theorem-title"><strong>Example 6 (No integer is both even and odd)</strong></span> Suppose, for contradiction, that some integer <span class="math inline">\(n\)</span> is both even and odd (<a href="../chapters/direct-proof.html#def-even-odd">definition</a>). Then <span class="math inline">\(n = 2j\)</span> and <span class="math inline">\(n = 2k + 1\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
 <p><span id="eqn-de90ed4c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2j &amp;= 2k + 1
@@ -1399,7 +1405,7 @@ j - k &amp;= \tfrac{1}{2}
 </div>
 <div class="callout-body-container">
 <div id="exm-proof-by-contradiction-truth-table" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A truth table for a proof by contradiction)</strong></span> There are only four ways to assign truth values to <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>. The code lists them, with the truth value of <span class="math inline">\(\neg P \Rightarrow Q\)</span>, and marks the rows where <span class="math inline">\(\neg P \Rightarrow Q\)</span> is true and <span class="math inline">\(Q\)</span> is false.</p>
+<p><span class="theorem-title"><strong>Example 7 (A truth table for a proof by contradiction)</strong></span> There are only four ways to assign truth values to <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>. The code lists them, with the truth value of <span class="math inline">\(\neg P \Rightarrow Q\)</span>, and marks the rows where <span class="math inline">\(\neg P \Rightarrow Q\)</span> is true and <span class="math inline">\(Q\)</span> is false.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html">expand.grid</a></span><span class="op">(</span>Q <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">TRUE</span>, <span class="cn">FALSE</span><span class="op">)</span>, P <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">TRUE</span>, <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">tt</span><span class="op">$</span><span class="va">not_P_implies_Q</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="op">(</span><span class="op">!</span><span class="va">tt</span><span class="op">$</span><span class="va">P</span><span class="op">)</span> <span class="op">|</span> <span class="va">tt</span><span class="op">$</span><span class="va">Q</span></span>
@@ -1505,7 +1511,7 @@ P \equiv \mathopen{}\left(\neg P \Rightarrow (C \land \neg C)\right)\mathclose{}
 </div>
 <div class="callout-body-container">
 <div id="exm-contradiction-works" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The six and nine proof, read through the theorem)</strong></span> In <a href="#sol-six-nine" class="quarto-xref">Solution&nbsp;4</a>, <span class="math inline">\(P\)</span> is “there are no integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 9n = 1\)</span>”, and <span class="math inline">\(C\)</span> is “<span class="math inline">\(3 \mid 1\)</span>”. The solution assumed <span class="math inline">\(\neg P\)</span>, that such integers exist, and derived both <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span>. That proves <span class="math inline">\(\neg P \Rightarrow (C \land \neg C)\)</span>, so, by <a href="#thm-contradiction-works" class="quarto-xref">Theorem&nbsp;3</a>, it proves <span class="math inline">\(P\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (The six and nine proof, read through the theorem)</strong></span> In <a href="#sol-six-nine" class="quarto-xref">Solution&nbsp;4</a>, <span class="math inline">\(P\)</span> is “there are no integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(6m + 9n = 1\)</span>”, and <span class="math inline">\(C\)</span> is “<span class="math inline">\(3 \mid 1\)</span>”. The solution assumed <span class="math inline">\(\neg P\)</span>, that such integers exist, and derived both <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span>. That proves <span class="math inline">\(\neg P \Rightarrow (C \land \neg C)\)</span>, so, by <a href="#thm-contradiction-works" class="quarto-xref">Theorem&nbsp;3</a>, it proves <span class="math inline">\(P\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1517,12 +1523,12 @@ P \equiv \mathopen{}\left(\neg P \Rightarrow (C \land \neg C)\right)\mathclose{}
 </div>
 <div class="callout-body-container">
 <div id="rem-contradiction-template" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (The shape of a proof by contradiction). </span>A proof by contradiction (<a href="#def-proof-by-contradiction" class="quarto-xref">Definition&nbsp;4</a>) of a proposition <span class="math inline">\(P\)</span> has this shape:</p>
+<p><span class="proof-title"><em>Remark 2</em> (The shape of a proof by contradiction). </span>A proof by contradiction (<a href="#def-proof-by-contradiction" class="quarto-xref">Definition&nbsp;3</a>) of a proposition <span class="math inline">\(P\)</span> has this shape:</p>
 <blockquote class="blockquote">
 <div class="line-block">Suppose <span class="math inline">\(\neg P\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
 Therefore <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span>.</div>
 </blockquote>
-<p>Two things differ from a proof by contrapositive (<a href="#rem-contrapositive-template" class="quarto-xref">Remark&nbsp;2</a>). <span class="math inline">\(P\)</span> need not be a conditional. And the proof does not know <span class="math inline">\(C\)</span> in advance: any proposition <span class="math inline">\(C\)</span> for which the argument derives both <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span> will do.</p>
+<p>Two things differ from a proof by contrapositive (<a href="#rem-contrapositive-template" class="quarto-xref">Remark&nbsp;1</a>). <span class="math inline">\(P\)</span> need not be a conditional. And the proof does not know <span class="math inline">\(C\)</span> in advance: any proposition <span class="math inline">\(C\)</span> for which the argument derives both <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span> will do.</p>
 </div>
 </div>
 </div>
@@ -1534,12 +1540,12 @@ Therefore <span class="math inline">\(C\)</span> and <span class="math inline">\
 </div>
 <div class="callout-body-container">
 <div id="rem-conditional-contradiction" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Proving a conditional by contradiction). </span>To prove “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” by contradiction, suppose its negation, which is “<span class="math inline">\(P\)</span> and <span class="math inline">\(\neg Q\)</span>” (<a href="../chapters/equivalence-negation.html#thm-negate-conditional">Theorem: Negating a conditional</a>):</p>
+<p><span class="proof-title"><em>Remark 3</em> (Proving a conditional by contradiction). </span>To prove “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” by contradiction, suppose its negation, which is “<span class="math inline">\(P\)</span> and <span class="math inline">\(\neg Q\)</span>” (<a href="../chapters/equivalence-negation.html#thm-negate-conditional">Theorem: Negating a conditional</a>):</p>
 <blockquote class="blockquote">
 <div class="line-block">Suppose <span class="math inline">\(P\)</span> and <span class="math inline">\(\neg Q\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
 Therefore <span class="math inline">\(C\)</span> and <span class="math inline">\(\neg C\)</span>.</div>
 </blockquote>
-<p>A proof by contrapositive (<a href="#rem-contrapositive-template" class="quarto-xref">Remark&nbsp;2</a>) assumes only <span class="math inline">\(\neg Q\)</span>, and has the fixed goal <span class="math inline">\(\neg P\)</span>. A proof by contradiction assumes both <span class="math inline">\(P\)</span> and <span class="math inline">\(\neg Q\)</span>, and any contradiction will do.</p>
+<p>A proof by contrapositive (<a href="#rem-contrapositive-template" class="quarto-xref">Remark&nbsp;1</a>) assumes only <span class="math inline">\(\neg Q\)</span>, and has the fixed goal <span class="math inline">\(\neg P\)</span>. A proof by contradiction assumes both <span class="math inline">\(P\)</span> and <span class="math inline">\(\neg Q\)</span>, and any contradiction will do.</p>
 </div>
 </div>
 </div>
@@ -1551,7 +1557,7 @@ Therefore <span class="math inline">\(C\)</span> and <span class="math inline">\
 </div>
 <div class="callout-body-container">
 <div id="exm-number-plus-reciprocal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (A number plus its reciprocal)</strong></span> Claim: let <span class="math inline">\(x\)</span> be a real number. If <span class="math inline">\(x &gt; 0\)</span>, then <span class="math inline">\(x + \frac{1}{x} \ge 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 9 (A number plus its reciprocal)</strong></span> Claim: let <span class="math inline">\(x\)</span> be a real number. If <span class="math inline">\(x &gt; 0\)</span>, then <span class="math inline">\(x + \frac{1}{x} \ge 2\)</span>.</p>
 <p>Suppose, for contradiction, that <span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(x + \frac{1}{x} &lt; 2\)</span>. Since <span class="math inline">\(x &gt; 0\)</span>, multiplying both sides by <span class="math inline">\(x\)</span> keeps the inequality, so</p>
 <p><span id="eqn-7e0ec1b2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1613,8 +1619,8 @@ x^2 - 2x + 1
 </div>
 </div>
 </div>
-</section><section id="sec-irrational" class="level1" data-number="4"><h1 data-number="4">
-<span class="header-section-number">4</span> Irrational numbers</h1>
+</section><section id="sec-irrational" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Irrational numbers</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1652,7 +1658,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="def-rational-numbers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Rational numbers)</strong></span> A <strong>rational number</strong> <span class="citation" data-cites="wikipedia_rational_number">(<a href="#ref-wikipedia_rational_number" role="doc-biblioref">Wikipedia contributors 2026h</a>)</span> is a number that can be written as a fraction <span class="math inline">\(\frac{a}{b}\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are integers (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>) and <span class="math inline">\(b \ne 0\)</span>. The set of rational numbers is written <span class="math inline">\(\mathbb{Q}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 4 (Rational numbers)</strong></span> A <strong>rational number</strong> <span class="citation" data-cites="wikipedia_rational_number">(<a href="#ref-wikipedia_rational_number" role="doc-biblioref">Wikipedia contributors 2026g</a>)</span> is a number that can be written as a fraction <span class="math inline">\(\frac{a}{b}\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are integers (<a href="../chapters/direct-proof.html#def-integers">Definition: Integers</a>) and <span class="math inline">\(b \ne 0\)</span>. The set of rational numbers is written <span class="math inline">\(\mathbb{Q}\)</span>:</p>
 <p><span id="eqn-cf45867f" class="equation-anchor-auto"><span class="math display">\[\mathbb{Q} \stackrel{\text{def}}{=}\mathopen{}\left\{\frac{a}{b} : a \in \mathbb{Z},\ b \in \mathbb{Z},\ b \ne 0\right\}\mathclose{}\]</span></span></p>
 </div>
 </div>
@@ -1665,7 +1671,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="exm-rational-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Rational numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Rational numbers)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <span class="math inline">\(\frac{3}{4}\)</span> is rational, with <span class="math inline">\(a = 3\)</span> and <span class="math inline">\(b = 4\)</span>.</li>
@@ -1686,7 +1692,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="def-irrational-numbers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Irrational numbers)</strong></span> An <strong>irrational number</strong> <span class="citation" data-cites="wikipedia_irrational_number">(<a href="#ref-wikipedia_irrational_number" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span> is a real number (<a href="../chapters/sets.html#def-real-numbers">Definition: Real numbers</a>) that is not rational (<a href="#def-rational-numbers" class="quarto-xref">Definition&nbsp;5</a>).</p>
+<p><span class="theorem-title"><strong>Definition 5 (Irrational numbers)</strong></span> An <strong>irrational number</strong> <span class="citation" data-cites="wikipedia_irrational_number">(<a href="#ref-wikipedia_irrational_number" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span> is a real number (<a href="../chapters/sets.html#def-real-numbers">Definition: Real numbers</a>) that is not rational (<a href="#def-rational-numbers" class="quarto-xref">Definition&nbsp;4</a>).</p>
 </div>
 </div>
 </div>
@@ -1698,12 +1704,12 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="exm-irrational-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Irrational numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (Irrational numbers)</strong></span> &nbsp;</p>
 <ul>
 <li>
-<span class="math inline">\(\sqrt{2} = 1.41421\ldots\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of <span class="math inline">\(2\)</span>, is irrational: no fraction of integers <span class="math inline">\(\frac{a}{b}\)</span> squares to <span class="math inline">\(2\)</span> <span class="citation" data-cites="wikipedia_square_root_of_2">(<a href="#ref-wikipedia_square_root_of_2" role="doc-biblioref">Wikipedia contributors 2026i</a>)</span>.</li>
+<span class="math inline">\(\sqrt{2} = 1.41421\ldots\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of <span class="math inline">\(2\)</span>, is irrational: no fraction of integers <span class="math inline">\(\frac{a}{b}\)</span> squares to <span class="math inline">\(2\)</span> <span class="citation" data-cites="wikipedia_square_root_of_2">(<a href="#ref-wikipedia_square_root_of_2" role="doc-biblioref">Wikipedia contributors 2026h</a>)</span>.</li>
 <li>
-<span class="math inline">\(\pi = 3.14159\ldots\)</span> is irrational <span class="citation" data-cites="wikipedia_proof_that_pi_is_irrational">(<a href="#ref-wikipedia_proof_that_pi_is_irrational" role="doc-biblioref">Wikipedia contributors 2026g</a>)</span>.</li>
+<span class="math inline">\(\pi = 3.14159\ldots\)</span> is irrational <span class="citation" data-cites="wikipedia_proof_that_pi_is_irrational">(<a href="#ref-wikipedia_proof_that_pi_is_irrational" role="doc-biblioref">Wikipedia contributors 2026f</a>)</span>.</li>
 <li>
 <span class="math inline">\(1.5\)</span> is not irrational, because <span class="math inline">\(1.5 = \frac{3}{2}\)</span> is rational.</li>
 </ul>
@@ -1718,7 +1724,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="rem-well-ordering" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Smallest elements). </span>These notes use one more fact about the integers without proving it <span class="citation" data-cites="wikipedia_well_ordering_principle">(<a href="#ref-wikipedia_well_ordering_principle" role="doc-biblioref">Wikipedia contributors 2026j</a>)</span>:</p>
+<p><span class="proof-title"><em>Remark 4</em> (Smallest elements). </span>These notes use one more fact about the integers without proving it <span class="citation" data-cites="wikipedia_well_ordering_principle">(<a href="#ref-wikipedia_well_ordering_principle" role="doc-biblioref">Wikipedia contributors 2026i</a>)</span>:</p>
 <ul>
 <li>every set of positive integers that has at least one element has a smallest element.</li>
 </ul>
@@ -1734,7 +1740,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="thm-sqrt-two" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (<span class="math inline">\(\sqrt{2}\)</span> is irrational)</strong></span> The square root of <span class="math inline">\(2\)</span> is irrational (<a href="#def-irrational-numbers" class="quarto-xref">Definition&nbsp;6</a>) <span class="citation" data-cites="wikipedia_square_root_of_2">(<a href="#ref-wikipedia_square_root_of_2" role="doc-biblioref">Wikipedia contributors 2026i</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 4 (<span class="math inline">\(\sqrt{2}\)</span> is irrational)</strong></span> The square root of <span class="math inline">\(2\)</span> is irrational (<a href="#def-irrational-numbers" class="quarto-xref">Definition&nbsp;5</a>) <span class="citation" data-cites="wikipedia_square_root_of_2">(<a href="#ref-wikipedia_square_root_of_2" role="doc-biblioref">Wikipedia contributors 2026h</a>)</span>.</p>
 </div>
 </div>
 </div>
@@ -1752,7 +1758,7 @@ x^2 - 2x + 1
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Suppose, for contradiction, that <span class="math inline">\(\sqrt{2}\)</span> is rational (<a href="#def-rational-numbers" class="quarto-xref">Definition&nbsp;5</a>). Then <span class="math inline">\(\sqrt{2} = \frac{a}{b}\)</span> for some integers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(b \ne 0\)</span>. Since <span class="math inline">\(\sqrt{2} &gt; 0\)</span>, we can take <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> positive (if <span class="math inline">\(b &lt; 0\)</span>, replace <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(-a\)</span> and <span class="math inline">\(-b\)</span>). So the set of positive integers <span class="math inline">\(b\)</span> for which <span class="math inline">\(\sqrt{2}\, b\)</span> is an integer has an element, and by <a href="#rem-well-ordering" class="quarto-xref">Remark&nbsp;5</a> it has a smallest element. Let <span class="math inline">\(b\)</span> be that smallest element, and let <span class="math inline">\(a = \sqrt{2}\, b\)</span>, a positive integer.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose, for contradiction, that <span class="math inline">\(\sqrt{2}\)</span> is rational (<a href="#def-rational-numbers" class="quarto-xref">Definition&nbsp;4</a>). Then <span class="math inline">\(\sqrt{2} = \frac{a}{b}\)</span> for some integers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(b \ne 0\)</span>. Since <span class="math inline">\(\sqrt{2} &gt; 0\)</span>, we can take <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> positive (if <span class="math inline">\(b &lt; 0\)</span>, replace <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(-a\)</span> and <span class="math inline">\(-b\)</span>). So the set of positive integers <span class="math inline">\(b\)</span> for which <span class="math inline">\(\sqrt{2}\, b\)</span> is an integer has an element, and by <a href="#rem-well-ordering" class="quarto-xref">Remark&nbsp;4</a> it has a smallest element. Let <span class="math inline">\(b\)</span> be that smallest element, and let <span class="math inline">\(a = \sqrt{2}\, b\)</span>, a positive integer.</p>
 <p>By <a href="#sol-sqrt-bounds" class="quarto-xref">Solution&nbsp;6</a>, <span class="math inline">\(b &lt; a &lt; 2b\)</span>, so <span class="math inline">\(b' = a - b\)</span> is an integer with <span class="math inline">\(0 &lt; b' &lt; b\)</span>. Let <span class="math inline">\(a' = 2b - a\)</span>, also an integer. Then</p>
 <p><span id="eqn-4e1f28c4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1781,13 +1787,13 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="exm-sqrt-two-step" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (The step in the proof, on a fraction near <span class="math inline">\(\sqrt{2}\)</span>)</strong></span> The proof of <a href="#thm-sqrt-two" class="quarto-xref">Theorem&nbsp;4</a> turns a fraction <span class="math inline">\(\frac{a}{b}\)</span> into <span class="math inline">\(\frac{2b - a}{a - b}\)</span>. Applied to <span class="math inline">\(\frac{7}{5} = 1.4\)</span>, whose square is <span class="math inline">\(\frac{49}{25} = 1.96\)</span>, it gives <span class="math inline">\(\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5\)</span>, whose square is <span class="math inline">\(\frac{9}{4} = 2.25\)</span>. Neither fraction is exactly <span class="math inline">\(\sqrt{2}\)</span>, and the step moved from denominator <span class="math inline">\(5\)</span> to the smaller denominator <span class="math inline">\(2\)</span>. If some fraction were exactly <span class="math inline">\(\sqrt{2}\)</span>, the step would give another fraction exactly equal to <span class="math inline">\(\sqrt{2}\)</span>, with a smaller positive denominator, and a smallest positive denominator could not exist.</p>
+<p><span class="theorem-title"><strong>Example 12 (The step in the proof, on a fraction near <span class="math inline">\(\sqrt{2}\)</span>)</strong></span> The proof of <a href="#thm-sqrt-two" class="quarto-xref">Theorem&nbsp;4</a> turns a fraction <span class="math inline">\(\frac{a}{b}\)</span> into <span class="math inline">\(\frac{2b - a}{a - b}\)</span>. Applied to <span class="math inline">\(\frac{7}{5} = 1.4\)</span>, whose square is <span class="math inline">\(\frac{49}{25} = 1.96\)</span>, it gives <span class="math inline">\(\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5\)</span>, whose square is <span class="math inline">\(\frac{9}{4} = 2.25\)</span>. Neither fraction is exactly <span class="math inline">\(\sqrt{2}\)</span>, and the step moved from denominator <span class="math inline">\(5\)</span> to the smaller denominator <span class="math inline">\(2\)</span>. If some fraction were exactly <span class="math inline">\(\sqrt{2}\)</span>, the step would give another fraction exactly equal to <span class="math inline">\(\sqrt{2}\)</span>, with a smaller positive denominator, and a smallest positive denominator could not exist.</p>
 </div>
 </div>
 </div>
 </div>
-</section><section id="sec-primes" class="level1" data-number="5"><h1 data-number="5">
-<span class="header-section-number">5</span> Infinitely many primes</h1>
+</section><section id="sec-primes" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Infinitely many primes</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1833,7 +1839,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="def-prime" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Prime number)</strong></span> An <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span> is <strong>prime</strong> if no <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> other than <span class="math inline">\(1\)</span> and <span class="math inline">\(n\)</span> <a href="../chapters/direct-proof.html#def-divides">divides</a> it <span class="citation" data-cites="wikipedia_prime_number">(<a href="#ref-wikipedia_prime_number" role="doc-biblioref">Wikipedia contributors 2026e</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 6 (Prime number)</strong></span> An <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span> is <strong>prime</strong> if no <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> other than <span class="math inline">\(1\)</span> and <span class="math inline">\(n\)</span> <a href="../chapters/direct-proof.html#def-divides">divides</a> it <span class="citation" data-cites="wikipedia_prime_number">(<a href="#ref-wikipedia_prime_number" role="doc-biblioref">Wikipedia contributors 2026d</a>)</span>.</p>
 </div>
 </div>
 </div>
@@ -1845,7 +1851,7 @@ x^2 - 2x + 1
 </div>
 <div class="callout-body-container">
 <div id="exm-prime" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Primes and non-primes)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Primes and non-primes)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <span class="math inline">\(7\)</span> is <a href="#def-prime">prime</a>: none of <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(6\)</span> <a href="../chapters/direct-proof.html#def-divides">divides</a> <span class="math inline">\(7\)</span>, and no <a href="../chapters/direct-proof.html#def-integers">integer</a> above <span class="math inline">\(7\)</span> does, so its only positive divisors are <span class="math inline">\(1\)</span> and <span class="math inline">\(7\)</span>. The primes below <span class="math inline">\(15\)</span> are <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(7\)</span>, <span class="math inline">\(11\)</span> and <span class="math inline">\(13\)</span>.</li>
@@ -1859,30 +1865,18 @@ x^2 - 2x + 1
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-remark no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="rem-prime-divisor" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Every integer above one has a prime divisor). </span>These notes use one more fact without proving it:</p>
-<ul>
-<li>every integer <span class="math inline">\(n \ge 2\)</span> is divisible by at least one prime (<a href="#def-prime" class="quarto-xref">Definition&nbsp;7</a>).</li>
-</ul>
-<p>For example, <span class="math inline">\(91\)</span> is divisible by the primes <span class="math inline">\(7\)</span> and <span class="math inline">\(13\)</span>, since <span class="math inline">\(91 = 7 \cdot 13\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
 <div class="callout callout-style-simple callout-lem no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<div id="thm-infinitely-many-primes" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (There are infinitely many primes)</strong></span> There are infinitely many prime numbers (<a href="#def-prime" class="quarto-xref">Definition&nbsp;7</a>) <span class="citation" data-cites="wikipedia_euclids_theorem">(<a href="#ref-wikipedia_euclids_theorem" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>.</p>
+<div id="thm-prime-divisor" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Every integer above one has a prime divisor)</strong></span> For every <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span>, some <a href="#def-prime">prime</a> <span class="math inline">\(p\)</span> <a href="../chapters/direct-proof.html#def-divides">divides</a> <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-prime-divisor"><span class="math display">\[
+p \mid n.
+\tag{1}\]</span></span></p>
+<p>For example, <span class="math inline">\(91\)</span> is divisible by the primes <span class="math inline">\(7\)</span> and <span class="math inline">\(13\)</span>, since <span class="math inline">\(91 = 7 \cdot 13\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1900,11 +1894,42 @@ x^2 - 2x + 1
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(n \ge 2\)</span> be an integer, and let <span class="math inline">\(D\)</span> be the set of integers <span class="math inline">\(d \ge 2\)</span> with <span class="math inline">\(d \mid n\)</span>. Since <span class="math inline">\(n = n \cdot 1\)</span>, <span class="math inline">\(n \mid n\)</span>, so <span class="math inline">\(n\)</span> is an element of <span class="math inline">\(D\)</span>. So <span class="math inline">\(D\)</span> is a set of positive integers with at least one element, and by <a href="#rem-well-ordering" class="quarto-xref">Remark&nbsp;4</a> it has a smallest element. Let <span class="math inline">\(p\)</span> be that smallest element.</p>
+<p>Suppose, for contradiction, that <span class="math inline">\(p\)</span> is not prime. Then by <a href="#def-prime" class="quarto-xref">Definition&nbsp;6</a> some positive integer <span class="math inline">\(c\)</span> other than <span class="math inline">\(1\)</span> and <span class="math inline">\(p\)</span> divides <span class="math inline">\(p\)</span>: <span class="math inline">\(p = c k\)</span> for some integer <span class="math inline">\(k\)</span>. Since <span class="math inline">\(p &gt; 0\)</span> and <span class="math inline">\(c &gt; 0\)</span>, <span class="math inline">\(k &gt; 0\)</span>, so <span class="math inline">\(k \ge 1\)</span> and <span class="math inline">\(p = c k \ge c\)</span>. Since <span class="math inline">\(c \ne 1\)</span>, <span class="math inline">\(c \ge 2\)</span>. Since <span class="math inline">\(c \ne p\)</span>, <span class="math inline">\(c &lt; p\)</span>. Since <span class="math inline">\(c \mid p\)</span> and <span class="math inline">\(p \mid n\)</span>, <a href="../chapters/direct-proof.html#sol-divides-transitive">Solution</a> gives <span class="math inline">\(c \mid n\)</span>, so <span class="math inline">\(c\)</span> is an element of <span class="math inline">\(D\)</span> that is smaller than <span class="math inline">\(p\)</span>. That contradicts the choice of <span class="math inline">\(p\)</span> as the smallest element of <span class="math inline">\(D\)</span>. So <span class="math inline">\(p\)</span> is prime, and <span class="math inline">\(p \mid n\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-lem no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="thm-infinitely-many-primes" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (There are infinitely many primes)</strong></span> There are infinitely many prime numbers (<a href="#def-prime" class="quarto-xref">Definition&nbsp;6</a>) <span class="citation" data-cites="wikipedia_euclids_theorem">(<a href="#ref-wikipedia_euclids_theorem" role="doc-biblioref">Wikipedia contributors 2026b</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose, for contradiction, that there are only finitely many primes, and list them all as <span class="math inline">\(p_1, p_2, \ldots, p_k\)</span>. The list is not empty, because <span class="math inline">\(2\)</span> is prime. Let</p>
 <p><span id="eqn-384d0ee2" class="equation-anchor-auto"><span class="math display">\[
 N = p_1 p_2 \cdots p_k + 1.
 \]</span></span></p>
-<p>Each <span class="math inline">\(p_i \ge 2\)</span>, so <span class="math inline">\(N \ge 3\)</span>, and by <a href="#rem-prime-divisor" class="quarto-xref">Remark&nbsp;6</a> some prime <span class="math inline">\(p\)</span> divides <span class="math inline">\(N\)</span>: <span class="math inline">\(N = p s\)</span> for some integer <span class="math inline">\(s\)</span>. The list holds every prime, so <span class="math inline">\(p\)</span> is one of <span class="math inline">\(p_1, \ldots, p_k\)</span>, and so <span class="math inline">\(p\)</span> also divides their product: <span class="math inline">\(p_1 p_2 \cdots p_k = p t\)</span> for some integer <span class="math inline">\(t\)</span>. Then</p>
+<p>Each <span class="math inline">\(p_i \ge 2\)</span>, so <span class="math inline">\(N \ge 3\)</span>, and by <a href="#thm-prime-divisor" class="quarto-xref">Theorem&nbsp;5</a> some prime <span class="math inline">\(p\)</span> divides <span class="math inline">\(N\)</span>: <span class="math inline">\(N = p s\)</span> for some integer <span class="math inline">\(s\)</span>. The list holds every prime, so <span class="math inline">\(p\)</span> is one of <span class="math inline">\(p_1, \ldots, p_k\)</span>, and so <span class="math inline">\(p\)</span> also divides their product: <span class="math inline">\(p_1 p_2 \cdots p_k = p t\)</span> for some integer <span class="math inline">\(t\)</span>. Then</p>
 <p><span id="eqn-dda39491" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 1
@@ -1928,7 +1953,7 @@ N = p_1 p_2 \cdots p_k + 1.
 </div>
 <div class="callout-body-container">
 <div id="exm-euclid-number" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (The number <span class="math inline">\(N\)</span> in the proof)</strong></span> The proof of <a href="#thm-infinitely-many-primes" class="quarto-xref">Theorem&nbsp;5</a> does not claim that <span class="math inline">\(N\)</span> is prime.</p>
+<p><span class="theorem-title"><strong>Example 14 (The number <span class="math inline">\(N\)</span> in the proof)</strong></span> The proof of <a href="#thm-infinitely-many-primes" class="quarto-xref">Theorem&nbsp;6</a> does not claim that <span class="math inline">\(N\)</span> is prime.</p>
 <ul>
 <li>From the list <span class="math inline">\(2, 3, 5\)</span>, <span class="math inline">\(N = 2 \cdot 3 \cdot 5 + 1 = 31\)</span>, which is prime.</li>
 <li>From the list <span class="math inline">\(2, 3, 5, 7, 11, 13\)</span>, <span class="math inline">\(N = 30030 + 1 = 30031 = 59 \cdot 509\)</span>, which is not prime. Its prime divisors <span class="math inline">\(59\)</span> and <span class="math inline">\(509\)</span> are not in the list, which is what the proof needs: every list of primes misses some prime.</li>
@@ -1937,8 +1962,8 @@ N = p_1 p_2 \cdots p_k + 1.
 </div>
 </div>
 </div>
-</section><section id="sec-choosing-method" class="level1" data-number="6"><h1 data-number="6">
-<span class="header-section-number">6</span> Choosing a method</h1>
+</section><section id="sec-choosing-method" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> Choosing a method</h1>
 <div class="callout callout-style-simple callout-remark no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1946,27 +1971,64 @@ N = p_1 p_2 \cdots p_k + 1.
 </div>
 <div class="callout-body-container">
 <div id="rem-choosing-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Which method to try). </span></p>
+<p><span class="proof-title"><em>Remark 5</em> (Which method to try). </span></p>
 <ul>
 <li>Try a direct proof (<a href="../chapters/direct-proof.html#def-direct-proof">Definition: Direct proof</a>) first.</li>
-<li>Try the contrapositive (<a href="#def-proof-by-contrapositive" class="quarto-xref">Definition&nbsp;3</a>) when <span class="math inline">\(\neg Q\)</span> is the easier assumption (<a href="#rem-contrapositive-template" class="quarto-xref">Remark&nbsp;2</a>).</li>
-<li>Try contradiction (<a href="#def-proof-by-contradiction" class="quarto-xref">Definition&nbsp;4</a>) when the proposition says that something does not exist or is not true, as in “no integers satisfy”, “is irrational” or “infinitely many”: its negation hands you an object to work with.</li>
+<li>Try the contrapositive (<a href="#def-proof-by-contrapositive" class="quarto-xref">Definition&nbsp;2</a>) when <span class="math inline">\(\neg Q\)</span> is the easier assumption (<a href="#rem-contrapositive-template" class="quarto-xref">Remark&nbsp;1</a>).</li>
+<li>Try contradiction (<a href="#def-proof-by-contradiction" class="quarto-xref">Definition&nbsp;3</a>) when the proposition says that something does not exist or is not true, as in “no integers satisfy”, “is irrational” or “infinitely many”: its negation hands you an object to work with.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>WWU courses
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">
+<strong>After this: </strong><a href="https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&amp;subj_code_in=CSCI&amp;crse_numb_in=405">CSCI 405</a>
+</mark></li>
+</ul>
+<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">Each link opens the course's catalog entry. The topic-by-topic links are on <a href="https://morrison-lab.github.io/csci201/chapters/course-connections.html">Where CSCI 201 Fits</a>.</mark></p>
+</div>
+</div>
+</div>
+<div class="topic-neighborhood">
+<p>What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. See the <a href="https://morrison-lab.github.io/csci201/chapters/topic-map.html">full topic map</a>.</p>
+<pre class="mermaid mermaid-js">%% generated by tools/course_connections.py from data/course-connections.yml; do not edit
+flowchart TB
+  t_proof_contrapositive["contrapositive proofs"]
+  t_proof_contradiction["proofs by contradiction"]
+  t_induction["induction"]
+  t_proof_contradiction --&gt; t_induction
+  style t_proof_contrapositive fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  style t_proof_contradiction fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
+  style t_induction fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
+  click t_induction "https://morrison-lab.github.io/mcs/chapters/induction.html#sec-induction" "Open the notes" _blank
+</pre>
+</div>
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
-<li><a href="#def-congruence"><span class="quarto-xref">Definition&nbsp;1</span> (Congruence modulo <span class="math inline">\(n\)</span>)</a></li>
-<li><a href="#def-contrapositive"><span class="quarto-xref">Definition&nbsp;2</span> (Contrapositive)</a></li>
-<li><a href="#def-proof-by-contrapositive"><span class="quarto-xref">Definition&nbsp;3</span> (Proof by contrapositive)</a></li>
-<li><a href="#def-proof-by-contradiction"><span class="quarto-xref">Definition&nbsp;4</span> (Proof by contradiction)</a></li>
-<li><a href="#def-rational-numbers"><span class="quarto-xref">Definition&nbsp;5</span> (Rational numbers)</a></li>
-<li><a href="#def-irrational-numbers"><span class="quarto-xref">Definition&nbsp;6</span> (Irrational numbers)</a></li>
-<li><a href="#def-prime"><span class="quarto-xref">Definition&nbsp;7</span> (Prime number)</a></li>
+<li><a href="#def-contrapositive"><span class="quarto-xref">Definition&nbsp;1</span> (Contrapositive)</a></li>
+<li><a href="#def-proof-by-contrapositive"><span class="quarto-xref">Definition&nbsp;2</span> (Proof by contrapositive)</a></li>
+<li><a href="#def-proof-by-contradiction"><span class="quarto-xref">Definition&nbsp;3</span> (Proof by contradiction)</a></li>
+<li><a href="#def-rational-numbers"><span class="quarto-xref">Definition&nbsp;4</span> (Rational numbers)</a></li>
+<li><a href="#def-irrational-numbers"><span class="quarto-xref">Definition&nbsp;5</span> (Irrational numbers)</a></li>
+<li><a href="#def-prime"><span class="quarto-xref">Definition&nbsp;6</span> (Prime number)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-canonical_verify_ubuntu" class="csl-entry" role="listitem">
+Canonical. 2026. <em>How to Verify Your <span>Ubuntu</span> Download</em>. Ubuntu Tutorials. <a href="https://ubuntu.com/tutorials/how-to-verify-ubuntu">https://ubuntu.com/tutorials/how-to-verify-ubuntu</a>.
+</div>
 <div id="ref-wikipedia_contraposition" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Contraposition — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Contraposition">https://en.wikipedia.org/wiki/Contraposition</a>.
 </div>
@@ -1976,26 +2038,23 @@ Wikipedia contributors. 2026b. <em>Euclid’s Theorem — <span>Wikipedia</span>
 <div id="ref-wikipedia_irrational_number" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026c. <em>Irrational Number — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Irrational_number">https://en.wikipedia.org/wiki/Irrational_number</a>.
 </div>
-<div id="ref-wikipedia_modular_arithmetic" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em>Modular Arithmetic — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Modular_arithmetic">https://en.wikipedia.org/wiki/Modular_arithmetic</a>.
-</div>
 <div id="ref-wikipedia_prime_number" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026e. <em>Prime Number — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Prime_number">https://en.wikipedia.org/wiki/Prime_number</a>.
+Wikipedia contributors. 2026d. <em>Prime Number — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Prime_number">https://en.wikipedia.org/wiki/Prime_number</a>.
 </div>
 <div id="ref-wikipedia_proof_by_contradiction" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026f. <em>Proof by Contradiction — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Proof_by_contradiction">https://en.wikipedia.org/wiki/Proof_by_contradiction</a>.
+Wikipedia contributors. 2026e. <em>Proof by Contradiction — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Proof_by_contradiction">https://en.wikipedia.org/wiki/Proof_by_contradiction</a>.
 </div>
 <div id="ref-wikipedia_proof_that_pi_is_irrational" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026g. <em>Proof That Pi Is Irrational — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational">https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational</a>.
+Wikipedia contributors. 2026f. <em>Proof That Pi Is Irrational — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational">https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational</a>.
 </div>
 <div id="ref-wikipedia_rational_number" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026h. <em>Rational Number — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Rational_number">https://en.wikipedia.org/wiki/Rational_number</a>.
+Wikipedia contributors. 2026g. <em>Rational Number — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Rational_number">https://en.wikipedia.org/wiki/Rational_number</a>.
 </div>
 <div id="ref-wikipedia_square_root_of_2" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026i. <em>Square Root of 2 — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Square_root_of_2">https://en.wikipedia.org/wiki/Square_root_of_2</a>.
+Wikipedia contributors. 2026h. <em>Square Root of 2 — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Square_root_of_2">https://en.wikipedia.org/wiki/Square_root_of_2</a>.
 </div>
 <div id="ref-wikipedia_well_ordering_principle" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026j. <em>Well-Ordering Principle — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Well-ordering_principle">https://en.wikipedia.org/wiki/Well-ordering_principle</a>.
+Wikipedia contributors. 2026i. <em>Well-Ordering Principle — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Well-ordering_principle">https://en.wikipedia.org/wiki/Well-ordering_principle</a>.
 </div>
 </div>
 
@@ -3404,219 +3463,202 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>These come from those notes:</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the definition of congruence modulo $n$, and the point that it is not the mod operator;</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the human and mammal illustration of a contrapositive;</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the example of a product not divisible by $5$;</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the truth table showing why a proof by contradiction works;</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the outlines of a proof by contrapositive, a proof by contradiction,</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  and a proof of a conditional by contradiction;</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the definition and examples of a prime number, and the fact that every integer above one has a prime divisor;</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the statement that $\sqrt{2}$ is irrational (the proof here is different);</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Euclid's proof that there are infinitely many primes.</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>The exercises are new.</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="fu"># Congruence modulo $n$ {#sec-congruence}</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_minus-eight_exr.qmd &gt;}}</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_minus-eight_sol.qmd &gt;}}</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_congruence_def.qmd &gt;}}</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_congruence_exm.qmd &gt;}}</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_congruence_exm.qmd &gt;}}</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_congruence-notation_rem.qmd &gt;}}</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proof by contrapositive {#sec-proof-by-contrapositive}</span></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sum-odd_exr.qmd &gt;}}</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sum-odd_sol.qmd &gt;}}</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contrapositive_def.qmd &gt;}}</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contrapositive_exm.qmd &gt;}}</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contrapositive_exm.qmd &gt;}}</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contrapositive_thm.qmd &gt;}}</span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contrapositive-thm_exm.qmd &gt;}}</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contrapositive_def.qmd &gt;}}</span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_proof-by-contrapositive_exm.qmd &gt;}}</span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contrapositive_exm.qmd &gt;}}</span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contrapositive-template_rem.qmd &gt;}}</span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_square-three_exr.qmd &gt;}}</span>
-<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_square-three_sol.qmd &gt;}}</span>
-<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proof by contradiction {#sec-proof-by-contradiction}</span></span>
-<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_six-nine_exr.qmd &gt;}}</span>
-<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_six-nine_sol.qmd &gt;}}</span>
-<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction_def.qmd &gt;}}</span>
-<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction_exm.qmd &gt;}}</span>
-<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction_thm.qmd &gt;}}</span>
-<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction-truth-table_exm.qmd &gt;}}</span>
-<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contradiction-works_thm.qmd &gt;}}</span>
-<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contradiction-thm_exm.qmd &gt;}}</span>
-<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contradiction-template_rem.qmd &gt;}}</span>
-<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_conditional-contradiction_rem.qmd &gt;}}</span>
-<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_conditional-contradiction_exm.qmd &gt;}}</span>
-<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_difference-squares_exr.qmd &gt;}}</span>
-<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_difference-squares_sol.qmd &gt;}}</span>
-<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="fu"># Irrational numbers {#sec-irrational}</span></span>
-<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-bounds_exr.qmd &gt;}}</span>
-<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-bounds_sol.qmd &gt;}}</span>
-<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_rational-numbers_def.qmd &gt;}}</span>
-<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_rational-numbers_exm.qmd &gt;}}</span>
-<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_irrational-numbers_def.qmd &gt;}}</span>
-<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_irrational-numbers_exm.qmd &gt;}}</span>
-<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_well-ordering_rem.qmd &gt;}}</span>
-<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-two_thm.qmd &gt;}}</span>
-<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-two_exm.qmd &gt;}}</span>
-<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="fu"># Infinitely many primes {#sec-primes}</span></span>
-<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_which-prime_exr.qmd &gt;}}</span>
-<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_which-prime_sol.qmd &gt;}}</span>
-<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_prime_def.qmd &gt;}}</span>
-<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_prime_exm.qmd &gt;}}</span>
-<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_prime-divisor_rem.qmd &gt;}}</span>
-<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_infinitely-many-primes_thm.qmd &gt;}}</span>
-<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_infinitely-many-primes_exm.qmd &gt;}}</span>
-<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="fu"># Choosing a method {#sec-choosing-method}</span></span>
-<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_choosing-method_rem.qmd &gt;}}</span>
-<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the human and mammal illustration of a contrapositive;</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the example of a product not divisible by $5$;</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the truth table showing why a proof by contradiction works;</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the outlines of a proof by contrapositive, a proof by contradiction,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  and a proof of a conditional by contradiction;</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the definition and examples of a prime number, and the fact that every integer above one has a prime divisor (the proof here is new);</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the statement that $\sqrt{2}$ is irrational (the proof here is different);</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Euclid's proof that there are infinitely many primes.</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>The exercises are new.</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_download-hash_exr.qmd &gt;}}</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_download-hash_sol.qmd &gt;}}</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proof by contrapositive {#sec-proof-by-contrapositive}</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sum-odd_exr.qmd &gt;}}</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sum-odd_sol.qmd &gt;}}</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contrapositive_def.qmd &gt;}}</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contrapositive_exm.qmd &gt;}}</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contrapositive_exm.qmd &gt;}}</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contrapositive_thm.qmd &gt;}}</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contrapositive-thm_exm.qmd &gt;}}</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contrapositive_def.qmd &gt;}}</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_proof-by-contrapositive_exm.qmd &gt;}}</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contrapositive_exm.qmd &gt;}}</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contrapositive-template_rem.qmd &gt;}}</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_square-three_exr.qmd &gt;}}</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_square-three_sol.qmd &gt;}}</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proof by contradiction {#sec-proof-by-contradiction}</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_six-nine_exr.qmd &gt;}}</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_six-nine_sol.qmd &gt;}}</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction_def.qmd &gt;}}</span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction_exm.qmd &gt;}}</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction_thm.qmd &gt;}}</span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_proof-by-contradiction-truth-table_exm.qmd &gt;}}</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_contradiction-works_thm.qmd &gt;}}</span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contradiction-thm_exm.qmd &gt;}}</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_contradiction-template_rem.qmd &gt;}}</span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_conditional-contradiction_rem.qmd &gt;}}</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_conditional-contradiction_exm.qmd &gt;}}</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_difference-squares_exr.qmd &gt;}}</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_difference-squares_sol.qmd &gt;}}</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="fu"># Irrational numbers {#sec-irrational}</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-bounds_exr.qmd &gt;}}</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-bounds_sol.qmd &gt;}}</span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_rational-numbers_def.qmd &gt;}}</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_rational-numbers_exm.qmd &gt;}}</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_irrational-numbers_def.qmd &gt;}}</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_irrational-numbers_exm.qmd &gt;}}</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_well-ordering_rem.qmd &gt;}}</span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-two_thm.qmd &gt;}}</span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_sqrt-two_exm.qmd &gt;}}</span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="fu"># Infinitely many primes {#sec-primes}</span></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_which-prime_exr.qmd &gt;}}</span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_which-prime_sol.qmd &gt;}}</span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_prime_def.qmd &gt;}}</span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/number-systems/_prime_exm.qmd &gt;}}</span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_prime-divisor_thm.qmd &gt;}}</span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_infinitely-many-primes_thm.qmd &gt;}}</span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_infinitely-many-primes_exm.qmd &gt;}}</span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="fu"># Choosing a method {#sec-choosing-method}</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/contrapositive-contradiction/_choosing-method_rem.qmd &gt;}}</span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
@@ -3643,4 +3685,5 @@ document.addEventListener("DOMContentLoaded", function () {
 </footer>
 
 
+<script src="../site_libs/quarto-contrib/quarto-diagram/mermaid-init.js"></script>
 </body></html>

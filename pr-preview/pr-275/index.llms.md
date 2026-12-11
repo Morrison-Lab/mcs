@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 15:00:09 (PST)
+Last modified: 2026-12-11 01:28:19 (PST)
 
 # Welcome
 
@@ -16,7 +16,7 @@ General mathematics that several courses share, such as logic, sets and function
 
 The course’s other topics have notes of their own:
 
-- [*Introduction to Functional Programming*](https://morrison-lab.github.io/ifp/), with examples in Racket and R;
+- [*Introduction to Functional Programming*](https://morrison-lab.github.io/ifp/), with examples in Racket and R, including [what a functional style does well and what it does less well](https://morrison-lab.github.io/ifp/chapters/conclusions.html#sec-why-functional-programming);
 - [*Discrete Structures for Computing*](https://morrison-lab.github.io/dsc/): relations, graphs, state machines and finite automata, and trees.
 
 The notes are available in multiple formats:

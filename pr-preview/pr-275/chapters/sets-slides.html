@@ -273,7 +273,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-09 15:00:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 01:28:19 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -303,6 +303,24 @@
 </div>
 </div>
 </section>
+<section class="slide level2">
+
+<div id="exr-shared-keywords" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Keywords in two languages)</strong></span> A code editor <a href="https://en.wikipedia.org/wiki/Syntax_highlighting">highlights</a> the <a href="https://en.wikipedia.org/wiki/Reserved_word">keywords</a> of <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Python</a> and of <a href="https://en.wikipedia.org/wiki/C_(programming_language)">C</a>. These are the keywords each language uses for branches and loops:</p>
+<ul>
+<li><a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">Python</a>: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>, <code>elif</code>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a>, <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a>, <code>while</code>, <code>break</code>, <code>continue</code>, <code>return</code>;</li>
+<li><a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C</a> (section 6.4.1 of the C11 standard draft): <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a>, <code>switch</code>, <a href="https://docs.racket-lang.org/reference/case.html#%28form._%28%28lib._racket%2Fprivate%2Fmore-scheme..rkt%29._case%29%29" class="racket-doc-link" title="case in the Racket documentation"><code>case</code></a>, <code>default</code>, <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a>, <code>while</code>, <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fmore-scheme..rkt%29._do%29%29" class="racket-doc-link" title="do in the Racket documentation"><code>do</code></a>, <code>break</code>, <code>continue</code>, <code>return</code>, <code>goto</code>.</li>
+</ul>
+<p>Which of these words are keywords in both languages?</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-shared-keywords" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Seven words are keywords in both languages: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a>, <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a>, <code>while</code>, <code>break</code>, <code>continue</code> and <code>return</code>.</p>
+<p>The answer does not depend on the order in which the words are listed. A word listed twice would still count once. A collection where only membership matters, and not order or repetition, is a <a href="#/def-set">set</a>, defined in the <a href="#/sec-sets">Sets and their elements</a> section below. The question asked for the words that belong to both sets, their <a href="#/def-intersection">intersection</a>. Other questions about the editor ask for other combinations, such as the words in either list (the <a href="#/def-union">union</a>), or the words in the Python list but not in the C list (the <a href="#/def-set-difference">difference</a>). The <a href="#/sec-set-operations">Set operations</a> section below defines all three.</p>
+</div>
+</section>
 <section>
 <section id="sec-sets" class="title-slide slide level1 center" data-number="1">
 <h1><span class="header-section-number">1</span> Sets and their elements</h1>
@@ -311,13 +329,13 @@
 <section class="slide level2">
 
 <div id="exr-weekdays" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Days that begin with T)</strong></span> Let <span class="math inline">\(W\)</span> be the set of days of the week whose English names begin with the letter T. List the elements of <span class="math inline">\(W\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Days that begin with T)</strong></span> Let <span class="math inline">\(W\)</span> be the set of days of the week whose English names begin with the letter T. List the elements of <span class="math inline">\(W\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-weekdays" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><span class="math inline">\(W = {\mathopen{}\left\{\text{Tuesday}, \text{Thursday}\right\}\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(W = {\mathopen{}\left\{\text{Tuesday}, \text{Thursday}\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -341,7 +359,7 @@
 <section class="slide level2">
 
 <div id="def-roster-notation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Roster notation)</strong></span> Writing a <a href="#/def-set">set</a> by listing its elements between braces, as in <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, is called <strong>roster notation</strong> <span class="citation" data-cites="wikipedia_set_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026u</a>)</span>. An ellipsis, “<span class="math inline">\(\ldots\)</span>”, can stand for elements that follow a clear pattern, as in <span class="math inline">\({\mathopen{}\left\{10, 20, 30, \ldots, 90\right\}\mathclose{}}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Roster notation)</strong></span> Writing a <a href="#/def-set">set</a> by listing its elements between braces, as in <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, is called <strong><a href="https://en.wikipedia.org/wiki/Roster_notation">roster notation</a></strong> <span class="citation" data-cites="wikipedia_set_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026u</a>)</span>. An ellipsis, “<span class="math inline">\(\ldots\)</span>”, can stand for elements that follow a clear pattern, as in <span class="math inline">\({\mathopen{}\left\{10, 20, 30, \ldots, 90\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -355,14 +373,14 @@
 <section class="slide level2">
 
 <div id="def-natural-numbers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Natural numbers)</strong></span> The <strong>natural numbers</strong> are <span class="math inline">\(0\)</span> and the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a>, as the international standard on mathematical signs and symbols defines them <span class="citation" data-cites="iso80000_2_2019 wikipedia_natural_number">(<a href="#/references" role="doc-biblioref" onclick="">International Organization for Standardization 2019</a>; <a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026q</a>)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Natural numbers)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/natural_numbers">natural numbers</a></strong> are <span class="math inline">\(0\)</span> and the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a>, as the international standard on mathematical signs and symbols defines them <span class="citation" data-cites="iso80000_2_2019 wikipedia_natural_number">(<a href="#/references" role="doc-biblioref" onclick="">International Organization for Standardization 2019</a>; <a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026q</a>)</span>:</p>
 <p><span id="eq-natural-numbers"><span class="math display">\[\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-nonnegative-integers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Non-negative integers)</strong></span> The <strong>non-negative integers</strong> are the <a href="../chapters/direct-proof.html#def-integers">integers</a> greater than or equal to <span class="math inline">\(0\)</span>: <span class="math inline">\(0, 1, 2, 3, \ldots\)</span></p>
+<p><span class="theorem-title"><strong>Definition 4 (Non-negative integers)</strong></span> The <strong><a href="https://en.wikipedia.org/wiki/Non-negative_integers">non-negative integers</a></strong> are the <a href="../chapters/direct-proof.html#def-integers">integers</a> greater than or equal to <span class="math inline">\(0\)</span>: <span class="math inline">\(0, 1, 2, 3, \ldots\)</span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -379,13 +397,13 @@
 <section class="slide level2">
 
 <div id="exr-naturals-below-three" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Which numbers are natural?)</strong></span> List the elements of the set <span class="math inline">\(\mathopen{}\left\{n \in \mathbb{N}: n &lt; 3\right\}\mathclose{}\)</span>. Is your answer the same in every textbook?</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Which numbers are natural?)</strong></span> List the elements of the set <span class="math inline">\(\mathopen{}\left\{n \in \mathbb{N}: n &lt; 3\right\}\mathclose{}\)</span>. Is your answer the same in every textbook?</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-naturals-below-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>The answer depends on whether the source counts <span class="math inline">\(0\)</span> as a natural number:</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>The answer depends on whether the source counts <span class="math inline">\(0\)</span> as a natural number:</p>
 <ul>
 <li>if <span class="math inline">\(\mathbb{N}\)</span> starts at <span class="math inline">\(0\)</span>, the set is <span class="math inline">\(\mathopen{}\left\{0, 1, 2\right\}\mathclose{}\)</span>;</li>
 <li>if <span class="math inline">\(\mathbb{N}\)</span> starts at <span class="math inline">\(1\)</span>, the set is <span class="math inline">\(\mathopen{}\left\{1, 2\right\}\mathclose{}\)</span>.</li>
@@ -505,19 +523,19 @@
 <section class="slide level2">
 
 <div id="exr-small-cubes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Natural numbers with small cubes)</strong></span> List the natural numbers (<a href="#/def-natural-numbers" class="quarto-xref">Definition&nbsp;3</a>) <span class="math inline">\(n\)</span> with <span class="math inline">\(n^3 &lt; 100\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Natural numbers with small cubes)</strong></span> List the natural numbers (<a href="#/def-natural-numbers" class="quarto-xref">Definition&nbsp;3</a>) <span class="math inline">\(n\)</span> with <span class="math inline">\(n^3 &lt; 100\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-small-cubes" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>, whose cubes are <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(27\)</span> and <span class="math inline">\(64\)</span>. Every other natural number <span class="math inline">\(n\)</span> has <span class="math inline">\(n \ge 5\)</span>, so <span class="math inline">\(n^3 \ge 125\)</span>, which is not less than <span class="math inline">\(100\)</span>.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>, whose cubes are <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(27\)</span> and <span class="math inline">\(64\)</span>. Every other natural number <span class="math inline">\(n\)</span> has <span class="math inline">\(n \ge 5\)</span>, so <span class="math inline">\(n^3 \ge 125\)</span>, which is not less than <span class="math inline">\(100\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-set-builder" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Set-builder notation)</strong></span> For a set <span class="math inline">\(A\)</span> and a statement <span class="math inline">\(P(x)\)</span> about an element <span class="math inline">\(x\)</span>, <strong>set-builder notation</strong> <span class="citation" data-cites="wikipedia_set_builder_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026v</a>)</span> <span class="math inline">\({\mathopen{}\left\{x \in A : P(x)\right\}\mathclose{}}\)</span> denotes the set of elements <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\(P(x)\)</span> is true.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Set-builder notation)</strong></span> For a set <span class="math inline">\(A\)</span> and a statement <span class="math inline">\(P(x)\)</span> about an element <span class="math inline">\(x\)</span>, <strong><a href="https://en.wiktionary.org/wiki/set-builder_notation">set-builder notation</a></strong> <span class="citation" data-cites="wikipedia_set_builder_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026v</a>)</span> <span class="math inline">\({\mathopen{}\left\{x \in A : P(x)\right\}\mathclose{}}\)</span> denotes the set of elements <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\(P(x)\)</span> is true.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -529,7 +547,7 @@
 <section class="slide level2">
 
 <div id="def-empty-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Empty set)</strong></span> The <strong>empty set</strong> <span class="citation" data-cites="wikipedia_empty_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span>, denoted <span class="math inline">\(\emptyset\)</span>, is the set that has no elements.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Empty set)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/empty_set">empty set</a></strong> <span class="citation" data-cites="wikipedia_empty_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span>, denoted <span class="math inline">\(\emptyset\)</span>, is the set that has no elements.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -580,7 +598,7 @@
 <div id="exm-two-ways-to-build-a-set" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Two ways to build a set)</strong></span> &nbsp;</p>
 <ul>
-<li>The numbers of <a href="#/exr-small-cubes" class="quarto-xref">Exercise&nbsp;3</a> form the set <span class="math inline">\({\mathopen{}\left\{n \in \mathbb{N}: n^3 &lt; 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\)</span>, written in <a href="#/def-set-builder">set-builder notation</a>.</li>
+<li>The numbers of <a href="#/exr-small-cubes" class="quarto-xref">Exercise&nbsp;4</a> form the set <span class="math inline">\({\mathopen{}\left\{n \in \mathbb{N}: n^3 &lt; 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\)</span>, written in <a href="#/def-set-builder">set-builder notation</a>.</li>
 <li>Their cubes form the set <span class="math inline">\({\mathopen{}\left\{n^3 : n \in {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 8, 27, 64\right\}\mathclose{}}\)</span>, written in <a href="#/def-set-builder-expression">set-builder notation with an expression</a>.</li>
 <li><span class="math inline">\({\mathopen{}\left\{2^k : k \in \mathbb{N}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}\)</span>, the powers of <span class="math inline">\(2\)</span>.</li>
 </ul>
@@ -595,13 +613,13 @@
 <section class="slide level2">
 
 <div id="exr-letters" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Letters in a word)</strong></span> How many different letters does the word MISSISSIPPI use?</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Letters in a word)</strong></span> How many different letters does the word MISSISSIPPI use?</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-letters" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Four: M, I, S and P. The set of its letters is <span class="math inline">\({\mathopen{}\left\{\text{M}, \text{I}, \text{S}, \text{P}\right\}\mathclose{}}\)</span>, and listing a letter again, as the word does, does not add an element (<a href="#/exm-roster-notation" class="quarto-xref">Example&nbsp;2</a>).</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>Four: M, I, S and P. The set of its letters is <span class="math inline">\({\mathopen{}\left\{\text{M}, \text{I}, \text{S}, \text{P}\right\}\mathclose{}}\)</span>, and listing a letter again, as the word does, does not add an element (<a href="#/exm-roster-notation" class="quarto-xref">Example&nbsp;2</a>).</p>
 </div>
 </section>
 <section class="slide level2">
@@ -613,7 +631,7 @@
 <section class="slide level2">
 
 <div id="def-cardinality" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Cardinality)</strong></span> For a finite set <span class="math inline">\(A\)</span> (<a href="#/def-finite-set" class="quarto-xref">Definition&nbsp;10</a>), the number <span class="math inline">\(n\)</span> in such a list is the <strong>cardinality</strong> <span class="citation" data-cites="wikipedia_cardinality">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> of <span class="math inline">\(A\)</span>, its number of elements, written <span class="math inline">\(\mathopen{}\left|A\right|\mathclose{}\)</span>; the empty set has cardinality <span class="math inline">\(\mathopen{}\left|\emptyset\right|\mathclose{} = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 11 (Cardinality)</strong></span> For a finite set <span class="math inline">\(A\)</span> (<a href="#/def-finite-set" class="quarto-xref">Definition&nbsp;10</a>), the number <span class="math inline">\(n\)</span> in such a list is the <strong><a href="https://en.wiktionary.org/wiki/cardinality">cardinality</a></strong> <span class="citation" data-cites="wikipedia_cardinality">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> of <span class="math inline">\(A\)</span>, its number of elements, written <span class="math inline">\(\mathopen{}\left|A\right|\mathclose{}\)</span>; the empty set has cardinality <span class="math inline">\(\mathopen{}\left|\emptyset\right|\mathclose{} = 0\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -706,19 +724,19 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <section class="slide level2">
 
 <div id="exr-element-and-subset" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (An element that is also a subset)</strong></span> Let <span class="math inline">\(B = {\mathopen{}\left\{1, {\mathopen{}\left\{1\right\}\mathclose{}}\right\}\mathclose{}}\)</span>. A set <span class="math inline">\(A\)</span> is a subset of <span class="math inline">\(B\)</span> when every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>. Find a set that is both an element of <span class="math inline">\(B\)</span> and a subset of <span class="math inline">\(B\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (An element that is also a subset)</strong></span> Let <span class="math inline">\(B = {\mathopen{}\left\{1, {\mathopen{}\left\{1\right\}\mathclose{}}\right\}\mathclose{}}\)</span>. A set <span class="math inline">\(A\)</span> is a subset of <span class="math inline">\(B\)</span> when every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>. Find a set that is both an element of <span class="math inline">\(B\)</span> and a subset of <span class="math inline">\(B\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-element-and-subset" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>The set <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span> works. It is listed in <span class="math inline">\(B\)</span>, so it is an element of <span class="math inline">\(B\)</span>. And <span class="math inline">\(1\)</span>, the one element of <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, is also listed in <span class="math inline">\(B\)</span>, so every element of <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span> is an element of <span class="math inline">\(B\)</span>.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The set <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span> works. It is listed in <span class="math inline">\(B\)</span>, so it is an element of <span class="math inline">\(B\)</span>. And <span class="math inline">\(1\)</span>, the one element of <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, is also listed in <span class="math inline">\(B\)</span>, so every element of <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span> is an element of <span class="math inline">\(B\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-subset" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Subset)</strong></span> A set <span class="math inline">\(A\)</span> is a <strong>subset</strong> <span class="citation" data-cites="wikipedia_subset">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026w</a>)</span> of a set <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \subseteq B\)</span>, if every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 15 (Subset)</strong></span> A set <span class="math inline">\(A\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/subset">subset</a></strong> <span class="citation" data-cites="wikipedia_subset">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026w</a>)</span> of a set <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \subseteq B\)</span>, if every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -730,7 +748,7 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <section class="slide level2">
 
 <div id="def-strict-subset" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Strict subset, proper subset)</strong></span> A <a href="#/def-set">set</a> <span class="math inline">\(A\)</span> is a <strong>strict subset</strong> (also called a <strong>proper subset</strong>) of a set <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \subsetneq B\)</span>, if <span class="math inline">\(A\)</span> is a <a href="#/def-subset">subset</a> of <span class="math inline">\(B\)</span> and <span class="math inline">\(A \neq B\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 16 (Strict subset, proper subset)</strong></span> A <a href="#/def-set">set</a> <span class="math inline">\(A\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Strict_subset">strict subset</a></strong> (also called a <strong><a href="https://en.wiktionary.org/wiki/proper_subset">proper subset</a></strong>) of a set <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \subsetneq B\)</span>, if <span class="math inline">\(A\)</span> is a <a href="#/def-subset">subset</a> of <span class="math inline">\(B\)</span> and <span class="math inline">\(A \neq B\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -753,7 +771,7 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <section class="slide level2">
 
 <div id="def-superset" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Superset)</strong></span> A set <span class="math inline">\(B\)</span> is a <strong>superset</strong> of a set <span class="math inline">\(A\)</span>, written <span class="math inline">\(B \supseteq A\)</span>, if every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 17 (Superset)</strong></span> A set <span class="math inline">\(B\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/superset">superset</a></strong> of a set <span class="math inline">\(A\)</span>, written <span class="math inline">\(B \supseteq A\)</span>, if every element of <span class="math inline">\(A\)</span> is an element of <span class="math inline">\(B\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -765,7 +783,7 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <section class="slide level2">
 
 <div id="def-strict-superset" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (Strict superset)</strong></span> A set <span class="math inline">\(B\)</span> is a <strong>strict superset</strong> of a set <span class="math inline">\(A\)</span>, written <span class="math inline">\(B \supsetneq A\)</span>, if <span class="math inline">\(B\)</span> is a <a href="#/def-superset">superset</a> of <span class="math inline">\(A\)</span> and <span class="math inline">\(B \neq A\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 18 (Strict superset)</strong></span> A set <span class="math inline">\(B\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Strict_superset">strict superset</a></strong> of a set <span class="math inline">\(A\)</span>, written <span class="math inline">\(B \supsetneq A\)</span>, if <span class="math inline">\(B\)</span> is a <a href="#/def-superset">superset</a> of <span class="math inline">\(A\)</span> and <span class="math inline">\(B \neq A\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -794,31 +812,31 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <section class="slide level2">
 
 <div id="def-interval" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 20 (Interval)</strong></span> An <strong>interval</strong> <span class="citation" data-cites="wikipedia_interval_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026o</a>)</span> is a <a href="#/def-subset">subset</a> of the <a href="#/def-real-numbers">real numbers</a> that consists of all real numbers between two bounds <span class="math inline">\(a \le b\)</span> (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>), possibly including one or both bounds, or of all real numbers on one side of a single bound, or all of <span class="math inline">\(\mathbb{R}\)</span>. The bounds <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> that define the interval are its <strong>endpoints</strong>.</p>
+<p><span class="theorem-title"><strong>Definition 20 (Interval)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/interval">interval</a></strong> <span class="citation" data-cites="wikipedia_interval_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026o</a>)</span> is a <a href="#/def-subset">subset</a> of the <a href="#/def-real-numbers">real numbers</a> that consists of all real numbers between two bounds <span class="math inline">\(a \le b\)</span> (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>), possibly including one or both bounds, or of all real numbers on one side of a single bound, or all of <span class="math inline">\(\mathbb{R}\)</span>. The bounds <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> that define the interval are its <strong>endpoints</strong>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-closed-interval" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 21 (Closed interval)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a \le b\)</span>, the <strong>closed interval</strong> is the interval (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) <span class="math inline">\([a, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a \le x \le b\right\}\mathclose{}}\)</span> that includes both bounds (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>).</p>
+<p><span class="theorem-title"><strong>Definition 21 (Closed interval)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a \le b\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/closed_interval">closed interval</a></strong> is the interval (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) <span class="math inline">\([a, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a \le x \le b\right\}\mathclose{}}\)</span> that includes both bounds (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-open-interval" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 22 (Open interval)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a \le b\)</span>, the <strong>open interval</strong> is the interval (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) <span class="math inline">\((a, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a &lt; x &lt; b\right\}\mathclose{}}\)</span> that includes neither bound (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>).</p>
+<p><span class="theorem-title"><strong>Definition 22 (Open interval)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a \le b\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/open_interval">open interval</a></strong> is the interval (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) <span class="math inline">\((a, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a &lt; x &lt; b\right\}\mathclose{}}\)</span> that includes neither bound (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-half-open-interval" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 23 (Half-open intervals)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a \le b\)</span>, the <strong>half-open intervals</strong> are the intervals (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) <span class="math inline">\([a, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a \le x &lt; b\right\}\mathclose{}}\)</span> and <span class="math inline">\((a, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a &lt; x \le b\right\}\mathclose{}}\)</span> that include one bound (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>) and not the other.</p>
+<p><span class="theorem-title"><strong>Definition 23 (Half-open intervals)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a \le b\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/half-open_intervals">half-open intervals</a></strong> are the intervals (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) <span class="math inline">\([a, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a \le x &lt; b\right\}\mathclose{}}\)</span> and <span class="math inline">\((a, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a &lt; x \le b\right\}\mathclose{}}\)</span> that include one bound (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>) and not the other.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-unbounded-interval" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 24 (Unbounded intervals)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the <strong>unbounded intervals</strong> are the intervals (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) with at most one bound (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>):</p>
+<p><span class="theorem-title"><strong>Definition 24 (Unbounded intervals)</strong></span> For <a href="#/def-real-numbers">real numbers</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/unbounded">unbounded</a> <a href="https://en.wiktionary.org/wiki/intervals">intervals</a></strong> are the intervals (<a href="#/def-interval" class="quarto-xref">Definition&nbsp;20</a>) with at most one bound (<a href="#/def-bound" class="quarto-xref">Definition&nbsp;19</a>):</p>
 <ul>
 <li><span class="math inline">\([a, \infty) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x \ge a\right\}\mathclose{}}\)</span> and <span class="math inline">\((a, \infty) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x &gt; a\right\}\mathclose{}}\)</span>;</li>
 <li><span class="math inline">\((-\infty, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x \le b\right\}\mathclose{}}\)</span> and <span class="math inline">\((-\infty, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x &lt; b\right\}\mathclose{}}\)</span>;</li>
@@ -847,7 +865,7 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <section class="slide level2">
 
 <div id="def-extended-nonneg-reals" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 25 (Extended non-negative real numbers)</strong></span> The <strong>extended non-negative real numbers</strong>, written <span class="math inline">\([0, \infty]\)</span>, are the non-negative real numbers together with an extra element <span class="math inline">\(\infty\)</span> that is greater than every real number:</p>
+<p><span class="theorem-title"><strong>Definition 25 (Extended non-negative real numbers)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/extended">extended</a> <a href="https://en.wikipedia.org/wiki/Non-negative_real_numbers">non-negative real numbers</a></strong>, written <span class="math inline">\([0, \infty]\)</span>, are the non-negative real numbers together with an extra element <span class="math inline">\(\infty\)</span> that is greater than every real number:</p>
 <p><span id="eqn-df6881c7" class="equation-anchor-auto"><span class="math display">\[[0, \infty] \stackrel{\text{def}}{=}[0, \infty) \cup {\mathopen{}\left\{\infty\right\}\mathclose{}}\]</span></span></p>
 <p>Addition extends to <span class="math inline">\([0, \infty]\)</span> by setting</p>
 <p><span id="eqn-da56f059" class="equation-anchor-auto"><span class="math display">\[
@@ -904,7 +922,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-power-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 26 (Power set)</strong></span> The <strong>power set</strong> <span class="citation" data-cites="wikipedia_power_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026s</a>)</span> of a <a href="#/def-set">set</a> <span class="math inline">\(A\)</span>, written <span class="math inline">\({\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}\)</span>, is the set of all <a href="#/def-subset">subsets</a> of <span class="math inline">\(A\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 26 (Power set)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/power_set">power set</a></strong> <span class="citation" data-cites="wikipedia_power_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026s</a>)</span> of a <a href="#/def-set">set</a> <span class="math inline">\(A\)</span>, written <span class="math inline">\({\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}\)</span>, is the set of all <a href="#/def-subset">subsets</a> of <span class="math inline">\(A\)</span>:</p>
 <p><span id="eqn-e584e23a" class="equation-anchor-auto"><span class="math display">\[{\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left\{S : S \subseteq A\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -921,7 +939,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-collection" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 27 (Collection of sets, family of sets)</strong></span> A <strong>collection of sets</strong> (also called a <strong>family of sets</strong>) <span class="citation" data-cites="wikipedia_family_of_sets">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026i</a>)</span> is a set whose elements are themselves sets.</p>
+<p><span class="theorem-title"><strong>Definition 27 (Collection of sets, family of sets)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Collection_of_sets">collection of sets</a></strong> (also called a <strong><a href="https://en.wikipedia.org/wiki/Family_of_sets">family of sets</a></strong>) <span class="citation" data-cites="wikipedia_family_of_sets">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026i</a>)</span> is a set whose elements are themselves sets.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -937,7 +955,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="exr-empty-set-singleton" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Is the collection containing the empty set equal to the empty set?)</strong></span> The <a href="#/def-collection">collection</a> <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span>, written in <a href="#/def-roster-notation">roster notation</a>, lists one element, the <a href="#/def-empty-set">empty set</a> <span class="math inline">\(\emptyset\)</span>. Collections whose elements include <span class="math inline">\(\emptyset\)</span> come up often, since every <a href="#/def-power-set">power set</a> contains <span class="math inline">\(\emptyset\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Is the collection containing the empty set equal to the empty set?)</strong></span> The <a href="#/def-collection">collection</a> <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span>, written in <a href="#/def-roster-notation">roster notation</a>, lists one element, the <a href="#/def-empty-set">empty set</a> <span class="math inline">\(\emptyset\)</span>. Collections whose elements include <span class="math inline">\(\emptyset\)</span> come up often, since every <a href="#/def-power-set">power set</a> contains <span class="math inline">\(\emptyset\)</span>.</p>
 <p>Is <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span> equal to <span class="math inline">\(\emptyset\)</span>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -957,7 +975,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="sol-empty-set-singleton" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>No: <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span> is not equal to <span class="math inline">\(\emptyset\)</span>. The <a href="#/def-collection">collection</a> <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span> has one element, the <a href="#/def-empty-set">empty set</a>. The empty set has no elements. The two <a href="#/def-set">sets</a> do not have the same elements, so they are not equal.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>No: <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span> is not equal to <span class="math inline">\(\emptyset\)</span>. The <a href="#/def-collection">collection</a> <span class="math inline">\({\mathopen{}\left\{\emptyset\right\}\mathclose{}}\)</span> has one element, the <a href="#/def-empty-set">empty set</a>. The empty set has no elements. The two <a href="#/def-set">sets</a> do not have the same elements, so they are not equal.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -983,7 +1001,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-label" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 28 (Label)</strong></span> A <strong>label</strong> is a name or symbol attached to an object, so that we can refer to the object and tell it apart from other objects.</p>
+<p><span class="theorem-title"><strong>Definition 28 (Label)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/label">label</a></strong> is a name or symbol attached to an object, so that we can refer to the object and tell it apart from other objects.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -995,7 +1013,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-index-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 29 (Index set)</strong></span> An <strong>index set</strong> <span class="citation" data-cites="wikipedia_index_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026k</a>)</span> is a set whose elements are used as <a href="#/def-label">labels</a> for objects. Each element of the index set is called an index.</p>
+<p><span class="theorem-title"><strong>Definition 29 (Index set)</strong></span> An <strong><a href="https://en.wikipedia.org/wiki/Index_set">index set</a></strong> <span class="citation" data-cites="wikipedia_index_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026k</a>)</span> is a set whose elements are used as <a href="#/def-label">labels</a> for objects. Each element of the index set is called an index.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -1007,7 +1025,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-indexed-family" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 30 (Indexed family)</strong></span> An <strong>indexed family</strong> <span class="citation" data-cites="wikipedia_indexed_family">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026l</a>)</span> is a collection of objects, one for each element of a given <a href="#/def-index-set">index set</a>. The object for the index <span class="math inline">\(i\)</span> is written <span class="math inline">\(a_i\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 30 (Indexed family)</strong></span> An <strong><a href="https://en.wikipedia.org/wiki/Indexed_family">indexed family</a></strong> <span class="citation" data-cites="wikipedia_indexed_family">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026l</a>)</span> is a collection of objects, one for each element of a given <a href="#/def-index-set">index set</a>. The object for the index <span class="math inline">\(i\)</span> is written <span class="math inline">\(a_i\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -1024,19 +1042,19 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="exr-menu" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Sandwich orders)</strong></span> A sandwich shop makes sandwiches on rye or wheat bread, with a filling of ham, cheese or tomato. List every choice of one bread and one filling, writing each choice as (bread, filling).</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Sandwich orders)</strong></span> A sandwich shop makes sandwiches on rye or wheat bread, with a filling of ham, cheese or tomato. List every choice of one bread and one filling, writing each choice as (bread, filling).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-menu" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>(rye, ham), (rye, cheese), (rye, tomato), (wheat, ham), (wheat, cheese) and (wheat, tomato).</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>(rye, ham), (rye, cheese), (rye, tomato), (wheat, ham), (wheat, cheese) and (wheat, tomato).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-ordered-pair" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 31 (Ordered pair)</strong></span> An <strong>ordered pair</strong> <span class="citation" data-cites="wikipedia_ordered_pair">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026r</a>)</span> <span class="math inline">\((a, b)\)</span> is a pair of objects listed in order, with <span class="math inline">\(a\)</span> first and <span class="math inline">\(b\)</span> second; two ordered pairs are equal, <span class="math inline">\((a, b) = (c, d)\)</span>, when <span class="math inline">\(a = c\)</span> and <span class="math inline">\(b = d\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 31 (Ordered pair)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/ordered_pair">ordered pair</a></strong> <span class="citation" data-cites="wikipedia_ordered_pair">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026r</a>)</span> <span class="math inline">\((a, b)\)</span> is a pair of objects listed in order, with <span class="math inline">\(a\)</span> first and <span class="math inline">\(b\)</span> second; two ordered pairs are equal, <span class="math inline">\((a, b) = (c, d)\)</span>, when <span class="math inline">\(a = c\)</span> and <span class="math inline">\(b = d\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -1067,7 +1085,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-cartesian-product" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 33 (Cartesian product)</strong></span> The <strong>Cartesian product</strong> <span class="citation" data-cites="wikipedia_cartesian_product">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \times B\)</span>, is the set of ordered pairs whose first entry is in <span class="math inline">\(A\)</span> and whose second entry is in <span class="math inline">\(B\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 33 (Cartesian product)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/cartesian_product">Cartesian product</a></strong> <span class="citation" data-cites="wikipedia_cartesian_product">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \times B\)</span>, is the set of ordered pairs whose first entry is in <span class="math inline">\(A\)</span> and whose second entry is in <span class="math inline">\(B\)</span>:</p>
 <p><span id="eqn-82545020" class="equation-anchor-auto"><span class="math display">\[A \times B \stackrel{\text{def}}{=}{\mathopen{}\left\{(a, b) : a \in A \text{ and } b \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -1083,7 +1101,7 @@ x + \infty &amp;= \infty + x \\
 <div id="exm-cartesian-product-menu" class="theorem example">
 <p><span class="theorem-title"><strong>Example 27 (Cartesian products)</strong></span> &nbsp;</p>
 <ul>
-<li>The choices in <a href="#/exr-menu" class="quarto-xref">Exercise&nbsp;7</a> are the Cartesian product <span class="math inline">\({\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}}\)</span> (<a href="#/def-cartesian-product" class="quarto-xref">Definition&nbsp;33</a>).</li>
+<li>The choices in <a href="#/exr-menu" class="quarto-xref">Exercise&nbsp;8</a> are the Cartesian product <span class="math inline">\({\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}}\)</span> (<a href="#/def-cartesian-product" class="quarto-xref">Definition&nbsp;33</a>).</li>
 <li><span class="math inline">\({\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}}\)</span> is a different set: it holds <span class="math inline">\((\text{ham}, \text{rye})\)</span>, which is not <span class="math inline">\((\text{rye}, \text{ham})\)</span> (<a href="#/exm-tuple-not-set" class="quarto-xref">Example&nbsp;25</a>).</li>
 <li><span class="math inline">\(\mathbb{R}\times \mathbb{R}\)</span> is the set of points <span class="math inline">\((x, y)\)</span> in the plane.</li>
 <li>Adding a choice of drink gives <span class="math inline">\(3\)</span>-tuples (<a href="#/def-cartesian-product-many" class="quarto-xref">Definition&nbsp;34</a>), such as <span class="math inline">\((\text{rye}, \text{ham}, \text{tea}) \in {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{tea}, \text{juice}\right\}\mathclose{}}\)</span>.</li>
@@ -1120,19 +1138,19 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="exr-build-sets" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Two sets from their overlap)</strong></span> Find sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> whose common elements are exactly <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and whose elements together are exactly <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Two sets from their overlap)</strong></span> Find sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> whose common elements are exactly <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and whose elements together are exactly <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="sol-build-sets" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span><span class="math inline">\(A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> and <span class="math inline">\(B = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}\)</span> work: the elements in both are <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and the elements in one or the other are <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>. So do <span class="math inline">\(A = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}\)</span> and <span class="math inline">\(B = {\mathopen{}\left\{2, 3\right\}\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span><span class="math inline">\(A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> and <span class="math inline">\(B = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}\)</span> work: the elements in both are <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and the elements in one or the other are <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>. So do <span class="math inline">\(A = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}\)</span> and <span class="math inline">\(B = {\mathopen{}\left\{2, 3\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-union" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 35 (Union)</strong></span> The <strong>union</strong> <span class="citation" data-cites="wikipedia_union_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026y</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that are in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both:</p>
+<p><span class="theorem-title"><strong>Definition 35 (Union)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/union">union</a></strong> <span class="citation" data-cites="wikipedia_union_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026y</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that are in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both:</p>
 <p><span id="eqn-a4aa4650" class="equation-anchor-auto"><span class="math display">\[A \cup B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ or } x \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -1145,7 +1163,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-intersection" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 37 (Intersection)</strong></span> The <strong>intersection</strong> <span class="citation" data-cites="wikipedia_intersection_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026n</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that are in both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 37 (Intersection)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/intersection">intersection</a></strong> <span class="citation" data-cites="wikipedia_intersection_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026n</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that are in both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
 <p><span id="eqn-c8b8a8b5" class="equation-anchor-auto"><span class="math display">\[A \cap B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ and } x \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -1158,7 +1176,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-set-difference" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 39 (Set difference)</strong></span> The <strong>set difference</strong> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \setminus B\)</span>, is the set of elements of <span class="math inline">\(A\)</span> that are not in <span class="math inline">\(B\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 39 (Set difference)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/set_difference">set difference</a></strong> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \setminus B\)</span>, is the set of elements of <span class="math inline">\(A\)</span> that are not in <span class="math inline">\(B\)</span>:</p>
 <p><span id="eqn-21e30f5c" class="equation-anchor-auto"><span class="math display">\[A \setminus B \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in A : x \notin B\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -1200,7 +1218,7 @@ x + \infty &amp;= \infty + x \\
 <section class="slide level2">
 
 <div id="def-complement" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 40 (Complement)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="#/def-subset">subset</a> of a set <span class="math inline">\(S\)</span>. The <strong>complement</strong> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> of <span class="math inline">\(A\)</span> in <span class="math inline">\(S\)</span> is the set difference (<a href="#/def-set-difference" class="quarto-xref">Definition&nbsp;39</a>) <span class="math inline">\(S \setminus A\)</span>: the elements of <span class="math inline">\(S\)</span> that are not in <span class="math inline">\(A\)</span>. When the set <span class="math inline">\(S\)</span> is clear from context, the complement of <span class="math inline">\(A\)</span> is written <span class="math inline">\(A^c\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 40 (Complement)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="#/def-subset">subset</a> of a set <span class="math inline">\(S\)</span>. The <strong><a href="https://en.wiktionary.org/wiki/complement">complement</a></strong> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> of <span class="math inline">\(A\)</span> in <span class="math inline">\(S\)</span> is the set difference (<a href="#/def-set-difference" class="quarto-xref">Definition&nbsp;39</a>) <span class="math inline">\(S \setminus A\)</span>: the elements of <span class="math inline">\(S\)</span> that are not in <span class="math inline">\(A\)</span>. When the set <span class="math inline">\(S\)</span> is clear from context, the complement of <span class="math inline">\(A\)</span> is written <span class="math inline">\(A^c\)</span>:</p>
 <p><span id="eqn-ccfb5e6d" class="equation-anchor-auto"><span class="math display">\[A^c \stackrel{\text{def}}{=}S \setminus A = {\mathopen{}\left\{x \in S : x \notin A\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -1226,7 +1244,7 @@ x + \infty &amp;= \infty + x \\
 <div id="def-venn-diagram" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 41 (Venn diagram)</strong></span> &nbsp;</p>
 <!-- no-figure: @fig-venn-letters in @exm-venn-diagram, right after this definition, draws one -->
-<p>A <strong>Venn diagram</strong> draws sets as overlapping circles inside a rectangle <span class="citation" data-cites="wikipedia_venn_diagram">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026z</a>)</span>, which stands for the set <span class="math inline">\(S\)</span> that the sets are subsets of, as in <a href="#/def-complement" class="quarto-xref">Definition&nbsp;40</a>. Each region of the picture stands for the elements that are in some of the sets and not in the others.</p>
+<p>A <strong><a href="https://en.wiktionary.org/wiki/Venn_diagram">Venn diagram</a></strong> draws sets as overlapping circles inside a rectangle <span class="citation" data-cites="wikipedia_venn_diagram">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026z</a>)</span>, which stands for the set <span class="math inline">\(S\)</span> that the sets are subsets of, as in <a href="#/def-complement" class="quarto-xref">Definition&nbsp;40</a>. Each region of the picture stands for the elements that are in some of the sets and not in the others.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -1285,7 +1303,7 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <section class="slide level2">
 
 <div id="exr-toppings" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Frozen yogurt toppings)</strong></span> A frozen yogurt shop has five toppings: sprinkles, fudge, granola, berries and nuts. A customer picks two toppings and may pick the same topping twice. The order does not matter: sprinkles then fudge is the same choice as fudge then sprinkles. Counting such choices is a first step toward counting the subsets of a set.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Frozen yogurt toppings)</strong></span> A frozen yogurt shop has five toppings: sprinkles, fudge, granola, berries and nuts. A customer picks two toppings and may pick the same topping twice. The order does not matter: sprinkles then fudge is the same choice as fudge then sprinkles. Counting such choices is a first step toward counting the subsets of a set.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1305,7 +1323,7 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <section class="slide level2">
 
 <div id="sol-toppings" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>There are <span class="math inline">\(15\)</span> choices.</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>There are <span class="math inline">\(15\)</span> choices.</p>
 <p>Each choice is a set of one or two toppings, so count the choices of two different toppings and the choices of one topping separately.</p>
 <ul>
 <li><strong>Two different toppings.</strong> There are <span class="math inline">\(5\)</span> choices for the first topping and <span class="math inline">\(4\)</span> for the second, so there are <span class="math inline">\(5 \cdot 4 = 20\)</span> <a href="#/def-ordered-pair">ordered pairs</a> of different toppings. The sets <span class="math inline">\({\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{\text{fudge}, \text{sprinkles}\right\}\mathclose{}}\)</span> are equal, so each choice comes from exactly two ordered pairs. That leaves <span class="math inline">\(20 / 2 = 10\)</span> choices.</li>
@@ -1317,7 +1335,7 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <section class="slide level2">
 
 <div id="def-binomial-coefficient" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 44 (Binomial coefficient)</strong></span> For a <a href="#/def-finite-set">finite set</a> <span class="math inline">\(A\)</span> with <span class="math inline">\(n\)</span> elements and a nonnegative integer <span class="math inline">\(k\)</span>, the <strong>binomial coefficient</strong> <span class="math inline">\({\binom{n}{k}}\)</span>, read “<span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span>”, is the number of <a href="#/def-subset">subsets</a> of <span class="math inline">\(A\)</span> that have exactly <span class="math inline">\(k\)</span> elements:</p>
+<p><span class="theorem-title"><strong>Definition 44 (Binomial coefficient)</strong></span> For a <a href="#/def-finite-set">finite set</a> <span class="math inline">\(A\)</span> with <span class="math inline">\(n\)</span> elements and a nonnegative integer <span class="math inline">\(k\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/binomial_coefficient">binomial coefficient</a></strong> <span class="math inline">\({\binom{n}{k}}\)</span>, read “<span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span>”, is the number of <a href="#/def-subset">subsets</a> of <span class="math inline">\(A\)</span> that have exactly <span class="math inline">\(k\)</span> elements:</p>
 <p><span id="eqn-62410088" class="equation-anchor-auto"><span class="math display">\[{\binom{n}{k}} \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{S : S \subseteq A \text{ and } {\mathopen{}\left|S\right|\mathclose{}} = k\right\}\mathclose{}}\right|\mathclose{}}\]</span></span></p>
 </div>
 </section>
@@ -1353,13 +1371,13 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <div id="exm-binomial-two" class="theorem example">
 <p><span class="theorem-title"><strong>Example 38 (Pairs from three and from five elements)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic on two small cases; nothing to plot -->
-<p>By <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a>, <span class="math inline">\({\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3\)</span>, which matches the three subsets listed in <a href="#/exm-binomial-coefficient" class="quarto-xref">Example&nbsp;36</a>. Likewise <span class="math inline">\({\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10\)</span>, the number of ways to pick two different toppings from five in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;9</a>.</p>
+<p>By <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a>, <span class="math inline">\({\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3\)</span>, which matches the three subsets listed in <a href="#/exm-binomial-coefficient" class="quarto-xref">Example&nbsp;36</a>. Likewise <span class="math inline">\({\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10\)</span>, the number of ways to pick two different toppings from five in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;10</a>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exr-pairs-with-repetition" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Choosing two elements with repeats allowed)</strong></span> Let <span class="math inline">\(S\)</span> be a set with <span class="math inline">\(N\)</span> elements. Choose two elements of <span class="math inline">\(S\)</span>, where the same element may be chosen twice and the order does not matter. The five-topping choices of <a href="#/exr-toppings" class="quarto-xref">Exercise&nbsp;9</a> are the case <span class="math inline">\(N = 5\)</span>, and the same count arises whenever two items are drawn from <span class="math inline">\(N\)</span> kinds with repeats allowed.</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Choosing two elements with repeats allowed)</strong></span> Let <span class="math inline">\(S\)</span> be a set with <span class="math inline">\(N\)</span> elements. Choose two elements of <span class="math inline">\(S\)</span>, where the same element may be chosen twice and the order does not matter. The five-topping choices of <a href="#/exr-toppings" class="quarto-xref">Exercise&nbsp;10</a> are the case <span class="math inline">\(N = 5\)</span>, and the same count arises whenever two items are drawn from <span class="math inline">\(N\)</span> kinds with repeats allowed.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1369,7 +1387,7 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Split the choices by whether the two elements differ, as in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;9</a>, and count the first kind with the <a href="#/def-binomial-coefficient">binomial coefficient</a> and <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a>.</p>
+<p>Split the choices by whether the two elements differ, as in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;10</a>, and count the first kind with the <a href="#/def-binomial-coefficient">binomial coefficient</a> and <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a>.</p>
 </div>
 </div>
 </div>
@@ -1379,8 +1397,8 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <section class="slide level2">
 
 <div id="sol-pairs-with-repetition" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>There are <span class="math inline">\(\frac{N(N + 1)}{2}\)</span> choices, which is <span class="math inline">\({\binom{N + 1}{2}}\)</span>.</p>
-<p>As in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;9</a>, each choice is a set <span class="math inline">\({\mathopen{}\left\{a, b\right\}\mathclose{}}\)</span> with <span class="math inline">\(a, b \in S\)</span>, and the set has one of two forms.</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>There are <span class="math inline">\(\frac{N(N + 1)}{2}\)</span> choices, which is <span class="math inline">\({\binom{N + 1}{2}}\)</span>.</p>
+<p>As in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;10</a>, each choice is a set <span class="math inline">\({\mathopen{}\left\{a, b\right\}\mathclose{}}\)</span> with <span class="math inline">\(a, b \in S\)</span>, and the set has one of two forms.</p>
 <ul>
 <li><strong>Two different elements.</strong> These are the <span class="math inline">\(2\)</span>-element subsets of <span class="math inline">\(S\)</span>, and there are <span class="math inline">\({\binom{N}{2}} = \frac{N(N - 1)}{2}\)</span> of them by <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a>.</li>
 <li><strong>The same element twice.</strong> These are the sets <span class="math inline">\({\mathopen{}\left\{a\right\}\mathclose{}}\)</span> with <span class="math inline">\(a \in S\)</span>, and there are <span class="math inline">\(N\)</span> of them.</li>
@@ -1403,7 +1421,7 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 &amp;&amp; \text{taking } n = N + 1 \text{ in the theorem}
 \end{aligned}
 \]</span></span></p>
-<p>The last line applies <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(n = N + 1\)</span>. For the five toppings, <span class="math inline">\(N = 5\)</span> gives <span class="math inline">\(\frac{5 \cdot 6}{2} = 15\)</span> choices, as in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;9</a>.</p>
+<p>The last line applies <a href="#/thm-binomial-two" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(n = N + 1\)</span>. For the five toppings, <span class="math inline">\(N = 5\)</span> gives <span class="math inline">\(\frac{5 \cdot 6}{2} = 15\)</span> choices, as in <a href="#/sol-toppings" class="quarto-xref">Solution&nbsp;10</a>.</p>
 </div>
 </section>
 <section class="slide level2">
