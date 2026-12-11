@@ -154,6 +154,17 @@ Key points:
 - **Cross-references**: `check-unresolvable-refs.yml` flags an `@id` inside math, which prints literally,
   and an `@sec-` reference, which the PDF handout prints as "Section" with no number because it does not number sections.
   Cite outside the math, and link a section as `[text](#sec-id)`.
+- **Running the CI checks locally** (mcs#214): each `.github/workflows/check-*.yml` calls a reusable check in [Morrison-Lab/gha](https://github.com/Morrison-Lab/gha).
+  Its script, `check-<name>/check-<name>.py` in gha, is diff-scoped by an environment variable named `<PREFIX>_BASE_REF`
+  (the script names it; for example `CEL_BASE_REF` for `check-equation-labels`).
+  From the mcs root, run each script from a gha clone with that variable set to `origin/main`,
+  such as `CEL_BASE_REF=origin/main python3 ../gha/check-equation-labels/check-equation-labels.py`.
+  `check-ai-tells` is R: `AIT_BASE_REF=origin/main Rscript ../gha/check-ai-tells/check-ai-tells.R`, with `AIT_PATHS` unset.
+  `check-links` needs lychee, and `check-merge-drops` needs a PR base, so leave both to CI.
+  - **Do:** run the diff-scoped scripts against `origin/main` before the first push, and label every new display equation, which `check-equation-labels` requires.
+  - **Don't:** run a script without its `*_BASE_REF` variable: depending on the check, it then skips (`check-multipart-exercises`) or reports findings the PR never touched.
+    A few checks, such as `check-quarto-links`, take no base ref and always scan the whole tree.
+    Compare their output with `main`'s.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`);
   don't bump those by hand unless a PR needs it.
 
