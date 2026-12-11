@@ -85,11 +85,12 @@ Authoritative style guides:
   the page then shows the value of each top-level form as the Racket REPL prints it, prefixed with `;`.
   A chunk that raises an error stops the render unless it sets `#| error: true`;
   `.lintr.R` registers the engine name too, because lintr lints a chunk with an engine knitr does not know as R
-- `course-notes.lua` --- HTML only: adds a "WWU courses" note to the end of a chapter page,
-  listing the courses whose topics link to the page's topics.
-  It reads `data/course-connections.yml` from the default branch of `Morrison-Lab/csci201` at render time (cached for an hour in `.quarto/course-notes/`) and matches a page by the topics' `url`, so no page carries a course list;
-  edit the data there, not the pages.
-  ifp (formerly fp) and dsc, which have mcs as a submodule, call it as `mcs/course-notes.lua` with `course-notes-repo` set to their own name (`ifp`, `dsc`)
+- `_extensions/Morrison-Lab/course-notes/` --- HTML only: adds a "WWU courses" note to the end of a chapter page,
+  listing the courses whose topics link to the page's topics
+  (from [`Morrison-Lab/course-notes`](https://github.com/Morrison-Lab/course-notes), which ifp and dsc vendor too;
+  update it with `quarto add Morrison-Lab/course-notes`, not by hand).
+  It reads `data/course-connections.yml` from the default branch of `Morrison-Lab/csci201` at render time (cached for an hour in `.quarto/course-notes/`) and matches a page by the topics' `url` against `course-notes: site-url:` in `_quarto.yml`, so no page carries a course list;
+  edit the data there, not the pages
 - `label-first.lua` --- PDF only, after Quarto's own filters: moves the `\label` of each remark and solution from the end of its environment to just after its title,
   because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
