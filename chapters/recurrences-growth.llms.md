@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-11 00:56:49 (PST)
+Last modified: 2026-12-11 01:44:27 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -905,6 +905,13 @@ flowchart TB
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers rates of growth and solving recurrence relations in Chapter 4.
 > - Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) finds the order of growth of recursive Scheme procedures.
 > - The [Computational Complexity for Data Science](https://morrison-lab.github.io/ccds/) notes use big-O notation to define [P and NP](https://morrison-lab.github.io/ccds/p-and-np.html), the classes of problems that an algorithm can solve, or check a solution to, in polynomial time. Its [Reductions](https://morrison-lab.github.io/ccds/reductions.html) page turns one problem into another, to show that the first is no harder than the second, and its [Kolmogorov complexity](https://morrison-lab.github.io/ccds/kolmogorov-complexity.html) page measures the information in a string by the length of the shortest program that prints it.
+
+> **NOTE:**
+>
+> - **Before this:** Calculus
+> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305), [CSCI 405](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=405), [CSCI 511](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=511)
+>
+> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 # Definitions on this page
 

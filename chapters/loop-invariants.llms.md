@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-11 00:56:49 (PST)
+Last modified: 2026-12-11 01:44:27 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -517,6 +517,13 @@ flowchart TB
 > **NOTE:**
 >
 > *Remark 6* (Checking invariants with a computer). [Introduction to Program Verification](https://adam.math.hhu.de/g/githubavailable/programverificationgame) is a free browser game in which you prove that programs meet their specifications in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The [precondition](#def-precondition), [postcondition](#def-postcondition) and [loop invariant](#def-loop-invariant) of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.
+
+> **NOTE:**
+>
+> - **Before this:** [CSCI 141](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=141)
+> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305)
+>
+> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 # Definitions on this page
 

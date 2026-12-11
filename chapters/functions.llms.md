@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-11 00:56:49 (PST)
+Last modified: 2026-12-11 01:44:27 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -803,6 +803,13 @@ if (knitr::is_html_output()) {
 ```
 
 Figure 10: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 16](#exm-logistic-function).
+
+> **NOTE:**
+>
+> - **Before this:** [CSCI 141](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=141)
+> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305)
+>
+> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 

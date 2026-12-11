@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-11 00:56:49 (PST)
+Last modified: 2026-12-11 01:44:27 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -546,6 +546,12 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 > - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.
 > - Stanford’s CS 103 posts an [induction proofwriting checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist) of what to check in a proof by induction.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers inductive definitions and induction in Chapter 16. It is optional reading, since the book is not free.
+
+> **NOTE:**
+>
+> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305)
+>
+> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
