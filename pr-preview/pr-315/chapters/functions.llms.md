@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-11 02:18:32 (PST)
+Last modified: 2026-12-11 04:03:54 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -61,11 +61,11 @@ flowchart TB
 >
 > **Example 4 (Intercept and slope are constants of a line)**  
 >
-> For the function $f(x) = \beta_{0} + \beta_{1} x$, the symbol $x$ is the argument, and the intercept $\beta_{0}$ and the slope $\beta_{1}$ are constants of $f$: $f(1) = \beta_{0} + \beta_{1}$ and $f(2) = \beta_{0} + 2\beta_{1}$ use the same $\beta_{0}$ and $\beta_{1}$. The argument $x$ is not a constant of $f$, because it takes the value $1$ in $f(1)$ and $2$ in $f(2)$.
+> For the function $f(x) = \beta_{0}+ \beta_{1} x$, the symbol $x$ is the argument, and the intercept $\beta_{0}$ and the slope $\beta_{1}$ are constants of $f$: $f(1) = \beta_{0}+ \beta_{1}$ and $f(2) = \beta_{0}+ 2\beta_{1}$ use the same $\beta_{0}$ and $\beta_{1}$. The argument $x$ is not a constant of $f$, because it takes the value $1$ in $f(1)$ and $2$ in $f(2)$.
 >
-> Whether a symbol is a constant depends on which symbols the function takes as arguments. Suppose we fit a line to the data points $(x_1, y_1), \ldots, (x_n, y_n)$. The squared error of the fit is the function
+> Whether a symbol is a constant depends on which symbols the function takes as arguments. Suppose we fit a line to some data points $(x_1, y_1), \ldots, (x_n, y_n)$. The squared error of the fit is the function
 >
-> $${L\mathopen{}\left(\beta_{0}, \beta_{1}\right)\mathclose{}} = \sum_{i=1}^n(y_i - (\beta_{0} + \beta_{1} x_i))^2 \tag{1}$$
+> $${L\mathopen{}\left(\beta_{0}, \beta_{1}\right)\mathclose{}} = \sum_{i=1}^n(y_i - (\beta_{0}+ \beta_{1} x_i))^2 \tag{1}$$
 >
 > whose arguments are $\beta_{0}$ and $\beta_{1}$. There $\beta_{0}$ and $\beta_{1}$ are not constants of $L$, and the data $x_1, \ldots, x_n$ and $y_1, \ldots, y_n$ are, as is their count $n$. The index $i$ is neither: the sum binds it, so it has no value outside the sum.
 
