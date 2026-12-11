@@ -62,8 +62,10 @@ end
 -- Record each id that `file` defines, with its title, as found on `page`.
 -- Includes are followed relative to the file that holds them, or else
 -- relative to the page, which is how the mds pages write theirs
--- (`mds/_subfiles/...`, through mds's `mds -> .` link).
-local function scan(file, page, found, seen, page_dir)
+-- (`mds/_subfiles/...`, through mds's `mds -> .` link). An include that
+-- starts with `/` is relative to the project root `root`, as Quarto reads
+-- it; mds writes its section includes that way (`/mds/_subfiles/...`).
+local function scan(file, page, found, seen, root, page_dir)
   page_dir = page_dir or path.directory(file)
   if seen[file] then
     return
@@ -87,11 +89,16 @@ local function scan(file, page, found, seen, page_dir)
     -- The math macros define no ids, and mds's own copy is a nested
     -- submodule that a non-recursive checkout leaves empty.
     if include and not include:match("latex%-macros/") then
-      local target = path.normalize(path.join({ here, include }))
-      if not exists(target) then
-        target = path.normalize(path.join({ page_dir, include }))
+      local target
+      if include:sub(1, 1) == "/" then
+        target = path.normalize(path.join({ root, include:sub(2) }))
+      else
+        target = path.normalize(path.join({ here, include }))
+        if not exists(target) then
+          target = path.normalize(path.join({ page_dir, include }))
+        end
       end
-      scan(target, page, found, seen, page_dir)
+      scan(target, page, found, seen, root, page_dir)
     end
     local id = line:match("^%s*:::+%s*{#(%a+%-[%w%-_]+)")
     local title
@@ -137,7 +144,7 @@ local function build_index(root, dirs)
       local page = dir == "" and name or (dir .. "/" .. name)
       if name:match("%.qmd$") and not name:match("^_") and not skip[page] then
         local found = {}
-        scan(path.normalize(path.join({ root, page })), page, found, {})
+        scan(path.normalize(path.join({ root, page })), page, found, {}, root)
         for id, title in pairs(found) do
           index[id] = index[id] or {}
           table.insert(index[id], { page = page, title = title })

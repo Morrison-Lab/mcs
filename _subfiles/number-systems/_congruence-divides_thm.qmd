@@ -1,0 +1,73 @@
+::: {#thm-congruence-divides}
+#### Two integers are congruent modulo $n$ exactly when $n \mid (a - b)$
+
+Let $a$ and $b$ be [integers](#def-integers),
+and let $n$ be a [positive integer](#def-positive-integer).
+Then $a$ is [congruent](#def-congruence) to $b$ modulo $n$
+exactly when $n$ [divides](#def-divides) $a - b$
+[@wikipedia_modular_arithmetic]:
+
+$$
+\paren{a \equiv b \pmod{n}}
+\iff
+\paren{n \mid (a - b)}.
+$$ {#eq-congruence-divides}
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+{{< slidebreak >}}
+
+::: proof
+
+By @thm-quotient-remainder,
+$a = q n + r$ and $b = q' n + r'$
+for some integers $q$ and $q'$,
+where $r = a \bmod n$ and $r' = b \bmod n$ (@def-remainder),
+so $r$ and $r'$ are both in $\set{0, 1, \ldots, n - 1}$.
+
+Suppose first that $a \equiv b \pmod{n}$,
+so $r = r'$ by the [definition of congruence](#def-congruence).
+Then
+
+$$
+\ba
+a - b
+&= (q n + r) - (q' n + r')
+&& \text{(substitute for } a \text{ and } b \text{)}
+\\&= (q - q') n + (r - r')
+&& \text{(regroup)}
+\\&= (q - q') n.
+&& \text{(} r = r' \text{)}
+\ea
+$$ {#eq-congruence-divides-difference}
+
+Since $q - q'$ is an integer (@rem-integer-closure),
+$n \mid (a - b)$ (@def-divides).
+
+Suppose instead that $n \mid (a - b)$,
+so $a - b = k n$ for some integer $k$ (@def-divides).
+Then
+
+$$
+\ba
+b
+&= a - k n
+&& \text{(solve } a - b = k n \text{ for } b \text{)}
+\\&= (q n + r) - k n
+&& \text{(substitute for } a \text{)}
+\\&= (q - k) n + r.
+&& \text{(regroup)}
+\ea
+$$ {#eq-congruence-divides-b}
+
+Since $q - k$ is an integer and $r \in \set{0, 1, \ldots, n - 1}$,
+the pair $q - k$ and $r$ satisfies @eq-quotient-remainder for $b$.
+That pair is unique by @thm-quotient-remainder,
+so $r' = r$,
+and [$a \equiv b \pmod{n}$](#def-congruence).
+
+:::
+
+:::
