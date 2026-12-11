@@ -1,0 +1,18 @@
+::: {#sol-translate-largest-element}
+
+Let $\mathcal{L}$ be the set of lists of integers.
+The sentence says that each list $\ell$ has an element $m$
+that is at least as large as every element $x$ of $\ell$:
+
+$$
+\forall \ell \in \mathcal{L},\
+\exists m \in \ell,\
+\forall x \in \ell,\
+x \le m.
+$$ {#eq-largest-element-sentence}
+
+Here "$m \in \ell$" means "$m$ is an element of the list $\ell$".
+False: the empty list has no elements, so it has no largest element.
+The sentence is true for every nonempty list.
+
+:::
