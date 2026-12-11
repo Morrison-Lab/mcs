@@ -13,7 +13,9 @@ On 2026-12-08 the Functional Programming chapter moved to [`Morrison-Lab/ifp`](h
 and the Relations, Graphs, State Machines and Finite Automata, and Trees chapters to [`Morrison-Lab/dsc`](https://github.com/Morrison-Lab/dsc).
 Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, domains, composition and the rest) are in `chapters/functions.qmd`,
 and expressions, parse trees and algorithms in `chapters/expressions-algorithms.qmd`.
-fp and dsc have mcs as a submodule and include `_subfiles/` from it, so a file there may be included by those sites even when no page here includes it.
+ifp and dsc have mcs as a submodule, but only to resolve links to ids defined here.
+They include no `_subfiles/` file from it.
+A subfile that no page here includes belongs on the site that shows it, not here.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
 `chapters/syllabus.qmd` and `chapters/calendar.qmd` here are link-out pages to that site, so edit the originals there.
@@ -52,9 +54,8 @@ Authoritative style guides:
   they have no units of their own and include only shared `_subfiles/` files;
   `functional-programming`, `relations`, `graphs`, `automata` and `trees` are redirects to fp and dsc)
 - `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
-  logic and proof writing, sets, functions, relations, induction, growth rates and the rest.
-  Some of them, such as most of `_subfiles/relations/`, are included only by dsc or fp, not by any page here;
-  keep them.
+  logic and proof writing, sets, functions, induction, growth rates and the rest.
+  The relation-property subfiles moved on to dsc, the only site that showed them.
   The chapters include them (Morrison-Lab/mcs#246).
   The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
   keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
