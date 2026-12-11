@@ -1,0 +1,28 @@
+:::{#exm-constant}
+#### Intercept and slope are constants of a line
+<!-- no-figure: the point is which symbols are arguments; a plot of a line would not show it -->
+
+For the function $f(x) = \intcoef + \coef{1} x$,
+the symbol $x$ is the argument,
+and the intercept $\intcoef$ and the slope $\coef{1}$ are constants of $f$:
+$f(1) = \intcoef + \coef{1}$ and $f(2) = \intcoef + 2\coef{1}$ use the same $\intcoef$ and $\coef{1}$.
+The argument $x$ is not a constant of $f$,
+because it takes the value $1$ in $f(1)$ and $2$ in $f(2)$.
+
+Whether a symbol is a constant depends on
+which symbols the function takes as arguments.
+Suppose we fit a line to some data points
+$(\predvar_1, \outvar_1), \ldots, (\predvar_n, \outvar_n)$.
+The squared error of the fit is the function
+
+$$\lossf{\intcoef, \coef{1}} = \sumin (\outvar_i - (\intcoef + \coef{1} \predvar_i))^2$$ {#eq-squared-error-constants}
+
+whose arguments are $\intcoef$ and $\coef{1}$.
+There $\intcoef$ and $\coef{1}$ are not constants of $\loss$,
+and the data $\predvar_1, \ldots, \predvar_n$ and $\outvar_1, \ldots, \outvar_n$ are,
+as is their count $n$.
+The index $i$ is neither:
+the sum binds it,
+so it has no value outside the sum.
+
+:::
