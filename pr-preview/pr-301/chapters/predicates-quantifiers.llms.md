@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-10 21:15:17 (PST)
+Last modified: 2026-12-11 00:16:34 (PST)
 
 How this page connects to the rest of CSCI 201: its topics are in bold, with the topics just before and after them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 

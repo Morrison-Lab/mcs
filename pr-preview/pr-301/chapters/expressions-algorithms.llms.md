@@ -6,7 +6,7 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-10 21:15:17 (PST)
+Last modified: 2026-12-11 00:16:34 (PST)
 
 > **NOTE:**
 >
