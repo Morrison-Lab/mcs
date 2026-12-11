@@ -25,6 +25,12 @@ execute:
 topic-neighborhoods:
   url: "https://morrison-lab.github.io/csci201/topic-neighborhoods.json"
 
+# Read by the course-notes extension (Morrison-Lab/course-notes): a page's
+# address is this plus its path, matched against the topics' url in
+# csci201's data/course-connections.yml.
+course-notes:
+  site-url: "https://morrison-lab.github.io/mcs/"
+
 filters:
   # Turns @mcs:def-function, a label on another lab notes site, into a link
   # to it (qwt#230); first, so later filters see links, not citations.
@@ -33,7 +39,7 @@ filters:
   # Quarto's cross-reference filter marks it unresolved.
   - cross-page-refs.lua
   # Adds a "WWU courses" note from the CSCI 201 course-connections data.
-  - course-notes.lua
+  - course-notes
   # Puts a "how this page connects" diagram, from the CSCI 201 topic map,
   # at the top of each page that teaches a CSCI 201 topic (HTML only).
   - topic-neighborhoods.lua
