@@ -1,0 +1,55 @@
+::: {#exm-geometric-sum}
+#### A sum of powers of 2
+
+Claim: for every [nonnegative integer](#def-nonnegative-integers) $n$,
+
+$$
+2^0 + 2^1 + \cdots + 2^n = 2^{n + 1} - 1.
+$$ {#eq-geometric-sum}
+
+For example, with $n = 3$,
+the left side is $1 + 2 + 4 + 8 = 15$,
+and the right side is $2^4 - 1 = 15$.
+In binary, the left side is the number written with $n + 1$ ones,
+and adding 1 to it carries all the way to $2^{n + 1}$.
+
+Let $P(n)$ be this equation,
+and follow @rem-induction-template with $n_0 = 0$.
+
+**Base case.**
+For $n = 0$, the left side has one term, $2^0 = 1$,
+and the right side is $2^{0 + 1} - 1 = 2 - 1 = 1$.
+
+**Inductive step.**
+Let $k \ge 0$ be an integer,
+and suppose $P(k)$:
+
+$$
+2^0 + 2^1 + \cdots + 2^k = 2^{k + 1} - 1.
+$$ {#eq-geometric-sum-hypothesis}
+
+The goal $P(k + 1)$ is
+
+$$
+2^0 + 2^1 + \cdots + 2^k + 2^{k + 1} = 2^{k + 2} - 1.
+$$ {#eq-geometric-sum-goal}
+
+Starting from its left side,
+
+$$
+\ba
+& 2^0 + 2^1 + \cdots + 2^k + 2^{k + 1}
+\\&= \paren{2^{k + 1} - 1} + 2^{k + 1}
+&& \text{(induction hypothesis)}
+\\&= 2 \cdot 2^{k + 1} - 1
+&& \text{(} 2^{k + 1} + 2^{k + 1} = 2 \cdot 2^{k + 1} \text{)}
+\\&= 2^{k + 2} - 1.
+&& \text{(} 2 \cdot 2^{k + 1} = 2^{k + 2} \text{)}
+\ea
+$$ {#eq-geometric-sum-step}
+
+So $P(k + 1)$ holds,
+and by induction $P(n)$ holds for every nonnegative integer $n$.
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::
