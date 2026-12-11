@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:36:23 (PST)
+Last modified: 2026-12-11 10:46:18 (PST)
 
 # Welcome
 
@@ -26,10 +26,10 @@ The notes are available in multiple formats:
 - **PDF Handouts**: Each chapter can generate a PDF handout with `-handout.pdf` suffix
 - **DOCX Documents**: Each chapter can generate a Microsoft Word document with `.docx` extension
 
-## 0.1 License
+# License
 
 The notes are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0), and their code under the MIT License; the `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/mcs) says which covers what.
 
-## References
+# References
 
 Back to top

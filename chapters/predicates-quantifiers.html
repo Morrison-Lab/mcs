@@ -203,6 +203,20 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 <script type="application/json" id="racket-doc-links-map">{"racket":{">":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29","andmap":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","odd?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._odd~3f%29%29","ormap":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29","string-length":"https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-length%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -213,49 +227,15 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -266,6 +246,16 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -297,39 +287,49 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-reading.callout {
-  border-left-color: #00695C;
+div.callout-videos.callout {
+  border-left-color: #283593;
 }
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
 }
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
   font-family: 'Font Awesome 7 Free';
   font-weight: 900;
   font-style: normal;
-  content: '\f518' !important;
+  content: '\f144' !important;
   background-image: none;
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -926,7 +926,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-11 10:36:23 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 10:46:18 (PST)</p>
     </div>
   </div>
   
@@ -1006,11 +1006,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-predicate-values" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Plug in a value)</strong></span> Let <span class="math inline">\(L(s)\)</span> be the sentence “the string <span class="math inline">\(s\)</span> has more than 3 characters”.</p>
-<ol type="1">
-<li>Is <span class="math inline">\(L(s)\)</span> true or false?</li>
-<li>What are the truth values of <span class="math inline">\(L(\texttt{"cat"})\)</span>, <span class="math inline">\(L(\texttt{"logic"})\)</span> and <span class="math inline">\(L(\texttt{""})\)</span>?</li>
-</ol>
+<p><span class="theorem-title"><strong>Exercise 2 (A sentence with a variable)</strong></span> Let <span class="math inline">\(L(s)\)</span> be the sentence “the string <span class="math inline">\(s\)</span> has more than 3 characters”. Is <span class="math inline">\(L(s)\)</span> true or false?</p>
 </div>
 </div>
 </div>
@@ -1028,11 +1024,37 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-predicate-values" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
-<ol type="1">
-<li><p>Neither: <span class="math inline">\(L(s)\)</span> has no truth value until we know which string <span class="math inline">\(s\)</span> is. It is a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate</a>), not a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>).</p></li>
-<li>
-<p>Each value of <span class="math inline">\(s\)</span> turns <span class="math inline">\(L(s)\)</span> into a proposition:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Neither: <span class="math inline">\(L(s)\)</span> has no truth value until we know which string <span class="math inline">\(s\)</span> is. It is a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a>, not a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-predicate-values-plug-in" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Plug in a value)</strong></span> With <span class="math inline">\(L(s)\)</span> as in <a href="#exr-predicate-values" class="quarto-xref">Exercise&nbsp;2</a>, what are the truth values of <span class="math inline">\(L(\texttt{"cat"})\)</span>, <span class="math inline">\(L(\texttt{"logic"})\)</span> and <span class="math inline">\(L(\texttt{""})\)</span>?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-predicate-values-plug-in" class="quarto-xref">Solution&nbsp;3</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-predicate-values-plug-in" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>Each value of <span class="math inline">\(s\)</span> turns <span class="math inline">\(L(s)\)</span> into a proposition:</p>
 <ul>
 <li>
 <span class="math inline">\(L(\texttt{"cat"})\)</span> is false, since <code>"cat"</code> has 3 characters.</li>
@@ -1041,8 +1063,6 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <li>
 <span class="math inline">\(L(\texttt{""})\)</span> is false, since the empty string has 0 characters.</li>
 </ul>
-</li>
-</ol>
 </div>
 </div>
 </div>
@@ -1115,37 +1135,127 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-finite-quantifiers" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (All or some)</strong></span> Let <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span>. Which of these four sentences are true?</p>
-<ol type="1">
-<li>Every element of <span class="math inline">\(S\)</span> is prime.</li>
-<li>Every element of <span class="math inline">\(S\)</span> is odd.</li>
-<li>Some element of <span class="math inline">\(S\)</span> is even.</li>
-<li>Some element of <span class="math inline">\(S\)</span> is greater than 10.</li>
-</ol>
+<p><span class="theorem-title"><strong>Exercise 4 (All prime)</strong></span> Let <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span>. Is this sentence true?</p>
+<blockquote class="blockquote">
+<p>Every element of <span class="math inline">\(S\)</span> is prime.</p>
+</blockquote>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-finite-quantifiers" class="quarto-xref">Solution&nbsp;3</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-finite-quantifiers" class="quarto-xref">Solution&nbsp;4</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-finite-quantifiers" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
-<ol type="1">
-<li>True: <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> are all prime.</li>
-<li>False: <span class="math inline">\(2\)</span> is not odd. One element that fails is enough.</li>
-<li>True: <span class="math inline">\(2\)</span> is even. One element that works is enough.</li>
-<li>False: none of <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> is greater than <span class="math inline">\(10\)</span>.</li>
-</ol>
+<p><span class="proof-title"><em>Solution 4</em>. </span>True: <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> are all prime.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-finite-quantifiers-odd" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (All odd)</strong></span> With <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span> as in <a href="#exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;4</a>, is this sentence true?</p>
+<blockquote class="blockquote">
+<p>Every element of <span class="math inline">\(S\)</span> is odd.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-finite-quantifiers-odd" class="quarto-xref">Solution&nbsp;5</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-finite-quantifiers-odd" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>False: <span class="math inline">\(2\)</span> is not odd. One element that fails is enough.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-finite-quantifiers-even" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Some even)</strong></span> With <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span> as in <a href="#exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;4</a>, is this sentence true?</p>
+<blockquote class="blockquote">
+<p>Some element of <span class="math inline">\(S\)</span> is even.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-finite-quantifiers-even" class="quarto-xref">Solution&nbsp;6</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-finite-quantifiers-even" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>True: <span class="math inline">\(2\)</span> is even. One element that works is enough.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-finite-quantifiers-large" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Some large)</strong></span> With <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span> as in <a href="#exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;4</a>, is this sentence true?</p>
+<blockquote class="blockquote">
+<p>Some element of <span class="math inline">\(S\)</span> is greater than 10.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-finite-quantifiers-large" class="quarto-xref">Solution&nbsp;7</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-finite-quantifiers-large" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span>False: none of <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> is greater than <span class="math inline">\(10\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1261,7 +1371,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="rem-racket-quantifiers" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Quantifiers in Racket). </span>On a finite list, Racket computes the two quantifiers with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>andmap</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>ormap</code></a>. Here they give the answers to parts 2 and 3 of <a href="#exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;3</a>:</p>
+<p><span class="proof-title"><em>Remark 4</em> (Quantifiers in Racket). </span>On a finite list, Racket computes the two quantifiers with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>andmap</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>ormap</code></a>. Here they give the answers to <a href="#exr-finite-quantifiers-odd" class="quarto-xref">Exercise&nbsp;5</a> and <a href="#exr-finite-quantifiers-even" class="quarto-xref">Exercise&nbsp;6</a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>andmap <span class="kw">odd?</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">5</span> <span class="dv">7</span><span class="op">))</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">; #f</span></span>
@@ -1279,7 +1389,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-empty-domain" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Nothing to check)</strong></span> Let <span class="math inline">\(\emptyset\)</span> be the empty set, the set with no elements. What are the truth values of <span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> and <span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Nothing to check)</strong></span> Let <span class="math inline">\(\emptyset\)</span> be the empty set, the set with no elements. What are the truth values of <span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> and <span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span>?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1298,19 +1408,19 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-empty-domain" class="quarto-xref">Solution&nbsp;4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-empty-domain" class="quarto-xref">Solution&nbsp;8</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-empty-domain" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> is true. It would be false only if some element of <span class="math inline">\(\emptyset\)</span> were not greater than <span class="math inline">\(5\)</span>, and <span class="math inline">\(\emptyset\)</span> has no elements.</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span><span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> is true. It would be false only if some element of <span class="math inline">\(\emptyset\)</span> were not greater than <span class="math inline">\(5\)</span>, and <span class="math inline">\(\emptyset\)</span> has no elements.</p>
 <p><span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span> is false, since <span class="math inline">\(\emptyset\)</span> has no element at all, let alone one greater than <span class="math inline">\(5\)</span>.</p>
 <p>Racket agrees: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>(andmap positive? '())</code></a> returns <code>#t</code>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>(ormap positive? '())</code></a> returns <code>#f</code>.</p>
 </div>
@@ -1338,11 +1448,37 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-euler-polynomial" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A pattern that breaks)</strong></span> Consider the claim “for every integer <span class="math inline">\(n \ge 0\)</span>, <span class="math inline">\(n^2 + n + 41\)</span> is prime”.</p>
-<ol type="1">
-<li>Check the claim for <span class="math inline">\(n = 0, 1, 2, 3\)</span>.</li>
-<li>Find an integer <span class="math inline">\(n \ge 0\)</span> for which the claim fails.</li>
-</ol>
+<p><span class="theorem-title"><strong>Exercise 9 (A pattern that seems to hold)</strong></span> Consider the claim “for every integer <span class="math inline">\(n \ge 0\)</span>, <span class="math inline">\(n^2 + n + 41\)</span> is prime”. Check the claim for <span class="math inline">\(n = 0, 1, 2, 3\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-euler-polynomial" class="quarto-xref">Solution&nbsp;9</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-euler-polynomial" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>The values are <span class="math inline">\(41\)</span>, <span class="math inline">\(43\)</span>, <span class="math inline">\(47\)</span> and <span class="math inline">\(53\)</span>, which are all prime.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-euler-polynomial-failure" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (A pattern that breaks)</strong></span> Find an integer <span class="math inline">\(n \ge 0\)</span> for which the claim of <a href="#exr-euler-polynomial" class="quarto-xref">Exercise&nbsp;9</a>, “<span class="math inline">\(n^2 + n + 41\)</span> is prime”, fails.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1361,24 +1497,20 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-euler-polynomial" class="quarto-xref">Solution&nbsp;5</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-euler-polynomial-failure" class="quarto-xref">Solution&nbsp;10</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="sol-euler-polynomial" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
-<ol type="1">
-<li>The values are <span class="math inline">\(41\)</span>, <span class="math inline">\(43\)</span>, <span class="math inline">\(47\)</span> and <span class="math inline">\(53\)</span>, which are all prime.</li>
-<li>Take <span class="math inline">\(n = 41\)</span>: <span class="math inline">\(41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43\)</span>, which is not prime. The value <span class="math inline">\(n = 40\)</span> also fails: <span class="math inline">\(40^2 + 40 + 41 = 1681 = 41^2\)</span>.</li>
-</ol>
-<p>The claim held for every value we checked in part 1, and it is still false: checking some cases cannot prove a universal claim.</p>
+<div id="sol-euler-polynomial-failure" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span>Take <span class="math inline">\(n = 41\)</span>: <span class="math inline">\(41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43\)</span>, which is not prime. The value <span class="math inline">\(n = 40\)</span> also fails: <span class="math inline">\(40^2 + 40 + 41 = 1681 = 41^2\)</span>.</p>
+<p>The claim held for every value checked in <a href="#exr-euler-polynomial" class="quarto-xref">Exercise&nbsp;9</a>, and it is still false: checking some cases cannot prove a universal claim.</p>
 </div>
 </div>
 </div>
@@ -1435,35 +1567,85 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-implied-for-all" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (A hidden “for all”)</strong></span> Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let <span class="math inline">\(L(s)\)</span> be “<span class="math inline">\(s\)</span> has more than 3 characters” and <span class="math inline">\(N(s)\)</span> be “<span class="math inline">\(s\)</span> is not empty”, for strings <span class="math inline">\(s\)</span>.</p>
-<ol type="1">
-<li>Write the sentence in symbols, with its quantifier.</li>
-<li>Is it true?</li>
-<li>Is its converse (<a href="../chapters/propositional-logic.html#def-converse">Definition: Converse</a>) true?</li>
-</ol>
+<p><span class="theorem-title"><strong>Exercise 11 (A hidden “for all”)</strong></span> Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let <span class="math inline">\(L(s)\)</span> be “<span class="math inline">\(s\)</span> has more than 3 characters” and <span class="math inline">\(N(s)\)</span> be “<span class="math inline">\(s\)</span> is not empty”, for strings <span class="math inline">\(s\)</span>. Write the sentence in symbols, with its quantifier.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-implied-for-all" class="quarto-xref">Solution&nbsp;6</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-implied-for-all" class="quarto-xref">Solution&nbsp;11</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-implied-for-all" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span></p>
-<ol type="1">
-<li>The sentence is about every string, so it is <span class="math inline">\(\forall s, (L(s) \Rightarrow N(s))\)</span>.</li>
-<li>True: a string with more than 3 characters has at least 1 character, so it is not empty.</li>
-<li>The converse is <span class="math inline">\(\forall s, (N(s) \Rightarrow L(s))\)</span>: “if a string is not empty, then it has more than 3 characters”. It is false. The string <code>"ab"</code> is a counterexample: it is not empty, but it has only 2 characters.</li>
-</ol>
+<p><span class="proof-title"><em>Solution 11</em>. </span>The sentence is about every string, so it is <span class="math inline">\(\forall s, (L(s) \Rightarrow N(s))\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-implied-for-all-truth" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 12 (Is the hidden “for all” true?)</strong></span> Is the sentence of <a href="#exr-implied-for-all" class="quarto-xref">Exercise&nbsp;11</a>, “if a string has more than 3 characters, then it is not empty”, true?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-implied-for-all-truth" class="quarto-xref">Solution&nbsp;12</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-implied-for-all-truth" class="proof solution">
+<p><span class="proof-title"><em>Solution 12</em>. </span>True: a string with more than 3 characters has at least 1 character, so it is not empty.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-implied-for-all-converse" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 13 (The converse of the hidden “for all”)</strong></span> Is the <a href="../chapters/propositional-logic.html#def-converse">converse</a> of the sentence in <a href="#exr-implied-for-all" class="quarto-xref">Exercise&nbsp;11</a> true?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-implied-for-all-converse" class="quarto-xref">Solution&nbsp;13</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-implied-for-all-converse" class="proof solution">
+<p><span class="proof-title"><em>Solution 13</em>. </span>The converse is <span class="math inline">\(\forall s, (N(s) \Rightarrow L(s))\)</span>: “if a string is not empty, then it has more than 3 characters”. It is false. The string <code>"ab"</code> is a counterexample: it is not empty, but it has only 2 characters.</p>
 </div>
 </div>
 </div>
@@ -1489,7 +1671,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-enrollment" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Who takes what)</strong></span> Three students take courses as follows.</p>
+<p><span class="theorem-title"><strong>Exercise 14 (Who takes what)</strong></span> Three students take courses as follows.</p>
 <table class="caption-top table">
 <thead><tr class="header">
 <th>Student</th>
@@ -1510,38 +1692,120 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </tr>
 </tbody>
 </table>
-<p>Let <span class="math inline">\(E(s, c)\)</span> be “student <span class="math inline">\(s\)</span> takes course <span class="math inline">\(c\)</span>”, where <span class="math inline">\(s\)</span> ranges over the students and <span class="math inline">\(c\)</span> over the courses 201, 241 and 247. Which of these are true?</p>
-<ol type="1">
-<li><span class="math inline">\(\forall s, \exists c, E(s, c)\)</span></li>
-<li><span class="math inline">\(\exists c, \forall s, E(s, c)\)</span></li>
-<li><span class="math inline">\(\forall c, \exists s, E(s, c)\)</span></li>
-<li><span class="math inline">\(\exists s, \forall c, E(s, c)\)</span></li>
-</ol>
+<p>Let <span class="math inline">\(E(s, c)\)</span> be “student <span class="math inline">\(s\)</span> takes course <span class="math inline">\(c\)</span>”, where <span class="math inline">\(s\)</span> ranges over the students and <span class="math inline">\(c\)</span> over the courses 201, 241 and 247. Is this sentence true?</p>
+<p><span id="eq-every-student-some-course"><span class="math display">\[\forall s, \exists c, E(s, c) \tag{1}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-enrollment" class="quarto-xref">Solution&nbsp;7</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-enrollment" class="quarto-xref">Solution&nbsp;14</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-enrollment" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span></p>
-<ol type="1">
-<li>True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.</li>
-<li>False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.</li>
-<li>True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.</li>
-<li>False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.</li>
-</ol>
-<p>Parts 1 and 2 use the same quantifiers and the same predicate in a different order, and they have different truth values.</p>
+<p><span class="proof-title"><em>Solution 14</em>. </span>True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-enrollment-shared-course" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 15 (A course everyone takes)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a>, is this sentence true?</p>
+<p><span id="eq-some-course-every-student"><span class="math display">\[\exists c, \forall s, E(s, c) \tag{2}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-enrollment-shared-course" class="quarto-xref">Solution&nbsp;15</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-enrollment-shared-course" class="proof solution">
+<p><span class="proof-title"><em>Solution 15</em>. </span>False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.</p>
+<p>This sentence and the one in <a href="#exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a> use the same quantifiers and the same predicate in a different order, and they have different truth values.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-enrollment-every-course" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 16 (Every course has a student)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a>, is this sentence true?</p>
+<p><span id="eq-every-course-some-student"><span class="math display">\[\forall c, \exists s, E(s, c) \tag{3}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-enrollment-every-course" class="quarto-xref">Solution&nbsp;16</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-enrollment-every-course" class="proof solution">
+<p><span class="proof-title"><em>Solution 16</em>. </span>True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-enrollment-busy-student" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17 (A student who takes everything)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a>, is this sentence true?</p>
+<p><span id="eq-some-student-every-course"><span class="math display">\[\exists s, \forall c, E(s, c) \tag{4}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-enrollment-busy-student" class="quarto-xref">Solution&nbsp;17</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-enrollment-busy-student" class="proof solution">
+<p><span class="proof-title"><em>Solution 17</em>. </span>False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.</p>
 </div>
 </div>
 </div>
@@ -1554,7 +1818,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <div class="callout-body-container">
 <div id="rem-quantifier-order" class="proof remark">
 <p><span class="proof-title"><em>Remark 7</em> (Order of quantifiers). </span>Read nested quantifiers from left to right. In <span class="math inline">\(\forall s, \exists c, E(s, c)\)</span>, the course <span class="math inline">\(c\)</span> is chosen after the student <span class="math inline">\(s\)</span>, so it may depend on <span class="math inline">\(s\)</span>. In <span class="math inline">\(\exists c, \forall s, E(s, c)\)</span>, one course <span class="math inline">\(c\)</span> must work for every student.</p>
-<p>Swapping two quantifiers of the same kind does not change the meaning: <span class="math inline">\(\forall x, \forall y, P(x, y)\)</span> means the same as <span class="math inline">\(\forall y, \forall x, P(x, y)\)</span>, and likewise for <span class="math inline">\(\exists\)</span>. Swapping a <span class="math inline">\(\forall\)</span> and an <span class="math inline">\(\exists\)</span> can change it, as parts 1 and 2 of <a href="#exr-enrollment" class="quarto-xref">Exercise&nbsp;7</a> show.</p>
+<p>Swapping two quantifiers of the same kind does not change the meaning: <span class="math inline">\(\forall x, \forall y, P(x, y)\)</span> means the same as <span class="math inline">\(\forall y, \forall x, P(x, y)\)</span>, and likewise for <span class="math inline">\(\exists\)</span>. Swapping a <span class="math inline">\(\forall\)</span> and an <span class="math inline">\(\exists\)</span> can change it, as <a href="#exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a> and <a href="#exr-enrollment-shared-course" class="quarto-xref">Exercise&nbsp;15</a> show.</p>
 </div>
 </div>
 </div>
@@ -1566,42 +1830,101 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-translate" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (English to symbols)</strong></span> Write each sentence in symbols, and say whether it is true.</p>
-<ol type="1">
-<li>Some integer <span class="math inline">\(n\)</span> satisfies <span class="math inline">\(n^2 = 2n + 3\)</span>.</li>
-<li>No integer is both positive and negative.</li>
-<li>Every list of integers has a largest element.</li>
-</ol>
+<p><span class="theorem-title"><strong>Exercise 18 (English to symbols)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
+<blockquote class="blockquote">
+<p>Some integer <span class="math inline">\(n\)</span> satisfies <span class="math inline">\(n^2 = 2n + 3\)</span>.</p>
+</blockquote>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-translate" class="quarto-xref">Solution&nbsp;8</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-translate" class="quarto-xref">Solution&nbsp;18</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-translate" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span></p>
-<ol type="1">
-<li>
-<span class="math inline">\(\exists n \in \mathbb{Z}, n^2 = 2n + 3\)</span>. True: <span class="math inline">\(3^2 = 9 = 2 \cdot 3 + 3\)</span>.</li>
-<li>
-<span class="math inline">\(\forall n \in \mathbb{Z}, \neg (n &gt; 0 \land n &lt; 0)\)</span>. True: an integer greater than <span class="math inline">\(0\)</span> is not less than <span class="math inline">\(0\)</span>.</li>
-<li>Let <span class="math inline">\(\mathcal{L}\)</span> be the set of lists of integers. The sentence says that each list <span class="math inline">\(\ell\)</span> has an element <span class="math inline">\(m\)</span> that is at least as large as every element <span class="math inline">\(x\)</span> of <span class="math inline">\(\ell\)</span>: <span id="eqn-8ae9ad80" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 18</em>. </span><span class="math inline">\(\exists n \in \mathbb{Z}, n^2 = 2n + 3\)</span>. True: <span class="math inline">\(3^2 = 9 = 2 \cdot 3 + 3\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-translate-positive-negative" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 19 (English to symbols: no integer is both)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
+<blockquote class="blockquote">
+<p>No integer is both positive and negative.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-translate-positive-negative" class="quarto-xref">Solution&nbsp;19</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-translate-positive-negative" class="proof solution">
+<p><span class="proof-title"><em>Solution 19</em>. </span><span class="math inline">\(\forall n \in \mathbb{Z}, \neg ((n &gt; 0) \land (n &lt; 0))\)</span>. True: an integer greater than <span class="math inline">\(0\)</span> is not less than <span class="math inline">\(0\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-translate-largest-element" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 20 (English to symbols: a largest element)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
+<blockquote class="blockquote">
+<p>Every list of integers has a largest element.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-translate-largest-element" class="quarto-xref">Solution&nbsp;20</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-translate-largest-element" class="proof solution">
+<p><span class="proof-title"><em>Solution 20</em>. </span>Let <span class="math inline">\(\mathcal{L}\)</span> be the set of lists of integers. The sentence says that each list <span class="math inline">\(\ell\)</span> has an element <span class="math inline">\(m\)</span> that is at least as large as every element <span class="math inline">\(x\)</span> of <span class="math inline">\(\ell\)</span>:</p>
+<p><span id="eq-largest-element-sentence"><span class="math display">\[
 \forall \ell \in \mathcal{L},\
 \exists m \in \ell,\
 \forall x \in \ell,\
 x \le m.
-\]</span></span> Here “<span class="math inline">\(m \in \ell\)</span>” means “<span class="math inline">\(m\)</span> is an element of the list <span class="math inline">\(\ell\)</span>”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.</li>
-</ol>
+\tag{5}\]</span></span></p>
+<p>Here “<span class="math inline">\(m \in \ell\)</span>” means “<span class="math inline">\(m\)</span> is an element of the list <span class="math inline">\(\ell\)</span>”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.</p>
 </div>
 </div>
 </div>
@@ -1615,7 +1938,7 @@ x \le m.
 </div>
 <div class="callout-body-container">
 <div id="exr-token-world" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots:</p>
+<p><span class="theorem-title"><strong>Exercise 21 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots:</p>
 <table class="caption-top table">
 <thead><tr class="header">
 <th>Token</th>
@@ -1688,19 +2011,19 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-token-world" class="quarto-xref">Solution&nbsp;9</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-token-world" class="quarto-xref">Solution&nbsp;21</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-token-world" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span></p>
+<p><span class="proof-title"><em>Solution 21</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world just above -->
 <p><span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> are true; <span class="math inline">\(S_1\)</span> and <span class="math inline">\(S_3\)</span> are false.</p>
 <ul>
@@ -1727,25 +2050,25 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 <div class="callout-body-container">
 <div id="exr-token-world-change" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Change one token)</strong></span> Change the shape or the color of exactly one token on the shelf of <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;9</a> so that all five sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_5\)</span> are true.</p>
+<p><span class="theorem-title"><strong>Exercise 22 (Change one token)</strong></span> Change the shape or the color of exactly one token on the shelf of <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;21</a> so that all five sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_5\)</span> are true.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-token-world-change" class="quarto-xref">Solution&nbsp;10</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-token-world-change" class="quarto-xref">Solution&nbsp;22</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-token-world-change" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span></p>
+<p><span class="proof-title"><em>Solution 22</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world -->
 <p>Make <span class="math inline">\(d\)</span> a triangle, and keep it blue. No other single change works.</p>
 <p><span class="math inline">\(S_1\)</span> is false only because of <span class="math inline">\(d\)</span>, a blue circle, so the change must be to <span class="math inline">\(d\)</span>: either <span class="math inline">\(d\)</span> becomes red, or <span class="math inline">\(d\)</span> stops being a circle. <span class="math inline">\(S_3\)</span> needs a blue triangle. If <span class="math inline">\(d\)</span> becomes red, the shelf has no blue triangle, because <span class="math inline">\(c\)</span> is the only triangle and <span class="math inline">\(c\)</span> is red. If <span class="math inline">\(d\)</span> becomes a square, the shelf still has no triangle but <span class="math inline">\(c\)</span>. So the only change that works is to make <span class="math inline">\(d\)</span> a blue triangle.</p>
@@ -1761,25 +2084,25 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 <div class="callout-body-container">
 <div id="exr-token-world-build" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;9</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
+<p><span class="theorem-title"><strong>Exercise 23 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;21</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-token-world-build" class="quarto-xref">Solution&nbsp;11</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-token-world-build" class="quarto-xref">Solution&nbsp;23</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-token-world-build" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span></p>
+<p><span class="proof-title"><em>Solution 23</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, not a geometric object; the three-token shelf is listed in words -->
 <p>One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.</p>
 <p>The blue circle makes “some token is a circle” true. The red square makes “some token is red” true. But no token is both a circle and red. Any shelf works that has a circle and a red token but no red circle.</p>
@@ -1795,28 +2118,28 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 <div class="callout-body-container">
 <div id="exr-token-world-converse" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
+<p><span class="theorem-title"><strong>Exercise 24 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-token-world-converse" class="quarto-xref">Solution&nbsp;12</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-token-world-converse" class="quarto-xref">Solution&nbsp;24</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-token-world-converse" class="proof solution">
-<p><span class="proof-title"><em>Solution 12</em>. </span></p>
+<p><span class="proof-title"><em>Solution 24</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the argument holds for every shelf, so no one shelf shows it -->
 <p>No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.</p>
-<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#exr-token-world-build" class="quarto-xref">Exercise&nbsp;11</a> shows a shelf where the implication in the other direction fails.</p>
+<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#exr-token-world-build" class="quarto-xref">Exercise&nbsp;23</a> shows a shelf where the implication in the other direction fails.</p>
 </div>
 </div>
 </div>
@@ -1830,7 +2153,7 @@ Figure&nbsp;1: The shelf of tokens.
 <div id="rem-predicates-quantifiers-further-reading" class="proof remark">
 <p><span class="proof-title"><em>Remark 8</em> (Further reading). </span></p>
 <ul>
-<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;9</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
+<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;21</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
 <li>
 <a href="https://forallx.openlogicproject.org/"><em>forall x: Calgary</em></a>, by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.</li>
 </ul>
@@ -1839,7 +2162,7 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 </div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1848,7 +2171,7 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -3332,164 +3655,260 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_domain-of-discourse_def.qmd &gt;}}</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicate-values-plug-in_exr.qmd &gt;}}</span>
 <span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_domain-of-discourse_exm.qmd &gt;}}</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicate-values-plug-in_sol.qmd &gt;}}</span>
 <span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_domain_rem.qmd &gt;}}</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_domain-of-discourse_def.qmd &gt;}}</span>
 <span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_racket-predicates_rem.qmd &gt;}}</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_domain-of-discourse_exm.qmd &gt;}}</span>
 <span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quantifiers {#sec-quantifiers}</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers_exr.qmd &gt;}}</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_domain_rem.qmd &gt;}}</span>
 <span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers_sol.qmd &gt;}}</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_racket-predicates_rem.qmd &gt;}}</span>
 <span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quantifiers {#sec-quantifiers}</span></span>
 <span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_quantifier_def.qmd &gt;}}</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers_exr.qmd &gt;}}</span>
 <span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_universal-quantifier_def.qmd &gt;}}</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers_sol.qmd &gt;}}</span>
 <span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_existential-quantifier_def.qmd &gt;}}</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers-odd_exr.qmd &gt;}}</span>
 <span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_universal-quantifier_exm.qmd &gt;}}</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers-odd_sol.qmd &gt;}}</span>
 <span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_existential-quantifier_exm.qmd &gt;}}</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers-even_exr.qmd &gt;}}</span>
 <span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_quantifier_exm.qmd &gt;}}</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers-even_sol.qmd &gt;}}</span>
 <span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-notation_rem.qmd &gt;}}</span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers-large_exr.qmd &gt;}}</span>
 <span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_racket-quantifiers_rem.qmd &gt;}}</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_finite-quantifiers-large_sol.qmd &gt;}}</span>
 <span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_empty-domain_exr.qmd &gt;}}</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_quantifier_def.qmd &gt;}}</span>
 <span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_empty-domain_sol.qmd &gt;}}</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_universal-quantifier_def.qmd &gt;}}</span>
 <span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_vacuous-truth_def.qmd &gt;}}</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_existential-quantifier_def.qmd &gt;}}</span>
 <span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="fu"># Counterexamples {#sec-counterexamples}</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd &gt;}}</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_universal-quantifier_exm.qmd &gt;}}</span>
 <span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd &gt;}}</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_existential-quantifier_exm.qmd &gt;}}</span>
 <span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_def.qmd &gt;}}</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_quantifier_exm.qmd &gt;}}</span>
 <span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_exm.qmd &gt;}}</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-notation_rem.qmd &gt;}}</span>
 <span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_one-or-all_rem.qmd &gt;}}</span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_racket-quantifiers_rem.qmd &gt;}}</span>
 <span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quantified conditionals {#sec-quantified-conditionals}</span></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_exr.qmd &gt;}}</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_empty-domain_exr.qmd &gt;}}</span>
 <span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_sol.qmd &gt;}}</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_empty-domain_sol.qmd &gt;}}</span>
 <span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_rem.qmd &gt;}}</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_vacuous-truth_def.qmd &gt;}}</span>
 <span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a><span class="fu"># Nested quantifiers {#sec-nested-quantifiers}</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a><span class="fu"># Counterexamples {#sec-counterexamples}</span></span>
 <span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_exr.qmd &gt;}}</span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd &gt;}}</span>
 <span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_sol.qmd &gt;}}</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd &gt;}}</span>
 <span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-order_rem.qmd &gt;}}</span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd &gt;}}</span>
 <span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_exr.qmd &gt;}}</span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd &gt;}}</span>
 <span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_sol.qmd &gt;}}</span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_def.qmd &gt;}}</span>
 <span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sentences about a small world {#sec-small-world}</span></span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_exr.qmd &gt;}}</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_exm.qmd &gt;}}</span>
 <span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_sol.qmd &gt;}}</span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_one-or-all_rem.qmd &gt;}}</span>
 <span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quantified conditionals {#sec-quantified-conditionals}</span></span>
 <span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_exr.qmd &gt;}}</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_exr.qmd &gt;}}</span>
 <span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_sol.qmd &gt;}}</span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_sol.qmd &gt;}}</span>
 <span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_exr.qmd &gt;}}</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd &gt;}}</span>
 <span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_sol.qmd &gt;}}</span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd &gt;}}</span>
 <span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_exr.qmd &gt;}}</span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd &gt;}}</span>
 <span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_sol.qmd &gt;}}</span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd &gt;}}</span>
 <span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_further-reading_rem.qmd &gt;}}</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_rem.qmd &gt;}}</span>
 <span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a><span class="fu"># Nested quantifiers {#sec-nested-quantifiers}</span></span>
 <span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_exr.qmd &gt;}}</span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_sol.qmd &gt;}}</span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd &gt;}}</span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd &gt;}}</span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd &gt;}}</span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd &gt;}}</span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd &gt;}}</span>
+<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd &gt;}}</span>
+<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-order_rem.qmd &gt;}}</span>
+<span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-237"><a href="#cb4-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_exr.qmd &gt;}}</span>
+<span id="cb4-239"><a href="#cb4-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-241"><a href="#cb4-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_sol.qmd &gt;}}</span>
+<span id="cb4-243"><a href="#cb4-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd &gt;}}</span>
+<span id="cb4-247"><a href="#cb4-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-248"><a href="#cb4-248" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-249"><a href="#cb4-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-250"><a href="#cb4-250" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd &gt;}}</span>
+<span id="cb4-251"><a href="#cb4-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-252"><a href="#cb4-252" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-253"><a href="#cb4-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-254"><a href="#cb4-254" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd &gt;}}</span>
+<span id="cb4-255"><a href="#cb4-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-256"><a href="#cb4-256" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-257"><a href="#cb4-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-258"><a href="#cb4-258" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd &gt;}}</span>
+<span id="cb4-259"><a href="#cb4-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-260"><a href="#cb4-260" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sentences about a small world {#sec-small-world}</span></span>
+<span id="cb4-261"><a href="#cb4-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-262"><a href="#cb4-262" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_exr.qmd &gt;}}</span>
+<span id="cb4-263"><a href="#cb4-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-264"><a href="#cb4-264" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-265"><a href="#cb4-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-266"><a href="#cb4-266" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_sol.qmd &gt;}}</span>
+<span id="cb4-267"><a href="#cb4-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-268"><a href="#cb4-268" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-269"><a href="#cb4-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_exr.qmd &gt;}}</span>
+<span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_sol.qmd &gt;}}</span>
+<span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-277"><a href="#cb4-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_exr.qmd &gt;}}</span>
+<span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-281"><a href="#cb4-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_sol.qmd &gt;}}</span>
+<span id="cb4-283"><a href="#cb4-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-284"><a href="#cb4-284" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-285"><a href="#cb4-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_exr.qmd &gt;}}</span>
+<span id="cb4-287"><a href="#cb4-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-288"><a href="#cb4-288" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-289"><a href="#cb4-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_sol.qmd &gt;}}</span>
+<span id="cb4-291"><a href="#cb4-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-292"><a href="#cb4-292" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-293"><a href="#cb4-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_further-reading_rem.qmd &gt;}}</span>
+<span id="cb4-295"><a href="#cb4-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-296"><a href="#cb4-296" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb4-297"><a href="#cb4-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-298"><a href="#cb4-298" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb4-299"><a href="#cb4-299" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

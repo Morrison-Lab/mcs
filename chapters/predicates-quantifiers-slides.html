@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 10:36:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 10:46:18 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -364,19 +364,17 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section><section id="sec-predicates" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Predicates</h1>
 
-</section><section class="slide level2 scrollable"><div id="exr-predicate-values" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Plug in a value)</strong></span> Let <span class="math inline">\(L(s)\)</span> be the sentence “the string <span class="math inline">\(s\)</span> has more than 3 characters”.</p>
-<ol type="1">
-<li>Is <span class="math inline">\(L(s)\)</span> true or false?</li>
-<li>What are the truth values of <span class="math inline">\(L(\texttt{"cat"})\)</span>, <span class="math inline">\(L(\texttt{"logic"})\)</span> and <span class="math inline">\(L(\texttt{""})\)</span>?</li>
-</ol>
+</section><section class="slide level2"><div id="exr-predicate-values" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (A sentence with a variable)</strong></span> Let <span class="math inline">\(L(s)\)</span> be the sentence “the string <span class="math inline">\(s\)</span> has more than 3 characters”. Is <span class="math inline">\(L(s)\)</span> true or false?</p>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-predicate-values" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
-<ol type="1">
-<li><p>Neither: <span class="math inline">\(L(s)\)</span> has no truth value until we know which string <span class="math inline">\(s\)</span> is. It is a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate</a>), not a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>).</p></li>
-<li>
-<p>Each value of <span class="math inline">\(s\)</span> turns <span class="math inline">\(L(s)\)</span> into a proposition:</p>
+</section><section class="slide level2"><div id="sol-predicate-values" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>Neither: <span class="math inline">\(L(s)\)</span> has no truth value until we know which string <span class="math inline">\(s\)</span> is. It is a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a>, not a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-predicate-values-plug-in" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Plug in a value)</strong></span> With <span class="math inline">\(L(s)\)</span> as in <a href="#/exr-predicate-values" class="quarto-xref">Exercise&nbsp;2</a>, what are the truth values of <span class="math inline">\(L(\texttt{"cat"})\)</span>, <span class="math inline">\(L(\texttt{"logic"})\)</span> and <span class="math inline">\(L(\texttt{""})\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-predicate-values-plug-in" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>Each value of <span class="math inline">\(s\)</span> turns <span class="math inline">\(L(s)\)</span> into a proposition:</p>
 <ul>
 <li>
 <span class="math inline">\(L(\texttt{"cat"})\)</span> is false, since <code>"cat"</code> has 3 characters.</li>
@@ -385,8 +383,6 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>
 <span class="math inline">\(L(\texttt{""})\)</span> is false, since the empty string has 0 characters.</li>
 </ul>
-</li>
-</ol>
 </div>
 </section><section class="slide level2"><div id="def-domain-of-discourse" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Domain of discourse, universe of discourse)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/domain_of_discourse">domain of discourse</a></strong> (or <strong><a href="https://en.wiktionary.org/wiki/universe_of_discourse">universe of discourse</a></strong>) of a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> is the <a href="../chapters/sets.html#def-set">set</a> of values its variable <span class="math inline">\(x\)</span> may take. <!-- check-term-links: allow --> A predicate in several variables has a domain of discourse for each variable.</p>
@@ -414,23 +410,41 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section></section><section><section id="sec-quantifiers" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Quantifiers</h1>
 
-</section><section class="slide level2 scrollable"><div id="exr-finite-quantifiers" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (All or some)</strong></span> Let <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span>. Which of these four sentences are true?</p>
-<ol type="1">
-<li>Every element of <span class="math inline">\(S\)</span> is prime.</li>
-<li>Every element of <span class="math inline">\(S\)</span> is odd.</li>
-<li>Some element of <span class="math inline">\(S\)</span> is even.</li>
-<li>Some element of <span class="math inline">\(S\)</span> is greater than 10.</li>
-</ol>
+</section><section class="slide level2"><div id="exr-finite-quantifiers" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (All prime)</strong></span> Let <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span>. Is this sentence true?</p>
+<blockquote>
+<p>Every element of <span class="math inline">\(S\)</span> is prime.</p>
+</blockquote>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-finite-quantifiers" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
-<ol type="1">
-<li>True: <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> are all prime.</li>
-<li>False: <span class="math inline">\(2\)</span> is not odd. One element that fails is enough.</li>
-<li>True: <span class="math inline">\(2\)</span> is even. One element that works is enough.</li>
-<li>False: none of <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> is greater than <span class="math inline">\(10\)</span>.</li>
-</ol>
+</section><section class="slide level2"><div id="sol-finite-quantifiers" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>True: <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> are all prime.</p>
+</div>
+</section><section class="slide level2"><div id="exr-finite-quantifiers-odd" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (All odd)</strong></span> With <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span> as in <a href="#/exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;4</a>, is this sentence true?</p>
+<blockquote>
+<p>Every element of <span class="math inline">\(S\)</span> is odd.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-finite-quantifiers-odd" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>False: <span class="math inline">\(2\)</span> is not odd. One element that fails is enough.</p>
+</div>
+</section><section class="slide level2"><div id="exr-finite-quantifiers-even" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Some even)</strong></span> With <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span> as in <a href="#/exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;4</a>, is this sentence true?</p>
+<blockquote>
+<p>Some element of <span class="math inline">\(S\)</span> is even.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-finite-quantifiers-even" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>True: <span class="math inline">\(2\)</span> is even. One element that works is enough.</p>
+</div>
+</section><section class="slide level2"><div id="exr-finite-quantifiers-large" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Some large)</strong></span> With <span class="math inline">\(S = \{2, 3, 5, 7\}\)</span> as in <a href="#/exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;4</a>, is this sentence true?</p>
+<blockquote>
+<p>Some element of <span class="math inline">\(S\)</span> is greater than 10.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-finite-quantifiers-large" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span>False: none of <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span> is greater than <span class="math inline">\(10\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-quantifier" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Quantifier)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/quantifier">quantifier</a></strong> <span class="citation" data-cites="wikipedia_quantifier_logic">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> turns a predicate <span class="math inline">\(P(x)\)</span> (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate</a>) about the elements <span class="math inline">\(x\)</span> of a set <span class="math inline">\(S\)</span> into a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>). There are two, each defined next: the universal quantifier and the existential quantifier. <!-- check-term-links: allow --></p>
@@ -474,7 +488,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Books also differ in punctuation: <span class="math inline">\(\forall x \in S, P(x)\)</span> is also written <span class="math inline">\(\forall x \in S : P(x)\)</span>, <span class="math inline">\((\forall x \in S)\, P(x)\)</span>, or <span class="math inline">\(\forall x \in S .\, P(x)\)</span>. When the domain is clear, it is often left out, as in <span class="math inline">\(\forall x, P(x)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-racket-quantifiers" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Quantifiers in Racket). </span>On a finite list, Racket computes the two quantifiers with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>andmap</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>ormap</code></a>. Here they give the answers to parts 2 and 3 of <a href="#/exr-finite-quantifiers" class="quarto-xref">Exercise&nbsp;3</a>:</p>
+<p><span class="proof-title"><em>Remark 4</em> (Quantifiers in Racket). </span>On a finite list, Racket computes the two quantifiers with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>andmap</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>ormap</code></a>. Here they give the answers to <a href="#/exr-finite-quantifiers-odd" class="quarto-xref">Exercise&nbsp;5</a> and <a href="#/exr-finite-quantifiers-even" class="quarto-xref">Exercise&nbsp;6</a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span>andmap <span class="kw">odd?</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">5</span> <span class="dv">7</span><span class="op">))</span></span>
 <span id="cb3-2"><a aria-label="2"></a><span class="co">; #f</span></span>
@@ -483,7 +497,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-empty-domain" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Nothing to check)</strong></span> Let <span class="math inline">\(\emptyset\)</span> be the empty set, the set with no elements. What are the truth values of <span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> and <span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Nothing to check)</strong></span> Let <span class="math inline">\(\emptyset\)</span> be the empty set, the set with no elements. What are the truth values of <span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> and <span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -499,7 +513,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-empty-domain" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> is true. It would be false only if some element of <span class="math inline">\(\emptyset\)</span> were not greater than <span class="math inline">\(5\)</span>, and <span class="math inline">\(\emptyset\)</span> has no elements.</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span><span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> is true. It would be false only if some element of <span class="math inline">\(\emptyset\)</span> were not greater than <span class="math inline">\(5\)</span>, and <span class="math inline">\(\emptyset\)</span> has no elements.</p>
 <p><span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span> is false, since <span class="math inline">\(\emptyset\)</span> has no element at all, let alone one greater than <span class="math inline">\(5\)</span>.</p>
 <p>Racket agrees: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>(andmap positive? '())</code></a> returns <code>#t</code>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>(ormap positive? '())</code></a> returns <code>#f</code>.</p>
 </div>
@@ -509,12 +523,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section></section><section><section id="sec-counterexamples" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Counterexamples</h1>
 
-</section><section class="slide level2 scrollable"><div id="exr-euler-polynomial" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A pattern that breaks)</strong></span> Consider the claim “for every integer <span class="math inline">\(n \ge 0\)</span>, <span class="math inline">\(n^2 + n + 41\)</span> is prime”.</p>
-<ol type="1">
-<li>Check the claim for <span class="math inline">\(n = 0, 1, 2, 3\)</span>.</li>
-<li>Find an integer <span class="math inline">\(n \ge 0\)</span> for which the claim fails.</li>
-</ol>
+</section><section class="slide level2"><div id="exr-euler-polynomial" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (A pattern that seems to hold)</strong></span> Consider the claim “for every integer <span class="math inline">\(n \ge 0\)</span>, <span class="math inline">\(n^2 + n + 41\)</span> is prime”. Check the claim for <span class="math inline">\(n = 0, 1, 2, 3\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-euler-polynomial" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>The values are <span class="math inline">\(41\)</span>, <span class="math inline">\(43\)</span>, <span class="math inline">\(47\)</span> and <span class="math inline">\(53\)</span>, which are all prime.</p>
+</div>
+</section><section class="slide level2"><div id="exr-euler-polynomial-failure" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (A pattern that breaks)</strong></span> Find an integer <span class="math inline">\(n \ge 0\)</span> for which the claim of <a href="#/exr-euler-polynomial" class="quarto-xref">Exercise&nbsp;9</a>, “<span class="math inline">\(n^2 + n + 41\)</span> is prime”, fails.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -529,13 +545,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-euler-polynomial" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
-<ol type="1">
-<li>The values are <span class="math inline">\(41\)</span>, <span class="math inline">\(43\)</span>, <span class="math inline">\(47\)</span> and <span class="math inline">\(53\)</span>, which are all prime.</li>
-<li>Take <span class="math inline">\(n = 41\)</span>: <span class="math inline">\(41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43\)</span>, which is not prime. The value <span class="math inline">\(n = 40\)</span> also fails: <span class="math inline">\(40^2 + 40 + 41 = 1681 = 41^2\)</span>.</li>
-</ol>
-<p>The claim held for every value we checked in part 1, and it is still false: checking some cases cannot prove a universal claim.</p>
+</section><section class="slide level2"><div id="sol-euler-polynomial-failure" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span>Take <span class="math inline">\(n = 41\)</span>: <span class="math inline">\(41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43\)</span>, which is not prime. The value <span class="math inline">\(n = 40\)</span> also fails: <span class="math inline">\(40^2 + 40 + 41 = 1681 = 41^2\)</span>.</p>
+<p>The claim held for every value checked in <a href="#/exr-euler-polynomial" class="quarto-xref">Exercise&nbsp;9</a>, and it is still false: checking some cases cannot prove a universal claim.</p>
 </div>
 </section><section class="slide level2"><div id="def-counterexample" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Counterexample)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/counterexample">counterexample</a></strong> <span class="citation" data-cites="wikipedia_counterexample">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> to a proposition of the form “for every <span class="math inline">\(x\)</span> in <span class="math inline">\(A\)</span>, <span class="math inline">\(P(x)\)</span>”, where <span class="math inline">\(P(x)\)</span> is a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate</a>), is an element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\(P(x)\)</span> is false. A single counterexample shows that the proposition is false.</p>
@@ -556,21 +568,23 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section></section><section><section id="sec-quantified-conditionals" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Quantified conditionals</h1>
 
-</section><section class="slide level2 scrollable"><div id="exr-implied-for-all" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (A hidden “for all”)</strong></span> Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let <span class="math inline">\(L(s)\)</span> be “<span class="math inline">\(s\)</span> has more than 3 characters” and <span class="math inline">\(N(s)\)</span> be “<span class="math inline">\(s\)</span> is not empty”, for strings <span class="math inline">\(s\)</span>.</p>
-<ol type="1">
-<li>Write the sentence in symbols, with its quantifier.</li>
-<li>Is it true?</li>
-<li>Is its converse (<a href="../chapters/propositional-logic.html#def-converse">Definition: Converse</a>) true?</li>
-</ol>
+</section><section class="slide level2"><div id="exr-implied-for-all" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 11 (A hidden “for all”)</strong></span> Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let <span class="math inline">\(L(s)\)</span> be “<span class="math inline">\(s\)</span> has more than 3 characters” and <span class="math inline">\(N(s)\)</span> be “<span class="math inline">\(s\)</span> is not empty”, for strings <span class="math inline">\(s\)</span>. Write the sentence in symbols, with its quantifier.</p>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-implied-for-all" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span></p>
-<ol type="1">
-<li>The sentence is about every string, so it is <span class="math inline">\(\forall s, (L(s) \Rightarrow N(s))\)</span>.</li>
-<li>True: a string with more than 3 characters has at least 1 character, so it is not empty.</li>
-<li>The converse is <span class="math inline">\(\forall s, (N(s) \Rightarrow L(s))\)</span>: “if a string is not empty, then it has more than 3 characters”. It is false. The string <code>"ab"</code> is a counterexample: it is not empty, but it has only 2 characters.</li>
-</ol>
+</section><section class="slide level2"><div id="sol-implied-for-all" class="proof solution">
+<p><span class="proof-title"><em>Solution 11</em>. </span>The sentence is about every string, so it is <span class="math inline">\(\forall s, (L(s) \Rightarrow N(s))\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-implied-for-all-truth" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 12 (Is the hidden “for all” true?)</strong></span> Is the sentence of <a href="#/exr-implied-for-all" class="quarto-xref">Exercise&nbsp;11</a>, “if a string has more than 3 characters, then it is not empty”, true?</p>
+</div>
+</section><section class="slide level2"><div id="sol-implied-for-all-truth" class="proof solution">
+<p><span class="proof-title"><em>Solution 12</em>. </span>True: a string with more than 3 characters has at least 1 character, so it is not empty.</p>
+</div>
+</section><section class="slide level2"><div id="exr-implied-for-all-converse" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 13 (The converse of the hidden “for all”)</strong></span> Is the <a href="../chapters/propositional-logic.html#def-converse">converse</a> of the sentence in <a href="#/exr-implied-for-all" class="quarto-xref">Exercise&nbsp;11</a> true?</p>
+</div>
+</section><section class="slide level2"><div id="sol-implied-for-all-converse" class="proof solution">
+<p><span class="proof-title"><em>Solution 13</em>. </span>The converse is <span class="math inline">\(\forall s, (N(s) \Rightarrow L(s))\)</span>: “if a string is not empty, then it has more than 3 characters”. It is false. The string <code>"ab"</code> is a counterexample: it is not empty, but it has only 2 characters.</p>
 </div>
 </section><section class="slide level2"><div id="rem-implied-for-all" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (A conditional about a variable means “for all”). </span>By convention, a conditional whose parts are predicates, such as “if <span class="math inline">\(x &gt; 3\)</span>, then <span class="math inline">\(x &gt; 1\)</span>”, means the universal statement <span class="math inline">\(\forall x, (x &gt; 3 \Rightarrow x &gt; 1)\)</span>, even though no quantifier is written. Mathematical statements leave out “for all” in this way all the time, so put it back before deciding whether the statement is true.</p>
@@ -578,8 +592,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section></section><section><section id="sec-nested-quantifiers" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Nested quantifiers</h1>
 
-</section><section class="slide level2 scrollable"><div id="exr-enrollment" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Who takes what)</strong></span> Three students take courses as follows.</p>
+</section><section class="slide level2"><div id="exr-enrollment" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 14 (Who takes what)</strong></span> Three students take courses as follows.</p>
 <table class="caption-top">
 <thead><tr class="header">
 <th>Student</th>
@@ -600,56 +614,77 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </tr>
 </tbody>
 </table>
-<p>Let <span class="math inline">\(E(s, c)\)</span> be “student <span class="math inline">\(s\)</span> takes course <span class="math inline">\(c\)</span>”, where <span class="math inline">\(s\)</span> ranges over the students and <span class="math inline">\(c\)</span> over the courses 201, 241 and 247. Which of these are true?</p>
-<ol type="1">
-<li><span class="math inline">\(\forall s, \exists c, E(s, c)\)</span></li>
-<li><span class="math inline">\(\exists c, \forall s, E(s, c)\)</span></li>
-<li><span class="math inline">\(\forall c, \exists s, E(s, c)\)</span></li>
-<li><span class="math inline">\(\exists s, \forall c, E(s, c)\)</span></li>
-</ol>
+<p>Let <span class="math inline">\(E(s, c)\)</span> be “student <span class="math inline">\(s\)</span> takes course <span class="math inline">\(c\)</span>”, where <span class="math inline">\(s\)</span> ranges over the students and <span class="math inline">\(c\)</span> over the courses 201, 241 and 247. Is this sentence true?</p>
+<p><span id="eq-every-student-some-course"><span class="math display">\[\forall s, \exists c, E(s, c) \tag{1}\]</span></span></p>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-enrollment" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span></p>
-<ol type="1">
-<li>True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.</li>
-<li>False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.</li>
-<li>True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.</li>
-<li>False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.</li>
-</ol>
-<p>Parts 1 and 2 use the same quantifiers and the same predicate in a different order, and they have different truth values.</p>
+</section><section class="slide level2"><div id="sol-enrollment" class="proof solution">
+<p><span class="proof-title"><em>Solution 14</em>. </span>True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.</p>
+</div>
+</section><section class="slide level2"><div id="exr-enrollment-shared-course" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 15 (A course everyone takes)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a>, is this sentence true?</p>
+<p><span id="eq-some-course-every-student"><span class="math display">\[\exists c, \forall s, E(s, c) \tag{2}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="sol-enrollment-shared-course" class="proof solution">
+<p><span class="proof-title"><em>Solution 15</em>. </span>False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.</p>
+<p>This sentence and the one in <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a> use the same quantifiers and the same predicate in a different order, and they have different truth values.</p>
+</div>
+</section><section class="slide level2"><div id="exr-enrollment-every-course" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 16 (Every course has a student)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a>, is this sentence true?</p>
+<p><span id="eq-every-course-some-student"><span class="math display">\[\forall c, \exists s, E(s, c) \tag{3}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="sol-enrollment-every-course" class="proof solution">
+<p><span class="proof-title"><em>Solution 16</em>. </span>True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.</p>
+</div>
+</section><section class="slide level2"><div id="exr-enrollment-busy-student" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17 (A student who takes everything)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a>, is this sentence true?</p>
+<p><span id="eq-some-student-every-course"><span class="math display">\[\exists s, \forall c, E(s, c) \tag{4}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="sol-enrollment-busy-student" class="proof solution">
+<p><span class="proof-title"><em>Solution 17</em>. </span>False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.</p>
 </div>
 </section><section class="slide level2"><div id="rem-quantifier-order" class="proof remark">
 <p><span class="proof-title"><em>Remark 7</em> (Order of quantifiers). </span>Read nested quantifiers from left to right. In <span class="math inline">\(\forall s, \exists c, E(s, c)\)</span>, the course <span class="math inline">\(c\)</span> is chosen after the student <span class="math inline">\(s\)</span>, so it may depend on <span class="math inline">\(s\)</span>. In <span class="math inline">\(\exists c, \forall s, E(s, c)\)</span>, one course <span class="math inline">\(c\)</span> must work for every student.</p>
-<p>Swapping two quantifiers of the same kind does not change the meaning: <span class="math inline">\(\forall x, \forall y, P(x, y)\)</span> means the same as <span class="math inline">\(\forall y, \forall x, P(x, y)\)</span>, and likewise for <span class="math inline">\(\exists\)</span>. Swapping a <span class="math inline">\(\forall\)</span> and an <span class="math inline">\(\exists\)</span> can change it, as parts 1 and 2 of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;7</a> show.</p>
+<p>Swapping two quantifiers of the same kind does not change the meaning: <span class="math inline">\(\forall x, \forall y, P(x, y)\)</span> means the same as <span class="math inline">\(\forall y, \forall x, P(x, y)\)</span>, and likewise for <span class="math inline">\(\exists\)</span>. Swapping a <span class="math inline">\(\forall\)</span> and an <span class="math inline">\(\exists\)</span> can change it, as <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;14</a> and <a href="#/exr-enrollment-shared-course" class="quarto-xref">Exercise&nbsp;15</a> show.</p>
 </div>
-</section><section class="slide level2 scrollable"><div id="exr-translate" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (English to symbols)</strong></span> Write each sentence in symbols, and say whether it is true.</p>
-<ol type="1">
-<li>Some integer <span class="math inline">\(n\)</span> satisfies <span class="math inline">\(n^2 = 2n + 3\)</span>.</li>
-<li>No integer is both positive and negative.</li>
-<li>Every list of integers has a largest element.</li>
-</ol>
+</section><section class="slide level2"><div id="exr-translate" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 18 (English to symbols)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
+<blockquote>
+<p>Some integer <span class="math inline">\(n\)</span> satisfies <span class="math inline">\(n^2 = 2n + 3\)</span>.</p>
+</blockquote>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-translate" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span></p>
-<ol type="1">
-<li>
-<span class="math inline">\(\exists n \in \mathbb{Z}, n^2 = 2n + 3\)</span>. True: <span class="math inline">\(3^2 = 9 = 2 \cdot 3 + 3\)</span>.</li>
-<li>
-<span class="math inline">\(\forall n \in \mathbb{Z}, \neg (n &gt; 0 \land n &lt; 0)\)</span>. True: an integer greater than <span class="math inline">\(0\)</span> is not less than <span class="math inline">\(0\)</span>.</li>
-<li>Let <span class="math inline">\(\mathcal{L}\)</span> be the set of lists of integers. The sentence says that each list <span class="math inline">\(\ell\)</span> has an element <span class="math inline">\(m\)</span> that is at least as large as every element <span class="math inline">\(x\)</span> of <span class="math inline">\(\ell\)</span>: <span id="eqn-8ae9ad80" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><div id="sol-translate" class="proof solution">
+<p><span class="proof-title"><em>Solution 18</em>. </span><span class="math inline">\(\exists n \in \mathbb{Z}, n^2 = 2n + 3\)</span>. True: <span class="math inline">\(3^2 = 9 = 2 \cdot 3 + 3\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-translate-positive-negative" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 19 (English to symbols: no integer is both)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
+<blockquote>
+<p>No integer is both positive and negative.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-translate-positive-negative" class="proof solution">
+<p><span class="proof-title"><em>Solution 19</em>. </span><span class="math inline">\(\forall n \in \mathbb{Z}, \neg ((n &gt; 0) \land (n &lt; 0))\)</span>. True: an integer greater than <span class="math inline">\(0\)</span> is not less than <span class="math inline">\(0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-translate-largest-element" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 20 (English to symbols: a largest element)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
+<blockquote>
+<p>Every list of integers has a largest element.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-translate-largest-element" class="proof solution">
+<p><span class="proof-title"><em>Solution 20</em>. </span>Let <span class="math inline">\(\mathcal{L}\)</span> be the set of lists of integers. The sentence says that each list <span class="math inline">\(\ell\)</span> has an element <span class="math inline">\(m\)</span> that is at least as large as every element <span class="math inline">\(x\)</span> of <span class="math inline">\(\ell\)</span>:</p>
+<p><span id="eq-largest-element-sentence"><span class="math display">\[
 \forall \ell \in \mathcal{L},\
 \exists m \in \ell,\
 \forall x \in \ell,\
 x \le m.
-\]</span></span> Here “<span class="math inline">\(m \in \ell\)</span>” means “<span class="math inline">\(m\)</span> is an element of the list <span class="math inline">\(\ell\)</span>”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.</li>
-</ol>
+\tag{5}\]</span></span></p>
+<p>Here “<span class="math inline">\(m \in \ell\)</span>” means “<span class="math inline">\(m\)</span> is an element of the list <span class="math inline">\(\ell\)</span>”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.</p>
 </div>
 </section></section><section><section id="sec-small-world" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Sentences about a small world</h1>
 
 </section><section class="slide level2"><div id="exr-token-world" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots:</p>
+<p><span class="theorem-title"><strong>Exercise 21 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots:</p>
 <table class="caption-top">
 <thead><tr class="header">
 <th>Token</th>
@@ -719,7 +754,7 @@ Figure&nbsp;1: The shelf of tokens.
 <p>Which of them are true on this shelf?</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span></p>
+<p><span class="proof-title"><em>Solution 21</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world just above -->
 <p><span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> are true; <span class="math inline">\(S_1\)</span> and <span class="math inline">\(S_3\)</span> are false.</p>
 <ul>
@@ -737,38 +772,38 @@ Figure&nbsp;1: The shelf of tokens.
 <p>To show that a “for all” sentence is false, one counterexample is enough. To show that a “there exists” sentence is false, we check every token, as we did for <span class="math inline">\(S_3\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-change" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Change one token)</strong></span> Change the shape or the color of exactly one token on the shelf of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;9</a> so that all five sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_5\)</span> are true.</p>
+<p><span class="theorem-title"><strong>Exercise 22 (Change one token)</strong></span> Change the shape or the color of exactly one token on the shelf of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;21</a> so that all five sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_5\)</span> are true.</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-change" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span></p>
+<p><span class="proof-title"><em>Solution 22</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world -->
 <p>Make <span class="math inline">\(d\)</span> a triangle, and keep it blue. No other single change works.</p>
 <p><span class="math inline">\(S_1\)</span> is false only because of <span class="math inline">\(d\)</span>, a blue circle, so the change must be to <span class="math inline">\(d\)</span>: either <span class="math inline">\(d\)</span> becomes red, or <span class="math inline">\(d\)</span> stops being a circle. <span class="math inline">\(S_3\)</span> needs a blue triangle. If <span class="math inline">\(d\)</span> becomes red, the shelf has no blue triangle, because <span class="math inline">\(c\)</span> is the only triangle and <span class="math inline">\(c\)</span> is red. If <span class="math inline">\(d\)</span> becomes a square, the shelf still has no triangle but <span class="math inline">\(c\)</span>. So the only change that works is to make <span class="math inline">\(d\)</span> a blue triangle.</p>
 <p>That change keeps <span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> true: <span class="math inline">\(e\)</span> is still a red square, <span class="math inline">\(a\)</span> still sits in slot 1, and <span class="math inline">\(d\)</span> is still blue, with the red token <span class="math inline">\(a\)</span> before it.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-build" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;9</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
+<p><span class="theorem-title"><strong>Exercise 23 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;21</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-build" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span></p>
+<p><span class="proof-title"><em>Solution 23</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, not a geometric object; the three-token shelf is listed in words -->
 <p>One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.</p>
 <p>The blue circle makes “some token is a circle” true. The red square makes “some token is red” true. But no token is both a circle and red. Any shelf works that has a circle and a red token but no red circle.</p>
 <p>The two parts of the first sentence may have different witnesses. The second sentence needs one token that is both a circle and red.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-converse" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
+<p><span class="theorem-title"><strong>Exercise 24 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-converse" class="proof solution">
-<p><span class="proof-title"><em>Solution 12</em>. </span></p>
+<p><span class="proof-title"><em>Solution 24</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the argument holds for every shelf, so no one shelf shows it -->
 <p>No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.</p>
-<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#/exr-token-world-build" class="quarto-xref">Exercise&nbsp;11</a> shows a shelf where the implication in the other direction fails.</p>
+<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#/exr-token-world-build" class="quarto-xref">Exercise&nbsp;23</a> shows a shelf where the implication in the other direction fails.</p>
 </div>
 </section><section class="slide level2"><div id="rem-predicates-quantifiers-further-reading" class="proof remark">
 <p><span class="proof-title"><em>Remark 8</em> (Further reading). </span></p>
 <ul>
-<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;9</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
+<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;21</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
 <li>
 <a href="https://forallx.openlogicproject.org/"><em>forall x: Calgary</em></a>, by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.</li>
 </ul>

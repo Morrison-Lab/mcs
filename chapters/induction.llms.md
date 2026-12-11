@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-11 10:36:23 (PST)
+Last modified: 2026-12-11 10:46:18 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -230,6 +230,44 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Example 3 (A sum of powers of 2)** Claim: for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$,
+>
+> $$2^0 + 2^1 + \cdots + 2^n = 2^{n + 1} - 1.
+> \tag{1}$$
+>
+> For example, with $n = 3$, the left side is $1 + 2 + 4 + 8 = 15$, and the right side is $2^4 - 1 = 15$. In binary, the left side is the number written with $n + 1$ ones, and adding 1 to it carries all the way to $2^{n + 1}$.
+>
+> Let $P(n)$ be this equation, and follow [Remark 3](#rem-induction-template) with $n_0 = 0$.
+>
+> **Base case.** For $n = 0$, the left side has one term, $2^0 = 1$, and the right side is $2^{0 + 1} - 1 = 2 - 1 = 1$.
+>
+> **Inductive step.** Let $k \ge 0$ be an integer, and suppose $P(k)$:
+>
+> $$2^0 + 2^1 + \cdots + 2^k = 2^{k + 1} - 1.
+> \tag{2}$$
+>
+> The goal $P(k + 1)$ is
+>
+> $$2^0 + 2^1 + \cdots + 2^k + 2^{k + 1} = 2^{k + 2} - 1.
+> \tag{3}$$
+>
+> Starting from its left side,
+>
+> $$\begin{aligned}
+> & 2^0 + 2^1 + \cdots + 2^k + 2^{k + 1}
+> \\&= \mathopen{}\left(2^{k + 1} - 1\right)\mathclose{} + 2^{k + 1}
+> && \text{(induction hypothesis)}
+> \\&= 2 \cdot 2^{k + 1} - 1
+> && \text{(} 2^{k + 1} + 2^{k + 1} = 2 \cdot 2^{k + 1} \text{)}
+> \\&= 2^{k + 2} - 1.
+> && \text{(} 2 \cdot 2^{k + 1} = 2^{k + 2} \text{)}
+> \end{aligned}
+> \tag{4}$$
+>
+> So $P(k + 1)$ holds, and by induction $P(n)$ holds for every nonnegative integer $n$.
+
+> **NOTE:**
+>
 > *Remark 4* (Induction in the Natural Number Game). The [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4) is a free browser game in which you prove facts about ${\mathbb{Z}_{\geq 0}}$ in [Lean](https://lean-lang.org/), a programming language that checks proofs. You play it without installing anything.
 >
 > - Tutorial World teaches you to rewrite an equation with a definition or with an equation you already have.
@@ -258,7 +296,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) $n \ge 4$.
+> **Example 4 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) $n \ge 4$.
 >
 > Let $P(n)$ be the inequality $n^2 \le 2^n$ ([Definition: Inequality](../chapters/direct-proof.llms.md#def-inequality)), and follow [Remark 3](#rem-induction-template) with $n_0 = 4$. [Solution 4](#sol-squares-powers) shows that $n_0 = 1$ would not work, since $P(3)$ is false.
 >
@@ -302,7 +340,7 @@ flowchart TB
 > **Theorem 1 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
 >
 > $$m = n - 1.
-> \tag{1}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -333,12 +371,12 @@ flowchart TB
 > *Solution 6*. From $360 = 8 \cdot 45$: $8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2$ and $45 = 5 \cdot 9 = 5 \cdot 3 \cdot 3$, so
 >
 > $$360 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 3 \cdot 3.
-> \tag{2}$$
+> \tag{6}$$
 >
 > From $360 = 12 \cdot 30$: $12 = 2 \cdot 6 = 2 \cdot 2 \cdot 3$ and $30 = 2 \cdot 15 = 2 \cdot 3 \cdot 5$, so
 >
 > $$360 = 2 \cdot 2 \cdot 3 \cdot 2 \cdot 3 \cdot 5.
-> \tag{3}$$
+> \tag{7}$$
 >
 > Sorted from smallest to largest, both lists are $2, 2, 2, 3, 3, 5$: three $2$s, two $3$s and one $5$. Each split gives factors smaller than the number split, so the splitting has to stop. Different starts gave the same primes, the same number of times each.
 
@@ -347,7 +385,7 @@ flowchart TB
 > **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/direct-proof.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
 >
 > $$n = p_1 p_2 \cdots p_k.
-> \tag{4}$$
+> \tag{8}$$
 >
 > A prime $n$ has the prime factorization $n$, a list of one prime. In [Solution 6](#sol-factor-360), both starts give the prime factorization $2, 2, 2, 3, 3, 5$ of $360$.
 
@@ -356,7 +394,7 @@ flowchart TB
 > **Theorem 2 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one ([Wikipedia contributors 2026b](#ref-wikipedia_fundamental_theorem_of_arithmetic)): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
 >
 > $$n = p_1 p_2 \cdots p_k,
-> \tag{5}$$
+> \tag{9}$$
 >
 > and if also $n = q_1 q_2 \cdots q_l$ for primes $q_1 \le q_2 \le \cdots \le q_l$, then $l = k$ and $q_i = p_i$ for every $i$.
 
@@ -377,7 +415,7 @@ flowchart TB
 > So $p_1 \ne q_1$. If $p_1 > q_1$, swap the names of the two lists, so that $p_1 < q_1$. Let $Q = q_2 \cdots q_l$. It is a product of $l - 1 \ge 1$ primes, so $Q \ge 2$. Let
 >
 > $$m = n - p_1 Q.
-> \tag{6}$$
+> \tag{10}$$
 >
 > Then
 >
@@ -388,7 +426,7 @@ flowchart TB
 > \\&= (q_1 - p_1) Q.
 > && \text{(distributive law)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{11}$$
 >
 > Since $q_1 - p_1 \ge 1$ and $Q \ge 2$, $m \ge 2$. Since $p_1 Q > 0$, $m < n$. Also
 >
@@ -399,7 +437,7 @@ flowchart TB
 > \\&= p_1 r,
 > && \text{(distributive law)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{12}$$
 >
 > where $r = p_2 \cdots p_k - Q$. The number $r$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), and $r = m / p_1 > 0$.
 >
@@ -409,7 +447,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (Using uniqueness of prime factorizations)** Since $84 = 4 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7$, the prime factorization of $84$ is $2, 2, 3, 7$. By [Theorem 2](#thm-fundamental-arithmetic), that is its only prime factorization. So every way of writing $84$ as a product of primes uses two $2$s, one $3$ and one $7$. For example, $84 = 12 \cdot 7 = 2 \cdot 6 \cdot 7 = 2 \cdot 2 \cdot 3 \cdot 7$ ends at the same list, and no product of primes that includes $5$ equals $84$.
+> **Example 5 (Using uniqueness of prime factorizations)** Since $84 = 4 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7$, the prime factorization of $84$ is $2, 2, 3, 7$. By [Theorem 2](#thm-fundamental-arithmetic), that is its only prime factorization. So every way of writing $84$ as a product of primes uses two $2$s, one $3$ and one $7$. For example, $84 = 12 \cdot 7 = 2 \cdot 6 \cdot 7 = 2 \cdot 2 \cdot 3 \cdot 7$ ends at the same list, and no product of primes that includes $5$ equals $84$.
 
 > **NOTE:**
 >
@@ -421,7 +459,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (Sequences)**  
+> **Example 6 (Sequences)**  
 >
 > - $a_n = \frac{1}{n}$ is the sequence $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \ldots$; its third term is $a_3 = \frac{1}{3}$.
 > - $b_n = (-1)^n$ is the sequence $-1, 1, -1, 1, \ldots$: a sequence can repeat values.
@@ -460,7 +498,7 @@ if (knitr::is_html_output()) {
 }
 ```
 
-Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-sequence) $a_n = 1/n$ and $b_n = (-1)^n$ of [Example 5](#exm-sequence), plotted against $n$. The terms of $b_n$ take only two [values](../chapters/functions.llms.md#def-value).
+Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-sequence) $a_n = 1/n$ and $b_n = (-1)^n$ of [Example 6](#exm-sequence), plotted against $n$. The terms of $b_n$ take only two [values](../chapters/functions.llms.md#def-value).
 
 > **NOTE:**
 >
@@ -477,7 +515,7 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
-> **Example 6 (Powers of 3)** The [sequence](#def-sequence) $a_0, a_1, \ldots$ with initial [term](#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
+> **Example 7 (Powers of 3)** The [sequence](#def-sequence) $a_0, a_1, \ldots$ with initial [term](#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
 
 > **NOTE:**
 >
@@ -485,11 +523,11 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
-> **Example 7 (The first Fibonacci numbers)** $F_3 = F_2 + F_1 = 1 + 1 = 2$, $F_4 = F_3 + F_2 = 2 + 1 = 3$, $F_5 = F_4 + F_3 = 3 + 2 = 5$, and $F_6 = F_5 + F_4 = 5 + 3 = 8$. So the [sequence](#def-sequence) begins $1, 1, 2, 3, 5, 8, \ldots$
+> **Example 8 (The first Fibonacci numbers)** $F_3 = F_2 + F_1 = 1 + 1 = 2$, $F_4 = F_3 + F_2 = 2 + 1 = 3$, $F_5 = F_4 + F_3 = 3 + 2 = 5$, and $F_6 = F_5 + F_4 = 5 + 3 = 8$. So the [sequence](#def-sequence) begins $1, 1, 2, 3, 5, 8, \ldots$
 
 > **NOTE:**
 >
-> **Example 8 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../chapters/direct-proof.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
+> **Example 9 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../chapters/direct-proof.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
 >
 > **[Base cases](#def-proof-by-induction),** $n = 1$ and $n = 2$. The step below uses the two entries $F_{n-1}$ and $F_{n-2}$ before $F_n$, which do not exist for $n = 1$ and $n = 2$, so these two cases are shown directly:
 >
@@ -527,7 +565,7 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
-> **Example 9 (A proof by induction that fails)** Claim (false): in every group of $n \ge 1$ horses, all the horses are the same color.
+> **Example 10 (A proof by induction that fails)** Claim (false): in every group of $n \ge 1$ horses, all the horses are the same color.
 >
 > “Proof”:
 >

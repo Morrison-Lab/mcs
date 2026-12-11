@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-12-11 10:36:23 (PST)
+Last modified: 2026-12-11 10:46:18 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -494,13 +494,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 20 (The collection of all subsets of a two-element set)**  
+> **Example 20 (A collection that is not a power set)**  
 >
-> The subsets of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are $\emptyset$, ${\mathopen{}\left\{1\right\}\mathclose{}}$, ${\mathopen{}\left\{2\right\}\mathclose{}}$, and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ ([Theorem 4](#thm-empty-subset) and [Theorem 5](#thm-subset-reflexive) give the first and the last), so the collection of all subsets of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, its [power set](#def-power-set), is
+> The set
 >
-> $${\mathcal{P}\mathopen{}\left({\mathopen{}\left\{1, 2\right\}\mathclose{}}\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}\right\}\mathclose{}} \tag{2}$$
+> $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{2}$$
 >
-> It has four elements, each of them a set.
+> is a [collection](#def-collection): each of its three elements is a [set](#def-set). It is not the [power set](#def-power-set) of any set, because every power set contains the [empty set](#def-empty-set) ([Theorem 4](#thm-empty-subset)), and $\emptyset \notin C$. Its elements are sets, but its elements’ elements are numbers: ${\mathopen{}\left\{1\right\}\mathclose{}} \in C$, but $1 \notin C$.
 
 > **NOTE:**
 >

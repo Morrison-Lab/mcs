@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-11 10:36:23 (PST)
+Last modified: 2026-12-11 10:46:18 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -43,21 +43,43 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Which conclusions are safe?)** Let $P$ be “the tests pass”, $Q$ be “the build is deployed” and $R$ be “the build is rolled back”. Each argument below lists some propositions, then “so”, then one more proposition. For each argument, decide whether the proposition after “so” must be true whenever all of the propositions before it are true.
+> **Exercise 2 (Which conclusions are safe?)** Let $P$ be “the tests pass”, $Q$ be “the build is deployed” and $R$ be “the build is rolled back”. An argument below lists some propositions, then “so”, then one more proposition. Decide whether the proposition after “so” must be true whenever all of the propositions before it are true:
 >
-> 1.  $P \Rightarrow Q$ and $P$, so $Q$.
-> 2.  $P \Rightarrow Q$ and $Q$, so $P$.
-> 3.  $P \Rightarrow Q$ and $\neg Q$, so $\neg P$.
-> 4.  $P \lor R$ and $\neg R$, so $P$.
+> > $P \Rightarrow Q$ and $P$, so $Q$.
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 2*. Yes. “$P$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q$” is false only when $P$ is true and $Q$ is false, so if $P \Rightarrow Q$ and $P$ are both true, $Q$ is true.
+
+> **NOTE:**
 >
-> 1.  Yes. $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false ([Definition: Implies](../chapters/propositional-logic.llms.md#def-implies)), so if $P \Rightarrow Q$ and $P$ are both true, $Q$ is true.
-> 2.  No. If the tests fail but someone deploys the build by hand, $P$ is false and $Q$ is true. Then $P \Rightarrow Q$ and $Q$ are both true, and $P$ is false.
-> 3.  Yes. $\neg Q$ is true, so $Q$ is false ([Definition: Not](../chapters/propositional-logic.llms.md#def-not)). If $P$ were true, $P \Rightarrow Q$ would be false, so $P$ is false and $\neg P$ is true.
-> 4.  Yes. $\neg R$ is true, so $R$ is false ([Definition: Not](../chapters/propositional-logic.llms.md#def-not)). $P \lor R$ is true only if $P$ or $R$ is true ([Definition: Or](../chapters/propositional-logic.llms.md#def-or)), so $P$ is true.
+> **Exercise 3 (Concluding the premise)** With $P$ and $Q$ as in [Exercise 2](#exr-valid-arguments), decide whether the proposition after “so” must be true whenever all of the propositions before it are true:
+>
+> > $P \Rightarrow Q$ and $Q$, so $P$.
+
+> **NOTE:**
+>
+> *Solution 3*. No. If the tests fail but someone deploys the build by hand, $P$ is false and $Q$ is true. Then $P \Rightarrow Q$ and $Q$ are both true, and $P$ is false.
+
+> **NOTE:**
+>
+> **Exercise 4 (Concluding from a false conclusion)** With $P$ and $Q$ as in [Exercise 2](#exr-valid-arguments), decide whether the proposition after “so” must be true whenever all of the propositions before it are true:
+>
+> > $P \Rightarrow Q$ and $\neg Q$, so $\neg P$.
+
+> **NOTE:**
+>
+> *Solution 4*. Yes. “[Not](../chapters/propositional-logic.llms.md#def-not) $Q$” is true, so $Q$ is false. If $P$ were true, $P \Rightarrow Q$ would be false, so $P$ is false and $\neg P$ is true.
+
+> **NOTE:**
+>
+> **Exercise 5 (Ruling out one option)** With $P$ and $R$ as in [Exercise 2](#exr-valid-arguments), decide whether the proposition after “so” must be true whenever all of the propositions before it are true:
+>
+> > $P \lor R$ and $\neg R$, so $P$.
+
+> **NOTE:**
+>
+> *Solution 5*. Yes. “[Not](../chapters/propositional-logic.llms.md#def-not) $R$” is true, so $R$ is false. “$P$ [or](../chapters/propositional-logic.llms.md#def-or) $R$” is true only if $P$ or $R$ is true, so $P$ is true.
 
 > **NOTE:**
 >
@@ -101,7 +123,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (Two uses of “premise” and “conclusion”). The premise and conclusion of a conditional $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)) are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in argument 1 of [Exercise 2](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
+> *Remark 2* (Two uses of “premise” and “conclusion”). The premise and conclusion of a conditional $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)) are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 2](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
 
 > **NOTE:**
 >
@@ -109,7 +131,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (Entailment in the deployment arguments)** In [Exercise 2](#exr-valid-arguments), the premises of [arguments](#def-logical-argument) 1, 3 and 4 logically entail their conclusions ([Definition 4](#def-logical-entailment)). The premises of argument 2 do not: the values $P$ false and $Q$ true make both premises true and the conclusion false.
+> **Example 4 (Entailment in the deployment arguments)**  
+>
+> In [Exercise 2](#exr-valid-arguments), [Exercise 4](#exr-valid-arguments-contrapositive) and [Exercise 5](#exr-valid-arguments-disjunction), the premises of the [arguments](#def-logical-argument) logically entail their conclusions ([Definition 4](#def-logical-entailment)). The premises of the argument in [Exercise 3](#exr-valid-arguments-converse) do not: the values $P$ false and $Q$ true make both premises true and the conclusion false.
 
 > **NOTE:**
 >
@@ -139,7 +163,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Modus ponens)** Argument 1 of [Exercise 2](#exr-valid-arguments) follows the pattern $$\frac{P \Rightarrow Q, \quad P}{Q},$$ called modus ponens. It is a rule of inference ([Definition 5](#def-rule-of-inference)): by [Solution 2](#sol-valid-arguments), its premises entail its conclusion for any propositions $P$ and $Q$, not only for tests and builds.
+> **Example 6 (Modus ponens)** The argument of [Exercise 2](#exr-valid-arguments) follows the pattern $$\frac{P \Rightarrow Q, \quad P}{Q},$$ called modus ponens. It is a rule of inference ([Definition 5](#def-rule-of-inference)): by [Solution 2](#sol-valid-arguments), its premises entail its conclusion for any propositions $P$ and $Q$, not only for tests and builds.
 
 > **NOTE:**
 >
@@ -251,7 +275,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Two arguments that are not rules of inference). Argument 2 of [Exercise 2](#exr-valid-arguments), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the consequent $Q$ of $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a rule of inference ([Definition 5](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false.
+> *Remark 4* (Two arguments that are not rules of inference). The argument of [Exercise 3](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the consequent $Q$ of $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a rule of inference ([Definition 5](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false.
 >
 > Denying the antecedent, $$\frac{P \Rightarrow Q, \quad \neg P}{\neg Q},$$ fails for the same values of $P$ and $Q$. Both read like modus ponens or modus tollens ([Theorem 1](#thm-inference-rules)), which is why they are common mistakes.
 
@@ -259,11 +283,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 3 (Two times something, plus maybe one)** Write each of $14$, $15$, $-7$ and $0$ as $2k$ or as $2k + 1$, for an integer $k$.
+> **Exercise 6 (Two times something, plus maybe one)** Write each of $14$, $15$, $-7$ and $0$ as $2k$ or as $2k + 1$, for an integer $k$.
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 6*.
 >
 > - $14 = 2 \cdot 7$.
 > - $15 = 2 \cdot 7 + 1$.
@@ -361,11 +385,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (Differences divisible by five)** For each integer $a$ in the list $23$, $38$, $50$, $-7$, compute $a - 8$, and decide whether $5 \mid (a - 8)$ ([Definition 12](#def-divides)).
+> **Exercise 7 (Differences divisible by five)** For each integer $a$ in the list $23$, $38$, $50$, $-7$, compute $a - 8$, and decide whether $5 \mid (a - 8)$ ([Definition 12](#def-divides)).
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 7*.
 >
 > - $23 - 8 = 15 = 5 \cdot 3$, so $5 \mid (23 - 8)$.
 > - $38 - 8 = 30 = 5 \cdot 6$, so $5 \mid (38 - 8)$.
@@ -450,7 +474,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 16 (Congruences to** $8$ modulo $5$) By [Solution 4](#sol-minus-eight) and [Theorem 9](#thm-congruence-divides), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
+> **Example 16 (Congruences to** $8$ modulo $5$) By [Solution 7](#sol-minus-eight) and [Theorem 9](#thm-congruence-divides), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
 
 > **NOTE:**
 >
@@ -462,7 +486,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (An odd input)** Show that if $n$ is an odd integer, then $3 n + 5$ is even.
+> **Exercise 8 (An odd input)** Show that if $n$ is an odd integer, then $3 n + 5$ is even.
 >
 > > **TIP:**
 > >
@@ -470,7 +494,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 5*. Suppose $n$ is an odd integer. By [Definition 11](#def-odd), $n = 2 k + 1$ for some integer $k$. Then $$3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).$$ Since $3 k + 4$ is an integer ([Remark 5](#rem-integer-closure)), $3 n + 5$ is even, by [Definition 10](#def-even-odd).
+> *Solution 8*. Suppose $n$ is an odd integer. By [Definition 11](#def-odd), $n = 2 k + 1$ for some integer $k$. Then $$3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).$$ Since $3 k + 4$ is an integer ([Remark 5](#rem-integer-closure)), $3 n + 5$ is even, by [Definition 10](#def-even-odd).
 
 > **NOTE:**
 >
@@ -500,7 +524,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 18 (A proof, statement by statement)** [Solution 5](#sol-odd-linear) is a proof ([Definition 17](#def-proof)) of “$3 n + 5$ is even” in which “$n$ is an odd integer” is an assumption. Its statements are:
+> **Example 18 (A proof, statement by statement)** [Solution 8](#sol-odd-linear) is a proof ([Definition 17](#def-proof)) of “$3 n + 5$ is even” in which “$n$ is an odd integer” is an assumption. Its statements are:
 >
 > - the assumption: $n$ is an odd integer;
 > - a definition: $n = 2 k + 1$ for some integer $k$, by [Definition 11](#def-odd);
@@ -692,7 +716,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 29 (A direct proof)** [Solution 5](#sol-odd-linear) is a direct proof ([Definition 25](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
+> **Example 29 (A direct proof)** [Solution 8](#sol-odd-linear) is a direct proof ([Definition 25](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
 
 > **NOTE:**
 >
@@ -746,11 +770,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 6 (Divisors of divisors)** Let $a$, $b$ and $c$ be integers. Prove that if $a \mid b$ and $b \mid c$, then $a \mid c$.
+> **Exercise 9 (Divisors of divisors)** Let $a$, $b$ and $c$ be integers. Prove that if $a \mid b$ and $b \mid c$, then $a \mid c$.
 
 > **NOTE:**
 >
-> *Solution 6*. Suppose $a \mid b$ and $b \mid c$. By [Definition 12](#def-divides), $b = a j$ and $c = b k$ for some integers $j$ and $k$. Then $$c = b k = (a j) k = a (j k).$$ Since $j k$ is an integer ([Remark 5](#rem-integer-closure)), $a \mid c$, by [Definition 12](#def-divides).
+> *Solution 9*. Suppose $a \mid b$ and $b \mid c$. By [Definition 12](#def-divides), $b = a j$ and $c = b k$ for some integers $j$ and $k$. Then $$c = b k = (a j) k = a (j k).$$ Since $j k$ is an integer ([Remark 5](#rem-integer-closure)), $a \mid c$, by [Definition 12](#def-divides).
 
 # 4 Writing proofs
 
@@ -839,7 +863,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Exercise 7 (Even for every integer)** Prove that $n^2 + n$ is even for every integer $n$.
+> **Exercise 10 (Even for every integer)** Prove that $n^2 + n$ is even for every integer $n$.
 >
 > > **TIP:**
 > >
@@ -847,7 +871,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Solution 7*. Let $n$ be an integer. Every integer is even or odd ([Remark 5](#rem-integer-closure)), so one of these cases holds.
+> *Solution 10*. Let $n$ be an integer. Every integer is even or odd ([Remark 5](#rem-integer-closure)), so one of these cases holds.
 >
 > **Case 1:** $n$ is even. By [Definition 10](#def-even-odd), $n = 2 k$ for some integer $k$, and $$n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).$$
 >
@@ -861,7 +885,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Example 34 (Two cases)** [Solution 7](#sol-consecutive-product) is a proof by cases ([Definition 29](#def-proof-by-cases)): every integer is even or odd ([Remark 5](#rem-integer-closure)), so its two cases cover every integer $n$.
+> **Example 34 (Two cases)** [Solution 10](#sol-consecutive-product) is a proof by cases ([Definition 29](#def-proof-by-cases)): every integer is even or odd ([Remark 5](#rem-integer-closure)), so its two cases cover every integer $n$.
 
 > **NOTE:**
 >
@@ -887,15 +911,15 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Exercise 8 (Larger plus smaller)** For real numbers $x$ and $y$, let $\max(x, y)$ be the larger of $x$ and $y$ and $\min(x, y)$ the smaller (both equal $x$ when $x = y$). Prove that $\max(x, y) + \min(x, y) = x + y$.
+> **Exercise 11 (Larger plus smaller)** For real numbers $x$ and $y$, let $\max(x, y)$ be the larger of $x$ and $y$ and $\min(x, y)$ the smaller (both equal $x$ when $x = y$). Prove that $\max(x, y) + \min(x, y) = x + y$.
 
 > **NOTE:**
 >
-> *Solution 8*. Let $x$ and $y$ be real numbers. Either $x \le y$ or $y \le x$. Both sides of the equation stay the same when $x$ and $y$ are swapped, so without loss of generality, suppose $x \le y$. Then $\max(x, y) = y$ and $\min(x, y) = x$, so $$\max(x, y) + \min(x, y) = y + x = x + y.$$
+> *Solution 11*. Let $x$ and $y$ be real numbers. Either $x \le y$ or $y \le x$. Both sides of the equation stay the same when $x$ and $y$ are swapped, so without loss of generality, suppose $x \le y$. Then $\max(x, y) = y$ and $\min(x, y) = x$, so $$\max(x, y) + \min(x, y) = y + x = x + y.$$
 
 > **NOTE:**
 >
-> *Remark 18* (Without loss of generality). [Solution 8](#sol-max-min) is a proof by cases ([Definition 29](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
+> *Remark 18* (Without loss of generality). [Solution 11](#sol-max-min) is a proof by cases ([Definition 29](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
 
 > **NOTE:**
 >

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 10:36:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 10:46:18 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -357,27 +357,41 @@
 </section><section><section id="sec-inference" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Rules of inference</h1>
 
-</section><section class="slide level2 scrollable"><div id="exr-valid-arguments" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Which conclusions are safe?)</strong></span> Let <span class="math inline">\(P\)</span> be “the tests pass”, <span class="math inline">\(Q\)</span> be “the build is deployed” and <span class="math inline">\(R\)</span> be “the build is rolled back”. Each argument below lists some propositions, then “so”, then one more proposition. For each argument, decide whether the proposition after “so” must be true whenever all of the propositions before it are true.</p>
-<ol type="1">
-<li>
-<span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(P\)</span>, so <span class="math inline">\(Q\)</span>.</li>
-<li>
-<span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P\)</span>.</li>
-<li>
-<span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(\neg Q\)</span>, so <span class="math inline">\(\neg P\)</span>.</li>
-<li>
-<span class="math inline">\(P \lor R\)</span> and <span class="math inline">\(\neg R\)</span>, so <span class="math inline">\(P\)</span>.</li>
-</ol>
+</section><section class="slide level2"><div id="exr-valid-arguments" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Which conclusions are safe?)</strong></span> Let <span class="math inline">\(P\)</span> be “the tests pass”, <span class="math inline">\(Q\)</span> be “the build is deployed” and <span class="math inline">\(R\)</span> be “the build is rolled back”. An argument below lists some propositions, then “so”, then one more proposition. Decide whether the proposition after “so” must be true whenever all of the propositions before it are true:</p>
+<blockquote>
+<p><span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(P\)</span>, so <span class="math inline">\(Q\)</span>.</p>
+</blockquote>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-valid-arguments" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
-<ol type="1">
-<li>Yes. <span class="math inline">\(P \Rightarrow Q\)</span> is false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false (<a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a>), so if <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(P\)</span> are both true, <span class="math inline">\(Q\)</span> is true.</li>
-<li>No. If the tests fail but someone deploys the build by hand, <span class="math inline">\(P\)</span> is false and <span class="math inline">\(Q\)</span> is true. Then <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q\)</span> are both true, and <span class="math inline">\(P\)</span> is false.</li>
-<li>Yes. <span class="math inline">\(\neg Q\)</span> is true, so <span class="math inline">\(Q\)</span> is false (<a href="../chapters/propositional-logic.html#def-not">Definition: Not</a>). If <span class="math inline">\(P\)</span> were true, <span class="math inline">\(P \Rightarrow Q\)</span> would be false, so <span class="math inline">\(P\)</span> is false and <span class="math inline">\(\neg P\)</span> is true.</li>
-<li>Yes. <span class="math inline">\(\neg R\)</span> is true, so <span class="math inline">\(R\)</span> is false (<a href="../chapters/propositional-logic.html#def-not">Definition: Not</a>). <span class="math inline">\(P \lor R\)</span> is true only if <span class="math inline">\(P\)</span> or <span class="math inline">\(R\)</span> is true (<a href="../chapters/propositional-logic.html#def-or">Definition: Or</a>), so <span class="math inline">\(P\)</span> is true.</li>
-</ol>
+</section><section class="slide level2"><div id="sol-valid-arguments" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>Yes. “<span class="math inline">\(P\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(Q\)</span>” is false only when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, so if <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(P\)</span> are both true, <span class="math inline">\(Q\)</span> is true.</p>
+</div>
+</section><section class="slide level2"><div id="exr-valid-arguments-converse" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Concluding the premise)</strong></span> With <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> as in <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, decide whether the proposition after “so” must be true whenever all of the propositions before it are true:</p>
+<blockquote>
+<p><span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P\)</span>.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-valid-arguments-converse" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>No. If the tests fail but someone deploys the build by hand, <span class="math inline">\(P\)</span> is false and <span class="math inline">\(Q\)</span> is true. Then <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q\)</span> are both true, and <span class="math inline">\(P\)</span> is false.</p>
+</div>
+</section><section class="slide level2"><div id="exr-valid-arguments-contrapositive" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Concluding from a false conclusion)</strong></span> With <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> as in <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, decide whether the proposition after “so” must be true whenever all of the propositions before it are true:</p>
+<blockquote>
+<p><span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(\neg Q\)</span>, so <span class="math inline">\(\neg P\)</span>.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-valid-arguments-contrapositive" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>Yes. “<a href="../chapters/propositional-logic.html#def-not">Not</a> <span class="math inline">\(Q\)</span>” is true, so <span class="math inline">\(Q\)</span> is false. If <span class="math inline">\(P\)</span> were true, <span class="math inline">\(P \Rightarrow Q\)</span> would be false, so <span class="math inline">\(P\)</span> is false and <span class="math inline">\(\neg P\)</span> is true.</p>
+</div>
+</section><section class="slide level2"><div id="exr-valid-arguments-disjunction" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (Ruling out one option)</strong></span> With <span class="math inline">\(P\)</span> and <span class="math inline">\(R\)</span> as in <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, decide whether the proposition after “so” must be true whenever all of the propositions before it are true:</p>
+<blockquote>
+<p><span class="math inline">\(P \lor R\)</span> and <span class="math inline">\(\neg R\)</span>, so <span class="math inline">\(P\)</span>.</p>
+</blockquote>
+</div>
+</section><section class="slide level2"><div id="sol-valid-arguments-disjunction" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>Yes. “<a href="../chapters/propositional-logic.html#def-not">Not</a> <span class="math inline">\(R\)</span>” is true, so <span class="math inline">\(R\)</span> is false. “<span class="math inline">\(P\)</span> <a href="../chapters/propositional-logic.html#def-or">or</a> <span class="math inline">\(R\)</span>” is true only if <span class="math inline">\(P\)</span> or <span class="math inline">\(R\)</span> is true, so <span class="math inline">\(P\)</span> is true.</p>
 </div>
 </section><section class="slide level2"><div id="def-logical-argument" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Logical argument)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Logical_argument">logical argument</a></strong> is a list of <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P_1, \ldots, P_n\)</span> together with one more <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span>. We write it as <span class="math inline">\(P_1, \ldots, P_n \therefore Q\)</span>, with <span class="math inline">\(Q\)</span> last; the symbol <span class="math inline">\(\therefore\)</span> reads “so” or “therefore”.</p>
@@ -416,13 +430,15 @@
 <p><span class="proof-title"><em>Remark 1</em> (The conclusion need not come last in English). </span>Only the symbolic form <span class="math inline">\(P_1, \ldots, P_n \therefore Q\)</span> puts the <a href="#/def-conclusion">conclusion</a> last. English often states the conclusion first and the <a href="#/def-premise">premises</a> after “because”. For example, the <a href="#/def-logical-argument">logical argument</a> <span class="math inline">\(P_1, P_2 \therefore Q\)</span> of <a href="#/exm-logical-argument" class="quarto-xref">Example&nbsp;1</a> can be written “<span class="math inline">\(n^2\)</span> is <a href="#/def-even-odd">even</a>, because if <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n^2\)</span> is even, and <span class="math inline">\(n\)</span> is even.”</p>
 </div>
 </section><section class="slide level2"><div id="rem-argument-premises" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Two uses of “premise” and “conclusion”). </span>The premise and conclusion of a conditional <span class="math inline">\(P \Rightarrow Q\)</span> (<a href="../chapters/propositional-logic.html#rem-implies-terms">Remark: Names for the parts, and other notation</a>) are its parts <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>. The premises and conclusion of an <a href="#/def-logical-argument">argument</a> are whole propositions: in argument 1 of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, the premises are <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(P\)</span>, and the conclusion is <span class="math inline">\(Q\)</span>.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Two uses of “premise” and “conclusion”). </span>The premise and conclusion of a conditional <span class="math inline">\(P \Rightarrow Q\)</span> (<a href="../chapters/propositional-logic.html#rem-implies-terms">Remark: Names for the parts, and other notation</a>) are its parts <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>. The premises and conclusion of an <a href="#/def-logical-argument">argument</a> are whole propositions: in the argument of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, the premises are <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(P\)</span>, and the conclusion is <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-logical-entailment" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Logical entailment, logical consequence, deductive consequence)</strong></span> Propositions or predicates <span class="math inline">\(P_1, \ldots, P_n\)</span> (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>, <a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate</a>) <strong>logically entail</strong> <span class="citation" data-cites="wikipedia_logical_consequence">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026h</a>)</span> a proposition or predicate <span class="math inline">\(Q\)</span> when every choice of values for their variables that makes all of <span class="math inline">\(P_1, \ldots, P_n\)</span> true also makes <span class="math inline">\(Q\)</span> true. Then <span class="math inline">\(Q\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Logical_consequence">logical consequence</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/deductive">deductive</a> <a href="https://en.wiktionary.org/wiki/consequence">consequence</a></strong>, of <span class="math inline">\(P_1, \ldots, P_n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logical-entailment-arguments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Entailment in the deployment arguments)</strong></span> In <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, the premises of <a href="#/def-logical-argument">arguments</a> 1, 3 and 4 logically entail their conclusions (<a href="#/def-logical-entailment" class="quarto-xref">Definition&nbsp;4</a>). The premises of argument 2 do not: the values <span class="math inline">\(P\)</span> false and <span class="math inline">\(Q\)</span> true make both premises true and the conclusion false.</p>
+<p><span class="theorem-title"><strong>Example 4 (Entailment in the deployment arguments)</strong></span> &nbsp;</p>
+<!-- no-figure: the arguments are lists of propositions; nothing to plot -->
+<p>In <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, <a href="#/exr-valid-arguments-contrapositive" class="quarto-xref">Exercise&nbsp;4</a> and <a href="#/exr-valid-arguments-disjunction" class="quarto-xref">Exercise&nbsp;5</a>, the premises of the <a href="#/def-logical-argument">arguments</a> logically entail their conclusions (<a href="#/def-logical-entailment" class="quarto-xref">Definition&nbsp;4</a>). The premises of the argument in <a href="#/exr-valid-arguments-converse" class="quarto-xref">Exercise&nbsp;3</a> do not: the values <span class="math inline">\(P\)</span> false and <span class="math inline">\(Q\)</span> true make both premises true and the conclusion false.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logical-entailment" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Entailment, and its failure)</strong></span> Let <span class="math inline">\(x\)</span> be an <a href="#/def-integers">integer</a>.</p>
@@ -452,7 +468,7 @@
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-modus-ponens-pattern" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Modus ponens)</strong></span> Argument 1 of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a> follows the pattern <span id="eqn-cc4f8466" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 6 (Modus ponens)</strong></span> The argument of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a> follows the pattern <span id="eqn-cc4f8466" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad P}{Q},
 \]</span></span> called modus ponens. It is a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;5</a>): by <a href="#/sol-valid-arguments" class="quarto-xref">Solution&nbsp;2</a>, its premises entail its conclusion for any propositions <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, not only for tests and builds.</p>
 <!-- no-figure: the inference pattern is the display -->
@@ -565,7 +581,7 @@
 <p>By <a href="#/thm-modus-tollens">modus tollens</a> on the second and third premises, “the game is not cancelled” is true. By modus tollens again, on the first <a href="#/def-premise">premise</a> and the fact derived from them, “it does not rain” is true. So the <a href="#/def-conclusion">conclusion</a> “it does not rain” follows from the premises.</p>
 </div>
 </section><section class="slide level2"><div id="rem-fallacies" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Two arguments that are not rules of inference). </span>Argument 2 of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;2</a>, <span id="eqn-2a284670" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Remark 4</em> (Two arguments that are not rules of inference). </span>The argument of <a href="#/exr-valid-arguments-converse" class="quarto-xref">Exercise&nbsp;3</a>, <span id="eqn-2a284670" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad Q}{P},
 \]</span></span> is called affirming the consequent, since it concludes <span class="math inline">\(P\)</span> from the consequent <span class="math inline">\(Q\)</span> of <span class="math inline">\(P \Rightarrow Q\)</span> (<a href="../chapters/propositional-logic.html#rem-implies-terms">Remark: Names for the parts, and other notation</a>). It is not a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;5</a>): <span class="math inline">\(P\)</span> false and <span class="math inline">\(Q\)</span> true make its premises true and its conclusion false.</p>
 <p>Denying the antecedent, <span id="eqn-20063748" class="equation-anchor-auto"><span class="math display">\[
@@ -576,10 +592,10 @@
 <span class="header-section-number">2</span> Even, odd, divisible and congruent</h1>
 
 </section><section class="slide level2"><div id="exr-two-k" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Two times something, plus maybe one)</strong></span> Write each of <span class="math inline">\(14\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(-7\)</span> and <span class="math inline">\(0\)</span> as <span class="math inline">\(2k\)</span> or as <span class="math inline">\(2k + 1\)</span>, for an integer <span class="math inline">\(k\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Two times something, plus maybe one)</strong></span> Write each of <span class="math inline">\(14\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(-7\)</span> and <span class="math inline">\(0\)</span> as <span class="math inline">\(2k\)</span> or as <span class="math inline">\(2k + 1\)</span>, for an integer <span class="math inline">\(k\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-two-k" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <ul>
 <li>
 <span class="math inline">\(14 = 2 \cdot 7\)</span>.</li>
@@ -688,10 +704,10 @@
 <p><span class="proof-title"><em>Remark 7</em> (Divisibility in Racket). </span>For a nonzero integer <code>a</code>, Racket’s <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder b a)</code></a> returns <code>0</code> exactly when <span class="math inline">\(a \mid b\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;12</a>), so <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder b a))</code></a> tests divisibility. <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 12 3))</code></a> returns <code>#t</code> and <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 13 3))</code></a> returns <code>#f</code>, as in <a href="#/exm-divides" class="quarto-xref">Example&nbsp;13</a>. <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder 12 0)</code></a> raises an error, so a Racket test of <span class="math inline">\(a \mid b\)</span> has to handle <span class="math inline">\(a = 0\)</span> on its own.</p>
 </div>
 </section><section class="slide level2"><div id="exr-minus-eight" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;12</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;12</a>).</p>
 </div>
 </section><section class="slide level2"><div id="sol-minus-eight" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
 <ul>
 <li>
 <span class="math inline">\(23 - 8 = 15 = 5 \cdot 3\)</span>, so <span class="math inline">\(5 \mid (23 - 8)\)</span>.</li>
@@ -747,7 +763,7 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 \tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-minus-eight-congruences" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;4</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;9</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 16 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;7</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;9</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
 <!-- no-figure: four single congruences -->
 </div>
 </section><section class="slide level2"><div id="rem-congruence-notation" class="proof remark">
@@ -758,7 +774,7 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 <span class="header-section-number">3</span> Direct proof</h1>
 
 </section><section class="slide level2"><div id="exr-odd-linear" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (An odd input)</strong></span> Show that if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (An odd input)</strong></span> Show that if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -774,7 +790,7 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-odd-linear" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="#/def-odd" class="quarto-xref">Definition&nbsp;11</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 8</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="#/def-odd" class="quarto-xref">Definition&nbsp;11</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
 3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).
 \]</span></span> Since <span class="math inline">\(3 k + 4\)</span> is an integer (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;5</a>), <span class="math inline">\(3 n + 5\)</span> is even, by <a href="#/def-even-odd" class="quarto-xref">Definition&nbsp;10</a>.</p>
 </div>
@@ -802,7 +818,7 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-proof-odd-linear" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;5</a> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;17</a>) of “<span class="math inline">\(3 n + 5\)</span> is even” in which “<span class="math inline">\(n\)</span> is an odd integer” is an assumption. Its statements are:</p>
+<p><span class="theorem-title"><strong>Example 18 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;8</a> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;17</a>) of “<span class="math inline">\(3 n + 5\)</span> is even” in which “<span class="math inline">\(n\)</span> is an odd integer” is an assumption. Its statements are:</p>
 <ul>
 <li>the assumption: <span class="math inline">\(n\)</span> is an odd integer;</li>
 <li>a definition: <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, by <a href="#/def-odd" class="quarto-xref">Definition&nbsp;11</a>;</li>
@@ -983,7 +999,7 @@ a + b
 <p><span class="theorem-title"><strong>Definition 25 (Direct proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Direct_proof">direct proof</a></strong> <span class="citation" data-cites="wikipedia_direct_proof">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> starts from the assumptions that <span class="math inline">\(Q\)</span> is stated under, if any, and reaches <span class="math inline">\(Q\)</span> through a chain of steps, each of which applies a definition, a previously proved <a href="#/def-result">result</a>, or one rule of logic or algebra to the assumptions or to earlier steps. A direct proof never assumes that <span class="math inline">\(Q\)</span> is false; compare <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, which does.</p>
 </div>
 </section><section class="slide level2"><div id="exm-odd-linear-direct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;5</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;25</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
+<p><span class="theorem-title"><strong>Example 29 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;8</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;25</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof" class="theorem example">
@@ -1030,10 +1046,10 @@ Therefore <span class="math inline">\(Q\)</span>.</div>
 <p>When the statement is about every element of a set, as in “for every odd integer <span class="math inline">\(n\)</span>” (<a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">Definition: Universal quantifier</a>), the proof starts from an arbitrary element: “Suppose <span class="math inline">\(n\)</span> is an odd integer.” Since the proof uses nothing about <span class="math inline">\(n\)</span> except that <span class="math inline">\(n\)</span> is odd, the same steps work for every odd integer.</p>
 </div>
 </section><section class="slide level2"><div id="exr-divides-transitive" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-divides-transitive" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="#/def-divides" class="quarto-xref">Definition&nbsp;12</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 9</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="#/def-divides" class="quarto-xref">Definition&nbsp;12</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
 c = b k = (a j) k = a (j k).
 \]</span></span> Since <span class="math inline">\(j k\)</span> is an integer (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;5</a>), <span class="math inline">\(a \mid c\)</span>, by <a href="#/def-divides" class="quarto-xref">Definition&nbsp;12</a>.</p>
 </div>
@@ -1128,7 +1144,7 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">6</span> Proof by cases</h1>
 
 </section><section class="slide level2"><div id="exr-consecutive-product" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1144,7 +1160,7 @@ c = b k = (a j) k = a (j k).
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-consecutive-product" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Let <span class="math inline">\(n\)</span> be an integer. Every integer is even or odd (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;5</a>), so one of these cases holds.</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>Let <span class="math inline">\(n\)</span> be an integer. Every integer is even or odd (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;5</a>), so one of these cases holds.</p>
 <p><strong>Case 1: <span class="math inline">\(n\)</span> is even.</strong> By <a href="#/def-even-odd" class="quarto-xref">Definition&nbsp;10</a>, <span class="math inline">\(n = 2 k\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-56e085ef" class="equation-anchor-auto"><span class="math display">\[
 n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).
 \]</span></span></p>
@@ -1157,7 +1173,7 @@ n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k 
 <p><span class="theorem-title"><strong>Definition 29 (Proof by cases, proof by exhaustion)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Proof_by_cases">proof by cases</a></strong> <span class="citation" data-cites="wikipedia_proof_by_exhaustion">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026l</a>)</span>, also called a <strong><a href="https://en.wiktionary.org/wiki/proof_by_exhaustion">proof by exhaustion</a></strong>, of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> lists <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(C_1, \ldots, C_k\)</span>, the <em>cases</em>, shows that at least one of them is true, and proves <span class="math inline">\(C_i \Rightarrow Q\)</span> for each <span class="math inline">\(i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-cases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 34 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;29</a>): every integer is even or odd (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;5</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 34 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;10</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;29</a>): every integer is even or odd (<a href="#/rem-integer-closure" class="quarto-xref">Remark&nbsp;5</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-proof-by-cases" class="theorem example">
@@ -1178,15 +1194,15 @@ x^2
 <p>The claim holds in both cases, so it holds for every real number <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-max-min" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-max-min" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 11</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
 \max(x, y) + \min(x, y) = y + x = x + y.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-wlog" class="proof remark">
-<p><span class="proof-title"><em>Remark 18</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;8</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;29</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
+<p><span class="proof-title"><em>Remark 18</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;11</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;29</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
 </div>
 </section><section class="slide level2"><div id="rem-direct-proof-further-reading" class="proof remark">
 <p><span class="proof-title"><em>Remark 19</em> (Further reading). </span></p>

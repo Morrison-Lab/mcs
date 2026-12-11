@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-11 10:36:23 (PST)
+Last modified: 2026-12-11 10:46:18 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -55,15 +55,31 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Definition 4 (Constant of a function)** A **[constant](https://en.wiktionary.org/wiki/constant)** of a [function](#def-function) $f$, defined by an [expression](../chapters/expressions-algorithms.llms.md#def-expression), is a symbol in that expression that is not one of $f$’s [arguments](#def-argument) and is not an index that the expression itself binds, such as the $i$ of a sum over $i$. Its value does not change when the arguments change.
+
+> **NOTE:**
+>
+> **Example 4 (Intercept and slope are constants of a line)**  
+>
+> For the function $f(x) = \beta_{0}+ \beta_{1} x$, the symbol $x$ is the argument, and the intercept $\beta_{0}$ and the slope $\beta_{1}$ are constants of $f$: $f(1) = \beta_{0}+ \beta_{1}$ and $f(2) = \beta_{0}+ 2\beta_{1}$ use the same $\beta_{0}$ and $\beta_{1}$. The argument $x$ is not a constant of $f$, because it takes the value $1$ in $f(1)$ and $2$ in $f(2)$.
+>
+> Whether a symbol is a constant depends on which symbols the function takes as arguments. Suppose we fit a line to some data points $(x_1, y_1), \ldots, (x_n, y_n)$. The squared error of the fit is the function
+>
+> $${L\mathopen{}\left(\beta_{0}, \beta_{1}\right)\mathclose{}} = \sum_{i=1}^n(y_i - (\beta_{0}+ \beta_{1} x_i))^2 \tag{1}$$
+>
+> whose arguments are $\beta_{0}$ and $\beta_{1}$. There $\beta_{0}$ and $\beta_{1}$ are not constants of $L$, and the data $x_1, \ldots, x_n$ and $y_1, \ldots, y_n$ are, as is their count $n$. The index $i$ is neither: the sum binds it, so it has no value outside the sum.
+
+> **NOTE:**
+>
 > *Remark 1* (Functions in programs). Programming languages use the word “function” too, for a named piece of code that runs when it is applied to [arguments](#def-argument). Such a function need not be a [function](#def-function) in the sense above: it can change something outside itself, such as a variable or the screen, return different [values](#def-value) for the same arguments, or never return a value at all. [*Multilingual Functional Programming*](https://morrison-lab.github.io/ifp/chapters/writing-functions.html) defines a function in a program, and says when one computes a function in the sense above.
 
 > **NOTE:**
 >
-> **Definition 4 (Operator)** An **[operator](https://en.wiktionary.org/wiki/operator)** ([Wikipedia contributors 2026m](#ref-wikipedia_operator_mathematics)) is a [function](#def-function) whose [arguments](#def-argument) and [values](#def-value) are both functions or both vectors.
+> **Definition 5 (Operator)** An **[operator](https://en.wiktionary.org/wiki/operator)** ([Wikipedia contributors 2026m](#ref-wikipedia_operator_mathematics)) is a [function](#def-function) whose [arguments](#def-argument) and [values](#def-value) are both functions or both vectors.
 
 > **NOTE:**
 >
-> **Example 4 (The derivative as an operator)** Let $D$ [map](#def-function) each differentiable function $f : \mathbb{R}\to \mathbb{R}$ to its derivative function $D f = f'$. Then $D$ is an operator, because its arguments and its values are functions. For example, $D$ maps $f(x) = x^2$ to the function $(D f)(x) = 2x$ ([Figure 1](#fig-derivative-operator)).
+> **Example 5 (The derivative as an operator)** Let $D$ [map](#def-function) each differentiable function $f : \mathbb{R}\to \mathbb{R}$ to its derivative function $D f = f'$. Then $D$ is an operator, because its arguments and its values are functions. For example, $D$ maps $f(x) = x^2$ to the function $(D f)(x) = 2x$ ([Figure 1](#fig-derivative-operator)).
 
 Show code
 
@@ -99,7 +115,7 @@ if (knitr::is_html_output()) {
 }
 ```
 
-Figure 1: The derivative operator $D$ of [Example 4](#exm-operator) maps the function $f(x) = x^2$ (solid) to the function $(D f)(x) = 2x$ (dashed): one whole function in, one whole function out.
+Figure 1: The derivative operator $D$ of [Example 5](#exm-operator) maps the function $f(x) = x^2$ (solid) to the function $(D f)(x) = 2x$ (dashed): one whole function in, one whole function out.
 
 > **NOTE:**
 >
@@ -107,18 +123,18 @@ Figure 1: The derivative operator $D$ of [Example 4](#exm-operator) maps the f
 
 > **NOTE:**
 >
-> **Definition 5 (Functional)** A **[functional](https://en.wiktionary.org/wiki/functional)** ([Wikipedia contributors 2026g](#ref-wikipedia_functional_mathematics)) is a [function](#def-function) whose [arguments](#def-argument) are functions or vectors and whose [values](#def-value) are real numbers.
+> **Definition 6 (Functional)** A **[functional](https://en.wiktionary.org/wiki/functional)** ([Wikipedia contributors 2026g](#ref-wikipedia_functional_mathematics)) is a [function](#def-function) whose [arguments](#def-argument) are functions or vectors and whose [values](#def-value) are real numbers.
 
 > **NOTE:**
 >
-> **Example 5 (Evaluation, integration and expectation as functionals)**  
+> **Example 6 (Evaluation, integration and expectation as functionals)**  
 >
 > - Evaluation at $0$ [maps](#def-function) each function $f : \mathbb{R}\to \mathbb{R}$ to the number $f(0)$.
 > - The definite integral maps each continuous function $f : [0, 1] \to \mathbb{R}$ to the number $\int_0^1 f(x)\,dx$. For $f(x) = x^2$, the value is $\frac{1}{3}$ ([Figure 2](#fig-functionals)).
 > - The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) maps each random variable, which is a function, to a real number, its population mean.
 > - Summing the entries maps each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$ to the number $\sum_{i=1}^n x_i$.
 >
-> Each takes a function or a vector as its argument and returns a number, so each is a functional. The derivative operator in [Example 4](#exm-operator) is not a functional, because its values are functions, not numbers.
+> Each takes a function or a vector as its argument and returns a number, so each is a functional. The derivative operator in [Example 5](#exm-operator) is not a functional, because its values are functions, not numbers.
 
 Show code
 
@@ -155,11 +171,11 @@ if (knitr::is_html_output()) {
 }
 ```
 
-Figure 2: Two functionals from [Example 5](#exm-functional) applied to $f(x) = x^2$ on $[0, 1]$: evaluation at $0$ maps $f$ to the height $f(0) = 0$ of the marked point, and the definite integral maps $f$ to the shaded area $\frac{1}{3}$. Each maps the whole function to one number.
+Figure 2: Two functionals from [Example 6](#exm-functional) applied to $f(x) = x^2$ on $[0, 1]$: evaluation at $0$ maps $f$ to the height $f(0) = 0$ of the marked point, and the definite integral maps $f$ to the shaded area $\frac{1}{3}$. Each maps the whole function to one number.
 
 > **NOTE:**
 >
-> **Definition 6 (Elementwise application of a function to a vector)** Let $f : A \to B$ be a function ([definition](#def-function)), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2, \ldots, x_n\right)\mathclose{}}^{\top}$ be a vector whose entries all lie in $A$. The **elementwise application** of $f$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, written $f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, is the vector of the values of $f$ at the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Definition 7 (Elementwise application of a function to a vector)** Let $f : A \to B$ be a function ([definition](#def-function)), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2, \ldots, x_n\right)\mathclose{}}^{\top}$ be a vector whose entries all lie in $A$. The **elementwise application** of $f$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, written $f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, is the vector of the values of $f$ at the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $$f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(f(x_1), f(x_2), \ldots, f(x_n)\right)\mathclose{}}^{\top}.$$
 >
@@ -167,7 +183,7 @@ Figure 2: Two functionals from [Example 5](#exm-functional) applied to $f(x) =
 
 > **NOTE:**
 >
-> **Example 6 (The exponential and logistic functions applied to a vector)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(-1, 0, 2\right)\mathclose{}}^{\top}$. With $\operatorname{exp}(t) = e^t$ and the logistic function $\operatorname{expit}(t) = \frac{1}{1 + e^{-t}}$,
+> **Example 7 (The exponential and logistic functions applied to a vector)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(-1, 0, 2\right)\mathclose{}}^{\top}$. With $\operatorname{exp}(t) = e^t$ and the logistic function $\operatorname{expit}(t) = \frac{1}{1 + e^{-t}}$,
 >
 > $$\begin{aligned}
 > \operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\mathopen{}\left(e^{-1}, e^{0}, e^{2}\right)\mathclose{}}^{\top}, \\
@@ -200,29 +216,29 @@ Figure 2: Two functionals from [Example 5](#exm-functional) applied to $f(x) =
 
 > **NOTE:**
 >
-> **Definition 7 (Relation)** A **[relation](https://en.wiktionary.org/wiki/relation)** $\sim$ on a set $S$ ([Wikipedia contributors 2026a](#ref-wikipedia_binary_relation)) is a rule that, for each [ordered pair](../chapters/sets.llms.md#def-ordered-pair) of elements $a, b \in S$, says whether $a \sim b$ holds (“$a$ is related to $b$”).
+> **Definition 8 (Relation)** A **[relation](https://en.wiktionary.org/wiki/relation)** $\sim$ on a set $S$ ([Wikipedia contributors 2026a](#ref-wikipedia_binary_relation)) is a rule that, for each [ordered pair](../chapters/sets.llms.md#def-ordered-pair) of elements $a, b \in S$, says whether $a \sim b$ holds (“$a$ is related to $b$”).
 
 > **NOTE:**
 >
-> **Example 7 (Relations on the real numbers)** $=$, $<$ and $\le$ are relations on $\mathbb{R}$. For $<$, the pair $(2, 5)$ is related, since $2 < 5$, but the pair $(5, 2)$ is not, since $5 < 2$ is false: the order of the pair matters.
+> **Example 8 (Relations on the real numbers)** $=$, $<$ and $\le$ are relations on $\mathbb{R}$. For $<$, the pair $(2, 5)$ is related, since $2 < 5$, but the pair $(5, 2)$ is not, since $5 < 2$ is false: the order of the pair matters.
 
 > **NOTE:**
 >
-> **Definition 8 (Domain)** The **[domain](https://en.wiktionary.org/wiki/domain)** ([Wikipedia contributors 2026d](#ref-wikipedia_domain_of_a_function)) of a [function](#def-function) $f : A \to B$ is the set $A$ of elements that $f$ assigns values to.
+> **Definition 9 (Domain)** The **[domain](https://en.wiktionary.org/wiki/domain)** ([Wikipedia contributors 2026d](#ref-wikipedia_domain_of_a_function)) of a [function](#def-function) $f : A \to B$ is the set $A$ of elements that $f$ assigns values to.
 
 > **NOTE:**
 >
-> **Definition 9 (Codomain)** The **[codomain](https://en.wiktionary.org/wiki/codomain)** ([Wikipedia contributors 2026c](#ref-wikipedia_codomain)) of a [function](#def-function) $f : A \to B$ is the set $B$ that its values are required to lie in.
+> **Definition 10 (Codomain)** The **[codomain](https://en.wiktionary.org/wiki/codomain)** ([Wikipedia contributors 2026c](#ref-wikipedia_codomain)) of a [function](#def-function) $f : A \to B$ is the set $B$ that its values are required to lie in.
 
 > **NOTE:**
 >
-> **Definition 10 (Graph of a function)** The **graph** ([Wikipedia contributors 2026h](#ref-wikipedia_graph_of_a_function)) of a [function](#def-function) $f : A \to B$ is the set of [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) $(a, f(a))$, one for each element $a$ of its domain:
+> **Definition 11 (Graph of a function)** The **graph** ([Wikipedia contributors 2026h](#ref-wikipedia_graph_of_a_function)) of a [function](#def-function) $f : A \to B$ is the set of [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) $(a, f(a))$, one for each element $a$ of its domain:
 >
 > $${\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Example 8 (The graph of a function on three points)** Let $f : {\mathopen{}\left\{-1, 0, 2\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = a^2$. Then $f(-1) = 1$, $f(0) = 0$, and $f(2) = 4$, so the graph of $f$ is ${\mathopen{}\left\{(-1, 1), (0, 0), (2, 4)\right\}\mathclose{}}$. The pair $(1, 1)$ is not in the graph, because $1$ is not in the domain of $f$.
+> **Example 9 (The graph of a function on three points)** Let $f : {\mathopen{}\left\{-1, 0, 2\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = a^2$. Then $f(-1) = 1$, $f(0) = 0$, and $f(2) = 4$, so the graph of $f$ is ${\mathopen{}\left\{(-1, 1), (0, 0), (2, 4)\right\}\mathclose{}}$. The pair $(1, 1)$ is not in the graph, because $1$ is not in the domain of $f$.
 
 Show code
 
@@ -362,11 +378,11 @@ if (knitr::is_html_output()) {
 }
 ```
 
-Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the whole curve $y = a^2$, shown here for $-2.5 \le a \le 2.5$. Each point of the curve is a pair $(a, f(a))$; the three pairs from [Example 8](#exm-graph) are marked.
+Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the whole curve $y = a^2$, shown here for $-2.5 \le a \le 2.5$. Each point of the curve is a pair $(a, f(a))$; the three pairs from [Example 9](#exm-graph) are marked.
 
 > **NOTE:**
 >
-> *Remark 5* (What a function is fundamentally). [Definition 1](#def-function) defines what a function *does*: it assigns an output to each input. In formal set theory, what a function *is* is described in terms of [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) and its graph ([Definition 10](#def-graph)): the set of pairs $G = {\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}} \subseteq A \times B$. Authors define a function formally in one of two ways:
+> *Remark 5* (What a function is fundamentally). [Definition 1](#def-function) defines what a function *does*: it assigns an output to each input. In formal set theory, what a function *is* is described in terms of [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) and its graph ([Definition 11](#def-graph)): the set of pairs $G = {\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}} \subseteq A \times B$. Authors define a function formally in one of two ways:
 >
 > 1.  **As its graph** ([Halmos 1974, sec. 8](#ref-halmos1974naive), p. 30): a function is a subset of $A \times B$ containing exactly one pair $(a, b)$ for each $a \in A$, where $b = f(a)$, and the statement $f(a) = b$ is notation for $(a, b) \in f$. Under this convention, the codomain $B$ is specified alongside the graph in the declaration $f : A \to B$.
 > 2.  **As a triple** $(A, B, G)$: the function consists of the domain $A$, the codomain $B$, and the graph $G \subseteq A \times B$. This explicit packaging retains the codomain $B$ as part of the function itself, distinguishing functions that have the same graph but different codomains (such as a function mapping into $\mathbb{R}$ versus into integers).
@@ -383,7 +399,7 @@ Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the
 
 > **NOTE:**
 >
-> **Definition 11 (Image)** The **[image](https://en.wiktionary.org/wiki/image)** ([Wikipedia contributors 2026i](#ref-wikipedia_image_mathematics)) of a [function](#def-function) $f : A \to B$ is the set of values to which $f$ actually [maps](#def-function) the elements of $A$:
+> **Definition 12 (Image)** The **[image](https://en.wiktionary.org/wiki/image)** ([Wikipedia contributors 2026i](#ref-wikipedia_image_mathematics)) of a [function](#def-function) $f : A \to B$ is the set of values to which $f$ actually [maps](#def-function) the elements of $A$:
 >
 > $$f(A) \stackrel{\text{def}}{=}{\mathopen{}\left\{f(a) : a \in A\right\}\mathclose{}}$$
 >
@@ -391,7 +407,7 @@ Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the
 
 > **NOTE:**
 >
-> **Example 9 (Domain, codomain, and image of the doubled die roll)** For the function $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function):
+> **Example 10 (Domain, codomain, and image of the doubled die roll)** For the function $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function):
 >
 > - the domain is ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$;
 > - the codomain is $\mathbb{R}$;
@@ -401,13 +417,13 @@ Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the
 
 > **NOTE:**
 >
-> **Definition 12 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/sets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** ([Wikipedia contributors 2026i](#ref-wikipedia_image_mathematics)) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
+> **Definition 13 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/sets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** ([Wikipedia contributors 2026i](#ref-wikipedia_image_mathematics)) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
 >
 > $$f^{-1}(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{a \in A : f(a) \in S\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Example 10 (The preimage of a set of doubled die rolls)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function), the [preimage](#def-preimage) of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, because $f(2) = 4$ and $f(3) = 6$. The preimage of ${\mathopen{}\left\{3\right\}\mathclose{}}$ is the [empty set](../chapters/sets.llms.md#def-empty-set), because $2a = 3$ has no solution among the die rolls.
+> **Example 11 (The preimage of a set of doubled die rolls)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function), the [preimage](#def-preimage) of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, because $f(2) = 4$ and $f(3) = 6$. The preimage of ${\mathopen{}\left\{3\right\}\mathclose{}}$ is the [empty set](../chapters/sets.llms.md#def-empty-set), because $2a = 3$ has no solution among the die rolls.
 
 Show code
 
@@ -466,7 +482,7 @@ Figure 6: The [preimage](#def-preimage) of a [set](../chapters/sets.llms.md#def
 
 > **NOTE:**
 >
-> **Definition 13 (Range)** The word **[range](https://en.wiktionary.org/wiki/range)** of a [function](#def-function) $f : A \to B$ has two conflicting meanings, and sources use one or the other:
+> **Definition 14 (Range)** The word **[range](https://en.wiktionary.org/wiki/range)** of a [function](#def-function) $f : A \to B$ has two conflicting meanings, and sources use one or the other:
 >
 > - the [image](#def-image) of $f$, the set $f(A)$ of values to which $f$ actually [maps](#def-function) the elements of $A$;
 > - the [codomain](#def-codomain) of $f$, the set $B$ that its values are required to lie in.
@@ -475,17 +491,17 @@ Figure 6: The [preimage](#def-preimage) of a [set](../chapters/sets.llms.md#def
 
 > **NOTE:**
 >
-> **Example 11 (Two ranges of a squaring function)** For $f : \mathbb{R}\to \mathbb{R}$ with $f(a) = a^2$, “the range of $f$” could mean the image $[0, \infty)$ or the codomain $\mathbb{R}$. The image is always a subset of the codomain, because every value $f(a)$ lies in the codomain.
+> **Example 12 (Two ranges of a squaring function)** For $f : \mathbb{R}\to \mathbb{R}$ with $f(a) = a^2$, “the range of $f$” could mean the image $[0, \infty)$ or the codomain $\mathbb{R}$. The image is always a subset of the codomain, because every value $f(a)$ lies in the codomain.
 
 > **NOTE:**
 >
-> *Remark 6* (Image and range). Many sources call the [image](#def-image) the “range”, but others use “range” for the [codomain](#def-codomain). [Definition 13](#def-range) gives the two meanings and the terms these notes use instead.
+> *Remark 6* (Image and range). Many sources call the [image](#def-image) the “range”, but others use “range” for the [codomain](#def-codomain). [Definition 14](#def-range) gives the two meanings and the terms these notes use instead.
 
 # 3 Inverses and composition
 
 > **NOTE:**
 >
-> **Definition 14 (Inverse function)** Let $f : A \to B$ be a [function](#def-function). A function $g : B \to A$ is the **[inverse function](https://en.wiktionary.org/wiki/inverse_function)** ([Wikipedia contributors 2026j](#ref-wikipedia_inverse_function)) of $f$, written $f^{-1}$, if both
+> **Definition 15 (Inverse function)** Let $f : A \to B$ be a [function](#def-function). A function $g : B \to A$ is the **[inverse function](https://en.wiktionary.org/wiki/inverse_function)** ([Wikipedia contributors 2026j](#ref-wikipedia_inverse_function)) of $f$, written $f^{-1}$, if both
 >
 > - $g(f(a)) = a$ for every $a \in A$, and
 > - $f(g(b)) = b$ for every $b \in B$.
@@ -498,7 +514,7 @@ Figure 6: The [preimage](#def-preimage) of a [set](../chapters/sets.llms.md#def
 
 > **NOTE:**
 >
-> **Example 12 (An invertible function, and one that is not)**  
+> **Example 13 (An invertible function, and one that is not)**  
 >
 > - Let $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = 2x + 1$. Its inverse function is $f^{-1}(y) = \frac{y - 1}{2}$. For example, $f(3) = 7$ and
 >
@@ -598,25 +614,25 @@ Figure 8: The horizontal line $y = 4$ meets the [graph](#def-graph) of $h(x) = 
 
 > **NOTE:**
 >
-> **Definition 15 (Composition)** Let $g : A \to B$ and $f : B \to C$ be [functions](#def-function). The **[composition](https://en.wiktionary.org/wiki/composition)** ([Wikipedia contributors 2026e](#ref-wikipedia_function_composition)) of $f$ and $g$ is the function $f \circ g : A \to C$ defined by
+> **Definition 16 (Composition)** Let $g : A \to B$ and $f : B \to C$ be [functions](#def-function). The **[composition](https://en.wiktionary.org/wiki/composition)** ([Wikipedia contributors 2026e](#ref-wikipedia_function_composition)) of $f$ and $g$ is the function $f \circ g : A \to C$ defined by
 >
 > $$(f \circ g)(a) \stackrel{\text{def}}{=}f(g(a)) \quad \text{for each } a \in A.$$
 
 > **NOTE:**
 >
-> **Definition 16 (Inner function)**  
+> **Definition 17 (Inner function)**  
 >
-> In a composition $f \circ g$ ([Definition 15](#def-composition)), $g$ is the **[inner](https://en.wiktionary.org/wiki/inner) [function](https://en.wiktionary.org/wiki/function)**, applied first.
+> In a composition $f \circ g$ ([Definition 16](#def-composition)), $g$ is the **[inner](https://en.wiktionary.org/wiki/inner) [function](https://en.wiktionary.org/wiki/function)**, applied first.
 
 > **NOTE:**
 >
-> **Definition 17 (Outer function)**  
+> **Definition 18 (Outer function)**  
 >
-> In a composition $f \circ g$ ([Definition 15](#def-composition)), $f$ is the **[outer](https://en.wiktionary.org/wiki/outer) [function](https://en.wiktionary.org/wiki/function)**, applied to the result.
+> In a composition $f \circ g$ ([Definition 16](#def-composition)), $f$ is the **[outer](https://en.wiktionary.org/wiki/outer) [function](https://en.wiktionary.org/wiki/function)**, applied to the result.
 
 > **NOTE:**
 >
-> **Example 13 (The order of composition matters)** Let $g : \mathbb{R}\to \mathbb{R}$ with $g(x) = x + 1$, and $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = x^2$.
+> **Example 14 (The order of composition matters)** Let $g : \mathbb{R}\to \mathbb{R}$ with $g(x) = x + 1$, and $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = x^2$.
 >
 > - $$\begin{aligned}
 >   (f \circ g)(2) &= f(g(2)) \\
@@ -686,21 +702,21 @@ if (knitr::is_html_output()) {
 }
 ```
 
-Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [Example 13](#exm-composition) are different [functions](#def-function). At $x = 2$ they take the [values](#def-value) $9$ and $5$.
+Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [Example 14](#exm-composition) are different [functions](#def-function). At $x = 2$ they take the [values](#def-value) $9$ and $5$.
 
 # 4 Operations
 
 > **NOTE:**
 >
-> **Definition 18 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ ([Wikipedia contributors 2026l](#ref-wikipedia_operation_mathematics)):
+> **Definition 19 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ ([Wikipedia contributors 2026l](#ref-wikipedia_operation_mathematics)):
 >
-> $$g: \underbrace{S \times \cdots \times S}_{k \text{ copies}} \to S \tag{1}$$
+> $$g: \underbrace{S \times \cdots \times S}_{k \text{ copies}} \to S \tag{2}$$
 >
 > So $g$ takes $k$ elements of $S$ and returns an element of $S$.
 
 > **NOTE:**
 >
-> **Example 14 (Operations with one and two inputs)**  
+> **Example 15 (Operations with one and two inputs)**  
 >
 > - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ inputs: it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
 > - Negation is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
@@ -712,11 +728,11 @@ Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [
 
 > **NOTE:**
 >
-> **Definition 19 (Closed under an operation)** A set $A$ is **closed under** ([Wikipedia contributors 2026b](#ref-wikipedia_closure_mathematics)) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
+> **Definition 20 (Closed under an operation)** A set $A$ is **closed under** ([Wikipedia contributors 2026b](#ref-wikipedia_closure_mathematics)) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
 
 > **NOTE:**
 >
-> **Example 15 (Closed and not closed)**  
+> **Example 16 (Closed and not closed)**  
 >
 > - The [even](../chapters/direct-proof.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
 > - The odd integers are not closed under addition: $1$ and $3$ are odd, but $1 + 3 = 4$ is even.
@@ -724,13 +740,13 @@ Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [
 
 > **NOTE:**
 >
-> **Definition 20 (Logistic function, sigmoid, expit)** The **[logistic function](https://en.wiktionary.org/wiki/logistic_function)**, also called the **[sigmoid](https://en.wiktionary.org/wiki/sigmoid)** or **[expit](https://en.wikipedia.org/wiki/Expit)**, is the [function](#def-function) $\operatorname{expit}: \mathbb{R}\to (0, 1)$ with ([Wikipedia contributors 2026k](#ref-wikipedia_logistic_function))
+> **Definition 21 (Logistic function, sigmoid, expit)** The **[logistic function](https://en.wiktionary.org/wiki/logistic_function)**, also called the **[sigmoid](https://en.wiktionary.org/wiki/sigmoid)** or **[expit](https://en.wikipedia.org/wiki/Expit)**, is the [function](#def-function) $\operatorname{expit}: \mathbb{R}\to (0, 1)$ with ([Wikipedia contributors 2026k](#ref-wikipedia_logistic_function))
 >
 > $${\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{1 + \text{e}^{-\eta}}.$$
 
 > **NOTE:**
 >
-> **Example 16 (Values of the logistic function)** The [logistic function](#def-logistic-function) at $\eta= -2$, $\eta= 0$ or $\eta= 2$ has these [values](#def-value):
+> **Example 17 (Values of the logistic function)** The [logistic function](#def-logistic-function) at $\eta= -2$, $\eta= 0$ or $\eta= 2$ has these [values](#def-value):
 >
 > ``` downlit
 > eta <- c(-2, 0, 2)
@@ -802,7 +818,7 @@ if (knitr::is_html_output()) {
 }
 ```
 
-Figure 10: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 16](#exm-logistic-function).
+Figure 10: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 17](#exm-logistic-function).
 
 > **NOTE:**
 >
@@ -837,23 +853,24 @@ flowchart TB
 - [Definition 1 (Function, map, mapping, transformation)](#def-function)
 - [Definition 2 (Argument, input)](#def-argument)
 - [Definition 3 (Value, output)](#def-value)
-- [Definition 4 (Operator)](#def-operator)
-- [Definition 5 (Functional)](#def-functional)
-- [Definition 6 (Elementwise application of a function to a vector)](#def-elementwise-function)
-- [Definition 7 (Relation)](#def-relation)
-- [Definition 8 (Domain)](#def-domain)
-- [Definition 9 (Codomain)](#def-codomain)
-- [Definition 10 (Graph of a function)](#def-graph)
-- [Definition 11 (Image)](#def-image)
-- [Definition 12 (Preimage, inverse image)](#def-preimage)
-- [Definition 13 (Range)](#def-range)
-- [Definition 14 (Inverse function)](#def-inverse-function)
-- [Definition 15 (Composition)](#def-composition)
-- [Definition 16 (Inner function)](#def-inner-function)
-- [Definition 17 (Outer function)](#def-outer-function)
-- [Definition 18 (Operation)](#def-operation)
-- [Definition 19 (Closed under an operation)](#def-closed-under)
-- [Definition 20 (Logistic function, sigmoid, expit)](#def-logistic-function)
+- [Definition 4 (Constant of a function)](#def-constant)
+- [Definition 5 (Operator)](#def-operator)
+- [Definition 6 (Functional)](#def-functional)
+- [Definition 7 (Elementwise application of a function to a vector)](#def-elementwise-function)
+- [Definition 8 (Relation)](#def-relation)
+- [Definition 9 (Domain)](#def-domain)
+- [Definition 10 (Codomain)](#def-codomain)
+- [Definition 11 (Graph of a function)](#def-graph)
+- [Definition 12 (Image)](#def-image)
+- [Definition 13 (Preimage, inverse image)](#def-preimage)
+- [Definition 14 (Range)](#def-range)
+- [Definition 15 (Inverse function)](#def-inverse-function)
+- [Definition 16 (Composition)](#def-composition)
+- [Definition 17 (Inner function)](#def-inner-function)
+- [Definition 18 (Outer function)](#def-outer-function)
+- [Definition 19 (Operation)](#def-operation)
+- [Definition 20 (Closed under an operation)](#def-closed-under)
+- [Definition 21 (Logistic function, sigmoid, expit)](#def-logistic-function)
 
 # References
 

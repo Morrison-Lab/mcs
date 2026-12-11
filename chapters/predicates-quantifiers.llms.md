@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-11 10:36:23 (PST)
+Last modified: 2026-12-11 10:46:18 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -39,22 +39,23 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Plug in a value)** Let $L(s)$ be the sentence “the string $s$ has more than 3 characters”.
->
-> 1.  Is $L(s)$ true or false?
-> 2.  What are the truth values of $L(\texttt{"cat"})$, $L(\texttt{"logic"})$ and $L(\texttt{""})$?
+> **Exercise 2 (A sentence with a variable)** Let $L(s)$ be the sentence “the string $s$ has more than 3 characters”. Is $L(s)$ true or false?
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 2*. Neither: $L(s)$ has no truth value until we know which string $s$ is. It is a [predicate](../chapters/propositional-logic.llms.md#def-predicate), not a [proposition](../chapters/propositional-logic.llms.md#def-proposition).
+
+> **NOTE:**
 >
-> 1.  Neither: $L(s)$ has no truth value until we know which string $s$ is. It is a predicate ([Definition: Predicate](../chapters/propositional-logic.llms.md#def-predicate)), not a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)).
+> **Exercise 3 (Plug in a value)** With $L(s)$ as in [Exercise 2](#exr-predicate-values), what are the truth values of $L(\texttt{"cat"})$, $L(\texttt{"logic"})$ and $L(\texttt{""})$?
+
+> **NOTE:**
 >
-> 2.  Each value of $s$ turns $L(s)$ into a proposition:
+> *Solution 3*. Each value of $s$ turns $L(s)$ into a proposition:
 >
->     - $L(\texttt{"cat"})$ is false, since `"cat"` has 3 characters.
->     - $L(\texttt{"logic"})$ is true, since `"logic"` has 5 characters.
->     - $L(\texttt{""})$ is false, since the empty string has 0 characters.
+> - $L(\texttt{"cat"})$ is false, since `"cat"` has 3 characters.
+> - $L(\texttt{"logic"})$ is true, since `"logic"` has 5 characters.
+> - $L(\texttt{""})$ is false, since the empty string has 0 characters.
 
 > **NOTE:**
 >
@@ -90,21 +91,43 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 3 (All or some)** Let $S = \{2, 3, 5, 7\}$. Which of these four sentences are true?
+> **Exercise 4 (All prime)** Let $S = \{2, 3, 5, 7\}$. Is this sentence true?
 >
-> 1.  Every element of $S$ is prime.
-> 2.  Every element of $S$ is odd.
-> 3.  Some element of $S$ is even.
-> 4.  Some element of $S$ is greater than 10.
+> > Every element of $S$ is prime.
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*. True: $2$, $3$, $5$ and $7$ are all prime.
+
+> **NOTE:**
 >
-> 1.  True: $2$, $3$, $5$ and $7$ are all prime.
-> 2.  False: $2$ is not odd. One element that fails is enough.
-> 3.  True: $2$ is even. One element that works is enough.
-> 4.  False: none of $2$, $3$, $5$ and $7$ is greater than $10$.
+> **Exercise 5 (All odd)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 4](#exr-finite-quantifiers), is this sentence true?
+>
+> > Every element of $S$ is odd.
+
+> **NOTE:**
+>
+> *Solution 5*. False: $2$ is not odd. One element that fails is enough.
+
+> **NOTE:**
+>
+> **Exercise 6 (Some even)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 4](#exr-finite-quantifiers), is this sentence true?
+>
+> > Some element of $S$ is even.
+
+> **NOTE:**
+>
+> *Solution 6*. True: $2$ is even. One element that works is enough.
+
+> **NOTE:**
+>
+> **Exercise 7 (Some large)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 4](#exr-finite-quantifiers), is this sentence true?
+>
+> > Some element of $S$ is greater than 10.
+
+> **NOTE:**
+>
+> *Solution 7*. False: none of $2$, $3$, $5$ and $7$ is greater than $10$.
 
 > **NOTE:**
 >
@@ -151,7 +174,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Quantifiers in Racket). On a finite list, Racket computes the two quantifiers with [`andmap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29 "andmap in the Racket documentation") and [`ormap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29 "ormap in the Racket documentation"). Here they give the answers to parts 2 and 3 of [Exercise 3](#exr-finite-quantifiers):
+> *Remark 4* (Quantifiers in Racket). On a finite list, Racket computes the two quantifiers with [`andmap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29 "andmap in the Racket documentation") and [`ormap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29 "ormap in the Racket documentation"). Here they give the answers to [Exercise 5](#exr-finite-quantifiers-odd) and [Exercise 6](#exr-finite-quantifiers-even):
 >
 > ``` racket
 > (andmap odd? (list 2 3 5 7))
@@ -162,7 +185,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (Nothing to check)** Let $\emptyset$ be the empty set, the set with no elements. What are the truth values of $\forall x \in \emptyset, x > 5$ and $\exists x \in \emptyset, x > 5$?
+> **Exercise 8 (Nothing to check)** Let $\emptyset$ be the empty set, the set with no elements. What are the truth values of $\forall x \in \emptyset, x > 5$ and $\exists x \in \emptyset, x > 5$?
 >
 > > **TIP:**
 > >
@@ -170,7 +193,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 4*. $\forall x \in \emptyset, x > 5$ is true. It would be false only if some element of $\emptyset$ were not greater than $5$, and $\emptyset$ has no elements.
+> *Solution 8*. $\forall x \in \emptyset, x > 5$ is true. It would be false only if some element of $\emptyset$ were not greater than $5$, and $\emptyset$ has no elements.
 >
 > $\exists x \in \emptyset, x > 5$ is false, since $\emptyset$ has no element at all, let alone one greater than $5$.
 >
@@ -184,10 +207,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (A pattern that breaks)** Consider the claim “for every integer $n \ge 0$, $n^2 + n + 41$ is prime”.
+> **Exercise 9 (A pattern that seems to hold)** Consider the claim “for every integer $n \ge 0$, $n^2 + n + 41$ is prime”. Check the claim for $n = 0, 1, 2, 3$.
+
+> **NOTE:**
 >
-> 1.  Check the claim for $n = 0, 1, 2, 3$.
-> 2.  Find an integer $n \ge 0$ for which the claim fails.
+> *Solution 9*. The values are $41$, $43$, $47$ and $53$, which are all prime.
+
+> **NOTE:**
+>
+> **Exercise 10 (A pattern that breaks)** Find an integer $n \ge 0$ for which the claim of [Exercise 9](#exr-euler-polynomial), “$n^2 + n + 41$ is prime”, fails.
 >
 > > **TIP:**
 > >
@@ -195,12 +223,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 10*. Take $n = 41$: $41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43$, which is not prime. The value $n = 40$ also fails: $40^2 + 40 + 41 = 1681 = 41^2$.
 >
-> 1.  The values are $41$, $43$, $47$ and $53$, which are all prime.
-> 2.  Take $n = 41$: $41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43$, which is not prime. The value $n = 40$ also fails: $40^2 + 40 + 41 = 1681 = 41^2$.
->
-> The claim held for every value we checked in part 1, and it is still false: checking some cases cannot prove a universal claim.
+> The claim held for every value checked in [Exercise 9](#exr-euler-polynomial), and it is still false: checking some cases cannot prove a universal claim.
 
 > **NOTE:**
 >
@@ -225,19 +250,27 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 6 (A hidden “for all”)** Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let $L(s)$ be “$s$ has more than 3 characters” and $N(s)$ be “$s$ is not empty”, for strings $s$.
->
-> 1.  Write the sentence in symbols, with its quantifier.
-> 2.  Is it true?
-> 3.  Is its converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)) true?
+> **Exercise 11 (A hidden “for all”)** Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let $L(s)$ be “$s$ has more than 3 characters” and $N(s)$ be “$s$ is not empty”, for strings $s$. Write the sentence in symbols, with its quantifier.
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 11*. The sentence is about every string, so it is $\forall s, (L(s) \Rightarrow N(s))$.
+
+> **NOTE:**
 >
-> 1.  The sentence is about every string, so it is $\forall s, (L(s) \Rightarrow N(s))$.
-> 2.  True: a string with more than 3 characters has at least 1 character, so it is not empty.
-> 3.  The converse is $\forall s, (N(s) \Rightarrow L(s))$: “if a string is not empty, then it has more than 3 characters”. It is false. The string `"ab"` is a counterexample: it is not empty, but it has only 2 characters.
+> **Exercise 12 (Is the hidden “for all” true?)** Is the sentence of [Exercise 11](#exr-implied-for-all), “if a string has more than 3 characters, then it is not empty”, true?
+
+> **NOTE:**
+>
+> *Solution 12*. True: a string with more than 3 characters has at least 1 character, so it is not empty.
+
+> **NOTE:**
+>
+> **Exercise 13 (The converse of the hidden “for all”)** Is the [converse](../chapters/propositional-logic.llms.md#def-converse) of the sentence in [Exercise 11](#exr-implied-for-all) true?
+
+> **NOTE:**
+>
+> *Solution 13*. The converse is $\forall s, (N(s) \Rightarrow L(s))$: “if a string is not empty, then it has more than 3 characters”. It is false. The string `"ab"` is a counterexample: it is not empty, but it has only 2 characters.
 
 > **NOTE:**
 >
@@ -247,7 +280,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 7 (Who takes what)** Three students take courses as follows.
+> **Exercise 14 (Who takes what)** Three students take courses as follows.
 >
 > | Student | Courses  |
 > |---------|----------|
@@ -255,54 +288,95 @@ flowchart TB
 > | Ben     | 241      |
 > | Cy      | 201, 247 |
 >
-> Let $E(s, c)$ be “student $s$ takes course $c$”, where $s$ ranges over the students and $c$ over the courses 201, 241 and 247. Which of these are true?
+> Let $E(s, c)$ be “student $s$ takes course $c$”, where $s$ ranges over the students and $c$ over the courses 201, 241 and 247. Is this sentence true?
 >
-> 1.  $\forall s, \exists c, E(s, c)$
-> 2.  $\exists c, \forall s, E(s, c)$
-> 3.  $\forall c, \exists s, E(s, c)$
-> 4.  $\exists s, \forall c, E(s, c)$
+> $$\forall s, \exists c, E(s, c) \tag{1}$$
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 14*. True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.
+
+> **NOTE:**
 >
-> 1.  True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.
-> 2.  False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.
-> 3.  True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.
-> 4.  False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.
+> **Exercise 15 (A course everyone takes)** With the students, courses and $E(s, c)$ of [Exercise 14](#exr-enrollment), is this sentence true?
 >
-> Parts 1 and 2 use the same quantifiers and the same predicate in a different order, and they have different truth values.
+> $$\exists c, \forall s, E(s, c) \tag{2}$$
+
+> **NOTE:**
+>
+> *Solution 15*. False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.
+>
+> This sentence and the one in [Exercise 14](#exr-enrollment) use the same quantifiers and the same predicate in a different order, and they have different truth values.
+
+> **NOTE:**
+>
+> **Exercise 16 (Every course has a student)** With the students, courses and $E(s, c)$ of [Exercise 14](#exr-enrollment), is this sentence true?
+>
+> $$\forall c, \exists s, E(s, c) \tag{3}$$
+
+> **NOTE:**
+>
+> *Solution 16*. True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.
+
+> **NOTE:**
+>
+> **Exercise 17 (A student who takes everything)** With the students, courses and $E(s, c)$ of [Exercise 14](#exr-enrollment), is this sentence true?
+>
+> $$\exists s, \forall c, E(s, c) \tag{4}$$
+
+> **NOTE:**
+>
+> *Solution 17*. False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.
 
 > **NOTE:**
 >
 > *Remark 7* (Order of quantifiers). Read nested quantifiers from left to right. In $\forall s, \exists c, E(s, c)$, the course $c$ is chosen after the student $s$, so it may depend on $s$. In $\exists c, \forall s, E(s, c)$, one course $c$ must work for every student.
 >
-> Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as parts 1 and 2 of [Exercise 7](#exr-enrollment) show.
+> Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 14](#exr-enrollment) and [Exercise 15](#exr-enrollment-shared-course) show.
 
 > **NOTE:**
 >
-> **Exercise 8 (English to symbols)** Write each sentence in symbols, and say whether it is true.
+> **Exercise 18 (English to symbols)** Write this sentence in symbols, and say whether it is true.
 >
-> 1.  Some integer $n$ satisfies $n^2 = 2n + 3$.
-> 2.  No integer is both positive and negative.
-> 3.  Every list of integers has a largest element.
+> > Some integer $n$ satisfies $n^2 = 2n + 3$.
 
 > **NOTE:**
 >
-> *Solution 8*.
+> *Solution 18*. $\exists n \in \mathbb{Z}, n^2 = 2n + 3$. True: $3^2 = 9 = 2 \cdot 3 + 3$.
+
+> **NOTE:**
 >
-> 1.  $\exists n \in \mathbb{Z}, n^2 = 2n + 3$. True: $3^2 = 9 = 2 \cdot 3 + 3$.
-> 2.  $\forall n \in \mathbb{Z}, \neg (n > 0 \land n < 0)$. True: an integer greater than $0$ is not less than $0$.
-> 3.  Let $\mathcal{L}$ be the set of lists of integers. The sentence says that each list $\ell$ has an element $m$ that is at least as large as every element $x$ of $\ell$: $$\forall \ell \in \mathcal{L},\
->     \exists m \in \ell,\
->     \forall x \in \ell,\
->     x \le m.$$ Here “$m \in \ell$” means “$m$ is an element of the list $\ell$”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.
+> **Exercise 19 (English to symbols: no integer is both)** Write this sentence in symbols, and say whether it is true.
+>
+> > No integer is both positive and negative.
+
+> **NOTE:**
+>
+> *Solution 19*. $\forall n \in \mathbb{Z}, \neg ((n > 0) \land (n < 0))$. True: an integer greater than $0$ is not less than $0$.
+
+> **NOTE:**
+>
+> **Exercise 20 (English to symbols: a largest element)** Write this sentence in symbols, and say whether it is true.
+>
+> > Every list of integers has a largest element.
+
+> **NOTE:**
+>
+> *Solution 20*. Let $\mathcal{L}$ be the set of lists of integers. The sentence says that each list $\ell$ has an element $m$ that is at least as large as every element $x$ of $\ell$:
+>
+> $$\forall \ell \in \mathcal{L},\
+> \exists m \in \ell,\
+> \forall x \in \ell,\
+> x \le m.
+> \tag{5}$$
+>
+> Here “$m \in \ell$” means “$m$ is an element of the list $\ell$”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.
 
 # 6 Sentences about a small world
 
 > **NOTE:**
 >
-> **Exercise 9 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots:
+> **Exercise 21 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots:
 >
 > | Token | Slot | Shape    | Color |
 > |-------|------|----------|-------|
@@ -328,7 +402,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 9*.
+> *Solution 21*.
 >
 > $S_2$, $S_4$ and $S_5$ are true; $S_1$ and $S_3$ are false.
 >
@@ -342,11 +416,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 10 (Change one token)** Change the shape or the color of exactly one token on the shelf of [Exercise 9](#exr-token-world) so that all five sentences $S_1$ to $S_5$ are true.
+> **Exercise 22 (Change one token)** Change the shape or the color of exactly one token on the shelf of [Exercise 21](#exr-token-world) so that all five sentences $S_1$ to $S_5$ are true.
 
 > **NOTE:**
 >
-> *Solution 10*.
+> *Solution 22*.
 >
 > Make $d$ a triangle, and keep it blue. No other single change works.
 >
@@ -356,11 +430,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 11 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 9](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+> **Exercise 23 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 21](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
 
 > **NOTE:**
 >
-> *Solution 11*.
+> *Solution 23*.
 >
 > One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.
 >
@@ -370,21 +444,21 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 12 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
+> **Exercise 24 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
 
 > **NOTE:**
 >
-> *Solution 12*.
+> *Solution 24*.
 >
 > No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.
 >
-> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 11](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
+> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 23](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
 
 > **NOTE:**
 >
 > *Remark 8* (Further reading).
 >
-> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 9](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 21](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
 > - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.
 
 > **NOTE:**
