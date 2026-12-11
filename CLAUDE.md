@@ -41,7 +41,8 @@ Authoritative style guides:
   names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
   a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros)
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
-  update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
+  update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
+  Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
