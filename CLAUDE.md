@@ -11,8 +11,11 @@ The general mathematics several courses share (logic and proof, sets, functions,
 and [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds) and the other notes link to it rather than duplicate it.
 On 2026-12-08 the Functional Programming chapter moved to [`Morrison-Lab/ifp`](https://github.com/Morrison-Lab/ifp),
 and the Relations, Graphs, State Machines and Finite Automata, and Trees chapters to [`Morrison-Lab/dsc`](https://github.com/Morrison-Lab/dsc).
-Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, expressions, algorithms, domains, composition and the rest) are in `chapters/functions.qmd`.
-fp and dsc have mcs as a submodule and include `_subfiles/` from it, so a file there may be included by those sites even when no page here includes it.
+Their pages here are redirects that keep the `#id`, and the general definitions they held (functions, domains, composition and the rest) are in `chapters/functions.qmd`,
+and expressions, parse trees and algorithms in `chapters/expressions-algorithms.qmd`.
+ifp and dsc have mcs as a submodule, but only to resolve links to ids defined here.
+They include no `_subfiles/` file from it.
+A subfile that no page here includes belongs on the site that shows it, not here.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
 `chapters/syllabus.qmd` and `chapters/calendar.qmd` here are link-out pages to that site, so edit the originals there.
@@ -33,7 +36,13 @@ Authoritative style guides:
   vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels)),
   and `Morrison-Lab/rainbow-parens`, which colors matching brackets by nesting depth in HTML math and code
   (from [`Morrison-Lab/rainbow-parens`](https://github.com/Morrison-Lab/rainbow-parens);
-  update it with `quarto add Morrison-Lab/rainbow-parens`, not by hand)
+  update it with `quarto add Morrison-Lab/rainbow-parens`, not by hand),
+  and `Morrison-Lab/racket-doc-links`, which links Racket names to their definitions in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R:
+  names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
+  a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros)
+  (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
+  update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
+  Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
@@ -42,13 +51,12 @@ Authoritative style guides:
   excluded from the render (`!mds/`)
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
   its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
-  (`chapters/functions.qmd` is the exception:
-  it has no units of its own and includes only shared `_subfiles/` files;
+  (`chapters/functions.qmd` and `chapters/expressions-algorithms.qmd` are the exceptions:
+  they have no units of their own and include only shared `_subfiles/` files;
   `functional-programming`, `relations`, `graphs`, `automata` and `trees` are redirects to fp and dsc)
 - `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
-  logic and proof writing, sets, functions, relations, induction, growth rates and the rest.
-  Some of them, such as most of `_subfiles/relations/`, are included only by dsc or fp, not by any page here;
-  keep them.
+  logic and proof writing, sets, functions, induction, growth rates and the rest.
+  The relation-property subfiles moved on to dsc, the only site that showed them.
   The chapters include them (Morrison-Lab/mcs#246).
   The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
   keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
@@ -66,7 +74,9 @@ Authoritative style guides:
   To change a page's diagram, change that YAML in csci201
 - `tools/build_dependency_graph.py`, `dependency-graph.js`, `dependency-tree.qmd` --- the prerequisite graph of the definitions and results in the chapters.
   A `pre-render` step writes `dependency-graph.json` (git-ignored), and only `dependency-tree.qmd` loads the script.
-  The builder and script are copies of the lds ones (lds `tools/` and `chapters/`), shared with mds, pds and sds: change them there and copy them back (Morrison-Lab/lds#2412, a private repository the link checker cannot reach)
+  The builder and script are vendored copies of gha's [`build-dependency-graph`](https://github.com/Morrison-Lab/gha/tree/main/build-dependency-graph) action, which lds, mds, pds and sds vendor too:
+  change them in gha and copy them back, since a local `pre-render` step needs a copy here
+  (ending the copies is [gha#1797](https://github.com/Morrison-Lab/gha/issues/1797))
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt` --- the knitr engine that runs `{racket}` chunks ([mcs#131](https://github.com/Morrison-Lab/mcs/issues/131)).
   knitr and Quarto have no Racket engine, so a chapter with racket chunks includes `_subfiles/_racket-setup.qmd` once, after the macros include, to register it.
   Each chunk runs in a fresh `racket` process that first replays the page's earlier racket chunks silently,

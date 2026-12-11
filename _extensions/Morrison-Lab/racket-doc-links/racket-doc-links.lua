@@ -1,0 +1,276 @@
+--[[
+racket-doc-links filter: link the names in Racket and Python code to their
+documentation.
+
+- Inline code: `map`, `(map f L)`, `len(xs)` or `math.sqrt` becomes a link
+  to the name's definition, in every output format, since a pandoc Link may
+  hold Code. Inline code with the class racket or python is read as that
+  language. Inline code in a tabset tab titled Racket or Python is read as
+  that language, and inline code in an "R" tab is left alone. Other inline
+  code with no class is read as each of the page's languages in turn,
+  starting with the language of the page's first code block (Racket first
+  on a page with neither), and links in the first that knows the name.
+  Inline code with any other class is left alone.
+- Code blocks: in HTML, each name in a racket or python code block links to
+  its definition. Highlighted code cannot hold pandoc links, so this filter
+  writes the page's links to a JSON script tag and racket-doc-links.js
+  applies them in the browser, as rainbow-parens does for brackets.
+
+What each language counts as a use, a binding or an import is in its
+module: racket.lua and python.lua. A name the page binds itself is not
+linked anywhere on the page.
+
+Settings, in document or project metadata (all optional):
+
+  racket-doc-links:
+    inline: true   # link inline code (default true)
+    blocks: true   # link code blocks in HTML (default true)
+
+`racket-doc-links: false` turns the extension off for a page.
+]]
+
+local function fail(message)
+  io.stderr:write("racket-doc-links: " .. message .. "\n")
+  os.exit(1)
+end
+
+local HERE = pandoc.path.directory(PANDOC_SCRIPT_FILE)
+
+local function read_file(name)
+  local path = pandoc.path.join({ HERE, name })
+  local file = io.open(path, "r")
+  if not file then
+    fail("cannot read " .. path)
+  end
+  local text = file:read("a")
+  file:close()
+  return text
+end
+
+local function decode(name)
+  return pandoc.json.decode(read_file(name), false)
+end
+
+-- The languages, in the order unclassed inline code tries them on a page
+-- with no code blocks.
+local LANGUAGES = {
+  dofile(pandoc.path.join({ HERE, "racket.lua" })),
+  dofile(pandoc.path.join({ HERE, "python.lua" })),
+}
+local BY_NAME = {}
+for _, lang in ipairs(LANGUAGES) do
+  lang.load(decode)
+  BY_NAME[lang.name] = lang
+end
+
+local function extension_version()
+  local version = ("\n" .. read_file("_extension.yml"))
+    :match("\nversion:%s*[\"']?([%w.+-]+)")
+  if not version then
+    fail("no version in _extension.yml")
+  end
+  return version
+end
+
+local function has_class(el, name)
+  for _, c in ipairs(el.classes) do
+    if c == name then
+      return true
+    end
+  end
+  return false
+end
+
+-- The language a code element's classes name, or nil.
+local function language_of(el)
+  for _, c in ipairs(el.classes) do
+    if BY_NAME[c] then
+      return BY_NAME[c]
+    end
+  end
+  return nil
+end
+
+local function settings(meta)
+  local raw = meta["racket-doc-links"]
+  if raw == false then
+    return nil
+  end
+  local s = { inline = true, blocks = true }
+  if raw == nil or raw == true then
+    return s
+  end
+  if pandoc.utils.type(raw) ~= "table" then
+    fail("expected true, false or a table of settings")
+  end
+  for key, value in pairs(raw) do
+    if s[key] == nil then
+      fail("unknown setting `" .. tostring(key) .. "`; expected inline or blocks")
+    end
+    if value ~= true and value ~= false then
+      fail("`" .. key .. "` must be true or false")
+    end
+    s[key] = value
+  end
+  return s
+end
+
+-- State shared by the passes below.
+local S = nil       -- settings; nil when the extension is off
+local PAGE = {}     -- each language's page state
+local ORDER = {}    -- the languages in the order unclassed inline code tries them
+for _, lang in ipairs(LANGUAGES) do
+  PAGE[lang.name] = lang.page()
+end
+
+local function try_order()
+  local order, seen = {}, {}
+  for _, lang in ipairs(ORDER) do
+    order[#order + 1], seen[lang.name] = lang, true
+  end
+  for _, lang in ipairs(LANGUAGES) do
+    if not seen[lang.name] then
+      order[#order + 1] = lang
+    end
+  end
+  return order
+end
+
+local LINK_CLASS = "racket-doc-link" -- every link this filter makes
+
+local function link(code, lang)
+  local name, url = lang.inline_link(PAGE[lang.name], code.text)
+  if not url then
+    return nil
+  end
+  return pandoc.Link({ code }, url,
+    name .. " in the " .. lang.label .. " documentation",
+    { class = LINK_CLASS .. " " .. lang.name .. "-doc-link" })
+end
+
+-- Link inline code read as one language, or as each in `order`.
+local function link_code(code, order)
+  for _, lang in ipairs(order) do
+    local l = link(code, lang)
+    if l then
+      return l
+    end
+  end
+  return nil
+end
+
+-- Take this filter's links back off, or relink their code as `lang`.
+local function relink(blocks, lang)
+  return blocks:walk({
+    Link = function(el)
+      if has_class(el, LINK_CLASS) then
+        local code = el.content[1]
+        if lang and #el.content == 1 and code.t == "Code" then
+          return link(code, lang) or code
+        end
+        return el.content
+      end
+    end,
+  })
+end
+
+-- Pass 1: read the settings and the page's code.
+local collect = {
+  Meta = function(meta)
+    S = settings(meta)
+  end,
+  CodeBlock = function(el)
+    local lang = language_of(el)
+    if lang then
+      lang.read_block(PAGE[lang.name], el.text)
+      local seen = false
+      for _, l in ipairs(ORDER) do
+        seen = seen or l == lang
+      end
+      if not seen then
+        ORDER[#ORDER + 1] = lang
+      end
+    end
+  end,
+}
+
+-- Pass 2: link inline code. The walk is bottom-up, so a tabset is seen after
+-- its contents: its R tab gets its links taken back off, and a Racket or
+-- Python tab gets its unclassed code relinked as that language.
+local inline = {
+  Code = function(el)
+    if S == nil or not S.inline then
+      return nil
+    end
+    if #el.classes == 0 then
+      return link_code(el, try_order())
+    end
+    local lang = language_of(el)
+    return lang and link(el, lang)
+  end,
+  -- Code already inside a link keeps that link only.
+  Link = function(el)
+    if not has_class(el, LINK_CLASS) then
+      el.content = pandoc.Inlines(el.content):walk({
+        Link = function(inner)
+          if has_class(inner, LINK_CLASS) then
+            return inner.content
+          end
+        end,
+      })
+      return el
+    end
+  end,
+  Tabset = function(tabset)
+    if S == nil or not S.inline then
+      return nil
+    end
+    for _, tab in ipairs(tabset.tabs) do
+      local title = pandoc.utils.stringify(tab.title):lower()
+      if title == "r" then
+        tab.content = relink(tab.content, nil)
+      elseif BY_NAME[title] then
+        tab.content = relink(tab.content, BY_NAME[title])
+      end
+    end
+    return tabset
+  end,
+}
+
+-- Pass 3: hand the code-block links of this page to the browser script.
+local blocks = {
+  Pandoc = function(doc)
+    if S == nil or not S.blocks or not quarto.doc.is_format("html") then
+      return nil
+    end
+    local map = {}
+    local any = false
+    for _, lang in ipairs(LANGUAGES) do
+      local links = lang.block_links(PAGE[lang.name])
+      if next(links) then
+        map[lang.name] = links
+        any = true
+      end
+    end
+    if not any then
+      return nil
+    end
+    -- "</" cannot end the script tag early.
+    local json = pandoc.json.encode(map):gsub("</", "<\\/")
+    quarto.doc.include_text("in-header",
+      '<script type="application/json" id="racket-doc-links-map">'
+      .. json .. "</script>")
+    quarto.doc.add_html_dependency({
+      name = "racket-doc-links",
+      version = extension_version(),
+      scripts = {
+        { path = "racket-doc-links-racket.js", afterBody = true },
+        { path = "racket-doc-links-python.js", afterBody = true },
+        { path = "racket-doc-links.js", afterBody = true },
+      },
+      stylesheets = { "racket-doc-links.css" },
+    })
+  end,
+}
+
+return { collect, inline, blocks }
