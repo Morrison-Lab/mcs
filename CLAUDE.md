@@ -162,7 +162,8 @@ Key points:
   `check-links` needs lychee, and `check-merge-drops` needs a PR base, so leave both to CI.
   - **Do:** run the diff-scoped scripts against `origin/main` before the first push, and label every new display equation, which `check-equation-labels` requires.
   - **Don't:** run a script without its `*_BASE_REF` variable: depending on the check, it then skips (`check-multipart-exercises`) or reports findings the PR never touched.
-    A few checks, such as `check-quarto-links`, take no base ref and always scan the whole tree; compare their output with `main`'s.
+    A few checks, such as `check-quarto-links`, take no base ref and always scan the whole tree.
+    Compare their output with `main`'s.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`);
   don't bump those by hand unless a PR needs it.
 
