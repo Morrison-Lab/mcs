@@ -6,6 +6,8 @@ For the function $f(x) = mx + b$,
 the symbol $x$ is the argument,
 and $m$ and $b$ are constants of $f$:
 $f(1) = m + b$ and $f(2) = 2m + b$ use the same $m$ and $b$.
+The argument $x$ is not a constant of $f$,
+because it takes the value $1$ in $f(1)$ and $2$ in $f(2)$.
 
 Whether a symbol is a constant depends on which symbols the function takes as arguments.
 Suppose we fit a line to the data points
@@ -16,6 +18,10 @@ $$\lossf{m, b} = \sumin (\outvar_i - (m \predvar_i + b))^2$$ {#eq-squared-error-
 
 whose arguments are $m$ and $b$.
 There $m$ and $b$ are not constants of $\loss$,
-and the data $\predvar_1, \ldots, \predvar_n$ and $\outvar_1, \ldots, \outvar_n$ are.
+and the data $\predvar_1, \ldots, \predvar_n$ and $\outvar_1, \ldots, \outvar_n$ are,
+as is their count $n$.
+The index $i$ is neither:
+the sum binds it,
+so it has no value outside the sum.
 
 :::
