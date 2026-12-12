@@ -1,0 +1,25 @@
+::: {#exm-binomial-formula}
+#### Committees and poker hands
+<!-- no-figure: arithmetic on two binomial coefficients; nothing to plot -->
+
+A club of 10 members picks a committee of 3,
+with no roles inside the committee.
+A committee is a [subset](#def-subset) of the members with 3 elements,
+so by the [formula for binomial coefficients](#thm-binomial-formula) there are
+
+$$
+\binomial{10}{3}
+= \frac{\factorial{10}}{\factorial{3} \, \factorial{7}}
+= \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1}
+= 120
+$$ {#eq-committees}
+
+committees.
+If the committee instead has a chair, a secretary and a treasurer,
+the order matters,
+and there are $10 \cdot 9 \cdot 8 = 720$ ways to fill the roles,
+$\factorial{3} = 6$ times as many.
+In the same way, a poker hand is a 5-element subset of a 52-card deck,
+and there are $\binomial{52}{5} = 2\,598\,960$ hands.
+
+:::

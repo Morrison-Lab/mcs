@@ -1,0 +1,34 @@
+::: {#thm-inclusion-exclusion}
+#### Inclusion-exclusion: the size of a union of two finite sets is the sum of their sizes minus the size of their intersection
+
+If $A$ and $B$ are [finite sets](#def-finite-set),
+then the [cardinality](#def-cardinality) of their [union](#def-union) is
+
+$$
+\card{A \cup B} = \card{A} + \card{B} - \card{A \cap B}.
+$$ {#eq-inclusion-exclusion}
+
+:::
+
+::: proof
+
+The [sets](#def-set) $A$ and $\setdiff{B}{A}$ are [disjoint](#def-disjoint-sets),
+and their [union](#def-union) is $A \cup B$.
+The sets $\setdiff{B}{A}$ and $A \cap B$ are also disjoint,
+and their union is $B$.
+Applying the [addition principle](#thm-addition-principle) to each pair gives
+
+$$
+\card{A \cup B} = \card{A} + \card{\setdiff{B}{A}}
+$$ {#eq-inclusion-exclusion-union}
+
+and
+
+$$
+\card{B} = \card{\setdiff{B}{A}} + \card{A \cap B}.
+$$ {#eq-inclusion-exclusion-b}
+
+Solving @eq-inclusion-exclusion-b for $\card{\setdiff{B}{A}}$
+and substituting into @eq-inclusion-exclusion-union gives the claim.
+
+:::

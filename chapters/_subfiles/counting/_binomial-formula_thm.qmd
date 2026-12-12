@@ -1,0 +1,39 @@
+::: {#thm-binomial-formula}
+#### The binomial coefficient $\binomial{n}{k}$ equals $\frac{\factorial{n}}{\factorial{k} \, \factorial{(n - k)}}$
+
+Let $n$ be a [nonnegative integer](#def-nonnegative-integers),
+and let $k$ be a nonnegative integer that is at most $n$.
+Then the [binomial coefficient](#def-binomial-coefficient) $\binomial{n}{k}$ is
+
+$$
+\binomial{n}{k} = \frac{\factorial{n}}{\factorial{k} \, \factorial{(n - k)}}.
+$$ {#eq-binomial-formula}
+
+:::
+
+::: proof
+
+Let $A$ be a [finite set](#def-finite-set) with $n$ elements.
+Count the $k$-[permutations](#def-permutation) of $A$ in two ways.
+
+First, by the [count of permutations](#thm-permutations-count),
+there are $\frac{\factorial{n}}{\factorial{(n - k)}}$ of them.
+
+Second, the entries of a $k$-permutation form a [subset](#def-subset) of $A$ with $k$ elements.
+Sort the $k$-permutations by that subset.
+For each of the $\binomial{n}{k}$ subsets $S$ with $k$ elements,
+the $k$-permutations whose entries form $S$ are the [permutations](#def-permutation) of $S$,
+and by the count of permutations there are $\factorial{k}$ of them.
+Different subsets give [disjoint sets](#def-disjoint-sets) of $k$-permutations,
+so by the [addition principle](#rem-addition-principle-many)
+there are $\binomial{n}{k} \cdot \factorial{k}$ $k$-permutations in all.
+
+The two counts are equal:
+
+$$
+\binomial{n}{k} \cdot \factorial{k} = \frac{\factorial{n}}{\factorial{(n - k)}}.
+$$ {#eq-binomial-formula-two-counts}
+
+Dividing both sides by $\factorial{k}$ gives the formula.
+
+:::

@@ -1,0 +1,28 @@
+::: {#thm-addition-principle}
+#### Addition principle: the size of a union of two disjoint finite sets is the sum of their sizes
+
+If $A$ and $B$ are [disjoint](#def-disjoint-sets) [finite sets](#def-finite-set),
+then the [cardinality](#def-cardinality) of their [union](#def-union) is the sum of their cardinalities:
+
+$$
+\card{A \cup B} = \card{A} + \card{B}.
+$$ {#eq-addition-principle}
+
+:::
+
+::: proof
+
+Let $m = \card{A}$ and $n = \card{B}$.
+List the elements of $A$ as $a_1, \ldots, a_m$,
+each exactly once,
+and the elements of $B$ as $b_1, \ldots, b_n$.
+The combined list $a_1, \ldots, a_m, b_1, \ldots, b_n$ has $m + n$ entries,
+and every element of $A \cup B$ appears in it.
+No element appears twice:
+each list has no repeats,
+and no element of $A$ is also an element of $B$,
+because $A \cap B = \emptyset$.
+So the combined list names each element of $A \cup B$ exactly once,
+and $\card{A \cup B} = m + n$.
+
+:::
