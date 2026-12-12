@@ -1,0 +1,68 @@
+::: {#thm-even-or-odd}
+#### Every integer is even or odd, and none is both
+
+Every [integer](#def-integers) is [even](#def-even-odd) or [odd](#def-odd),
+and no integer is both.
+Let $E(n)$ denote "$n$ is even",
+and let $O(n)$ denote "$n$ is odd".
+Then
+
+$$
+\forall n \in \bbZ,\ \paren{E(n) \lor O(n)} \land \neg \paren{E(n) \land O(n)}.
+$$ {#eq-even-or-odd}
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+{{< slidebreak >}}
+
+::: proof
+
+*Every [nonnegative integer](#def-nonnegative-integers) is even or [odd](#def-odd).*
+We use [induction](#def-proof-by-induction) on $n$,
+starting at $n_0 = 0$.
+Let $P(n)$ be the claim that $n$ is even or odd.
+
+*Base case.*
+$0 = 2 \cdot 0$,
+so $0$ is even.
+
+*Inductive step.*
+Let $k \ge 0$ be an integer,
+and suppose $P(k)$.
+If $k$ is even,
+then $k = 2 m$ for some integer $m$,
+so $k + 1 = 2 m + 1$ is odd.
+If $k$ is odd,
+then $k = 2 m + 1$ for some integer $m$,
+so $k + 1 = 2 (m + 1)$ is even,
+since $m + 1$ is an integer.
+Either way,
+$P(k + 1)$ holds.
+
+*Every negative integer is even or odd.*
+Let $n < 0$ be an integer.
+Then $-n > 0$,
+so by the first part,
+$-n$ is even or odd.
+If $-n = 2 m$ for some integer $m$,
+then $n = 2 (-m)$ is even.
+If $-n = 2 m + 1$ for some integer $m$,
+then $n = -2 m - 1 = 2 (-m - 1) + 1$ is odd,
+since $-m - 1$ is an integer.
+
+*No integer is both.*
+Suppose, for contradiction,
+that $n = 2 a$ and $n = 2 b + 1$ for some integers $a$ and $b$.
+Then $2 a = 2 b + 1$,
+so $2 (a - b) = 1$.
+Since $2 (a - b) > 0$,
+the integer $a - b$ is positive,
+so $a - b \ge 1$
+and $2 (a - b) \ge 2$,
+which contradicts $2 (a - b) = 1$.
+
+:::
+
+:::
