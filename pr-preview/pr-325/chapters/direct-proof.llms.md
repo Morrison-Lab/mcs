@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-11 16:25:38 (PST)
+Last modified: 2026-12-11 17:56:09 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -728,7 +728,7 @@ flowchart TB
 >
 > Luvreet Sangha writes a direct proof in [1.7.2 Direct Proof](https://www.youtube.com/watch?v=8rYJAhzssyI) (11 min) ([2024](#ref-sangha2024discrete)).
 >
-> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) ([Leighton and Dijk 2010](#ref-leighton2010mcs)).
+> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
 
 > **NOTE:**
 >

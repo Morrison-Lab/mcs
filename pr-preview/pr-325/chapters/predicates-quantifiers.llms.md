@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-11 16:25:38 (PST)
+Last modified: 2026-12-11 17:56:09 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -296,7 +296,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> Trefor Bazett reads statements of the form for all x, P(x) implies Q(x) in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) ([n.d.](#ref-bazettdiscrete)).
+> Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) ([n.d.](#ref-bazettdiscrete)).
 
 # 5 Nested quantifiers
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 16:25:38 (PST)
+Last modified: 2026-12-11 17:56:09 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `functions.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 

@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-11 16:25:38 (PST)
+Last modified: 2026-12-11 17:56:09 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -115,7 +115,7 @@ flowchart TB
 >
 > Trefor Bazett proves a first theorem by contrapositive in [Proof by Contrapositive](https://www.youtube.com/watch?v=0YqZIHFmVzg) (4 min) ([n.d.](#ref-bazettdiscrete)).
 >
-> Luvreet Sangha proves that if ab is even, then a or b is even in [1.7.3 Proof by Contraposition](https://www.youtube.com/watch?v=QUOG29Z4vPY) (14 min) ([2024](#ref-sangha2024discrete)).
+> Luvreet Sangha proves that if the product of two integers is even, then one of them is even in [1.7.3 Proof by Contraposition](https://www.youtube.com/watch?v=QUOG29Z4vPY) (14 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
