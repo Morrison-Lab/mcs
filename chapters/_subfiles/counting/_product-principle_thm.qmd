@@ -1,0 +1,42 @@
+::: {#thm-product-principle}
+#### Product principle: the size of a Cartesian product of two finite sets is the product of their sizes
+
+If $A$ and $B$ are [finite sets](#def-finite-set),
+then the [cardinality](#def-cardinality) of their [Cartesian product](#def-cartesian-product) is the product of their cardinalities:
+
+$$
+\card{A \times B} = \card{A} \cdot \card{B}.
+$$ {#eq-product-principle}
+
+:::
+
+::: proof
+
+Let $n = \card{B}$.
+We prove the claim by [induction](#def-proof-by-induction) on $m = \card{A}$.
+
+[Base case](#def-proof-by-induction), $m = 0$:
+then $A$ is the [empty set](#def-empty-set),
+so $A \times B$ has no [ordered pairs](#def-ordered-pair),
+and $\card{A \times B} = 0 = 0 \cdot n$.
+
+Inductive step:
+suppose the claim holds for every [set](#def-set) with $m$ elements,
+and let $\card{A} = m + 1$.
+Choose an element $a$ of $A$,
+and let $A'$ be $A$ with $a$ removed,
+a set with $m$ elements.
+Each pair in $A \times B$ has first entry $a$ or first entry in $A'$, and not both,
+so $A \times B$ is the [union](#def-union) of the [disjoint sets](#def-disjoint-sets) $\set{a} \times B$ and $A' \times B$.
+The pairs $(a, b)$ in $\set{a} \times B$ match the elements $b$ of $B$ one for one,
+so $\card{\set{a} \times B} = n$.
+By the [addition principle](#thm-addition-principle) and the [induction hypothesis](#def-proof-by-induction),
+
+$$
+\card{A \times B}
+= \card{A' \times B} + \card{\set{a} \times B}
+= m n + n
+= (m + 1) n.
+$$ {#eq-product-principle-step}
+
+:::

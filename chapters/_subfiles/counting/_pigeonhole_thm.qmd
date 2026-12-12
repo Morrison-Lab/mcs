@@ -1,0 +1,43 @@
+::: {#thm-pigeonhole}
+#### Pigeonhole principle: two different elements of a larger finite set have the same image under a function to a smaller set
+
+Let $A$ and $B$ be [finite sets](#def-finite-set),
+where $A$ has more elements than $B$ ($\card{A} > \card{B}$),
+and let $f : A \to B$ be a [function](#def-function).
+Then some two different elements of $A$ have the same [image](#def-image):
+
+$$
+\exists a, a' \in A : (a \neq a') \land (f(a) = f(a')).
+$$ {#eq-pigeonhole}
+
+:::
+
+::: proof
+
+We prove the claim by [induction](#def-proof-by-induction) on $n = \card{B}$.
+
+[Base case](#def-proof-by-induction), $n = 0$:
+then $B$ is empty and $A$ is not,
+so no [function](#def-function) from $A$ to $B$ exists,
+and the claim holds [vacuously](#def-vacuous-truth).
+
+Inductive step:
+suppose the claim holds whenever the [codomain](#def-codomain) has $n$ elements,
+and let $\card{B} = n + 1$ and $\card{A} > n + 1$.
+Choose an element $b$ of $B$.
+
+- **Case 1: two different elements of $A$ have [image](#def-image) $b$.**
+  Then we are done.
+- **Case 2: at most one element of $A$ has image $b$.**
+  Let $A'$ be $A$ with that element removed, if there is one.
+  Then $\card{A'} \ge \card{A} - 1$,
+  and hence $\card{A'} > n$.
+  Let $B'$ be $B$ with $b$ removed,
+  so $\card{B'} = n$.
+  Every element of $A'$ has an image in $B'$,
+  so $f$ restricted to $A'$ is a function from $A'$ to $B'$.
+  By the [induction hypothesis](#def-proof-by-induction),
+  two different elements of $A'$ have the same image,
+  and they are also elements of $A$.
+
+:::

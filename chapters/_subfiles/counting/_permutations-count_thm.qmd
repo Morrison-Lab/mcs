@@ -1,0 +1,44 @@
+::: {#thm-permutations-count}
+#### A set of $n$ elements has $\frac{\factorial{n}}{\factorial{(n - k)}}$ $k$-permutations
+
+Let $A$ be a [finite set](#def-finite-set) with $n$ elements,
+and let $k$ be a [nonnegative integer](#def-nonnegative-integers) that is at most $n$.
+The number of $k$-[permutations](#def-permutation) of $A$ is
+
+$$
+n (n - 1) \cdots (n - k + 1) = \frac{\factorial{n}}{\factorial{(n - k)}}.
+$$ {#eq-permutations-count}
+
+In particular, $A$ has $\factorial{n}$ [permutations](#def-permutation).
+
+:::
+
+::: proof
+
+Let $P(k)$ denote the number of $k$-permutations of $A$.
+We prove that $P(k) = \frac{\factorial{n}}{\factorial{(n - k)}}$ by [induction](#def-proof-by-induction) on $k$.
+
+[Base case](#def-proof-by-induction), $k = 0$:
+the only $0$-tuple is the empty [tuple](#def-tuple), which repeats nothing,
+so $P(0) = 1 = \frac{\factorial{n}}{\factorial{n}}$.
+
+Inductive step:
+suppose $P(k) = \frac{\factorial{n}}{\factorial{(n - k)}}$ for some $k$ less than $n$.
+Every $(k + 1)$-permutation is a $k$-permutation with one more entry at the end,
+and that entry is one of the $n - k$ elements of $A$ not already used.
+So for each of the $P(k)$ $k$-permutations there are $n - k$ ways to extend it,
+and different choices give different $(k + 1)$-permutations.
+The extensions of different $k$-permutations are [disjoint sets](#def-disjoint-sets),
+so by the [addition principle](#rem-addition-principle-many),
+
+$$
+P(k + 1)
+= (n - k) \, P(k)
+= (n - k) \frac{\factorial{n}}{\factorial{(n - k)}}
+= \frac{\factorial{n}}{\factorial{(n - k - 1)}}.
+$$ {#eq-permutations-count-step}
+
+The last step uses $\factorial{(n - k)} = (n - k) \cdot \factorial{(n - k - 1)}$,
+from the [definition of the factorial](#def-factorial).
+
+:::

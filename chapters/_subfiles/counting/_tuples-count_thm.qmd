@@ -1,0 +1,31 @@
+::: {#thm-tuples-count}
+#### There are $n^k$ $k$-tuples of elements of a set of $n$ elements
+
+Let $A$ be a [finite set](#def-finite-set) with $n$ elements,
+and let $k$ be a [natural number](#def-natural-numbers).
+The number of $k$-[tuples](#def-tuple) whose entries are all in $A$,
+with repeats allowed,
+is $n^k$:
+
+$$
+\card{A \times \cdots \times A} = n^k,
+$$ {#eq-tuples-count}
+
+where the [Cartesian product](#def-cartesian-product-many) has $k$ copies of $A$.
+
+:::
+
+::: proof
+
+The $k$-tuples with entries in $A$ make up the [Cartesian product](#def-cartesian-product-many) $A \times \cdots \times A$ of $k$ copies of $A$.
+We prove that it has $n^k$ elements by [induction](#def-proof-by-induction) on $k$.
+For $k = 0$, the only $0$-tuple is the empty tuple $()$,
+so there is $1 = n^0$ of them.
+Suppose that there are $n^k$ such $k$-tuples.
+A $(k + 1)$-tuple $(a_1, \ldots, a_k, a_{k+1})$ matches the [ordered pair](#def-ordered-pair) $((a_1, \ldots, a_k), a_{k+1})$,
+whose first entry is a $k$-tuple and whose second entry is in $A$.
+By the [product principle](#thm-product-principle),
+there are $n^k \cdot n = n^{k + 1}$ such pairs,
+so there are $n^{k + 1}$ such $(k + 1)$-tuples.
+
+:::
