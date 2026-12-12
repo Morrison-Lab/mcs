@@ -6,7 +6,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-11 22:33:35 (PST)
+Last modified: 2026-12-11 23:57:54 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -199,9 +199,9 @@ flowchart TB
 >
 > **Example 4 (Two kinds of odd number)** Claim: ${\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}$.
 >
-> ($\subseteq$) Let $x$ be in the left-hand side. If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$. If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$. Both $2k$ and $2k + 1$ are integers ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so either way $x$ is in the right-hand side.
+> ($\subseteq$) Let $x$ be in the left-hand side. If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$. If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$. Both $2k$ and $2k + 1$ are integers ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so either way $x$ is in the right-hand side.
 >
-> ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)).
+> ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)).
 >
 > - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
 > - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.

@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-11 22:33:35 (PST)
+Last modified: 2026-12-11 23:57:54 (PST)
 
 > **NOTE:**
 >
@@ -130,7 +130,7 @@ Last modified: 2026-12-11 22:33:35 (PST)
 > - $P_2 \Rightarrow P_3$: if $n + 1 = 2m$, then $n - 1 = 2m - 2 = 2(m - 1)$.
 > - $P_3 \Rightarrow P_1$: if $n - 1 = 2j$, then $n = 2j + 1$.
 >
-> In each step the new multiplier, $k + 1$, $m - 1$ or $j$, is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)). Proving all six conditionals between pairs would have taken twice as many steps.
+> In each step the new multiplier, $k + 1$, $m - 1$ or $j$, is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)). Proving all six conditionals between pairs would have taken twice as many steps.
 
 > **NOTE:**
 >
@@ -272,7 +272,7 @@ Last modified: 2026-12-11 22:33:35 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. The proposition is false. Applying [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential) to each of its two quantifiers in turn, its negation is “for all integers $m$ and $n$, $6m + 4n \ne 3$”, and we prove that. Let $m$ and $n$ be integers. Then $6m + 4n = 2(3m + 2n)$, and $3m + 2n$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). But $3 = 2 \cdot 1 + 1$ is odd ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), and no integer is both even and odd ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n \ne 3$.
+> *Solution 6*. The proposition is false. Applying [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential) to each of its two quantifiers in turn, its negation is “for all integers $m$ and $n$, $6m + 4n \ne 3$”, and we prove that. Let $m$ and $n$ be integers. Then $6m + 4n = 2(3m + 2n)$, and $3m + 2n$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). But $3 = 2 \cdot 1 + 1$ is odd ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), and no integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n \ne 3$.
 
 # Definitions on this page
 

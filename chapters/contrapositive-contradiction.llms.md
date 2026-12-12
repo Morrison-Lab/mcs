@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-11 22:33:35 (PST)
+Last modified: 2026-12-11 23:57:54 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -67,7 +67,7 @@ flowchart TB
 >
 > *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
 >
-> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $x + y$ is not odd.
+> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $x + y$ is not odd.
 >
 > That proves “if $x = y$, then $x + y$ is not odd”. Why proving this proposition proves the one we were asked about is the subject of this section.
 
@@ -133,7 +133,7 @@ flowchart TB
 > && \text{(regroup the product)}
 > \end{aligned}$$
 >
-> and $c y$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $5 \mid xy$.
+> and $c y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $5 \mid xy$.
 >
 > **Case 2:** $5 \mid y$. Then $y = 5d$ for some integer $d$, so $xy = x (5d) = 5 (x d)$, and $x d$ is an integer, so $5 \mid xy$.
 >
@@ -187,7 +187,7 @@ flowchart TB
 > && \text{(write } 9 = 3 \cdot 3 \text{)}
 > \end{aligned}$$
 >
-> and $3 c^2$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $3 \mid n^2$. By [Theorem 1](#thm-contrapositive), this proves the original proposition.
+> and $3 c^2$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $3 \mid n^2$. By [Theorem 1](#thm-contrapositive), this proves the original proposition.
 
 # 2 Proof by contradiction
 
@@ -209,7 +209,7 @@ flowchart TB
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}$$
 >
-> and $2m + 3n$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), so $3 \mid 1$ ([Definition: Divides](../chapters/direct-proof.llms.md#def-divides)).
+> and $2m + 3n$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $3 \mid 1$ ([Definition: Divides](../chapters/direct-proof.llms.md#def-divides)).
 >
 > But $3 \nmid 1$: since $3 \cdot 0 = 0 < 1 < 3 = 3 \cdot 1$, no integer $c$ has $3c = 1$. So $3 \mid 1$ and $3 \nmid 1$, which is impossible. The assumption must be false, so there are no integers $m$ and $n$ with $6m + 9n = 1$.
 
@@ -345,7 +345,7 @@ flowchart TB
 > && \text{(difference of squares)}
 > \end{aligned}$$
 >
-> Since $x \ge 1$ and $y \ge 1$, $x + y \ge 2$. Dividing both sides by $x + y$ gives $x - y = \frac{1}{x + y}$, and $0 < \frac{1}{x + y} \le \frac{1}{2}$, so $x - y$ is strictly between $0$ and $1$ and is not an integer. But $x - y$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)). That is a contradiction, so there are no such $x$ and $y$.
+> Since $x \ge 1$ and $y \ge 1$, $x + y \ge 2$. Dividing both sides by $x + y$ gives $x - y = \frac{1}{x + y}$, and $0 < \frac{1}{x + y} \le \frac{1}{2}$, so $x - y$ is strictly between $0$ and $1$ and is not an integer. But $x - y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)). That is a contradiction, so there are no such $x$ and $y$.
 
 # 3 Irrational numbers
 
@@ -491,7 +491,7 @@ flowchart TB
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}$$
 >
-> Since $s - t$ is an integer ([Remark: Facts about integers used without proof](../chapters/direct-proof.llms.md#rem-integer-closure)), $p \mid 1$. But $p \ge 2$, and $p \cdot 0 = 0 < 1 < p = p \cdot 1$, so no integer $c$ has $p c = 1$, and $p \nmid 1$. That is a contradiction, so there are infinitely many primes.
+> Since $s - t$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), $p \mid 1$. But $p \ge 2$, and $p \cdot 0 = 0 < 1 < p = p \cdot 1$, so no integer $c$ has $p c = 1$, and $p \nmid 1$. That is a contradiction, so there are infinitely many primes.
 
 > **NOTE:**
 >

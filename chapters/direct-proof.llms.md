@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-11 22:33:35 (PST)
+Last modified: 2026-12-11 23:57:54 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -362,10 +362,10 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (Facts about integers used without proof). These notes use two facts about the integers ([Definition 6](#def-integers)) without proving them:
+> *Remark 5* (Facts about integers used in proofs). These notes use two facts about the [integers](#def-integers) in their [proofs](#def-proof):
 >
-> - the sum, difference and product of two integers are integers;
-> - every integer is even or odd ([Definition 10](#def-even-odd), [Definition 11](#def-odd)), and none is both.
+> - the sum, difference and product of two integers are integers, which the notes use without proof;
+> - every integer is [even](#def-even-odd) or [odd](#def-odd), and none is both, which [Theorem: Every integer is even or odd, and none is both](../chapters/induction.llms.md#thm-even-or-odd), later in these notes, proves by [induction](../chapters/induction.llms.md#def-proof-by-induction).
 
 > **NOTE:**
 >
@@ -516,7 +516,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 17 (Facts about integers as axioms)** These notes treat the facts about integers in [Remark 5](#rem-integer-closure) as axioms ([Definition 16](#def-axiom)). For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove these facts from more basic axioms.
+> **Example 17 (A fact about integers as an axiom)** These notes treat the first fact in [Remark 5](#rem-integer-closure), that sums, differences and products of [integers](#def-integers) are integers, as an [axiom](#def-axiom). For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove this fact from more basic axioms.
 
 > **NOTE:**
 >
