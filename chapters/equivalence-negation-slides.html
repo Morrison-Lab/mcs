@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 15:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 18:16:04 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -412,6 +412,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </section><section class="slide level2"><div id="def-logically-equivalent" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Logically equivalent)</strong></span> Two <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, each built from some or all of the propositions <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>, are <strong><a href="https://en.wikipedia.org/wiki/Logically_equivalent">logically equivalent</a></strong> <span class="citation" data-cites="wikipedia_logical_equivalence">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>, written <span class="math inline">\(A \equiv B\)</span>, when they have the same truth value <!-- check-term-links: allow --> in every row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> on <span class="math inline">\(P_1, \ldots, P_n\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett checks two statements for equivalence with a truth table in <a href="https://www.youtube.com/watch?v=U2zPxuj8mnI">Logical Equivalence of Two Statements</a> (4 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
+<p>Luvreet Sangha defines logical equivalence in <a href="https://www.youtube.com/watch?v=8K4WELf9ZeI">1.3.1 Logical Equivalence</a> (8 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logically-equivalent" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (<span class="math inline">\(P \Rightarrow Q\)</span> is logically equivalent to <span class="math inline">\(\neg P \lor Q\)</span>)</strong></span> Adding a column for <span class="math inline">\(\neg P \lor Q\)</span> to the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> of <a href="../chapters/propositional-logic.html#exm-truth-table">Example: A truth table for <span class="math inline">\(P \Rightarrow Q\)</span></a> gives:</p>
@@ -559,6 +563,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </section><section class="slide level2"><div id="def-contradiction" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Contradiction)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/contradiction">contradiction</a></strong> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> that is false in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett gives examples of tautologies and contradictions in <a href="https://www.youtube.com/watch?v=Ji2vr-9duPI">Tautologies and Contradictions</a> (4 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-contradiction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (<span class="math inline">\(P \land \neg P\)</span> is a contradiction)</strong></span> &nbsp;</p>
@@ -870,6 +877,11 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </table>
 <p>The third and fourth columns agree in every row.</p>
 </div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett proves De Morgan’s laws three ways in <a href="https://www.youtube.com/watch?v=93CxSLi89Ok">3 Ways to Show a Logical Equivalence</a> (5 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
+<p>Luvreet Sangha states De Morgan’s laws in <a href="https://www.youtube.com/watch?v=PEueLlvrdFA">1.3.3 De Morgan’s Laws</a> (6 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
+<p>Luvreet Sangha proves an equivalence from known equivalences in <a href="https://www.youtube.com/watch?v=npW06k2xNSw">1.3.4 Showing Equivalence Using a Chain of Common Equivalences</a> (13 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="exm-de-morgan-conjunction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Not both coordinates positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> or <span class="math inline">\(y \le 0\)</span>”. The plot that follows shades the points <span class="math inline">\((x, y)\)</span> where both sentences are true: every point except those with both coordinates positive.</p>
 <div class="cell">
@@ -963,6 +975,9 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 \neg (P \Rightarrow Q) \equiv P \land \neg Q.
 \]</span></span></p>
 </div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett negates an if-then statement in <a href="https://www.youtube.com/watch?v=j7qVcc6X8g4">Negating a Conditional Statement</a> (3 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="exm-negate-conditional" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (When a search claim fails)</strong></span> The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” (<a href="#/thm-negate-conditional" class="quarto-xref">Theorem&nbsp;7</a>).</p>
 </div>
@@ -1003,6 +1018,11 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of the <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>, <span class="math inline">\(\forall x \in S, P(x)\)</span> is false exactly when <span class="math inline">\(P(x)\)</span> is false for at least one <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>. By the definition of the <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, that is exactly when <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> is true.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett negates statements with one quantifier in <a href="https://www.youtube.com/watch?v=q1rKFGSiZE8">Negating Universal and Existential Quantifiers</a> (8 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
+<p>Trefor Bazett negates statements with several quantifiers in <a href="https://www.youtube.com/watch?v=jLVKV5LJjaw">Negating Logical Statements with Multiple Quantifiers</a> (9 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
+<p>Luvreet Sangha states De Morgan’s laws for quantifiers in <a href="https://www.youtube.com/watch?v=y6uMq0wToVs">1.4.6 De Morgan’s Laws for Quantifiers</a> (5 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-negate-existential" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (De Morgan’s law for an existential quantifier)</strong></span> For a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span> and a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> is <span class="math inline">\(S\)</span>:</p>
@@ -1069,6 +1089,12 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bazettdiscrete" class="csl-entry" role="listitem">
+Bazett, Trefor. n.d. <em>Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)</em>. YouTube playlist. <a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS">https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS</a>.
+</div>
+<div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
+Sangha, Luvreet. 2024. <em>Discrete Math (Full Course), Math 51, Santa Clara University</em>. YouTube playlist. <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>.
+</div>
 <div id="ref-wikipedia_de_morgans_laws" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>De Morgan’s Laws — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/De_Morgan%27s_laws">https://en.wikipedia.org/wiki/De_Morgan%27s_laws</a>.
 </div>

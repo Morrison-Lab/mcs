@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-11 15:02:18 (PST)
+Last modified: 2026-12-11 18:16:04 (PST)
 
 > **NOTE:**
 >
@@ -72,6 +72,12 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > **NOTE:**
 >
 > **Definition 1 (Proposition, statement)** A **[proposition](https://en.wiktionary.org/wiki/proposition)**, or **[statement](https://en.wiktionary.org/wiki/statement)**, is a declarative sentence that is either true or false ([Wikipedia contributors 2026k](#ref-wikipedia_proposition)).
+
+> **NOTE:**
+>
+> Trefor Bazett introduces statements that are either true or false in [Intro to Logical Statements](https://www.youtube.com/watch?v=q2eyZZK-OIk) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines a proposition in [1.1.1 Propositions](https://www.youtube.com/watch?v=rkfKyw-fBLY) (6 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -219,6 +225,12 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > - $Q \Rightarrow P$ is true, because $Q$ is false.
 > - $P \Leftrightarrow Q$ is false, because $P$ and $Q$ have different truth values.
 
+> **NOTE:**
+>
+> Trefor Bazett builds the truth tables of not, and, and or in [Intro to Truth Tables](https://www.youtube.com/watch?v=7mulE-zramc) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines negation, conjunction and disjunction in [1.1.2 Negation, Conjunction, Disjunction](https://www.youtube.com/watch?v=1yl4roytEFs) (11 min) ([2024](#ref-sangha2024discrete)).
+
 ## 2.1 Evaluating compound propositions
 
 > **NOTE:**
@@ -332,6 +344,14 @@ Last modified: 2026-12-11 15:02:18 (PST)
 
 > **NOTE:**
 >
+> Trefor Bazett explains when an if-then statement is true in [Conditional Statements: if p then q](https://www.youtube.com/watch?v=F3544ZyO-eU) (7 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett explains why a conditional with a false hypothesis is true in [Vacuously True Statements](https://www.youtube.com/watch?v=AQ0f4rsbsrQ) (2 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines the conditional and the biconditional in [1.1.3 Conditional and Biconditional](https://www.youtube.com/watch?v=1NeFXnIHBC4) (11 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > *Remark 3* (Names for the parts, and other notation). In $P \Rightarrow Q$, $P$ is the *premise* (also called the *hypothesis* or *antecedent*) and $Q$ is the *conclusion* (also called the *consequent*). A proposition of this form is also called a *conditional* or an *implication*.
 >
 > Many textbooks write $P \rightarrow Q$ for $P \Rightarrow Q$.
@@ -387,6 +407,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > **NOTE:**
 >
 > **Definition 9 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** ([Wikipedia contributors 2026b](#ref-wikipedia_converse_logic)) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
+
+> **NOTE:**
+>
+> Trefor Bazett forms the converse and the inverse of a conditional in [The converse and inverse of a conditional statement](https://www.youtube.com/watch?v=BNhp6LXncI0) (5 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -471,6 +495,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 
 > **NOTE:**
 >
+> Trefor Bazett explains if and only if in [Biconditional Statements](https://www.youtube.com/watch?v=oHijygNdx_8) (3 min) ([n.d.](#ref-bazettdiscrete)).
+
+> **NOTE:**
+>
 > **Example 13 (“If and only if” with equal and different truth values)** Take $x = 4$.
 >
 > - “$x$ is [even](../chapters/direct-proof.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
@@ -483,6 +511,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > **NOTE:**
 >
 > **Definition 13 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 9](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** ([Wikipedia contributors 2026h](#ref-wikipedia_necessity_and_sufficiency)) for $Q$ ([Definition 10](#def-sufficient-condition), [Definition 11](#def-necessary-condition)), written “$P$ if and only if $Q$”.
+
+> **NOTE:**
+>
+> Trefor Bazett translates necessary and sufficient into conditionals in [Necessary and Sufficient Conditions](https://www.youtube.com/watch?v=KCMGWRoPuMY) (8 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -574,7 +606,11 @@ flowchart TB
 
 # References
 
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
 Python Software Foundation. 2026. *The Python Language Reference, Section 6.17: Operator Precedence*. <https://docs.python.org/3/reference/expressions.html#operator-precedence>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Collatz Conjecture — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Collatz_conjecture>.
 

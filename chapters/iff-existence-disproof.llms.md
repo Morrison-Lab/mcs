@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-11 15:02:18 (PST)
+Last modified: 2026-12-11 18:16:04 (PST)
 
 > **NOTE:**
 >
@@ -76,6 +76,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 
 > **NOTE:**
 >
+> Luvreet Sangha proves if-and-only-if statements in two directions in [1.8.3 Proving If and Only If Statements](https://www.youtube.com/watch?v=ox09AqNYXMY) (12 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 1 (Proving an “if and only if” in two parts)**  
 >
 > Let $n$ be an [integer](../chapters/direct-proof.llms.md#def-integers). By [a biconditional is two conditionals](#thm-biconditional-split), to prove “$n$ is [even](../chapters/direct-proof.llms.md#def-even-odd) [if and only if](../chapters/propositional-logic.llms.md#def-iff) $n + 2$ is even”, it is enough to prove both conditionals:
@@ -107,6 +111,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 >
 > - None of $P_1, \ldots, P_k$ is true. Then all of them are false, so they all have the same truth value.
 > - Some $P_i$ is true. By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), for any $P$ and $Q$, if $P \Rightarrow Q$ and $P$ are both true, then $Q$ is true. So $P_i \Rightarrow P_{i+1}$ makes $P_{i+1}$ true, then $P_{i+1} \Rightarrow P_{i+2}$ makes $P_{i+2}$ true, and so on around the cycle, with $P_k \Rightarrow P_1$ carrying the truth of $P_k$ back to $P_1$. After at most $k - 1$ steps, every [proposition](../chapters/propositional-logic.llms.md#def-proposition) in the list is true.
+
+> **NOTE:**
+>
+> Luvreet Sangha proves that several statements are equivalent with a cycle of implications in [1.8.4 Proving The Following are Equivalent](https://www.youtube.com/watch?v=I_brNqa98bM) (17 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -273,6 +281,8 @@ Last modified: 2026-12-11 15:02:18 (PST)
 - [Definition 3 (Disproof)](#def-disproof)
 
 # References
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Constructive Proof — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Constructive_proof>.
 

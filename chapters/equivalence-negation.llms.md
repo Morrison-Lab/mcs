@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-11 15:02:18 (PST)
+Last modified: 2026-12-11 18:16:04 (PST)
 
 > **NOTE:**
 >
@@ -64,6 +64,12 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > **NOTE:**
 >
 > **Definition 1 (Logically equivalent)** Two [propositions](../chapters/propositional-logic.llms.md#def-proposition) $A$ and $B$, each built from some or all of the propositions $P_1, \ldots, P_n$ with [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective), are **[logically equivalent](https://en.wikipedia.org/wiki/Logically_equivalent)** ([Wikipedia contributors 2026b](#ref-wikipedia_logical_equivalence)), written $A \equiv B$, when they have the same truth value in every row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) on $P_1, \ldots, P_n$.
+
+> **NOTE:**
+>
+> Trefor Bazett checks two statements for equivalence with a truth table in [Logical Equivalence of Two Statements](https://www.youtube.com/watch?v=U2zPxuj8mnI) (4 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines logical equivalence in [1.3.1 Logical Equivalence](https://www.youtube.com/watch?v=8K4WELf9ZeI) (8 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -127,6 +133,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > **NOTE:**
 >
 > **Definition 3 (Contradiction)** A **[contradiction](https://en.wiktionary.org/wiki/contradiction)** is a [proposition](../chapters/propositional-logic.llms.md#def-proposition) that is false in every row of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table).
+
+> **NOTE:**
+>
+> Trefor Bazett gives examples of tautologies and contradictions in [Tautologies and Contradictions](https://www.youtube.com/watch?v=Ji2vr-9duPI) (4 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -338,6 +348,14 @@ Last modified: 2026-12-11 15:02:18 (PST)
 
 > **NOTE:**
 >
+> Trefor Bazett proves De Morgan’s laws three ways in [3 Ways to Show a Logical Equivalence](https://www.youtube.com/watch?v=93CxSLi89Ok) (5 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha states De Morgan’s laws in [1.3.3 De Morgan’s Laws](https://www.youtube.com/watch?v=PEueLlvrdFA) (6 min) ([2024](#ref-sangha2024discrete)).
+>
+> Luvreet Sangha proves an equivalence from known equivalences in [1.3.4 Showing Equivalence Using a Chain of Common Equivalences](https://www.youtube.com/watch?v=npW06k2xNSw) (13 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 12 (Not both coordinates positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a conjunction](#thm-de-morgan-logic), “not ($x > 0$ and $y > 0$)” is logically equivalent to “$x \le 0$ or $y \le 0$”. The plot that follows shades the points $(x, y)$ where both sentences are true: every point except those with both coordinates positive.
 >
 > Show code
@@ -415,6 +433,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 
 > **NOTE:**
 >
+> Trefor Bazett negates an if-then statement in [Negating a Conditional Statement](https://www.youtube.com/watch?v=j7qVcc6X8g4) (3 min) ([n.d.](#ref-bazettdiscrete)).
+
+> **NOTE:**
+>
 > **Example 14 (When a search claim fails)** The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” ([Theorem 7](#thm-negate-conditional)).
 
 > **NOTE:**
@@ -459,6 +481,14 @@ Last modified: 2026-12-11 15:02:18 (PST)
 > **NOTE:**
 >
 > *Proof*. By the definition of the [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier), $\forall x \in S, P(x)$ is false exactly when $P(x)$ is false for at least one $x$ in $S$. By the definition of the [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), that is exactly when $\exists x \in S, \neg P(x)$ is true.
+
+> **NOTE:**
+>
+> Trefor Bazett negates statements with one quantifier in [Negating Universal and Existential Quantifiers](https://www.youtube.com/watch?v=q1rKFGSiZE8) (8 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett negates statements with several quantifiers in [Negating Logical Statements with Multiple Quantifiers](https://www.youtube.com/watch?v=jLVKV5LJjaw) (9 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha states De Morgan’s laws for quantifiers in [1.4.6 De Morgan’s Laws for Quantifiers](https://www.youtube.com/watch?v=y6uMq0wToVs) (5 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -535,6 +565,10 @@ Last modified: 2026-12-11 15:02:18 (PST)
 - [Definition 3 (Contradiction)](#def-contradiction)
 
 # References
+
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *De Morgan’s Laws — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/De_Morgan%27s_laws>.
 

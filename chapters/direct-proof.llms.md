@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-11 15:02:18 (PST)
+Last modified: 2026-12-11 18:16:04 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -220,6 +220,12 @@ flowchart TB
 > **NOTE:**
 >
 > *Proof*. Suppose both [premises](#def-premise) are true. By the definition of [not](../chapters/propositional-logic.llms.md#def-not), $Q$ is false. By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), a true $P \Rightarrow Q$ with a false $Q$ needs a false $P$. So $P$ is false, and the [conclusion](#def-conclusion) $\neg P$ is true.
+
+> **NOTE:**
+>
+> Trefor Bazett explains modus ponens and modus tollens in [Logical Arguments - Modus Ponens & Modus Tollens](https://www.youtube.com/watch?v=NTSZMdGlo4g) (9 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett checks an argument for validity in [Analyzing an argument for validity](https://www.youtube.com/watch?v=ON7yAw6W9VY) (2 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -716,6 +722,16 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in [How to Prove Math Theorems](https://www.youtube.com/watch?v=L74bnJWdHDo) (9 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett proves that the product of two even numbers is even, one step at a time in [Step-By-Step Guide to Proofs](https://www.youtube.com/watch?v=oqTg3D_jZWo) (19 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha writes a direct proof in [1.7.2 Direct Proof](https://www.youtube.com/watch?v=8rYJAhzssyI) (11 min) ([2024](#ref-sangha2024discrete)).
+>
+> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
+
+> **NOTE:**
+>
 > **Example 29 (A direct proof)** [Solution 8](#sol-odd-linear) is a direct proof ([Definition 25](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
 
 > **NOTE:**
@@ -885,6 +901,12 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
+> Trefor Bazett splits a proof into cases in [Proof by Division Into Cases](https://www.youtube.com/watch?v=2A-EaY78bwc) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha writes proofs by cases in [1.8.1 Proof by Cases](https://www.youtube.com/watch?v=2Xc6px4AsVU) (9 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 34 (Two cases)** [Solution 10](#sol-consecutive-product) is a proof by cases ([Definition 29](#def-proof-by-cases)): every integer is even or odd ([Remark 5](#rem-integer-closure)), so its two cases cover every integer $n$.
 
 > **NOTE:**
@@ -1027,7 +1049,13 @@ flowchart TB
 
 Barker-Plummer, Dave, Jon Barwise, and John Etchemendy. 2011. *Language, Proof and Logic*. 2nd ed. CSLI Publications. <https://www.amazon.com/dp/1575866323>.
 
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
 Bloch, Joshua. 2006. *Extra, Extra — Read All about It: Nearly All Binary Searches and Mergesorts Are Broken*. Google Research Blog. <https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/>.
+
+Leighton, Tom, and Marten van Dijk. 2010. *6.042J Mathematics for Computer Science, Fall 2010: Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Velleman, Daniel J. 2019. *How to Prove It: A Structured Approach*. 3rd ed. Cambridge University Press. <https://doi.org/10.1017/9781108539890>.
 

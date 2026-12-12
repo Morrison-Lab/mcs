@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-11 15:02:18 (PST)
+Last modified: 2026-12-11 18:16:04 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -143,6 +143,16 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett introduces predicates and the sets that make them true in [Predicates and their Truth Sets](https://www.youtube.com/watch?v=9MPA_LUmmoo) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett introduces for all and there exists in [Universal and Existential Quantifiers](https://www.youtube.com/watch?v=GJpezCUMOxA) (10 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines the universal quantifier in [1.4.2 For All Quantifier](https://www.youtube.com/watch?v=oNbNyGnvYt8) (5 min) ([2024](#ref-sangha2024discrete)).
+>
+> Luvreet Sangha defines the existential quantifier in [1.4.3 There Exists Quantifier](https://www.youtube.com/watch?v=bO0R8H6H0u4) (5 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/direct-proof.llms.md#def-even-odd)”.
 >
 > - “$\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)$” is true, because $2$, $4$, and $6$ are all even.
@@ -203,6 +213,10 @@ flowchart TB
 >
 > **Definition 5 (Vacuous truth)** A statement of the form “every element of $A$ has property $P$” is **vacuously true** ([Wikipedia contributors 2026e](#ref-wikipedia_vacuous_truth)) when $A$ is the [empty set](../chapters/sets.llms.md#def-empty-set): $A$ has no elements, so no element of $A$ fails to have property $P$.
 
+> **NOTE:**
+>
+> Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) ([n.d.](#ref-bazettdiscrete)).
+
 # 3 Counterexamples
 
 > **NOTE:**
@@ -230,6 +244,10 @@ flowchart TB
 > **NOTE:**
 >
 > **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** ([Wikipedia contributors 2026a](#ref-wikipedia_counterexample)) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
+
+> **NOTE:**
+>
+> Trefor Bazett disproves universal statements with counterexamples in [Disproving implications with Counterexamples](https://www.youtube.com/watch?v=TcfVpnRRAvk) (8 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -275,6 +293,10 @@ flowchart TB
 > **NOTE:**
 >
 > *Remark 6* (A conditional about a variable means “for all”). By convention, a conditional whose parts are predicates, such as “if $x > 3$, then $x > 1$”, means the universal statement $\forall x, (x > 3 \Rightarrow x > 1)$, even though no quantifier is written. Mathematical statements leave out “for all” in this way all the time, so put it back before deciding whether the statement is true.
+
+> **NOTE:**
+>
+> Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) ([n.d.](#ref-bazettdiscrete)).
 
 # 5 Nested quantifiers
 
@@ -333,6 +355,12 @@ flowchart TB
 > *Remark 7* (Order of quantifiers). Read nested quantifiers from left to right. In $\forall s, \exists c, E(s, c)$, the course $c$ is chosen after the student $s$, so it may depend on $s$. In $\exists c, \forall s, E(s, c)$, one course $c$ must work for every student.
 >
 > Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 14](#exr-enrollment) and [Exercise 15](#exr-enrollment-shared-course) show.
+
+> **NOTE:**
+>
+> Luvreet Sangha introduces statements with more than one quantifier in [1.5.1 Intro to Nested Quantifiers](https://www.youtube.com/watch?v=ykBt9XMisXI) (11 min) ([2024](#ref-sangha2024discrete)).
+>
+> Luvreet Sangha turns nested quantifiers into words in [1.5.3 Converting Nested Quantifier Statement to Words](https://www.youtube.com/watch?v=TYDr8wiRvr8) (5 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -495,7 +523,11 @@ flowchart TB
 
 # References
 
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
 Microsoft. 2026. *Excel Incorrectly Assumes That the Year 1900 Is a Leap Year*. Microsoft Learn. <https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/wrongly-assumes-1900-is-leap-year>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Counterexample — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Counterexample>.
 

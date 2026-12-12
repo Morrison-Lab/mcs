@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-11 15:02:18 (PST)
+Last modified: 2026-12-11 18:16:04 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -111,6 +111,14 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett forms the contrapositive of a conditional in [Contrapositive of a Conditional Statement](https://www.youtube.com/watch?v=h83bzYAfgrM) (5 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett proves a first theorem by contrapositive in [Proof by Contrapositive](https://www.youtube.com/watch?v=0YqZIHFmVzg) (4 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha proves that if the product of two integers is even, then one of them is even in [1.7.3 Proof by Contraposition](https://www.youtube.com/watch?v=QUOG29Z4vPY) (14 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 4 (A product not divisible by** $5$) Claim: let $x$ and $y$ be integers. If $5 \nmid xy$, then $5 \nmid x$ and $5 \nmid y$.
 >
 > A direct proof would start from $5 \nmid xy$, which says only that $xy$ is not $5$ times an integer, and gives no equation to work with. By [De Morgan’s law for a conjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-logic), the negation of “$5 \nmid x$ and $5 \nmid y$” is “$5 \mid x$ or $5 \mid y$”, so the contrapositive ([Definition 1](#def-contrapositive)) is “if $5 \mid x$ or $5 \mid y$, then $5 \mid xy$”. We prove it by cases ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
@@ -208,6 +216,12 @@ flowchart TB
 > **NOTE:**
 >
 > **Definition 3 (Proof by contradiction)** A **[proof by contradiction](https://en.wiktionary.org/wiki/proof_by_contradiction)** ([Wikipedia contributors 2026e](#ref-wikipedia_proof_by_contradiction)) of a proposition $P$ assumes that $P$ is false, and derives from that assumption a proposition that is known to be false.
+
+> **NOTE:**
+>
+> Trefor Bazett proves a first theorem by contradiction in [Proof by Contradiction](https://www.youtube.com/watch?v=huGWXh4l1M0) (9 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha shows that an equation has no integer solutions in [1.7.4 Proof by Contradiction](https://www.youtube.com/watch?v=egeiYcKQq64) (11 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -361,6 +375,12 @@ flowchart TB
 > **NOTE:**
 >
 > **Definition 5 (Irrational numbers)** An **irrational number** ([Wikipedia contributors 2026c](#ref-wikipedia_irrational_number)) is a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)) that is not rational ([Definition 4](#def-rational-numbers)).
+
+> **NOTE:**
+>
+> Trefor Bazett defines the rational numbers and proves a first fact about them in [Rational Numbers](https://www.youtube.com/watch?v=JL2DXGFO8S8) (7 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha proves that the square root of 2 is irrational in [1.8.6 Prove sqrt(2) is Irrational](https://www.youtube.com/watch?v=HRwkdHbsu-o) (7 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -522,7 +542,11 @@ flowchart TB
 
 # References
 
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
 Canonical. 2026. *How to Verify Your Ubuntu Download*. Ubuntu Tutorials. <https://ubuntu.com/tutorials/how-to-verify-ubuntu>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Contraposition — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Contraposition>.
 
