@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-11 18:16:04 (PST)
+Last modified: 2026-12-11 18:26:25 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -415,25 +415,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 13 (Remainder,** $a \bmod n$) Let $a$ be an [integer](#def-integers), and let $n$ be a [positive integer](#def-positive-integer). The **remainder of** $a$ modulo $n$, written $a \bmod n$ ([Wikipedia contributors 2026c](#ref-wikipedia_euclidean_division)), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 8](#thm-quotient-remainder). That integer $q$ is called the quotient of $a$ divided by $n$.
+> **Definition 13 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](#def-integers), and let $n$ be a [positive integer](#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ ([Wikipedia contributors 2026c](#ref-wikipedia_euclidean_division)), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 8](#thm-quotient-remainder). That integer $q$ is called the quotient of $a$ divided by $n$.
 
 > **NOTE:**
 >
 > **Example 14 (Remainders modulo** $5$)  
 >
-> - $17 = 3 \cdot 5 + 2$ and $2 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}$, so $17 \bmod 5 = 2$ ([remainder](#def-remainder)).
-> - $-7 = (-2) \cdot 5 + 3$ and $3 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}$, so $-7 \bmod 5 = 3$. Writing $-7 = (-1) \cdot 5 + (-2)$ does not give the remainder, because $-2 < 0$.
+> - $17 = 3 \cdot 5 + 2$ and $2 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}$, so ${17 \bmod 5} = 2$ ([remainder](#def-remainder)).
+> - $-7 = (-2) \cdot 5 + 3$ and $3 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}$, so ${-7 \bmod 5} = 3$. Writing $-7 = (-1) \cdot 5 + (-2)$ does not give the remainder, because $-2 < 0$.
 
 > **NOTE:**
 >
-> **Definition 14 (Congruence modulo** $n$) Let $a$ and $b$ be [integers](#def-integers), and let $n$ be a [positive integer](#def-positive-integer). We say that $a$ is **congruent to** $b$ modulo $n$, written $a \equiv b \pmod{n}$, if $a$ and $b$ have the same [remainder](#def-remainder) modulo $n$, that is, if $a \bmod n = b \bmod n$ ([Wikipedia contributors 2026j](#ref-wikipedia_modular_arithmetic)). When $a$ is not congruent to $b$ modulo $n$, we write $a \not\equiv b \pmod{n}$.
+> **Definition 14 (Congruence modulo** $n$) Let $a$ and $b$ be [integers](#def-integers), and let $n$ be a [positive integer](#def-positive-integer). We say that $a$ is **congruent to** $b$ modulo $n$, written $a \equiv b \pmod{n}$, if $a$ and $b$ have the same [remainder](#def-remainder) modulo $n$, that is, if ${a \bmod n} = {b \bmod n}$ ([Wikipedia contributors 2026j](#ref-wikipedia_modular_arithmetic)). When $a$ is not congruent to $b$ modulo $n$, we write $a \not\equiv b \pmod{n}$.
 
 > **NOTE:**
 >
 > **Example 15 (Clock arithmetic)**  
 >
-> - $17$ is [congruent to](#def-congruence) $5$ modulo $12$, $17 \equiv 5 \pmod{12}$, because $17 = 1 \cdot 12 + 5$ and $5 = 0 \cdot 12 + 5$, so $17 \bmod 12 = 5 = 5 \bmod 12$ ([remainder](#def-remainder)). On a 12-hour clock, hour 17 is 5 o’clock.
-> - $17 \not\equiv 4 \pmod{12}$, because $17 \bmod 12 = 5$ and $4 \bmod 12 = 4$.
+> - $17$ is [congruent to](#def-congruence) $5$ modulo $12$, $17 \equiv 5 \pmod{12}$, because $17 = 1 \cdot 12 + 5$ and $5 = 0 \cdot 12 + 5$, so ${17 \bmod 12} = 5 = {5 \bmod 12}$ ([remainder](#def-remainder)). On a 12-hour clock, hour 17 is 5 o’clock.
+> - $17 \not\equiv 4 \pmod{12}$, because ${17 \bmod 12} = 5$ and ${4 \bmod 12} = 4$.
 
 > **NOTE:**
 >
@@ -446,7 +446,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 8](#thm-quotient-remainder), $a = q n + r$ and $b = q' n + r'$ for some integers $q$ and $q'$, where $r = a \bmod n$ and $r' = b \bmod n$ ([Definition 13](#def-remainder)), so $r$ and $r'$ are both in ${\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$.
+> *Proof*. By [Theorem 8](#thm-quotient-remainder), $a = q n + r$ and $b = q' n + r'$ for some integers $q$ and $q'$, where $r = {a \bmod n}$ and $r' = {b \bmod n}$ ([Definition 13](#def-remainder)), so $r$ and $r'$ are both in ${\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$.
 >
 > Suppose first that $a \equiv b \pmod{n}$, so $r = r'$ by the [definition of congruence](#def-congruence). Then
 >
@@ -486,7 +486,7 @@ flowchart TB
 >
 > *Remark 8* (Two meanings of $\equiv$, and the mod operator). The symbol $\equiv$ also means [logical equivalence](../chapters/equivalence-negation.llms.md#def-logically-equivalent). The “$(\operatorname{mod} n)$” after it says which meaning is in use: $23 \equiv 8 \pmod{5}$ is a statement about two integers, and $P \equiv Q$ is a statement about two propositions.
 >
-> [Congruence](#def-congruence) compares two [remainders](#def-remainder), and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, [`(modulo 23 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29 "modulo in the Racket documentation") is the number $3$, which is $23 \bmod 5$, while $23 \equiv 8 \pmod{5}$ is a [proposition](../chapters/propositional-logic.llms.md#def-proposition), which is true or false.
+> [Congruence](#def-congruence) compares two [remainders](#def-remainder), and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, [`(modulo 23 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29 "modulo in the Racket documentation") is the number $3$, which is ${23 \bmod 5}$, while $23 \equiv 8 \pmod{5}$ is a [proposition](../chapters/propositional-logic.llms.md#def-proposition), which is true or false.
 
 # 3 Direct proof
 
@@ -702,7 +702,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 27 (Two definitions of congruence)** [Definition 14](#def-congruence) defines $a \equiv b \pmod{n}$ by equal remainders: $a \bmod n = b \bmod n$. [Theorem 9](#thm-congruence-divides) proves that this holds exactly when $n \mid (a - b)$, so defining congruence by “$n$ divides $a - b$” would give an equivalent definition ([Definition 23](#def-equivalent-definitions)). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.
+> **Example 27 (Two definitions of congruence)** [Definition 14](#def-congruence) defines $a \equiv b \pmod{n}$ by equal remainders: ${a \bmod n} = {b \bmod n}$. [Theorem 9](#thm-congruence-divides) proves that this holds exactly when $n \mid (a - b)$, so defining congruence by “$n$ divides $a - b$” would give an equivalent definition ([Definition 23](#def-equivalent-definitions)). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.
 
 > **NOTE:**
 >
@@ -1027,7 +1027,7 @@ flowchart TB
 - [Definition 10 (Even integer)](#def-even-odd)
 - [Definition 11 (Odd integer)](#def-odd)
 - [Definition 12 (Divides)](#def-divides)
-- [Definition 13 (Remainder,](#def-remainder) $a \bmod n$)
+- [Definition 13 (Remainder,](#def-remainder) ${a \bmod n}$)
 - [Definition 14 (Congruence modulo](#def-congruence) $n$)
 - [Definition 15 (Definition)](#def-definition)
 - [Definition 16 (Axiom)](#def-axiom)
