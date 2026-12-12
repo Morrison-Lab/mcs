@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-11 22:26:54 (PST)
+Last modified: 2026-12-11 22:33:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -96,6 +96,14 @@ flowchart TB
 > 2.  **Inductive step:** for every integer $n > n_0$, if $P(n - 1)$ holds, then $P(n)$ holds.
 >
 > In the inductive step, the assumption that $P(n - 1)$ holds is called the **induction hypothesis**.
+
+> **NOTE:**
+>
+> Trefor Bazett introduces proof by induction in [Intro to Mathematical Induction](https://www.youtube.com/watch?v=GdM_iA1Zek4) (12 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha proves a summation formula by induction in [5.1.1 What is Induction + Summation Example](https://www.youtube.com/watch?v=vJP9rLjnF8Q) (21 min) ([2024](#ref-sangha2024discrete)).
+>
+> MIT’s 6.042J teaches induction in [Lecture 2: Induction](https://www.youtube.com/watch?v=z8HKWUWS-lA) (79 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
 
 > **NOTE:**
 >
@@ -337,6 +345,14 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett introduces strong induction with a full example in [Strong Induction](https://www.youtube.com/watch?v=rfA0h9udl7E) (10 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha proves that every integer greater than 1 is a product of primes in [5.2.1 What is Strong Induction and Product of Primes Example](https://www.youtube.com/watch?v=tPiefB1yVgY) (26 min) ([2024](#ref-sangha2024discrete)).
+>
+> MIT’s 6.042J teaches strong induction in [Lecture 3: Strong Induction](https://www.youtube.com/watch?v=NuGDkmwEObM) (82 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
+
+> **NOTE:**
+>
 > **Theorem 1 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
 >
 > $$m = n - 1.
@@ -455,6 +471,12 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett introduces sequences in [Introduction to sequences](https://www.youtube.com/watch?v=VG9ft4_dK24) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines a sequence in [2.4.1 What is a Sequence?](https://www.youtube.com/watch?v=XOGGKkkKRvo) (4 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Definition 5 (Term of a sequence)** The value $a_n$ of a sequence $(a_n)$ ([Definition 4](#def-sequence)) is called its $n$th **term**.
 
 > **NOTE:**
@@ -515,11 +537,19 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
+> Trefor Bazett defines sequences by recursion in [Recursive Sequences](https://www.youtube.com/watch?v=0OcUAjOXmFc) (8 min) ([n.d.](#ref-bazettdiscrete)).
+
+> **NOTE:**
+>
 > **Example 7 (Powers of 3)** The [sequence](#def-sequence) $a_0, a_1, \ldots$ with initial [term](#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
 
 > **NOTE:**
 >
 > **Definition 8 (Fibonacci sequence)** The **[Fibonacci sequence](https://en.wiktionary.org/wiki/Fibonacci_sequence)** $F_1, F_2, \ldots$ ([Wikipedia contributors 2026a](#ref-wikipedia_fibonacci_sequence)) is the [recursively defined sequence](#def-recursive-sequence) with $m = 2$, initial [terms](#def-sequence-term) $F_1 = 1$ and $F_2 = 1$, and recurrence $F_n = F_{n-1} + F_{n-2}$ for every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 3$.
+
+> **NOTE:**
+>
+> Trefor Bazett introduces the Fibonacci sequence in [The Miraculous Fibonacci Sequence](https://www.youtube.com/watch?v=qmm9GPhA1MY) (6 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -626,6 +656,12 @@ flowchart TB
 - [Definition 8 (Fibonacci sequence)](#def-fibonacci-sequence)
 
 # References
+
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
+Leighton, Tom, and Marten van Dijk. 2010. *6.042J Mathematics for Computer Science, Fall 2010: Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Velleman, Daniel J. 2019. *How to Prove It: A Structured Approach*. 3rd ed. Cambridge University Press. <https://doi.org/10.1017/9781108539890>.
 

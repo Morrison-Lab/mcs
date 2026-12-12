@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-11 22:26:54 (PST)
+Last modified: 2026-12-11 22:33:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -32,6 +32,12 @@ flowchart TB
 > **Definition 1 (Function, map, mapping, transformation)** A **[function](https://en.wiktionary.org/wiki/function)** $f$ from a set $A$ to a set $B$, ([Wikipedia contributors 2026f](#ref-wikipedia_function_mathematics)) written $f : A \to B$, [assigns](#rem-function-as-set-of-pairs) to each element $a \in A$ exactly one element $f(a) \in B$.
 >
 > A function is also called a **[map](https://en.wiktionary.org/wiki/map)** (or **[mapping](https://en.wiktionary.org/wiki/mapping)**) or a **[transformation](https://en.wiktionary.org/wiki/transformation)**; on this site the three words mean the same thing, although some authors reserve “transformation” for a function from a set to itself. We also say that $f$ **maps** each $a \in A$ to $f(a)$.
+
+> **NOTE:**
+>
+> Trefor Bazett explains the idea of a function in [The intuitive idea of a function](https://www.youtube.com/watch?v=G8qvOZ9DE3c) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines functions, their domain, codomain and range in [2.3.1 Functions, Domain, Codomain, and Range](https://www.youtube.com/watch?v=eJlkAJ6HnM4) (11 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -221,6 +227,14 @@ Figure 2: Two functionals from [Example 6](#exm-functional) applied to $f(x) =
 > **NOTE:**
 >
 > **Example 8 (Relations on the real numbers)** $=$, $<$ and $\le$ are relations on $\mathbb{R}$. For $<$, the pair $(2, 5)$ is related, since $2 < 5$, but the pair $(5, 2)$ is not, since $5 < 2$ is false: the order of the pair matters.
+
+> **NOTE:**
+>
+> Trefor Bazett defines a relation between two sets in [Relations between two sets](https://www.youtube.com/watch?v=0dzNlrNJYdc) (7 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett defines a function as a relation in [Formal Definition of a Function using the Cartesian Product](https://www.youtube.com/watch?v=-a5FaFp87N4) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett checks whether a relation is a function in [Example: Is this relation a function?](https://www.youtube.com/watch?v=b_sxTCjruJE) (5 min) ([n.d.](#ref-bazettdiscrete)).
 
 > **NOTE:**
 >
@@ -874,7 +888,11 @@ flowchart TB
 
 # References
 
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
 Halmos, Paul R. 1974. *Naive Set Theory*. Undergraduate Texts in Mathematics. Springer. <https://doi.org/10.1007/978-1-4757-1645-0>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Binary Relation — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Binary_relation>.
 

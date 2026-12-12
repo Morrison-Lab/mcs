@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-11 22:26:54 (PST)
+Last modified: 2026-12-11 22:33:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -70,6 +70,16 @@ flowchart TB
 > **NOTE:**
 >
 > **Definition 1 (Recurrence relation)** A **[recurrence relation](https://en.wiktionary.org/wiki/recurrence_relation)** ([Wikipedia contributors 2026f](#ref-wikipedia_recurrence_relation)) is the recurrence of a recursively defined sequence ([Definition: Recursively defined sequence](../chapters/induction.llms.md#def-recursive-sequence)), that is, its recursive rule ([Definition: Recursive definition](../chapters/recursion.llms.md#def-recursive-definition)) written as an equation, which gives the term $a_n$ in terms of the $m$ terms $a_{n-1}, \ldots, a_{n-m}$ just before it, for every integer $n \ge n_0 + m$.
+
+> **NOTE:**
+>
+> Luvreet Sangha defines recurrence relations in [2.4.2 Recurrence Relations](https://www.youtube.com/watch?v=0bkVkHR9WLk) (7 min) ([2024](#ref-sangha2024discrete)).
+>
+> Luvreet Sangha solves a recurrence in [2.4.3 Solving Recurrence Example](https://www.youtube.com/watch?v=p3NNwh5ctkQ) (8 min) ([2024](#ref-sangha2024discrete)).
+>
+> MIT’s 6.042J solves the recurrences of divide-and-conquer algorithms in [Lecture 14: Divide and Conquer Recurrences](https://www.youtube.com/watch?v=Kqf0uO0oV6s) (83 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
+>
+> MIT’s 6.042J solves linear recurrences in [Lecture 15: Linear Recurrences](https://www.youtube.com/watch?v=TWBB-JlmYUc) (78 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
 
 > **NOTE:**
 >
@@ -453,6 +463,10 @@ flowchart TB
 > **NOTE:**
 >
 > **Definition 7 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-O](https://en.wikipedia.org/wiki/Big-O)** of $g(n)$ ([Wikipedia contributors 2026a](#ref-wikipedia_big_o_notation); [Arora and Barak 2009, sec. 0.3](#ref-arora2009computational)), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
+
+> **NOTE:**
+>
+> MIT’s 6.042J bounds sums and introduces asymptotic notation in [Lecture 13: Sums and Asymptotics](https://www.youtube.com/watch?v=X9eErxRjQEI) (84 min) ([Leighton and van Dijk 2010](#ref-leighton2010mcs)).
 
 > **NOTE:**
 >
@@ -934,6 +948,10 @@ flowchart TB
 Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
 
 Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. *Introduction to Algorithms*. 3rd ed. MIT Press.
+
+Leighton, Tom, and Marten van Dijk. 2010. *6.042J Mathematics for Computer Science, Fall 2010: Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Big O Notation — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Big_O_notation>.
 

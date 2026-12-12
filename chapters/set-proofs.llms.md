@@ -6,7 +6,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-11 22:26:54 (PST)
+Last modified: 2026-12-11 22:33:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -125,6 +125,12 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett proves that one set is a subset of another by the element method in [Prove A is a subset of B with the Element Method](https://www.youtube.com/watch?v=3qzykhjtQzU) (7 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha writes a subset proof in [2.2.4 Subset Proof Example](https://www.youtube.com/watch?v=TO40QZgPD0o) (8 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 2 (A subset proof by contrapositive)** Claim: ${\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y > 2\right\}\mathclose{}} \subseteq {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x > 1 \text{ or } y > 1\right\}\mathclose{}}$. If two numbers add up to more than 2, at least one of them is more than 1.
 >
 > We use the contrapositive outline of [Remark 2](#rem-subset-template). Suppose $p \notin {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x > 1 \text{ or } y > 1\right\}\mathclose{}}$. If $p$ is not a pair of real numbers, then $p$ is not in the left-hand set either, since every element of that set is a pair of real numbers. Otherwise $p = (a, b)$ with $a$ and $b$ real, and “$a > 1$ or $b > 1$” is false. By [Theorem: De Morgan’s law for a disjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-disjunction), $a > 1$ is false and $b > 1$ is false, that is, $a \le 1$ and $b \le 1$, so $a + b \le 1 + 1 = 2$. So $p \notin {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y > 2\right\}\mathclose{}}$. So the left-hand set is a subset of the right-hand set.
@@ -166,6 +172,12 @@ flowchart TB
 > **NOTE:**
 >
 > *Proof*. By [Definition: Set](../chapters/sets.llms.md#def-set), $A = B$ means that every $x$ has $x \in A \Leftrightarrow x \in B$. By [Theorem: A biconditional is two conditionals](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split), that biconditional is the same as “$x \in A \Rightarrow x \in B$, and $x \in B \Rightarrow x \in A$”. A conjunction is true for every $x$ exactly when each of its two parts is true for every $x$. The first conditional, for every $x$, is $A \subseteq B$ ([Definition: Subset](../chapters/sets.llms.md#def-subset)), and the second, for every $x$, is $B \subseteq A$.
+
+> **NOTE:**
+>
+> Trefor Bazett proves that two sets are equal by the element method in [Proving equalities of sets using the element method](https://www.youtube.com/watch?v=oSV4qwO_kNY) (3 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha proves that two sets are equal in [2.2.5 Prove Two Sets are Equal](https://www.youtube.com/watch?v=7JMrmmm3p50) (10 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -372,6 +384,10 @@ flowchart TB
 > - Family Intersection World, Family Union World and Family Combination World take the [intersection](../chapters/sets.llms.md#def-indexed-intersection) and the [union](../chapters/sets.llms.md#def-indexed-union) of a [family of sets](../chapters/sets.llms.md#def-collection). The game takes them over the sets in a family $F$ rather than over an index set $I$; the result is the same set when $F = {\mathopen{}\left\{A_i : i \in I\right\}\mathclose{}}$.
 
 # References
+
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026. *De Morgan’s Laws — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/De_Morgan%27s_laws>.
 

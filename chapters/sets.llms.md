@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-12-11 22:26:54 (PST)
+Last modified: 2026-12-11 22:33:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -73,6 +73,12 @@ flowchart TB
 > **NOTE:**
 >
 > *Remark 1* (Naive and formal set theory). [Definition 1](#def-set) is the informal (“naive”) notion of a set, which is all these notes need. Formal set theory states axioms for sets instead ([Wikipedia contributors 2026u](#ref-wikipedia_set_mathematics)). For example, the last sentence of [Definition 1](#def-set), that two sets are equal when they have exactly the same elements, is one of those axioms, the *axiom of extensionality*.
+
+> **NOTE:**
+>
+> Trefor Bazett introduces sets, their notation and their properties in [Intro to Sets](https://www.youtube.com/watch?v=B1v2-nGXNzs) (7 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines sets and subsets in [2.1.1 Sets and Subsets](https://www.youtube.com/watch?v=fobOw_nP4jI) (7 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -189,6 +195,10 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett compares roster and set-builder notation in [Set-Roster vs Set-Builder notation](https://www.youtube.com/watch?v=aTlR03t1dTQ) (5 min) ([n.d.](#ref-bazettdiscrete)).
+
+> **NOTE:**
+>
 > **Example 6 (Even die rolls in set-builder notation)** ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is the set of [even](../chapters/direct-proof.llms.md#def-even-odd) rolls, and ${\mathopen{}\left\{x \in \mathbb{R}: x > 0\right\}\mathclose{}}$ is the set of positive [real numbers](#def-real-numbers).
 
 > **NOTE:**
@@ -198,6 +208,10 @@ flowchart TB
 > **NOTE:**
 >
 > *Remark 4* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026g](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> Luvreet Sangha defines the empty set and the cardinality of a set in [2.1.2 Empty Set and Cardinality](https://www.youtube.com/watch?v=yKcnMFCzEdo) (7 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -282,6 +296,14 @@ flowchart TB
 
 > **NOTE:**
 >
+> Luvreet Sangha uses Hilbert’s hotel to compare sizes of infinite sets in [2.5.1 Hilbert’s Infinite Hotel and Sizes of Infinite Sets](https://www.youtube.com/watch?v=FOgQa-xcMYc) (9 min) ([2024](#ref-sangha2024discrete)).
+>
+> Luvreet Sangha defines countable and uncountable sets in [2.5.3 Countable and Uncountable Sets](https://www.youtube.com/watch?v=HG7Um61DHXI) (8 min) ([2024](#ref-sangha2024discrete)).
+>
+> Luvreet Sangha proves that the rational numbers are countable in [2.5.4 Prove Rationals are Countable](https://www.youtube.com/watch?v=LJtIpewHhos) (6 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Definition 14 (Countably infinite set)** A set is **countably infinite** if it is [countable](#def-countable-set) and not finite.
 
 > **NOTE:**
@@ -308,6 +330,10 @@ flowchart TB
 > - $4$, if the $n$th decimal place of $r_n$ is $5$.
 >
 > Then $d$ is a real number, so $d = r_m$ for some $m$. The decimal places of $d$ are all $4$s and $5$s, so $d$ has only one decimal expansion ([Remark 7](#rem-unique-expansion)), and the expansion chosen for $r_m$ must be that one. But the two expansions differ in the $m$th decimal place, by the choice of $d$. That is a contradiction, so $\mathbb{R}$ is not countable.
+
+> **NOTE:**
+>
+> Luvreet Sangha proves that the real numbers are uncountable by diagonalization in [2.5.5 Prove Reals are Uncountable with Cantor Diagonalization Argument](https://www.youtube.com/watch?v=XA3s-p7OkhA) (8 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -480,6 +506,12 @@ flowchart TB
 
 > **NOTE:**
 >
+> Luvreet Sangha lists power sets and matches their elements with bit strings in [2.1.3 Power Set and Bit Strings](https://www.youtube.com/watch?v=f6XxP0zcRPY) (7 min) ([2024](#ref-sangha2024discrete)).
+>
+> Trefor Bazett uses power sets to compare sizes of infinite sets in [Power Sets and the Cardinality of the Continuum](https://www.youtube.com/watch?v=-P1zMabaQi8) (15 min) ([n.d.](#ref-bazettdiscrete)).
+
+> **NOTE:**
+>
 > **Example 19 (The power set of a two-element set)**  
 >
 > The [power set](#def-power-set) of ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ has four elements:
@@ -599,6 +631,12 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett forms the Cartesian product of two sets in [Cartesian Product of Two Sets A x B](https://www.youtube.com/watch?v=ufjEv-5nmcA) (7 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines the Cartesian product in [2.1.4 Cartesian Product](https://www.youtube.com/watch?v=HPZT9I2oU3k) (4 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Definition 34 (Cartesian product of several sets)** For a [natural number](#def-natural-numbers) $n$ and [sets](#def-set) $A_1, A_2, \ldots, A_n$, the **Cartesian product** ([Wikipedia contributors 2026c](#ref-wikipedia_cartesian_product)) $A_1 \times A_2 \times \cdots \times A_n$ is the [set](#def-set) of $n$-[tuples](#def-tuple) whose $i$th entry is in $A_i$ for each $i$:
 >
 > $$A_1 \times \cdots \times A_n \stackrel{\text{def}}{=}{\mathopen{}\left\{(a_1, \ldots, a_n) : a_i \in A_i \text{ for each } i\right\}\mathclose{}}$$
@@ -658,6 +696,14 @@ flowchart TB
 
 > **NOTE:**
 >
+> Trefor Bazett defines the union of two sets in [The union of two sets](https://www.youtube.com/watch?v=EF3m9bSbtdI) (5 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Trefor Bazett defines set intersection in [a video on intersecting two sets](https://www.youtube.com/watch?v=zEvQTK17xzY) (6 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha draws unions and intersections as Venn diagrams in [2.2.1 Venn Diagrams, Intersection, and Union](https://www.youtube.com/watch?v=dRQYhJhyAMo) (5 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Definition 38 (Intersection of a family of sets)** Let $I$ be a nonempty set of indices, such as $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ or $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and let $A_i$ be a set for each $i \in I$. The **intersection** of the sets $A_i$, written $\bigcap_{i \in I} A_i$, is the set of elements that are in every $A_i$. For $I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$, it is also written $\bigcap_{i=1}^{n} A_i$ or $A_1 \cap \cdots \cap A_n$, and for $I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, it is written $\bigcap_{i=1}^{\infty} A_i$.
 
 > **NOTE:**
@@ -697,6 +743,12 @@ flowchart TB
 > **Definition 40 (Complement)** Let $A$ be a [subset](#def-subset) of a set $S$. The **[complement](https://en.wiktionary.org/wiki/complement)** ([Wikipedia contributors 2026d](#ref-wikipedia_complement_set_theory)) of $A$ in $S$ is the set difference ([Definition 39](#def-set-difference)) $S \setminus A$: the elements of $S$ that are not in $A$. When the set $S$ is clear from context, the complement of $A$ is written $A^c$:
 >
 > $$A^c \stackrel{\text{def}}{=}S \setminus A = {\mathopen{}\left\{x \in S : x \notin A\right\}\mathclose{}}$$
+
+> **NOTE:**
+>
+> Trefor Bazett defines the universe and the complement of a set in [Universes and Complements in Set Theory](https://www.youtube.com/watch?v=G4NLidjwbEA) (3 min) ([n.d.](#ref-bazettdiscrete)).
+>
+> Luvreet Sangha defines the complement and the set difference in [2.2.2 Complement and Set Difference](https://www.youtube.com/watch?v=n8Wv434Hb9I) (6 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -941,6 +993,8 @@ flowchart TB
 
 Barker-Plummer, Dave, Jon Barwise, and John Etchemendy. 2011. *Language, Proof and Logic*. 2nd ed. CSLI Publications. <https://www.amazon.com/dp/1575866323>.
 
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
 Devlin, Keith. 1993. *The Joy of Sets: Fundamentals of Contemporary Set Theory*. 2nd ed. Undergraduate Texts in Mathematics. Springer. <https://doi.org/10.1007/978-1-4612-0903-4>.
 
 Enderton, Herbert B. 2001. *A Mathematical Introduction to Logic*. 2nd ed. Academic Press. <https://doi.org/10.1016/C2009-0-22107-6>.
@@ -950,6 +1004,8 @@ Halmos, Paul R. 1974. *Naive Set Theory*. Undergraduate Texts in Mathematics. Sp
 International Organization for Standardization. 2019. *ISO 80000-2:2019, Quantities and Units — Part 2: Mathematics*. <https://www.iso.org/standard/64973.html>.
 
 Rudin, Walter. 1976. *Principles of Mathematical Analysis*. 3rd ed. International Series in Pure and Applied Mathematics. McGraw-Hill.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Cantor’s Diagonal Argument — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument>.
 

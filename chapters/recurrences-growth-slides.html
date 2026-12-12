@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 22:26:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 22:33:35 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -380,6 +380,12 @@ b_1 &amp;= 2 \cdot 0 + 2^1 = 2,
 </div>
 </section><section class="slide level2"><div id="def-recurrence-relation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Recurrence relation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/recurrence_relation">recurrence relation</a></strong> <span class="citation" data-cites="wikipedia_recurrence_relation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026f</a>)</span> is the recurrence of a recursively defined sequence (<a href="../chapters/induction.html#def-recursive-sequence">Definition: Recursively defined sequence</a>), that is, its recursive rule (<a href="../chapters/recursion.html#def-recursive-definition">Definition: Recursive definition</a>) written as an equation, which gives the term <span class="math inline">\(a_n\)</span> in terms of the <span class="math inline">\(m\)</span> terms <span class="math inline">\(a_{n-1}, \ldots, a_{n-m}\)</span> just before it, for every integer <span class="math inline">\(n \ge n_0 + m\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Luvreet Sangha defines recurrence relations in <a href="https://www.youtube.com/watch?v=0bkVkHR9WLk">2.4.2 Recurrence Relations</a> (7 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
+<p>Luvreet Sangha solves a recurrence in <a href="https://www.youtube.com/watch?v=p3NNwh5ctkQ">2.4.3 Solving Recurrence Example</a> (8 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
+<p>MIT’s 6.042J solves the recurrences of divide-and-conquer algorithms in <a href="https://www.youtube.com/watch?v=Kqf0uO0oV6s">Lecture 14: Divide and Conquer Recurrences</a> (83 min) <span class="citation" data-cites="leighton2010mcs">(<a href="#/references" role="doc-biblioref" onclick=""><span class="nocase">Leighton and van Dijk</span> 2010</a>)</span>.</p>
+<p>MIT’s 6.042J solves linear recurrences in <a href="https://www.youtube.com/watch?v=TWBB-JlmYUc">Lecture 15: Linear Recurrences</a> (78 min) <span class="citation" data-cites="leighton2010mcs">(<a href="#/references" role="doc-biblioref" onclick=""><span class="nocase">Leighton and van Dijk</span> 2010</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-double-plus-power-sequence" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The sequence <span class="math inline">\(b_n\)</span>, defined recursively)</strong></span> The sequence of <a href="#/exr-double-plus-power-terms" class="quarto-xref">Exercise&nbsp;2</a> is recursively defined (<a href="../chapters/induction.html#def-recursive-sequence">Definition: Recursively defined sequence</a>) with <span class="math inline">\(n_0 = 0\)</span> and <span class="math inline">\(m = 1\)</span>. Its initial term is <span class="math inline">\(b_0 = 0\)</span>, and its recurrence relation (<a href="#/def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) is</p>
@@ -700,6 +706,9 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <p><span class="theorem-title"><strong>Definition 7 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big-O">big-O</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>; <a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 0.3</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eqn-809841c0" class="equation-anchor-auto"><span class="math display">\[
 |f(n)| \le c \, |g(n)|.
 \]</span></span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most a fixed multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. The “there exist” is an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, and the “for every” is a <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>MIT’s 6.042J bounds sums and introduces asymptotic notation in <a href="https://www.youtube.com/watch?v=X9eErxRjQEI">Lecture 13: Sums and Asymptotics</a> (84 min) <span class="citation" data-cites="leighton2010mcs">(<a href="#/references" role="doc-biblioref" onclick=""><span class="nocase">Leighton and van Dijk</span> 2010</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-witness" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Witnesses)</strong></span> A <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong><a href="https://en.wiktionary.org/wiki/witnesses">witnesses</a></strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
@@ -1092,6 +1101,12 @@ Arora, Sanjeev, and Boaz Barak. 2009. <em>Computational Complexity: A Modern App
 </div>
 <div id="ref-cormen2009introduction" class="csl-entry" role="listitem">
 Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. <em>Introduction to Algorithms</em>. 3rd ed. MIT Press.
+</div>
+<div id="ref-leighton2010mcs" class="csl-entry" role="listitem">
+<span class="nocase">Leighton, Tom, and Marten van Dijk</span>. 2010. <em>6.042J Mathematics for Computer Science, Fall 2010: Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/</a>.
+</div>
+<div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
+Sangha, Luvreet. 2024. <em>Discrete Math (Full Course), Math 51, Santa Clara University</em>. YouTube playlist. <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>.
 </div>
 <div id="ref-wikipedia_big_o_notation" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Big <span>O</span> Notation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Big_O_notation">https://en.wikipedia.org/wiki/Big_O_notation</a>.

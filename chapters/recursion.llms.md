@@ -6,7 +6,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-11 22:26:54 (PST)
+Last modified: 2026-12-11 22:33:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -80,6 +80,10 @@ flowchart TB
 
 > **NOTE:**
 >
+> Luvreet Sangha defines functions by recursion in [5.3.1 Recursively Defined Functions](https://www.youtube.com/watch?v=K4kAAugNIfM) (11 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 1 (The double-minus-one sequence, defined recursively)** The sequence of [Exercise 2](#exr-doubling-terms) has a recursive definition ([Definition 1](#def-recursive-definition)) with $n_0 = 0$. Its base case is
 >
 > $$a_0 = 2,$$
@@ -141,6 +145,10 @@ flowchart TB
 > 2.  a recursive rule, which says how to build new elements of the set from elements already in it.
 >
 > The set has no other elements: each of its elements comes from the base case by applying the recursive rule a finite number of times.
+
+> **NOTE:**
+>
+> Luvreet Sangha defines sets and structures by recursion in [5.3.2 Recursive Definitions for Sets and Structures](https://www.youtube.com/watch?v=vNeVqc6TWY4) (17 min) ([2024](#ref-sangha2024discrete)).
 
 > **NOTE:**
 >
@@ -500,6 +508,10 @@ flowchart TB
 
 > **NOTE:**
 >
+> Luvreet Sangha introduces structural induction with a first example in [5.3.4 Structural Induction Method and First Example](https://www.youtube.com/watch?v=V_UGxxHdxi4) (8 min) ([2024](#ref-sangha2024discrete)).
+
+> **NOTE:**
+>
 > **Example 13 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 10](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)) integer.
 >
 > **Base case.** The base case names 1, and $1 = 2 \cdot 0 + 1$ is positive and odd.
@@ -655,6 +667,8 @@ flowchart TB
 - [Definition 10 (Structural induction)](#def-structural-induction)
 
 # References
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
 
 Wikipedia contributors. 2026a. *Alphabet (Formal Languages) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Alphabet_(formal_languages)>.
 
