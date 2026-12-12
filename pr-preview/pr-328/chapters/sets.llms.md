@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-12-11 18:16:46 (PST)
+Last modified: 2026-12-11 21:15:26 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -698,7 +698,7 @@ flowchart TB
 >
 > Trefor Bazett defines the union of two sets in [The union of two sets](https://www.youtube.com/watch?v=EF3m9bSbtdI) (5 min) ([n.d.](#ref-bazettdiscrete)).
 >
-> Trefor Bazett defines the intersection of two sets in [The Intersection of Two Sets](https://www.youtube.com/watch?v=zEvQTK17xzY) (6 min) ([n.d.](#ref-bazettdiscrete)).
+> Trefor Bazett defines set intersection in [a video on intersecting two sets](https://www.youtube.com/watch?v=zEvQTK17xzY) (6 min) ([n.d.](#ref-bazettdiscrete)).
 >
 > Luvreet Sangha draws unions and intersections as Venn diagrams in [2.2.1 Venn Diagrams, Intersection, and Union](https://www.youtube.com/watch?v=dRQYhJhyAMo) (5 min) ([2024](#ref-sangha2024discrete)).
 

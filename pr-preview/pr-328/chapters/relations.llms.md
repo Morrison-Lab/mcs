@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 18:16:46 (PST)
+Last modified: 2026-12-11 21:15:26 (PST)
 
 This chapter moved to [*Discrete Structures for Computing*](https://morrison-lab.github.io/dsc/) on 2026-12-08. Read it at [Relations](https://morrison-lab.github.io/dsc/chapters/relations.html).
 
