@@ -1,0 +1,19 @@
+# Proof Writing
+
+Code
+
+Published
+
+Last modified: 2026-12-12 03:00:54 (PST)
+
+This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `proof-writing.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
+
+- the [Propositional Logic](chapters/propositional-logic.llms.md) chapter: propositions, connectives, truth tables, conditionals, and necessary and sufficient conditions
+- the [Predicates and Quantifiers](chapters/predicates-quantifiers.llms.md) chapter: domains of discourse, quantifiers and counterexamples
+- the [Logical Equivalence and Negation](chapters/equivalence-negation.llms.md) chapter: logical equivalence, tautologies, contradictions and negation
+- the [Inference and Direct Proof](chapters/direct-proof.llms.md) chapter: arguments, rules of inference, proofs, derivations, theorems, advice on writing proofs, and formal logic
+- the [Contrapositive and Contradiction](chapters/contrapositive-contradiction.llms.md) chapter: proof by contrapositive and proof by contradiction
+- the [Proving Non-Conditional Statements](chapters/iff-existence-disproof.llms.md) chapter: proving if and only if, constructive and nonconstructive proofs, and disproof
+- the [Mathematical Induction](chapters/induction.llms.md) chapter: proof by induction
+
+Back to top
