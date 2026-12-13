@@ -1,0 +1,31 @@
+::: {#exm-euclid-racket}
+#### Euclid's algorithm in Racket
+
+<!-- no-figure: the code returns one number, so there is no data or function to plot -->
+
+@def-euclids-algorithm becomes a Racket [function](#def-function) line by line:
+
+```{racket}
+#| code-fold: false
+(define (euclid a b)
+  (if (= b 0)
+      a
+      (euclid b (remainder a b))))
+```
+
+Following @rem-racket-recursion:
+
+- the [base case](#def-proof-by-induction) returns `a` when `b` is 0;
+- the recursive call is `(euclid b (remainder a b))`, whose second number is less than `b`;
+- the combination returns what the recursive call returns, with nothing added.
+
+`(euclid 252 198)` makes the calls of @exr-euclid-trace,
+and Racket's own `gcd` gives the same answer:
+
+```{racket}
+#| code-fold: false
+(euclid 252 198)
+(gcd 252 198)
+```
+
+:::

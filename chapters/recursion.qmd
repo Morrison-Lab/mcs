@@ -26,6 +26,11 @@ These come from those notes:
 - the three questions to ask when writing a recursive function: the base case, the recursive call and the combination;
 - the definition of a recursive algorithm.
 
+The section on [greatest common divisors](#def-gcd) follows Section 4.3 of Vladlen Koltun's CS 103X lecture notes [-@koltun2008cs103x]:
+the definition of the greatest common divisor,
+the [lemma](#def-lemma) that $\gcd(a, b) = \gcd(b, r)$ when $a = q b + r$,
+and [Euclid's algorithm](#def-euclids-algorithm).
+
 Everything else is new:
 the exercises, the other examples, the Racket functions, the algorithm, the theorems and their proofs.
 :::
@@ -177,6 +182,50 @@ the exercises, the other examples, the Racket functions, the algorithm, the theo
 {{< slidebreak >}}
 
 {{< include _subfiles/recursion/_palindrome-recursive_exm.qmd >}}
+
+# Greatest common divisors {#sec-gcd}
+
+{{< include _subfiles/recursion/_common-divisors_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_common-divisors_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_common-divisor_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_gcd_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_gcd-exists_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_gcd_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_gcd-remainder_lem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_euclid-trace_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_euclid-trace_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_euclids-algorithm_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_euclid-racket_exm.qmd >}}
 
 # Proofs about recursive definitions {#sec-recursive-proofs}
 

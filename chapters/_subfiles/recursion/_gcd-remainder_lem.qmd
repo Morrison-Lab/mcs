@@ -1,0 +1,47 @@
+::: {#lem-gcd-remainder}
+#### Replacing a number by its remainder keeps the greatest common divisor
+
+Let $b$ be a nonzero [integer](#def-integers),
+and let $a$, $q$, and $r$ be integers with $a = q b + r$.
+Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$,
+so replacing $a$ by $r$ keeps the [greatest common divisor](#def-gcd) [@koltun2008cs103x, Lemma 4.3.1]:
+
+$$
+\gcd(a, b) = \gcd(b, r).
+$$ {#eq-gcd-remainder}
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $d$ be a [common divisor](#def-common-divisor) of $b$ and $r$.
+Then $b = d s$ and $r = d t$ for some [integers](#def-integers) $s$ and $t$, by the definition of [divides](#def-divides), so
+
+$$
+a = q b + r = q d s + d t = d (q s + t).
+$$ {#eq-gcd-remainder-a}
+
+Since $q s + t$ is an integer, $d \mid a$, and $d$ is a common divisor of $a$ and $b$.
+
+Now let $d$ be a common divisor of $a$ and $b$,
+so $a = d u$ and $b = d s$ for some integers $u$ and $s$.
+Then
+
+$$
+r = a - q b = d u - q d s = d (u - q s),
+$$ {#eq-gcd-remainder-r}
+
+so $d \mid r$, and $d$ is a common divisor of $b$ and $r$.
+
+The two pairs have the same common divisors.
+Neither pair is $0, 0$, since $b \ne 0$,
+so both [greatest common divisors](#def-gcd) exist,
+and they are the largest element of the same [set](#def-set).
+
+:::
+
+:::
