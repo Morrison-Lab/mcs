@@ -1,0 +1,23 @@
+::: {#def-euclids-algorithm}
+#### Euclid's algorithm
+
+**[Euclid's algorithm](https://en.wiktionary.org/wiki/Euclid%27s_algorithm)**
+[@koltun2008cs103x, Section 4.3]
+is the [recursive algorithm](#def-recursive-algorithm)
+that computes the [greatest common divisor](#def-gcd) $\gcd(a, b)$
+for [nonnegative integers](#def-nonnegative-integers) $a$ and $b$, not both 0:
+
+- [base case](#def-recursive-algorithm): if $b = 0$, it returns $a$;
+- recursive rule: if $b > 0$, it returns $\gcd\paren{b, \remainderf{a}{b}}$,
+  where $\remainderf{a}{b}$ is the [remainder of $a$ modulo $b$](#def-remainder).
+
+The base case is right because every [integer](#def-integers) [divides](#def-divides) 0,
+so the largest [common divisor](#def-common-divisor) of $a$ and 0 is $a$.
+The recursive rule is right by @lem-gcd-remainder,
+since $a = q b + \remainderf{a}{b}$.
+Each recursive call has a smaller second number,
+since $\remainderf{a}{b} < b$,
+and the second number is never negative,
+so the [algorithm](#def-algorithm) reaches the base case.
+
+:::

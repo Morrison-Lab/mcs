@@ -1,0 +1,17 @@
+::: {#sol-euclid-trace}
+
+Each row [divides](#def-divides) the first number by the second,
+and @lem-gcd-remainder replaces the pair by the second number and the [remainder](#def-remainder).
+
+| Pair | Division | Next pair |
+|:----:|:--------:|:---------:|
+| 252, 198 | $252 = 1 \cdot 198 + 54$ | 198, 54 |
+| 198, 54 | $198 = 3 \cdot 54 + 36$ | 54, 36 |
+| 54, 36 | $54 = 1 \cdot 36 + 18$ | 36, 18 |
+| 36, 18 | $36 = 2 \cdot 18 + 0$ | 18, 0 |
+
+So $\gcd(252, 198) = \gcd(18, 0) = 18$,
+since the largest divisor of 18 is 18
+and every [integer](#def-integers) divides 0.
+
+:::
