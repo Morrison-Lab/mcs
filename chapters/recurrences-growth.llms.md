@@ -6,7 +6,7 @@ Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-13 02:49:59 (PST)
+Last modified: 2026-12-13 11:40:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -916,6 +916,9 @@ flowchart TB
 > - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers rates of growth and solving recurrence relations in Chapter 4.
 > - Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) finds the order of growth of recursive Scheme procedures.
+
+> **NOTE:**
+>
 > - The [Algorithmic Computability and Complexity](https://morrison-lab.github.io/acc/) notes use big-O notation to define [P and NP](https://morrison-lab.github.io/acc/p-and-np.html), the classes of problems that an algorithm can solve, or check a solution to, in polynomial time. Its [Reductions](https://morrison-lab.github.io/acc/reductions.html) page turns one problem into another, to show that the first is no harder than the second, and its [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html) page measures the information in a string by the length of the shortest program that prints it.
 
 > **NOTE:**

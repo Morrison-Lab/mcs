@@ -6,7 +6,7 @@ Elements, subsets, products and operations
 
 Published
 
-Last modified: 2026-12-13 02:49:59 (PST)
+Last modified: 2026-12-13 11:40:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -901,8 +901,6 @@ flowchart TB
 > The last line applies [Theorem 6](#thm-binomial-two) with $n = N + 1$. For the five toppings, $N = 5$ gives $\frac{5 \cdot 6}{2} = 15$ choices, as in [Solution 10](#sol-toppings).
 
 > **NOTE:**
->
-> These books and articles treat sets and the logic behind them in more depth.
 >
 > - Devlin ([1993](#ref-devlin1993joy)) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
 > - Halmos ([1974](#ref-halmos1974naive)) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.

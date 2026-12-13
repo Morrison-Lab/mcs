@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-13 02:49:59 (PST)
+Last modified: 2026-12-13 11:40:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -946,13 +946,13 @@ When you read someone else’s proof, you want to be able to follow every step w
 > **NOTE:**
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.
+> - Velleman ([2019](#ref-velleman2019prove)) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
+> - Daniel Solow’s [*How to Read and Do Proofs*](https://faculty.weatherhead.case.edu/dxs8/htradp.html) (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.
 > - Stanford’s [CS 103](https://web.stanford.edu/class/cs103/) posts short guides to writing proofs, among them a guide to proofs and a [proofwriting checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/proofwriting_checklist) of eight items to check in every proof.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) teaches informal proof beside formal proof, with methods of proof for quantifiers in Chapter 12. It is optional reading, since the book is not free.
 
 > **NOTE:**
 >
-> - Velleman ([2019](#ref-velleman2019prove)) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
-> - Daniel Solow’s [*How to Read and Do Proofs*](https://faculty.weatherhead.case.edu/dxs8/htradp.html) (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.
 > - Barker-Plummer et al. ([2011](#ref-barkerplummer2011language)) treats proofs as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
 >
 > Proof assistants, in which a computer checks every step of a [formal proof](#def-formal-proof):

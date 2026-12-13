@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-13 02:49:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-13 11:40:24 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -1084,11 +1084,15 @@ f(n) = O(g(n)).
 </ul>
 <p>So <span class="math inline">\(f(n) = \Theta(\sqrt{n})\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>). Since <span class="math inline">\(\sqrt{n} \le n\)</span> for <span class="math inline">\(n \ge 1\)</span>, the body of <code>root</code> runs no more times than the body of a loop with <span class="math inline">\(n\)</span> passes: on <span class="math inline">\(n = 10^6\)</span>, its body runs <span class="math inline">\(1000\)</span> times.</p>
 </div>
-</section><section class="slide level2"><div id="read-recurrences-growth" class="reading">
+</section><section class="slide level2"><div id="read-recurrences-growth" class="reading" title="Another take">
 <ul>
 <li>James Aspnes’s <a href="http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf"><em>Notes on Discrete Mathematics</em></a>, for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.</li>
 <li>Oscar Levin’s <a href="https://discrete.openmathbooks.org/dmoi4.html"><em>Discrete Mathematics: An Open Introduction</em></a> covers rates of growth and solving recurrence relations in Chapter 4.</li>
 <li>Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> finds the order of growth of recursive Scheme procedures.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-recurrences-growth-further" class="reading" title="Going further">
+<ul>
 <li>The <a href="https://morrison-lab.github.io/acc/">Algorithmic Computability and Complexity</a> notes use big-O notation to define <a href="https://morrison-lab.github.io/acc/p-and-np.html">P and NP</a>, the classes of problems that an algorithm can solve, or check a solution to, in polynomial time. Its <a href="https://morrison-lab.github.io/acc/reductions.html">Reductions</a> page turns one problem into another, to show that the first is no harder than the second, and its <a href="https://morrison-lab.github.io/acc/kolmogorov-complexity.html">Kolmogorov complexity</a> page measures the information in a string by the length of the shortest program that prints it.</li>
 </ul>
 </div>
