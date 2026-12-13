@@ -23,14 +23,17 @@ Let $P(b)$ be the [predicate](#def-predicate)
 "for every [nonnegative integer](#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0,
 there are [integers](#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$".
 
-Suppose $b = 0$, so $a > 0$.
+Suppose $b = 0$,
+so $a > 0$.
 Then $a$ [divides](#def-divides) both $a$ and 0,
 and no divisor of $a$ is larger than $a$,
 so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
 
-Suppose $b \ge 1$, and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$.
+Suppose $b \ge 1$,
+and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$.
 By @thm-quotient-remainder, $a = q b + r$ for some integers $q$ and $r$ with $r \in \set{0, 1, \ldots, b - 1}$.
-Since $b \ge 1$, the pair $b$ and $r$ is not both 0,
+Since $b \ge 1$,
+the pair $b$ and $r$ is not both 0,
 so the [strong induction hypothesis](#def-strong-induction) $P(r)$, applied with $b$ in place of $a$,
 gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$.
 Then
