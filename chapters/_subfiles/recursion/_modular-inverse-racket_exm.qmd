@@ -23,7 +23,9 @@ returning a [list](#def-list) of $\gcd(a, b)$, $u$ and $v$:
 ```
 
 The answer matches @sol-bezout-search.
-By the proof of @thm-modular-inverse, when $\gcd(a, n) = 1$ the $u$ that `bezout` returns is an [inverse of $a$ modulo $n$](#def-modular-inverse),
+By the proof of @thm-modular-inverse,
+when $\gcd(a, n) = 1$,
+the $u$ that `bezout` returns is an [inverse of $a$ modulo $n$](#def-modular-inverse),
 and its [remainder modulo $n$](#def-remainder) is an inverse between 0 and $n - 1$.
 The function `inverse` returns that remainder, or `#f` when $\gcd(a, n) \ne 1$:
 
