@@ -1,0 +1,35 @@
+::: {#sol-bezout-search}
+
+Solved for their [remainders](#def-remainder),
+the first three lines of the table in @sol-euclid-trace say
+
+$$
+\ba
+54 &= 252 - 1 \cdot 198,
+\\36 &= 198 - 3 \cdot 54,
+\\18 &= 54 - 1 \cdot 36.
+\ea
+$$ {#eq-bezout-search-remainders}
+
+Starting from the last of these and substituting the other two in turn,
+
+$$
+\ba
+18
+&= 54 - 36
+&& \text{(third line)}
+\\&= 54 - (198 - 3 \cdot 54)
+&& \text{(substitute the second line for } 36 \text{)}
+\\&= 4 \cdot 54 - 198
+&& \text{(collect the } 54 \text{s)}
+\\&= 4 (252 - 198) - 198
+&& \text{(substitute the first line for } 54 \text{)}
+\\&= 4 \cdot 252 - 5 \cdot 198.
+&& \text{(collect the } 198 \text{s)}
+\ea
+$$ {#eq-bezout-search-substitute}
+
+So $u = 4$ and $v = -5$ work.
+To check: $4 \cdot 252 = 1008$ and $5 \cdot 198 = 990$, and $1008 - 990 = 18$.
+
+:::

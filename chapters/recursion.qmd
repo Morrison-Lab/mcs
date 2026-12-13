@@ -31,8 +31,13 @@ the definition of the greatest common divisor,
 the [lemma](#def-lemma) that $\gcd(a, b) = \gcd(b, r)$ when $a = q b + r$,
 and [Euclid's algorithm](#def-euclids-algorithm).
 
+The section on [Bezout's identity](#thm-bezout) follows Sections 4.4 and 6.2 of the same notes:
+the definition of an [integer linear combination](#def-integer-combination),
+Bezout's identity with its [proof by strong induction](#def-strong-induction),
+and the [theorem](#def-theorem) that $a$ has an [inverse modulo $n$](#def-modular-inverse) exactly when $\gcd(a, n) = 1$.
+
 Everything else is new:
-the exercises, the other examples, the Racket functions, the algorithm, the theorems and their proofs.
+the exercises, the other examples, the Racket functions, the [algorithm](#def-algorithm), the other theorems and their [proofs](#def-proof).
 :::
 
 {{< slidebreak >}}
@@ -185,6 +190,8 @@ the exercises, the other examples, the Racket functions, the algorithm, the theo
 
 # Greatest common divisors {#sec-gcd}
 
+## Euclid's algorithm {#sec-euclid}
+
 {{< include _subfiles/recursion/_common-divisors_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -226,6 +233,46 @@ the exercises, the other examples, the Racket functions, the algorithm, the theo
 {{< slidebreak >}}
 
 {{< include _subfiles/recursion/_euclid-racket_exm.qmd >}}
+
+## Bezout's identity and inverses modulo $n$ {#sec-modular-inverse}
+
+{{< include _subfiles/recursion/_bezout-search_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_bezout-search_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_integer-combination_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_bezout_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_inverse-search_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_inverse-search_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_modular-inverse_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_modular-inverse_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_no-inverse_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recursion/_modular-inverse-racket_exm.qmd >}}
 
 # Proofs about recursive definitions {#sec-recursive-proofs}
 

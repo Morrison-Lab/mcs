@@ -1,0 +1,43 @@
+::: {#exm-modular-inverse-racket}
+#### Inverses modulo $n$ in Racket
+
+<!-- no-figure: the code returns lists and numbers, so there is no data or function to plot -->
+
+The proof of @thm-bezout is recursive, like @def-euclids-algorithm:
+it finds $s$ and $t$ for the pair $b$, $r$,
+then returns $u = t$ and $v = s - t q$ for the pair $a$, $b$.
+The Racket [function](#def-function) `bezout` follows it,
+returning a [list](#def-list) of $\gcd(a, b)$, $u$ and $v$:
+
+```{racket}
+#| code-fold: false
+(define (bezout a b)
+  (if (= b 0)
+      (list a 1 0)
+      (let* ([q (quotient a b)]
+             [next (bezout b (remainder a b))]
+             [s (second next)]
+             [t (third next)])
+        (list (first next) t (- s (* t q))))))
+(bezout 252 198)
+```
+
+The answer matches @sol-bezout-search.
+By the proof of @thm-modular-inverse, when $\gcd(a, n) = 1$ the $u$ that `bezout` returns is an [inverse of $a$ modulo $n$](#def-modular-inverse),
+and its [remainder modulo $n$](#def-remainder) is an inverse between 0 and $n - 1$.
+The function `inverse` returns that remainder, or `#f` when $\gcd(a, n) \ne 1$:
+
+```{racket}
+#| code-fold: false
+(define (inverse a n)
+  (define result (bezout a n))
+  (if (= (first result) 1)
+      (modulo (second result) n)
+      #f))
+(inverse 7 40)
+(inverse 6 9)
+```
+
+The first answer matches @sol-inverse-search, and the second @exm-no-inverse.
+
+:::

@@ -1,0 +1,56 @@
+::: {#thm-bezout}
+#### Bezout's identity: the greatest common divisor is an integer linear combination
+
+Let $a$ and $b$ each be a [nonnegative integer](#def-nonnegative-integers), not both 0.
+Then the [greatest common divisor](#def-gcd) of $a$ and $b$
+is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [@koltun2008cs103x, Theorem 4.4.1]:
+there are [integers](#def-integers) $u$ and $v$ with
+
+$$
+\gcd(a, b) = u a + v b.
+$$ {#eq-bezout}
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+{{< slidebreak >}}
+
+::: proof
+
+The proof is by [strong induction](#def-strong-induction) on $b$, starting at $b = 0$.
+Let $P(b)$ be the [predicate](#def-predicate)
+"for every [nonnegative integer](#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0,
+there are [integers](#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$".
+
+Suppose $b = 0$, so $a > 0$.
+Then $a$ [divides](#def-divides) both $a$ and 0, and no divisor of $a$ is larger than $a$,
+so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
+
+Suppose $b \ge 1$, and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$.
+By @thm-quotient-remainder, $a = q b + r$ for some integers $q$ and $r$ with $r \in \set{0, 1, \ldots, b - 1}$.
+Since $b \ge 1$, the pair $b$ and $r$ is not both 0,
+so the [strong induction hypothesis](#def-strong-induction) $P(r)$, applied with $b$ in place of $a$,
+gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$.
+Then
+
+$$
+\ba
+\gcd(a, b)
+&= \gcd(b, r)
+&& \text{(} a = q b + r \text{)}
+\\&= s b + t r
+&& \text{(strong induction hypothesis)}
+\\&= s b + t (a - q b)
+&& \text{(} r = a - q b \text{)}
+\\&= t a + (s - t q) b.
+&& \text{(regroup)}
+\ea
+$$ {#eq-bezout-step}
+
+The first step of @eq-bezout-step holds by @lem-gcd-remainder.
+So $u = t$ and $v = s - t q$ are integers with $\gcd(a, b) = u a + v b$, and $P(b)$ holds.
+
+:::
+
+:::
