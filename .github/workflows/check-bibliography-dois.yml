@@ -12,6 +12,14 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+    inputs:
+      pr_number:
+        # The PR CI watchdog (pr-ci-watchdog.yml) dispatches this on the PR's
+        # branch when the PR's own run never started. This check reads the
+        # whole tree, so it needs no base and ignores the number.
+        description: 'Pull request whose head this run checks (set by the watchdog)'
+        required: false
+        type: string
 
 jobs:
   # Keep the job id (check-dois) matching the previous standalone workflow so

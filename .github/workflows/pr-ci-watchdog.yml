@@ -1,0 +1,43 @@
+# Starts the PR CI that never started (mcs#220, from Morrison-Lab/gha#2293).
+# GitHub sometimes delivers no `pull_request` event for a push, so a head has
+# no run to re-run. Every 30 minutes this lists open PRs, and for a head pushed
+# more than 20 minutes ago with no run of a listed workflow, dispatches that
+# workflow on the PR's branch with the PR's number as `pr_number`, and
+# comments once per head.
+#
+# List only workflows that run on every PR (no path filters) and declare a
+# `workflow_dispatch` input `pr_number` that checks the PR as its
+# `pull_request` run does. claude-code-review.yml reviews that PR. The other
+# four read the whole tree, so the branch head is all they need.
+# The diff-scoped check-* callers are not listed: gha's reusable checks take
+# their base from the `pull_request` event, so a dispatched run would not
+# check the PR's diff.
+name: PR CI watchdog
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pr-ci-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    permissions:
+      actions: write
+      issues: write
+      checks: read
+      pull-requests: read
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/pr-ci-watchdog.yml@v3
+    with:
+      workflows: >-
+        claude-code-review.yml,
+        check-bibliography-dois.yml,
+        check-junk-files.yml,
+        check-orphaned-submodules.yml,
+        lint-workflows.yml
