@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Solving recurrence relations, running times, and big-O notation
 
 Published
 
-Last modified: 2026-12-13 18:32:19 (PST)
+Last modified: 2026-12-13 23:21:56 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -114,7 +124,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Closed-form expression (formula))** A **closed-form expression** (or **formula**) ([Wikipedia contributors 2026b](#ref-wikipedia_closed_form_expression)) is an [expression](../chapters/expressions-algorithms.llms.md#def-expression) built from constants and variables using a finite number of operations from a list of accepted [functions](../chapters/functions.llms.md#def-function), such as [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power), roots, exponentials, logarithms, and trigonometric functions. Which functions are accepted is a convention, and a source states it when the boundary matters.
+> **Definition 3 (Closed-form expression (formula))** A **closed-form expression** (or **formula**) ([Wikipedia contributors 2026b](#ref-wikipedia_closed_form_expression)) is an [expression](../chapters/expressions-algorithms.llms.md#def-expression) built from constants and variables using a finite number of operations from a list of accepted [functions](../chapters/functions.llms.md#def-function), such as [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power), roots, exponentials, [logarithms](#def-logarithm), and trigonometric functions. Which functions are accepted is a convention, and a source states it when the boundary matters.
 
 > **NOTE:**
 >
@@ -130,13 +140,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (Least squares versus logistic regression)** Minimizing the [squared-error](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-squared-error) cost of a [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) model over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ gives the [normal equations](https://morrison-lab.github.io/mds/linear-algebra-least-squares.html#def-normal-equations) ${\mathbf{D}}^{\top} \mathbf{D} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. When ${\mathbf{D}}^{\top} \mathbf{D}$ is [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse), the unique minimizer is
+> **Example 4 (Least squares versus logistic regression)**  
+>
+> Minimizing the [squared-error](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error) cost of a [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) model over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ gives the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) ${\mathbf{D}}^{\top} \mathbf{D} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. When ${\mathbf{D}}^{\top} \mathbf{D}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), the unique minimizer is
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1} {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}},$$
 >
-> whose right-hand side is a [closed-form expression](#def-closed-form-expression), so [least squares](https://morrison-lab.github.io/mds/linear-algebra-least-squares.html#def-least-squares) has a [closed-form solution](#def-closed-form-solution).
+> whose right-hand side is a [closed-form expression](#def-closed-form-expression), so [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) has a [closed-form solution](#def-closed-form-solution).
 >
-> For logistic regression, no closed-form expression is known for a minimizer of the negative log-likelihood over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so that problem has no known closed-form solution. When a minimizer exists, an [iterative method](https://morrison-lab.github.io/mds/optimization-newton.html#def-iterative-method) approximates it.
+> For logistic regression, no closed-form expression is known for a minimizer of the negative log-likelihood over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so that problem has no known closed-form solution. When a minimizer exists, an [iterative method](https://morrison-lab.github.io/vcods/optimization-newton.html#def-iterative-method) approximates it.
 
 # 2 Solving recurrence relations by iteration
 
@@ -676,7 +688,7 @@ flowchart TB
 >
 > *Proof*. Let $N_0$ be a positive integer with $g(n) \ne 0$ for every $n \ge N_0$. In each part below, a larger $N$ still has the property it was chosen for, so we take every $N$ to be at least $N_0$.
 >
-> 1.  Take $\varepsilon = 1$ in the definition of the limit. It gives an $N$ with $r(n) \in {B_{1}\mathopen{}\left(L\right)\mathclose{}}$ for every $n \ge N$, where ${B_{1}\mathopen{}\left(L\right)\mathclose{}}$ is the open ball ([Definition: Open ball](https://morrison-lab.github.io/mds/vector-calculus-hessian.html#def-ball)) of radius $1$ around $L$. Then $r(n) < L + 1$, so $\mathopen{}\left|f(n)\right|\mathclose{} \le (L + 1) \mathopen{}\left|g(n)\right|\mathclose{}$ for every $n \ge N$. Since $r(n) \ge 0$, also $L \ge 0$, so $L + 1 > 0$. Hence $c = L + 1$ and $N$ are witnesses ([Definition 8](#def-witness)) for $f(n) = O(g(n))$.
+> 1.  Take $\varepsilon = 1$ in the definition of the limit. It gives an $N$ with $r(n) \in {B_{1}\mathopen{}\left(L\right)\mathclose{}}$ for every $n \ge N$, where ${B_{1}\mathopen{}\left(L\right)\mathclose{}}$ is the open ball ([Definition 1 in Second Partial Derivatives and the Hessian (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball)) of radius $1$ around $L$. Then $r(n) < L + 1$, so $\mathopen{}\left|f(n)\right|\mathclose{} \le (L + 1) \mathopen{}\left|g(n)\right|\mathclose{}$ for every $n \ge N$. Since $r(n) \ge 0$, also $L \ge 0$, so $L + 1 > 0$. Hence $c = L + 1$ and $N$ are witnesses ([Definition 8](#def-witness)) for $f(n) = O(g(n))$.
 > 2.  Part 1 gives $f(n) = O(g(n))$. Taking $\varepsilon = L / 2$ gives an $N$ with $r(n) \in {B_{L / 2}\mathopen{}\left(L\right)\mathclose{}}$ for every $n \ge N$. Then $r(n) > L / 2$, so $\mathopen{}\left|f(n)\right|\mathclose{} \ge (L / 2) \mathopen{}\left|g(n)\right|\mathclose{}$ for every $n \ge N$. Hence $c = L / 2$ and $N$ are witnesses for $f(n) = \Omega(g(n))$. Both bounds hold, so $f(n) = \Theta(g(n))$.
 > 3.  Suppose $c > 0$ and $N$ were witnesses for $f(n) = \Omega(g(n))$, so that $r(n) \ge c$ for every $n \ge N$. Taking $\varepsilon = c$ in the definition of the limit gives an $N'$ with $r(n) < c$ for every $n \ge N'$. An $n$ at least both $N$ and $N'$ has $r(n) \ge c$ and $r(n) < c$, which is impossible.
 > 4.  Suppose $c > 0$ and $N$ were witnesses for $f(n) = O(g(n))$, so that $r(n) \le c$ for every $n \ge N$. Taking $M = c$ gives an $N'$ with $r(n) > c$ for every $n \ge N'$. An $n$ at least both $N$ and $N'$ has $r(n) \le c$ and $r(n) > c$, which is impossible.
@@ -746,7 +758,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 12 (Logarithm)** Let $b > 1$ be a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)). For every real number $x > 0$, the **[logarithm](https://en.wiktionary.org/wiki/logarithm)** of $x$ to the base $b$ ([Wikipedia contributors 2026e](#ref-wikipedia_logarithm)), written $\log_b x$, is the real number $y$ with $b^y = x$ ([Definition: Power with a real exponent](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-real-power)).
+> **Definition 12 (Logarithm)** Let $b > 1$ be a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)). For every real number $x > 0$, the **[logarithm](https://en.wiktionary.org/wiki/logarithm)** of $x$ to the base $b$ ([Wikipedia contributors 2026e](#ref-wikipedia_logarithm)), written $\log_b x$, is the real number $y$ with $b^y = x$ ([Definition 4 in Exponentials and Logarithms (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-real-power)).
 
 > **NOTE:**
 >
@@ -904,12 +916,40 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 21 (`root` takes** $\Theta(\sqrt{n})$ steps) The algorithm `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition: Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest integer whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on input $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for natural numbers $n$.
+> **Example 21 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/direct-proof.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
 >
 > - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ ([Definition 7](#def-big-o)) with witnesses ([Definition 8](#def-witness)) $c = 1$, $N = 1$.
 > - $f(n) \ge 1$ since $n \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the definition of the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)), so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ ([Definition 9](#def-big-omega)) with $c = \frac{1}{2}$, $N = 1$.
 >
-> So $f(n) = \Theta(\sqrt{n})$ ([Definition 10](#def-big-theta)). Since $\sqrt{n} \le n$ for $n \ge 1$, the body of `root` runs no more times than the body of a loop with $n$ passes: on $n = 10^6$, its body runs $1000$ times.
+> So $f(n) = \Theta(\sqrt{n})$ ([Definition 10](#def-big-theta)). The plot shows $f(n)$ between the two bounds for $n$ from 1 to 100.
+>
+> Show code
+>
+> ``` downlit
+> inputs <- 1:100
+> steps <- tibble::tibble(n = inputs, f = floor(sqrt(inputs)))
+> bounds <- tibble::tibble(
+>   n = rep(inputs, 2),
+>   value = c(sqrt(inputs), sqrt(inputs) / 2),
+>   bound = rep(c("sqrt(n)", "sqrt(n) / 2"), each = length(inputs))
+> )
+>
+> root_plot <- ggplot2::ggplot() +
+>   ggplot2::geom_line(
+>     data = bounds,
+>     ggplot2::aes(x = n, y = value, linetype = bound)
+>   ) +
+>   ggplot2::geom_point(data = steps, ggplot2::aes(x = n, y = f), size = 1) +
+>   ggplot2::labs(
+>     x = "Input, n", y = "Passes of the body", linetype = "Bound"
+>   )
+>
+> root_plot
+> ```
+>
+> [![Points for the floor of the square root of n, for n from 1 to 100, rise in steps from 1 to 10. They stay on or below the curve of the square root of n and above the curve of half the square root of n.](recurrences-growth_files/figure-html/unnamed-chunk-7-1.png)](recurrences-growth_files/figure-html/unnamed-chunk-7-1.png)
+>
+> Since $\sqrt{n} \le n$ for $n \ge 1$, the body of `root` runs no more times than the body of a loop with $n$ passes: on $n = 10^6$, its body runs $1000$ times.
 
 > **NOTE:**
 >

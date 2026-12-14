@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-13 18:32:19 (PST)
+Last modified: 2026-12-13 23:21:56 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -386,7 +386,7 @@ flowchart TB
 >
 > **Example 11 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is irrational: no fraction of integers $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026h](#ref-wikipedia_square_root_of_2)).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/direct-proof.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026h](#ref-wikipedia_square_root_of_2)).
 > - $\pi = 3.14159\ldots$ is irrational ([Wikipedia contributors 2026f](#ref-wikipedia_proof_that_pi_is_irrational)).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 

@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-13 18:32:19 (PST)
+Last modified: 2026-12-13 23:21:56 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -151,9 +151,9 @@ flowchart TB
 > - $\Rightarrow$ (`\Rightarrow`),
 > - $\models$ (`\models`)
 >
-> to denote [logical entailment](#def-logical-entailment). $\Rightarrow$ also writes the connective [“implies”](../chapters/propositional-logic.llms.md#def-implies); $P$ entails $Q$ exactly when $P \Rightarrow Q$ is true for every choice of values for the variables in $P$ and $Q$.
+> to [denote](../chapters/expressions-algorithms.llms.md#def-denotes) [logical entailment](#def-logical-entailment). $\Rightarrow$ also writes the connective [“implies”](../chapters/propositional-logic.llms.md#def-implies); $P$ entails $Q$ exactly when $P \Rightarrow Q$ is true for every choice of values for the variables in $P$ and $Q$.
 >
-> Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) results.
+> Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) [results](#def-result).
 
 > **NOTE:**
 >
@@ -582,13 +582,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 10 (What a derivation shows)** Consider a derivation ([Definition 18](#def-derivation)) with expressions $E_0, E_1, \ldots, E_n$, where each line $E_j$ is joined to the line $E_{j-1}$ before it by $=$, $\le$ or $<$.
+> **Theorem 10 (What a derivation shows)** Consider a [derivation](#def-derivation) with [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $E_0, E_1, \ldots, E_n$, where each line $E_j$ is joined to the line $E_{j-1}$ before it by $=$, $\le$ or $<$.
 >
 > 1.  If every step is $=$, then $E_0 = E_n$.
 > 2.  If every step is $=$ or $\le$, then $E_0 \le E_n$.
 > 3.  If every step is $=$, $\le$, or $<$, and at least one step is $<$, then $E_0 < E_n$.
 >
-> The same holds with $\ge$ and $>$ in place of $\le$ and $<$.
+> The same holds with “at least” ($\ge$) and “greater than” ($>$) in place of “at most” ($\le$) and “less than” ($<$).
 
 > **NOTE:**
 >
@@ -601,10 +601,10 @@ flowchart TB
 > This holds in each case:
 >
 > - If $R$ and $S$ are both $=$, then $a = c$ ([equalities are transitive](https://morrison-lab.github.io/mds/algebra-basics.html#thm-equal-trans)).
-> - If exactly one of $R$ and $S$ is $=$, replace $b$ by the equal expression in the other relation ([substitution](https://morrison-lab.github.io/mds/algebra-basics.html#thm-substitution)). This gives the other relation between $a$ and $c$.
-> - If neither is $=$, then each of $a \mathrel{R} b$ and $b \mathrel{S} c$ is $\le$ or $<$, and $\le$ means $<$ or $=$ ([strict](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) and [non-strict inequalities](https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality)). A case with an $=$ is covered by the previous bullet, and the remaining case is $a < b$ and $b < c$, which gives $a < c$ because $<$ is transitive on the real numbers. So two steps that are each $\le$ or $<$ give $<$ if either is $<$, and they give $\le$ otherwise.
+> - If exactly one of $R$ and $S$ is $=$, replace $b$ by the equal [expression](../chapters/expressions-algorithms.llms.md#def-expression) in the other [relation](../chapters/functions.llms.md#def-relation) ([substitution](https://morrison-lab.github.io/mds/algebra-basics.html#thm-substitution)). This gives the other relation between $a$ and $c$.
+> - If neither is $=$, then each of $a \mathrel{R} b$ and $b \mathrel{S} c$ is $\le$ or $<$, and $\le$ means $<$ or $=$ ([strict](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) and [non-strict inequalities](https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality)). A case with an $=$ is covered by the previous bullet, and the remaining case is $a < b$ and $b < c$, which gives $a < c$ because $<$ is transitive on the [real numbers](../chapters/sets.llms.md#def-real-numbers). So two steps that are each $\le$ or $<$ give $<$ if either is $<$, and they give $\le$ otherwise.
 >
-> Now let $T_j$ be the relation named by the same rule applied to the first $j$ steps of the chain, with $T_0$ being $=$. We show $E_0 \mathrel{T_j} E_j$ by induction on $j$. For $j = 0$, $E_0 = E_0$. If $E_0 \mathrel{T_j} E_j$, then the step from $E_j$ to $E_{j+1}$ and the fact above give $E_0 \mathrel{T_{j+1}} E_{j+1}$. At $j = n$, $T_n$ is $=$ when every step is $=$, which is part 1. It is $\le$ or $=$ when every step is $=$ or $\le$, and $=$ implies $\le$, which is part 2. It is $<$ when some step is $<$, which is part 3.
+> Now let $T_j$ be the relation named by the same rule applied to the first $j$ steps of the chain, with $T_0$ being $=$. We show $E_0 \mathrel{T_j} E_j$ by [induction](../chapters/induction.llms.md#def-proof-by-induction) on $j$. For $j = 0$, $E_0 = E_0$. If $E_0 \mathrel{T_j} E_j$, then the step from $E_j$ to $E_{j+1}$ and the fact above give $E_0 \mathrel{T_{j+1}} E_{j+1}$. At $j = n$, $T_n$ is $=$ when every step is $=$, which is part 1. It is $\le$ or $=$ when every step is $=$ or $\le$, and $=$ [implies](../chapters/propositional-logic.llms.md#def-implies) $\le$, which is part 2. It is $<$ when some step is $<$, which is part 3.
 >
 > The argument for $\ge$ and $>$ is the same with the inequalities reversed.
 

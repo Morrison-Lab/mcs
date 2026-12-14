@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-13 18:32:19 (PST)
+Last modified: 2026-12-13 23:21:56 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -125,7 +125,7 @@ Figure 1: The derivative operator $D$ of [Example 5](#exm-operator) maps the f
 
 > **NOTE:**
 >
-> *Remark 2* (Other uses of “operator”). Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the [linear operator](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-operator).
+> *Remark 2* (Other uses of “operator”). Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the [linear operator](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-operator).
 
 > **NOTE:**
 >
@@ -732,9 +732,9 @@ Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [
 >
 > **Example 15 (Operations with one and two inputs)**  
 >
-> - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ inputs: it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
-> - Negation is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
-> - [Union](../chapters/sets.llms.md#def-union) is an operation with $2$ inputs on the [power set](../chapters/sets.llms.md#def-power-set) ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ of a set $A$: the union of two [subsets](../chapters/sets.llms.md#def-subset) of $A$ is again a subset of $A$.
+> - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ [inputs](#def-argument): it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
+> - [Negation](../chapters/propositional-logic.llms.md#def-not) is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
+> - [Union](../chapters/sets.llms.md#def-union) is an operation with $2$ inputs on the [power set](../chapters/sets.llms.md#def-power-set) ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ of a [set](../chapters/sets.llms.md#def-set) $A$: the union of two [subsets](../chapters/sets.llms.md#def-subset) of $A$ is again a subset of $A$.
 
 > **NOTE:**
 >

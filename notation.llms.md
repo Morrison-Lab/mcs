@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 18:32:19 (PST)
+Last modified: 2026-12-13 23:21:56 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.
 
@@ -13,14 +13,14 @@ Mathematical notation is not standardized. This section states the conventions t
 | $\neg$ | [not](chapters/propositional-logic.llms.md#def-not) | `\neg` |
 | $\forall$ | [for all](chapters/predicates-quantifiers.llms.md#def-universal-quantifier) | `\forall` |
 | $\exists$ | [there exists](chapters/predicates-quantifiers.llms.md#def-existential-quantifier) | `\exists` |
-| $\cup$ | union, “or” | `\cup` |
-| $\cap$ | intersection, “and” | `\cap` |
+| $\cup$ | [union](chapters/sets.llms.md#def-union), “or” | `\cup` |
+| $\cap$ | [intersection](chapters/sets.llms.md#def-intersection), “and” | `\cap` |
 | $\sum$ | [sum](https://morrison-lab.github.io/mds/algebra-sums.html#sec-summation) | `\sum` |
 | $\prod$ | product | `\prod` |
 | $\therefore$ | [therefore](chapters/direct-proof.llms.md#def-logical-entailment), thus | `\therefore` |
-| $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ | floor of $x$: largest [integer](chapters/direct-proof.llms.md#def-integers) less than or equal to $x$ | `\lfloor x \rfloor` |
+| $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ | [floor](chapters/loop-invariants.llms.md#def-floor) of $x$: largest [integer](chapters/direct-proof.llms.md#def-integers) less than or equal to $x$ | `\lfloor x \rfloor` |
 | ${\mathopen{}\left\lceil x\right\rceil\mathclose{}}$ | ceiling of $x$: smallest [integer](chapters/direct-proof.llms.md#def-integers) greater than or equal to $x$ | `\lceil x \rceil` |
-| $\mathbb{1}_{A}(x)$, ${\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}$ | indicator function ([definition](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function)): $1$ if condition holds, $0$ otherwise | `\indic{A}(x)`, `\indicp{P}` |
+| $\mathbb{1}_{A}(x)$, ${\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}$ | [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function): $1$ if condition holds, $0$ otherwise | `\indic{A}(x)`, `\indicp{P}` |
 
 Table 1: Notation used in this book
 
