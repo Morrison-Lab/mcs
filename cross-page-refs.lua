@@ -2,7 +2,7 @@
 --
 -- Quarto resolves `@def-foo` only when `#def-foo` is on the page being
 -- rendered; on a website it renders any other `@def-foo` as "?@def-foo".
--- The shared definitions included from the `mds` submodule cite each other
+-- The shared definitions included from another site's submodule cite each other
 -- this way (`_def-quantifier.qmd` cites @def-predicate), and a chapter that
 -- includes one definition rarely includes the definitions it cites.
 --
@@ -12,14 +12,25 @@
 -- on another page, with a link such as "Definition: Predicate". Citations of
 -- ids on the current page, and of bibliography keys, are left to Quarto.
 --
--- The mds definitions also link to each other as `[text](#def-foo)`, and to
--- other mds pages as `[text](number-systems.qmd#def-foo)`. Those links break
--- here too, so the filter points each at the page of this site that defines
--- the id. An id that no page here defines, cited or linked, goes to the
--- published mds page that defines it, which the filter finds by indexing the
--- mds pages the same way.
+-- The included definitions also link to each other as `[text](#def-foo)`,
+-- and to other pages of their own site as `[text](functions.qmd#def-foo)`.
+-- Those links break here too, so the filter points each at the page of this
+-- site that defines the id. An id that no page here defines, cited or linked,
+-- goes to the published page of the first site in the `fallbacks` list that defines it,
+-- which the filter finds by indexing that site's submodule the same way.
+--
+-- The same file serves mcs, fp and dsc; each names its submodules in
+-- `_quarto.yml`:
+--
+--   cross-page-refs:
+--     fallbacks: [mcs, mds]
+--
+-- Without that key the only fallback is `mds`, as in mcs.
 
 local path = pandoc.path
+
+-- The folders of a site that hold its rendered pages.
+local PAGE_DIRS = { "", "chapters" }
 
 local PREFIXES = {
   def = "Definition",
@@ -63,9 +74,9 @@ end
 -- Includes are followed relative to the file that holds them, or else
 -- relative to the page, which is how the mds pages write theirs
 -- (`mds/_subfiles/...`, through mds's `mds -> .` link). An include that
--- starts with `/` is relative to the project root `root`, as Quarto reads
--- it; mds writes its section includes that way (`/mds/_subfiles/...`).
-local function scan(file, page, found, seen, root, page_dir)
+-- starts with "/" is relative to `site_root`, the root of the site whose
+-- page this is, as Quarto reads it (mds writes `/mds/_subfiles/...`).
+local function scan(file, page, found, seen, page_dir, site_root)
   page_dir = page_dir or path.directory(file)
   if seen[file] then
     return
@@ -90,15 +101,15 @@ local function scan(file, page, found, seen, root, page_dir)
     -- submodule that a non-recursive checkout leaves empty.
     if include and not include:match("latex%-macros/") then
       local target
-      if include:sub(1, 1) == "/" then
-        target = path.normalize(path.join({ root, include:sub(2) }))
+      if include:sub(1, 1) == "/" and site_root then
+        target = path.normalize(path.join({ site_root, include:sub(2) }))
       else
         target = path.normalize(path.join({ here, include }))
-        if not exists(target) then
-          target = path.normalize(path.join({ page_dir, include }))
-        end
       end
-      scan(target, page, found, seen, root, page_dir)
+      if not exists(target) then
+        target = path.normalize(path.join({ page_dir, include }))
+      end
+      scan(target, page, found, seen, page_dir, site_root)
     end
     local id = line:match("^%s*:::+%s*{#(%a+%-[%w%-_]+)")
     local title
@@ -138,13 +149,16 @@ local function build_index(root, dirs)
   local skip = excluded_pages(root)
   for _, dir in ipairs(dirs) do
     local full = dir == "" and root or path.join({ root, dir })
-    local entries = pandoc.system.list_directory(full)
+    local ok, entries = pcall(pandoc.system.list_directory, full)
+    if not ok then
+      entries = {}
+    end
     table.sort(entries)
     for _, name in ipairs(entries) do
       local page = dir == "" and name or (dir .. "/" .. name)
       if name:match("%.qmd$") and not name:match("^_") and not skip[page] then
         local found = {}
-        scan(path.normalize(path.join({ root, page })), page, found, {}, root)
+        scan(path.normalize(path.join({ root, page })), page, found, {}, nil, root)
         for id, title in pairs(found) do
           index[id] = index[id] or {}
           table.insert(index[id], { page = page, title = title })
@@ -179,10 +193,32 @@ function Pandoc(doc)
   -- Pages are named with "/" in links, whatever the platform.
   local current = path.make_relative(path.normalize(input), root)
     :gsub(path.separator, "/")
-  local index = build_index(root, { "", "chapters" })
-  local mds_root = path.join({ root, "mds" })
-  local mds_index = build_index(mds_root, { "" })
-  local mds_site = site_url(mds_root)
+  local index = build_index(root, PAGE_DIRS)
+  -- The lab sites this one includes subfiles from, each a submodule of
+  -- this repository, in the order they are tried. A submodule that is not
+  -- checked out is skipped.
+  local names = { "mds" }
+  local config = doc.meta["cross-page-refs"]
+  if config and config.fallbacks then
+    names = {}
+    -- Quarto rewrites a metadata string that names a file or folder
+    -- relative to the page ("mcs" becomes "../mcs" on a chapter), so keep
+    -- only the last part: the submodules sit at the project root.
+    for _, name in ipairs(config.fallbacks) do
+      table.insert(names, path.filename(pandoc.utils.stringify(name)))
+    end
+  end
+  local fallbacks = {}
+  for _, name in ipairs(names) do
+    local froot = path.join({ root, name })
+    if exists(path.join({ froot, "_quarto.yml" })) then
+      table.insert(fallbacks, {
+        name = name,
+        index = build_index(froot, PAGE_DIRS),
+        site = site_url(froot),
+      })
+    end
+  end
 
   local here = {}
   local function note(el)
@@ -212,8 +248,8 @@ function Pandoc(doc)
   local site = site_url(root)
   local depth = select(2, current:gsub("/", ""))
 
-  -- The page that defines `id`, here or else in mds, and the link to it.
-  -- `named` is the page a link names, such as "algebra.qmd"; mds includes
+  -- The page that defines `id`, here or else on another site, and the link
+  -- to it. `named` is the page a link names, such as "algebra.qmd"; a site includes
   -- one subfile on several pages, so the named page wins when it has the id.
   local function resolve(id, named)
     local pages = index[id]
@@ -243,8 +279,24 @@ function Pandoc(doc)
           .. "); linking to " .. pages[1].page)
       end
     else
-      pages = mds_index[id]
-      base = mds_site
+      for _, f in ipairs(fallbacks) do
+        if f.index[id] then
+          pages = f.index[id]
+          base = f.site
+          -- Another site's reference page (functions.qmd), not its course
+          -- chapter, is the page meant for links from other sites.
+          local reference = {}
+          for _, p in ipairs(pages) do
+            if not p.page:match("^chapters/") then
+              table.insert(reference, p)
+            end
+          end
+          if #reference > 0 then
+            pages = reference
+          end
+          break
+        end
+      end
     end
     if not pages or not base then
       return nil
@@ -258,20 +310,27 @@ function Pandoc(doc)
     return base .. entry.page:gsub("%.qmd$", ".html") .. "#" .. id, entry
   end
 
-  -- An mds citation is followed only for the div types the scan sees in
-  -- full here too; an id such as a chunk-labelled figure on this site
-  -- would otherwise be taken for an mds one of the same name.
-  local function in_mds(id)
+  -- A citation of another site is followed only for the div types the scan
+  -- sees in full here too; an id such as a chunk-labelled figure on this
+  -- site would otherwise be taken for another site's one of the same name.
+  local function in_fallback(id)
     local prefix = id:match("^(%a+)%-")
-    return mds_index[id] ~= nil and prefix ~= "fig" and prefix ~= "tbl"
-      and prefix ~= "sec"
+    if prefix == "fig" or prefix == "tbl" or prefix == "sec" then
+      return false
+    end
+    for _, f in ipairs(fallbacks) do
+      if f.index[id] then
+        return true
+      end
+    end
+    return false
   end
 
   return doc:walk({
     Cite = function(cite)
       local away = {}
       for _, c in ipairs(cite.citations) do
-        if (index[c.id] or in_mds(c.id)) and not on_this_page(c.id) then
+        if (index[c.id] or in_fallback(c.id)) and not on_this_page(c.id) then
           table.insert(away, c.id)
         end
       end
@@ -286,7 +345,7 @@ function Pandoc(doc)
       local id = away[1]
       local href, entry = resolve(id)
       if not href then
-        warn("cannot link " .. id .. ": mds has no site-url")
+        warn("cannot link " .. id .. ": the site that defines it has no site-url")
         return nil
       end
       local label = PREFIXES[id:match("^(%a+)%-")] or "See"
@@ -305,7 +364,7 @@ function Pandoc(doc)
 
     -- A link to `#id` that this page lacks, or to `page.qmd#id` where
     -- `page.qmd` does not exist beside the current page: in practice both
-    -- come from mds text included here. An unresolved `#id` is left alone
+    -- come from another site's text included here. An unresolved `#id` is left alone
     -- without a warning, since the scan does not see every kind of anchor
     -- (`#refs`, a chunk label).
     Link = function(link)
@@ -329,7 +388,7 @@ function Pandoc(doc)
       if not href then
         if file ~= "" then
           warn("cannot resolve the link to " .. link.target
-            .. " on any page of this site or of mds")
+            .. " on any page of this site or of the sites it includes")
         end
         return nil
       end

@@ -47,8 +47,6 @@ Authoritative style guides:
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
   Pin updates: run `lake update` in `lean/` and commit `lake-manifest.json`
-- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), kept for `mds/references.bib`, which is in the bibliography;
-  excluded from the render (`!mds/`)
 - `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
   its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
   (`chapters/functions.qmd` and `chapters/expressions-algorithms.qmd` are the exceptions:
@@ -66,7 +64,10 @@ Authoritative style guides:
 - `cross-page-refs.lua` --- turns a cross-reference to a div on another page (`@def-predicate`, cited by an mds definition) into a link to that page;
   Quarto resolves `@id` only within a page, so without it the reference renders as "?@def-predicate".
   It also repoints the links mds text carries (`[text](#def-foo)`, `[text](number-systems.qmd#def-foo)`) at the page here that defines the id,
-  and sends an id no page here defines to the published mds page, so an mds subfile with such links can be included
+  and leaves an id no page here defines alone (`cross-page-refs: fallbacks: []` in `_quarto.yml`).
+  mcs has no notes submodule since mcs#133.
+  The same file serves mcs, ifp, and dsc, so change it in all three.
+  To cite another lab site's id, write `@mds:def-foo` or `[text](@mds:def-foo)`, which `cross-site-xrefs.lua` links from that site's published `anchor-index.json`
 - `topic-neighborhoods.lua` --- filter, vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit it here),
   that puts two diagrams on each page that the CSCI 201 topic map names:
   one at the top, of the earlier topics that the page's topics build on,
@@ -141,7 +142,7 @@ Key points:
   Write Racket code that a page shows as a `{racket}` chunk, not a plain `racket` fence,
   and show what it returns through the chunk's output rather than typing the value in the prose.
   A syntax template such as `(define (f x1 ... xn) body)` is not runnable and stays a plain fence.
-- **Submodules**: `latex-macros/` and `mds/` are the git submodules (see `.gitmodules`).
+- **Submodule**: `latex-macros/` is the only git submodule (see `.gitmodules`).
   Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`).
   Update the wordlist instead of disabling the check.
