@@ -23,12 +23,12 @@ The plot shows $f(n)$ between the two bounds for $n$ from 1 to 100.
 #|   rise in steps from 1 to 10. They stay on or below the curve of the
 #|   square root of n and above the curve of half the square root of n.
 
-n <- 1:100
-steps <- tibble::tibble(n = n, f = floor(sqrt(n)))
+inputs <- 1:100
+steps <- tibble::tibble(n = inputs, f = floor(sqrt(inputs)))
 bounds <- tibble::tibble(
-  n = rep(n, 2),
-  value = c(sqrt(n), sqrt(n) / 2),
-  bound = rep(c("sqrt(n)", "sqrt(n) / 2"), each = length(n))
+  n = rep(inputs, 2),
+  value = c(sqrt(inputs), sqrt(inputs) / 2),
+  bound = rep(c("sqrt(n)", "sqrt(n) / 2"), each = length(inputs))
 )
 
 root_plot <- ggplot2::ggplot() +
