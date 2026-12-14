@@ -22,11 +22,6 @@ jobs:
     with:
       # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
       # `_extensions/` holds vendored Quarto extensions;
-      # `latex-macros/` is the shared macros submodule;
-      # `mds/` is the mds submodule, which is not checked out here and is not rendered.
-      paths-ignore: '_extensions/**,latex-macros/**,mds/**'
+      # `latex-macros/` is the shared macros submodule.
+      paths-ignore: '_extensions/**,latex-macros/**'
       check-fragments: true
-      # Pages of the mds site that mcs does not have.
-      # The mds subfiles mcs includes link to them, and cross-page-refs.lua
-      # repoints those links at render time, so they resolve in the built site.
-      external-targets: 'algebra.qmd,algebra-basics.qmd,linear-algebra*.qmd,vector-calculus.qmd,optimization.qmd,measures.qmd,indicator-functions.qmd,calculus.qmd,functions.qmd,proof-writing.qmd,predicates-quantifiers.qmd,number-systems.qmd'

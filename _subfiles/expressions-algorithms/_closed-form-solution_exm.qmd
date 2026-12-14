@@ -1,9 +1,9 @@
 :::{#exm-closed-form-solution}
 #### Least squares versus logistic regression
 
-Minimizing the [squared-error](vector-calculus.qmd#def-squared-error) cost of a [linear](algebra.qmd#def-linear-function) model over $\vcoef$
-gives the [normal equations](linear-algebra-projections.qmd#def-normal-equations) $\stprod{\design} \vcoef = \tp{\design} \vy$.
-When $\stprod{\design}$ is [invertible](linear-algebra-special-matrices.qmd#def-matrix-inverse),
+Minimizing the [squared-error](@vcods:def-squared-error) cost of a [linear](@mds:def-linear-function) model over $\vcoef$
+gives the [normal equations](@lads:def-normal-equations) $\stprod{\design} \vcoef = \tp{\design} \vy$.
+When $\stprod{\design}$ is [invertible](@lads:def-matrix-inverse),
 the unique minimizer is
 
 $$
@@ -11,11 +11,11 @@ $$
 $$
 
 whose right-hand side is a [closed-form expression](#def-closed-form-expression),
-so [least squares](linear-algebra-projections.qmd#def-least-squares) has a [closed-form solution](#def-closed-form-solution).
+so [least squares](@lads:def-least-squares) has a [closed-form solution](#def-closed-form-solution).
 
 For logistic regression, no closed-form expression is known for a minimizer
 of the negative log-likelihood over $\vcoef$,
 so that problem has no known closed-form solution.
-When a minimizer exists, an [iterative method](optimization.qmd#def-iterative-method) approximates it. <!-- check-term-links: allow -->
+When a minimizer exists, an [iterative method](@vcods:def-iterative-method) approximates it.
 
 :::

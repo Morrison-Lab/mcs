@@ -28,6 +28,6 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-swallowed-citations.yml@v3
     with:
       # Vendored and submodule files are not ours to edit.
-      paths-ignore: '_extensions/**,mds/**'
+      paths-ignore: '_extensions/**'
       # A manual run has no PR to diff against; make it report the whole tree.
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}

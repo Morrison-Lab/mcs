@@ -5,7 +5,7 @@ Let $f$ and $g$ be [functions](#def-function)
 from the [positive integers](#def-positive-integer) to the [real numbers](#def-real-numbers),
 with $g(n)$ nonzero ($g(n) \ne 0$) for every $n$ from some point on,
 and let $r(n) = \abs{f(n)} / \abs{g(n)}$ for those $n$.
-Write $r(n) \to L$ when $L$ is the [limit](#def-sequence-limit) of $r(n)$ as $n \to \infty$.
+Write $r(n) \to L$ when $L$ is the [limit](@mds:def-sequence-limit) of $r(n)$ as $n \to \infty$.
 If the ratio $r(n)$ has a finite limit,
 then $f(n)$ is big-O of $g(n)$ (@def-big-o):
 
@@ -42,7 +42,7 @@ so we take every $N$ to be at least $N_0$.
 
 1. Take $\varepsilon = 1$ in the definition of the limit.
    It gives an $N$ with $r(n) \in \ball{L}{1}$ for every $n \ge N$,
-   where $\ball{L}{1}$ is the open ball (@def-ball) of radius $1$ around $L$.
+   where $\ball{L}{1}$ is the open ball (@vcods:def-ball) of radius $1$ around $L$.
    Then $r(n) < L + 1$,
    so $\abs{f(n)} \le (L + 1) \abs{g(n)}$ for every $n \ge N$.
    Since $r(n) \ge 0$, also $L \ge 0$,

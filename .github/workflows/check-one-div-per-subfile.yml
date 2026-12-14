@@ -21,8 +21,7 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-one-div-per-subfile.yml@v3
     with:
       fail: true
-      # Vendored Quarto extensions and the mds submodule are not ours to edit here.
+      # Vendored Quarto extensions are not ours to edit here.
       paths-ignore: |
         _extensions/**
-        mds/**
         _subfiles/**

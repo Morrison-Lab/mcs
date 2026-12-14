@@ -1,11 +1,14 @@
 profile:
   default: website
 
-# mds/references.bib holds the citations in the definitions included from the
-# mds submodule.
 bibliography:
   - references.bib
-  - mds/references.bib
+
+# Read by cross-page-refs.lua: no other site is a submodule here, so an id
+# no page of this site defines is left alone. Cite another lab site's id as
+# @mds:def-foo instead (cross-site-xrefs.lua).
+cross-page-refs:
+  fallbacks: []
 
 editor_options:
   chunk_output_type: console
