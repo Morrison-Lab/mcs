@@ -11,6 +11,39 @@ Let $f(n) = \floor{\sqrt{n}}$, for [natural numbers](#def-natural-numbers) $n$.
   so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ (@def-big-omega) with $c = \frac{1}{2}$, $N = 1$.
 
 So $f(n) = \Theta(\sqrt{n})$ (@def-big-theta).
+The plot shows $f(n)$ between the two bounds for $n$ from 1 to 100.
+
+```{r}
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Points for the floor of the square root of n, for n from 1 to 100,
+#|   rise in steps from 1 to 10. They stay on or below the curve of the
+#|   square root of n and above the curve of half the square root of n.
+
+n <- 1:100
+steps <- tibble::tibble(n = n, f = floor(sqrt(n)))
+bounds <- tibble::tibble(
+  n = rep(n, 2),
+  value = c(sqrt(n), sqrt(n) / 2),
+  bound = rep(c("sqrt(n)", "sqrt(n) / 2"), each = length(n))
+)
+
+root_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = bounds,
+    ggplot2::aes(x = n, y = value, linetype = bound)
+  ) +
+  ggplot2::geom_point(data = steps, ggplot2::aes(x = n, y = f), size = 1) +
+  ggplot2::labs(
+    x = "Input, n", y = "Passes of the body", linetype = "Bound"
+  )
+
+root_plot
+```
+
 Since $\sqrt{n} \le n$ for $n \ge 1$, the body of `root` runs no more times than the body of a loop with $n$ passes:
 on $n = 10^6$, its body runs $1000$ times.
 
