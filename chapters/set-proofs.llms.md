@@ -6,7 +6,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-13 11:40:24 (PST)
+Last modified: 2026-12-13 18:32:19 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -382,6 +382,11 @@ flowchart TB
 > - Intersection World and Union World prove facts about [intersections](../chapters/sets.llms.md#def-intersection) and [unions](../chapters/sets.llms.md#def-union), such as $A \cap B = B \cap A$, each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
 > - Combination World proves [De Morgan’s law for a union](#thm-de-morgan), [De Morgan’s law for an intersection](#thm-de-morgan-intersection), and the distributive laws for $\cap$ and $\cup$.
 > - Family Intersection World, Family Union World and Family Combination World take the [intersection](../chapters/sets.llms.md#def-indexed-intersection) and the [union](../chapters/sets.llms.md#def-indexed-union) of a [family of sets](../chapters/sets.llms.md#def-collection). The game takes them over the sets in a family $F$ rather than over an index set $I$; the result is the same set when $F = {\mathopen{}\left\{A_i : i \in I\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proofs](../chapters/direct-proof.llms.md#def-proof) about [sets](../chapters/sets.llms.md#def-set), including [subset](../chapters/sets.llms.md#def-subset) and set-equality proofs, in Chapter 8.
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/sets.html) shows how to prove set inclusion in Section 5.10 of Chapter 5.
 
 # References
 

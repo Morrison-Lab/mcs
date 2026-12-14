@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-13 11:40:24 (PST)
+Last modified: 2026-12-13 18:32:19 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -833,6 +833,11 @@ if (knitr::is_html_output()) {
 ```
 
 Figure 10: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 17](#exm-logistic-function).
+
+> **NOTE:**
+>
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [functions](#def-function) in Chapter 12: [injective](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-injective) and [surjective functions](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-surjective), [composition](#def-composition), [inverses](#def-inverse-function), and [images](#def-image) and [preimages](#def-preimage).
+> - Margaret Fleck’s *Building Blocks for Theoretical Computer Science* covers images, [onto functions](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-surjective), and composition in [Chapter 7](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/functions-onto.html). It covers [one-to-one functions](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-injective) and [bijections](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-bijective) in [Chapter 8](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/functions-one-to-one.html).
 
 > **NOTE:**
 >

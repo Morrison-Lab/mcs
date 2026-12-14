@@ -6,7 +6,7 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-13 11:40:24 (PST)
+Last modified: 2026-12-13 18:32:19 (PST)
 
 > **NOTE:**
 >
@@ -286,6 +286,10 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 > **NOTE:**
 >
 > *Solution 5*. $(a x + b)\,x + c$, Horner’s form. It uses two multiplications and two additions, where the first form, with $x^2$ computed as $x \cdot x$, uses three multiplications and two additions. The two [expressions](#def-expression) denote the same [function](../chapters/functions.llms.md#def-function) and describe different [algorithms](#def-algorithm).
+
+> **NOTE:**
+>
+> - Margaret Fleck’s *Building Blocks for Theoretical Computer Science* draws the [parse tree](#def-parse-tree) of an arithmetic [expression](#def-expression) in [Chapter 14](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/trees.html) (Sections 14.1 and 14.5), and writes [algorithms](#def-algorithm) as pseudocode, with nested loops, binary search, and mergesort, in [Chapter 16](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/algorithms.html).
 
 # Definitions on this page
 

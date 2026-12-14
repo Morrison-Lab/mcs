@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-13 11:40:24 (PST)
+Last modified: 2026-12-13 18:32:19 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -509,6 +509,11 @@ flowchart TB
 > - Try a direct proof ([Definition: Direct proof](../chapters/direct-proof.llms.md#def-direct-proof)) first.
 > - Try the contrapositive ([Definition 2](#def-proof-by-contrapositive)) when $\neg Q$ is the easier assumption ([Remark 1](#rem-contrapositive-template)).
 > - Try contradiction ([Definition 3](#def-proof-by-contradiction)) when the proposition says that something does not exist or is not true, as in “no integers satisfy”, “is irrational” or “infinitely many”: its negation hands you an object to work with.
+
+> **NOTE:**
+>
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proof by contrapositive](#def-proof-by-contrapositive) in Chapter 5 and [proof by contradiction](#def-proof-by-contradiction) in Chapter 6.
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/contradiction.html) covers proof by contradiction in Chapter 18, with the [proofs](../chapters/direct-proof.llms.md#def-proof) that $\sqrt{2}$ is [irrational](#def-irrational-numbers) (18.2) and that there are infinitely many [primes](#def-prime) (18.3).
 
 > **NOTE:**
 >

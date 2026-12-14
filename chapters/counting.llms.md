@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-13 11:40:24 (PST)
+Last modified: 2026-12-13 18:32:19 (PST)
 
 > **NOTE:**
 >
@@ -299,6 +299,11 @@ Last modified: 2026-12-13 11:40:24 (PST)
 > **NOTE:**
 >
 > *Remark 3* (Pigeons and holes). The name comes from the picture of $n + 1$ pigeons flying into $n$ holes: some hole must get at least two pigeons ([Wikipedia contributors 2026c](#ref-wikipedia_pigeonhole_principle)). In the language of [functions](../chapters/functions.llms.md#def-function), the [pigeonhole principle](#thm-pigeonhole) says that a function from a larger [finite set](../chapters/sets.llms.md#def-finite-set) to a smaller one is never [injective](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-injective).
+
+> **NOTE:**
+>
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers counting in Chapter 3: the multiplication, addition, and subtraction principles, [permutations](#def-permutation), counting [subsets](../chapters/sets.llms.md#def-subset), inclusion-exclusion, and the pigeonhole principle.
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/functions-one-to-one.html) covers the pigeonhole principle and permutations in Sections 8.3 and 8.4.
 
 # Definitions on this page
 

@@ -6,7 +6,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-13 11:40:24 (PST)
+Last modified: 2026-12-13 18:32:19 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -905,6 +905,10 @@ flowchart TB
 > \end{aligned}$$
 >
 > So the inequalities hold for $n$, and by strong induction they hold for every positive integer $n$.
+
+> **NOTE:**
+>
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/recursive-definition.html) covers [recursive definitions](#def-recursive-definition), and [proofs](../chapters/direct-proof.llms.md#def-proof) about them, in Chapter 13.
 
 > **NOTE:**
 >
