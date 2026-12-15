@@ -201,6 +201,106 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 <script type="application/json" id="racket-doc-links-map">{"python":{"print":"https://docs.python.org/3.14/builtins/functions.html#print"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -228,106 +328,6 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   font-style: normal;
   content: '\f518' !important;
   background-image: none;
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -930,7 +930,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-15 01:12:06 (PST)</p>
+      <p class="date">Last modified: 2026-12-15 12:22:51 (PST)</p>
     </div>
   </div>
   
@@ -989,8 +989,10 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Two expressions for one function)</strong></span> The <a href="#def-expression">expressions</a> <span class="math inline">\(a x^2 + b x + c\)</span> and <span class="math inline">\((a x + b)\,x + c\)</span> <a href="#def-denotes">denote</a> the same <a href="../chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> for any fixed <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, because they give the same value at every <span class="math inline">\(x\)</span>.</p>
-<p>Precedence parses <span class="math inline">\(a x^2 + b x + c\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(a\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(b\)</span> multiplies <span class="math inline">\(x\)</span>, and the three products are added. The parentheses in <span class="math inline">\((a x + b)\,x + c\)</span> force a different tree: <span class="math inline">\(a\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(b\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(c\)</span> is added.</p>
+<p><span class="theorem-title"><strong>Example 1 (Two expressions for one function)</strong></span> &nbsp;</p>
+<!-- no-figure: the two parse trees this example describes are drawn in the parse-trees figure on the same page -->
+<p>The <a href="#def-expression">expressions</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> and <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> <a href="#def-denotes">denote</a> the same <a href="../chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> for any fixed <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span>, because they give the same value at every <span class="math inline">\(x\)</span>.</p>
+<p>Precedence parses <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(\beta_{1}\)</span> multiplies <span class="math inline">\(x\)</span>, and the three products are added. The parentheses in <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> force a different <a href="#def-parse-tree">parse tree</a>: <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(\beta_{1}\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(\beta_{0}\)</span> is added.</p>
 </div>
 </div>
 </div>
@@ -1014,7 +1016,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="exm-parse-tree" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The parse tree of a polynomial)</strong></span> The <a href="#def-parse-tree">parse tree</a> of <span class="math inline">\((a x + b)\,x + c\)</span>, with each operation having two children, is drawn in <a href="#fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a> (left) and written out as a list here:</p>
+<p><span class="theorem-title"><strong>Example 2 (The parse tree of a polynomial)</strong></span> The <a href="#def-parse-tree">parse tree</a> of <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span>, with each <a href="../chapters/functions.html#def-operation">operation</a> having two children, is drawn in <a href="#fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a> (left) and written out as a list here:</p>
 <ul>
 <li>the root <span class="math inline">\(+\)</span>, whose children are
 <ul>
@@ -1022,18 +1024,18 @@ window.Quarto = {
 <ul>
 <li>the node <span class="math inline">\(+\)</span>, whose children are
 <ul>
-<li>the node <span class="math inline">\(\times\)</span>, whose children are the leaves <span class="math inline">\(a\)</span> and <span class="math inline">\(x\)</span>,</li>
-<li>the leaf <span class="math inline">\(b\)</span>;</li>
+<li>the node <span class="math inline">\(\times\)</span>, whose children are the leaves <span class="math inline">\(\beta_{2}\)</span> and <span class="math inline">\(x\)</span>,</li>
+<li>the leaf <span class="math inline">\(\beta_{1}\)</span>;</li>
 </ul>
 </li>
 <li>the leaf <span class="math inline">\(x\)</span>;</li>
 </ul>
 </li>
-<li>the leaf <span class="math inline">\(c\)</span>.</li>
+<li>the leaf <span class="math inline">\(\beta_{0}\)</span>.</li>
 </ul>
 </li>
 </ul>
-<p>Read from the leaves up, the tree says to multiply <span class="math inline">\(a\)</span> by <span class="math inline">\(x\)</span>, add <span class="math inline">\(b\)</span>, multiply by <span class="math inline">\(x\)</span>, and add <span class="math inline">\(c\)</span>. The <a href="#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> has a different tree (<a href="#fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a>, right). Its root is the <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(a x^2 + b x\)</span> and <span class="math inline">\(c\)</span>, and the first of these is a <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(a x^2\)</span> and <span class="math inline">\(b x\)</span>.</p>
+<p>Read from the leaves up, the parse tree says to multiply <span class="math inline">\(\beta_{2}\)</span> by <span class="math inline">\(x\)</span>, add <span class="math inline">\(\beta_{1}\)</span>, multiply by <span class="math inline">\(x\)</span>, and add <span class="math inline">\(\beta_{0}\)</span>. The <a href="#def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> has a different parse tree (<a href="#fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a>, right). Its root is the <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x\)</span> and <span class="math inline">\(\beta_{0}\)</span>, and the first of these children is a <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(\beta_{2} x^2\)</span> and <span class="math inline">\(\beta_{1} x\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1041,20 +1043,22 @@ window.Quarto = {
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Each tree is a nested list: the first element is the node's label,</span></span>
 <span><span class="co"># and the remaining elements are its children.</span></span>
 <span><span class="va">times</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/utf8Conversion.html">intToUtf8</a></span><span class="op">(</span><span class="fl">215</span><span class="op">)</span></span>
+<span><span class="co"># The coefficients beta_2, beta_1 and beta_0, written with Unicode subscripts.</span></span>
+<span><span class="va">beta</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">j</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/utf8Conversion.html">intToUtf8</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">946</span>, <span class="fl">8320</span> <span class="op">+</span> <span class="va">j</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">trees</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>  <span class="st">"(a * x + b) * x + c"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  <span class="st">"(beta[2] * x + beta[1]) * x + beta[0]"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"+"</span>,</span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"+"</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="st">"a"</span>, <span class="st">"x"</span><span class="op">)</span>, <span class="st">"b"</span><span class="op">)</span>, <span class="st">"x"</span><span class="op">)</span>,</span>
-<span>    <span class="st">"c"</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"+"</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html">beta</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, <span class="st">"x"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html">beta</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>, <span class="st">"x"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/Special.html">beta</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  <span class="st">"a * x^2 + b * x + c"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  <span class="st">"beta[2] * x^2 + beta[1] * x + beta[0]"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"+"</span>,</span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
 <span>      <span class="st">"+"</span>,</span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="st">"a"</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"^"</span>, <span class="st">"x"</span>, <span class="st">"2"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="st">"b"</span>, <span class="st">"x"</span><span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html">beta</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"^"</span>, <span class="st">"x"</span>, <span class="st">"2"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">times</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html">beta</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, <span class="st">"x"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="st">"c"</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/Special.html">beta</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -1140,12 +1144,13 @@ window.Quarto = {
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-parse-trees" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-parse-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="math inline">\((a x + b)\,x + c\)</span> and <span class="math inline">\(a x^2 + b x + c\)</span>. Each operation is a node with one child per <a href="../chapters/functions.html#def-argument">argument</a>, and the leaves are the symbols that are not operations. The caret is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> operation, which takes a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> and an <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a>.
+Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> and <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>. Each operation is a node with one child per <a href="../chapters/functions.html#def-argument">argument</a>, and the leaves are the symbols that are not operations. The caret is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> operation, which takes a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> and an <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a>.
 </figcaption><div aria-describedby="fig-parse-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!-- figure-placement: allow -->
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The parse trees of (a x + b)\,x + c and a x^2 + b x + c. Each operation is a node with one child per argument, and the leaves are the symbols that are not operations. The caret is the power operation, which takes a base and an exponent."><img src="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" class="img-fluid figure-img" alt="Two parse trees, drawn with the root at the top. In the left tree the root plus has children times and the leaf c. That times has children plus and the leaf x. The plus below it has children times and the leaf b, and that times has the leaves a and x. In the right tree the root plus has children plus and the leaf c. That plus has two children, both times. The first times has the leaf a and a power node with leaves x and 2. The second times has the leaves b and x." width="672"></a></p>
+<figure class="figure"><p><a href="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The parse trees of (\beta_{2} x + \beta_{1})\,x + \beta_{0} and \beta_{2} x^2 + \beta_{1} x + \beta_{0}. Each operation is a node with one child per argument, and the leaves are the symbols that are not operations. The caret is the power operation, which takes a base and an exponent."><img src="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" class="img-fluid figure-img" alt="Two parse trees, drawn with the root at the top. In the left tree the root plus has children times and the leaf beta 0. That times has children plus and the leaf x. The plus below it has children times and the leaf beta 1, and that times has the leaves beta 2 and x. In the right tree the root plus has children plus and the leaf beta 0. That plus has two children, both times. The first times has the leaf beta 2 and a power node with leaves x and 2. The second times has the leaves beta 1 and x." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1199,7 +1204,9 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 </div>
 <div class="callout-body-container">
 <div id="exm-algorithm" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Two algorithms for one function)</strong></span> Take the <a href="../chapters/functions.html#def-function">function</a> that <a href="#exm-expression" class="quarto-xref">Example&nbsp;1</a> writes two ways. Evaluating the tree of <span class="math inline">\(a x^2 + b x + c\)</span>, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, takes three multiplications and two additions. Evaluating the tree of Horner’s form <span class="math inline">\((a x + b)\,x + c\)</span> takes two multiplications and two additions. We evaluate both forms at <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = -3\)</span>, <span class="math inline">\(c = 5\)</span> and <span class="math inline">\(x = 1.5\)</span>, in R and in Python, and give each intermediate quantity a name. (The code calls <span class="math inline">\(c\)</span> <code>c0</code>, because <code>c</code> is a built-in function in R.) The two <a href="#def-algorithm">algorithms</a> <a href="#def-computes">compute</a> the same function, so the two <a href="../chapters/functions.html#def-value">values</a> must agree.</p>
+<p><span class="theorem-title"><strong>Example 3 (Two algorithms for one function)</strong></span> &nbsp;</p>
+<!-- no-figure: the point is the number of arithmetic steps, which the code counts; both parse trees are drawn in the parse-trees figure -->
+<p>Take the <a href="../chapters/functions.html#def-function">function</a> that <a href="#exm-expression" class="quarto-xref">Example&nbsp;1</a> writes two ways. Evaluating the <a href="#def-parse-tree">parse tree</a> of <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, takes three multiplications and two additions. Evaluating the parse tree of Horner’s form <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> takes two multiplications and two additions. We evaluate both forms at <span class="math inline">\(\beta_{2} = 2\)</span>, <span class="math inline">\(\beta_{1} = -3\)</span>, <span class="math inline">\(\beta_{0}= 5\)</span>, and <span class="math inline">\(x = 1.5\)</span>, in R and in Python, and give each intermediate quantity a name. (The code writes <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span> as <code>beta2</code>, <code>beta1</code>, and <code>beta0</code>.) The two <a href="#def-algorithm">algorithms</a> <a href="#def-computes">compute</a> the same function, so the two <a href="../chapters/functions.html#def-value">values</a> must agree.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li>
@@ -1208,17 +1215,17 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
-<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">3</span></span>
-<span><span class="va">c0</span> <span class="op">&lt;-</span> <span class="fl">5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">beta2</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
+<span><span class="va">beta1</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">3</span></span>
+<span><span class="va">beta0</span> <span class="op">&lt;-</span> <span class="fl">5</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">1.5</span></span>
 <span><span class="co"># Expanded form: 3 multiplications, 2 additions</span></span>
-<span><span class="va">square_term</span> <span class="op">&lt;-</span> <span class="va">a</span> <span class="op">*</span> <span class="va">x</span> <span class="op">*</span> <span class="va">x</span></span>
-<span><span class="va">linear_term</span> <span class="op">&lt;-</span> <span class="va">b</span> <span class="op">*</span> <span class="va">x</span></span>
-<span><span class="va">expanded</span> <span class="op">&lt;-</span> <span class="va">square_term</span> <span class="op">+</span> <span class="va">linear_term</span> <span class="op">+</span> <span class="va">c0</span></span>
+<span><span class="va">square_term</span> <span class="op">&lt;-</span> <span class="va">beta2</span> <span class="op">*</span> <span class="va">x</span> <span class="op">*</span> <span class="va">x</span></span>
+<span><span class="va">linear_term</span> <span class="op">&lt;-</span> <span class="va">beta1</span> <span class="op">*</span> <span class="va">x</span></span>
+<span><span class="va">expanded</span> <span class="op">&lt;-</span> <span class="va">square_term</span> <span class="op">+</span> <span class="va">linear_term</span> <span class="op">+</span> <span class="va">beta0</span></span>
 <span><span class="co"># Horner's form: 2 multiplications, 2 additions</span></span>
-<span><span class="va">inner</span> <span class="op">&lt;-</span> <span class="va">a</span> <span class="op">*</span> <span class="va">x</span> <span class="op">+</span> <span class="va">b</span></span>
-<span><span class="va">horner</span> <span class="op">&lt;-</span> <span class="va">inner</span> <span class="op">*</span> <span class="va">x</span> <span class="op">+</span> <span class="va">c0</span></span>
+<span><span class="va">inner</span> <span class="op">&lt;-</span> <span class="va">beta2</span> <span class="op">*</span> <span class="va">x</span> <span class="op">+</span> <span class="va">beta1</span></span>
+<span><span class="va">horner</span> <span class="op">&lt;-</span> <span class="va">inner</span> <span class="op">*</span> <span class="va">x</span> <span class="op">+</span> <span class="va">beta0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">square_term</span>, <span class="va">linear_term</span>, <span class="va">expanded</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  4.5 -4.5  5.0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">inner</span>, <span class="va">horner</span><span class="op">)</span></span>
@@ -1227,17 +1234,17 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">2</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="op">-</span><span class="dv">3</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>c0 <span class="op">=</span> <span class="dv">5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>beta2 <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>beta1 <span class="op">=</span> <span class="op">-</span><span class="dv">3</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>beta0 <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="fl">1.5</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Expanded form: 3 multiplications, 2 additions</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>square_term <span class="op">=</span> a <span class="op">*</span> x <span class="op">*</span> x</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>linear_term <span class="op">=</span> b <span class="op">*</span> x</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>expanded <span class="op">=</span> square_term <span class="op">+</span> linear_term <span class="op">+</span> c0</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>square_term <span class="op">=</span> beta2 <span class="op">*</span> x <span class="op">*</span> x</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>linear_term <span class="op">=</span> beta1 <span class="op">*</span> x</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>expanded <span class="op">=</span> square_term <span class="op">+</span> linear_term <span class="op">+</span> beta0</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Horner's form: 2 multiplications, 2 additions</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>inner <span class="op">=</span> a <span class="op">*</span> x <span class="op">+</span> b</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>horner <span class="op">=</span> inner <span class="op">*</span> x <span class="op">+</span> c0</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>inner <span class="op">=</span> beta2 <span class="op">*</span> x <span class="op">+</span> beta1</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>horner <span class="op">=</span> inner <span class="op">*</span> x <span class="op">+</span> beta0</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(square_term, linear_term, expanded)</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4.5 -4.5 5.0</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(inner, horner)</span>
@@ -1246,7 +1253,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 </div>
 </div>
 </div>
-<p>The expanded form adds 4.5, -4.5 and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same <a href="../chapters/functions.html#def-value">value</a>.</p>
+<p>The expanded form adds 4.5, -4.5, and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same <a href="../chapters/functions.html#def-value">value</a>.</p>
 </div>
 </div>
 </div>
@@ -1343,7 +1350,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div class="callout-body-container">
 <div id="exr-expression-or-algorithm-part2" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Is an expression an algorithm? (part 2))</strong></span> Use the setup of <a href="#exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Which of the three does <span class="math inline">\(a x^2 + b x + c\)</span> name: a <a href="../chapters/functions.html#def-function">function</a>, an <a href="#def-expression">expression</a> or an <a href="#def-algorithm">algorithm</a>?</p>
+<p>Which of the three does <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> name: a <a href="../chapters/functions.html#def-function">function</a>, an <a href="#def-expression">expression</a>, or an <a href="#def-algorithm">algorithm</a>?</p>
 </div>
 </div>
 </div>
@@ -1374,7 +1381,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div class="callout-body-container">
 <div id="exr-expression-or-algorithm-part3" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Is an expression an algorithm? (part 3))</strong></span> Use the setup of <a href="#exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Does the <a href="#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> tell you which arithmetic steps to carry out?</p>
+<p>Does the <a href="#def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> tell you which arithmetic steps to carry out?</p>
 </div>
 </div>
 </div>
@@ -1405,7 +1412,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div class="callout-body-container">
 <div id="exr-expression-or-algorithm-part4" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Is an expression an algorithm? (part 4))</strong></span> Use the setup of <a href="#exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>What do the rules of precedence (PEMDAS) contribute to the <a href="#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span>?</p>
+<p>What do the rules of precedence (PEMDAS) contribute to the <a href="#def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>?</p>
 </div>
 </div>
 </div>
@@ -1423,7 +1430,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-expression-or-algorithm-part4" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(a x^2 + b x + c\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(a\)</span>, and that grouping is a <a href="#def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="#def-expression">expression</a>, not a step in an <a href="#def-algorithm">algorithm</a> that evaluates it.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(\beta_{2}\)</span>, and that grouping is a <a href="#def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="#def-expression">expression</a>, not a step in an <a href="#def-algorithm">algorithm</a> that evaluates it.</p>
 </div>
 </div>
 </div>
@@ -1436,7 +1443,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div class="callout-body-container">
 <div id="exr-expression-or-algorithm-part5" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Is an expression an algorithm? (part 5))</strong></span> Use the setup of <a href="#exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Write a second <a href="#def-expression">expression</a> that <a href="#def-denotes">denotes</a> the same <a href="../chapters/functions.html#def-function">function</a> as <span class="math inline">\(a x^2 + b x + c\)</span> and needs fewer multiplications.</p>
+<p>Give a second <a href="#def-expression">expression</a> that <a href="#def-denotes">denotes</a> the same <a href="../chapters/functions.html#def-function">function</a> as <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> and needs fewer multiplications.</p>
 </div>
 </div>
 </div>
@@ -1454,7 +1461,7 @@ Figure&nbsp;1: The <a href="#def-parse-tree">parse trees</a> of <span class="mat
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-expression-or-algorithm-part5" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\((a x + b)\,x + c\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="#def-expression">expressions</a> denote the same <a href="../chapters/functions.html#def-function">function</a> and describe different <a href="#def-algorithm">algorithms</a>.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="#def-expression">expressions</a> denote the same <a href="../chapters/functions.html#def-function">function</a> and describe different <a href="#def-algorithm">algorithms</a>.</p>
 </div>
 </div>
 </div>
