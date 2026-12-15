@@ -19,11 +19,12 @@ So $(x, y) \in L_2$.
 ($\supseteq$)
 Let $p \in L_2$.
 Then $p = (t, 2t + 1)$ for some real number $t$.
-Its coordinates, $x = t$ and $y = 2t + 1$, are real numbers,
-and they pass $L_1$'s test, since $y = 2t + 1 = 2x + 1$.
+Its first coordinate is $t$ and its second is $2t + 1$.
+Both are real numbers, and the second is $2$ times the first plus $1$,
+so $p$ passes $L_1$'s test.
 So $p \in L_1$.
 
-So the two sets are equal (@thm-double-inclusion).
+So the two sets are equal, by [double inclusion](#thm-double-inclusion).
 
 Each description suits a different task.
 To check whether the point $(3, 7)$ is on the line, use $L_1$'s test:
@@ -58,7 +59,7 @@ line_plot <- ggplot2::ggplot() +
     hjust = -0.2
   ) +
   ggplot2::coord_cartesian(xlim = c(-2.5, 2.5), ylim = c(-4, 6)) +
-  ggplot2::labs(x = "x", y = "y")
+  ggplot2::labs(x = "First coordinate, x", y = "Second coordinate, y")
 
 line_plot
 ```
