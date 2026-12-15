@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-15 14:34:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 15:00:14 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -521,6 +521,10 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </section><section class="slide level2"><div id="def-algorithm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Algorithm)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/algorithm">algorithm</a></strong> <span class="citation" data-cites="wikipedia_algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a finite list of unambiguous steps that, applied to any valid input, halts and returns an output.</p>
 </div>
+</section><section class="slide level2"><div id="rem-algorithms-halt" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Every algorithm halts). </span>Every <a href="#/def-algorithm">algorithm</a> halts on every valid <a href="../chapters/functions.html#def-argument">input</a>, because the definition requires it. <span class="citation" data-cites="knuth1997art">Knuth (<a href="#/references" role="doc-biblioref" onclick="">1997, sec. 1.1</a>)</span> calls this requirement <em>finiteness</em>. He calls a procedure that has every other property of an algorithm, but may run forever on some input, a <em>computational method</em>. So a program that loops forever on some valid input is not an algorithm, and if it has every other property of one, it is a computational method.</p>
+<p>No algorithm can tell, for every program and every input, whether the program halts on that input. That question is the <a href="https://morrison-lab.github.io/acc/computability.html#def-halting-problem">halting problem</a>, and it is <a href="https://morrison-lab.github.io/acc/computability.html#thm-halting-undecidable">undecidable</a>. So no general test decides whether a given procedure is an algorithm in the sense of the definition.</p>
+</div>
 </section><section class="slide level2"><div id="def-computes" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Computes)</strong></span> An <a href="#/def-algorithm">algorithm</a> <strong><a href="https://en.wiktionary.org/wiki/computes">computes</a></strong> a <a href="../chapters/functions.html#def-function">function</a> when, for each <a href="../chapters/functions.html#def-argument">input</a>, it returns the function’s <a href="../chapters/functions.html#def-value">value</a> at that input.</p>
 </div>
@@ -577,10 +581,10 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 <p>The expanded form adds 4.5, -4.5, and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same <a href="../chapters/functions.html#def-value">value</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-algorithm-scope" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Procedures that are not algorithms here). </span>By the definition of an <a href="#/def-algorithm">algorithm</a>, every algorithm <a href="#/def-computes">computes</a> some <a href="../chapters/functions.html#def-function">function</a>. That holds because an algorithm has unambiguous steps and halts on every valid <a href="../chapters/functions.html#def-argument">input</a>. A procedure that makes random choices can return different <a href="../chapters/functions.html#def-value">values</a> for the same input. A procedure that never halts returns no <a href="../chapters/functions.html#def-value">value</a> for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them <a href="#/def-algorithm">algorithms</a>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Procedures that are not algorithms here). </span>By the definition of an <a href="#/def-algorithm">algorithm</a>, every algorithm <a href="#/def-computes">computes</a> some <a href="../chapters/functions.html#def-function">function</a>. That holds because an algorithm has unambiguous steps and halts on every valid <a href="../chapters/functions.html#def-argument">input</a>. A procedure that makes random choices can return different <a href="../chapters/functions.html#def-value">values</a> for the same input. A procedure that never halts returns no <a href="../chapters/functions.html#def-value">value</a> for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them <a href="#/def-algorithm">algorithms</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-function-expression-algorithm" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (How functions, expressions and algorithms relate). </span>The three ideas fit together this way:</p>
+<p><span class="proof-title"><em>Remark 4</em> (How functions, expressions and algorithms relate). </span>The three ideas fit together this way:</p>
 <ul>
 <li>A <a href="../chapters/functions.html#def-function">function</a> is the input-output relationship.</li>
 <li>An <a href="#/def-expression">expression</a> <a href="#/def-denotes">denotes</a> a function, and many expressions denote the same one.</li>
@@ -589,7 +593,7 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 <p>An expression is not an algorithm, because it does not say what to do, or in what order. Given values for its variables, evaluating its parse tree from the leaves up is one algorithm for the function it denotes, and a different expression for the same function gives a different tree and a different algorithm.</p>
 </div>
 </section><section class="slide level2"><div id="rem-no-known-algorithm" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Values with no known algorithm). </span>Some functions have no known finite algorithm for their exact values, and <a href="#/def-expression">expressions</a> that <a href="#/def-denotes">denote</a> them, such as a limit, a supremum, an integral with no closed form, or an <span class="math inline">\(\arg \min\)</span> over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Values with no known algorithm). </span>Some functions have no known finite algorithm for their exact values, and <a href="#/def-expression">expressions</a> that <a href="#/def-denotes">denote</a> them, such as a limit, a supremum, an integral with no closed form, or an <span class="math inline">\(\arg \min\)</span> over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.</p>
 </div>
 </section><section class="slide level2"><div id="exm-no-known-algorithm" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (A minimizer with no known formula)</strong></span> The minimizer <span class="math inline">\(\arg \min_{x \in \mathbb{R}} \mathopen{}\left(x - \cos x\right)\mathclose{}^2\)</span> is well defined, because <span class="math inline">\(x - \cos x\)</span> is strictly increasing and equals zero at one point, yet that point has no known closed-form expression, so no known finite list of arithmetic steps returns it exactly. An algorithm such as bisection approximates it as closely as we like.</p>
@@ -636,6 +640,9 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-knuth1997art" class="csl-entry" role="listitem">
+Knuth, Donald E. 1997. <em>The Art of Computer Programming, Volume 1: Fundamental Algorithms</em>. 3rd ed. Addison-Wesley.
+</div>
 <div id="ref-wikipedia_algorithm" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Algorithm — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Algorithm">https://en.wikipedia.org/wiki/Algorithm</a>.
 </div>
