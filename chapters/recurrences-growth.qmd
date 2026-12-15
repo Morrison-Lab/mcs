@@ -1,6 +1,6 @@
 ---
-title: "Recurrence Relations and Growth Rates"
-subtitle: "Solving recurrence relations, running times, and big-O notation"
+title: "Recurrence Relations"
+subtitle: "Solving recurrence relations, and the running times of recursive algorithms"
 format:
   html: default
   revealjs:
@@ -20,12 +20,13 @@ format:
 
 The topics of this chapter follow the course calendar and Kameron Decker Harris's Fall 2026 lecture notes,
 which name recurrence relations and order of growth as the topics after recursive algorithms.
+Order of growth is on the [Asymptotic Notation](asymptotic-notation.qmd) and [Growth Rates](growth-rates.qmd) pages.
 One idea comes from those notes:
 the running time of a recursive function is the running time of its recursive call plus the work outside it.
 
 Everything else is new:
-the exercises, the examples, the algorithms `pal_loop`, `table` and `pairs`, the Racket functions, the theorems and their proofs.
-The algorithms `pal` and `root` come from earlier chapters of these notes.
+the exercises, the examples, the Racket functions, the [theorems](#def-theorem), and their [proofs](#def-proof).
+The [algorithm](#def-algorithm) `pal` comes from an earlier chapter of these notes.
 :::
 
 {{< slidebreak >}}
@@ -164,177 +165,9 @@ The algorithms `pal` and `root` come from earlier chapters of these notes.
 
 {{< include _subfiles/recurrences-growth/_twice-fix_rem.qmd >}}
 
-# Asymptotic notation {#sec-asymptotic-notation}
-
-{{< include _subfiles/recurrences-growth/_linear-quadratic_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_linear-quadratic_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-o_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_big-o_videos.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_witness_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_pal-big-o_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_cubic-big-o_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-o_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-o-equals-sign_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-omega_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_cubic-big-omega_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-omega_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-theta_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_cubic-big-theta_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_big-theta_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_little-o_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_little-o_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_sum-rule_thm.qmd >}}
-
-# Disproving a bound {#sec-disproving-bounds}
-
-{{< include _subfiles/recurrences-growth/_not-big-o_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_not-big-o_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_disprove-big-o_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_witness-method_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_limit-test_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_limit-test_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_lhopital_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/growth-rates/_log-linear-limit_exm.qmd >}}
-
-# Common growth rates {#sec-growth-rates}
-
-{{< include _subfiles/recurrences-growth/_sixteen_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_sixteen_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_logarithm_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_logarithm_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_log-base_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_factorial_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_factorial_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_growth-chain_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_growth-chain_rem.qmd >}}
-
-# Counting the steps of loops {#sec-loop-steps}
-
-{{< include _subfiles/recurrences-growth/_table-loops_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_table-loops_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_count-loops_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_loops-in-sequence_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_pal-loop_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_root-passes_exm.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/recurrences-growth/_recurrences-growth_reading.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_recurrences-growth-further_reading.qmd >}}
 
 # References {.unnumbered}
 
