@@ -111,12 +111,100 @@
     },
     {
      "page": "recurrences-growth",
-     "title": "Recurrence Relations and Growth Rates"
+     "title": "Recurrence Relations"
+    },
+    {
+     "page": "asymptotic-notation",
+     "title": "Asymptotic Notation"
+    },
+    {
+     "page": "growth-rates",
+     "title": "Growth Rates"
     }
    ]
   }
  ],
  "nodes": [
+  {
+   "id": "mcs/asymptotic-notation#def-big-o",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-o",
+   "kind": "def",
+   "title": "Big-O",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-big-omega",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-omega",
+   "kind": "def",
+   "title": "Big-Omega",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-big-theta",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-theta",
+   "kind": "def",
+   "title": "Big-Theta",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-little-o",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-little-o",
+   "kind": "def",
+   "title": "Little-o (dominates)",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-witness",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-witness",
+   "kind": "def",
+   "title": "Witnesses",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/asymptotic-notation#thm-lhopital",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "thm-lhopital",
+   "kind": "thm",
+   "title": "L'H\u00f4pital's rule: if $F'(x) / G'(x) \\to L$, then $F(x) / G(x) \\to L$",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/asymptotic-notation#thm-limit-test",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "thm-limit-test",
+   "kind": "thm",
+   "title": "Limit test: a finite limit of $\\abs{f(n)} / \\abs{g(n)}$ makes $f(n) = O(g(n))$",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/asymptotic-notation#thm-sum-rule",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "thm-sum-rule",
+   "kind": "thm",
+   "title": "Sums of big-O functions",
+   "external": false,
+   "position": 5
+  },
   {
    "id": "mcs/contrapositive-contradiction#def-contrapositive",
    "site": "mcs",
@@ -1098,6 +1186,36 @@
    "position": 2
   },
   {
+   "id": "mcs/growth-rates#def-factorial",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "def-factorial",
+   "kind": "def",
+   "title": "Factorial",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/growth-rates#def-logarithm",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "Logarithm",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/growth-rates#thm-growth-chain",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "thm-growth-chain",
+   "kind": "thm",
+   "title": "A chain of growth rates",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "mcs/iff-existence-disproof#def-constructive-proof",
    "site": "mcs",
    "page": "iff-existence-disproof",
@@ -1538,36 +1656,6 @@
    "position": 6
   },
   {
-   "id": "mcs/recurrences-growth#def-big-o",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-big-o",
-   "kind": "def",
-   "title": "Big-O",
-   "external": false,
-   "position": 10
-  },
-  {
-   "id": "mcs/recurrences-growth#def-big-omega",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-big-omega",
-   "kind": "def",
-   "title": "Big-Omega",
-   "external": false,
-   "position": 12
-  },
-  {
-   "id": "mcs/recurrences-growth#def-big-theta",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-big-theta",
-   "kind": "def",
-   "title": "Big-Theta",
-   "external": false,
-   "position": 13
-  },
-  {
    "id": "mcs/recurrences-growth#def-closed-form",
    "site": "mcs",
    "page": "recurrences-growth",
@@ -1598,16 +1686,6 @@
    "position": 3
   },
   {
-   "id": "mcs/recurrences-growth#def-factorial",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-factorial",
-   "kind": "def",
-   "title": "Factorial",
-   "external": false,
-   "position": 19
-  },
-  {
    "id": "mcs/recurrences-growth#def-iteration",
    "site": "mcs",
    "page": "recurrences-growth",
@@ -1616,26 +1694,6 @@
    "title": "Iteration (unrolling)",
    "external": false,
    "position": 4
-  },
-  {
-   "id": "mcs/recurrences-growth#def-little-o",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-little-o",
-   "kind": "def",
-   "title": "Little-o (dominates)",
-   "external": false,
-   "position": 14
-  },
-  {
-   "id": "mcs/recurrences-growth#def-logarithm",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-logarithm",
-   "kind": "def",
-   "title": "Logarithm",
-   "external": false,
-   "position": 18
   },
   {
    "id": "mcs/recurrences-growth#def-recurrence-relation",
@@ -1658,16 +1716,6 @@
    "position": 7
   },
   {
-   "id": "mcs/recurrences-growth#def-witness",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "def-witness",
-   "kind": "def",
-   "title": "Witnesses",
-   "external": false,
-   "position": 11
-  },
-  {
    "id": "mcs/recurrences-growth#thm-double-plus-power-closed",
    "site": "mcs",
    "page": "recurrences-growth",
@@ -1678,36 +1726,6 @@
    "position": 5
   },
   {
-   "id": "mcs/recurrences-growth#thm-growth-chain",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "thm-growth-chain",
-   "kind": "thm",
-   "title": "A chain of growth rates",
-   "external": false,
-   "position": 20
-  },
-  {
-   "id": "mcs/recurrences-growth#thm-lhopital",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "thm-lhopital",
-   "kind": "thm",
-   "title": "L'H\u00f4pital's rule: if $F'(x) / G'(x) \\to L$, then $F(x) / G(x) \\to L$",
-   "external": false,
-   "position": 17
-  },
-  {
-   "id": "mcs/recurrences-growth#thm-limit-test",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "thm-limit-test",
-   "kind": "thm",
-   "title": "Limit test: a finite limit of $\\abs{f(n)} / \\abs{g(n)}$ makes $f(n) = O(g(n))$",
-   "external": false,
-   "position": 16
-  },
-  {
    "id": "mcs/recurrences-growth#thm-pal-running-time",
    "site": "mcs",
    "page": "recurrences-growth",
@@ -1716,16 +1734,6 @@
    "title": "A closed form for the running time of `pal`",
    "external": false,
    "position": 8
-  },
-  {
-   "id": "mcs/recurrences-growth#thm-sum-rule",
-   "site": "mcs",
-   "page": "recurrences-growth",
-   "div": "thm-sum-rule",
-   "kind": "thm",
-   "title": "Sums of big-O functions",
-   "external": false,
-   "position": 15
   },
   {
    "id": "mcs/recurrences-growth#thm-triple-plus-power-closed",
@@ -2530,6 +2538,134 @@
  ],
  "edges": [
   [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/asymptotic-notation#def-witness"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/asymptotic-notation#def-big-omega"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-little-o",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-little-o",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-little-o",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-witness",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#def-witness",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-witness",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-lhopital",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/asymptotic-notation#def-big-omega"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/asymptotic-notation#def-big-theta"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/direct-proof#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
    "mcs/contrapositive-contradiction#def-contrapositive",
    "mcs/propositional-logic#def-proposition"
   ],
@@ -2707,11 +2843,11 @@
   ],
   [
    "mcs/counting#thm-permutations-count",
-   "mcs/induction#def-proof-by-induction"
+   "mcs/growth-rates#def-factorial"
   ],
   [
    "mcs/counting#thm-permutations-count",
-   "mcs/recurrences-growth#def-factorial"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "mcs/counting#thm-permutations-count",
@@ -3538,6 +3674,30 @@
    "mcs/functions#def-function"
   ],
   [
+   "mcs/growth-rates#def-factorial",
+   "mcs/sets#def-natural-numbers"
+  ],
+  [
+   "mcs/growth-rates#def-factorial",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/growth-rates#def-logarithm",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/growth-rates#def-factorial"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/growth-rates#def-logarithm"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/sets#def-natural-numbers"
+  ],
+  [
    "mcs/iff-existence-disproof#def-constructive-proof",
    "mcs/predicates-quantifiers#def-existential-quantifier"
   ],
@@ -3810,66 +3970,6 @@
    "mcs/propositional-logic#def-proposition"
   ],
   [
-   "mcs/recurrences-growth#def-big-o",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-o",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-o",
-   "mcs/predicates-quantifiers#def-existential-quantifier"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-o",
-   "mcs/predicates-quantifiers#def-universal-quantifier"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-o",
-   "mcs/sets#def-real-numbers"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-omega",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-omega",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-omega",
-   "mcs/recurrences-growth#def-big-o"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-omega",
-   "mcs/recurrences-growth#def-witness"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-omega",
-   "mcs/sets#def-real-numbers"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-theta",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-theta",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-theta",
-   "mcs/recurrences-growth#def-big-o"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-theta",
-   "mcs/recurrences-growth#def-big-omega"
-  ],
-  [
-   "mcs/recurrences-growth#def-big-theta",
-   "mcs/sets#def-real-numbers"
-  ],
-  [
    "mcs/recurrences-growth#def-closed-form",
    "mcs/induction#def-sequence"
   ],
@@ -3887,7 +3987,7 @@
   ],
   [
    "mcs/recurrences-growth#def-closed-form-expression",
-   "mcs/recurrences-growth#def-logarithm"
+   "mcs/growth-rates#def-logarithm"
   ],
   [
    "mcs/recurrences-growth#def-closed-form-solution",
@@ -3898,36 +3998,12 @@
    "mcs/recurrences-growth#def-closed-form-expression"
   ],
   [
-   "mcs/recurrences-growth#def-factorial",
-   "mcs/sets#def-natural-numbers"
-  ],
-  [
-   "mcs/recurrences-growth#def-factorial",
-   "mcs/sets#def-nonnegative-integers"
-  ],
-  [
    "mcs/recurrences-growth#def-iteration",
    "mcs/recurrences-growth#def-closed-form"
   ],
   [
    "mcs/recurrences-growth#def-iteration",
    "mcs/recurrences-growth#def-recurrence-relation"
-  ],
-  [
-   "mcs/recurrences-growth#def-little-o",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#def-little-o",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#def-little-o",
-   "mcs/sets#def-real-numbers"
-  ],
-  [
-   "mcs/recurrences-growth#def-logarithm",
-   "mcs/sets#def-real-numbers"
   ],
   [
    "mcs/recurrences-growth#def-recurrence-relation",
@@ -3946,60 +4022,8 @@
    "mcs/functions#def-function"
   ],
   [
-   "mcs/recurrences-growth#def-witness",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#def-witness",
-   "mcs/recurrences-growth#def-big-o"
-  ],
-  [
-   "mcs/recurrences-growth#def-witness",
-   "mcs/sets#def-real-numbers"
-  ],
-  [
    "mcs/recurrences-growth#thm-double-plus-power-closed",
    "mcs/sets#def-nonnegative-integers"
-  ],
-  [
-   "mcs/recurrences-growth#thm-growth-chain",
-   "mcs/recurrences-growth#def-factorial"
-  ],
-  [
-   "mcs/recurrences-growth#thm-growth-chain",
-   "mcs/recurrences-growth#def-logarithm"
-  ],
-  [
-   "mcs/recurrences-growth#thm-growth-chain",
-   "mcs/sets#def-natural-numbers"
-  ],
-  [
-   "mcs/recurrences-growth#thm-lhopital",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#thm-limit-test",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#thm-limit-test",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#thm-limit-test",
-   "mcs/recurrences-growth#def-big-o"
-  ],
-  [
-   "mcs/recurrences-growth#thm-limit-test",
-   "mcs/recurrences-growth#def-big-omega"
-  ],
-  [
-   "mcs/recurrences-growth#thm-limit-test",
-   "mcs/recurrences-growth#def-big-theta"
-  ],
-  [
-   "mcs/recurrences-growth#thm-limit-test",
-   "mcs/sets#def-real-numbers"
   ],
   [
    "mcs/recurrences-growth#thm-pal-running-time",
@@ -4008,22 +4032,6 @@
   [
    "mcs/recurrences-growth#thm-pal-running-time",
    "mcs/sets#def-nonnegative-integers"
-  ],
-  [
-   "mcs/recurrences-growth#thm-sum-rule",
-   "mcs/direct-proof#def-positive-integer"
-  ],
-  [
-   "mcs/recurrences-growth#thm-sum-rule",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/recurrences-growth#thm-sum-rule",
-   "mcs/recurrences-growth#def-big-o"
-  ],
-  [
-   "mcs/recurrences-growth#thm-sum-rule",
-   "mcs/sets#def-real-numbers"
   ],
   [
    "mcs/recurrences-growth#thm-triple-plus-power-closed",
@@ -4551,10 +4559,5 @@
   ]
  ],
  "cycles": [],
- "forwardReferences": [
-  [
-   "mcs/recurrences-growth#def-closed-form-expression",
-   "mcs/recurrences-growth#def-logarithm"
-  ]
- ]
+ "forwardReferences": []
 }

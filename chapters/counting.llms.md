@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-15 12:40:55 (PST)
+Last modified: 2026-12-15 13:01:02 (PST)
 
 > **NOTE:**
 >
@@ -163,7 +163,7 @@ Last modified: 2026-12-15 12:40:55 (PST)
 > = \frac{{{n}!}}{{{(n - k - 1)}!}}.
 > \tag{7}$$
 >
-> The last step uses ${{(n - k)}!} = (n - k) \cdot {{(n - k - 1)}!}$, from the [definition of the factorial](../chapters/recurrences-growth.llms.md#def-factorial).
+> The last step uses ${{(n - k)}!} = (n - k) \cdot {{(n - k - 1)}!}$, from the [definition of the factorial](../chapters/growth-rates.llms.md#def-factorial).
 
 > **NOTE:**
 >
