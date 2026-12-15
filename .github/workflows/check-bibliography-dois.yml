@@ -30,8 +30,7 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-bibliography-dois.yml@v3
     with:
-      # These books have no DOI (barkerplummer2011language and rudin1976principles
-      # came from mds/references.bib, mcs#133).
+      # These books have no DOI (the last two came from mds/references.bib, mcs#133).
       exclude-keys: >-
-        cormen2009introduction knuth1997art
+        cormen2009introduction
         barkerplummer2011language rudin1976principles
