@@ -1,0 +1,18 @@
+:::{#rem-algorithm-halts}
+#### Every algorithm halts
+
+Halting is part of the definition of an [algorithm](#def-algorithm):
+an algorithm stops after finitely many steps on every valid [input](#def-argument).
+@knuth1997art [section 1.1] calls this condition *finiteness*.
+He calls a procedure that has every other property of an algorithm,
+but may run forever on some input,
+a *computational method*.
+
+Whether a given procedure halts on a given input is the
+[halting problem](https://morrison-lab.github.io/acc/computability.html#def-halting-problem).
+No algorithm answers it correctly for every procedure and input,
+since the halting problem is [undecidable](https://morrison-lab.github.io/acc/computability.html#thm-halting-undecidable).
+So no general test tells us whether a procedure is an algorithm.
+For each procedure, we prove that it halts on every valid input.
+
+:::
