@@ -1,7 +1,7 @@
 ::: {#exm-generative-description}
 #### A line as the pairs that a rule builds
 
-The set $L = \set{(t, 2t + 1) : t \in \reals}$ of @exr-line-two-ways
+In @exr-line-two-ways, the [set](#def-set) $L = \set{(t, 2t + 1) : t \in \reals}$
 is a [generative description](#def-generative-description) of the same line as @exm-implicit-description,
 with rule $t \mapsto (t, 2t + 1)$ and parameter set $T = \reals$.
 Each [real number](#def-real-numbers) $t$ builds one point of the line:
@@ -45,7 +45,10 @@ generative_plot <- ggplot2::ggplot() +
     ggplot2::aes(x = x, y = y, label = label),
     nudge_x = 0.6
   ) +
-  ggplot2::labs(x = "x", y = "y") +
+  ggplot2::labs(
+    x = "Horizontal coordinate, x",
+    y = "Vertical coordinate, y"
+  ) +
   ggplot2::coord_fixed()
 
 generative_plot

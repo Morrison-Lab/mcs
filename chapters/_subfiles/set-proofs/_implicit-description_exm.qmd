@@ -1,9 +1,9 @@
 ::: {#exm-implicit-description}
 #### A line as the pairs that pass a test
 
-The set $M = \set{(x, y) \in \reals \times \reals : y = 2x + 1}$ of @exr-line-two-ways
+In @exr-line-two-ways, the [set](#def-set) $M = \set{(x, y) \in \reals \times \reals : y = 2x + 1}$
 is an [implicit description](#def-implicit-description) of a line in the plane,
-with known set $A = \reals \times \reals$ (@def-cartesian-product)
+with known set $A = \reals \times \reals$, a [Cartesian product](#def-cartesian-product),
 and test "$y = 2x + 1$".
 
 - The pair $(1, 3)$ passes the test, since $2 \cdot 1 + 1 = 3$,
@@ -41,7 +41,11 @@ implicit_plot <- ggplot2::ggplot() +
     ggplot2::aes(x = x, y = y, shape = test),
     size = 3
   ) +
-  ggplot2::labs(x = "x", y = "y", shape = "Test y = 2x + 1") +
+  ggplot2::labs(
+    x = "Horizontal coordinate, x",
+    y = "Vertical coordinate, y",
+    shape = "Test y = 2x + 1"
+  ) +
   ggplot2::coord_fixed() +
   ggplot2::theme(legend.position = "bottom")
 
