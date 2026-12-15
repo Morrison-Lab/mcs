@@ -1,21 +1,21 @@
 :::{#exm-parse-tree}
 #### The parse tree of a polynomial
 
-The [parse tree](#def-parse-tree) of $(a x + b)\,x + c$, with each operation having two children, is drawn in @fig-parse-trees (left)
+The [parse tree](#def-parse-tree) of $(\coef{2} x + \coef{1})\,x + \intcoef$, with each operation having two children, is drawn in @fig-parse-trees (left)
 and written out as a list here:
 
 - the root $+$, whose children are
     - the node $\times$, whose children are
         - the node $+$, whose children are
-            - the node $\times$, whose children are the leaves $a$ and $x$,
-            - the leaf $b$;
+            - the node $\times$, whose children are the leaves $\coef{2}$ and $x$,
+            - the leaf $\coef{1}$;
         - the leaf $x$;
-    - the leaf $c$.
+    - the leaf $\intcoef$.
 
-Read from the leaves up, the tree says to multiply $a$ by $x$,
-add $b$, multiply by $x$, and add $c$.
-The [expression](#def-expression) $a x^2 + b x + c$ has a different tree (@fig-parse-trees, right).
-Its root is the $+$ whose children are $a x^2 + b x$ and $c$,
-and the first of these is a $+$ whose children are $a x^2$ and $b x$.
+Read from the leaves up, the tree says to multiply $\coef{2}$ by $x$,
+add $\coef{1}$, multiply by $x$, and add $\intcoef$.
+The [expression](#def-expression) $\coef{2} x^2 + \coef{1} x + \intcoef$ has a different tree (@fig-parse-trees, right).
+Its root is the $+$ whose children are $\coef{2} x^2 + \coef{1} x$ and $\intcoef$,
+and the first of these is a $+$ whose children are $\coef{2} x^2$ and $\coef{1} x$.
 
 :::
