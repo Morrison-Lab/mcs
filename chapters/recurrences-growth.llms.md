@@ -6,7 +6,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-15 14:02:29 (PST)
+Last modified: 2026-12-15 14:12:44 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -112,11 +112,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (The quadratic formula)** For $a \neq 0$ with $b^2 - 4 a c \ge 0$, the roots of $a x^2 + b x + c = 0$ are
+> **Example 3 (The quadratic formula)**  
 >
-> $$x = \frac{-b \pm \sqrt{b^2 - 4 a c}}{2 a},$$
+> For $\beta_{2} \neq 0$ with $\beta_{1}^2 - 4 \beta_{2} \beta_{0}\ge 0$, the roots of $\beta_{2} x^2 + \beta_{1} x + \beta_{0}= 0$ are
 >
-> where the right-hand side is a [closed-form expression](#def-closed-form-expression) in $a$, $b$, and $c$. By contrast, no closed-form expression is known for the root of $x - \cos x = 0$.
+> $$x = \frac{-\beta_{1} \pm \sqrt{\beta_{1}^2 - 4 \beta_{2} \beta_{0}}}{2 \beta_{2}},
+> \tag{1}$$
+>
+> where the right-hand side is a [closed-form expression](#def-closed-form-expression) in $\beta_{2}$, $\beta_{1}$, and $\beta_{0}$. By contrast, no closed-form expression is known for the root of $x - \cos x = 0$.
 
 > **NOTE:**
 >

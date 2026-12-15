@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-15 14:02:29 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 14:12:44 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -416,11 +416,13 @@ b_n = 2 b_{n-1} + 2^n
 <p><span class="theorem-title"><strong>Definition 3 (Closed-form expression (formula))</strong></span> A <strong>closed-form expression</strong> (or <strong>formula</strong>) <span class="citation" data-cites="wikipedia_closed_form_expression">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> built from constants and variables <!-- check-term-links: allow --> using a finite number of operations from a list of accepted <a href="../chapters/functions.html#def-function">functions</a>, <!-- check-term-links: allow --> such as <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a>, roots, exponentials, <a href="../chapters/growth-rates.html#def-logarithm">logarithms</a>, and trigonometric functions. <!-- check-forward-crossrefs: allow: a familiar function named in a list, defined on the Growth Rates page --> Which functions are accepted is a convention, and a source states it when the boundary matters.</p>
 </div>
 </section><section class="slide level2"><div id="exm-closed-form-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The quadratic formula)</strong></span> For <span class="math inline">\(a \neq 0\)</span> with <span class="math inline">\(b^2 - 4 a c \ge 0\)</span>, the roots of <span class="math inline">\(a x^2 + b x + c = 0\)</span> are</p>
-<p><span id="eqn-06771b05" class="equation-anchor-auto"><span class="math display">\[
-x = \frac{-b \pm \sqrt{b^2 - 4 a c}}{2 a},
-\]</span></span></p>
-<p>where the right-hand side is a <a href="#/def-closed-form-expression">closed-form expression</a> in <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>. By contrast, no closed-form expression is known for the root of <span class="math inline">\(x - \cos x = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3 (The quadratic formula)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is about the form of an expression, not a quantity to plot -->
+<p>For <span class="math inline">\(\beta_{2} \neq 0\)</span> with <span class="math inline">\(\beta_{1}^2 - 4 \beta_{2} \beta_{0}\ge 0\)</span>, the roots of <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}= 0\)</span> are</p>
+<p><span id="eq-quadratic-formula"><span class="math display">\[
+x = \frac{-\beta_{1} \pm \sqrt{\beta_{1}^2 - 4 \beta_{2} \beta_{0}}}{2 \beta_{2}},
+\tag{1}\]</span></span></p>
+<p>where the right-hand side is a <a href="#/def-closed-form-expression">closed-form expression</a> in <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span>. By contrast, no closed-form expression is known for the root of <span class="math inline">\(x - \cos x = 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-closed-form-solution" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Closed-form solution)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Closed-form_solution">closed-form solution</a></strong> of a problem, such as solving an equation or minimizing a <a href="../chapters/functions.html#def-function">function</a>, is a <a href="#/def-closed-form-expression">closed-form expression</a> for the answer.</p>
