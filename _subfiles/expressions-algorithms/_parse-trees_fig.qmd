@@ -1,18 +1,19 @@
 ::: {#fig-parse-trees}
+<!-- figure-placement: allow -->
 
 ```{r}
 #| label: parse-trees-alt
 #| include: false
 fig_alt <- paste(
   "Two parse trees, drawn with the root at the top.",
-  "In the left tree the root plus has children times and the leaf c.",
+  "In the left tree the root plus has children times and the leaf beta 0.",
   "That times has children plus and the leaf x.",
-  "The plus below it has children times and the leaf b,",
-  "and that times has the leaves a and x.",
-  "In the right tree the root plus has children plus and the leaf c.",
+  "The plus below it has children times and the leaf beta 1,",
+  "and that times has the leaves beta 2 and x.",
+  "In the right tree the root plus has children plus and the leaf beta 0.",
   "That plus has two children, both times.",
-  "The first times has the leaf a and a power node with leaves x and 2.",
-  "The second times has the leaves b and x."
+  "The first times has the leaf beta 2 and a power node with leaves x and 2.",
+  "The second times has the leaves beta 1 and x."
 )
 ```
 
@@ -23,20 +24,22 @@ fig_alt <- paste(
 # Each tree is a nested list: the first element is the node's label,
 # and the remaining elements are its children.
 times <- intToUtf8(215)
+# The coefficients beta_2, beta_1 and beta_0, written with Unicode subscripts.
+beta <- function(j) intToUtf8(c(946, 8320 + j))
 trees <- list(
-  "(a * x + b) * x + c" = list(
+  "(beta[2] * x + beta[1]) * x + beta[0]" = list(
     "+",
-    list(times, list("+", list(times, "a", "x"), "b"), "x"),
-    "c"
+    list(times, list("+", list(times, beta(2), "x"), beta(1)), "x"),
+    beta(0)
   ),
-  "a * x^2 + b * x + c" = list(
+  "beta[2] * x^2 + beta[1] * x + beta[0]" = list(
     "+",
     list(
       "+",
-      list(times, "a", list("^", "x", "2")),
-      list(times, "b", "x")
+      list(times, beta(2), list("^", "x", "2")),
+      list(times, beta(1), "x")
     ),
-    "c"
+    beta(0)
   )
 )
 
@@ -122,7 +125,7 @@ ggplot2::ggplot() +
   )
 ```
 
-The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 + b x + c$.
+The [parse trees](#def-parse-tree) of $(\coef{2} x + \coef{1})\,x + \intcoef$ and $\coef{2} x^2 + \coef{1} x + \intcoef$.
 Each operation is a node with one child per [argument](#def-argument), and the leaves are the symbols that are not operations.
 The caret is the [power](@mds:def-power) operation, which takes a [base](@mds:def-power-base) and an [exponent](@mds:def-power-exponent).
 
