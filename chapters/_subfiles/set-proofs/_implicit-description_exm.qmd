@@ -1,20 +1,20 @@
 ::: {#exm-implicit-description}
 #### A line as the pairs that pass a test
 
-In @exr-line-two-ways, the [set](#def-set) $M = \set{(x, y) \in \reals \times \reals : y = 2x + 1}$
+In @exr-line-two-ways, the [set](#def-set) $\impset = \set{(\hcoord, \vcoord) \in \reals \times \reals : \vcoord = 2\hcoord + 1}$
 is an [implicit description](#def-implicit-description) of a line in the plane,
-with known set $A = \reals \times \reals$, a [Cartesian product](#def-cartesian-product),
-and test "$y = 2x + 1$".
+with known set $\ambset = \reals \times \reals$, a [Cartesian product](#def-cartesian-product),
+and test "$\vcoord = 2\hcoord + 1$".
 
 - The pair $(1, 3)$ passes the test,
   since $2 \cdot 1 + 1 = 3$,
-  so $(1, 3) \in M$.
+  so $(1, 3) \in \impset$.
 - The pair $(1, 1)$ fails it,
   since $2 \cdot 1 + 1 = 3 \ne 1$,
-  so $(1, 1) \notin M$.
+  so $(1, 1) \notin \impset$.
 
 The test decides membership for any pair we are handed,
-but it does not hand us any elements of $M$:
+but it does not hand us any elements of $\impset$:
 to draw the line, we first have to find pairs that pass.
 
 ```{r}

@@ -1,22 +1,22 @@
 ::: {#exm-generative-description}
 #### A line as the pairs that a rule builds
 
-In @exr-line-two-ways, the [set](#def-set) $L = \set{(t, 2t + 1) : t \in \reals}$
+In @exr-line-two-ways, the [set](#def-set) $\genset = \set{(\setparam, 2\setparam + 1) : \setparam \in \reals}$
 is a [generative description](#def-generative-description) of the same line as @exm-implicit-description,
-with rule $t \mapsto (t, 2t + 1)$ and parameter set $T = \reals$.
-Each [real number](#def-real-numbers) $t$ builds one point of the line:
+with rule $\setparam \mapsto (\setparam, 2\setparam + 1)$ and parameter set $\setparamset = \reals$.
+Each [real number](#def-real-numbers) $\setparam$ builds one point of the line:
 
-| $t$ | $(t, 2t + 1)$ |
+| $\setparam$ | $(\setparam, 2\setparam + 1)$ |
 |----:|:-------------:|
 | $-1$ | $(-1, -1)$ |
 | $0$ | $(0, 1)$ |
 | $1$ | $(1, 3)$ |
 | $2$ | $(2, 5)$ |
 
-The rule hands us as many elements of $L$ as we like,
+The rule hands us as many elements of $\genset$ as we like,
 but to decide
-whether a given pair, such as $(1, 1)$, is in $L$,
-we have to find a $t$ that builds it, or show that none does (@rem-membership).
+whether a given pair, such as $(1, 1)$, is in $\genset$,
+we have to find a $\setparam$ that builds it, or show that none does (@rem-membership).
 
 ```{r}
 #| code-fold: true
