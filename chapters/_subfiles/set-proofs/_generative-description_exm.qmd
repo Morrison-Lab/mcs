@@ -14,7 +14,8 @@ Each [real number](#def-real-numbers) $t$ builds one point of the line:
 | $2$ | $(2, 5)$ |
 
 The rule hands us as many elements of $L$ as we like,
-but to decide whether a given pair, such as $(1, 1)$, is in $L$,
+but to decide
+whether a given pair, such as $(1, 1)$, is in $L$,
 we have to find a $t$ that builds it, or show that none does (@rem-membership).
 
 ```{r}
@@ -22,7 +23,8 @@ we have to find a $t$ that builds it, or show that none does (@rem-membership).
 #| echo: !expr knitr::is_html_output()
 #| fig-alt: >-
 #|   The line y = 2x + 1 in the plane, drawn for x from -2 to 3.
-#|   Four points on it are marked and labeled with the parameter that builds them:
+#|   Four points on it are marked
+#|   and labeled with the parameter that builds them:
 #|   t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).
 
 line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
