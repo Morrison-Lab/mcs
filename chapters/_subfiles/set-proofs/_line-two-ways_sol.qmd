@@ -1,0 +1,22 @@
+::: {#sol-line-two-ways}
+
+($\subseteq$)
+Let $q \in L$.
+Then $q = (t, 2t + 1)$ for some $t \in \reals$ (@def-set-builder-expression).
+Both entries of $q$ are real numbers,
+so $q \in \reals \times \reals$ (@def-cartesian-product).
+Its second entry, $2t + 1$, is $1$ more than twice its first entry, $t$,
+so $q$ passes the test of $M$, and $q \in M$ (@def-set-builder).
+
+($\supseteq$)
+Let $(x, y) \in M$,
+so $x$ and $y$ are real numbers with $y = 2x + 1$ (@def-set-builder).
+Take $t = x$.
+Then $(t, 2t + 1) = (x, 2x + 1)$,
+and $(x, 2x + 1) = (x, y)$, since $y = 2x + 1$.
+So $(x, y)$ is the pair that the rule gives for the real number $t = x$,
+and $(x, y) \in L$ (@def-set-builder-expression).
+
+So $L = M$ (@thm-double-inclusion).
+
+:::
