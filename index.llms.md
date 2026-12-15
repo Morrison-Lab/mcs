@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 13:01:02 (PST)
+Last modified: 2026-12-15 14:02:29 (PST)
 
 # Welcome
 
@@ -33,7 +33,7 @@ This website collects the lecture notes for [CSCI 201](https://catalog.wwu.edu/s
 >
 > A computer scientist is a person who works in computer science.
 
-The notes adapt [Kameron Decker Harris](https://cs.wwu.edu/harri267)’s Fall 2026 lecture notes for the course; his notes on logic, proofs, sets and induction are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. Each chapter’s collapsed **Source** note records what it draws on.
+The notes adapt [Kameron Decker Harris](https://cs.wwu.edu/harri267)’s Fall 2026 lecture notes for the course. His notes on logic, [proofs](chapters/direct-proof.llms.md#def-proof), [sets](chapters/sets.llms.md#def-set), and [induction](chapters/induction.llms.md#def-proof-by-induction) are typed transcriptions of [Scott Wehrwein](https://cs.wwu.edu/wehrwes)’s Spring 2025 handwritten lecture notes. Each chapter’s collapsed **Source** note records what it draws on.
 
 General mathematics that several courses share, such as logic, sets and functions, is defined in these chapters. The [mathematics for data science](https://morrison-lab.github.io/mds/) notes link to these chapters for those definitions.
 
