@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:31:17 (PST)
+Last modified: 2026-12-15 12:49:00 (PST)
 
 # Welcome
 
-This website collects the lecture notes for [CSCI 201](https://catalog.wwu.edu/search_advanced.php?cur_cat_oid=23&search_database=Search&search_db=Search&cpage=1&ecpage=1&ppage=1&spage=1&tpage=1&location=3&filter%5Bkeyword%5D=CSCI%20201), “[Discrete Math](#def-discrete-mathematics) and [Functional Programming](https://morrison-lab.github.io/ifp/chapters/pure-functions.html#def-functional-programming) for Computer Scientists”, as taught in Winter Quarter 2027 at [Western Washington University](https://www.wwu.edu/) by [Douglas Ezra Morrison](https://d-morrison.github.io/).
+This website collects the lecture notes for [CSCI 201](https://catalog.wwu.edu/search_advanced.php?cur_cat_oid=23&search_database=Search&search_db=Search&cpage=1&ecpage=1&ppage=1&spage=1&tpage=1&location=3&filter%5Bkeyword%5D=CSCI%20201), “[Discrete Math](#def-discrete-mathematics) and [Functional Programming](https://morrison-lab.github.io/ifp/chapters/pure-functions.html#def-functional-programming) for [Computer Scientists](#def-computer-science)”, as taught in Winter Quarter 2027 at [Western Washington University](https://www.wwu.edu/) by [Douglas Ezra Morrison](https://d-morrison.github.io/).
 
 > **NOTE:**
 >
@@ -21,6 +21,17 @@ This website collects the lecture notes for [CSCI 201](https://catalog.wwu.edu/s
 > - “Is 91 [prime](chapters/contrapositive-contradiction.llms.md#def-prime)?” is a question of discrete mathematics, because it is about the integers, a countable set. It is not prime: $91 = 7 \cdot 13$.
 > - “In how many orders can 3 people stand in line?” is a question of discrete mathematics, because the orders form a finite set.
 > - “How fast is a dropped ball falling 2 seconds after it is let go?” is a question of calculus, because it asks for the rate at which the ball’s height changes, and the height changes at every real-number time between 0 and 2, which form a set that is not countable.
+
+> **NOTE:**
+>
+> **Definition 2 (Computer science)** **[Computer science](https://en.wiktionary.org/wiki/computer_science)** is the study of computers and computation, including:
+>
+> - how computers are built;
+> - the languages used to program them;
+> - what they are used for;
+> - the mathematical structures that describe computation, such as [algorithms](chapters/expressions-algorithms.llms.md#def-algorithm) and the objects of [discrete mathematics](#def-discrete-mathematics).
+>
+> A computer scientist is a person who works in computer science.
 
 The notes adapt [Kameron Decker Harris](https://cs.wwu.edu/harri267)’s Fall 2026 lecture notes for the course. His notes on logic, [proofs](chapters/direct-proof.llms.md#def-proof), [sets](chapters/sets.llms.md#def-set), and [induction](chapters/induction.llms.md#def-proof-by-induction) are typed transcriptions of [Scott Wehrwein](https://cs.wwu.edu/wehrwes)’s Spring 2025 handwritten lecture notes. Each chapter’s collapsed **Source** note records what it draws on.
 
@@ -45,6 +56,7 @@ The notes are released under the [Creative Commons Attribution 4.0 International
 # Definitions on this page
 
 - [Definition 1 (Discrete mathematics)](#def-discrete-mathematics)
+- [Definition 2 (Computer science)](#def-computer-science)
 
 # References
 
