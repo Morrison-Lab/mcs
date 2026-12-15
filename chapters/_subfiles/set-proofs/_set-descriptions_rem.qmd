@@ -1,0 +1,22 @@
+::: {#rem-set-descriptions}
+#### Two ways to describe a set
+
+[Set-builder notation](#def-set-builder), $\set{x \in A : P(x)}$,
+describes a set *implicitly*:
+it gives a test, $P(x)$, that each element passes.
+[Set-builder notation with an expression](#def-set-builder-expression), $\set{f(t) : t \in B}$,
+describes a set *explicitly*, also called *generatively*:
+it gives a rule, $f(t)$, that produces each element from a choice of $t$.
+
+- The implicit form makes membership easy to check:
+  test whether $P(a)$ is true (@rem-membership).
+  It does not say how to produce the elements.
+- The explicit form makes elements easy to produce:
+  choose a $t$ in $B$ and compute $f(t)$.
+  To check whether $a$ is an element, solve $f(t) = a$ for some $t$ in $B$.
+
+One set can have both kinds of description.
+To show that two descriptions give the same set,
+prove set equality by double inclusion (@thm-double-inclusion).
+
+:::

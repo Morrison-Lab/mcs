@@ -1,0 +1,66 @@
+::: {#exm-line-two-ways}
+#### One line, described two ways
+
+Let
+$L_1 = \set{(x, y) \in \reals \times \reals : y = 2x + 1}$
+and
+$L_2 = \set{(t, 2t + 1) : t \in \reals}$ (@rem-set-descriptions).
+$L_1$ gives a test: a point of the plane is in $L_1$ when its coordinates satisfy $y = 2x + 1$.
+$L_2$ gives a rule: each [real number](#def-real-numbers) $t$ produces the point $(t, 2t + 1)$.
+
+Claim: $L_1 = L_2$.
+
+($\subseteq$)
+Let $(x, y) \in L_1$.
+Then $y = 2x + 1$, so $(x, y) = (x, 2x + 1)$,
+which is the point that $L_2$'s rule produces from $t = x$.
+So $(x, y) \in L_2$.
+
+($\supseteq$)
+Let $p \in L_2$.
+Then $p = (t, 2t + 1)$ for some real number $t$.
+Its coordinates, $x = t$ and $y = 2t + 1$, are real numbers,
+and they pass $L_1$'s test, since $y = 2t + 1 = 2x + 1$.
+So $p \in L_1$.
+
+So the two sets are equal (@thm-double-inclusion).
+
+Each description suits a different task.
+To check whether the point $(3, 7)$ is on the line, use $L_1$'s test:
+$2 \cdot 3 + 1 = 7$, so it is.
+To draw the line, use $L_2$'s rule:
+each choice of $t$ gives a point, as the plot shows for five choices.
+
+```{r}
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 3
+#| fig-alt: >-
+#|   The line y equals 2x plus 1, drawn for x from -2.5 to 2.5,
+#|   with five labeled points on it, from t equals -2 at (-2, -3)
+#|   to t equals 2 at (2, 5), one for each whole number t from -2 to 2.
+
+choices <- -2:2
+points <- tibble::tibble(
+  x = choices,
+  y = 2 * choices + 1,
+  label = paste0("t = ", choices)
+)
+
+line_plot <- ggplot2::ggplot() +
+  ggplot2::geom_abline(slope = 2, intercept = 1) +
+  ggplot2::geom_point(data = points, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_text(
+    data = points,
+    ggplot2::aes(x = x, y = y, label = label),
+    hjust = -0.2
+  ) +
+  ggplot2::coord_cartesian(xlim = c(-2.5, 2.5), ylim = c(-4, 6)) +
+  ggplot2::labs(x = "x", y = "y")
+
+line_plot
+```
+
+:::
