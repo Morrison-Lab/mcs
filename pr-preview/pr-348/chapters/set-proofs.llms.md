@@ -2,21 +2,11 @@
 
 Code
 
-- [Show All Code](javascript:void(0))
-
-- [Hide All Code](javascript:void(0))
-
-- 
-
-  ------------------------------------------------------------------------
-
-- [View Source](javascript:void(0))
-
 Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-16 11:07:25 (PST)
+Last modified: 2026-12-16 11:24:06 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -360,9 +350,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 5*. ($\subseteq$) Let $q\in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q= (t, 2t+ 1)$ for some $t\in \mathbb{R}$. Both entries of $q$ are [real numbers](../chapters/sets.llms.md#def-real-numbers), so $q$ is in the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$. Its second entry, $2t+ 1$, is $1$ more than twice its first entry, $t$, so $q$ passes the test of $M$, and $q\in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
+> *Solution 5*. ($\subseteq$) Let $q\in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q= (t, 2t+ 1)$ for some $t\in \mathbb{R}$. So $q$ is in the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$, and its second entry is $1$ more than twice its first, so $q\in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
 >
-> ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are real numbers with $y= 2x+ 1$. Take $t= x$. Then $(t, 2t+ 1) = (x, 2x+ 1)$, and $(x, 2x+ 1) = (x, y)$, since $y= 2x+ 1$. So the rule $t\mapsto (t, 2t+ 1)$ gives the pair $(x, y)$ at $t= x$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
+> ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are [real numbers](../chapters/sets.llms.md#def-real-numbers) with $y= 2x+ 1$. At $t= x$, the rule $t\mapsto (t, 2t+ 1)$ gives $(x, 2x+ 1)$, which is $(x, y)$, since $y= 2x+ 1$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
 >
 > Each [set](../chapters/sets.llms.md#def-set) is a [subset](../chapters/sets.llms.md#def-subset) of the other, so [the two sets are equal](#thm-double-inclusion).
 
@@ -376,46 +366,48 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$, a [Cartesian product](../chapters/sets.llms.md#def-cartesian-product), and test “$y= 2x+ 1$”.
+> **Example 9 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
 >
-> - The pair $(1, 3)$ passes the test, since $2 \cdot 1 + 1 = 3$, so $(1, 3) \in M$.
-> - The pair $(1, 1)$ fails it, since $2 \cdot 1 + 1 = 3 \ne 1$, so $(1, 1) \notin M$.
+> - $(1, 3) \in M$, since $2 \cdot 1 + 1 = 3$.
+> - $(1, 1) \notin M$, since $2 \cdot 1 + 1 = 3 \ne 1$.
 >
-> The test decides membership for any pair we are handed, but it does not hand us any elements of $M$: to draw the line, we first have to find pairs that pass.
->
-> Show code
->
-> ``` downlit
-> line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
-> tested <- tibble::tribble(
->   ~x, ~y, ~test,
->   1, 3, "passes: 3 = 2(1) + 1",
->   1, 1, "fails: 1 is not 2(1) + 1"
-> )
->
-> implicit_plot <- ggplot2::ggplot() +
->   ggplot2::geom_line(
->     data = line_ends,
->     ggplot2::aes(x = x, y = y),
->     colour = "#0072B2"
->   ) +
->   ggplot2::geom_point(
->     data = tested,
->     ggplot2::aes(x = x, y = y, shape = test),
->     size = 3
->   ) +
->   ggplot2::labs(
->     x = "Horizontal coordinate, x",
->     y = "Vertical coordinate, y",
->     shape = "Test y = 2x + 1"
->   ) +
->   ggplot2::coord_fixed() +
->   ggplot2::theme(legend.position = "bottom")
->
-> implicit_plot
-> ```
->
-> [![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-1-1.png)](set-proofs_files/figure-html/unnamed-chunk-1-1.png)
+> The test decides membership for any pair but hands us no elements of $M$: to draw the line in [Figure 1](#fig-implicit-description), we first have to find pairs that pass.
+
+Show code
+
+``` downlit
+line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
+tested <- tibble::tribble(
+  ~x, ~y, ~test,
+  1, 3, "passes: 3 = 2(1) + 1",
+  1, 1, "fails: 1 is not 2(1) + 1"
+)
+
+implicit_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = line_ends,
+    ggplot2::aes(x = x, y = y),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = tested,
+    ggplot2::aes(x = x, y = y, shape = test),
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = "Horizontal coordinate, x",
+    y = "Vertical coordinate, y",
+    shape = "Test y = 2x + 1"
+  ) +
+  ggplot2::coord_fixed() +
+  ggplot2::theme(legend.position = "bottom")
+
+implicit_plot
+```
+
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-1-1.png)](set-proofs_files/figure-html/unnamed-chunk-1-1.png "Figure 1: The line y= 2x+ 1 of Example 9, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it.")
+
+Figure 1: The line $y= 2x+ 1$ of [Example 9](#exm-implicit-description), with the pair $(1, 3)$, which passes its test, and the pair $(1, 1)$, which fails it.
 
 > **NOTE:**
 >
@@ -425,50 +417,49 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 9](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line:
+> **Example 10 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 9](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 2](#fig-generative-description) show:
 >
-> |  $t$ | $(t, 2t+ 1)$ |
-> |-----:|:------------:|
-> | $-1$ |  $(-1, -1)$  |
-> |  $0$ |   $(0, 1)$   |
-> |  $1$ |   $(1, 3)$   |
-> |  $2$ |   $(2, 5)$   |
+> | $t$          |    $-1$    |   $0$    |   $1$    |   $2$    |
+> |:-------------|:----------:|:--------:|:--------:|:--------:|
+> | $(t, 2t+ 1)$ | $(-1, -1)$ | $(0, 1)$ | $(1, 3)$ | $(2, 5)$ |
 >
 > The rule hands us as many elements of $L$ as we like, but to decide whether a given pair, such as $(1, 1)$, is in $L$, we have to find a $t$ that builds it, or show that none does ([Remark 1](#rem-membership)).
->
-> Show code
->
-> ``` downlit
-> line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
-> params <- c(-1, 0, 1, 2)
-> built <- tibble::tibble(
->   x = params,
->   y = 2 * params + 1,
->   label = sprintf("t = %d", params)
-> )
->
-> generative_plot <- ggplot2::ggplot() +
->   ggplot2::geom_line(
->     data = line_ends,
->     ggplot2::aes(x = x, y = y),
->     colour = "#0072B2"
->   ) +
->   ggplot2::geom_point(data = built, ggplot2::aes(x = x, y = y), size = 3) +
->   ggplot2::geom_text(
->     data = built,
->     ggplot2::aes(x = x, y = y, label = label),
->     nudge_x = 0.6
->   ) +
->   ggplot2::labs(
->     x = "Horizontal coordinate, x",
->     y = "Vertical coordinate, y"
->   ) +
->   ggplot2::coord_fixed()
->
-> generative_plot
-> ```
->
-> [![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-2-1.png)](set-proofs_files/figure-html/unnamed-chunk-2-1.png)
+
+Show code
+
+``` downlit
+line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
+params <- c(-1, 0, 1, 2)
+built <- tibble::tibble(
+  x = params,
+  y = 2 * params + 1,
+  label = sprintf("t = %d", params)
+)
+
+generative_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = line_ends,
+    ggplot2::aes(x = x, y = y),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(data = built, ggplot2::aes(x = x, y = y), size = 3) +
+  ggplot2::geom_text(
+    data = built,
+    ggplot2::aes(x = x, y = y, label = label),
+    nudge_x = 0.6
+  ) +
+  ggplot2::labs(
+    x = "Horizontal coordinate, x",
+    y = "Vertical coordinate, y"
+  ) +
+  ggplot2::coord_fixed()
+
+generative_plot
+```
+
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-2-1.png)](set-proofs_files/figure-html/unnamed-chunk-2-1.png "Figure 2: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example 10 builds, each labeled with the parameter t that builds it.")
+
+Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [Example 10](#exm-generative-description) builds, each labeled with the parameter $t$ that builds it.
 
 > **NOTE:**
 >
@@ -476,8 +467,10 @@ flowchart TB
 >
 > - **Testing membership:** an [implicit description](#def-implicit-description) gives a test to run on the candidate, while a [generative description](#def-generative-description) asks for a parameter that builds it, which is an existence proof ([Remark 1](#rem-membership)).
 > - **Listing or drawing elements:** a generative description builds an element from each parameter, as the table in [Example 10](#exm-generative-description) does, while an implicit description leaves us to search for elements that pass its test.
+
+> **NOTE:**
 >
-> Many sets have both descriptions, and [Exercise 5](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
+> *Remark 5* (Defining a set with one description). Many [sets](../chapters/sets.llms.md#def-set) have both an [implicit description](#def-implicit-description) and a [generative description](#def-generative-description), and [Exercise 5](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
 
 # 5 Disproving a claim about sets
 
@@ -509,7 +502,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/sets.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
+> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/sets.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
 
 > **NOTE:**
 >
@@ -519,7 +512,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (Optional practice: the Set Theory Game). The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) is a free browser game in which you prove facts about sets in [Lean](https://lean-lang.org/), a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.
+> *Remark 7* (Optional practice: the Set Theory Game). The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) is a free browser game in which you prove facts about sets in [Lean](https://lean-lang.org/), a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.
 >
 > Each of its worlds matches part of these notes:
 >

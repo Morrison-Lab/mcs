@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-16 11:07:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-16 11:24:06 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -601,8 +601,8 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 <p>Prove that <span class="math inline">\(L= M\)</span>, by proving that each set is a <a href="../chapters/sets.html#def-subset">subset</a> of the other, as <a href="#/thm-double-inclusion">double inclusion</a> allows.</p>
 </div>
 </section><section class="slide level2"><div id="sol-line-two-ways" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(q\in L\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\(q= (t, 2t+ 1)\)</span> for some <span class="math inline">\(t\in \mathbb{R}\)</span>. Both entries of <span class="math inline">\(q\)</span> are <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, so <span class="math inline">\(q\)</span> is in the <a href="../chapters/sets.html#def-cartesian-product">Cartesian product</a> <span class="math inline">\(\mathbb{R}\times \mathbb{R}\)</span>. Its second entry, <span class="math inline">\(2t+ 1\)</span>, is <span class="math inline">\(1\)</span> more than twice its first entry, <span class="math inline">\(t\)</span>, so <span class="math inline">\(q\)</span> passes the test of <span class="math inline">\(M\)</span>, and <span class="math inline">\(q\in M\)</span> by the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>.</p>
-<p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\((x, y) \in M\)</span>. By the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are real numbers with <span class="math inline">\(y= 2x+ 1\)</span>. Take <span class="math inline">\(t= x\)</span>. Then <span class="math inline">\((t, 2t+ 1) = (x, 2x+ 1)\)</span>, and <span class="math inline">\((x, 2x+ 1) = (x, y)\)</span>, since <span class="math inline">\(y= 2x+ 1\)</span>. So the rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> gives the pair <span class="math inline">\((x, y)\)</span> at <span class="math inline">\(t= x\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\((x, y) \in L\)</span>.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(q\in L\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\(q= (t, 2t+ 1)\)</span> for some <span class="math inline">\(t\in \mathbb{R}\)</span>. So <span class="math inline">\(q\)</span> is in the <a href="../chapters/sets.html#def-cartesian-product">Cartesian product</a> <span class="math inline">\(\mathbb{R}\times \mathbb{R}\)</span>, and its second entry is <span class="math inline">\(1\)</span> more than twice its first, so <span class="math inline">\(q\in M\)</span> by the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>.</p>
+<p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\((x, y) \in M\)</span>. By the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are <a href="../chapters/sets.html#def-real-numbers">real numbers</a> with <span class="math inline">\(y= 2x+ 1\)</span>. At <span class="math inline">\(t= x\)</span>, the rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> gives <span class="math inline">\((x, 2x+ 1)\)</span>, which is <span class="math inline">\((x, y)\)</span>, since <span class="math inline">\(y= 2x+ 1\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\((x, y) \in L\)</span>.</p>
 <p>Each <a href="../chapters/sets.html#def-set">set</a> is a <a href="../chapters/sets.html#def-subset">subset</a> of the other, so <a href="#/thm-double-inclusion">the two sets are equal</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-implicit-description" class="theorem definition">
@@ -612,14 +612,16 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 <p><span id="eq-implicit-description"><span class="math display">\[S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-implicit-description" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A line as the pairs that pass a test)</strong></span> In <a href="#/exr-line-two-ways" class="quarto-xref">Exercise&nbsp;5</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}\)</span> is an <a href="#/def-implicit-description">implicit description</a> of a line in the plane, with known set <span class="math inline">\(A= \mathbb{R}\times \mathbb{R}\)</span>, a <a href="../chapters/sets.html#def-cartesian-product">Cartesian product</a>, and test “<span class="math inline">\(y= 2x+ 1\)</span>”.</p>
+<p><span class="theorem-title"><strong>Example 9 (A line as the pairs that pass a test)</strong></span> In <a href="#/exr-line-two-ways" class="quarto-xref">Exercise&nbsp;5</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}\)</span> is an <a href="#/def-implicit-description">implicit description</a> of a line in the plane, with known set <span class="math inline">\(A= \mathbb{R}\times \mathbb{R}\)</span> and test “<span class="math inline">\(y= 2x+ 1\)</span>”.</p>
 <ul>
-<li>The pair <span class="math inline">\((1, 3)\)</span> passes the test, since <span class="math inline">\(2 \cdot 1 + 1 = 3\)</span>, so <span class="math inline">\((1, 3) \in M\)</span>.</li>
-<li>The pair <span class="math inline">\((1, 1)\)</span> fails it, since <span class="math inline">\(2 \cdot 1 + 1 = 3 \ne 1\)</span>, so <span class="math inline">\((1, 1) \notin M\)</span>.</li>
+<li>
+<span class="math inline">\((1, 3) \in M\)</span>, since <span class="math inline">\(2 \cdot 1 + 1 = 3\)</span>.</li>
+<li>
+<span class="math inline">\((1, 1) \notin M\)</span>, since <span class="math inline">\(2 \cdot 1 + 1 = 3 \ne 1\)</span>.</li>
 </ul>
-<p>The test decides membership for any pair we are handed, but it does not hand us any elements of <span class="math inline">\(M\)</span>: to draw the line, we first have to find pairs that pass.</p>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>line_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">7</span>))</span>
+<p>The test decides membership for any pair but hands us no elements of <span class="math inline">\(M\)</span>: to draw the line in <a href="#/fig-implicit-description" class="quarto-xref">Figure&nbsp;1</a>, we first have to find pairs that pass.</p>
+</div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>line_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">7</span>))</span>
 <span id="cb1-2"><a aria-label="2"></a>tested <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb1-3"><a aria-label="3"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y, <span class="sc">~</span>test,</span>
 <span id="cb1-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">3</span>, <span class="st">"passes: 3 = 2(1) + 1"</span>,</span>
@@ -646,47 +648,54 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 <span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
 <span id="cb1-26"><a aria-label="26"></a></span>
 <span id="cb1-27"><a aria-label="27"></a>implicit_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+</details><div id="fig-implicit-description" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-implicit-description-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The line <span class="math inline">\(y= 2x+ 1\)</span> of <a href="#/exm-implicit-description" class="quarto-xref">Example&nbsp;9</a>, with the pair <span class="math inline">\((1, 3)\)</span>, which passes its test, and the pair <span class="math inline">\((1, 1)\)</span>, which fails it.
+</figcaption><div aria-describedby="fig-implicit-description-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!-- figure-placement: allow -->
+<div class="cell">
+<div class="cell-output-display">
 <div>
-<figure><p><a href="set-proofs_files/figure-html/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="set-proofs_files/figure-html/unnamed-chunk-1-1.png" alt="The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it." width="672"></a></p>
+<figure><p><a href="set-proofs_files/figure-html/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The line y= 2x+ 1 of Example&nbsp;9, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it."><img data-src="set-proofs_files/figure-html/unnamed-chunk-1-1.png" alt="The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
+</div>
+</figure>
 </div>
 </section><section class="slide level2"><div id="def-generative-description" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Generative description, parametric description, explicit description)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/generative">generative</a> <a href="https://en.wiktionary.org/wiki/description">description</a></strong>, also called a <strong><a href="https://en.wiktionary.org/wiki/parametric">parametric</a> <a href="https://en.wiktionary.org/wiki/description">description</a></strong> or an <strong><a href="https://en.wiktionary.org/wiki/explicit">explicit</a> <a href="https://en.wiktionary.org/wiki/description">description</a></strong>, of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span> writes <span class="math inline">\(S\)</span> as the objects that a rule <span class="math inline">\({f\mathopen{}\left(t\right)\mathclose{}}\)</span> gives for the elements <span class="math inline">\(t\)</span> of a set <span class="math inline">\(T\)</span>, in <a href="../chapters/sets.html#def-set-builder-expression">set-builder notation with an expression</a>:</p>
 <p><span id="eq-generative-description"><span class="math display">\[S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-generative-description" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (A line as the pairs that a rule builds)</strong></span> In <a href="#/exr-line-two-ways" class="quarto-xref">Exercise&nbsp;5</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}\)</span> is a <a href="#/def-generative-description">generative description</a> of the same line as <a href="#/exm-implicit-description" class="quarto-xref">Example&nbsp;9</a>, with rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> and parameter set <span class="math inline">\(T= \mathbb{R}\)</span>. Each <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(t\)</span> builds one point of the line:</p>
-<table class="caption-top">
+<p><span class="theorem-title"><strong>Example 10 (A line as the pairs that a rule builds)</strong></span> In <a href="#/exr-line-two-ways" class="quarto-xref">Exercise&nbsp;5</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}\)</span> is a <a href="#/def-generative-description">generative description</a> of the same line as <a href="#/exm-implicit-description" class="quarto-xref">Example&nbsp;9</a>, with rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> and parameter set <span class="math inline">\(T= \mathbb{R}\)</span>. Each <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(t\)</span> builds one point of the line, as this table and <a href="#/fig-generative-description" class="quarto-xref">Figure&nbsp;2</a> show:</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
 <thead><tr class="header">
-<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
-<th style="text-align: center;"><span class="math inline">\((t, 2t+ 1)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(-1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
 </tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<tbody><tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((t, 2t+ 1)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\((-1, -1)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
 <td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
 <td style="text-align: center;"><span class="math inline">\((1, 3)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
 <td style="text-align: center;"><span class="math inline">\((2, 5)\)</span></td>
-</tr>
-</tbody>
+</tr></tbody>
 </table>
 <p>The rule hands us as many elements of <span class="math inline">\(L\)</span> as we like, but to decide whether a given pair, such as <span class="math inline">\((1, 1)\)</span>, is in <span class="math inline">\(L\)</span>, we have to find a <span class="math inline">\(t\)</span> that builds it, or show that none does (<a href="#/rem-membership" class="quarto-xref">Remark&nbsp;1</a>).</p>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>line_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">7</span>))</span>
+</div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>line_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">7</span>))</span>
 <span id="cb2-2"><a aria-label="2"></a>params <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
 <span id="cb2-3"><a aria-label="3"></a>built <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
 <span id="cb2-4"><a aria-label="4"></a>  <span class="at">x =</span> params,</span>
@@ -713,13 +722,21 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 <span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>()</span>
 <span id="cb2-26"><a aria-label="26"></a></span>
 <span id="cb2-27"><a aria-label="27"></a>generative_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+</details><div id="fig-generative-description" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-generative-description-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The four points of the line that the rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> of <a href="#/exm-generative-description" class="quarto-xref">Example&nbsp;10</a> builds, each labeled with the parameter <span class="math inline">\(t\)</span> that builds it.
+</figcaption><div aria-describedby="fig-generative-description-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!-- figure-placement: allow -->
+<div class="cell">
+<div class="cell-output-display">
 <div>
-<figure><p><a href="set-proofs_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="set-proofs_files/figure-html/unnamed-chunk-2-1.png" alt="The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5)." width="672"></a></p>
+<figure><p><a href="set-proofs_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example&nbsp;10 builds, each labeled with the parameter t that builds it."><img data-src="set-proofs_files/figure-html/unnamed-chunk-2-1.png" alt="The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5)." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
+</div>
+</figure>
 </div>
 </section><section class="slide level2"><div id="rem-description-choice" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Choosing between the two descriptions). </span>The two descriptions of a <a href="../chapters/sets.html#def-set">set</a> suit different tasks.</p>
@@ -729,7 +746,9 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 <li>
 <strong>Listing or drawing elements:</strong> a generative description builds an element from each parameter, as the table in <a href="#/exm-generative-description" class="quarto-xref">Example&nbsp;10</a> does, while an implicit description leaves us to search for elements that pass its test.</li>
 </ul>
-<p>Many sets have both descriptions, and <a href="#/exr-line-two-ways" class="quarto-xref">Exercise&nbsp;5</a> shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a <a href="../chapters/direct-proof.html#def-theorem">theorem</a> with a proof.</p>
+</div>
+</section><section class="slide level2"><div id="rem-description-definition" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Defining a set with one description). </span>Many <a href="../chapters/sets.html#def-set">sets</a> have both an <a href="#/def-implicit-description">implicit description</a> and a <a href="#/def-generative-description">generative description</a>, and <a href="#/exr-line-two-ways" class="quarto-xref">Exercise&nbsp;5</a> shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a <a href="../chapters/direct-proof.html#def-theorem">theorem</a> with a proof.</p>
 </div>
 </section></section><section><section id="sec-set-disproof" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Disproving a claim about sets</h1>
@@ -759,14 +778,14 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 <p>The two sides differ, so the claim is false.</p>
 </div>
 </section><section class="slide level2"><div id="rem-set-counterexample" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Disproving a claim about all sets). </span>A claim of the form “for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, …, some equation holds” is disproved by one choice of sets for which it fails (<a href="../chapters/iff-existence-disproof.html#def-disproof">Definition: Disproof</a>). Small sets, such as <span class="math inline">\(\emptyset\)</span> and <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, are a good place to look. A Venn diagram (<a href="../chapters/sets.html#def-venn-diagram">Definition: Venn diagram</a>) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Disproving a claim about all sets). </span>A claim of the form “for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, …, some equation holds” is disproved by one choice of sets for which it fails (<a href="../chapters/iff-existence-disproof.html#def-disproof">Definition: Disproof</a>). Small sets, such as <span class="math inline">\(\emptyset\)</span> and <span class="math inline">\({\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, are a good place to look. A Venn diagram (<a href="../chapters/sets.html#def-venn-diagram">Definition: Venn diagram</a>) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.</p>
 </div>
 </section><section class="slide level2"><div id="exm-union-cancel" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (A union does not cancel)</strong></span> Claim to disprove: for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, if <span class="math inline">\(A \cup B = A \cup C\)</span>, then <span class="math inline">\(B = C\)</span>.</p>
 <p>Let <span class="math inline">\(A = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, <span class="math inline">\(B = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span> and <span class="math inline">\(C = \emptyset\)</span>. Then <span class="math inline">\(A \cup B = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span> and <span class="math inline">\(A \cup C = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, so <span class="math inline">\(A \cup B = A \cup C\)</span>, but <span class="math inline">\(B \ne C\)</span>. So the claim is false.</p>
 </div>
 </section><section class="slide level2"><div id="rem-set-theory-game" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Optional practice: the Set Theory Game). </span>The <a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> is a free browser game in which you prove facts about sets in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.</p>
+<p><span class="proof-title"><em>Remark 7</em> (Optional practice: the Set Theory Game). </span>The <a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> is a free browser game in which you prove facts about sets in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.</p>
 <p>Each of its worlds matches part of these notes:</p>
 <ul>
 <li>Subset World proves that <a href="../chapters/sets.html#thm-subset-reflexive">every set is a subset of itself</a> and that <a href="#/thm-subset-transitive">a subset of a subset is a subset</a>, using the definition of a <a href="../chapters/sets.html#def-subset">subset</a>.</li>
