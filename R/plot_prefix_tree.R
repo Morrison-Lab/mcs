@@ -34,27 +34,32 @@ plot_prefix_tree <- function(alphabet, path, distinct = FALSE,
   counts <- prefix_tree_counts(alphabet, path, distinct, noun)
   counts$x <- length(alphabet) + 1
 
+  segment <- ggplot2::aes(
+    x = .data$x, y = .data$y, xend = .data$xend, yend = .data$yend
+  )
   ggplot2::ggplot() +
     ggplot2::geom_segment(
       data = layout$edges,
-      ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+      segment,
       colour = "grey50"
     ) +
     ggplot2::geom_segment(
       data = layout$stubs,
-      ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+      segment,
       colour = "grey50",
       linetype = "dashed"
     ) +
     ggplot2::geom_label(
       data = layout$nodes,
-      ggplot2::aes(x = x, y = y, label = label, fill = kind),
+      ggplot2::aes(
+        x = .data$x, y = .data$y, label = .data$label, fill = .data$kind
+      ),
       size = 3.5,
       key_glyph = "rect"
     ) +
     ggplot2::geom_label(
       data = counts,
-      ggplot2::aes(x = x, y = y, label = label),
+      ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),
       hjust = 0,
       size = 3.5,
       fill = "white"
