@@ -1,0 +1,24 @@
+::: {#sol-line-two-ways}
+
+($\subseteq$)
+Let $\planept \in \genset$.
+By the [definition of set-builder notation with an expression](#def-set-builder-expression),
+$\planept = (\setparam, 2\setparam + 1)$ for some $\setparam \in \reals$.
+So $\planept$ is in the [Cartesian product](#def-cartesian-product) $\reals \times \reals$,
+and its second entry is $1$ more than twice its first,
+so $\planept \in \impset$ by the [definition of set-builder notation](#def-set-builder).
+
+($\supseteq$)
+Let $(\hcoord, \vcoord) \in \impset$.
+By the [definition of set-builder notation](#def-set-builder),
+$\hcoord$ and $\vcoord$ are [real numbers](#def-real-numbers) with $\vcoord = 2\hcoord + 1$.
+At $\setparam = \hcoord$, the rule $\setparam \mapsto (\setparam, 2\setparam + 1)$ gives $(\hcoord, 2\hcoord + 1)$,
+which is $(\hcoord, \vcoord)$,
+since $\vcoord = 2\hcoord + 1$.
+By the [definition of set-builder notation with an expression](#def-set-builder-expression),
+$(\hcoord, \vcoord) \in \genset$.
+
+Each [set](#def-set) is a [subset](#def-subset) of the other,
+so [the two sets are equal](#thm-double-inclusion).
+
+:::
