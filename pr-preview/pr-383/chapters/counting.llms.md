@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-16 13:51:46 (PST)
+Last modified: 2026-12-16 14:21:43 (PST)
 
 > **NOTE:**
 >
@@ -84,7 +84,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Addition principle: the size of a union of two disjoint finite sets is the sum of their sizes)** If $A$ and $B$ are [disjoint](../chapters/sets.llms.md#def-disjoint-sets) [finite sets](../chapters/sets.llms.md#def-finite-set), then the [cardinality](../chapters/sets.llms.md#def-cardinality) of their [union](../chapters/sets.llms.md#def-union) is the sum of their cardinalities:
+> **Theorem 1 (Addition principle: the size of a union of two disjoint finite sets is the sum of their sizes)** If $A$ and $B$ are [disjoint](../chapters/set-operations.llms.md#def-disjoint-sets) [finite sets](../chapters/sets.llms.md#def-finite-set), then the [cardinality](../chapters/sets.llms.md#def-cardinality) of their [union](../chapters/set-operations.llms.md#def-union) is the sum of their cardinalities:
 >
 > $${\mathopen{}\left|A \cup B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|B\right|\mathclose{}}.
 > \tag{1}$$
@@ -95,7 +95,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 
 > **NOTE:**
 >
-> Trefor Bazett adds the sizes of [disjoint sets](../chapters/sets.llms.md#def-disjoint-sets) in [The summation rule for disjoint unions](https://www.youtube.com/watch?v=gLfpNYg9Hyk) (6 min) ([n.d.](#ref-bazettdiscrete)).
+> Trefor Bazett adds the sizes of [disjoint sets](../chapters/set-operations.llms.md#def-disjoint-sets) in [The summation rule for disjoint unions](https://www.youtube.com/watch?v=gLfpNYg9Hyk) (6 min) ([n.d.](#ref-bazettdiscrete)).
 >
 > Luvreet Sangha splits counting problems into cases and adds the counts in [6.1.2 Counting Problems with Addition (Cases)](https://www.youtube.com/watch?v=6kn69pgVOOU) (5 min) ([2024](#ref-sangha2024discrete)).
 
@@ -103,11 +103,11 @@ Last modified: 2026-12-16 13:51:46 (PST)
 >
 > **Example 1 (Choosing one course)**  
 >
-> A student must take one more course, either one of the 4 mathematics courses offered this term or one of the 6 computer science courses. No course is in both [lists](../chapters/recursion.llms.md#def-list), so the two [sets](../chapters/sets.llms.md#def-set) of courses are [disjoint](../chapters/sets.llms.md#def-disjoint-sets), and by the [addition principle](#thm-addition-principle) the student has $4 + 6 = 10$ choices.
+> A student must take one more course, either one of the 4 mathematics courses offered this term or one of the 6 computer science courses. No course is in both [lists](../chapters/recursion.llms.md#def-list), so the two [sets](../chapters/sets.llms.md#def-set) of courses are [disjoint](../chapters/set-operations.llms.md#def-disjoint-sets), and by the [addition principle](#thm-addition-principle) the student has $4 + 6 = 10$ choices.
 
 > **NOTE:**
 >
-> *Remark 1* (More than two sets). Applying the [addition principle](#thm-addition-principle) once for each new [set](../chapters/sets.llms.md#def-set), an [induction](../chapters/induction.llms.md#def-proof-by-induction) on the number of sets shows that the [union](../chapters/sets.llms.md#def-union) of [pairwise disjoint](../chapters/sets.llms.md#def-pairwise-disjoint) [finite sets](../chapters/sets.llms.md#def-finite-set) $A_1, \ldots, A_k$ has ${\mathopen{}\left|A_1\right|\mathclose{}} + \cdots + {\mathopen{}\left|A_k\right|\mathclose{}}$ elements.
+> *Remark 1* (More than two sets). Applying the [addition principle](#thm-addition-principle) once for each new [set](../chapters/sets.llms.md#def-set), an [induction](../chapters/induction.llms.md#def-proof-by-induction) on the number of sets shows that the [union](../chapters/set-operations.llms.md#def-union) of [pairwise disjoint](../chapters/set-operations.llms.md#def-pairwise-disjoint) [finite sets](../chapters/sets.llms.md#def-finite-set) $A_1, \ldots, A_k$ has ${\mathopen{}\left|A_1\right|\mathclose{}} + \cdots + {\mathopen{}\left|A_k\right|\mathclose{}}$ elements.
 
 > **NOTE:**
 >
@@ -122,7 +122,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 >
 > [Base case](../chapters/induction.llms.md#def-proof-by-induction), $m = 0$: then $A$ is the [empty set](../chapters/sets.llms.md#def-empty-set), so $A \times B$ has no [ordered pairs](../chapters/sets.llms.md#def-ordered-pair), and ${\mathopen{}\left|A \times B\right|\mathclose{}} = 0 = 0 \cdot n$.
 >
-> Inductive step: suppose the claim holds for every [set](../chapters/sets.llms.md#def-set) with $m$ elements, and let ${\mathopen{}\left|A\right|\mathclose{}} = m + 1$. Choose an element $a$ of $A$, and let $A'$ be $A$ with $a$ removed, a set with $m$ elements. Each pair in $A \times B$ has first entry $a$ or first entry in $A'$, and not both, so $A \times B$ is the [union](../chapters/sets.llms.md#def-union) of the [disjoint sets](../chapters/sets.llms.md#def-disjoint-sets) ${\mathopen{}\left\{a\right\}\mathclose{}} \times B$ and $A' \times B$. The pairs $(a, b)$ in ${\mathopen{}\left\{a\right\}\mathclose{}} \times B$ match the elements $b$ of $B$ one for one, so ${\mathopen{}\left|{\mathopen{}\left\{a\right\}\mathclose{}} \times B\right|\mathclose{}} = n$. By the [addition principle](#thm-addition-principle) and the [induction hypothesis](../chapters/induction.llms.md#def-proof-by-induction),
+> Inductive step: suppose the claim holds for every [set](../chapters/sets.llms.md#def-set) with $m$ elements, and let ${\mathopen{}\left|A\right|\mathclose{}} = m + 1$. Choose an element $a$ of $A$, and let $A'$ be $A$ with $a$ removed, a set with $m$ elements. Each pair in $A \times B$ has first entry $a$ or first entry in $A'$, and not both, so $A \times B$ is the [union](../chapters/set-operations.llms.md#def-union) of the [disjoint sets](../chapters/set-operations.llms.md#def-disjoint-sets) ${\mathopen{}\left\{a\right\}\mathclose{}} \times B$ and $A' \times B$. The pairs $(a, b)$ in ${\mathopen{}\left\{a\right\}\mathclose{}} \times B$ match the elements $b$ of $B$ one for one, so ${\mathopen{}\left|{\mathopen{}\left\{a\right\}\mathclose{}} \times B\right|\mathclose{}} = n$. By the [addition principle](#thm-addition-principle) and the [induction hypothesis](../chapters/induction.llms.md#def-proof-by-induction),
 >
 > $${\mathopen{}\left|A \times B\right|\mathclose{}}
 > = {\mathopen{}\left|A' \times B\right|\mathclose{}} + {\mathopen{}\left|{\mathopen{}\left\{a\right\}\mathclose{}} \times B\right|\mathclose{}}
@@ -195,7 +195,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 >
 > [Base case](../chapters/induction.llms.md#def-proof-by-induction), $k = 0$: the only $0$-tuple is the empty [tuple](../chapters/sets.llms.md#def-tuple), which repeats nothing, so $P(0) = 1 = \frac{{{n}!}}{{{n}!}}$.
 >
-> Inductive step: suppose $P(k) = \frac{{{n}!}}{{{(n - k)}!}}$ for some $k$ less than $n$. Every $(k + 1)$-permutation is a $k$-permutation with one more entry at the end, and that entry is one of the $n - k$ elements of $A$ not already used. So for each of the $P(k)$ $k$-permutations there are $n - k$ ways to extend it, and different choices give different $(k + 1)$-permutations. The extensions of different $k$-permutations are [disjoint sets](../chapters/sets.llms.md#def-disjoint-sets), so by the [addition principle](#rem-addition-principle-many),
+> Inductive step: suppose $P(k) = \frac{{{n}!}}{{{(n - k)}!}}$ for some $k$ less than $n$. Every $(k + 1)$-permutation is a $k$-permutation with one more entry at the end, and that entry is one of the $n - k$ elements of $A$ not already used. So for each of the $P(k)$ $k$-permutations there are $n - k$ ways to extend it, and different choices give different $(k + 1)$-permutations. The extensions of different $k$-permutations are [disjoint sets](../chapters/set-operations.llms.md#def-disjoint-sets), so by the [addition principle](#rem-addition-principle-many),
 >
 > $$P(k + 1)
 > = (n - k) \, P(k)
@@ -215,7 +215,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (The binomial coefficient** ${\binom{n}{k}}$ equals $\frac{{{n}!}}{{{k}!} \, {{(n - k)}!}}$) Let $n$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), and let $k$ be a nonnegative integer that is at most $n$. Then the [binomial coefficient](../chapters/sets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ is
+> **Theorem 5 (The binomial coefficient** ${\binom{n}{k}}$ equals $\frac{{{n}!}}{{{k}!} \, {{(n - k)}!}}$) Let $n$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), and let $k$ be a nonnegative integer that is at most $n$. Then the [binomial coefficient](../chapters/subsets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ is
 >
 > $${\binom{n}{k}} = \frac{{{n}!}}{{{k}!} \, {{(n - k)}!}}.
 > \tag{8}$$
@@ -226,7 +226,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 >
 > First, by the [count of permutations](#thm-permutations-count), there are $\frac{{{n}!}}{{{(n - k)}!}}$ of them.
 >
-> Second, the entries of a $k$-permutation form a [subset](../chapters/sets.llms.md#def-subset) of $A$ with $k$ elements. Sort the $k$-permutations by that subset. For each of the ${\binom{n}{k}}$ subsets $S$ with $k$ elements, the $k$-permutations whose entries form $S$ are the [permutations](#def-permutation) of $S$, and by the count of permutations there are ${{k}!}$ of them. Different subsets give [disjoint sets](../chapters/sets.llms.md#def-disjoint-sets) of $k$-permutations, so by the [addition principle](#rem-addition-principle-many) there are ${\binom{n}{k}} \cdot {{k}!}$ $k$-permutations in all.
+> Second, the entries of a $k$-permutation form a [subset](../chapters/subsets.llms.md#def-subset) of $A$ with $k$ elements. Sort the $k$-permutations by that subset. For each of the ${\binom{n}{k}}$ subsets $S$ with $k$ elements, the $k$-permutations whose entries form $S$ are the [permutations](#def-permutation) of $S$, and by the count of permutations there are ${{k}!}$ of them. Different subsets give [disjoint sets](../chapters/set-operations.llms.md#def-disjoint-sets) of $k$-permutations, so by the [addition principle](#rem-addition-principle-many) there are ${\binom{n}{k}} \cdot {{k}!}$ $k$-permutations in all.
 >
 > The two counts are equal:
 >
@@ -243,7 +243,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 >
 > **Example 6 (Committees and poker hands)**  
 >
-> A club of 10 members picks a committee of 3, with no roles inside the committee. A committee is a [subset](../chapters/sets.llms.md#def-subset) of the members with 3 elements, so by the [formula for binomial coefficients](#thm-binomial-formula) there are
+> A club of 10 members picks a committee of 3, with no roles inside the committee. A committee is a [subset](../chapters/subsets.llms.md#def-subset) of the members with 3 elements, so by the [formula for binomial coefficients](#thm-binomial-formula) there are
 >
 > $${\binom{10}{3}}
 > = \frac{{{10}!}}{{{3}!} \, {{7}!}}
@@ -257,14 +257,14 @@ Last modified: 2026-12-16 13:51:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Inclusion-exclusion: the size of a union of two finite sets is the sum of their sizes minus the size of their intersection)** If $A$ and $B$ are [finite sets](../chapters/sets.llms.md#def-finite-set), then the [cardinality](../chapters/sets.llms.md#def-cardinality) of their [union](../chapters/sets.llms.md#def-union) is
+> **Theorem 6 (Inclusion-exclusion: the size of a union of two finite sets is the sum of their sizes minus the size of their intersection)** If $A$ and $B$ are [finite sets](../chapters/sets.llms.md#def-finite-set), then the [cardinality](../chapters/sets.llms.md#def-cardinality) of their [union](../chapters/set-operations.llms.md#def-union) is
 >
 > $${\mathopen{}\left|A \cup B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|B\right|\mathclose{}} - {\mathopen{}\left|A \cap B\right|\mathclose{}}.
 > \tag{11}$$
 
 > **NOTE:**
 >
-> *Proof*. The [sets](../chapters/sets.llms.md#def-set) $A$ and ${B \setminus A}$ are [disjoint](../chapters/sets.llms.md#def-disjoint-sets), and their [union](../chapters/sets.llms.md#def-union) is $A \cup B$. The sets ${B \setminus A}$ and $A \cap B$ are also disjoint, and their union is $B$. Applying the [addition principle](#thm-addition-principle) to each pair gives
+> *Proof*. The [sets](../chapters/sets.llms.md#def-set) $A$ and ${B \setminus A}$ are [disjoint](../chapters/set-operations.llms.md#def-disjoint-sets), and their [union](../chapters/set-operations.llms.md#def-union) is $A \cup B$. The sets ${B \setminus A}$ and $A \cap B$ are also disjoint, and their union is $B$. Applying the [addition principle](#thm-addition-principle) to each pair gives
 >
 > $${\mathopen{}\left|A \cup B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|{B \setminus A}\right|\mathclose{}}
 > \tag{12}$$
@@ -278,7 +278,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 
 > **NOTE:**
 >
-> Trefor Bazett counts the [union](../chapters/sets.llms.md#def-union) of two [sets](../chapters/sets.llms.md#def-set) that overlap in [Counting formula for two intersecting sets](https://www.youtube.com/watch?v=U_kOuvs6zcw) (8 min) ([n.d.](#ref-bazettdiscrete)), and of three sets in [Counting with Triple Intersections](https://www.youtube.com/watch?v=41TcebW7-4c) (11 min) ([n.d.](#ref-bazettdiscrete)).
+> Trefor Bazett counts the [union](../chapters/set-operations.llms.md#def-union) of two [sets](../chapters/sets.llms.md#def-set) that overlap in [Counting formula for two intersecting sets](https://www.youtube.com/watch?v=U_kOuvs6zcw) (8 min) ([n.d.](#ref-bazettdiscrete)), and of three sets in [Counting with Triple Intersections](https://www.youtube.com/watch?v=41TcebW7-4c) (11 min) ([n.d.](#ref-bazettdiscrete)).
 >
 > Luvreet Sangha works examples of inclusion and exclusion in [6.1.4 Principle of Inclusion/Exclusion](https://www.youtube.com/watch?v=Pbf3mmSjLnw) (11 min) ([2024](#ref-sangha2024discrete)).
 
@@ -342,7 +342,7 @@ Last modified: 2026-12-16 13:51:46 (PST)
 
 > **NOTE:**
 >
-> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers counting in Chapter 3: the multiplication, addition, and subtraction principles, [permutations](#def-permutation), counting [subsets](../chapters/sets.llms.md#def-subset), inclusion-exclusion, and the pigeonhole principle.
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers counting in Chapter 3: the multiplication, addition, and subtraction principles, [permutations](#def-permutation), counting [subsets](../chapters/subsets.llms.md#def-subset), inclusion-exclusion, and the pigeonhole principle.
 > - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/functions-one-to-one.html) covers the pigeonhole principle and permutations in Sections 8.3 and 8.4.
 
 # Definitions on this page

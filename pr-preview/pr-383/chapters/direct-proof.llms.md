@@ -6,7 +6,7 @@ What follows from what, and how to write it down
 
 Published
 
-Last modified: 2026-12-16 13:51:46 (PST)
+Last modified: 2026-12-16 14:21:43 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -31,7 +31,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error ([Bloch 2006](#ref-bloch2006binarysearch)). The fix computes `mid = low + (high - low) / 2`. Here [`/`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/sets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
+> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error ([Bloch 2006](#ref-bloch2006binarysearch)). The fix computes `mid = low + (high - low) / 2`. Here [`/`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
 
 > **NOTE:**
 >
@@ -967,7 +967,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 >
 > Optional free browser games in which you prove theorems in Lean, with nothing to install, on the same server as the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4):
 >
-> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman ([2019](#ref-velleman2019prove)) covers the [union](../chapters/sets.llms.md#def-union), [intersection](../chapters/sets.llms.md#def-intersection) and [complement](../chapters/sets.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
+> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman ([2019](#ref-velleman2019prove)) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
 > - [A Lean Intro to Logic](https://adam.math.hhu.de/g/trequetrum/lean4game-logic) teaches constructive logic by introducing and eliminating each [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective), first with terms and then with tactics.
 > - [Knights And Knaves Game](https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game) poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean while you solve them.
 > - [Reintroduction to Proofs](https://adam.math.hhu.de/g/emilyriehl/reintroductiontoproofs) by Emily Riehl is an introduction to proofs in dependent type theory. Its [Verbose Lean edition](https://adam.math.hhu.de/g/emilyriehl/verbosereintroductiontoproofs) has the same levels, with the proofs written in controlled English.

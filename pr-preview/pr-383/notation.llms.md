@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-16 13:51:46 (PST)
+Last modified: 2026-12-16 14:21:43 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.
 
@@ -13,8 +13,8 @@ Mathematical notation is not standardized. This section states the conventions t
 | $\neg$ | [not](chapters/propositional-logic.llms.md#def-not) | `\neg` |
 | $\forall$ | [for all](chapters/predicates-quantifiers.llms.md#def-universal-quantifier) | `\forall` |
 | $\exists$ | [there exists](chapters/predicates-quantifiers.llms.md#def-existential-quantifier) | `\exists` |
-| $\cup$ | [union](chapters/sets.llms.md#def-union), “or” | `\cup` |
-| $\cap$ | [intersection](chapters/sets.llms.md#def-intersection), “and” | `\cap` |
+| $\cup$ | [union](chapters/set-operations.llms.md#def-union), “or” | `\cup` |
+| $\cap$ | [intersection](chapters/set-operations.llms.md#def-intersection), “and” | `\cap` |
 | $\sum$ | [sum](https://morrison-lab.github.io/mds/algebra-sums.html#sec-summation) | `\sum` |
 | $\prod$ | product | `\prod` |
 | $\therefore$ | [therefore](chapters/direct-proof.llms.md#def-logical-entailment), thus | `\therefore` |
@@ -36,7 +36,7 @@ The third column of [Table 1](#tbl-notation-collected) gives the LaTeX command 
 >
 > *Remark 1* (Our convention for subscripts and parentheses). Subscripts and parentheses both attach extra information to a symbol, and sources divide the work between them differently. These notes follow two rules of thumb:
 >
-> - A subscript names which member of an [indexed family](chapters/sets.llms.md#def-indexed-family) we mean. It holds an index, such as the $i$ in $x_i$, or a parameter that picks one [function](chapters/functions.llms.md#def-function) or distribution out of the family, such as the $\theta$ in $f_\theta$.
+> - A subscript names which member of an [indexed family](chapters/subsets.llms.md#def-indexed-family) we mean. It holds an index, such as the $i$ in $x_i$, or a parameter that picks one [function](chapters/functions.llms.md#def-function) or distribution out of the family, such as the $\theta$ in $f_\theta$.
 > - Parentheses hold the input a function is evaluated at, as in $f(x)$.
 >
 > Under these rules, $f_\theta(x)$ reads “the member of the family labeled $\theta$, evaluated at $x$”. The [notation choices page](https://morrison-lab.github.io/macros/notation-choices.html#sec-subscripts-parentheses) gives the reason for this split and explains how to read a source that divides the work differently.
@@ -50,7 +50,12 @@ For the logical symbols and proof conventions used in these notes (whose definit
 - Velleman ([2019](#ref-velleman2019prove)) explains how mathematical statements are built from logical connectives ([definition](chapters/propositional-logic.llms.md#def-logical-connective)) and quantifiers ([definition](chapters/predicates-quantifiers.llms.md#def-quantifier)), and how to read and write them.
 - Barker-Plummer et al. ([2011](#ref-barkerplummer2011language)) covers the same symbols as a formal language, with propositional logic (the logic of connectives) and first-order logic (which adds quantifiers).
 
-For set and function notation, see the [Sets](chapters/sets.llms.md) chapter and the [Functions](chapters/functions.llms.md) chapter.
+For [set](chapters/sets.llms.md#def-set) and [function](chapters/functions.llms.md#def-function) notation, see these chapters:
+
+- the [Sets](chapters/sets.llms.md) chapter;
+- the [Subsets](chapters/subsets.llms.md) chapter;
+- the [Set Operations](chapters/set-operations.llms.md) chapter;
+- the [Functions](chapters/functions.llms.md) chapter.
 
 # References
 
