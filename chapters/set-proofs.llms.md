@@ -6,7 +6,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-16 12:42:11 (PST)
+Last modified: 2026-12-16 14:20:41 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -89,7 +89,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 3 (A disk inside a square)** Let $D = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x^2 + y^2 \le 1\right\}\mathclose{}}$, the points of the plane at distance at most 1 from the origin. Prove that $D \subseteq [-1, 1] \times [-1, 1]$, where $[-1, 1] = {\mathopen{}\left\{x \in \mathbb{R}: -1 \le x \le 1\right\}\mathclose{}}$ ([Definition: Subset](../chapters/sets.llms.md#def-subset), [Definition: Cartesian product](../chapters/sets.llms.md#def-cartesian-product), [Definition: Closed interval](../chapters/sets.llms.md#def-closed-interval)).
+> **Exercise 3 (A disk inside a square)** Let $D = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x^2 + y^2 \le 1\right\}\mathclose{}}$, the points of the plane at distance at most 1 from the origin. Prove that $D \subseteq [-1, 1] \times [-1, 1]$, where $[-1, 1] = {\mathopen{}\left\{x \in \mathbb{R}: -1 \le x \le 1\right\}\mathclose{}}$ ([Definition: Subset](../chapters/subsets.llms.md#def-subset), [Definition: Cartesian product](../chapters/sets.llms.md#def-cartesian-product), [Definition: Closed interval](../chapters/subsets.llms.md#def-closed-interval)).
 
 > **NOTE:**
 >
@@ -107,7 +107,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (The shape of a subset proof). By [Definition: Subset](../chapters/sets.llms.md#def-subset), $A \subseteq B$ means the conditional “if $a \in A$, then $a \in B$” is true for every $a$. So a proof of $A \subseteq B$ is a proof of that conditional, either directly ([Definition: Direct proof](../chapters/direct-proof.llms.md#def-direct-proof)):
+> *Remark 2* (The shape of a subset proof). By [Definition: Subset](../chapters/subsets.llms.md#def-subset), $A \subseteq B$ means the conditional “if $a \in A$, then $a \in B$” is true for every $a$. So a proof of $A \subseteq B$ is a proof of that conditional, either directly ([Definition: Direct proof](../chapters/direct-proof.llms.md#def-direct-proof)):
 >
 > > Suppose $a \in A$.\
 > > $\vdots$\
@@ -143,7 +143,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. Suppose $A \subseteq B$ and $B \subseteq C$, and let $a \in A$. Since $A \subseteq B$, $a \in B$ ([Definition: Subset](../chapters/sets.llms.md#def-subset)). Since $B \subseteq C$, $a \in C$. So every element of $A$ is in $C$, and $A \subseteq C$.
+> *Proof*. Suppose $A \subseteq B$ and $B \subseteq C$, and let $a \in A$. Since $A \subseteq B$, $a \in B$ ([Definition: Subset](../chapters/subsets.llms.md#def-subset)). Since $B \subseteq C$, $a \in C$. So every element of $A$ is in $C$, and $A \subseteq C$.
 
 > **NOTE:**
 >
@@ -153,7 +153,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (Absorbing an intersection)** Let $A$ and $B$ be sets. Prove that $A \cup (A \cap B) = A$ ([Definition: Union](../chapters/sets.llms.md#def-union), [Definition: Intersection](../chapters/sets.llms.md#def-intersection)).
+> **Exercise 4 (Absorbing an intersection)** Let $A$ and $B$ be sets. Prove that $A \cup (A \cap B) = A$ ([Definition: Union](../chapters/set-operations.llms.md#def-union), [Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
 >
 > Hint: prove that each side is a subset of the other.
 
@@ -171,7 +171,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. By [Definition: Set](../chapters/sets.llms.md#def-set), $A = B$ means that every $x$ has $x \in A \Leftrightarrow x \in B$. By [Theorem: A biconditional is two conditionals](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split), that biconditional is the same as “$x \in A \Rightarrow x \in B$, and $x \in B \Rightarrow x \in A$”. A conjunction is true for every $x$ exactly when each of its two parts is true for every $x$. The first conditional, for every $x$, is $A \subseteq B$ ([Definition: Subset](../chapters/sets.llms.md#def-subset)), and the second, for every $x$, is $B \subseteq A$.
+> *Proof*. By [Definition: Set](../chapters/sets.llms.md#def-set), $A = B$ means that every $x$ has $x \in A \Leftrightarrow x \in B$. By [Theorem: A biconditional is two conditionals](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split), that biconditional is the same as “$x \in A \Rightarrow x \in B$, and $x \in B \Rightarrow x \in A$”. A conjunction is true for every $x$ exactly when each of its two parts is true for every $x$. The first conditional, for every $x$, is $A \subseteq B$ ([Definition: Subset](../chapters/subsets.llms.md#def-subset)), and the second, for every $x$, is $B \subseteq A$.
 
 > **NOTE:**
 >
@@ -214,7 +214,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. ($\Rightarrow$) Suppose $A \subseteq B$. We show $A \cap B = A$ with [Theorem 2](#thm-double-inclusion). If $x \in A \cap B$, then $x \in A$ ([Definition: Intersection](../chapters/sets.llms.md#def-intersection)). If $x \in A$, then $x \in B$, since $A \subseteq B$, so $x \in A \cap B$.
+> *Proof*. ($\Rightarrow$) Suppose $A \subseteq B$. We show $A \cap B = A$ with [Theorem 2](#thm-double-inclusion). If $x \in A \cap B$, then $x \in A$ ([Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)). If $x \in A$, then $x \in B$, since $A \subseteq B$, so $x \in A \cap B$.
 >
 > ($\Leftarrow$) Suppose $A \cap B = A$, and let $x \in A$. Then $x \in A \cap B$, since the two sets are equal, so $x \in B$. So $A \subseteq B$.
 
@@ -227,15 +227,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 4 (De Morgan’s law for a union)** Let $S$ be a set, let $I$ be a nonempty set of indices, and let $A_i$ be a [subset](../chapters/sets.llms.md#def-subset) of $S$ for each $i \in I$. Then the complement of a union is the intersection of the complements ([Wikipedia contributors 2026](#ref-wikipedia_de_morgans_laws)):
+> **Theorem 4 (De Morgan’s law for a union)** Let $S$ be a set, let $I$ be a nonempty set of indices, and let $A_i$ be a [subset](../chapters/subsets.llms.md#def-subset) of $S$ for each $i \in I$. Then the complement of a union is the intersection of the complements ([Wikipedia contributors 2026](#ref-wikipedia_de_morgans_laws)):
 >
 > $$S \setminus \bigcup_{i \in I} A_i = \bigcap_{i \in I} (S \setminus A_i)$$
 >
-> With the complement notation of [Definition: Complement](../chapters/sets.llms.md#def-complement), this reads $\mathopen{}\left(\bigcup_{i \in I} A_i\right)\mathclose{}^c = \bigcap_{i \in I} A_i^c$.
+> With the complement notation of [Definition: Complement](../chapters/set-operations.llms.md#def-complement), this reads $\mathopen{}\left(\bigcup_{i \in I} A_i\right)\mathclose{}^c = \bigcap_{i \in I} A_i^c$.
 
 > **NOTE:**
 >
-> *Proof*. Two sets are equal when they have the same elements ([Definition: Set](../chapters/sets.llms.md#def-set)), so it is enough to show that an element $x$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side. Each step applies the definition named at its right: set difference ([Definition: Set difference](../chapters/sets.llms.md#def-set-difference)), union ([Definition: Union](../chapters/sets.llms.md#def-union)) or intersection ([Definition: Intersection](../chapters/sets.llms.md#def-intersection)).
+> *Proof*. Two sets are equal when they have the same elements ([Definition: Set](../chapters/sets.llms.md#def-set)), so it is enough to show that an element $x$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side. Each step applies the definition named at its right: set difference ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)), union ([Definition: Union](../chapters/set-operations.llms.md#def-union)) or intersection ([Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
 >
 > $$\begin{aligned}
 > x \in S \setminus \bigcup_{i \in I} A_i
@@ -253,7 +253,7 @@ flowchart TB
 >
 > **Example 6 (De Morgan’s law for a union of die rolls)**  
 >
-> In $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, as in [Example: Combining sets of die rolls](../chapters/sets.llms.md#exm-set-operations), so $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ and $B^c = {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$. Then
+> In $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, as in [Example: Combining sets of die rolls](../chapters/set-operations.llms.md#exm-set-operations), so $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ and $B^c = {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$. Then
 >
 > $$\begin{aligned}
 > (A \cup B)^c &= {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}^c \\
@@ -271,15 +271,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 5 (De Morgan’s law for an intersection)** Let $S$ be a set, let $I$ be a nonempty set of indices, and let $A_i$ be a [subset](../chapters/sets.llms.md#def-subset) of $S$ for each $i \in I$. Then the complement of an intersection is the union of the complements ([Wikipedia contributors 2026](#ref-wikipedia_de_morgans_laws)):
+> **Theorem 5 (De Morgan’s law for an intersection)** Let $S$ be a set, let $I$ be a nonempty set of indices, and let $A_i$ be a [subset](../chapters/subsets.llms.md#def-subset) of $S$ for each $i \in I$. Then the complement of an intersection is the union of the complements ([Wikipedia contributors 2026](#ref-wikipedia_de_morgans_laws)):
 >
 > $$S \setminus \bigcap_{i \in I} A_i = \bigcup_{i \in I} (S \setminus A_i)$$
 >
-> With the complement notation of [Definition: Complement](../chapters/sets.llms.md#def-complement), this reads $\mathopen{}\left(\bigcap_{i \in I} A_i\right)\mathclose{}^c = \bigcup_{i \in I} A_i^c$.
+> With the complement notation of [Definition: Complement](../chapters/set-operations.llms.md#def-complement), this reads $\mathopen{}\left(\bigcap_{i \in I} A_i\right)\mathclose{}^c = \bigcup_{i \in I} A_i^c$.
 
 > **NOTE:**
 >
-> *Proof*. As in the proof of [De Morgan’s law for a union](#thm-de-morgan), it is enough to show that an element $x$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side. Each step applies the definition named at its right: set difference ([Definition: Set difference](../chapters/sets.llms.md#def-set-difference)), intersection ([Definition: Intersection](../chapters/sets.llms.md#def-intersection)) or union ([Definition: Union](../chapters/sets.llms.md#def-union)).
+> *Proof*. As in the proof of [De Morgan’s law for a union](#thm-de-morgan), it is enough to show that an element $x$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side. Each step applies the definition named at its right: set difference ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)), intersection ([Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)) or union ([Definition: Union](../chapters/set-operations.llms.md#def-union)).
 >
 > $$\begin{aligned}
 > x \in S \setminus \bigcap_{i \in I} A_i
@@ -346,7 +346,7 @@ flowchart TB
 >
 > ([Definition: Set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), [Definition: Set-builder notation](../chapters/sets.llms.md#def-set-builder), [Definition: Cartesian product](../chapters/sets.llms.md#def-cartesian-product)).
 >
-> Prove that $L= M$, by proving that each set is a [subset](../chapters/sets.llms.md#def-subset) of the other, as [double inclusion](#thm-double-inclusion) allows.
+> Prove that $L= M$, by proving that each set is a [subset](../chapters/subsets.llms.md#def-subset) of the other, as [double inclusion](#thm-double-inclusion) allows.
 
 > **NOTE:**
 >
@@ -354,7 +354,7 @@ flowchart TB
 >
 > ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are [real numbers](../chapters/sets.llms.md#def-real-numbers) with $y= 2x+ 1$. At $t= x$, the rule $t\mapsto (t, 2t+ 1)$ gives $(x, 2x+ 1)$, which is $(x, y)$, since $y= 2x+ 1$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
 >
-> Each [set](../chapters/sets.llms.md#def-set) is a [subset](../chapters/sets.llms.md#def-subset) of the other, so [the two sets are equal](#thm-double-inclusion).
+> Each [set](../chapters/sets.llms.md#def-set) is a [subset](../chapters/subsets.llms.md#def-subset) of the other, so [the two sets are equal](#thm-double-inclusion).
 
 > **NOTE:**
 >
@@ -476,7 +476,7 @@ Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> **Exercise 6 (Regrouping differences)** Show that the claim “for all sets $A$, $B$ and $C$, ${A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}$” is false ([Definition: Set difference](../chapters/sets.llms.md#def-set-difference)).
+> **Exercise 6 (Regrouping differences)** Show that the claim “for all sets $A$, $B$ and $C$, ${A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}$” is false ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)).
 
 > **NOTE:**
 >
@@ -502,7 +502,7 @@ Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/sets.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
+> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
 
 > **NOTE:**
 >
@@ -516,15 +516,15 @@ Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 >
 > Each of its worlds matches part of these notes:
 >
-> - Subset World proves that [every set is a subset of itself](../chapters/sets.llms.md#thm-subset-reflexive) and that [a subset of a subset is a subset](#thm-subset-transitive), using the definition of a [subset](../chapters/sets.llms.md#def-subset).
-> - Complement World works with [complements](../chapters/sets.llms.md#def-complement), taken in a fixed universal set, and proves that $A \subseteq B$ if and only if $B^c \subseteq A^c$.
-> - Intersection World and Union World prove facts about [intersections](../chapters/sets.llms.md#def-intersection) and [unions](../chapters/sets.llms.md#def-union), such as $A \cap B = B \cap A$, each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
+> - Subset World proves that [every set is a subset of itself](../chapters/subsets.llms.md#thm-subset-reflexive) and that [a subset of a subset is a subset](#thm-subset-transitive), using the definition of a [subset](../chapters/subsets.llms.md#def-subset).
+> - Complement World works with [complements](../chapters/set-operations.llms.md#def-complement), taken in a fixed universal set, and proves that $A \subseteq B$ if and only if $B^c \subseteq A^c$.
+> - Intersection World and Union World prove facts about [intersections](../chapters/set-operations.llms.md#def-intersection) and [unions](../chapters/set-operations.llms.md#def-union), such as $A \cap B = B \cap A$, each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
 > - Combination World proves [De Morgan’s law for a union](#thm-de-morgan), [De Morgan’s law for an intersection](#thm-de-morgan-intersection), and the distributive laws for $\cap$ and $\cup$.
-> - Family Intersection World, Family Union World and Family Combination World take the [intersection](../chapters/sets.llms.md#def-indexed-intersection) and the [union](../chapters/sets.llms.md#def-indexed-union) of a [family of sets](../chapters/sets.llms.md#def-collection). The game takes them over the sets in a family $F$ rather than over an index set $I$; the result is the same set when $F = {\mathopen{}\left\{A_i : i \in I\right\}\mathclose{}}$.
+> - Family Intersection World, Family Union World and Family Combination World take the [intersection](../chapters/set-operations.llms.md#def-indexed-intersection) and the [union](../chapters/set-operations.llms.md#def-indexed-union) of a [family of sets](../chapters/subsets.llms.md#def-collection). The game takes them over the sets in a family $F$ rather than over an index set $I$; the result is the same set when $F = {\mathopen{}\left\{A_i : i \in I\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proofs](../chapters/direct-proof.llms.md#def-proof) about [sets](../chapters/sets.llms.md#def-set), including [subset](../chapters/sets.llms.md#def-subset) and set-equality proofs, in Chapter 8.
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proofs](../chapters/direct-proof.llms.md#def-proof) about [sets](../chapters/sets.llms.md#def-set), including [subset](../chapters/subsets.llms.md#def-subset) and set-equality proofs, in Chapter 8.
 > - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/sets.html) shows how to prove set inclusion in Section 5.10 of Chapter 5.
 
 # Definitions on this page

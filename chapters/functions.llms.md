@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-16 12:42:11 (PST)
+Last modified: 2026-12-16 14:20:41 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -431,7 +431,7 @@ Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the
 
 > **NOTE:**
 >
-> **Definition 13 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/sets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** ([Wikipedia contributors 2026i](#ref-wikipedia_image_mathematics)) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
+> **Definition 13 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/subsets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** ([Wikipedia contributors 2026i](#ref-wikipedia_image_mathematics)) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
 >
 > $$f^{-1}(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{a \in A : f(a) \in S\right\}\mathclose{}}$$
 
@@ -734,11 +734,11 @@ Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [
 >
 > - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ [inputs](#def-argument): it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
 > - [Negation](../chapters/propositional-logic.llms.md#def-not) is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
-> - [Union](../chapters/sets.llms.md#def-union) is an operation with $2$ inputs on the [power set](../chapters/sets.llms.md#def-power-set) ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ of a [set](../chapters/sets.llms.md#def-set) $A$: the union of two [subsets](../chapters/sets.llms.md#def-subset) of $A$ is again a subset of $A$.
+> - [Union](../chapters/set-operations.llms.md#def-union) is an operation with $2$ inputs on the [power set](../chapters/subsets.llms.md#def-power-set) ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ of a [set](../chapters/sets.llms.md#def-set) $A$: the union of two [subsets](../chapters/subsets.llms.md#def-subset) of $A$ is again a subset of $A$.
 
 > **NOTE:**
 >
-> *Remark 8* (One symbol for matching operations on different sets). An [operation](#def-operation) is defined on one set, so addition of pairs of real numbers and addition of triples of real numbers (2-[tuples](../chapters/sets.llms.md#def-tuple) and 3-tuples) are two different operations. They follow the same rule, entry by entry, so they are written with the same symbol $+$. [Vector addition](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-addition) takes both inputs from one set $\mathbb{R}^n$, so it is a [family](../chapters/sets.llms.md#def-indexed-family) of operations, one for each $n$, and the family is often written and discussed as if it were one operation.
+> *Remark 8* (One symbol for matching operations on different sets). An [operation](#def-operation) is defined on one set, so addition of pairs of real numbers and addition of triples of real numbers (2-[tuples](../chapters/sets.llms.md#def-tuple) and 3-tuples) are two different operations. They follow the same rule, entry by entry, so they are written with the same symbol $+$. [Vector addition](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-addition) takes both inputs from one set $\mathbb{R}^n$, so it is a [family](../chapters/subsets.llms.md#def-indexed-family) of operations, one for each $n$, and the family is often written and discussed as if it were one operation.
 
 > **NOTE:**
 >
@@ -750,7 +750,7 @@ Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [
 >
 > - The [even](../chapters/direct-proof.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
 > - The odd integers are not closed under addition: $1$ and $3$ are odd, but $1 + 3 = 4$ is even.
-> - The [collection](../chapters/sets.llms.md#def-collection) of all [subsets](../chapters/sets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$ is closed under [union](../chapters/sets.llms.md#def-union): the union of two subsets of $S$ is again a [subset](../chapters/sets.llms.md#def-subset) of $S$.
+> - The [collection](../chapters/subsets.llms.md#def-collection) of all [subsets](../chapters/subsets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$ is closed under [union](../chapters/set-operations.llms.md#def-union): the union of two subsets of $S$ is again a [subset](../chapters/subsets.llms.md#def-subset) of $S$.
 
 > **NOTE:**
 >
