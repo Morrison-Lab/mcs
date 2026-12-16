@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-15 16:46:57 (PST)
+Last modified: 2026-12-15 17:01:58 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -453,6 +453,20 @@ flowchart TB
 > - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/direct-proof.llms.md#def-divides) $7$, and no [integer](../chapters/direct-proof.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
 > - $9$ is not prime, because $3$ divides $9$.
 > - $1$ is not prime, because the definition requires $n \ge 2$.
+
+> **NOTE:**
+>
+> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/direct-proof.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/direct-proof.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
+>
+> Under that rule, which integers would be [prime](#def-prime)?
+
+> **NOTE:**
+>
+> *Solution 8*. No [integer](../chapters/direct-proof.llms.md#def-integers) would be [prime](#def-prime).
+>
+> Every integer $a \ne 0$ would [divide](../chapters/direct-proof.llms.md#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
+>
+> Under that rule, “$a$ divides $b$” would say only that $a \ne 0$ or $b = 0$. Requiring $c$ to be an integer is what gives the definition of divides, and the definition of prime built on it, something to say.
 
 > **NOTE:**
 >
