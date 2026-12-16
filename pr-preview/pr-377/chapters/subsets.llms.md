@@ -1,0 +1,403 @@
+# Subsets
+
+Code
+
+Subsets, intervals, power sets, indexed families and counting subsets
+
+Published
+
+Last modified: 2026-12-16 12:42:51 (PST)
+
+> **NOTE:**
+>
+> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Sets 0” to “Sets 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. These come from those notes:
+>
+> - [subsets](#def-subset), [strict subsets](#def-strict-subset), and [power sets](#def-power-set).
+>
+> The exercises are new.
+
+# 1 Subsets and power sets
+
+> **NOTE:**
+>
+> **Exercise 1 (An element that is also a subset)** Let $B = {\mathopen{}\left\{1, {\mathopen{}\left\{1\right\}\mathclose{}}\right\}\mathclose{}}$. A set $A$ is a subset of $B$ when every element of $A$ is an element of $B$. Find a set that is both an element of $B$ and a subset of $B$.
+
+> **NOTE:**
+>
+> *Solution 1*. The set ${\mathopen{}\left\{1\right\}\mathclose{}}$ works. It is listed in $B$, so it is an element of $B$. And $1$, the one element of ${\mathopen{}\left\{1\right\}\mathclose{}}$, is also listed in $B$, so every element of ${\mathopen{}\left\{1\right\}\mathclose{}}$ is an element of $B$.
+
+> **NOTE:**
+>
+> **Definition 1 (Subset)** A set $A$ is a **[subset](https://en.wiktionary.org/wiki/subset)** ([Wikipedia contributors 2026h](#ref-wikipedia_subset)) of a set $B$, written $A \subseteq B$, if every element of $A$ is an element of $B$.
+
+> **NOTE:**
+>
+> **Example 1 (Even die rolls)** The even die rolls form a subset of the possible rolls: ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because each of $2$, $4$, and $6$ is a possible roll. The set ${\mathopen{}\left\{2, 4, 7\right\}\mathclose{}}$ is not a subset of ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because $7$ is not a possible roll.
+
+> **NOTE:**
+>
+> **Definition 2 (Strict subset, proper subset)** A [set](../chapters/sets.llms.md#def-set) $A$ is a **[strict subset](https://en.wikipedia.org/wiki/Strict_subset)** (also called a **[proper subset](https://en.wiktionary.org/wiki/proper_subset)**) of a set $B$, written $A \subsetneq B$, if $A$ is a [subset](#def-subset) of $B$ and $A \neq B$.
+
+> **NOTE:**
+>
+> *Remark 1* (The symbol $\subset$). Sources disagree about the symbol $\subset$: some use it for “subset” ($\subseteq$), and others for “strict subset” ($\subsetneq$) ([Wikipedia contributors 2026h](#ref-wikipedia_subset)). For example, ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \subset {\mathopen{}\left\{1, 2\right\}\mathclose{}}$ is true in the first reading, because ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and false in the second, because the two sets are equal. These notes avoid $\subset$ and write $\subseteq$ or $\subsetneq$.
+
+> **NOTE:**
+>
+> **Example 2 (Strict subsets)**  
+>
+> - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subsetneq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([Example 1](#exm-subset)), and $1$ is in the second set but not the first.
+> - $\mathbb{N}\subsetneq \mathbb{Z}$, because every natural number is an integer, and $-1$ is an integer that is not a natural number.
+> - $\mathbb{Z} \subseteq \mathbb{Z}$, because every integer is an integer, but $\mathbb{Z}$ is not a strict subset of itself.
+
+> **NOTE:**
+>
+> **Definition 3 (Superset)** A set $B$ is a **[superset](https://en.wiktionary.org/wiki/superset)** of a set $A$, written $B \supseteq A$, if every element of $A$ is an element of $B$.
+
+> **NOTE:**
+>
+> *Remark 2* (Superset and subset). $B \supseteq A$ means the same thing as $A \subseteq B$ ([subset](#def-subset)). For example, ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}} \supseteq {\mathopen{}\left\{1, 3\right\}\mathclose{}}$, and ${\mathopen{}\left\{1, 3\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$. But ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$ is not a superset of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, because $2 \in {\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and $2 \notin {\mathopen{}\left\{1, 3\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Definition 4 (Strict superset)** A set $B$ is a **[strict superset](https://en.wikipedia.org/wiki/Strict_superset)** of a set $A$, written $B \supsetneq A$, if $B$ is a [superset](#def-superset) of $A$ and $B \neq A$.
+
+> **NOTE:**
+>
+> *Remark 3* (Strict superset and strict subset). $B \supsetneq A$ means the same thing as $A \subsetneq B$ ([strict subset](#def-strict-subset)). For example, ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}} \supsetneq {\mathopen{}\left\{1, 3\right\}\mathclose{}}$, because ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ contains $2$ and ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$ does not.
+
+> **NOTE:**
+>
+> **Example 3 (Strict subsets and supersets of die rolls)** For the even rolls $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and the possible rolls $B = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$:
+>
+> - $A \subsetneq B$, because $A \subseteq B$ ([Example 1](#exm-subset)) and $1 \in B$ but $1 \notin A$, so $A \neq B$;
+> - $B \supseteq A$ and $B \supsetneq A$, for the same reasons;
+> - $B \subseteq B$, but $B$ is not a strict subset of itself, because $B = B$; likewise $B \supseteq B$, but $B$ is not a strict superset of itself, because $B = B$.
+
+> **NOTE:**
+>
+> **Definition 5 (Lower bound and upper bound)** For a [subset](#def-subset) $S \subseteq \mathbb{R}$ of the [real numbers](../chapters/sets.llms.md#def-real-numbers), a [real number](../chapters/sets.llms.md#def-real-numbers) $a$ is a **lower bound** of $S$ if $a \le x$ for every $x \in S$, and a real number $b$ is an **upper bound** of $S$ if $x \le b$ for every $x \in S$; each is a **bound** of $S$.
+
+> **NOTE:**
+>
+> **Definition 6 (Interval)** An **[interval](https://en.wiktionary.org/wiki/interval)** ([Wikipedia contributors 2026f](#ref-wikipedia_interval_mathematics)) is a [subset](#def-subset) of the [real numbers](../chapters/sets.llms.md#def-real-numbers) that consists of all real numbers between two bounds $a \le b$ ([Definition 5](#def-bound)), possibly including one or both bounds, or of all real numbers on one side of a single bound, or all of $\mathbb{R}$. The bounds $a$ and $b$ that define the interval are its **endpoints**.
+
+> **NOTE:**
+>
+> **Definition 7 (Closed interval)** For [real numbers](../chapters/sets.llms.md#def-real-numbers) $a \le b$, the **[closed interval](https://en.wiktionary.org/wiki/closed_interval)** is the interval ([Definition 6](#def-interval)) $[a, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a \le x \le b\right\}\mathclose{}}$ that includes both bounds ([Definition 5](#def-bound)).
+
+> **NOTE:**
+>
+> **Definition 8 (Open interval)** For [real numbers](../chapters/sets.llms.md#def-real-numbers) $a \le b$, the **[open interval](https://en.wiktionary.org/wiki/open_interval)** is the interval ([Definition 6](#def-interval)) $(a, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a < x < b\right\}\mathclose{}}$ that includes neither bound ([Definition 5](#def-bound)).
+
+> **NOTE:**
+>
+> **Definition 9 (Half-open intervals)** For [real numbers](../chapters/sets.llms.md#def-real-numbers) $a \le b$, the **[half-open intervals](https://en.wiktionary.org/wiki/half-open_intervals)** are the intervals ([Definition 6](#def-interval)) $[a, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a \le x < b\right\}\mathclose{}}$ and $(a, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: a < x \le b\right\}\mathclose{}}$ that include one bound ([Definition 5](#def-bound)) and not the other.
+
+> **NOTE:**
+>
+> **Definition 10 (Unbounded intervals)** For [real numbers](../chapters/sets.llms.md#def-real-numbers) $a$ and $b$, the **[unbounded](https://en.wiktionary.org/wiki/unbounded) [intervals](https://en.wiktionary.org/wiki/intervals)** are the intervals ([Definition 6](#def-interval)) with at most one bound ([Definition 5](#def-bound)):
+>
+> - $[a, \infty) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x \ge a\right\}\mathclose{}}$ and $(a, \infty) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x > a\right\}\mathclose{}}$;
+> - $(-\infty, b] \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x \le b\right\}\mathclose{}}$ and $(-\infty, b) \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in \mathbb{R}: x < b\right\}\mathclose{}}$;
+> - $(-\infty, \infty) \stackrel{\text{def}}{=}\mathbb{R}$.
+
+> **NOTE:**
+>
+> *Remark 4* (Brackets and parentheses in interval notation). In the notation for an [interval](#def-interval), a bracket marks an [endpoint](#def-interval) that belongs to the interval, while a parenthesis marks an endpoint that is excluded. The symbols $\infty$, $-\infty$ denote no [real number](../chapters/sets.llms.md#def-real-numbers), so they always get a parenthesis.
+
+> **NOTE:**
+>
+> **Example 4 (Which numbers are in an interval)**  
+>
+> - $1 \in [1, 2]$, but $1 \notin (1, 2)$.
+> - $2 \in (1, 2]$, but $2 \notin [1, 2)$.
+> - $1.5$ is in all four of $[1, 2]$, $(1, 2)$, $[1, 2)$, and $(1, 2]$.
+> - $[0, \infty)$ is the set of non-negative real numbers: $0 \in [0, \infty)$ and $1000 \in [0, \infty)$, but $-0.1 \notin [0, \infty)$.
+
+> **NOTE:**
+>
+> **Definition 11 (Extended non-negative real numbers)** The **[extended](https://en.wiktionary.org/wiki/extended) [non-negative real numbers](https://en.wikipedia.org/wiki/Non-negative_real_numbers)**, written $[0, \infty]$, are the non-negative real numbers together with an extra element $\infty$ that is greater than every real number:
+>
+> $$[0, \infty] \stackrel{\text{def}}{=}[0, \infty) \cup {\mathopen{}\left\{\infty\right\}\mathclose{}}$$
+>
+> Addition extends to $[0, \infty]$ by setting
+>
+> $$\begin{aligned}
+> x + \infty &= \infty + x \\
+> &= \infty
+> \end{aligned}$$
+>
+> for every $x \in [0, \infty]$.
+
+> **NOTE:**
+>
+> *Remark 5* (Arithmetic with $\infty$). $\infty$ is not a real number, so some real-number arithmetic does not extend to it: $\infty - \infty$ is left undefined, and $\infty + 1 = \infty + 2$ does not imply $1 = 2$. Measure theory uses $[0, \infty]$ because the size of a set, such as the length of the whole real line, can be infinite ([Wikipedia contributors 2026b](#ref-wikipedia_extended_real_number_line)).
+
+> **NOTE:**
+>
+> **Example 5 (Adding with** $\infty$) In $[0, \infty]$, $2 + 3 = 5$ as usual, while $2 + \infty = \infty$ and $\infty + \infty = \infty$.
+
+> **NOTE:**
+>
+> **Theorem 1 (The unit interval is not countable)** The interval $[0, 1]$ is not [countable](../chapters/sets.llms.md#def-countable-set).
+
+> **NOTE:**
+>
+> *Proof*. The proof of [Theorem: The real numbers are not countable](../chapters/sets.llms.md#thm-reals-uncountable) works with $[0, 1]$ in place of $\mathbb{R}$. The interval $[0, 1]$ is not finite, since it contains the number $\frac{1}{n}$ for every positive integer $n$. The number $d$ that the proof builds has decimal places that are all $4$s and $5$s, so it has only one decimal expansion ([Remark: Numbers with only one decimal expansion](../chapters/sets.llms.md#rem-unique-expansion)), and $d \in [0.4, 0.6] \subseteq [0, 1]$. So no sequence of the numbers in $[0, 1]$ lists all of them.
+
+> **NOTE:**
+>
+> *Remark 6* (Cantor’s diagonal argument). The proofs of [Theorem: The real numbers are not countable](../chapters/sets.llms.md#thm-reals-uncountable) and [Theorem 1](#thm-interval-uncountable) are Cantor’s diagonal argument ([Wikipedia contributors 2026a](#ref-wikipedia_cantors_diagonal_argument)). Given a list of numbers, each proof builds a number $d$ that differs from the $n$th number of the list in its $n$th decimal place, as the bold digits in [Example: The diagonal number for a list](../chapters/sets.llms.md#exm-reals-uncountable) show.
+
+> **NOTE:**
+>
+> **Theorem 2 (The empty set is a subset of every set)** For every set $A$, $\emptyset \subseteq A$.
+
+> **NOTE:**
+>
+> *Proof*. By [Definition 1](#def-subset), $\emptyset \subseteq A$ fails only if some element of $\emptyset$ is not in $A$. The [empty set](../chapters/sets.llms.md#def-empty-set) has no elements, so no such element exists.
+
+> **NOTE:**
+>
+> **Theorem 3 (Every set is a subset of itself)** For every set $A$, $A \subseteq A$.
+
+> **NOTE:**
+>
+> *Proof*. Every element of $A$ is an element of $A$, which is [Definition 1](#def-subset) with $B = A$.
+
+> **NOTE:**
+>
+> **Definition 12 (Power set)** The **[power set](https://en.wiktionary.org/wiki/power_set)** ([Wikipedia contributors 2026g](#ref-wikipedia_power_set)) of a [set](../chapters/sets.llms.md#def-set) $A$, written ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, is the set of all [subsets](#def-subset) of $A$:
+>
+> $${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left\{S : S \subseteq A\right\}\mathclose{}}$$
+
+> **NOTE:**
+>
+> Luvreet Sangha lists power sets and matches their elements with bit strings in [2.1.3 Power Set and Bit Strings](https://www.youtube.com/watch?v=f6XxP0zcRPY) (7 min) ([2024](#ref-sangha2024discrete)).
+>
+> Trefor Bazett uses power sets to compare sizes of infinite sets in [Power Sets and the Cardinality of the Continuum](https://www.youtube.com/watch?v=-P1zMabaQi8) (15 min) ([n.d.](#ref-bazettdiscrete)).
+
+> **NOTE:**
+>
+> **Example 6 (The power set of a two-element set)**  
+>
+> The [power set](#def-power-set) of ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ has four elements:
+>
+> $${\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{0\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{0, 1\right\}\mathclose{}}\right\}\mathclose{}}$$
+>
+> It contains the [empty set](../chapters/sets.llms.md#def-empty-set), since the empty set is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) by [Theorem 2](#thm-empty-subset), and it contains ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ itself, by [Theorem 3](#thm-subset-reflexive). Its elements are [sets](../chapters/sets.llms.md#def-set): ${\mathopen{}\left\{0\right\}\mathclose{}} \in {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$, but $0 \notin {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Definition 13 (Collection of sets, family of sets)** A **[collection of sets](https://en.wikipedia.org/wiki/Collection_of_sets)** (also called a **[family of sets](https://en.wikipedia.org/wiki/Family_of_sets)**) ([Wikipedia contributors 2026c](#ref-wikipedia_family_of_sets)) is a set whose elements are themselves sets.
+
+> **NOTE:**
+>
+> **Example 7 (A collection that is not a power set)**  
+>
+> The set
+>
+> $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{1}$$
+>
+> is a [collection](#def-collection): each of its three elements is a [set](../chapters/sets.llms.md#def-set). It is not the [power set](#def-power-set) of any set, because every power set contains the [empty set](../chapters/sets.llms.md#def-empty-set) ([Theorem 2](#thm-empty-subset)), and $\emptyset \notin C$. Its elements are sets, but its elements’ elements are numbers: ${\mathopen{}\left\{1\right\}\mathclose{}} \in C$, but $1 \notin C$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Is the collection containing the empty set equal to the empty set?)** The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$, written in [roster notation](../chapters/sets.llms.md#def-roster-notation), lists one element, the [empty set](../chapters/sets.llms.md#def-empty-set) $\emptyset$. Collections whose elements include $\emptyset$ come up often, since every [power set](#def-power-set) contains $\emptyset$.
+>
+> Is ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ equal to $\emptyset$?
+>
+> > **TIP:**
+> >
+> > Compare the elements of the two sets, using the rule for when two [sets](../chapters/sets.llms.md#def-set) are equal.
+
+> **NOTE:**
+>
+> *Solution 2*. No: ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ is not equal to $\emptyset$. The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has one element, the [empty set](../chapters/sets.llms.md#def-empty-set). The empty set has no elements. The two [sets](../chapters/sets.llms.md#def-set) do not have the same elements, so they are not equal.
+
+> **NOTE:**
+>
+> **Proposition 1 (The collection containing the empty set is not the empty set)** The [collection](#def-collection) whose only element is the [empty set](../chapters/sets.llms.md#def-empty-set) is not the empty set:
+>
+> $${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. The set ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ lists $\emptyset$ in [roster notation](../chapters/sets.llms.md#def-roster-notation), so $\emptyset \in {\mathopen{}\left\{\emptyset\right\}\mathclose{}}$. The empty set has no elements ([Definition: Empty set](../chapters/sets.llms.md#def-empty-set)), so $\emptyset \notin \emptyset$. So ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has an element that $\emptyset$ does not have. Two sets are equal only when they have the same elements ([Definition: Set](../chapters/sets.llms.md#def-set)), so ${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset$.
+
+> **NOTE:**
+>
+> **Example 8 (The power set of the empty set)**  
+>
+> The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of itself, by [Theorem 2](#thm-empty-subset). It has no other subset, because every other [set](../chapters/sets.llms.md#def-set) has an element, and that element is not in $\emptyset$. So the [power set](#def-power-set) of $\emptyset$ is
+>
+> $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{3}$$
+>
+> By [Proposition 1](#prp-empty-set-singleton), ${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} \neq \emptyset$: the empty set has no elements, but its power set has one.
+
+> **NOTE:**
+>
+> **Definition 14 (Label)** A **[label](https://en.wiktionary.org/wiki/label)** is a name or symbol attached to an object, so that we can refer to the object and tell it apart from other objects.
+
+> **NOTE:**
+>
+> **Example 9 (Labels)** The numbers $1, 2, 3$ can label three students in a class list. Then “student 2” refers to one particular student. The letters $A$ and $B$ can label two sets.
+
+> **NOTE:**
+>
+> **Definition 15 (Index set)** An **[index set](https://en.wikipedia.org/wiki/Index_set)** ([Wikipedia contributors 2026d](#ref-wikipedia_index_set)) is a set whose elements are used as [labels](#def-label) for objects. Each element of the index set is called an index.
+
+> **NOTE:**
+>
+> **Example 10 (Index sets)** The set $\{1, \ldots, n\}$ labels the entries of a vector with $n$ entries. The set of nonnegative real numbers can label moments in time.
+
+> **NOTE:**
+>
+> **Definition 16 (Indexed family)** An **[indexed family](https://en.wikipedia.org/wiki/Indexed_family)** ([Wikipedia contributors 2026e](#ref-wikipedia_indexed_family)) is a collection of objects, one for each element of a given [index set](#def-index-set). The object for the index $i$ is written $a_i$.
+
+> **NOTE:**
+>
+> **Example 11 (Indexed families)** The entries $x_1, \ldots, x_n$ of a vector are an indexed family of numbers, with index set $\{1, \ldots, n\}$. The functions $f_\theta$, one for each parameter value $\theta$ in a parameter set, are an indexed family of functions.
+
+# 2 Counting subsets
+
+> **NOTE:**
+>
+> **Exercise 3 (Frozen yogurt toppings)** A frozen yogurt shop has five toppings: sprinkles, fudge, granola, berries and nuts. A customer picks two toppings and may pick the same topping twice. The order does not matter: sprinkles then fudge is the same choice as fudge then sprinkles. Counting such choices is a first step toward counting the subsets of a set.
+>
+> > **TIP:**
+> >
+> > Write each choice as a [set](../chapters/sets.llms.md#def-set) in [roster notation](../chapters/sets.llms.md#def-roster-notation), such as ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$. Listing an element twice does not add an element ([Example: Rosters of vowels and odd integers](../chapters/sets.llms.md#exm-roster-notation)). An [ordered pair](../chapters/sets.llms.md#def-ordered-pair) of toppings keeps the order of the picks.
+>
+> Compute the number of different choices.
+
+> **NOTE:**
+>
+> *Solution 3*. There are $15$ choices.
+>
+> Each choice is a set of one or two toppings, so count the choices of two different toppings and the choices of one topping separately.
+>
+> - **Two different toppings.** There are $5$ choices for the first topping and $4$ for the second, so there are $5 \cdot 4 = 20$ [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) of different toppings. The sets ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$ and ${\mathopen{}\left\{\text{fudge}, \text{sprinkles}\right\}\mathclose{}}$ are equal, so each choice comes from exactly two ordered pairs. That leaves $20 / 2 = 10$ choices.
+> - **The same topping twice.** The choice is a set with one element, such as ${\mathopen{}\left\{\text{nuts}\right\}\mathclose{}}$, and there are $5$ of these.
+>
+> In all, there are $10 + 5 = 15$ choices.
+
+> **NOTE:**
+>
+> **Definition 17 (Binomial coefficient)** For a [finite set](../chapters/sets.llms.md#def-finite-set) $A$ with $n$ elements and a nonnegative integer $k$, the **[binomial coefficient](https://en.wiktionary.org/wiki/binomial_coefficient)** ${\binom{n}{k}}$, read “$n$ choose $k$”, is the number of [subsets](#def-subset) of $A$ that have exactly $k$ elements:
+>
+> $${\binom{n}{k}} \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{S : S \subseteq A \text{ and } {\mathopen{}\left|S\right|\mathclose{}} = k\right\}\mathclose{}}\right|\mathclose{}}$$
+
+> **NOTE:**
+>
+> **Example 12 (Subsets of** ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ by size)  
+>
+> The [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ has $3$ elements. Its subsets with exactly $2$ elements are ${\mathopen{}\left\{a, b\right\}\mathclose{}}$, ${\mathopen{}\left\{a, c\right\}\mathclose{}}$ and ${\mathopen{}\left\{b, c\right\}\mathclose{}}$, so ${\binom{3}{2}} = 3$. Its only subset with $0$ elements is the [empty set](../chapters/sets.llms.md#def-empty-set), so ${\binom{3}{0}} = 1$, and its only subset with $3$ elements is ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ itself, so ${\binom{3}{3}} = 1$.
+
+> **NOTE:**
+>
+> **Example 13 (Ordered pairs are not subsets)**  
+>
+> The [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b, c\right\}\mathclose{}}$ has $6$ [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) of different elements: $(a, b)$, $(b, a)$, $(a, c)$, $(c, a)$, $(b, c)$ and $(c, b)$. That count is not ${\binom{3}{2}}$, because $(a, b)$ and $(b, a)$ are different pairs but give the same [subset](#def-subset) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$. The [binomial coefficient](#def-binomial-coefficient) ${\binom{3}{2}} = 3$ counts subsets, which ignore order ([Example 12](#exm-binomial-coefficient)).
+
+> **NOTE:**
+>
+> **Theorem 4 (Choosing two elements)** For every integer $n \ge 0$, the [binomial coefficient](#def-binomial-coefficient) ${\binom{n}{2}}$ is half of $n$ times $n - 1$:
+>
+> $${\binom{n}{2}} = \frac{n(n - 1)}{2}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $A$ be a [finite set](../chapters/sets.llms.md#def-finite-set) with $n$ elements. Count the [ordered pairs](../chapters/sets.llms.md#def-ordered-pair) $(a, b)$ with $a \in A$, $b \in A$ and $a \neq b$. There are $n$ choices for $a$, and for each of them there are $n - 1$ choices for $b$, so there are $n(n - 1)$ such pairs.
+>
+> The [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ is a [subset](#def-subset) of $A$ with $2$ elements, and it equals ${\mathopen{}\left\{b, a\right\}\mathclose{}}$. So each $2$-element subset of $A$ comes from exactly two of these ordered pairs, namely $(a, b)$ and $(b, a)$. Hence $n(n - 1) = 2 {\binom{n}{2}}$, and dividing both sides by $2$ gives the claim.
+
+> **NOTE:**
+>
+> **Example 14 (Pairs from three and from five elements)**  
+>
+> By [Theorem 4](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 12](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 3](#sol-toppings).
+
+> **NOTE:**
+>
+> **Exercise 4 (Choosing two elements with repeats allowed)** Let $S$ be a set with $N$ elements. Choose two elements of $S$, where the same element may be chosen twice and the order does not matter. The five-topping choices of [Exercise 3](#exr-toppings) are the case $N = 5$, and the same count arises whenever two items are drawn from $N$ kinds with repeats allowed.
+>
+> > **TIP:**
+> >
+> > Split the choices by whether the two elements differ, as in [Solution 3](#sol-toppings), and count the first kind with the [binomial coefficient](#def-binomial-coefficient) and [Theorem 4](#thm-binomial-two).
+>
+> Compute the number of different choices as a formula in $N$.
+
+> **NOTE:**
+>
+> *Solution 4*. There are $\frac{N(N + 1)}{2}$ choices, which is ${\binom{N + 1}{2}}$.
+>
+> As in [Solution 3](#sol-toppings), each choice is a set ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, and the set has one of two forms.
+>
+> - **Two different elements.** These are the $2$-element subsets of $S$, and there are ${\binom{N}{2}} = \frac{N(N - 1)}{2}$ of them by [Theorem 4](#thm-binomial-two).
+> - **The same element twice.** These are the sets ${\mathopen{}\left\{a\right\}\mathclose{}}$ with $a \in S$, and there are $N$ of them.
+>
+> Adding the two counts, one operation per line:
+>
+> $$\begin{aligned}
+> \frac{N(N - 1)}{2} + N
+> &= \frac{N(N - 1)}{2} + \frac{2N}{2}
+> && \text{writing } N = \tfrac{2N}{2} \\
+> &= \frac{N(N - 1) + 2N}{2}
+> && \text{adding fractions with the same denominator} \\
+> &= \frac{N^2 - N + 2N}{2}
+> && \text{distributing } N \\
+> &= \frac{N^2 + N}{2}
+> && \text{combining } -N + 2N \\
+> &= \frac{N(N + 1)}{2}
+> && \text{factoring out } N \\
+> &= {\binom{N + 1}{2}}
+> && \text{taking } n = N + 1 \text{ in the theorem}
+> \end{aligned}$$
+>
+> The last line applies [Theorem 4](#thm-binomial-two) with $n = N + 1$. For the five toppings, $N = 5$ gives $\frac{5 \cdot 6}{2} = 15$ choices, as in [Solution 3](#sol-toppings).
+
+# Definitions on this page
+
+- [Definition 1 (Subset)](#def-subset)
+- [Definition 2 (Strict subset, proper subset)](#def-strict-subset)
+- [Definition 3 (Superset)](#def-superset)
+- [Definition 4 (Strict superset)](#def-strict-superset)
+- [Definition 5 (Lower bound and upper bound)](#def-bound)
+- [Definition 6 (Interval)](#def-interval)
+- [Definition 7 (Closed interval)](#def-closed-interval)
+- [Definition 8 (Open interval)](#def-open-interval)
+- [Definition 9 (Half-open intervals)](#def-half-open-interval)
+- [Definition 10 (Unbounded intervals)](#def-unbounded-interval)
+- [Definition 11 (Extended non-negative real numbers)](#def-extended-nonneg-reals)
+- [Definition 12 (Power set)](#def-power-set)
+- [Definition 13 (Collection of sets, family of sets)](#def-collection)
+- [Definition 14 (Label)](#def-label)
+- [Definition 15 (Index set)](#def-index-set)
+- [Definition 16 (Indexed family)](#def-indexed-family)
+- [Definition 17 (Binomial coefficient)](#def-binomial-coefficient)
+
+# References
+
+Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
+Sangha, Luvreet. 2024. *Discrete Math (Full Course), Math 51, Santa Clara University*. YouTube playlist. <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>.
+
+Wikipedia contributors. 2026a. *Cantor’s Diagonal Argument — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument>.
+
+Wikipedia contributors. 2026b. *Extended Real Number Line — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Extended_real_number_line>.
+
+Wikipedia contributors. 2026c. *Family of Sets — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Family_of_sets>.
+
+Wikipedia contributors. 2026d. *Index Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Index_set>.
+
+Wikipedia contributors. 2026e. *Indexed Family — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Indexed_family>.
+
+Wikipedia contributors. 2026f. *Interval (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Interval_(mathematics)>.
+
+Wikipedia contributors. 2026g. *Power Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Power_set>.
+
+Wikipedia contributors. 2026h. *Subset — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Subset>.
+
+Back to top
