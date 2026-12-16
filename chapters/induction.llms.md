@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-15 16:51:53 (PST)
+Last modified: 2026-12-15 17:02:29 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -490,6 +490,22 @@ flowchart TB
 > **NOTE:**
 >
 > **Example 6 (Using uniqueness of prime factorizations)** Since $84 = 4 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7$, the prime factorization of $84$ is $2, 2, 3, 7$. By [Theorem 3](#thm-fundamental-arithmetic), that is its only prime factorization. So every way of writing $84$ as a product of primes uses two $2$s, one $3$ and one $7$. For example, $84 = 12 \cdot 7 = 2 \cdot 6 \cdot 7 = 2 \cdot 2 \cdot 3 \cdot 7$ ends at the same list, and no product of primes that includes $5$ equals $84$.
+
+> **NOTE:**
+>
+> **Exercise 7 (Counting** $1$ as a prime) The definition of [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) requires $n \ge 2$, so $1$ is not prime. Suppose instead that $1$ counted as prime.
+>
+> Under that rule, which part of [Theorem 3](#thm-fundamental-arithmetic) would be false?
+
+> **NOTE:**
+>
+> *Solution 7*. The uniqueness half of [Theorem 3](#thm-fundamental-arithmetic) would be false. With $1$ counted as [prime](../chapters/contrapositive-contradiction.llms.md#def-prime), each of the following would be a [prime factorization](#def-prime-factorization) of $6$:
+>
+> - $2, 3$, since $2 \cdot 3 = 6$;
+> - $1, 2, 3$, since $1 \cdot 2 \cdot 3 = 6$;
+> - $1, 1, 2, 3$, since $1 \cdot 1 \cdot 2 \cdot 3 = 6$.
+>
+> Adding another $1$ to the front never changes the product, so $6$, and every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 2$, would have infinitely many prime factorizations. The existence half of [Theorem 3](#thm-fundamental-arithmetic) would still hold. Leaving $1$ out of the primes keeps [Theorem 3](#thm-fundamental-arithmetic) true as stated, without “apart from $1$s” added to it.
 
 > **NOTE:**
 >
