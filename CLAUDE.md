@@ -19,7 +19,8 @@ A subfile that no page here includes belongs on the site that shows it, not here
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
 The navbar and sidebar link that site's syllabus, calendar and prerequisite self-test directly.
-`chapters/syllabus.qmd`, `chapters/calendar.qmd` and `chapters/prerequisite-self-test.qmd` stay only to forward old links there, through `chapters/_forward-to-csci201.qmd`; edit the originals in csci201.
+`chapters/syllabus.qmd`, `chapters/calendar.qmd` and `chapters/prerequisite-self-test.qmd` stay only to forward old links there, through `chapters/_forward-to-csci201.qmd`.
+Edit the originals in csci201.
 
 Authoritative style guides:
 
