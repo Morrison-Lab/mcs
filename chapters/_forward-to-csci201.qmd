@@ -1,0 +1,14 @@
+```{=html}
+<script>
+// Send a reader of an old mcs logistics page on to the page of the same
+// name on the csci201 site, keeping the #id. GitHub Pages serves no
+// redirects, so this page stays only to forward old links.
+(function () {
+  var page = location.pathname.split("/").pop() || "";
+  if (!page) { return; }
+  if (!/\.html$/.test(page)) { page += ".html"; }
+  location.replace("https://morrison-lab.github.io/csci201/chapters/" +
+    page + location.hash);
+})();
+</script>
+```
