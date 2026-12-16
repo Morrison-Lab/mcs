@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-14 19:30:01 (PST)
+Last modified: 2026-12-16 10:51:00 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -296,13 +296,25 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Exercise 14 (Changing when implies is true)** By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is true whenever $P$ is false. Suppose instead that $P \Rightarrow Q$ were false whenever $P$ is false, with the rest of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table) unchanged. Consider the [statement](../chapters/propositional-logic.llms.md#def-proposition) from [Exercise 11](#exr-implied-for-all) about [strings](../chapters/recursion.llms.md#def-string), which a later page defines: “for every string $s$, if $s$ has more than 3 characters, then $s$ is not empty”.
+>
+> Under that rule, would this statement be true or false?
+
+> **NOTE:**
+>
+> *Solution 14*. The [statement](../chapters/propositional-logic.llms.md#def-proposition) “for every [string](../chapters/recursion.llms.md#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so under that rule “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a [counterexample](#def-counterexample).
+>
+> The same would happen to every statement of the form $\forall x, (P(x) \Rightarrow Q(x))$ whose [domain](#def-domain-of-discourse) has an element where $P(x)$ is false: the statement would be false no matter how $Q$ relates to $P$. By [Remark 6](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implies) about a variable means such a universal statement, which is true only if the conditional is true for every $x$, including each $x$ where $P(x)$ is false. Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
+
+> **NOTE:**
+>
 > Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) ([n.d.](#ref-bazettdiscrete)).
 
 # 5 Nested quantifiers
 
 > **NOTE:**
 >
-> **Exercise 14 (Who takes what)** Three students take courses as follows.
+> **Exercise 15 (Who takes what)** Three students take courses as follows.
 >
 > | Student | Courses  |
 > |---------|----------|
@@ -316,45 +328,45 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 14*. True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.
+> *Solution 15*. True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.
 
 > **NOTE:**
 >
-> **Exercise 15 (A course everyone takes)** With the students, courses and $E(s, c)$ of [Exercise 14](#exr-enrollment), is this sentence true?
+> **Exercise 16 (A course everyone takes)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
 >
 > $$\exists c, \forall s, E(s, c) \tag{2}$$
 
 > **NOTE:**
 >
-> *Solution 15*. False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.
+> *Solution 16*. False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.
 >
-> This sentence and the one in [Exercise 14](#exr-enrollment) use the same quantifiers and the same predicate in a different order, and they have different truth values.
+> This sentence and the one in [Exercise 15](#exr-enrollment) use the same quantifiers and the same predicate in a different order, and they have different truth values.
 
 > **NOTE:**
 >
-> **Exercise 16 (Every course has a student)** With the students, courses and $E(s, c)$ of [Exercise 14](#exr-enrollment), is this sentence true?
+> **Exercise 17 (Every course has a student)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
 >
 > $$\forall c, \exists s, E(s, c) \tag{3}$$
 
 > **NOTE:**
 >
-> *Solution 16*. True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.
+> *Solution 17*. True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.
 
 > **NOTE:**
 >
-> **Exercise 17 (A student who takes everything)** With the students, courses and $E(s, c)$ of [Exercise 14](#exr-enrollment), is this sentence true?
+> **Exercise 18 (A student who takes everything)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
 >
 > $$\exists s, \forall c, E(s, c) \tag{4}$$
 
 > **NOTE:**
 >
-> *Solution 17*. False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.
+> *Solution 18*. False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.
 
 > **NOTE:**
 >
 > *Remark 7* (Order of quantifiers). Read nested quantifiers from left to right. In $\forall s, \exists c, E(s, c)$, the course $c$ is chosen after the student $s$, so it may depend on $s$. In $\exists c, \forall s, E(s, c)$, one course $c$ must work for every student.
 >
-> Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 14](#exr-enrollment) and [Exercise 15](#exr-enrollment-shared-course) show.
+> Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 15](#exr-enrollment) and [Exercise 16](#exr-enrollment-shared-course) show.
 
 > **NOTE:**
 >
@@ -364,33 +376,33 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 18 (English to symbols)** Write this sentence in symbols, and say whether it is true.
+> **Exercise 19 (English to symbols)** Write this sentence in symbols, and say whether it is true.
 >
 > > Some integer $n$ satisfies $n^2 = 2n + 3$.
 
 > **NOTE:**
 >
-> *Solution 18*. $\exists n \in \mathbb{Z}, n^2 = 2n + 3$. True: $3^2 = 9 = 2 \cdot 3 + 3$.
+> *Solution 19*. $\exists n \in \mathbb{Z}, n^2 = 2n + 3$. True: $3^2 = 9 = 2 \cdot 3 + 3$.
 
 > **NOTE:**
 >
-> **Exercise 19 (English to symbols: no integer is both)** Write this sentence in symbols, and say whether it is true.
+> **Exercise 20 (English to symbols: no integer is both)** Write this sentence in symbols, and say whether it is true.
 >
 > > No integer is both positive and negative.
 
 > **NOTE:**
 >
-> *Solution 19*. $\forall n \in \mathbb{Z}, \neg ((n > 0) \land (n < 0))$. True: an integer greater than $0$ is not less than $0$.
+> *Solution 20*. $\forall n \in \mathbb{Z}, \neg ((n > 0) \land (n < 0))$. True: an integer greater than $0$ is not less than $0$.
 
 > **NOTE:**
 >
-> **Exercise 20 (English to symbols: a largest element)** Write this sentence in symbols, and say whether it is true.
+> **Exercise 21 (English to symbols: a largest element)** Write this sentence in symbols, and say whether it is true.
 >
 > > Every list of integers has a largest element.
 
 > **NOTE:**
 >
-> *Solution 20*. Let $\mathcal{L}$ be the set of lists of integers. The sentence says that each list $\ell$ has an element $m$ that is at least as large as every element $x$ of $\ell$:
+> *Solution 21*. Let $\mathcal{L}$ be the set of lists of integers. The sentence says that each list $\ell$ has an element $m$ that is at least as large as every element $x$ of $\ell$:
 >
 > $$\forall \ell \in \mathcal{L},\
 > \exists m \in \ell,\
@@ -404,7 +416,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 21 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots:
+> **Exercise 22 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots:
 >
 > | Token | Slot | Shape    | Color |
 > |-------|------|----------|-------|
@@ -430,7 +442,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 21*.
+> *Solution 22*.
 >
 > $S_2$, $S_4$ and $S_5$ are true; $S_1$ and $S_3$ are false.
 >
@@ -444,11 +456,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 22 (Change one token)** Change the shape or the color of exactly one token on the shelf of [Exercise 21](#exr-token-world) so that all five sentences $S_1$ to $S_5$ are true.
+> **Exercise 23 (Change one token)** Change the shape or the color of exactly one token on the shelf of [Exercise 22](#exr-token-world) so that all five sentences $S_1$ to $S_5$ are true.
 
 > **NOTE:**
 >
-> *Solution 22*.
+> *Solution 23*.
 >
 > Make $d$ a triangle, and keep it blue. No other single change works.
 >
@@ -458,11 +470,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 23 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 21](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+> **Exercise 24 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 22](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
 
 > **NOTE:**
 >
-> *Solution 23*.
+> *Solution 24*.
 >
 > One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.
 >
@@ -472,19 +484,19 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 24 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
+> **Exercise 25 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
 
 > **NOTE:**
 >
-> *Solution 24*.
+> *Solution 25*.
 >
 > No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.
 >
-> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 23](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
+> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 24](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
 
 > **NOTE:**
 >
-> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 21](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 22](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
 > - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.
 
 > **NOTE:**

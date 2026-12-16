@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-14 19:30:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-16 10:51:00 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -363,14 +363,16 @@
 <p><span class="theorem-title"><strong>Definition 2 (Denotes)</strong></span> An <a href="#/def-expression">expression</a> <strong><a href="https://en.wiktionary.org/wiki/denotes">denotes</a></strong> a <a href="../chapters/functions.html#def-function">function</a> when evaluating the expression at each <a href="../chapters/functions.html#def-argument">input</a> of the function, with the expression’s variables taking that input, gives the function’s <a href="../chapters/functions.html#def-value">value</a> at that input.</p>
 </div>
 </section><section class="slide level2"><div id="exm-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Two expressions for one function)</strong></span> The <a href="#/def-expression">expressions</a> <span class="math inline">\(a x^2 + b x + c\)</span> and <span class="math inline">\((a x + b)\,x + c\)</span> <a href="#/def-denotes">denote</a> the same <a href="../chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> for any fixed <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, because they give the same value at every <span class="math inline">\(x\)</span>.</p>
-<p>Precedence parses <span class="math inline">\(a x^2 + b x + c\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(a\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(b\)</span> multiplies <span class="math inline">\(x\)</span>, and the three products are added. The parentheses in <span class="math inline">\((a x + b)\,x + c\)</span> force a different tree: <span class="math inline">\(a\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(b\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(c\)</span> is added.</p>
+<p><span class="theorem-title"><strong>Example 1 (Two expressions for one function)</strong></span> &nbsp;</p>
+<!-- no-figure: the two parse trees this example describes are drawn in the parse-trees figure on the same page -->
+<p>The <a href="#/def-expression">expressions</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> and <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> <a href="#/def-denotes">denote</a> the same <a href="../chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> for any fixed <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span>, because they give the same value at every <span class="math inline">\(x\)</span>.</p>
+<p>Precedence parses <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(\beta_{1}\)</span> multiplies <span class="math inline">\(x\)</span>, and the three products are added. The parentheses in <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> force a different <a href="#/def-parse-tree">parse tree</a>: <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(\beta_{1}\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(\beta_{0}\)</span> is added.</p>
 </div>
 </section><section class="slide level2"><div id="def-parse-tree" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Parse tree)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/parse_tree">parse tree</a></strong> <span class="citation" data-cites="wikipedia_parse_tree">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> of an <a href="#/def-expression">expression</a> is the tree that shows how its symbols group into operations. Its leaves are the constants and variables of the expression, and each internal node is an operation applied to the nodes below it.</p>
 </div>
 </section><section class="slide level2"><div id="exm-parse-tree" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The parse tree of a polynomial)</strong></span> The <a href="#/def-parse-tree">parse tree</a> of <span class="math inline">\((a x + b)\,x + c\)</span>, with each operation having two children, is drawn in <a href="#/fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a> (left) and written out as a list here:</p>
+<p><span class="theorem-title"><strong>Example 2 (The parse tree of a polynomial)</strong></span> The <a href="#/def-parse-tree">parse tree</a> of <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span>, with each <a href="../chapters/functions.html#def-operation">operation</a> having two children, is drawn in <a href="#/fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a> (left) and written out as a list here:</p>
 <ul>
 <li>the root <span class="math inline">\(+\)</span>, whose children are
 <ul>
@@ -378,127 +380,130 @@
 <ul>
 <li>the node <span class="math inline">\(+\)</span>, whose children are
 <ul>
-<li>the node <span class="math inline">\(\times\)</span>, whose children are the leaves <span class="math inline">\(a\)</span> and <span class="math inline">\(x\)</span>,</li>
-<li>the leaf <span class="math inline">\(b\)</span>;</li>
+<li>the node <span class="math inline">\(\times\)</span>, whose children are the leaves <span class="math inline">\(\beta_{2}\)</span> and <span class="math inline">\(x\)</span>,</li>
+<li>the leaf <span class="math inline">\(\beta_{1}\)</span>;</li>
 </ul>
 </li>
 <li>the leaf <span class="math inline">\(x\)</span>;</li>
 </ul>
 </li>
-<li>the leaf <span class="math inline">\(c\)</span>.</li>
+<li>the leaf <span class="math inline">\(\beta_{0}\)</span>.</li>
 </ul>
 </li>
 </ul>
-<p>Read from the leaves up, the tree says to multiply <span class="math inline">\(a\)</span> by <span class="math inline">\(x\)</span>, add <span class="math inline">\(b\)</span>, multiply by <span class="math inline">\(x\)</span>, and add <span class="math inline">\(c\)</span>. The <a href="#/def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> has a different tree (<a href="#/fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a>, right). Its root is the <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(a x^2 + b x\)</span> and <span class="math inline">\(c\)</span>, and the first of these is a <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(a x^2\)</span> and <span class="math inline">\(b x\)</span>.</p>
+<p>Read from the leaves up, the parse tree says to multiply <span class="math inline">\(\beta_{2}\)</span> by <span class="math inline">\(x\)</span>, add <span class="math inline">\(\beta_{1}\)</span>, multiply by <span class="math inline">\(x\)</span>, and add <span class="math inline">\(\beta_{0}\)</span>. The <a href="#/def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> has a different parse tree (<a href="#/fig-parse-trees" class="quarto-xref">Figure&nbsp;1</a>, right). Its root is the <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x\)</span> and <span class="math inline">\(\beta_{0}\)</span>, and the first of these children is a <span class="math inline">\(+\)</span> whose children are <span class="math inline">\(\beta_{2} x^2\)</span> and <span class="math inline">\(\beta_{1} x\)</span>.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># Each tree is a nested list: the first element is the node's label,</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="co"># and the remaining elements are its children.</span></span>
 <span id="cb1-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">intToUtf8</span>(<span class="dv">215</span>)</span>
-<span id="cb1-4"><a aria-label="4"></a>trees <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb1-5"><a aria-label="5"></a>  <span class="st">"(a * x + b) * x + c"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
-<span id="cb1-6"><a aria-label="6"></a>    <span class="st">"+"</span>,</span>
-<span id="cb1-7"><a aria-label="7"></a>    <span class="fu">list</span>(times, <span class="fu">list</span>(<span class="st">"+"</span>, <span class="fu">list</span>(times, <span class="st">"a"</span>, <span class="st">"x"</span>), <span class="st">"b"</span>), <span class="st">"x"</span>),</span>
-<span id="cb1-8"><a aria-label="8"></a>    <span class="st">"c"</span></span>
-<span id="cb1-9"><a aria-label="9"></a>  ),</span>
-<span id="cb1-10"><a aria-label="10"></a>  <span class="st">"a * x^2 + b * x + c"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
-<span id="cb1-11"><a aria-label="11"></a>    <span class="st">"+"</span>,</span>
-<span id="cb1-12"><a aria-label="12"></a>    <span class="fu">list</span>(</span>
-<span id="cb1-13"><a aria-label="13"></a>      <span class="st">"+"</span>,</span>
-<span id="cb1-14"><a aria-label="14"></a>      <span class="fu">list</span>(times, <span class="st">"a"</span>, <span class="fu">list</span>(<span class="st">"^"</span>, <span class="st">"x"</span>, <span class="st">"2"</span>)),</span>
-<span id="cb1-15"><a aria-label="15"></a>      <span class="fu">list</span>(times, <span class="st">"b"</span>, <span class="st">"x"</span>)</span>
-<span id="cb1-16"><a aria-label="16"></a>    ),</span>
-<span id="cb1-17"><a aria-label="17"></a>    <span class="st">"c"</span></span>
-<span id="cb1-18"><a aria-label="18"></a>  )</span>
-<span id="cb1-19"><a aria-label="19"></a>)</span>
-<span id="cb1-20"><a aria-label="20"></a></span>
-<span id="cb1-21"><a aria-label="21"></a><span class="co"># Leaves sit at consecutive x positions;</span></span>
-<span id="cb1-22"><a aria-label="22"></a><span class="co"># each operation sits above the mean of its children.</span></span>
-<span id="cb1-23"><a aria-label="23"></a>layout_tree <span class="ot">&lt;-</span> <span class="cf">function</span>(node, <span class="at">depth =</span> <span class="dv">0</span>, <span class="at">next_x =</span> <span class="dv">0</span>) {</span>
-<span id="cb1-24"><a aria-label="24"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.list</span>(node)) {</span>
-<span id="cb1-25"><a aria-label="25"></a>    <span class="fu">return</span>(<span class="fu">list</span>(</span>
-<span id="cb1-26"><a aria-label="26"></a>      <span class="at">nodes =</span> <span class="fu">data.frame</span>(<span class="at">label =</span> node, <span class="at">x =</span> next_x, <span class="at">y =</span> <span class="sc">-</span>depth, <span class="at">is_leaf =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-27"><a aria-label="27"></a>      <span class="at">edges =</span> <span class="cn">NULL</span>,</span>
-<span id="cb1-28"><a aria-label="28"></a>      <span class="at">next_x =</span> next_x <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb1-29"><a aria-label="29"></a>    ))</span>
-<span id="cb1-30"><a aria-label="30"></a>  }</span>
-<span id="cb1-31"><a aria-label="31"></a>  nodes <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb1-32"><a aria-label="32"></a>  edges <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb1-33"><a aria-label="33"></a>  child_x <span class="ot">&lt;-</span> <span class="fu">numeric</span>()</span>
-<span id="cb1-34"><a aria-label="34"></a>  <span class="cf">for</span> (child <span class="cf">in</span> node[<span class="sc">-</span><span class="dv">1</span>]) {</span>
-<span id="cb1-35"><a aria-label="35"></a>    sub <span class="ot">&lt;-</span> <span class="fu">layout_tree</span>(child, depth <span class="sc">+</span> <span class="dv">1</span>, next_x)</span>
-<span id="cb1-36"><a aria-label="36"></a>    next_x <span class="ot">&lt;-</span> sub<span class="sc">$</span>next_x</span>
-<span id="cb1-37"><a aria-label="37"></a>    child_x <span class="ot">&lt;-</span> <span class="fu">c</span>(child_x, sub<span class="sc">$</span>nodes<span class="sc">$</span>x[<span class="dv">1</span>])</span>
-<span id="cb1-38"><a aria-label="38"></a>    edges <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb1-39"><a aria-label="39"></a>      edges,</span>
-<span id="cb1-40"><a aria-label="40"></a>      sub<span class="sc">$</span>edges,</span>
-<span id="cb1-41"><a aria-label="41"></a>      <span class="fu">data.frame</span>(</span>
-<span id="cb1-42"><a aria-label="42"></a>        <span class="at">x =</span> <span class="cn">NA_real_</span>,</span>
-<span id="cb1-43"><a aria-label="43"></a>        <span class="at">y =</span> <span class="sc">-</span>depth,</span>
-<span id="cb1-44"><a aria-label="44"></a>        <span class="at">xend =</span> sub<span class="sc">$</span>nodes<span class="sc">$</span>x[<span class="dv">1</span>],</span>
-<span id="cb1-45"><a aria-label="45"></a>        <span class="at">yend =</span> sub<span class="sc">$</span>nodes<span class="sc">$</span>y[<span class="dv">1</span>]</span>
-<span id="cb1-46"><a aria-label="46"></a>      )</span>
-<span id="cb1-47"><a aria-label="47"></a>    )</span>
-<span id="cb1-48"><a aria-label="48"></a>    nodes <span class="ot">&lt;-</span> <span class="fu">rbind</span>(nodes, sub<span class="sc">$</span>nodes)</span>
-<span id="cb1-49"><a aria-label="49"></a>  }</span>
-<span id="cb1-50"><a aria-label="50"></a>  me <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb1-51"><a aria-label="51"></a>    <span class="at">label =</span> node[[<span class="dv">1</span>]],</span>
-<span id="cb1-52"><a aria-label="52"></a>    <span class="at">x =</span> <span class="fu">mean</span>(child_x),</span>
-<span id="cb1-53"><a aria-label="53"></a>    <span class="at">y =</span> <span class="sc">-</span>depth,</span>
-<span id="cb1-54"><a aria-label="54"></a>    <span class="at">is_leaf =</span> <span class="cn">FALSE</span></span>
-<span id="cb1-55"><a aria-label="55"></a>  )</span>
-<span id="cb1-56"><a aria-label="56"></a>  edges<span class="sc">$</span>x[<span class="fu">is.na</span>(edges<span class="sc">$</span>x)] <span class="ot">&lt;-</span> me<span class="sc">$</span>x</span>
-<span id="cb1-57"><a aria-label="57"></a>  <span class="fu">list</span>(<span class="at">nodes =</span> <span class="fu">rbind</span>(me, nodes), <span class="at">edges =</span> edges, <span class="at">next_x =</span> next_x)</span>
-<span id="cb1-58"><a aria-label="58"></a>}</span>
-<span id="cb1-59"><a aria-label="59"></a></span>
-<span id="cb1-60"><a aria-label="60"></a>laid_out <span class="ot">&lt;-</span> <span class="fu">lapply</span>(trees, layout_tree)</span>
-<span id="cb1-61"><a aria-label="61"></a>tree_nodes <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">Map</span>(</span>
-<span id="cb1-62"><a aria-label="62"></a>  <span class="cf">function</span>(res, name) <span class="fu">cbind</span>(res<span class="sc">$</span>nodes, <span class="at">tree =</span> name),</span>
-<span id="cb1-63"><a aria-label="63"></a>  laid_out,</span>
-<span id="cb1-64"><a aria-label="64"></a>  <span class="fu">names</span>(trees)</span>
-<span id="cb1-65"><a aria-label="65"></a>))</span>
-<span id="cb1-66"><a aria-label="66"></a>tree_edges <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">Map</span>(</span>
-<span id="cb1-67"><a aria-label="67"></a>  <span class="cf">function</span>(res, name) <span class="fu">cbind</span>(res<span class="sc">$</span>edges, <span class="at">tree =</span> name),</span>
-<span id="cb1-68"><a aria-label="68"></a>  laid_out,</span>
-<span id="cb1-69"><a aria-label="69"></a>  <span class="fu">names</span>(trees)</span>
-<span id="cb1-70"><a aria-label="70"></a>))</span>
-<span id="cb1-71"><a aria-label="71"></a>tree_nodes<span class="sc">$</span>kind <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(tree_nodes<span class="sc">$</span>is_leaf, <span class="st">"leaf"</span>, <span class="st">"operation"</span>)</span>
-<span id="cb1-72"><a aria-label="72"></a>tree_nodes<span class="sc">$</span>tree <span class="ot">&lt;-</span> <span class="fu">factor</span>(tree_nodes<span class="sc">$</span>tree, <span class="at">levels =</span> <span class="fu">names</span>(trees))</span>
-<span id="cb1-73"><a aria-label="73"></a>tree_edges<span class="sc">$</span>tree <span class="ot">&lt;-</span> <span class="fu">factor</span>(tree_edges<span class="sc">$</span>tree, <span class="at">levels =</span> <span class="fu">names</span>(trees))</span>
-<span id="cb1-74"><a aria-label="74"></a></span>
-<span id="cb1-75"><a aria-label="75"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-76"><a aria-label="76"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb1-77"><a aria-label="77"></a>    <span class="at">data =</span> tree_edges,</span>
-<span id="cb1-78"><a aria-label="78"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend),</span>
-<span id="cb1-79"><a aria-label="79"></a>    <span class="at">colour =</span> <span class="st">"grey50"</span></span>
-<span id="cb1-80"><a aria-label="80"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-81"><a aria-label="81"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
-<span id="cb1-82"><a aria-label="82"></a>    <span class="at">data =</span> tree_nodes,</span>
-<span id="cb1-83"><a aria-label="83"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">label =</span> label, <span class="at">fill =</span> kind),</span>
-<span id="cb1-84"><a aria-label="84"></a>    <span class="at">size =</span> <span class="dv">5</span>,</span>
-<span id="cb1-85"><a aria-label="85"></a>    <span class="at">linewidth =</span> <span class="dv">0</span></span>
-<span id="cb1-86"><a aria-label="86"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-87"><a aria-label="87"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
-<span id="cb1-88"><a aria-label="88"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">operation =</span> <span class="st">"#CCE5F6"</span>, <span class="at">leaf =</span> <span class="st">"#F9DDBF"</span>)</span>
-<span id="cb1-89"><a aria-label="89"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-90"><a aria-label="90"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
-<span id="cb1-91"><a aria-label="91"></a>    <span class="sc">~</span>tree,</span>
-<span id="cb1-92"><a aria-label="92"></a>    <span class="at">scales =</span> <span class="st">"free_x"</span>,</span>
-<span id="cb1-93"><a aria-label="93"></a>    <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_parsed</span>
-<span id="cb1-94"><a aria-label="94"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-95"><a aria-label="95"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"node type"</span>) <span class="sc">+</span></span>
-<span id="cb1-96"><a aria-label="96"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_void</span>() <span class="sc">+</span></span>
-<span id="cb1-97"><a aria-label="97"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
-<span id="cb1-98"><a aria-label="98"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb1-99"><a aria-label="99"></a>    <span class="at">strip.text =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
-<span id="cb1-100"><a aria-label="100"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a aria-label="4"></a><span class="co"># The coefficients beta_2, beta_1 and beta_0, written with Unicode subscripts.</span></span>
+<span id="cb1-5"><a aria-label="5"></a>beta <span class="ot">&lt;-</span> <span class="cf">function</span>(j) <span class="fu">intToUtf8</span>(<span class="fu">c</span>(<span class="dv">946</span>, <span class="dv">8320</span> <span class="sc">+</span> j))</span>
+<span id="cb1-6"><a aria-label="6"></a>trees <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="st">"(beta[2] * x + beta[1]) * x + beta[0]"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb1-8"><a aria-label="8"></a>    <span class="st">"+"</span>,</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="fu">list</span>(times, <span class="fu">list</span>(<span class="st">"+"</span>, <span class="fu">list</span>(times, <span class="fu">beta</span>(<span class="dv">2</span>), <span class="st">"x"</span>), <span class="fu">beta</span>(<span class="dv">1</span>)), <span class="st">"x"</span>),</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="fu">beta</span>(<span class="dv">0</span>)</span>
+<span id="cb1-11"><a aria-label="11"></a>  ),</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="st">"beta[2] * x^2 + beta[1] * x + beta[0]"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="st">"+"</span>,</span>
+<span id="cb1-14"><a aria-label="14"></a>    <span class="fu">list</span>(</span>
+<span id="cb1-15"><a aria-label="15"></a>      <span class="st">"+"</span>,</span>
+<span id="cb1-16"><a aria-label="16"></a>      <span class="fu">list</span>(times, <span class="fu">beta</span>(<span class="dv">2</span>), <span class="fu">list</span>(<span class="st">"^"</span>, <span class="st">"x"</span>, <span class="st">"2"</span>)),</span>
+<span id="cb1-17"><a aria-label="17"></a>      <span class="fu">list</span>(times, <span class="fu">beta</span>(<span class="dv">1</span>), <span class="st">"x"</span>)</span>
+<span id="cb1-18"><a aria-label="18"></a>    ),</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="fu">beta</span>(<span class="dv">0</span>)</span>
+<span id="cb1-20"><a aria-label="20"></a>  )</span>
+<span id="cb1-21"><a aria-label="21"></a>)</span>
+<span id="cb1-22"><a aria-label="22"></a></span>
+<span id="cb1-23"><a aria-label="23"></a><span class="co"># Leaves sit at consecutive x positions;</span></span>
+<span id="cb1-24"><a aria-label="24"></a><span class="co"># each operation sits above the mean of its children.</span></span>
+<span id="cb1-25"><a aria-label="25"></a>layout_tree <span class="ot">&lt;-</span> <span class="cf">function</span>(node, <span class="at">depth =</span> <span class="dv">0</span>, <span class="at">next_x =</span> <span class="dv">0</span>) {</span>
+<span id="cb1-26"><a aria-label="26"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.list</span>(node)) {</span>
+<span id="cb1-27"><a aria-label="27"></a>    <span class="fu">return</span>(<span class="fu">list</span>(</span>
+<span id="cb1-28"><a aria-label="28"></a>      <span class="at">nodes =</span> <span class="fu">data.frame</span>(<span class="at">label =</span> node, <span class="at">x =</span> next_x, <span class="at">y =</span> <span class="sc">-</span>depth, <span class="at">is_leaf =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-29"><a aria-label="29"></a>      <span class="at">edges =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-30"><a aria-label="30"></a>      <span class="at">next_x =</span> next_x <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb1-31"><a aria-label="31"></a>    ))</span>
+<span id="cb1-32"><a aria-label="32"></a>  }</span>
+<span id="cb1-33"><a aria-label="33"></a>  nodes <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb1-34"><a aria-label="34"></a>  edges <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb1-35"><a aria-label="35"></a>  child_x <span class="ot">&lt;-</span> <span class="fu">numeric</span>()</span>
+<span id="cb1-36"><a aria-label="36"></a>  <span class="cf">for</span> (child <span class="cf">in</span> node[<span class="sc">-</span><span class="dv">1</span>]) {</span>
+<span id="cb1-37"><a aria-label="37"></a>    sub <span class="ot">&lt;-</span> <span class="fu">layout_tree</span>(child, depth <span class="sc">+</span> <span class="dv">1</span>, next_x)</span>
+<span id="cb1-38"><a aria-label="38"></a>    next_x <span class="ot">&lt;-</span> sub<span class="sc">$</span>next_x</span>
+<span id="cb1-39"><a aria-label="39"></a>    child_x <span class="ot">&lt;-</span> <span class="fu">c</span>(child_x, sub<span class="sc">$</span>nodes<span class="sc">$</span>x[<span class="dv">1</span>])</span>
+<span id="cb1-40"><a aria-label="40"></a>    edges <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb1-41"><a aria-label="41"></a>      edges,</span>
+<span id="cb1-42"><a aria-label="42"></a>      sub<span class="sc">$</span>edges,</span>
+<span id="cb1-43"><a aria-label="43"></a>      <span class="fu">data.frame</span>(</span>
+<span id="cb1-44"><a aria-label="44"></a>        <span class="at">x =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb1-45"><a aria-label="45"></a>        <span class="at">y =</span> <span class="sc">-</span>depth,</span>
+<span id="cb1-46"><a aria-label="46"></a>        <span class="at">xend =</span> sub<span class="sc">$</span>nodes<span class="sc">$</span>x[<span class="dv">1</span>],</span>
+<span id="cb1-47"><a aria-label="47"></a>        <span class="at">yend =</span> sub<span class="sc">$</span>nodes<span class="sc">$</span>y[<span class="dv">1</span>]</span>
+<span id="cb1-48"><a aria-label="48"></a>      )</span>
+<span id="cb1-49"><a aria-label="49"></a>    )</span>
+<span id="cb1-50"><a aria-label="50"></a>    nodes <span class="ot">&lt;-</span> <span class="fu">rbind</span>(nodes, sub<span class="sc">$</span>nodes)</span>
+<span id="cb1-51"><a aria-label="51"></a>  }</span>
+<span id="cb1-52"><a aria-label="52"></a>  me <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-53"><a aria-label="53"></a>    <span class="at">label =</span> node[[<span class="dv">1</span>]],</span>
+<span id="cb1-54"><a aria-label="54"></a>    <span class="at">x =</span> <span class="fu">mean</span>(child_x),</span>
+<span id="cb1-55"><a aria-label="55"></a>    <span class="at">y =</span> <span class="sc">-</span>depth,</span>
+<span id="cb1-56"><a aria-label="56"></a>    <span class="at">is_leaf =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-57"><a aria-label="57"></a>  )</span>
+<span id="cb1-58"><a aria-label="58"></a>  edges<span class="sc">$</span>x[<span class="fu">is.na</span>(edges<span class="sc">$</span>x)] <span class="ot">&lt;-</span> me<span class="sc">$</span>x</span>
+<span id="cb1-59"><a aria-label="59"></a>  <span class="fu">list</span>(<span class="at">nodes =</span> <span class="fu">rbind</span>(me, nodes), <span class="at">edges =</span> edges, <span class="at">next_x =</span> next_x)</span>
+<span id="cb1-60"><a aria-label="60"></a>}</span>
+<span id="cb1-61"><a aria-label="61"></a></span>
+<span id="cb1-62"><a aria-label="62"></a>laid_out <span class="ot">&lt;-</span> <span class="fu">lapply</span>(trees, layout_tree)</span>
+<span id="cb1-63"><a aria-label="63"></a>tree_nodes <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">Map</span>(</span>
+<span id="cb1-64"><a aria-label="64"></a>  <span class="cf">function</span>(res, name) <span class="fu">cbind</span>(res<span class="sc">$</span>nodes, <span class="at">tree =</span> name),</span>
+<span id="cb1-65"><a aria-label="65"></a>  laid_out,</span>
+<span id="cb1-66"><a aria-label="66"></a>  <span class="fu">names</span>(trees)</span>
+<span id="cb1-67"><a aria-label="67"></a>))</span>
+<span id="cb1-68"><a aria-label="68"></a>tree_edges <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">Map</span>(</span>
+<span id="cb1-69"><a aria-label="69"></a>  <span class="cf">function</span>(res, name) <span class="fu">cbind</span>(res<span class="sc">$</span>edges, <span class="at">tree =</span> name),</span>
+<span id="cb1-70"><a aria-label="70"></a>  laid_out,</span>
+<span id="cb1-71"><a aria-label="71"></a>  <span class="fu">names</span>(trees)</span>
+<span id="cb1-72"><a aria-label="72"></a>))</span>
+<span id="cb1-73"><a aria-label="73"></a>tree_nodes<span class="sc">$</span>kind <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(tree_nodes<span class="sc">$</span>is_leaf, <span class="st">"leaf"</span>, <span class="st">"operation"</span>)</span>
+<span id="cb1-74"><a aria-label="74"></a>tree_nodes<span class="sc">$</span>tree <span class="ot">&lt;-</span> <span class="fu">factor</span>(tree_nodes<span class="sc">$</span>tree, <span class="at">levels =</span> <span class="fu">names</span>(trees))</span>
+<span id="cb1-75"><a aria-label="75"></a>tree_edges<span class="sc">$</span>tree <span class="ot">&lt;-</span> <span class="fu">factor</span>(tree_edges<span class="sc">$</span>tree, <span class="at">levels =</span> <span class="fu">names</span>(trees))</span>
+<span id="cb1-76"><a aria-label="76"></a></span>
+<span id="cb1-77"><a aria-label="77"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-78"><a aria-label="78"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-79"><a aria-label="79"></a>    <span class="at">data =</span> tree_edges,</span>
+<span id="cb1-80"><a aria-label="80"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend),</span>
+<span id="cb1-81"><a aria-label="81"></a>    <span class="at">colour =</span> <span class="st">"grey50"</span></span>
+<span id="cb1-82"><a aria-label="82"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-83"><a aria-label="83"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb1-84"><a aria-label="84"></a>    <span class="at">data =</span> tree_nodes,</span>
+<span id="cb1-85"><a aria-label="85"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">label =</span> label, <span class="at">fill =</span> kind),</span>
+<span id="cb1-86"><a aria-label="86"></a>    <span class="at">size =</span> <span class="dv">5</span>,</span>
+<span id="cb1-87"><a aria-label="87"></a>    <span class="at">linewidth =</span> <span class="dv">0</span></span>
+<span id="cb1-88"><a aria-label="88"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-89"><a aria-label="89"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb1-90"><a aria-label="90"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">operation =</span> <span class="st">"#CCE5F6"</span>, <span class="at">leaf =</span> <span class="st">"#F9DDBF"</span>)</span>
+<span id="cb1-91"><a aria-label="91"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-92"><a aria-label="92"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb1-93"><a aria-label="93"></a>    <span class="sc">~</span>tree,</span>
+<span id="cb1-94"><a aria-label="94"></a>    <span class="at">scales =</span> <span class="st">"free_x"</span>,</span>
+<span id="cb1-95"><a aria-label="95"></a>    <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_parsed</span>
+<span id="cb1-96"><a aria-label="96"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-97"><a aria-label="97"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"node type"</span>) <span class="sc">+</span></span>
+<span id="cb1-98"><a aria-label="98"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb1-99"><a aria-label="99"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb1-100"><a aria-label="100"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb1-101"><a aria-label="101"></a>    <span class="at">strip.text =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
+<span id="cb1-102"><a aria-label="102"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-parse-trees" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-parse-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="math inline">\((a x + b)\,x + c\)</span> and <span class="math inline">\(a x^2 + b x + c\)</span>. Each operation is a node with one child per <a href="../chapters/functions.html#def-argument">argument</a>, and the leaves are the symbols that are not operations. The caret is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> operation, which takes a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> and an <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a>.
+Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> and <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>. Each operation is a node with one child per <a href="../chapters/functions.html#def-argument">argument</a>, and the leaves are the symbols that are not operations. The caret is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> operation, which takes a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> and an <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a>.
 </figcaption><div aria-describedby="fig-parse-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!-- figure-placement: allow -->
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The parse trees of (a x + b)\,x + c and a x^2 + b x + c. Each operation is a node with one child per argument, and the leaves are the symbols that are not operations. The caret is the power operation, which takes a base and an exponent."><img data-src="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" alt="Two parse trees, drawn with the root at the top. In the left tree the root plus has children times and the leaf c. That times has children plus and the leaf x. The plus below it has children times and the leaf b, and that times has the leaves a and x. In the right tree the root plus has children plus and the leaf c. That plus has two children, both times. The first times has the leaf a and a power node with leaves x and 2. The second times has the leaves b and x." width="672"></a></p>
+<figure><p><a href="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The parse trees of (\beta_{2} x + \beta_{1})\,x + \beta_{0} and \beta_{2} x^2 + \beta_{1} x + \beta_{0}. Each operation is a node with one child per argument, and the leaves are the symbols that are not operations. The caret is the power operation, which takes a base and an exponent."><img data-src="expressions-algorithms_files/figure-html/parse-trees-plot-1.png" alt="Two parse trees, drawn with the root at the top. In the left tree the root plus has children times and the leaf beta 0. That times has children plus and the leaf x. The plus below it has children times and the leaf beta 1, and that times has the leaves beta 2 and x. In the right tree the root plus has children plus and the leaf beta 0. That plus has two children, both times. The first times has the leaf beta 2 and a power node with leaves x and 2. The second times has the leaves beta 1 and x." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -516,11 +521,17 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </section><section class="slide level2"><div id="def-algorithm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Algorithm)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/algorithm">algorithm</a></strong> <span class="citation" data-cites="wikipedia_algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a finite list of unambiguous steps that, applied to any valid input, halts and returns an output.</p>
 </div>
+</section><section class="slide level2"><div id="rem-algorithms-halt" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Every algorithm halts). </span>Every <a href="#/def-algorithm">algorithm</a> halts on every valid <a href="../chapters/functions.html#def-argument">input</a>, because the definition requires it. <span class="citation" data-cites="knuth1997art">Knuth (<a href="#/references" role="doc-biblioref" onclick="">1997, sec. 1.1</a>)</span> calls this requirement <em>finiteness</em>. He calls a procedure that has every other property of an algorithm, but may run forever on some input, a <em>computational method</em>. So a program that loops forever on some valid input is not an algorithm, and if it has every other property of one, it is a computational method.</p>
+<p>No algorithm can tell, for every program and every input, whether the program halts on that input. That question is the <a href="https://morrison-lab.github.io/acc/computability.html#def-halting-problem">halting problem</a>, and it is <a href="https://morrison-lab.github.io/acc/computability.html#thm-halting-undecidable">undecidable</a>. So no general test decides whether a given procedure is an algorithm in the sense of the definition.</p>
+</div>
 </section><section class="slide level2"><div id="def-computes" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Computes)</strong></span> An <a href="#/def-algorithm">algorithm</a> <strong><a href="https://en.wiktionary.org/wiki/computes">computes</a></strong> a <a href="../chapters/functions.html#def-function">function</a> when, for each <a href="../chapters/functions.html#def-argument">input</a>, it returns the function’s <a href="../chapters/functions.html#def-value">value</a> at that input.</p>
 </div>
 </section><section class="slide level2"><div id="exm-algorithm" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Two algorithms for one function)</strong></span> Take the <a href="../chapters/functions.html#def-function">function</a> that <a href="#/exm-expression" class="quarto-xref">Example&nbsp;1</a> writes two ways. Evaluating the tree of <span class="math inline">\(a x^2 + b x + c\)</span>, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, takes three multiplications and two additions. Evaluating the tree of Horner’s form <span class="math inline">\((a x + b)\,x + c\)</span> takes two multiplications and two additions. We evaluate both forms at <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = -3\)</span>, <span class="math inline">\(c = 5\)</span> and <span class="math inline">\(x = 1.5\)</span>, in R and in Python, and give each intermediate quantity a name. (The code calls <span class="math inline">\(c\)</span> <code>c0</code>, because <code>c</code> is a built-in function in R.) The two <a href="#/def-algorithm">algorithms</a> <a href="#/def-computes">compute</a> the same function, so the two <a href="../chapters/functions.html#def-value">values</a> must agree.</p>
+<p><span class="theorem-title"><strong>Example 3 (Two algorithms for one function)</strong></span> &nbsp;</p>
+<!-- no-figure: the point is the number of arithmetic steps, which the code counts; both parse trees are drawn in the parse-trees figure -->
+<p>Take the <a href="../chapters/functions.html#def-function">function</a> that <a href="#/exm-expression" class="quarto-xref">Example&nbsp;1</a> writes two ways. Evaluating the <a href="#/def-parse-tree">parse tree</a> of <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, takes three multiplications and two additions. Evaluating the parse tree of Horner’s form <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> takes two multiplications and two additions. We evaluate both forms at <span class="math inline">\(\beta_{2} = 2\)</span>, <span class="math inline">\(\beta_{1} = -3\)</span>, <span class="math inline">\(\beta_{0}= 5\)</span>, and <span class="math inline">\(x = 1.5\)</span>, in R and in Python, and give each intermediate quantity a name. (The code writes <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span> as <code>beta2</code>, <code>beta1</code>, and <code>beta0</code>.) The two <a href="#/def-algorithm">algorithms</a> <a href="#/def-computes">compute</a> the same function, so the two <a href="../chapters/functions.html#def-value">values</a> must agree.</p>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
@@ -529,17 +540,17 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 <div class="tab-content">
 <div id="tabset-1-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>a <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb2-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">3</span></span>
-<span id="cb2-3"><a aria-label="3"></a>c0 <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>beta2 <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb2-2"><a aria-label="2"></a>beta1 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">3</span></span>
+<span id="cb2-3"><a aria-label="3"></a>beta0 <span class="ot">&lt;-</span> <span class="dv">5</span></span>
 <span id="cb2-4"><a aria-label="4"></a>x <span class="ot">&lt;-</span> <span class="fl">1.5</span></span>
 <span id="cb2-5"><a aria-label="5"></a><span class="co"># Expanded form: 3 multiplications, 2 additions</span></span>
-<span id="cb2-6"><a aria-label="6"></a>square_term <span class="ot">&lt;-</span> a <span class="sc">*</span> x <span class="sc">*</span> x</span>
-<span id="cb2-7"><a aria-label="7"></a>linear_term <span class="ot">&lt;-</span> b <span class="sc">*</span> x</span>
-<span id="cb2-8"><a aria-label="8"></a>expanded <span class="ot">&lt;-</span> square_term <span class="sc">+</span> linear_term <span class="sc">+</span> c0</span>
+<span id="cb2-6"><a aria-label="6"></a>square_term <span class="ot">&lt;-</span> beta2 <span class="sc">*</span> x <span class="sc">*</span> x</span>
+<span id="cb2-7"><a aria-label="7"></a>linear_term <span class="ot">&lt;-</span> beta1 <span class="sc">*</span> x</span>
+<span id="cb2-8"><a aria-label="8"></a>expanded <span class="ot">&lt;-</span> square_term <span class="sc">+</span> linear_term <span class="sc">+</span> beta0</span>
 <span id="cb2-9"><a aria-label="9"></a><span class="co"># Horner's form: 2 multiplications, 2 additions</span></span>
-<span id="cb2-10"><a aria-label="10"></a>inner <span class="ot">&lt;-</span> a <span class="sc">*</span> x <span class="sc">+</span> b</span>
-<span id="cb2-11"><a aria-label="11"></a>horner <span class="ot">&lt;-</span> inner <span class="sc">*</span> x <span class="sc">+</span> c0</span>
+<span id="cb2-10"><a aria-label="10"></a>inner <span class="ot">&lt;-</span> beta2 <span class="sc">*</span> x <span class="sc">+</span> beta1</span>
+<span id="cb2-11"><a aria-label="11"></a>horner <span class="ot">&lt;-</span> inner <span class="sc">*</span> x <span class="sc">+</span> beta0</span>
 <span id="cb2-12"><a aria-label="12"></a><span class="fu">c</span>(square_term, linear_term, expanded)</span>
 <span id="cb2-13"><a aria-label="13"></a><span class="co">#&gt; [1]  4.5 -4.5  5.0</span></span>
 <span id="cb2-14"><a aria-label="14"></a><span class="fu">c</span>(inner, horner)</span>
@@ -548,17 +559,17 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a>a <span class="op">=</span> <span class="dv">2</span></span>
-<span id="cb3-2"><a aria-label="2"></a>b <span class="op">=</span> <span class="op">-</span><span class="dv">3</span></span>
-<span id="cb3-3"><a aria-label="3"></a>c0 <span class="op">=</span> <span class="dv">5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a>beta2 <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb3-2"><a aria-label="2"></a>beta1 <span class="op">=</span> <span class="op">-</span><span class="dv">3</span></span>
+<span id="cb3-3"><a aria-label="3"></a>beta0 <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb3-4"><a aria-label="4"></a>x <span class="op">=</span> <span class="fl">1.5</span></span>
 <span id="cb3-5"><a aria-label="5"></a><span class="co"># Expanded form: 3 multiplications, 2 additions</span></span>
-<span id="cb3-6"><a aria-label="6"></a>square_term <span class="op">=</span> a <span class="op">*</span> x <span class="op">*</span> x</span>
-<span id="cb3-7"><a aria-label="7"></a>linear_term <span class="op">=</span> b <span class="op">*</span> x</span>
-<span id="cb3-8"><a aria-label="8"></a>expanded <span class="op">=</span> square_term <span class="op">+</span> linear_term <span class="op">+</span> c0</span>
+<span id="cb3-6"><a aria-label="6"></a>square_term <span class="op">=</span> beta2 <span class="op">*</span> x <span class="op">*</span> x</span>
+<span id="cb3-7"><a aria-label="7"></a>linear_term <span class="op">=</span> beta1 <span class="op">*</span> x</span>
+<span id="cb3-8"><a aria-label="8"></a>expanded <span class="op">=</span> square_term <span class="op">+</span> linear_term <span class="op">+</span> beta0</span>
 <span id="cb3-9"><a aria-label="9"></a><span class="co"># Horner's form: 2 multiplications, 2 additions</span></span>
-<span id="cb3-10"><a aria-label="10"></a>inner <span class="op">=</span> a <span class="op">*</span> x <span class="op">+</span> b</span>
-<span id="cb3-11"><a aria-label="11"></a>horner <span class="op">=</span> inner <span class="op">*</span> x <span class="op">+</span> c0</span>
+<span id="cb3-10"><a aria-label="10"></a>inner <span class="op">=</span> beta2 <span class="op">*</span> x <span class="op">+</span> beta1</span>
+<span id="cb3-11"><a aria-label="11"></a>horner <span class="op">=</span> inner <span class="op">*</span> x <span class="op">+</span> beta0</span>
 <span id="cb3-12"><a aria-label="12"></a><span class="bu">print</span>(square_term, linear_term, expanded)</span>
 <span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; 4.5 -4.5 5.0</span></span>
 <span id="cb3-14"><a aria-label="14"></a><span class="bu">print</span>(inner, horner)</span>
@@ -567,13 +578,13 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </div>
 </div>
 </div>
-<p>The expanded form adds 4.5, -4.5 and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same <a href="../chapters/functions.html#def-value">value</a>.</p>
+<p>The expanded form adds 4.5, -4.5, and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same <a href="../chapters/functions.html#def-value">value</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-algorithm-scope" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Procedures that are not algorithms here). </span>By the definition of an <a href="#/def-algorithm">algorithm</a>, every algorithm <a href="#/def-computes">computes</a> some <a href="../chapters/functions.html#def-function">function</a>. That holds because an algorithm has unambiguous steps and halts on every valid <a href="../chapters/functions.html#def-argument">input</a>. A procedure that makes random choices can return different <a href="../chapters/functions.html#def-value">values</a> for the same input. A procedure that never halts returns no <a href="../chapters/functions.html#def-value">value</a> for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them <a href="#/def-algorithm">algorithms</a>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Procedures that are not algorithms here). </span>By the definition of an <a href="#/def-algorithm">algorithm</a>, every algorithm <a href="#/def-computes">computes</a> some <a href="../chapters/functions.html#def-function">function</a>. That holds because an algorithm has unambiguous steps and halts on every valid <a href="../chapters/functions.html#def-argument">input</a>. A procedure that makes random choices can return different <a href="../chapters/functions.html#def-value">values</a> for the same input. A procedure that never halts returns no <a href="../chapters/functions.html#def-value">value</a> for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them <a href="#/def-algorithm">algorithms</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-function-expression-algorithm" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (How functions, expressions and algorithms relate). </span>The three ideas fit together this way:</p>
+<p><span class="proof-title"><em>Remark 4</em> (How functions, expressions and algorithms relate). </span>The three ideas fit together this way:</p>
 <ul>
 <li>A <a href="../chapters/functions.html#def-function">function</a> is the input-output relationship.</li>
 <li>An <a href="#/def-expression">expression</a> <a href="#/def-denotes">denotes</a> a function, and many expressions denote the same one.</li>
@@ -582,7 +593,7 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 <p>An expression is not an algorithm, because it does not say what to do, or in what order. Given values for its variables, evaluating its parse tree from the leaves up is one algorithm for the function it denotes, and a different expression for the same function gives a different tree and a different algorithm.</p>
 </div>
 </section><section class="slide level2"><div id="rem-no-known-algorithm" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Values with no known algorithm). </span>Some functions have no known finite algorithm for their exact values, and <a href="#/def-expression">expressions</a> that <a href="#/def-denotes">denote</a> them, such as a limit, a supremum, an integral with no closed form, or an <span class="math inline">\(\arg \min\)</span> over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Values with no known algorithm). </span>Some functions have no known finite algorithm for their exact values, and <a href="#/def-expression">expressions</a> that <a href="#/def-denotes">denote</a> them, such as a limit, a supremum, an integral with no closed form, or an <span class="math inline">\(\arg \min\)</span> over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.</p>
 </div>
 </section><section class="slide level2"><div id="exm-no-known-algorithm" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (A minimizer with no known formula)</strong></span> The minimizer <span class="math inline">\(\arg \min_{x \in \mathbb{R}} \mathopen{}\left(x - \cos x\right)\mathclose{}^2\)</span> is well defined, because <span class="math inline">\(x - \cos x\)</span> is strictly increasing and equals zero at one point, yet that point has no known closed-form expression, so no known finite list of arithmetic steps returns it exactly. An algorithm such as bisection approximates it as closely as we like.</p>
@@ -595,31 +606,31 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part2" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Is an expression an algorithm? (part 2))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Which of the three does <span class="math inline">\(a x^2 + b x + c\)</span> name: a <a href="../chapters/functions.html#def-function">function</a>, an <a href="#/def-expression">expression</a> or an <a href="#/def-algorithm">algorithm</a>?</p>
+<p>Which of the three does <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> name: a <a href="../chapters/functions.html#def-function">function</a>, an <a href="#/def-expression">expression</a>, or an <a href="#/def-algorithm">algorithm</a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-expression-or-algorithm-part2" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>It is an <a href="#/def-expression">expression</a>: it names a <a href="../chapters/functions.html#def-function">function</a>, and it is not an <a href="#/def-algorithm">algorithm</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part3" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Is an expression an algorithm? (part 3))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Does the <a href="#/def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> tell you which arithmetic steps to carry out?</p>
+<p>Does the <a href="#/def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> tell you which arithmetic steps to carry out?</p>
 </div>
 </section><section class="slide level2"><div id="sol-expression-or-algorithm-part3" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Not by itself. The <a href="#/def-expression">expression</a> says <em>what</em> to compute, not <em>how</em> to compute it. Once <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span> are known, evaluating its <a href="#/def-parse-tree">parse tree</a> from the leaves up is an <a href="#/def-algorithm">algorithm</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part4" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Is an expression an algorithm? (part 4))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>What do the rules of precedence (PEMDAS) contribute to the <a href="#/def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span>?</p>
+<p>What do the rules of precedence (PEMDAS) contribute to the <a href="#/def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-expression-or-algorithm-part4" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(a x^2 + b x + c\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(a\)</span>, and that grouping is a <a href="#/def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="#/def-expression">expression</a>, not a step in an <a href="#/def-algorithm">algorithm</a> that evaluates it.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(\beta_{2}\)</span>, and that grouping is a <a href="#/def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="#/def-expression">expression</a>, not a step in an <a href="#/def-algorithm">algorithm</a> that evaluates it.</p>
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part5" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Is an expression an algorithm? (part 5))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Write a second <a href="#/def-expression">expression</a> that <a href="#/def-denotes">denotes</a> the same <a href="../chapters/functions.html#def-function">function</a> as <span class="math inline">\(a x^2 + b x + c\)</span> and needs fewer multiplications.</p>
+<p>Give a second <a href="#/def-expression">expression</a> that <a href="#/def-denotes">denotes</a> the same <a href="../chapters/functions.html#def-function">function</a> as <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> and needs fewer multiplications.</p>
 </div>
 </section><section class="slide level2"><div id="sol-expression-or-algorithm-part5" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\((a x + b)\,x + c\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="#/def-expression">expressions</a> denote the same <a href="../chapters/functions.html#def-function">function</a> and describe different <a href="#/def-algorithm">algorithms</a>.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="#/def-expression">expressions</a> denote the same <a href="../chapters/functions.html#def-function">function</a> and describe different <a href="#/def-algorithm">algorithms</a>.</p>
 </div>
 </section><section class="slide level2"><div id="read-expressions-algorithms" class="reading" title="Another take">
 <ul>
@@ -629,6 +640,9 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-knuth1997art" class="csl-entry" role="listitem">
+Knuth, Donald E. 1997. <em>The Art of Computer Programming, Volume 1: Fundamental Algorithms</em>. 3rd ed. Addison-Wesley.
+</div>
 <div id="ref-wikipedia_algorithm" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Algorithm — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Algorithm">https://en.wikipedia.org/wiki/Algorithm</a>.
 </div>

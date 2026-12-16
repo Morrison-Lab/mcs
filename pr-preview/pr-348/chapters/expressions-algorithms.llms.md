@@ -6,7 +6,7 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-14 19:30:01 (PST)
+Last modified: 2026-12-16 10:51:00 (PST)
 
 > **NOTE:**
 >
@@ -24,9 +24,11 @@ Last modified: 2026-12-14 19:30:01 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Two expressions for one function)** The [expressions](#def-expression) $a x^2 + b x + c$ and $(a x + b)\,x + c$ [denote](#def-denotes) the same [function](../chapters/functions.llms.md#def-function) of $x$ for any fixed $a$, $b$ and $c$, because they give the same value at every $x$.
+> **Example 1 (Two expressions for one function)**  
 >
-> Precedence parses $a x^2 + b x + c$ as a sum of three terms: the power $x^2$ is applied first, then $a$ multiplies $x^2$ and $b$ multiplies $x$, and the three products are added. The parentheses in $(a x + b)\,x + c$ force a different tree: $a$ multiplies $x$, $b$ is added, the sum multiplies $x$, and $c$ is added.
+> The [expressions](#def-expression) $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ and $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ [denote](#def-denotes) the same [function](../chapters/functions.llms.md#def-function) of $x$ for any fixed $\beta_{2}$, $\beta_{1}$, and $\beta_{0}$, because they give the same value at every $x$.
+>
+> Precedence parses $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ as a sum of three terms: the power $x^2$ is applied first, then $\beta_{2}$ multiplies $x^2$ and $\beta_{1}$ multiplies $x$, and the three products are added. The parentheses in $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ force a different [parse tree](#def-parse-tree): $\beta_{2}$ multiplies $x$, $\beta_{1}$ is added, the sum multiplies $x$, and $\beta_{0}$ is added.
 
 > **NOTE:**
 >
@@ -34,17 +36,17 @@ Last modified: 2026-12-14 19:30:01 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The parse tree of a polynomial)** The [parse tree](#def-parse-tree) of $(a x + b)\,x + c$, with each operation having two children, is drawn in [Figure 1](#fig-parse-trees) (left) and written out as a list here:
+> **Example 2 (The parse tree of a polynomial)** The [parse tree](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$, with each [operation](../chapters/functions.llms.md#def-operation) having two children, is drawn in [Figure 1](#fig-parse-trees) (left) and written out as a list here:
 >
 > - the root $+$, whose children are
 >   - the node $\times$, whose children are
 >     - the node $+$, whose children are
->       - the node $\times$, whose children are the leaves $a$ and $x$,
->       - the leaf $b$;
+>       - the node $\times$, whose children are the leaves $\beta_{2}$ and $x$,
+>       - the leaf $\beta_{1}$;
 >     - the leaf $x$;
->   - the leaf $c$.
+>   - the leaf $\beta_{0}$.
 >
-> Read from the leaves up, the tree says to multiply $a$ by $x$, add $b$, multiply by $x$, and add $c$. The [expression](#def-expression) $a x^2 + b x + c$ has a different tree ([Figure 1](#fig-parse-trees), right). Its root is the $+$ whose children are $a x^2 + b x$ and $c$, and the first of these is a $+$ whose children are $a x^2$ and $b x$.
+> Read from the leaves up, the parse tree says to multiply $\beta_{2}$ by $x$, add $\beta_{1}$, multiply by $x$, and add $\beta_{0}$. The [expression](#def-expression) $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ has a different parse tree ([Figure 1](#fig-parse-trees), right). Its root is the $+$ whose children are $\beta_{2} x^2 + \beta_{1} x$ and $\beta_{0}$, and the first of these children is a $+$ whose children are $\beta_{2} x^2$ and $\beta_{1} x$.
 
 Show code
 
@@ -52,20 +54,22 @@ Show code
 # Each tree is a nested list: the first element is the node's label,
 # and the remaining elements are its children.
 times <- intToUtf8(215)
+# The coefficients beta_2, beta_1 and beta_0, written with Unicode subscripts.
+beta <- function(j) intToUtf8(c(946, 8320 + j))
 trees <- list(
-  "(a * x + b) * x + c" = list(
+  "(beta[2] * x + beta[1]) * x + beta[0]" = list(
     "+",
-    list(times, list("+", list(times, "a", "x"), "b"), "x"),
-    "c"
+    list(times, list("+", list(times, beta(2), "x"), beta(1)), "x"),
+    beta(0)
   ),
-  "a * x^2 + b * x + c" = list(
+  "beta[2] * x^2 + beta[1] * x + beta[0]" = list(
     "+",
     list(
       "+",
-      list(times, "a", list("^", "x", "2")),
-      list(times, "b", "x")
+      list(times, beta(2), list("^", "x", "2")),
+      list(times, beta(1), "x")
     ),
-    "c"
+    beta(0)
   )
 )
 
@@ -151,9 +155,9 @@ ggplot2::ggplot() +
   )
 ```
 
-[![Two parse trees, drawn with the root at the top. In the left tree the root plus has children times and the leaf c. That times has children plus and the leaf x. The plus below it has children times and the leaf b, and that times has the leaves a and x. In the right tree the root plus has children plus and the leaf c. That plus has two children, both times. The first times has the leaf a and a power node with leaves x and 2. The second times has the leaves b and x.](expressions-algorithms_files/figure-html/parse-trees-plot-1.png)](expressions-algorithms_files/figure-html/parse-trees-plot-1.png "Figure 1: The parse trees of (a x + b)\,x + c and a x^2 + b x + c. Each operation is a node with one child per argument, and the leaves are the symbols that are not operations. The caret is the power operation, which takes a base and an exponent.")
+[![Two parse trees, drawn with the root at the top. In the left tree the root plus has children times and the leaf beta 0. That times has children plus and the leaf x. The plus below it has children times and the leaf beta 1, and that times has the leaves beta 2 and x. In the right tree the root plus has children plus and the leaf beta 0. That plus has two children, both times. The first times has the leaf beta 2 and a power node with leaves x and 2. The second times has the leaves beta 1 and x.](expressions-algorithms_files/figure-html/parse-trees-plot-1.png)](expressions-algorithms_files/figure-html/parse-trees-plot-1.png "Figure 1: The parse trees of (\beta_{2} x + \beta_{1})\,x + \beta_{0} and \beta_{2} x^2 + \beta_{1} x + \beta_{0}. Each operation is a node with one child per argument, and the leaves are the symbols that are not operations. The caret is the power operation, which takes a base and an exponent.")
 
-Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 + b x + c$. Each operation is a node with one child per [argument](../chapters/functions.llms.md#def-argument), and the leaves are the symbols that are not operations. The caret is the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) operation, which takes a [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) and an [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent).
+Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ and $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$. Each operation is a node with one child per [argument](../chapters/functions.llms.md#def-argument), and the leaves are the symbols that are not operations. The caret is the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) operation, which takes a [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) and an [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent).
 
 > **NOTE:**
 >
@@ -169,26 +173,34 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 
 > **NOTE:**
 >
+> *Remark 2* (Every algorithm halts). Every [algorithm](#def-algorithm) halts on every valid [input](../chapters/functions.llms.md#def-argument), because the definition requires it. Knuth ([1997, sec. 1.1](#ref-knuth1997art)) calls this requirement *finiteness*. He calls a procedure that has every other property of an algorithm, but may run forever on some input, a *computational method*. So a program that loops forever on some valid input is not an algorithm, and if it has every other property of one, it is a computational method.
+>
+> No algorithm can tell, for every program and every input, whether the program halts on that input. That question is the [halting problem](https://morrison-lab.github.io/acc/computability.html#def-halting-problem), and it is [undecidable](https://morrison-lab.github.io/acc/computability.html#thm-halting-undecidable). So no general test decides whether a given procedure is an algorithm in the sense of the definition.
+
+> **NOTE:**
+>
 > **Definition 5 (Computes)** An [algorithm](#def-algorithm) **[computes](https://en.wiktionary.org/wiki/computes)** a [function](../chapters/functions.llms.md#def-function) when, for each [input](../chapters/functions.llms.md#def-argument), it returns the function’s [value](../chapters/functions.llms.md#def-value) at that input.
 
 > **NOTE:**
 >
-> **Example 3 (Two algorithms for one function)** Take the [function](../chapters/functions.llms.md#def-function) that [Example 1](#exm-expression) writes two ways. Evaluating the tree of $a x^2 + b x + c$, with $x^2$ computed as $x \cdot x$, takes three multiplications and two additions. Evaluating the tree of Horner’s form $(a x + b)\,x + c$ takes two multiplications and two additions. We evaluate both forms at $a = 2$, $b = -3$, $c = 5$ and $x = 1.5$, in R and in Python, and give each intermediate quantity a name. (The code calls $c$ `c0`, because `c` is a built-in function in R.) The two [algorithms](#def-algorithm) [compute](#def-computes) the same function, so the two [values](../chapters/functions.llms.md#def-value) must agree.
+> **Example 3 (Two algorithms for one function)**  
+>
+> Take the [function](../chapters/functions.llms.md#def-function) that [Example 1](#exm-expression) writes two ways. Evaluating the [parse tree](#def-parse-tree) of $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$, with $x^2$ computed as $x \cdot x$, takes three multiplications and two additions. Evaluating the parse tree of Horner’s form $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ takes two multiplications and two additions. We evaluate both forms at $\beta_{2} = 2$, $\beta_{1} = -3$, $\beta_{0}= 5$, and $x = 1.5$, in R and in Python, and give each intermediate quantity a name. (The code writes $\beta_{2}$, $\beta_{1}$, and $\beta_{0}$ as `beta2`, `beta1`, and `beta0`.) The two [algorithms](#def-algorithm) [compute](#def-computes) the same function, so the two [values](../chapters/functions.llms.md#def-value) must agree.
 >
 > ## R
 >
 > ``` downlit
-> a <- 2
-> b <- -3
-> c0 <- 5
+> beta2 <- 2
+> beta1 <- -3
+> beta0 <- 5
 > x <- 1.5
 > # Expanded form: 3 multiplications, 2 additions
-> square_term <- a * x * x
-> linear_term <- b * x
-> expanded <- square_term + linear_term + c0
+> square_term <- beta2 * x * x
+> linear_term <- beta1 * x
+> expanded <- square_term + linear_term + beta0
 > # Horner's form: 2 multiplications, 2 additions
-> inner <- a * x + b
-> horner <- inner * x + c0
+> inner <- beta2 * x + beta1
+> horner <- inner * x + beta0
 > c(square_term, linear_term, expanded)
 > #> [1]  4.5 -4.5  5.0
 > c(inner, horner)
@@ -198,32 +210,32 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 > ## Python
 >
 > ``` python
-> a = 2
-> b = -3
-> c0 = 5
+> beta2 = 2
+> beta1 = -3
+> beta0 = 5
 > x = 1.5
 > # Expanded form: 3 multiplications, 2 additions
-> square_term = a * x * x
-> linear_term = b * x
-> expanded = square_term + linear_term + c0
+> square_term = beta2 * x * x
+> linear_term = beta1 * x
+> expanded = square_term + linear_term + beta0
 > # Horner's form: 2 multiplications, 2 additions
-> inner = a * x + b
-> horner = inner * x + c0
+> inner = beta2 * x + beta1
+> horner = inner * x + beta0
 > print(square_term, linear_term, expanded)
 > #> 4.5 -4.5 5.0
 > print(inner, horner)
 > #> 0.0 5.0
 > ```
 >
-> The expanded form adds 4.5, -4.5 and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same [value](../chapters/functions.llms.md#def-value).
+> The expanded form adds 4.5, -4.5, and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same [value](../chapters/functions.llms.md#def-value).
 
 > **NOTE:**
 >
-> *Remark 2* (Procedures that are not algorithms here). By the definition of an [algorithm](#def-algorithm), every algorithm [computes](#def-computes) some [function](../chapters/functions.llms.md#def-function). That holds because an algorithm has unambiguous steps and halts on every valid [input](../chapters/functions.llms.md#def-argument). A procedure that makes random choices can return different [values](../chapters/functions.llms.md#def-value) for the same input. A procedure that never halts returns no [value](../chapters/functions.llms.md#def-value) for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them [algorithms](#def-algorithm).
+> *Remark 3* (Procedures that are not algorithms here). By the definition of an [algorithm](#def-algorithm), every algorithm [computes](#def-computes) some [function](../chapters/functions.llms.md#def-function). That holds because an algorithm has unambiguous steps and halts on every valid [input](../chapters/functions.llms.md#def-argument). A procedure that makes random choices can return different [values](../chapters/functions.llms.md#def-value) for the same input. A procedure that never halts returns no [value](../chapters/functions.llms.md#def-value) for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them [algorithms](#def-algorithm).
 
 > **NOTE:**
 >
-> *Remark 3* (How functions, expressions and algorithms relate). The three ideas fit together this way:
+> *Remark 4* (How functions, expressions and algorithms relate). The three ideas fit together this way:
 >
 > - A [function](../chapters/functions.llms.md#def-function) is the input-output relationship.
 > - An [expression](#def-expression) [denotes](#def-denotes) a function, and many expressions denote the same one.
@@ -233,7 +245,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 
 > **NOTE:**
 >
-> *Remark 4* (Values with no known algorithm). Some functions have no known finite algorithm for their exact values, and [expressions](#def-expression) that [denote](#def-denotes) them, such as a limit, a supremum, an integral with no closed form, or an $\arg \min$ over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.
+> *Remark 5* (Values with no known algorithm). Some functions have no known finite algorithm for their exact values, and [expressions](#def-expression) that [denote](#def-denotes) them, such as a limit, a supremum, an integral with no closed form, or an $\arg \min$ over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.
 
 > **NOTE:**
 >
@@ -251,7 +263,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 >
 > **Exercise 2 (Is an expression an algorithm? (part 2))** Use the setup of [Exercise 1](#exr-expression-or-algorithm).
 >
-> Which of the three does $a x^2 + b x + c$ name: a [function](../chapters/functions.llms.md#def-function), an [expression](#def-expression) or an [algorithm](#def-algorithm)?
+> Which of the three does $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ name: a [function](../chapters/functions.llms.md#def-function), an [expression](#def-expression), or an [algorithm](#def-algorithm)?
 
 > **NOTE:**
 >
@@ -261,7 +273,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 >
 > **Exercise 3 (Is an expression an algorithm? (part 3))** Use the setup of [Exercise 1](#exr-expression-or-algorithm).
 >
-> Does the [expression](#def-expression) $a x^2 + b x + c$ tell you which arithmetic steps to carry out?
+> Does the [expression](#def-expression) $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ tell you which arithmetic steps to carry out?
 
 > **NOTE:**
 >
@@ -271,21 +283,21 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 >
 > **Exercise 4 (Is an expression an algorithm? (part 4))** Use the setup of [Exercise 1](#exr-expression-or-algorithm).
 >
-> What do the rules of precedence (PEMDAS) contribute to the [expression](#def-expression) $a x^2 + b x + c$?
+> What do the rules of precedence (PEMDAS) contribute to the [expression](#def-expression) $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$?
 
 > **NOTE:**
 >
-> *Solution 4*. Precedence resolves how the symbols group: $a x^2 + b x + c$ groups into three parts added together, with $x^2$ evaluated before the multiplication by $a$, and that grouping is a [tree](#def-parse-tree). Precedence is a rule for reading the [expression](#def-expression), not a step in an [algorithm](#def-algorithm) that evaluates it.
+> *Solution 4*. Precedence resolves how the symbols group: $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ groups into three parts added together, with $x^2$ evaluated before the multiplication by $\beta_{2}$, and that grouping is a [tree](#def-parse-tree). Precedence is a rule for reading the [expression](#def-expression), not a step in an [algorithm](#def-algorithm) that evaluates it.
 
 > **NOTE:**
 >
 > **Exercise 5 (Is an expression an algorithm? (part 5))** Use the setup of [Exercise 1](#exr-expression-or-algorithm).
 >
-> Write a second [expression](#def-expression) that [denotes](#def-denotes) the same [function](../chapters/functions.llms.md#def-function) as $a x^2 + b x + c$ and needs fewer multiplications.
+> Give a second [expression](#def-expression) that [denotes](#def-denotes) the same [function](../chapters/functions.llms.md#def-function) as $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ and needs fewer multiplications.
 
 > **NOTE:**
 >
-> *Solution 5*. $(a x + b)\,x + c$, Horner’s form. It uses two multiplications and two additions, where the first form, with $x^2$ computed as $x \cdot x$, uses three multiplications and two additions. The two [expressions](#def-expression) denote the same [function](../chapters/functions.llms.md#def-function) and describe different [algorithms](#def-algorithm).
+> *Solution 5*. $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$, Horner’s form. It uses two multiplications and two additions, where the first form, with $x^2$ computed as $x \cdot x$, uses three multiplications and two additions. The two [expressions](#def-expression) denote the same [function](../chapters/functions.llms.md#def-function) and describe different [algorithms](#def-algorithm).
 
 > **NOTE:**
 >
@@ -300,6 +312,8 @@ Figure 1: The [parse trees](#def-parse-tree) of $(a x + b)\,x + c$ and $a x^2 +
 - [Definition 5 (Computes)](#def-computes)
 
 # References
+
+Knuth, Donald E. 1997. *The Art of Computer Programming, Volume 1: Fundamental Algorithms*. 3rd ed. Addison-Wesley.
 
 Wikipedia contributors. 2026a. *Algorithm — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Algorithm>.
 

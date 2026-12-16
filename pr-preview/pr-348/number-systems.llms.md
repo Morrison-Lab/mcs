@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 19:30:01 (PST)
+Last modified: 2026-12-16 10:51:00 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `number-systems.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
@@ -12,6 +12,6 @@ This page’s definitions and results now live in the course chapters, with the 
 - the [Inference and Direct Proof](chapters/direct-proof.llms.md) chapter: the integers, even and odd integers, divisibility, and congruence
 - the [Contrapositive and Contradiction](chapters/contrapositive-contradiction.llms.md) chapter: primes, and rational and irrational numbers
 - the [Loop Invariants](chapters/loop-invariants.llms.md) chapter: the floor of a real number
-- the [Recurrence Relations and Growth Rates](chapters/recurrences-growth.llms.md) chapter: the factorial
+- the [Growth Rates](chapters/growth-rates.llms.md) chapter: the [factorial](chapters/growth-rates.llms.md#def-factorial)
 
 Back to top

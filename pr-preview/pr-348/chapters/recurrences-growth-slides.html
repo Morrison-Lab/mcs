@@ -10,12 +10,9 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-<title>Math for Computer Science – Recurrence Relations and Growth Rates</title>
+<title>Math for Computer Science – Recurrence Relations</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -332,13 +329,13 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center"><h1 class="title">Recurrence Relations and Growth Rates</h1>
-  <p class="subtitle">Solving recurrence relations, running times, and big-O notation</p>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Recurrence Relations</h1>
+  <p class="subtitle">Solving recurrence relations, and the running times of recursive algorithms</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-14 19:30:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-16 10:51:00 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -350,8 +347,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>The topics of this chapter follow the course calendar and Kameron Decker Harris’s Fall 2026 lecture notes, which name recurrence relations and order of growth as the topics after recursive algorithms. One idea comes from those notes: the running time of a recursive function is the running time of its recursive call plus the work outside it.</p>
-<p>Everything else is new: the exercises, the examples, the algorithms <code>pal_loop</code>, <code>table</code> and <code>pairs</code>, the Racket functions, the theorems and their proofs. The algorithms <code>pal</code> and <code>root</code> come from earlier chapters of these notes.</p>
+<p>The topics of this chapter follow the course calendar and Kameron Decker Harris’s Fall 2026 lecture notes, which name recurrence relations and order of growth as the topics after recursive algorithms. Order of growth is on the <a href="../chapters/asymptotic-notation.html">Asymptotic Notation</a> page and the <a href="../chapters/growth-rates.html">Growth Rates</a> page. One idea comes from those notes: the running time of a recursive function is the running time of its recursive call plus the work outside it.</p>
+<p>Everything else is new: the exercises, the examples, the Racket functions, the <a href="../chapters/direct-proof.html#def-theorem">theorems</a>, and their <a href="../chapters/direct-proof.html#def-proof">proofs</a>. The <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> <code>pal</code> comes from an earlier chapter of these notes.</p>
 </div>
 </div>
 </div>
@@ -361,7 +358,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="sol-sort-a-million" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Insertion sort makes at most <span class="math inline">\(10^6 (10^6 - 1)/2\)</span> comparisons, which is slightly less than <span class="math inline">\(5 \times 10^{11}\)</span>. At <span class="math inline">\(10^9\)</span> comparisons per second, that takes about 500 seconds, a little over 8 minutes.</p>
 <p>The power <span class="math inline">\(2^{19} = 524288\)</span> is less than <span class="math inline">\(10^6\)</span>, and <span class="math inline">\(2^{20} = 1048576\)</span> is at least <span class="math inline">\(10^6\)</span>. So <span class="math inline">\({\mathopen{}\left\lceil\log_2 10^6\right\rceil\mathclose{}} = 20\)</span>, and merge sort makes at most <span class="math inline">\(20 \times 10^6 = 2 \times 10^7\)</span> comparisons. That takes about <span class="math inline">\(0.02\)</span> seconds.</p>
-<p>A faster computer divides both times by the same factor. It leaves merge sort about 25000 times faster on this list. How the number of steps grows with <span class="math inline">\(n\)</span> decides the comparison, not the speed of the machine. A <a href="#/def-recurrence-relation">recurrence relation</a> often counts the steps of an <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> (see the <a href="#/sec-recurrence-relations">Recurrence relations</a> section below). <a href="#/def-big-o">Big-O notation</a> compares how fast those counts grow (see the <a href="#/sec-asymptotic-notation">Asymptotic notation</a> section below).</p>
+<p>A faster computer divides both times by the same factor. It leaves merge sort about 25000 times faster on this list. How the number of steps grows with <span class="math inline">\(n\)</span> decides the comparison, not the speed of the machine. A <a href="#/def-recurrence-relation">recurrence relation</a> often counts the steps of an <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> (see the <a href="#/sec-recurrence-relations">Recurrence relations</a> section below). <a href="../chapters/asymptotic-notation.html#def-big-o">Big-O notation</a> compares how fast those counts grow <!-- check-forward-crossrefs: allow: a preview of the next page --> (see the next page, the <a href="../chapters/asymptotic-notation.html">Asymptotic Notation</a> page). <!-- check-forward-crossrefs: allow: a preview of the next page --></p>
 </div>
 </section><section><section id="sec-recurrence-relations" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Recurrence relations</h1>
@@ -382,7 +379,7 @@ b_1 &amp;= 2 \cdot 0 + 2^1 = 2,
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-recurrence-relation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Recurrence relation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/recurrence_relation">recurrence relation</a></strong> <span class="citation" data-cites="wikipedia_recurrence_relation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026f</a>)</span> is the recurrence of a recursively defined sequence (<a href="../chapters/induction.html#def-recursive-sequence">Definition: Recursively defined sequence</a>), that is, its recursive rule (<a href="../chapters/recursion.html#def-recursive-definition">Definition: Recursive definition</a>) written as an equation, which gives the term <span class="math inline">\(a_n\)</span> in terms of the <span class="math inline">\(m\)</span> terms <span class="math inline">\(a_{n-1}, \ldots, a_{n-m}\)</span> just before it, for every integer <span class="math inline">\(n \ge n_0 + m\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Recurrence relation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/recurrence_relation">recurrence relation</a></strong> <span class="citation" data-cites="wikipedia_recurrence_relation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is the recurrence of a recursively defined sequence (<a href="../chapters/induction.html#def-recursive-sequence">Definition: Recursively defined sequence</a>), that is, its recursive rule (<a href="../chapters/recursion.html#def-recursive-definition">Definition: Recursive definition</a>) written as an equation, which gives the term <span class="math inline">\(a_n\)</span> in terms of the <span class="math inline">\(m\)</span> terms <span class="math inline">\(a_{n-1}, \ldots, a_{n-m}\)</span> just before it, for every integer <span class="math inline">\(n \ge n_0 + m\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Luvreet Sangha defines recurrence relations in <a href="https://www.youtube.com/watch?v=0bkVkHR9WLk">2.4.2 Recurrence Relations</a> (7 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
@@ -410,20 +407,22 @@ b_n = 2 b_{n-1} + 2^n
 </div>
 </div>
 </section><section class="slide level2"><div id="def-closed-form" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Closed form)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/closed_form">closed form</a></strong> <span class="citation" data-cites="wikipedia_closed_form_expression">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> for a sequence <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> (<a href="../chapters/induction.html#def-sequence">Definition: Sequence</a>) is a formula for <span class="math inline">\(a_n\)</span> that uses only <span class="math inline">\(n\)</span> and fixed numbers, combined by a fixed number of operations such as addition, multiplication, powers and floors (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), and that uses no other term of the sequence.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Closed form)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/closed_form">closed form</a></strong> <span class="citation" data-cites="wikipedia_closed_form_expression">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> for a sequence <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> (<a href="../chapters/induction.html#def-sequence">Definition: Sequence</a>) is a formula for <span class="math inline">\(a_n\)</span> that uses only <span class="math inline">\(n\)</span> and fixed numbers, combined by a fixed number of operations such as addition, multiplication, powers and floors (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), and that uses no other term of the sequence.</p>
 </div>
 </section><section class="slide level2"><div id="exm-closed-form" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Closed forms and recurrence relations)</strong></span> The double-minus-one sequence of <a href="../chapters/recursion.html#exm-doubling-sequence">Example: The double-minus-one sequence, defined recursively</a> has the recurrence relation (<a href="#/def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span>, which is not a closed form (<a href="#/def-closed-form" class="quarto-xref">Definition&nbsp;2</a>), since it uses the term <span class="math inline">\(a_{n-1}\)</span>. By <a href="../chapters/recursion.html#thm-doubling-closed">Theorem: A formula for the double-minus-one sequence</a>, <span class="math inline">\(a_n = 2^n + 1\)</span> is a closed form for the same sequence: it gives <span class="math inline">\(a_{50} = 2^{50} + 1\)</span> without finding <span class="math inline">\(a_1\)</span> through <span class="math inline">\(a_{49}\)</span> first. Finding a closed form for a sequence from its recurrence relation is called <em>solving</em> the recurrence relation.</p>
 </div>
 </section><section class="slide level2"><div id="def-closed-form-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Closed-form expression (formula))</strong></span> A <strong>closed-form expression</strong> (or <strong>formula</strong>) <span class="citation" data-cites="wikipedia_closed_form_expression">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> built from constants and variables <!-- check-term-links: allow --> using a finite number of operations from a list of accepted <a href="../chapters/functions.html#def-function">functions</a>, <!-- check-term-links: allow --> such as <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a>, roots, exponentials, <a href="#/def-logarithm">logarithms</a>, and trigonometric functions. Which functions are accepted is a convention, and a source states it when the boundary matters.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Closed-form expression (formula))</strong></span> A <strong>closed-form expression</strong> (or <strong>formula</strong>) <span class="citation" data-cites="wikipedia_closed_form_expression">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> built from constants and variables <!-- check-term-links: allow --> using a finite number of operations from a list of accepted <a href="../chapters/functions.html#def-function">functions</a>, <!-- check-term-links: allow --> such as <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a>, roots, exponentials, <a href="../chapters/growth-rates.html#def-logarithm">logarithms</a>, and trigonometric functions. <!-- check-forward-crossrefs: allow: a familiar function named in a list, defined on the Growth Rates page --> Which functions are accepted is a convention, and a source states it when the boundary matters.</p>
 </div>
 </section><section class="slide level2"><div id="exm-closed-form-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The quadratic formula)</strong></span> For <span class="math inline">\(a \neq 0\)</span> with <span class="math inline">\(b^2 - 4 a c \ge 0\)</span>, the roots of <span class="math inline">\(a x^2 + b x + c = 0\)</span> are</p>
-<p><span id="eqn-06771b05" class="equation-anchor-auto"><span class="math display">\[
-x = \frac{-b \pm \sqrt{b^2 - 4 a c}}{2 a},
-\]</span></span></p>
-<p>where the right-hand side is a <a href="#/def-closed-form-expression">closed-form expression</a> in <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>. By contrast, no closed-form expression is known for the root of <span class="math inline">\(x - \cos x = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3 (The quadratic formula)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is about the form of an expression, not a quantity to plot -->
+<p>For <span class="math inline">\(\beta_{2} \neq 0\)</span> with <span class="math inline">\(\beta_{1}^2 - 4 \beta_{2} \beta_{0}\ge 0\)</span>, the roots of <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}= 0\)</span> are</p>
+<p><span id="eq-quadratic-formula"><span class="math display">\[
+x = \frac{-\beta_{1} \pm \sqrt{\beta_{1}^2 - 4 \beta_{2} \beta_{0}}}{2 \beta_{2}},
+\tag{1}\]</span></span></p>
+<p>where the right-hand side is a <a href="#/def-closed-form-expression">closed-form expression</a> in <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span>. By contrast, no closed-form expression is known for the root of <span class="math inline">\(x - \cos x = 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-closed-form-solution" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Closed-form solution)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Closed-form_solution">closed-form solution</a></strong> of a problem, such as solving an equation or minimizing a <a href="../chapters/functions.html#def-function">function</a>, is a <a href="#/def-closed-form-expression">closed-form expression</a> for the answer.</p>
@@ -591,7 +590,7 @@ e_{k + 1}
 </ul>
 </div>
 </section><section class="slide level2"><div id="def-running-time" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Running time)</strong></span> Fix, for an algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>), the size of an input and what one step is (<a href="#/rem-size-step" class="quarto-xref">Remark&nbsp;3</a>). The <strong><a href="https://en.wiktionary.org/wiki/running_time">running time</a></strong> <span class="citation" data-cites="wikipedia_time_complexity">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span> of the algorithm is the function <span class="math inline">\(T\)</span> (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) whose value <span class="math inline">\(T(n)\)</span> is the largest number of steps that the algorithm takes on any input of size <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 6 (Running time)</strong></span> Fix, for an algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>), the size of an input and what one step is (<a href="#/rem-size-step" class="quarto-xref">Remark&nbsp;3</a>). The <strong><a href="https://en.wiktionary.org/wiki/running_time">running time</a></strong> <span class="citation" data-cites="wikipedia_time_complexity">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> of the algorithm is the function <span class="math inline">\(T\)</span> (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) whose value <span class="math inline">\(T(n)\)</span> is the largest number of steps that the algorithm takes on any input of size <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pal-running-time" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The running time of <code>pal</code>)</strong></span> Take the size (<a href="#/rem-size-step" class="quarto-xref">Remark&nbsp;3</a>) of the input of <code>pal</code> (<a href="../chapters/recursion.html#exr-palindrome-trace">Exercise: Is it a palindrome?</a>) to be the number <span class="math inline">\(n\)</span> of symbols in the string, and count each call of <code>pal</code> as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on <code>s[2..n-1]</code> passes the shorter string as a pair of positions in <code>s</code>, which takes a fixed number of operations; copying its <span class="math inline">\(n - 2\)</span> symbols into a new string would add about <span class="math inline">\(n\)</span> steps to every call. Let <span class="math inline">\(T(n)\)</span> be the running time (<a href="#/def-running-time" class="quarto-xref">Definition&nbsp;6</a>). The running time of a call is the running time of its recursive call plus the work outside it.</p>
@@ -669,501 +668,29 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 </div>
 <p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._range%29%29" class="racket-doc-link" title="range in the Racket documentation"><code>(range 6)</code></a> is the list <code>'(0 1 2 3 4 5)</code>. Each call of <code>dm1</code> makes only one recursive call, so its calls form a single chain instead of a tree that doubles at every level. By <a href="#/thm-twice-base-calls" class="quarto-xref">Theorem&nbsp;4</a>, <code>(dm 30)</code> makes more than a billion calls, since <span class="math inline">\(2^{30} = 1073741824\)</span>.</p>
 </div>
-</section></section><section><section id="sec-asymptotic-notation" class="title-slide slide level1 center" data-number="6"><h1>
-<span class="header-section-number">6</span> Asymptotic notation</h1>
-
-</section><section class="slide level2"><div id="exr-linear-quadratic" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Which running time is better?)</strong></span> One algorithm takes <span class="math inline">\(100 n\)</span> steps on an input of size <span class="math inline">\(n\)</span>, and another takes <span class="math inline">\(n^2\)</span> steps. Compare <span class="math inline">\(100 n\)</span> with <span class="math inline">\(n^2\)</span> for <span class="math inline">\(n = 10, 50, 100, 200, 1000\)</span>. Which algorithm takes fewer steps on small inputs, and which on large ones?</p>
-</div>
-</section><section class="slide level2"><div id="sol-linear-quadratic" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span></p>
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
-<th style="text-align: center;">10</th>
-<th style="text-align: center;">50</th>
-<th style="text-align: center;">100</th>
-<th style="text-align: center;">200</th>
-<th style="text-align: center;">1000</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(100 n\)</span></td>
-<td style="text-align: center;">1000</td>
-<td style="text-align: center;">5000</td>
-<td style="text-align: center;">10000</td>
-<td style="text-align: center;">20000</td>
-<td style="text-align: center;">100000</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(n^2\)</span></td>
-<td style="text-align: center;">100</td>
-<td style="text-align: center;">2500</td>
-<td style="text-align: center;">10000</td>
-<td style="text-align: center;">40000</td>
-<td style="text-align: center;">1000000</td>
-</tr>
-</tbody>
-</table>
-<p>The second algorithm takes fewer steps when <span class="math inline">\(n &lt; 100\)</span>, and the two take the same number at <span class="math inline">\(n = 100\)</span>. For every <span class="math inline">\(n &gt; 100\)</span>, <span class="math inline">\(n^2 = n \cdot n &gt; 100 n\)</span>, so the first algorithm takes fewer steps, and the ratio <span class="math inline">\(n^2 / (100 n) = n / 100\)</span> grows without bound. The factor 100 decides which is better on small inputs; the powers <span class="math inline">\(n\)</span> and <span class="math inline">\(n^2\)</span> decide which is better on large ones.</p>
-</div>
-</section><section class="slide level2"><div id="def-big-o" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big-O">big-O</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>; <a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 0.3</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eqn-809841c0" class="equation-anchor-auto"><span class="math display">\[
-|f(n)| \le c \, |g(n)|.
-\]</span></span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most a fixed multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. The “there exist” is an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, and the “for every” is a <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>.</p>
-</div>
-</section><section class="slide level2"><div class="videos">
-<p>MIT’s 6.042J bounds sums and introduces asymptotic notation in <a href="https://www.youtube.com/watch?v=X9eErxRjQEI">Lecture 13: Sums and Asymptotics</a> (84 min) <span class="citation" data-cites="leighton2010mcs">(<a href="#/references" role="doc-biblioref" onclick=""><span class="nocase">Leighton and van Dijk</span> 2010</a>)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="def-witness" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Witnesses)</strong></span> A <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong><a href="https://en.wiktionary.org/wiki/witnesses">witnesses</a></strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-pal-big-o" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (The running time of <code>pal</code> is <span class="math inline">\(O(n)\)</span>)</strong></span> By <a href="#/exm-pal-running-time" class="quarto-xref">Example&nbsp;7</a>, <code>pal</code> takes <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> steps on a string of <span class="math inline">\(n\)</span> symbols. For every natural number <span class="math inline">\(n \ge 2\)</span>,</p>
-<p><span id="eqn-58e0d660" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left|T(n)\right|\mathclose{}
-&amp;= \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1
-&amp;&amp; \text{(} T(n) &gt; 0 \text{)}
-\\&amp;\le n / 2 + 1
-&amp;&amp; \text{(definition of the floor)}
-\\&amp;\le n / 2 + n / 2
-&amp;&amp; \text{(} 1 \le n / 2 \text{, since } n \ge 2 \text{)}
-\\&amp;= n,
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(c = 1\)</span> and <span class="math inline">\(N = 2\)</span> are witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) for <span class="math inline">\(T(n) = O(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>). At <span class="math inline">\(n = 1\)</span>, also <span class="math inline">\(T(1) = 1 \le 1\)</span>, so <span class="math inline">\(c = 1\)</span> and <span class="math inline">\(N = 1\)</span> are witnesses too. Witnesses are not unique: any larger <span class="math inline">\(c\)</span> or <span class="math inline">\(N\)</span> works as well.</p>
-</div>
-</section><section class="slide level2"><div id="exm-cubic-big-o" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Finding witnesses for <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span>)</strong></span> To prove <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>), we look for witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>. Since <span class="math inline">\(2 n^3 + 40 &gt; 2 n^3\)</span>, the term <span class="math inline">\(2 n^3\)</span> needs <span class="math inline">\(c &gt; 2\)</span>. With <span class="math inline">\(c = 3\)</span>, the inequality <span class="math inline">\(2 n^3 + 40 \le 3 n^3\)</span> is the same as <span class="math inline">\(40 \le n^3\)</span>, which holds when <span class="math inline">\(n \ge 4\)</span>, since <span class="math inline">\(4^3 = 64\)</span>, but not when <span class="math inline">\(n = 3\)</span>, since <span class="math inline">\(3^3 = 27\)</span>. So for every natural number <span class="math inline">\(n \ge 4\)</span>,</p>
-<p><span id="eqn-3d39e9b6" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left|2 n^3 + 40\right|\mathclose{}
-&amp;= 2 n^3 + 40
-&amp;&amp; \text{(} 2 n^3 + 40 &gt; 0 \text{)}
-\\&amp;\le 2 n^3 + n^3
-&amp;&amp; \text{(} 40 \le 64 \le n^3 \text{, since } n \ge 4 \text{)}
-\\&amp;= 3 \mathopen{}\left|n^3\right|\mathclose{},
-\end{aligned}
-\]</span></span></p>
-<p>and <span class="math inline">\(c = 3\)</span>, <span class="math inline">\(N = 4\)</span> are witnesses. A larger <span class="math inline">\(c\)</span> allows a smaller <span class="math inline">\(N\)</span>: since <span class="math inline">\(40 \le 40 n^3\)</span> for every <span class="math inline">\(n \ge 1\)</span>, the pair <span class="math inline">\(c = 42\)</span>, <span class="math inline">\(N = 1\)</span> also works.</p>
-</div>
-</section><section class="slide level2"><div id="exm-big-o" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The function <span class="math inline">\(3n + 5\)</span> is big-O of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
-<!-- no-figure: a chain of inequalities checks the witnesses; the display is the content -->
-<p>Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = O(g(n))\)</span> by <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>, choose the witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c = 4\)</span> and <span class="math inline">\(N = 5\)</span>. For every <a href="../chapters/sets.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 5\)</span>,</p>
-<p><span id="eqn-c9cd1351" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-|f(n)|
-&amp;= 3n + 5
-&amp;&amp; \text{(} 3n + 5 &gt; 0 \text{)}
-\\
-&amp;\le 3n + n
-&amp;&amp; \text{(} 5 \le n \text{, since } n \ge 5 \text{)}
-\\
-&amp;= 4n
-&amp;&amp; \text{(} 3n + n = 4n \text{)}
-\\
-&amp;= 4 \, |g(n)|,
-&amp;&amp; \text{(} n = |n| \text{, since } n \ge 0 \text{)}
-\end{aligned}
-\]</span></span></p>
-<p>which is the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a> with <span class="math inline">\(c = 4\)</span>. Hence <span class="math inline">\(3n + 5 = O(n)\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="rem-big-o-equals-sign" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (The equals sign in big-O notation is one-way). </span><span class="math inline">\(O(g(n))\)</span> stands for the set of functions that are big-O of <span class="math inline">\(g(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>), and <span class="math inline">\(f(n) = O(g(n))\)</span> says that <span class="math inline">\(f\)</span> belongs to that set. <span class="citation" data-cites="cormen2009introduction">Cormen et al. (<a href="#/references" role="doc-biblioref" onclick="">2009, sec. 3.1</a>)</span> write <span class="math inline">\(f(n) = O(g(n))\)</span> to mean that <span class="math inline">\(f(n)\)</span> is a member of the set <span class="math inline">\(O(g(n))\)</span>. So <span class="math inline">\(n = O(n^2)\)</span> is true. But <span class="math inline">\(n^2 = O(n)\)</span> is false, and the statement cannot be read from right to left.</p>
-</div>
-</section><section class="slide level2"><div id="def-big-omega" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big_O_notation#Family_of_Bachmann%E2%80%93Landau_notations">big-Omega</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eqn-cbeda397" class="equation-anchor-auto"><span class="math display">\[
-|f(n)| \ge c \, |g(n)|.
-\]</span></span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. As for big-O, such <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> are a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) for <span class="math inline">\(f(n) = \Omega(g(n))\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-cubic-big-omega" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (<span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span>)</strong></span> For every natural number <span class="math inline">\(n \ge 1\)</span>,</p>
-<p><span id="eqn-a496d720" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left|2 n^3 + 40\right|\mathclose{}
-&amp;= 2 n^3 + 40
-&amp;&amp; \text{(} 2 n^3 + 40 &gt; 0 \text{)}
-\\&amp;\ge 2 n^3
-&amp;&amp; \text{(} 40 \ge 0 \text{)}
-\\&amp;= 2 \mathopen{}\left|n^3\right|\mathclose{},
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(c = 2\)</span> and <span class="math inline">\(N = 1\)</span> are witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) for <span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a>).</p>
-</div>
-</section><section class="slide level2"><div id="exm-big-omega" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (The function <span class="math inline">\(3n + 5\)</span> is big-Omega of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
-<!-- no-figure: a chain of inequalities checks the witnesses; the display is the content -->
-<p>Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = \Omega(g(n))\)</span> by <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a>, choose the witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c = 3\)</span> and <span class="math inline">\(N = 1\)</span>. For every <a href="../chapters/sets.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 1\)</span>,</p>
-<p><span id="eqn-17aadbbb" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-|f(n)|
-&amp;= 3n + 5
-&amp;&amp; \text{(} 3n + 5 &gt; 0 \text{)}
-\\
-&amp;\ge 3n
-&amp;&amp; \text{(} 5 \ge 0 \text{)}
-\\
-&amp;= 3 \, |g(n)|,
-&amp;&amp; \text{(} n = |n| \text{, since } n \ge 0 \text{)}
-\end{aligned}
-\]</span></span></p>
-<p>which is the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> in <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a> with <span class="math inline">\(c = 3\)</span>. Hence <span class="math inline">\(3n + 5 = \Omega(n)\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="def-big-theta" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Big-Theta)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big-Theta">big-Theta</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>, when both <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o">big-O</a>) and <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega">big-Omega</a>). In words, <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are within fixed multiples of each other, from some point on.</p>
-</div>
-</section><section class="slide level2"><div id="exm-cubic-big-theta" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (<span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span>)</strong></span> By <a href="#/exm-cubic-big-o" class="quarto-xref">Example&nbsp;9</a>, <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span>, and by <a href="#/exm-cubic-big-omega" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span>. So <span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>. The constant 40 and the factor 2 do not change how fast <span class="math inline">\(2 n^3 + 40\)</span> grows.</p>
-</div>
-</section><section class="slide level2"><div id="exm-big-theta" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (The function <span class="math inline">\(3n + 5\)</span> is big-Theta of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. By <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;10</a>, <span class="math inline">\(f(n) = O(n)\)</span>, and by <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\(f(n) = \Omega(n)\)</span>. Therefore <span class="math inline">\(f(n) = \Theta(n)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>.</p>
-</div>
-</section><section class="slide level2"><div id="def-little-o" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Little-o (dominates))</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>little-o</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 0.3</a>)</span>, written <span class="math inline">\(f(n) = o(g(n))\)</span>, when, for every <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(\varepsilon&gt; 0\)</span>, there exists a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eq-little-o"><span class="math display">\[
-|f(n)| \le \varepsilon\, |g(n)|.
-\tag{1}\]</span></span> In words, from some point on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most any fixed fraction <span class="math inline">\(\varepsilon\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>, however small. When <span class="math inline">\(f(n) = o(g(n))\)</span>, we also say that <span class="math inline">\(g(n)\)</span> <strong>dominates</strong> <span class="math inline">\(f(n)\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-cubic-dominates-quadratic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (A cubic dominates a quadratic)</strong></span> &nbsp;</p>
-<!-- no-figure: a one-line inequality chain checks the witness; the display is the content -->
-<p>Let <span class="math inline">\(f(n) = n^2\)</span> and <span class="math inline">\(g(n) = n^3\)</span>, and let <span class="math inline">\(\varepsilon&gt; 0\)</span>. Choose a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N \ge 1 / \varepsilon\)</span>. For every integer <span class="math inline">\(n \ge N\)</span>,</p>
-<p><span id="eq-cubic-dominates-quadratic"><span class="math display">\[
-\begin{aligned}
-|f(n)|
-&amp;= n^2
-&amp;&amp; \text{(} n^2 \ge 0 \text{)}
-\\
-&amp;= \frac{1}{n} \, n^3
-&amp;&amp; \text{(} n \ne 0 \text{)}
-\\
-&amp;\le \frac{1}{N} \, n^3
-&amp;&amp; \text{(} n \ge N \text{)}
-\\
-&amp;\le \varepsilon\, n^3
-&amp;&amp; \text{(} N \ge 1 / \varepsilon\text{)}
-\\
-&amp;= \varepsilon\, |g(n)|.
-&amp;&amp; \text{(} n^3 \ge 0 \text{)}
-\end{aligned}
-\tag{2}\]</span></span></p>
-<p>So for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is such an <span class="math inline">\(N\)</span>, and <span class="math inline">\(n^2 = o(n^3)\)</span> by <a href="#/def-little-o" class="quarto-xref">Definition&nbsp;11</a>: <span class="math inline">\(n^3\)</span> dominates <span class="math inline">\(n^2\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="thm-sum-rule" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Sums of big-O functions)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. If <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are both <a href="#/def-big-o">big-O</a> of <span class="math inline">\(h(n)\)</span>, then so is their sum:</p>
-<p><span id="eq-sum-rule"><span class="math display">\[
-f(n) + g(n) = O(h(n)).
-\tag{3}\]</span></span></p>
-</div>
-</section></section><section><section id="sec-disproving-bounds" class="title-slide slide level1 center" data-number="7"><h1>
-<span class="header-section-number">7</span> Disproving a bound</h1>
-
-</section><section class="slide level2"><div id="exr-not-big-o" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Is <span class="math inline">\(n \cdot 2^n\)</span> big-O of <span class="math inline">\(2^n\)</span>?)</strong></span> By <a href="#/thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a>, the sequence of <a href="#/exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a> has <span class="math inline">\(b_n = n \cdot 2^n\)</span>. Show that <span class="math inline">\(n \cdot 2^n = O(2^n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>) is false.</p>
-</div>
-</section><section class="slide level2"><div id="sol-not-big-o" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>We use proof by contradiction (<a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">Definition: Proof by contradiction</a>). Suppose <span class="math inline">\(n \cdot 2^n = O(2^n)\)</span>, with witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(N\)</span>. Then <span class="math inline">\(n \cdot 2^n \le c \cdot 2^n\)</span> for every natural number <span class="math inline">\(n \ge N\)</span>, and dividing by <span class="math inline">\(2^n &gt; 0\)</span> gives <span class="math inline">\(n \le c\)</span> for every natural number <span class="math inline">\(n \ge N\)</span>.</p>
-<p>Let <span class="math inline">\(n = N + \mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1\)</span>, where <span class="math inline">\(\mathopen{}\left\lfloor c\right\rfloor\mathclose{}\)</span> is the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(c\)</span>. Then <span class="math inline">\(n\)</span> is a natural number with <span class="math inline">\(n \ge N\)</span>, so <span class="math inline">\(n \le c\)</span>. But <span class="math inline">\(\mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1 &gt; c\)</span> by the definition of the floor, and <span class="math inline">\(N \ge 1\)</span>, so <span class="math inline">\(n &gt; c\)</span>. This is a contradiction, so <span class="math inline">\(n \cdot 2^n = O(2^n)\)</span> is false.</p>
-</div>
-</section><section class="slide level2"><div id="rem-disprove-big-o" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (How to disprove a big-O bound). </span>The statement <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>) says that there exist <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(N\)</span> such that every <span class="math inline">\(n \ge N\)</span> has <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>. Its negation says that for every <span class="math inline">\(c &gt; 0\)</span> and every <span class="math inline">\(N\)</span>, some natural number <span class="math inline">\(n \ge N\)</span> has <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} &gt; c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>, by the rules for negating the existential (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>) and universal (<a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">Definition: Universal quantifier</a>) quantifiers. So a disproof cannot pick <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>: like <a href="#/sol-not-big-o" class="quarto-xref">Solution&nbsp;8</a>, it takes any <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> and finds such an <span class="math inline">\(n\)</span>, which depends on <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>. Checking that the inequality fails for a few chosen <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> is not a disproof.</p>
-</div>
-</section><section class="slide level2"><div id="rem-witness-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Proving a bound with witnesses). </span>To prove <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>), name a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>, then verify that <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for every integer <span class="math inline">\(n \ge N\)</span>. <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;10</a> does this. A proof of <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a>) works the same way, with the inequality reversed. <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;12</a> does this. To disprove <span class="math inline">\(f(n) = O(g(n))\)</span>, show that no pair of witnesses works: for every <span class="math inline">\(c &gt; 0\)</span> and every <span class="math inline">\(N\)</span>, find an integer <span class="math inline">\(n \ge N\)</span> with <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} &gt; c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>. The solution to <a href="#/exr-not-big-o" class="quarto-xref">Exercise&nbsp;8</a> works one such disproof, and <a href="#/rem-disprove-big-o" class="quarto-xref">Remark&nbsp;6</a> explains why it cannot fix <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> in advance.</p>
-</div>
-</section><section class="slide level2 scrollable"><div id="thm-limit-test" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Limit test: a finite limit of <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> makes <span class="math inline">\(f(n) = O(g(n))\)</span>)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, with <span class="math inline">\(g(n)\)</span> nonzero (<span class="math inline">\(g(n) \ne 0\)</span>) for every <span class="math inline">\(n\)</span> from some point on, and let <span class="math inline">\(r(n) = \mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for those <span class="math inline">\(n\)</span>. Write <span class="math inline">\(r(n) \to L\)</span> when <span class="math inline">\(L\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">limit</a> of <span class="math inline">\(r(n)\)</span> as <span class="math inline">\(n \to \infty\)</span>. If the ratio <span class="math inline">\(r(n)\)</span> has a finite limit, then <span class="math inline">\(f(n)\)</span> is big-O of <span class="math inline">\(g(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>):</p>
-<p><span id="eq-limit-test"><span class="math display">\[
-\mathopen{}\left(r(n) \to L \text{ for a real number } L\right)\mathclose{}
-\implies
-f(n) = O(g(n)).
-\tag{4}\]</span></span></p>
-<p>More precisely:</p>
-<ol type="1">
-<li>If <span class="math inline">\(r(n) \to L\)</span> for a real number <span class="math inline">\(L\)</span>, then <span class="math inline">\(f(n) = O(g(n))\)</span>, as in <a href="#/eq-limit-test" class="quarto-xref">Equation&nbsp;4</a>.</li>
-<li>If <span class="math inline">\(r(n) \to L\)</span> for a real number <span class="math inline">\(L &gt; 0\)</span>, then <span class="math inline">\(f(n) = \Theta(g(n))\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>).</li>
-<li>If <span class="math inline">\(r(n) \to 0\)</span>, then <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a>) is false.</li>
-<li>If <span class="math inline">\(r(n) \to \infty\)</span>, meaning that for every real number <span class="math inline">\(M\)</span> there is an <span class="math inline">\(N\)</span> with <span class="math inline">\(r(n) &gt; M\)</span> for every <span class="math inline">\(n \ge N\)</span>, then <span class="math inline">\(f(n) = O(g(n))\)</span> is false.</li>
-</ol>
-</div>
-</section><section class="slide level2"><div id="rem-limit-test" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Limits are a shortcut, not a replacement). </span><a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;6</a> turns a limit into witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>). When the limit is easy to find, it saves choosing <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> by hand. It says nothing when the limit does not exist, and a bound can still hold then. For <span class="math inline">\(f(n) = \mathopen{}\left(2 + (-1)^n\right)\mathclose{} n\)</span> and <span class="math inline">\(g(n) = n\)</span>, the ratio <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> alternates between <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>, so it has no limit. Yet <span class="math inline">\(c = 3\)</span>, <span class="math inline">\(N = 1\)</span> are witnesses for <span class="math inline">\(f(n) = O(n)\)</span>, and <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span> are witnesses for <span class="math inline">\(f(n) = \Omega(n)\)</span>, so <span class="math inline">\(f(n) = \Theta(n)\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>). In such cases, the witness method (<a href="#/rem-witness-method" class="quarto-xref">Remark&nbsp;7</a>) settles the bound.</p>
-</div>
-</section><section class="slide level2"><div id="thm-lhopital" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (L’Hôpital’s rule: if <span class="math inline">\(F'(x) / G'(x) \to L\)</span>, then <span class="math inline">\(F(x) / G(x) \to L\)</span>)</strong></span> Let <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> be <a href="../chapters/functions.html#def-function">functions</a> of a real variable <span class="math inline">\(x\)</span> that tend to infinity (<span class="math inline">\(F(x) \to \infty\)</span> and <span class="math inline">\(G(x) \to \infty\)</span>) as <span class="math inline">\(x \to \infty\)</span>. Suppose both are <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable</a> from some point on, with <span class="math inline">\(G'(x)\)</span> nonzero (<span class="math inline">\(G'(x) \ne 0\)</span>) there, and suppose <span class="math inline">\(F'(x) / G'(x) \to L\)</span> as <span class="math inline">\(x \to \infty\)</span> for a real number <span class="math inline">\(L\)</span>. Then the ratio <span class="math inline">\(F(x) / G(x)\)</span> has the same limit <span class="citation" data-cites="wikipedia_lhopitals_rule">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span>:</p>
-<p><span id="eq-lhopital"><span class="math display">\[
-\frac{F'(x)}{G'(x)} \to L
-\implies
-\frac{F(x)}{G(x)} \to L.
-\tag{5}\]</span></span></p>
-<p>In particular, the values at the positive integers have that limit too: <span class="math inline">\(F(n) / G(n) \to L\)</span> as <span class="math inline">\(n \to \infty\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-log-linear-limit" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Comparing <span class="math inline">\(\ln n\)</span> with <span class="math inline">\(n\)</span> by a limit)</strong></span> &nbsp;</p>
-<!-- no-figure: a symbolic limit; the derivatives are the display -->
-<p>To find the limit in <a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;6</a>, we can replace <span class="math inline">\(n\)</span> with a real variable <span class="math inline">\(x\)</span> and use <a href="#/thm-lhopital" class="quarto-xref">Theorem&nbsp;7</a>. Let <span class="math inline">\(f(n) = \ln n\)</span> and <span class="math inline">\(g(n) = n\)</span>, with <span class="math inline">\(F(x) = \ln x\)</span> and <span class="math inline">\(G(x) = x\)</span> for <span class="math inline">\(x \ge 1\)</span>. Both <span class="math inline">\(F(x)\)</span> and <span class="math inline">\(G(x)\)</span> tend to <span class="math inline">\(\infty\)</span> as <span class="math inline">\(x \to \infty\)</span>. Their derivatives give</p>
-<p><span id="eq-log-linear-derivatives"><span class="math display">\[
-\begin{aligned}
-\frac{F'(x)}{G'(x)}
-&amp;= \frac{1 / x}{1}
-&amp;&amp; \text{(the derivatives of } \ln x \text{ and } x \text{)}
-\\
-&amp;= \frac{1}{x},
-&amp;&amp; \text{(dividing by } 1 \text{)}
-\end{aligned}
-\tag{6}\]</span></span></p>
-<p>which tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(x \to \infty\)</span>. By <a href="#/thm-lhopital" class="quarto-xref">Theorem&nbsp;7</a>, <span class="math inline">\(\ln n / n \to 0\)</span>. Then part 1 of <a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;6</a> gives <span class="math inline">\(\ln n = O(n)\)</span>, and part 3 shows that <span class="math inline">\(\ln n = \Omega(n)\)</span> is false.</p>
-</div>
-</section></section><section><section id="sec-growth-rates" class="title-slide slide level1 center" data-number="8"><h1>
-<span class="header-section-number">8</span> Common growth rates</h1>
-
-</section><section class="slide level2"><div id="exr-sixteen" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Seven functions at <span class="math inline">\(n = 16\)</span>)</strong></span> Here <span class="math inline">\(\log_2 n\)</span> is the power to which 2 must be raised to give <span class="math inline">\(n\)</span>, so <span class="math inline">\(\log_2 16 = 4\)</span> since <span class="math inline">\(2^4 = 16\)</span>, and <span class="math inline">\(n!\)</span> is the product <span class="math inline">\(1 \cdot 2 \cdots n\)</span>. Find the values at <span class="math inline">\(n = 16\)</span> of</p>
-<ul>
-<li>
-<span class="math inline">\(1\)</span>,</li>
-<li>
-<span class="math inline">\(\log_2 n\)</span>,</li>
-<li>
-<span class="math inline">\(n\)</span>,</li>
-<li>
-<span class="math inline">\(n \log_2 n\)</span>,</li>
-<li>
-<span class="math inline">\(n^2\)</span>,</li>
-<li>
-<span class="math inline">\(2^n\)</span>,</li>
-<li>
-<span class="math inline">\(n!\)</span>,</li>
-</ul>
-<p>and put the values in increasing order.</p>
-</div>
-</section><section class="slide level2"><div id="sol-sixteen" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span></p>
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(\log_2 n\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(n \log_2 n\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(n^2\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(2^n\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(n!\)</span></th>
-</tr></thead>
-<tbody><tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">16</td>
-<td style="text-align: center;">64</td>
-<td style="text-align: center;">256</td>
-<td style="text-align: center;">65536</td>
-<td style="text-align: center;">20922789888000</td>
-</tr></tbody>
-</table>
-<p>The values are already in increasing order. For <span class="math inline">\(n!\)</span>, <span class="math inline">\(1 \cdot 2 \cdots 16 = 20922789888000\)</span>, about <span class="math inline">\(2 \times 10^{13}\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="def-logarithm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Logarithm)</strong></span> Let <span class="math inline">\(b &gt; 1\)</span> be a real number (<a href="../chapters/sets.html#def-real-numbers">Definition: Real numbers</a>). For every real number <span class="math inline">\(x &gt; 0\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/logarithm">logarithm</a></strong> of <span class="math inline">\(x\)</span> to the base <span class="math inline">\(b\)</span> <span class="citation" data-cites="wikipedia_logarithm">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span>, written <span class="math inline">\(\log_b x\)</span>, is the real number <span class="math inline">\(y\)</span> with <span class="math inline">\(b^y = x\)</span> (<a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-real-power" class="cross-site-xref">Definition&nbsp;4 in Exponentials and Logarithms (Math for Data Science)</a>).</p>
-</div>
-</section><section class="slide level2"><div id="exm-logarithm" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Some logarithms)</strong></span> By <a href="#/def-logarithm" class="quarto-xref">Definition&nbsp;12</a>,</p>
-<ul>
-<li>
-<span class="math inline">\(\log_2 16 = 4\)</span>, since <span class="math inline">\(2^4 = 16\)</span>;</li>
-<li>
-<span class="math inline">\(\log_2 1 = 0\)</span>, since <span class="math inline">\(2^0 = 1\)</span>;</li>
-<li>
-<span class="math inline">\(\log_{10} 1000 = 3\)</span>, since <span class="math inline">\(10^3 = 1000\)</span>;</li>
-<li>
-<span class="math inline">\(\log_2 2^n = n\)</span> for every integer <span class="math inline">\(n\)</span>.</li>
-</ul>
-<p>The logarithm <span class="math inline">\(\log_2 n\)</span> grows by 1 each time <span class="math inline">\(n\)</span> doubles: <span class="math inline">\(\log_2 (2 n) = \log_2 n + 1\)</span>, since <span class="math inline">\(2^{\log_2 n + 1} = 2 \cdot 2^{\log_2 n} = 2 n\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="rem-log-base" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (The base of a logarithm is a constant factor). </span>For every real number <span class="math inline">\(x &gt; 0\)</span>, let <span class="math inline">\(y = \log_{10} x\)</span> (<a href="#/def-logarithm" class="quarto-xref">Definition&nbsp;12</a>). Then <span class="math inline">\(x = 10^y = \mathopen{}\left(2^{\log_2 10}\right)\mathclose{}^y = 2^{y \log_2 10}\)</span>, so <span class="math inline">\(\log_2 x = \log_2 10 \cdot \log_{10} x\)</span>. The factor <span class="math inline">\(\log_2 10\)</span>, about 3.32, does not depend on <span class="math inline">\(x\)</span>, so <span class="math inline">\(\log_2 n = \Theta(\log_{10} n)\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>), with <span class="math inline">\(c = \log_2 10\)</span> and <span class="math inline">\(N = 1\)</span> as witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) for both the big-O and the big-Omega bound. For this reason big-O bounds often write <span class="math inline">\(\log n\)</span> without a base.</p>
-</div>
-</section><section class="slide level2"><div id="def-factorial" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Factorial)</strong></span> For a <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(n\)</span>, the <strong><a href="https://en.wiktionary.org/wiki/factorial">factorial</a></strong> of <span class="math inline">\(n\)</span> <span class="citation" data-cites="wikipedia_factorial">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span>, written <span class="math inline">\({{n}!}\)</span>, is <span class="math inline">\(1 \cdot 2 \cdots n\)</span>, the <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> from 1 to <span class="math inline">\(n\)</span> multiplied together. For <span class="math inline">\(n = 0\)</span> there is nothing to multiply, and <span class="math inline">\({{0}!} = 1\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-factorial" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Factorials)</strong></span> &nbsp;</p>
-<ul>
-<li>
-<span class="math inline">\({{3}!} = 1 \cdot 2 \cdot 3 = 6\)</span>.</li>
-<li>
-<span class="math inline">\({{4}!} = 1 \cdot 2 \cdot 3 \cdot 4 = 24\)</span>.</li>
-<li>
-<span class="math inline">\({{5}!} = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120\)</span>, which is the number of orders in which <span class="math inline">\(5\)</span> different books can stand on a shelf: <span class="math inline">\(5\)</span> choices for the first, then <span class="math inline">\(4\)</span> for the second, and so on.</li>
-<li>
-<span class="math inline">\({{0}!} = 1\)</span>, by the <a href="#/def-factorial">definition of the factorial</a>.</li>
-</ul>
-<!-- no-figure: four single values -->
-</div>
-</section><section class="slide level2"><div id="thm-growth-chain" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (A chain of growth rates)</strong></span> For every natural number (<a href="../chapters/sets.html#def-natural-numbers">Definition: Natural numbers</a>) <span class="math inline">\(n \ge 4\)</span>,</p>
-<p><span id="eqn-c723786d" class="equation-anchor-auto"><span class="math display">\[
-1 \le \log_2 n &lt; n \le n \log_2 n &lt; n^2 \le 2^n \le n!,
-\]</span></span></p>
-<p>where <span class="math inline">\(\log_2\)</span> is the logarithm to the base 2 (<a href="#/def-logarithm" class="quarto-xref">Definition&nbsp;12</a>) and <span class="math inline">\(n!\)</span> is the factorial (<a href="#/def-factorial" class="quarto-xref">Definition&nbsp;13</a>).</p>
-</div>
-</section><section class="slide level2"><div id="rem-growth-chain" class="proof remark">
-<p><span class="proof-title"><em>Remark 10</em> (The common growth rates). </span></p>
-<!-- check-results-in-remarks: allow -->
-<p>By <a href="#/thm-growth-chain" class="quarto-xref">Theorem&nbsp;8</a>, each function in the chain</p>
-<p><span id="eqn-1d622f55" class="equation-anchor-auto"><span class="math display">\[
-1, \quad \log_2 n, \quad n, \quad n \log_2 n, \quad n^2, \quad 2^n, \quad n!
-\]</span></span></p>
-<p>is big-O (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>) of the next, with witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c = 1\)</span> and <span class="math inline">\(N = 4\)</span>. In the other direction, none is big-O of the one before it. <a href="#/sol-not-big-o" class="quarto-xref">Solution&nbsp;8</a> shows how to prove such a statement for <span class="math inline">\(n \cdot 2^n\)</span> and <span class="math inline">\(2^n\)</span>, and the same argument, dividing by <span class="math inline">\(n\)</span> instead of <span class="math inline">\(2^n\)</span>, shows that <span class="math inline">\(n^2 = O(n)\)</span> is false. A running time that is <span class="math inline">\(\Theta\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>) of one of these functions is called, in order,</p>
-<ul>
-<li>
-<em>constant</em>, for <span class="math inline">\(1\)</span>;</li>
-<li>
-<em>logarithmic</em>, for <span class="math inline">\(\log_2 n\)</span>;</li>
-<li>
-<em>linear</em>, for <span class="math inline">\(n\)</span>;</li>
-<li>
-<em><span class="math inline">\(n \log n\)</span></em>, for <span class="math inline">\(n \log_2 n\)</span>;</li>
-<li>
-<em>quadratic</em>, for <span class="math inline">\(n^2\)</span>;</li>
-<li>
-<em>exponential</em>, for <span class="math inline">\(2^n\)</span>;</li>
-<li>
-<em>factorial</em>, for <span class="math inline">\(n!\)</span>.</li>
-</ul>
-<p>Other powers of <span class="math inline">\(n\)</span> fit between <span class="math inline">\(n\)</span> and <span class="math inline">\(2^n\)</span>. For <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> <span class="math inline">\(a \le b\)</span>, <span class="math inline">\(n^a \le n^b\)</span> for every <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, so <span class="math inline">\(n^a = O(n^b)\)</span>. Every power <span class="math inline">\(n^a\)</span> is also <span class="math inline">\(O(2^n)\)</span>, though the witness <span class="math inline">\(N\)</span> grows with <span class="math inline">\(a\)</span>: for example, <span class="math inline">\(n^4 \le 2^n\)</span> holds for every <span class="math inline">\(n \ge 16\)</span>, where <span class="math inline">\(16^4 = 65536 = 2^{16}\)</span>, but not for <span class="math inline">\(n = 15\)</span>, since <span class="math inline">\(15^4 = 50625 &gt; 32768 = 2^{15}\)</span>. We do not prove the general statement here.</p>
-</div>
-</section></section><section><section id="sec-loop-steps" class="title-slide slide level1 center" data-number="9"><h1>
-<span class="header-section-number">9</span> Counting the steps of loops</h1>
-
-</section><section class="slide level2"><div id="exr-table-loops" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Printing a multiplication table)</strong></span> The algorithm <code>table</code>, in the pseudocode of <a href="../chapters/loop-invariants.html#rem-pseudocode">Remark: How to read the pseudocode in this chapter</a>, prints a multiplication table:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a aria-label="1"></a>procedure table(n)       // n is a natural number</span>
-<span id="cb8-2"><a aria-label="2"></a>    for i := 1 to n</span>
-<span id="cb8-3"><a aria-label="3"></a>        for j := 1 to n</span>
-<span id="cb8-4"><a aria-label="4"></a>            print i * j</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here <code>print x</code> writes the value of <code>x</code> as output. How many times does the line <code>print i * j</code> run, as a function of <span class="math inline">\(n\)</span>?</p>
-</div>
-</section><section class="slide level2"><div id="sol-table-loops" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>For each value of <span class="math inline">\(i\)</span>, the inner loop runs <code>print i * j</code> once for each of <span class="math inline">\(j = 1, 2, \ldots, n\)</span>, that is, <span class="math inline">\(n\)</span> times. The outer loop makes <span class="math inline">\(n\)</span> passes, one for each of <span class="math inline">\(i = 1, 2, \ldots, n\)</span>, so the line runs <span class="math inline">\(n + n + \cdots + n = n \cdot n = n^2\)</span> times, once for each entry of an <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> table. For example, when <span class="math inline">\(n = 4\)</span> it runs <span class="math inline">\(4 \cdot 4 = 16\)</span> times.</p>
-</div>
-</section><section class="slide level2"><div id="rem-count-loops" class="proof remark">
-<p><span class="proof-title"><em>Remark 11</em> (Counting the steps of loops). </span>To find the running time (<a href="#/def-running-time" class="quarto-xref">Definition&nbsp;6</a>) of an algorithm with loops:</p>
-<ul>
-<li>a loop whose body takes the same number <span class="math inline">\(s\)</span> of steps on each of <span class="math inline">\(p\)</span> passes takes <span class="math inline">\(p \cdot s\)</span> steps, so the steps of nested loops multiply, as in <a href="#/sol-table-loops" class="quarto-xref">Solution&nbsp;10</a>;</li>
-<li>parts of an algorithm that run one after the other take the sum of their steps, and <a href="#/thm-sum-rule" class="quarto-xref">Theorem&nbsp;5</a> turns big-O bounds for the parts into a big-O bound for the sum.</li>
-</ul>
-<p>Each test of a loop’s guard (<a href="../chapters/loop-invariants.html#def-loop-guard">Definition: Guard of a loop</a>) and each line of setup is also a step, but counting them too changes the count by at most a fixed multiple plus a fixed number, which does not change a <span class="math inline">\(\Theta\)</span> bound (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>) on a count that is at least 1.</p>
-</div>
-</section><section class="slide level2"><div id="exm-loops-in-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (A loop, then a nested loop)</strong></span> The algorithm <code>pairs</code> takes an array <code>A[1..n]</code> of numbers, where <span class="math inline">\(n \ge 1\)</span>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a aria-label="1"></a>procedure pairs(A, n)    // A[1..n] is an array of numbers, n &gt;= 1</span>
-<span id="cb9-2"><a aria-label="2"></a>    s := 0</span>
-<span id="cb9-3"><a aria-label="3"></a>    for i := 1 to n</span>
-<span id="cb9-4"><a aria-label="4"></a>        s := s + A[i]</span>
-<span id="cb9-5"><a aria-label="5"></a>    t := 0</span>
-<span id="cb9-6"><a aria-label="6"></a>    for i := 1 to n</span>
-<span id="cb9-7"><a aria-label="7"></a>        for j := 1 to n</span>
-<span id="cb9-8"><a aria-label="8"></a>            t := t + A[i] * A[j]</span>
-<span id="cb9-9"><a aria-label="9"></a>    return s + t</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Count each run of an assignment inside a loop as one step. The first loop takes <span class="math inline">\(n\)</span> steps, and the nested loops take <span class="math inline">\(n \cdot n = n^2\)</span> steps, as in <a href="#/sol-table-loops" class="quarto-xref">Solution&nbsp;10</a>, so the algorithm takes <span class="math inline">\(f(n) = n + n^2\)</span> steps. Since <span class="math inline">\(n \le n^2\)</span> and <span class="math inline">\(n^2 \le n^2\)</span> for every natural number <span class="math inline">\(n\)</span>, both <span class="math inline">\(n = O(n^2)\)</span> and <span class="math inline">\(n^2 = O(n^2)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>) with witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span>, so <span class="math inline">\(f(n) = O(n^2)\)</span> by <a href="#/thm-sum-rule" class="quarto-xref">Theorem&nbsp;5</a>. Also <span class="math inline">\(f(n) \ge n^2\)</span>, so <span class="math inline">\(f(n) = \Omega(n^2)\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a>) with <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span>. So <span class="math inline">\(f(n) = \Theta(n^2)\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>): the nested loops decide the growth, and the first loop does not.</p>
-</div>
-</section><section class="slide level2"><div id="exm-pal-loop" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (A loop with the same recurrence as <code>pal</code>)</strong></span> The algorithm <code>pal_loop</code> tests whether a string is a palindrome (<a href="../chapters/recursion.html#def-palindrome">Definition: Palindrome</a>) with a loop instead of recursion:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a aria-label="1"></a>procedure pal_loop(s)    // s is a string s[1] s[2] ... s[n] of n symbols</span>
-<span id="cb10-2"><a aria-label="2"></a>    i := 1</span>
-<span id="cb10-3"><a aria-label="3"></a>    j := n</span>
-<span id="cb10-4"><a aria-label="4"></a>    while i &lt; j and s[i] = s[j]</span>
-<span id="cb10-5"><a aria-label="5"></a>        i := i + 1</span>
-<span id="cb10-6"><a aria-label="6"></a>        j := j - 1</span>
-<span id="cb10-7"><a aria-label="7"></a>    return i &gt;= j</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The test <code>s[i] = s[j]</code> is made only when <code>i &lt; j</code> is true. Let <span class="math inline">\(L(n)\)</span> be the largest number of passes through the body on a string of <span class="math inline">\(n\)</span> symbols. When <span class="math inline">\(n \le 1\)</span>, the guard is false at once, so <span class="math inline">\(L(0) = L(1) = 0\)</span>. When <span class="math inline">\(n \ge 2\)</span>, the most passes come when the first and last symbols match; after the first pass, the loop then runs exactly as it would on the string <span class="math inline">\(s[2..n-1]\)</span> of <span class="math inline">\(n - 2\)</span> symbols, with every index one larger. So <span class="math inline">\(L(n) = L(n - 2) + 1\)</span>, the same recurrence relation (<a href="#/def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) as for <code>pal</code> in <a href="#/exm-pal-running-time" class="quarto-xref">Example&nbsp;7</a>, with initial terms one smaller.</p>
-<p>So <span class="math inline">\(L(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), by strong induction (<a href="../chapters/induction.html#def-strong-induction">Definition: Proof by strong induction</a>) as in the proof of <a href="#/thm-pal-running-time" class="quarto-xref">Theorem&nbsp;3</a>: if <span class="math inline">\(n \le 1\)</span>, then <span class="math inline">\(L(n) = 0 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, and if <span class="math inline">\(n \ge 2\)</span> and the formula holds for <span class="math inline">\(n - 2\)</span>, then <span class="math inline">\(L(n) = \mathopen{}\left\lfloor(n - 2) / 2\right\rfloor\mathclose{} + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} - 1 + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>. The guard is tested once more than the body runs, <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> times, which is the number of calls of <code>pal</code> by <a href="#/thm-pal-running-time" class="quarto-xref">Theorem&nbsp;3</a>, and is <span class="math inline">\(O(n)\)</span> by <a href="#/exm-pal-big-o" class="quarto-xref">Example&nbsp;8</a>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-root-passes" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (<code>root</code> takes <span class="math inline">\(\Theta(\sqrt{n})\)</span> steps)</strong></span> The <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> <code>root</code> of <a href="../chapters/loop-invariants.html#exr-root-trace">Exercise: Tracing a square-root loop</a> returns <span class="math inline">\(r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span> (<a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">Definition&nbsp;9 in Equalities, Inequalities and Minimizers (Math for Data Science)</a>), the largest <a href="../chapters/direct-proof.html#def-integers">integer</a> whose square is at most <span class="math inline">\(n\)</span>, and its body adds 1 to <code>r</code> on each pass, starting from 0. So on <a href="../chapters/functions.html#def-argument">input</a> <span class="math inline">\(n\)</span> the body runs exactly <span class="math inline">\(\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span> times. Let <span class="math inline">\(f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span>, for <a href="../chapters/sets.html#def-natural-numbers">natural numbers</a> <span class="math inline">\(n\)</span>.</p>
-<ul>
-<li>
-<span class="math inline">\(f(n) \le \sqrt{n}\)</span>, so <span class="math inline">\(f(n) = O(\sqrt{n})\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;7</a>) with witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;8</a>) <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span>.</li>
-<li>
-<span class="math inline">\(f(n) \ge 1\)</span> since <span class="math inline">\(n \ge 1\)</span>, and <span class="math inline">\(\sqrt{n} &lt; f(n) + 1 \le 2 f(n)\)</span> by the definition of the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), so <span class="math inline">\(f(n) &gt; \frac{1}{2} \sqrt{n}\)</span>, and <span class="math inline">\(f(n) = \Omega(\sqrt{n})\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;9</a>) with <span class="math inline">\(c = \frac{1}{2}\)</span>, <span class="math inline">\(N = 1\)</span>.</li>
-</ul>
-<p>So <span class="math inline">\(f(n) = \Theta(\sqrt{n})\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;10</a>). The plot shows <span class="math inline">\(f(n)\)</span> between the two bounds for <span class="math inline">\(n\)</span> from 1 to 100.</p>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>inputs <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span></span>
-<span id="cb11-2"><a aria-label="2"></a>steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">n =</span> inputs, <span class="at">f =</span> <span class="fu">floor</span>(<span class="fu">sqrt</span>(inputs)))</span>
-<span id="cb11-3"><a aria-label="3"></a>bounds <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb11-4"><a aria-label="4"></a>  <span class="at">n =</span> <span class="fu">rep</span>(inputs, <span class="dv">2</span>),</span>
-<span id="cb11-5"><a aria-label="5"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">sqrt</span>(inputs), <span class="fu">sqrt</span>(inputs) <span class="sc">/</span> <span class="dv">2</span>),</span>
-<span id="cb11-6"><a aria-label="6"></a>  <span class="at">bound =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"sqrt(n)"</span>, <span class="st">"sqrt(n) / 2"</span>), <span class="at">each =</span> <span class="fu">length</span>(inputs))</span>
-<span id="cb11-7"><a aria-label="7"></a>)</span>
-<span id="cb11-8"><a aria-label="8"></a></span>
-<span id="cb11-9"><a aria-label="9"></a>root_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb11-11"><a aria-label="11"></a>    <span class="at">data =</span> bounds,</span>
-<span id="cb11-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> value, <span class="at">linetype =</span> bound)</span>
-<span id="cb11-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> steps, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> f), <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb11-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Input, n"</span>, <span class="at">y =</span> <span class="st">"Passes of the body"</span>, <span class="at">linetype =</span> <span class="st">"Bound"</span></span>
-<span id="cb11-17"><a aria-label="17"></a>  )</span>
-<span id="cb11-18"><a aria-label="18"></a></span>
-<span id="cb11-19"><a aria-label="19"></a>root_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div>
-<figure><p><a href="recurrences-growth_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="recurrences-growth_files/figure-html/unnamed-chunk-7-1.png" alt="Points for the floor of the square root of n, for n from 1 to 100, rise in steps from 1 to 10. They stay on or below the curve of the square root of n and above the curve of half the square root of n." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Since <span class="math inline">\(\sqrt{n} \le n\)</span> for <span class="math inline">\(n \ge 1\)</span>, the body of <code>root</code> runs no more times than the body of a loop with <span class="math inline">\(n\)</span> passes: on <span class="math inline">\(n = 10^6\)</span>, its body runs <span class="math inline">\(1000\)</span> times.</p>
-</div>
 </section><section class="slide level2"><div id="read-recurrences-growth" class="reading" title="Another take">
 <ul>
-<li>James Aspnes’s <a href="http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf"><em>Notes on Discrete Mathematics</em></a>, for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.</li>
-<li>Oscar Levin’s <a href="https://discrete.openmathbooks.org/dmoi4.html"><em>Discrete Mathematics: An Open Introduction</em></a> covers rates of growth and solving recurrence relations in Chapter 4.</li>
+<li>Oscar Levin’s <a href="https://discrete.openmathbooks.org/dmoi4.html"><em>Discrete Mathematics: An Open Introduction</em></a> covers solving <a href="#/def-recurrence-relation">recurrence relations</a> in Chapter 4.</li>
 <li>Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> finds the order of growth of recursive Scheme procedures.</li>
-</ul>
-</div>
-</section><section class="slide level2"><div id="read-recurrences-growth-further" class="reading" title="Going further">
-<ul>
-<li>The <a href="https://morrison-lab.github.io/acc/">Algorithmic Computability and Complexity</a> notes use big-O notation to define <a href="https://morrison-lab.github.io/acc/p-and-np.html">P and NP</a>, the classes of problems that an algorithm can solve, or check a solution to, in polynomial time. Its <a href="https://morrison-lab.github.io/acc/reductions.html">Reductions</a> page turns one problem into another, to show that the first is no harder than the second, and its <a href="https://morrison-lab.github.io/acc/kolmogorov-complexity.html">Kolmogorov complexity</a> page measures the information in a string by the length of the shortest program that prints it.</li>
 </ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-arora2009computational" class="csl-entry" role="listitem">
-Arora, Sanjeev, and Boaz Barak. 2009. <em>Computational Complexity: A Modern Approach</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511804090">https://doi.org/10.1017/CBO9780511804090</a>.
-</div>
-<div id="ref-cormen2009introduction" class="csl-entry" role="listitem">
-Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. <em>Introduction to Algorithms</em>. 3rd ed. MIT Press.
-</div>
 <div id="ref-leighton2010mcs" class="csl-entry" role="listitem">
 <span class="nocase">Leighton, Tom, and Marten van Dijk</span>. 2010. <em>6.042J Mathematics for Computer Science, Fall 2010: Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/</a>.
 </div>
 <div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
 Sangha, Luvreet. 2024. <em>Discrete Math (Full Course), Math 51, Santa Clara University</em>. YouTube playlist. <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>.
 </div>
-<div id="ref-wikipedia_big_o_notation" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026a. <em>Big <span>O</span> Notation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Big_O_notation">https://en.wikipedia.org/wiki/Big_O_notation</a>.
-</div>
 <div id="ref-wikipedia_closed_form_expression" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026b. <em>Closed-Form Expression — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Closed-form_expression">https://en.wikipedia.org/wiki/Closed-form_expression</a>.
-</div>
-<div id="ref-wikipedia_factorial" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026c. <em>Factorial — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Factorial">https://en.wikipedia.org/wiki/Factorial</a>.
-</div>
-<div id="ref-wikipedia_lhopitals_rule" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em><span class="nocase">L’H<span class="nocase">ô</span>pital’s</span> Rule — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule">https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule</a>.
-</div>
-<div id="ref-wikipedia_logarithm" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026e. <em>Logarithm — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Logarithm">https://en.wikipedia.org/wiki/Logarithm</a>.
+Wikipedia contributors. 2026a. <em>Closed-Form Expression — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Closed-form_expression">https://en.wikipedia.org/wiki/Closed-form_expression</a>.
 </div>
 <div id="ref-wikipedia_recurrence_relation" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026f. <em>Recurrence Relation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Recurrence_relation">https://en.wikipedia.org/wiki/Recurrence_relation</a>.
+Wikipedia contributors. 2026b. <em>Recurrence Relation — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Recurrence_relation">https://en.wikipedia.org/wiki/Recurrence_relation</a>.
 </div>
 <div id="ref-wikipedia_time_complexity" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026g. <em>Time Complexity — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Time_complexity">https://en.wikipedia.org/wiki/Time_complexity</a>.
+Wikipedia contributors. 2026c. <em>Time Complexity — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Time_complexity">https://en.wikipedia.org/wiki/Time_complexity</a>.
 </div>
 </div>
 
@@ -2028,38 +1555,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-    (function() {
-      let previousOnload = window.onload;
-      window.onload = () => {
-        if (previousOnload) {
-          previousOnload();
-        }
-        lightboxQuarto.on('slide_before_load', (data) => {
-          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-          const href = trigger.getAttribute('href');
-          if (href !== null) {
-            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-            if (imgEl !== null) {
-              const srcAttr = imgEl.getAttribute("src");
-              if (srcAttr && srcAttr.startsWith("data:")) {
-                slideConfig.href = srcAttr;
-              }
-            }
-          } 
-        });
-      
-        lightboxQuarto.on('slide_after_load', (data) => {
-          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(slideNode);
-          }
-        });
-      
-      };
-      
-    })();
-              </script>
+      </script>
 
 
 <script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>

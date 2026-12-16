@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-14 19:30:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-16 10:51:00 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -560,6 +560,9 @@
 <p><strong>Maintenance.</strong> If <span class="math inline">\(I\)</span> and the guard are both true at a test, then <span class="math inline">\(I\)</span> is true at the next test.</p>
 <p><strong>Termination.</strong> The loop stops, and when it stops, <span class="math inline">\(I\)</span> together with the guard being false implies the postcondition.</p>
 <p>Initialization and maintenance are the two hypotheses of <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, and they play the roles of the base case and the inductive step of a proof by induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>). The theorem then says that <span class="math inline">\(I\)</span> is a loop invariant, so the proof does not have to repeat the induction each time. Termination is the part an induction proof does not have: the theorem says what is true <em>if</em> the loop stops, not that it does.</p>
+</div>
+<div class="videos">
+<p>Andy Guna proves a loop correct with a <a href="#/def-loop-invariant">loop invariant</a> in <a href="https://www.youtube.com/watch?v=7_kiWYYLngQ">Loop Invariants</a> (11 min), from Carnegie Mellon’s course <em>Principles of Imperative Computation</em> <span class="citation" data-cites="gunaloopinvariants">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-root-correct" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (<code>root</code> is correct)</strong></span> We show that <code>root</code> (<a href="#/exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>) is correct (<a href="#/def-correct-algorithm" class="quarto-xref">Definition&nbsp;4</a>) for the precondition and postcondition of <a href="#/exm-root-spec" class="quarto-xref">Example&nbsp;2</a>. Let <span class="math inline">\(n\)</span> be a non-negative integer, and let <span class="math inline">\(I\)</span> be the statement</p>
@@ -806,9 +809,17 @@ A[j] = B[i] = B[n + 1 - j],
 </section><section class="slide level2"><div id="rem-program-verification-game" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (Checking invariants with a computer). </span><a href="https://adam.math.hhu.de/g/githubavailable/programverificationgame">Introduction to Program Verification</a> is a free browser game in which you prove that programs meet their specifications in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The <a href="#/def-precondition">precondition</a>, <a href="#/def-postcondition">postcondition</a> and <a href="#/def-loop-invariant">loop invariant</a> of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.</p>
 </div>
+</section><section class="slide level2"><div id="read-loop-invariants-further" class="reading" title="Going further">
+<ul>
+<li>Jessica Su’s <a href="https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture1.pdf">notes for Lecture 1</a> of Stanford’s <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithms</a> course CS 161 prove insertion sort correct with a <a href="#/def-loop-invariant">loop invariant</a>, checked in three parts: initialization, maintenance, and termination. They then measure how long insertion sort takes to run.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-gunaloopinvariants" class="csl-entry" role="listitem">
+Guna, Andy. n.d. <em>Loop Invariants - Principles of Imperative Computation (Carnegie Mellon University)</em>. YouTube video. <a href="https://www.youtube.com/watch?v=7_kiWYYLngQ">https://www.youtube.com/watch?v=7_kiWYYLngQ</a>.
+</div>
 <div id="ref-wikipedia_collatz_conjecture" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026a. <em>Collatz Conjecture — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Collatz_conjecture">https://en.wikipedia.org/wiki/Collatz_conjecture</a>.
 </div>

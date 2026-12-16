@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-14 19:30:01 (PST)
+Last modified: 2026-12-16 10:51:00 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -255,6 +255,10 @@ flowchart TB
 > **Termination.** The loop stops, and when it stops, $I$ together with the guard being false implies the postcondition.
 >
 > Initialization and maintenance are the two hypotheses of [Theorem 1](#thm-loop-invariant), and they play the roles of the base case and the inductive step of a proof by induction ([Definition: Proof by induction](../chapters/induction.llms.md#def-proof-by-induction)). The theorem then says that $I$ is a loop invariant, so the proof does not have to repeat the induction each time. Termination is the part an induction proof does not have: the theorem says what is true *if* the loop stops, not that it does.
+
+> **NOTE:**
+>
+> Andy Guna proves a loop correct with a [loop invariant](#def-loop-invariant) in [Loop Invariants](https://www.youtube.com/watch?v=7_kiWYYLngQ) (11 min), from Carnegie Mellon’s course *Principles of Imperative Computation* ([n.d.](#ref-gunaloopinvariants)).
 
 > **NOTE:**
 >
@@ -520,6 +524,10 @@ flowchart TB
 
 > **NOTE:**
 >
+> - Jessica Su’s [notes for Lecture 1](https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture1.pdf) of Stanford’s [algorithms](../chapters/expressions-algorithms.llms.md#def-algorithm) course CS 161 prove insertion sort correct with a [loop invariant](#def-loop-invariant), checked in three parts: initialization, maintenance, and termination. They then measure how long insertion sort takes to run.
+
+> **NOTE:**
+>
 > - **Before this:** [CSCI 141](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=141)
 > - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305)
 >
@@ -536,6 +544,8 @@ flowchart TB
 - [Definition 7 (Loop variant)](#def-loop-variant)
 
 # References
+
+Guna, Andy. n.d. *Loop Invariants - Principles of Imperative Computation (Carnegie Mellon University)*. YouTube video. <https://www.youtube.com/watch?v=7_kiWYYLngQ>.
 
 Wikipedia contributors. 2026a. *Collatz Conjecture — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Collatz_conjecture>.
 

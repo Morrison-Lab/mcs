@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-14 19:30:01 (PST)
+Last modified: 2026-12-16 10:51:00 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -349,20 +349,20 @@ flowchart TB
 >
 > **Exercise 5 (Two ways to write one line)** Let $L$ and $M$ be the [sets](../chapters/sets.llms.md#def-set)
 >
-> $$L = {\mathopen{}\left\{(t, 2t + 1) : t \in \mathbb{R}\right\}\mathclose{}},
+> $$L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}},
 > \qquad
-> M = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y = 2x + 1\right\}\mathclose{}}
+> M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}
 > \tag{1}$$
 >
 > ([Definition: Set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), [Definition: Set-builder notation](../chapters/sets.llms.md#def-set-builder), [Definition: Cartesian product](../chapters/sets.llms.md#def-cartesian-product)).
 >
-> Prove that $L = M$, by proving that each set is a [subset](../chapters/sets.llms.md#def-subset) of the other, as [double inclusion](#thm-double-inclusion) allows.
+> Prove that $L= M$, by proving that each set is a [subset](../chapters/sets.llms.md#def-subset) of the other, as [double inclusion](#thm-double-inclusion) allows.
 
 > **NOTE:**
 >
-> *Solution 5*. ($\subseteq$) Let $q \in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q = (t, 2t + 1)$ for some $t \in \mathbb{R}$. Both entries of $q$ are [real numbers](../chapters/sets.llms.md#def-real-numbers), so $q$ is in the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$. Its second entry, $2t + 1$, is $1$ more than twice its first entry, $t$, so $q$ passes the test of $M$, and $q \in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
+> *Solution 5*. ($\subseteq$) Let $q\in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q= (t, 2t+ 1)$ for some $t\in \mathbb{R}$. Both entries of $q$ are [real numbers](../chapters/sets.llms.md#def-real-numbers), so $q$ is in the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$. Its second entry, $2t+ 1$, is $1$ more than twice its first entry, $t$, so $q$ passes the test of $M$, and $q\in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
 >
-> ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are real numbers with $y = 2x + 1$. Take $t = x$. Then $(t, 2t + 1) = (x, 2x + 1)$, and $(x, 2x + 1) = (x, y)$, since $y = 2x + 1$. So the rule $t \mapsto (t, 2t + 1)$ gives the pair $(x, y)$ at $t = x$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
+> ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are real numbers with $y= 2x+ 1$. Take $t= x$. Then $(t, 2t+ 1) = (x, 2x+ 1)$, and $(x, 2x+ 1) = (x, y)$, since $y= 2x+ 1$. So the rule $t\mapsto (t, 2t+ 1)$ gives the pair $(x, y)$ at $t= x$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
 >
 > Each [set](../chapters/sets.llms.md#def-set) is a [subset](../chapters/sets.llms.md#def-subset) of the other, so [the two sets are equal](#thm-double-inclusion).
 
@@ -370,13 +370,13 @@ flowchart TB
 >
 > **Definition 1 (Implicit description, constraint-based description)**  
 >
-> An **[implicit](https://en.wiktionary.org/wiki/implicit) [description](https://en.wiktionary.org/wiki/description)**, also called a **[constraint](https://en.wiktionary.org/wiki/constraint)-[based](https://en.wiktionary.org/wiki/based) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the elements of a known set $A$ that pass a test $P(x)$, in [set-builder notation](../chapters/sets.llms.md#def-set-builder):
+> An **[implicit](https://en.wiktionary.org/wiki/implicit) [description](https://en.wiktionary.org/wiki/description)**, also called a **[constraint](https://en.wiktionary.org/wiki/constraint)-[based](https://en.wiktionary.org/wiki/based) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the elements of a known set $A$ that pass a test ${P\mathopen{}\left(x\right)\mathclose{}}$, in [set-builder notation](../chapters/sets.llms.md#def-set-builder):
 >
-> $$S = {\mathopen{}\left\{x \in A : P(x)\right\}\mathclose{}}. \tag{2}$$
+> $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{2}$$
 
 > **NOTE:**
 >
-> **Example 9 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y = 2x + 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A = \mathbb{R}\times \mathbb{R}$, a [Cartesian product](../chapters/sets.llms.md#def-cartesian-product), and test “$y = 2x + 1$”.
+> **Example 9 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$, a [Cartesian product](../chapters/sets.llms.md#def-cartesian-product), and test “$y= 2x+ 1$”.
 >
 > - The pair $(1, 3)$ passes the test, since $2 \cdot 1 + 1 = 3$, so $(1, 3) \in M$.
 > - The pair $(1, 1)$ fails it, since $2 \cdot 1 + 1 = 3 \ne 1$, so $(1, 1) \notin M$.
@@ -419,20 +419,20 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Generative description, parametric description, explicit description)** A **[generative](https://en.wiktionary.org/wiki/generative) [description](https://en.wiktionary.org/wiki/description)**, also called a **[parametric](https://en.wiktionary.org/wiki/parametric) [description](https://en.wiktionary.org/wiki/description)** or an **[explicit](https://en.wiktionary.org/wiki/explicit) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the objects that a rule $f(t)$ gives for the elements $t$ of a set $T$, in [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression):
+> **Definition 2 (Generative description, parametric description, explicit description)** A **[generative](https://en.wiktionary.org/wiki/generative) [description](https://en.wiktionary.org/wiki/description)**, also called a **[parametric](https://en.wiktionary.org/wiki/parametric) [description](https://en.wiktionary.org/wiki/description)** or an **[explicit](https://en.wiktionary.org/wiki/explicit) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the objects that a rule ${f\mathopen{}\left(t\right)\mathclose{}}$ gives for the elements $t$ of a set $T$, in [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression):
 >
-> $$S = {\mathopen{}\left\{f(t) : t \in T\right\}\mathclose{}}. \tag{3}$$
+> $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{3}$$
 
 > **NOTE:**
 >
-> **Example 10 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L = {\mathopen{}\left\{(t, 2t + 1) : t \in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 9](#exm-implicit-description), with rule $t \mapsto (t, 2t + 1)$ and parameter set $T = \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line:
+> **Example 10 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 9](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line:
 >
-> |  $t$ | $(t, 2t + 1)$ |
-> |-----:|:-------------:|
-> | $-1$ |  $(-1, -1)$   |
-> |  $0$ |   $(0, 1)$    |
-> |  $1$ |   $(1, 3)$    |
-> |  $2$ |   $(2, 5)$    |
+> |  $t$ | $(t, 2t+ 1)$ |
+> |-----:|:------------:|
+> | $-1$ |  $(-1, -1)$  |
+> |  $0$ |   $(0, 1)$   |
+> |  $1$ |   $(1, 3)$   |
+> |  $2$ |   $(2, 5)$   |
 >
 > The rule hands us as many elements of $L$ as we like, but to decide whether a given pair, such as $(1, 1)$, is in $L$, we have to find a $t$ that builds it, or show that none does ([Remark 1](#rem-membership)).
 >
