@@ -1,4 +1,4 @@
-"""Draw the Venn diagram of the letters of LOGIC and MAGIC (chapters/sets.qmd)."""
+"""Draw the Venn diagram of the letters of LOGIC and MAGIC (chapters/set-operations.qmd)."""
 import sys
 
 import matplotlib
