@@ -6,7 +6,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-16 12:46:04 (PST)
+Last modified: 2026-12-16 14:22:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -333,15 +333,154 @@ flowchart TB
 >
 > The proof uses the condition in its first step, to find an element $c \in C$.
 
-# 4 Disproving a claim about sets
+# 4 Implicit and generative descriptions
 
 > **NOTE:**
 >
-> **Exercise 5 (Regrouping differences)** Show that the claim “for all sets $A$, $B$ and $C$, ${A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}$” is false ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)).
+> **Exercise 5 (Two ways to write one line)** Let $L$ and $M$ be the [sets](../chapters/sets.llms.md#def-set)
+>
+> $$L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}},
+> \qquad
+> M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}
+> \tag{1}$$
+>
+> ([Definition: Set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), [Definition: Set-builder notation](../chapters/sets.llms.md#def-set-builder), [Definition: Cartesian product](../chapters/sets.llms.md#def-cartesian-product)).
+>
+> Prove that $L= M$, by proving that each set is a [subset](../chapters/subsets.llms.md#def-subset) of the other, as [double inclusion](#thm-double-inclusion) allows.
 
 > **NOTE:**
 >
-> *Solution 5*. A counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) is one choice of $A$, $B$ and $C$ for which the two sides differ. Let $A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}$. Then
+> *Solution 5*. ($\subseteq$) Let $q\in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q= (t, 2t+ 1)$ for some $t\in \mathbb{R}$. So $q$ is in the [Cartesian product](../chapters/sets.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$, and its second entry is $1$ more than twice its first, so $q\in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
+>
+> ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are [real numbers](../chapters/sets.llms.md#def-real-numbers) with $y= 2x+ 1$. At $t= x$, the rule $t\mapsto (t, 2t+ 1)$ gives $(x, 2x+ 1)$, which is $(x, y)$, since $y= 2x+ 1$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
+>
+> Each [set](../chapters/sets.llms.md#def-set) is a [subset](../chapters/subsets.llms.md#def-subset) of the other, so [the two sets are equal](#thm-double-inclusion).
+
+> **NOTE:**
+>
+> **Definition 1 (Implicit description, constraint-based description)**  
+>
+> An **[implicit](https://en.wiktionary.org/wiki/implicit) [description](https://en.wiktionary.org/wiki/description)**, also called a **[constraint](https://en.wiktionary.org/wiki/constraint)-[based](https://en.wiktionary.org/wiki/based) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the elements of a known set $A$ that pass a test ${P\mathopen{}\left(x\right)\mathclose{}}$, in [set-builder notation](../chapters/sets.llms.md#def-set-builder):
+>
+> $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 9 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
+>
+> - $(1, 3) \in M$, since $2 \cdot 1 + 1 = 3$.
+> - $(1, 1) \notin M$, since $2 \cdot 1 + 1 = 3 \ne 1$.
+>
+> The test decides membership for any pair but hands us no elements of $M$: to draw the line in [Figure 1](#fig-implicit-description), we first have to find pairs that pass.
+
+Show code
+
+``` downlit
+line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
+tested <- tibble::tribble(
+  ~x, ~y, ~test,
+  1, 3, "passes: 3 = 2(1) + 1",
+  1, 1, "fails: 1 is not 2(1) + 1"
+)
+
+implicit_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = line_ends,
+    ggplot2::aes(x = x, y = y),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = tested,
+    ggplot2::aes(x = x, y = y, shape = test),
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = "Horizontal coordinate, x",
+    y = "Vertical coordinate, y",
+    shape = "Test y = 2x + 1"
+  ) +
+  ggplot2::coord_fixed() +
+  ggplot2::theme(legend.position = "bottom")
+
+implicit_plot
+```
+
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-1-1.png)](set-proofs_files/figure-html/unnamed-chunk-1-1.png "Figure 1: The line y= 2x+ 1 of Example 9, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it.")
+
+Figure 1: The line $y= 2x+ 1$ of [Example 9](#exm-implicit-description), with the pair $(1, 3)$, which passes its test, and the pair $(1, 1)$, which fails it.
+
+> **NOTE:**
+>
+> **Definition 2 (Generative description, parametric description, explicit description)** A **[generative](https://en.wiktionary.org/wiki/generative) [description](https://en.wiktionary.org/wiki/description)**, also called a **[parametric](https://en.wiktionary.org/wiki/parametric) [description](https://en.wiktionary.org/wiki/description)** or an **[explicit](https://en.wiktionary.org/wiki/explicit) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the objects that a rule ${f\mathopen{}\left(t\right)\mathclose{}}$ gives for the elements $t$ of a set $T$, in [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression):
+>
+> $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 10 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 9](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 2](#fig-generative-description) show:
+>
+> | $t$          |    $-1$    |   $0$    |   $1$    |   $2$    |
+> |:-------------|:----------:|:--------:|:--------:|:--------:|
+> | $(t, 2t+ 1)$ | $(-1, -1)$ | $(0, 1)$ | $(1, 3)$ | $(2, 5)$ |
+>
+> The rule hands us as many elements of $L$ as we like, but to decide whether a given pair, such as $(1, 1)$, is in $L$, we have to find a $t$ that builds it, or show that none does ([Remark 1](#rem-membership)).
+
+Show code
+
+``` downlit
+line_ends <- tibble::tibble(x = c(-2, 3), y = c(-3, 7))
+params <- c(-1, 0, 1, 2)
+built <- tibble::tibble(
+  x = params,
+  y = 2 * params + 1,
+  label = sprintf("t = %d", params)
+)
+
+generative_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = line_ends,
+    ggplot2::aes(x = x, y = y),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(data = built, ggplot2::aes(x = x, y = y), size = 3) +
+  ggplot2::geom_text(
+    data = built,
+    ggplot2::aes(x = x, y = y, label = label),
+    nudge_x = 0.6
+  ) +
+  ggplot2::labs(
+    x = "Horizontal coordinate, x",
+    y = "Vertical coordinate, y"
+  ) +
+  ggplot2::coord_fixed()
+
+generative_plot
+```
+
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-2-1.png)](set-proofs_files/figure-html/unnamed-chunk-2-1.png "Figure 2: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example 10 builds, each labeled with the parameter t that builds it.")
+
+Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [Example 10](#exm-generative-description) builds, each labeled with the parameter $t$ that builds it.
+
+> **NOTE:**
+>
+> *Remark 4* (Choosing between the two descriptions). The two descriptions of a [set](../chapters/sets.llms.md#def-set) suit different tasks.
+>
+> - **Testing membership:** an [implicit description](#def-implicit-description) gives a test to run on the candidate, while a [generative description](#def-generative-description) asks for a parameter that builds it, which is an existence proof ([Remark 1](#rem-membership)).
+> - **Listing or drawing elements:** a generative description builds an element from each parameter, as the table in [Example 10](#exm-generative-description) does, while an implicit description leaves us to search for elements that pass its test.
+
+> **NOTE:**
+>
+> *Remark 5* (Defining a set with one description). Many [sets](../chapters/sets.llms.md#def-set) have both an [implicit description](#def-implicit-description) and a [generative description](#def-generative-description), and [Exercise 5](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
+
+# 5 Disproving a claim about sets
+
+> **NOTE:**
+>
+> **Exercise 6 (Regrouping differences)** Show that the claim “for all sets $A$, $B$ and $C$, ${A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}$” is false ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)).
+
+> **NOTE:**
+>
+> *Solution 6*. A counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) is one choice of $A$, $B$ and $C$ for which the two sides differ. Let $A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}$. Then
 >
 > $$\begin{aligned}
 > {A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}}
@@ -363,17 +502,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
+> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
 
 > **NOTE:**
 >
-> **Example 9 (A union does not cancel)** Claim to disprove: for all sets $A$, $B$ and $C$, if $A \cup B = A \cup C$, then $B = C$.
+> **Example 11 (A union does not cancel)** Claim to disprove: for all sets $A$, $B$ and $C$, if $A \cup B = A \cup C$, then $B = C$.
 >
 > Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $C = \emptyset$. Then $A \cup B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $A \cup C = {\mathopen{}\left\{1\right\}\mathclose{}}$, so $A \cup B = A \cup C$, but $B \ne C$. So the claim is false.
 
 > **NOTE:**
 >
-> *Remark 5* (Optional practice: the Set Theory Game). The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) is a free browser game in which you prove facts about sets in [Lean](https://lean-lang.org/), a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.
+> *Remark 7* (Optional practice: the Set Theory Game). The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) is a free browser game in which you prove facts about sets in [Lean](https://lean-lang.org/), a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.
 >
 > Each of its worlds matches part of these notes:
 >
@@ -387,6 +526,11 @@ flowchart TB
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proofs](../chapters/direct-proof.llms.md#def-proof) about [sets](../chapters/sets.llms.md#def-set), including [subset](../chapters/subsets.llms.md#def-subset) and set-equality proofs, in Chapter 8.
 > - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/sets.html) shows how to prove set inclusion in Section 5.10 of Chapter 5.
+
+# Definitions on this page
+
+- [Definition 1 (Implicit description, constraint-based description)](#def-implicit-description)
+- [Definition 2 (Generative description, parametric description, explicit description)](#def-generative-description)
 
 # References
 
