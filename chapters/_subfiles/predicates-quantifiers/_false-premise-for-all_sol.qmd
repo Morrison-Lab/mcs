@@ -1,0 +1,20 @@
+::: {#sol-false-premise-for-all}
+
+The [statement](#def-proposition) "for every [string](#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty" would be false.
+For the string "ab",
+"ab has more than 3 characters" is false,
+so under that rule
+"if ab has more than 3 characters, then ab is not empty" would be false,
+and "ab" would be a [counterexample](#def-counterexample).
+
+The same would happen to every statement of the form $\forall x, (P(x) \Rightarrow Q(x))$
+whose [domain](#def-domain-of-discourse) has an element where $P(x)$ is false:
+the statement would be false no matter how $Q$ relates to $P$.
+By @rem-implied-for-all,
+a [conditional](#def-implies) about a variable means such a universal statement,
+which is true only if the conditional is true for every $x$,
+including each $x$ where $P(x)$ is false.
+Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true:
+an $x$ with $P(x)$ false is not a case the statement is about.
+
+:::
