@@ -1,0 +1,41 @@
+::: {#fig-lock-codes-distinct-tree}
+
+```{r}
+#| label: lock-codes-distinct-tree-alt
+#| include: false
+fig_alt <- paste(
+  "A tree drawn with its root, labeled empty, at the top.",
+  "The root has ten children, the one-digit prefixes 0 to 9.",
+  "Only prefix 0 shows its children, the nine prefixes 01 to 09;",
+  "the other nine one-digit prefixes end in dashed stubs.",
+  "Of those, only 04 shows its children,",
+  "the eight prefixes 041, 042, 043, 045, 046, 047, 048 and 049,",
+  "and of those, only 047 shows its children,",
+  "the seven codes 0471, 0472, 0473, 0475, 0476, 0478 and 0479.",
+  "Labels at the right count each level:",
+  "10 prefixes, 10 times 9 = 90 prefixes,",
+  "10 times 9 times 8 = 720 prefixes,",
+  "and 10 times 9 times 8 times 7 = 5040 codes."
+)
+```
+
+```{r}
+#| label: lock-codes-distinct-tree-plot
+#| fig-alt: !expr fig_alt
+#| fig-width: 8
+#| fig-height: 4.5
+source("../tools/prefix-tree.R")
+plot_prefix_tree(
+  alphabet = as.character(0:9),
+  path = c("0", "4", "7", "1"),
+  distinct = TRUE
+)
+```
+
+The codes of @exr-lock-codes-distinct as a [tree](@dsc:def-rooted-tree), cut down to one path.
+A prefix's children add one digit that the prefix does not already use,
+so a prefix of length 0, 1, 2 or 3 has 10, 9, 8 or 7 children.
+Only the prefixes on the path to 0471 show their children.
+Every other prefix of the same length has as many children, left out at its dashed stub.
+
+:::
