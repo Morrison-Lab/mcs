@@ -6,7 +6,7 @@ Check the background that CSCI 201 assumes, before the course starts
 
 Published
 
-Last modified: 2026-12-16 14:20:41 (PST)
+Last modified: 2026-12-16 15:46:12 (PST)
 
 The prerequisite self-test now lives with the rest of the CSCI 201 course logistics. Take it at the [CSCI 201 prerequisite self-test](https://morrison-lab.github.io/csci201/chapters/prerequisite-self-test.html), or download the [exercises as a PDF](https://morrison-lab.github.io/csci201/chapters/prerequisite-self-test-exercises.pdf), which leaves out the solutions.
 

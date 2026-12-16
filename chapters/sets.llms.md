@@ -6,7 +6,7 @@ Elements, set-builder notation, cardinality and products
 
 Published
 
-Last modified: 2026-12-16 14:20:41 (PST)
+Last modified: 2026-12-16 15:46:12 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -50,11 +50,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Set)** A **[set](https://en.wikipedia.org/wiki/Set_(mathematics))** is a collection of distinct objects, called its elements. We write $a \in A$ when $a$ is an element of the set $A$, and $a \notin A$ when it is not. Two sets are equal when they have exactly the same elements.
+> **Definition 1 (Set)** A **[set](https://en.wikipedia.org/wiki/Set_(mathematics))** is a collection of distinct objects, and two sets are equal when they have exactly the same objects.
 
 > **NOTE:**
 >
-> *Remark 1* (Naive and formal set theory). [Definition 1](#def-set) is the informal (“naive”) notion of a set, which is all these notes need. Formal set theory states axioms for sets instead ([Wikipedia contributors 2026l](#ref-wikipedia_set_mathematics)). For example, the last sentence of [Definition 1](#def-set), that two sets are equal when they have exactly the same elements, is one of those axioms, the *axiom of extensionality*.
+> **Definition 2 (Element)** The objects in a [set](#def-set) are its **[elements](https://en.wiktionary.org/wiki/element)** ([Wikipedia contributors 2026e](#ref-wikipedia_element_mathematics)). The [statement](../chapters/propositional-logic.llms.md#def-proposition) $a \in A$ means that $a$ is an element of the set $A$, and $a \notin A$ means that $a$ is not an element of $A$.
+
+> **NOTE:**
+>
+> *Remark 1* (Naive and formal set theory). [Definition 1](#def-set) is the informal (“naive”) notion of a set, which is all these notes need. Formal set theory states axioms for sets instead ([Wikipedia contributors 2026m](#ref-wikipedia_set_mathematics)). One of those axioms, the *axiom of extensionality*, is the second half of [Definition 1](#def-set): two sets are equal when they have exactly the same [elements](#def-element).
 
 > **NOTE:**
 >
@@ -68,7 +72,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Roster notation)** Writing a [set](#def-set) by listing its elements between braces, as in ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, is called **[roster notation](https://en.wikipedia.org/wiki/Roster_notation)** ([Wikipedia contributors 2026l](#ref-wikipedia_set_mathematics)). An ellipsis, “$\ldots$”, can stand for elements that follow a clear pattern, as in ${\mathopen{}\left\{10, 20, 30, \ldots, 90\right\}\mathclose{}}$.
+> **Definition 3 (Roster notation)** Writing a [set](#def-set) by listing its elements between braces, as in ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, is called **[roster notation](https://en.wikipedia.org/wiki/Roster_notation)** ([Wikipedia contributors 2026m](#ref-wikipedia_set_mathematics)). An ellipsis, “$\ldots$”, can stand for elements that follow a clear pattern, as in ${\mathopen{}\left\{10, 20, 30, \ldots, 90\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -78,13 +82,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Natural numbers)** The **[natural numbers](https://en.wiktionary.org/wiki/natural_numbers)** are $0$ and the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer), as the international standard on mathematical signs and symbols defines them ([International Organization for Standardization 2019](#ref-iso80000_2_2019); [Wikipedia contributors 2026i](#ref-wikipedia_natural_number)):
+> **Definition 4 (Natural numbers)** The **[natural numbers](https://en.wiktionary.org/wiki/natural_numbers)** are $0$ and the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer), as the international standard on mathematical signs and symbols defines them ([International Organization for Standardization 2019](#ref-iso80000_2_2019); [Wikipedia contributors 2026j](#ref-wikipedia_natural_number)):
 >
 > $$\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}$$
 
 > **NOTE:**
 >
-> **Definition 4 (Non-negative integers)** The **[non-negative integers](https://en.wikipedia.org/wiki/Non-negative_integers)** are the [integers](../chapters/direct-proof.llms.md#def-integers) greater than or equal to $0$: $0, 1, 2, 3, \ldots$
+> **Definition 5 (Non-negative integers)** The **[non-negative integers](https://en.wikipedia.org/wiki/Non-negative_integers)** are the [integers](../chapters/direct-proof.llms.md#def-integers) greater than or equal to $0$: $0, 1, 2, 3, \ldots$
 
 > **NOTE:**
 >
@@ -121,11 +125,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Real numbers)** A **real number** ([Wikipedia contributors 2026k](#ref-wikipedia_real_number)) is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The set of real numbers is written $\mathbb{R}$.
+> **Definition 6 (Real numbers)** A **real number** ([Wikipedia contributors 2026l](#ref-wikipedia_real_number)) is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The set of real numbers is written $\mathbb{R}$.
 
 > **NOTE:**
 >
-> *Remark 2* (A working definition). [Definition 5](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin ([1976](#ref-rudin1976principles), Appendix to Chapter 1) constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
+> *Remark 2* (A working definition). [Definition 6](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin ([1976](#ref-rudin1976principles), Appendix to Chapter 1) constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
 
 > **NOTE:**
 >
@@ -137,7 +141,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Reciprocal (multiplicative inverse))** The **reciprocal** (also called the **multiplicative inverse**) ([Wikipedia contributors 2026h](#ref-wikipedia_multiplicative_inverse)) of a nonzero [real number](#def-real-numbers) $x$ is the real number $\frac{1}{x}$ whose product with $x$ is $1$:
+> **Definition 7 (Reciprocal (multiplicative inverse))** The **reciprocal** (also called the **multiplicative inverse**) ([Wikipedia contributors 2026i](#ref-wikipedia_multiplicative_inverse)) of a nonzero [real number](#def-real-numbers) $x$ is the real number $\frac{1}{x}$ whose product with $x$ is $1$:
 >
 > $$x \cdot \frac{1}{x} = 1$$
 
@@ -165,7 +169,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 3 (Natural numbers with small cubes)** List the natural numbers ([Definition 3](#def-natural-numbers)) $n$ with $n^3 < 100$.
+> **Exercise 3 (Natural numbers with small cubes)** List the natural numbers ([Definition 4](#def-natural-numbers)) $n$ with $n^3 < 100$.
 
 > **NOTE:**
 >
@@ -173,7 +177,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 7 (Set-builder notation)** For a set $A$ and a statement $P(x)$ about an element $x$, **[set-builder notation](https://en.wiktionary.org/wiki/set-builder_notation)** ([Wikipedia contributors 2026m](#ref-wikipedia_set_builder_notation)) ${\mathopen{}\left\{x \in A : P(x)\right\}\mathclose{}}$ denotes the set of elements $x$ of $A$ for which $P(x)$ is true.
+> **Definition 8 (Set-builder notation)** For a set $A$ and a statement $P(x)$ about an element $x$, **[set-builder notation](https://en.wiktionary.org/wiki/set-builder_notation)** ([Wikipedia contributors 2026n](#ref-wikipedia_set_builder_notation)) ${\mathopen{}\left\{x \in A : P(x)\right\}\mathclose{}}$ denotes the set of elements $x$ of $A$ for which $P(x)$ is true.
 
 > **NOTE:**
 >
@@ -185,11 +189,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 8 (Empty set)** The **[empty set](https://en.wiktionary.org/wiki/empty_set)** ([Wikipedia contributors 2026e](#ref-wikipedia_empty_set)), denoted $\emptyset$, is the set that has no elements.
+> **Definition 9 (Empty set)** The **[empty set](https://en.wiktionary.org/wiki/empty_set)** ([Wikipedia contributors 2026f](#ref-wikipedia_empty_set)), denoted $\emptyset$, is the set that has no elements.
 
 > **NOTE:**
 >
-> *Remark 4* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026e](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
+> *Remark 4* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026f](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -213,7 +217,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 9 (Set-builder notation with an expression)** For a [set](#def-set) $A$ and a rule $f(x)$ that gives an object for each element $x$ of $A$, the notation ${\mathopen{}\left\{f(x) : x \in A\right\}\mathclose{}}$ stands for the set of the objects $f(x)$ for $x \in A$ ([Wikipedia contributors 2026m](#ref-wikipedia_set_builder_notation)). That is, an object $y$ is an element of ${\mathopen{}\left\{f(x) : x \in A\right\}\mathclose{}}$ when $y = f(x)$ for some $x \in A$.
+> **Definition 10 (Set-builder notation with an expression)** For a [set](#def-set) $A$ and a rule $f(x)$ that gives an object for each element $x$ of $A$, the notation ${\mathopen{}\left\{f(x) : x \in A\right\}\mathclose{}}$ stands for the set of the objects $f(x)$ for $x \in A$ ([Wikipedia contributors 2026n](#ref-wikipedia_set_builder_notation)). That is, an object $y$ is an element of ${\mathopen{}\left\{f(x) : x \in A\right\}\mathclose{}}$ when $y = f(x)$ for some $x \in A$.
 
 > **NOTE:**
 >
@@ -245,11 +249,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 10 (Finite set)** A set $A$ is **finite** ([Wikipedia contributors 2026f](#ref-wikipedia_finite_set)) if it is empty, or if, for some natural number $n$, its elements can be listed as a finite sequence ([Definition: Finite sequence](../chapters/induction.llms.md#def-finite-sequence)) $a_1, \ldots, a_n$ in which each element of $A$ appears exactly once.
+> **Definition 11 (Finite set)** A set $A$ is **finite** ([Wikipedia contributors 2026g](#ref-wikipedia_finite_set)) if it is empty, or if, for some natural number $n$, its elements can be listed as a finite sequence ([Definition: Finite sequence](../chapters/induction.llms.md#def-finite-sequence)) $a_1, \ldots, a_n$ in which each element of $A$ appears exactly once.
 
 > **NOTE:**
 >
-> **Definition 11 (Cardinality)** For a finite set $A$ ([Definition 10](#def-finite-set)), the number $n$ in such a list is the **[cardinality](https://en.wiktionary.org/wiki/cardinality)** ([Wikipedia contributors 2026b](#ref-wikipedia_cardinality)) of $A$, its number of elements, written $\mathopen{}\left|A\right|\mathclose{}$; the empty set has cardinality $\mathopen{}\left|\emptyset\right|\mathclose{} = 0$.
+> **Definition 12 (Cardinality)** For a finite set $A$ ([Definition 11](#def-finite-set)), the number $n$ in such a list is the **[cardinality](https://en.wiktionary.org/wiki/cardinality)** ([Wikipedia contributors 2026b](#ref-wikipedia_cardinality)) of $A$, its number of elements, written $\mathopen{}\left|A\right|\mathclose{}$; the empty set has cardinality $\mathopen{}\left|\emptyset\right|\mathclose{} = 0$.
 
 > **NOTE:**
 >
@@ -257,7 +261,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 12 (Infinite set)** A set that is not finite ([Definition 10](#def-finite-set)) is **infinite** ([Wikipedia contributors 2026g](#ref-wikipedia_infinite_set)).
+> **Definition 13 (Infinite set)** A set that is not finite ([Definition 11](#def-finite-set)) is **infinite** ([Wikipedia contributors 2026h](#ref-wikipedia_infinite_set)).
 
 > **NOTE:**
 >
@@ -270,11 +274,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (Sets can be elements of sets). The elements of a set can themselves be sets. For example, $S = {\mathopen{}\left\{{\mathopen{}\left\{1, 2\right\}\mathclose{}}, 3, {\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}$ has three elements: the set ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, the number $3$, and the set ${\mathopen{}\left\{3\right\}\mathclose{}}$. So ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \in S$, but $1 \notin S$, because $1$ is an element of an element of $S$, not an element of $S$. And $3 \ne {\mathopen{}\left\{3\right\}\mathclose{}}$: one is a number, and the other is a set with one element. So $\mathopen{}\left|S\right|\mathclose{} = 3$ ([Definition 11](#def-cardinality)).
+> *Remark 6* (Sets can be elements of sets). The elements of a set can themselves be sets. For example, $S = {\mathopen{}\left\{{\mathopen{}\left\{1, 2\right\}\mathclose{}}, 3, {\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}$ has three elements: the set ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, the number $3$, and the set ${\mathopen{}\left\{3\right\}\mathclose{}}$. So ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \in S$, but $1 \notin S$, because $1$ is an element of an element of $S$, not an element of $S$. And $3 \ne {\mathopen{}\left\{3\right\}\mathclose{}}$: one is a number, and the other is a set with one element. So $\mathopen{}\left|S\right|\mathclose{} = 3$ ([Definition 12](#def-cardinality)).
 
 > **NOTE:**
 >
-> **Definition 13 (Countable set)** A set is **countable** ([Wikipedia contributors 2026d](#ref-wikipedia_countable_set)) if it is finite ([Definition 10](#def-finite-set)), or if its elements can be listed as a sequence ([Definition: Sequence](../chapters/induction.llms.md#def-sequence)) $a_1, a_2, a_3, \ldots$ in which every element appears.
+> **Definition 14 (Countable set)** A set is **countable** ([Wikipedia contributors 2026d](#ref-wikipedia_countable_set)) if it is finite ([Definition 11](#def-finite-set)), or if its elements can be listed as a sequence ([Definition: Sequence](../chapters/induction.llms.md#def-sequence)) $a_1, a_2, a_3, \ldots$ in which every element appears.
 
 > **NOTE:**
 >
@@ -286,7 +290,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 14 (Countably infinite set)** A set is **countably infinite** if it is [countable](#def-countable-set) and not finite.
+> **Definition 15 (Countably infinite set)** A set is **countably infinite** if it is [countable](#def-countable-set) and not finite.
 
 > **NOTE:**
 >
@@ -302,7 +306,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 2 (The real numbers are not countable)** The set of real numbers $\mathbb{R}$ ([Definition 5](#def-real-numbers)) is not countable ([Definition 13](#def-countable-set)) ([Wikipedia contributors 2026a](#ref-wikipedia_cantors_diagonal_argument)).
+> **Theorem 2 (The real numbers are not countable)** The set of real numbers $\mathbb{R}$ ([Definition 6](#def-real-numbers)) is not countable ([Definition 14](#def-countable-set)) ([Wikipedia contributors 2026a](#ref-wikipedia_cantors_diagonal_argument)).
 
 > **NOTE:**
 >
@@ -342,11 +346,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 15 (Ordered pair)** An **[ordered pair](https://en.wiktionary.org/wiki/ordered_pair)** ([Wikipedia contributors 2026j](#ref-wikipedia_ordered_pair)) $(a, b)$ is a pair of objects listed in order, with $a$ first and $b$ second; two ordered pairs are equal, $(a, b) = (c, d)$, when $a = c$ and $b = d$.
+> **Definition 16 (Ordered pair)** An **[ordered pair](https://en.wiktionary.org/wiki/ordered_pair)** ([Wikipedia contributors 2026k](#ref-wikipedia_ordered_pair)) $(a, b)$ is a pair of objects listed in order, with $a$ first and $b$ second; two ordered pairs are equal, $(a, b) = (c, d)$, when $a = c$ and $b = d$.
 
 > **NOTE:**
 >
-> **Definition 16 (Tuple)** For a [natural number](#def-natural-numbers) $n$, an $n$-tuple ([Wikipedia contributors 2026n](#ref-wikipedia_tuple)) $(a_1, a_2, \ldots, a_n)$ is a list of $n$ objects in order. Two $n$-tuples are equal when their entries are equal in each position.
+> **Definition 17 (Tuple)** For a [natural number](#def-natural-numbers) $n$, an $n$-tuple ([Wikipedia contributors 2026o](#ref-wikipedia_tuple)) $(a_1, a_2, \ldots, a_n)$ is a list of $n$ objects in order. Two $n$-tuples are equal when their entries are equal in each position.
 
 > **NOTE:**
 >
@@ -363,7 +367,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 17 (Cartesian product)** The **[Cartesian product](https://en.wiktionary.org/wiki/cartesian_product)** ([Wikipedia contributors 2026c](#ref-wikipedia_cartesian_product)) of sets $A$ and $B$, written $A \times B$, is the set of ordered pairs whose first entry is in $A$ and whose second entry is in $B$:
+> **Definition 18 (Cartesian product)** The **[Cartesian product](https://en.wiktionary.org/wiki/cartesian_product)** ([Wikipedia contributors 2026c](#ref-wikipedia_cartesian_product)) of sets $A$ and $B$, written $A \times B$, is the set of ordered pairs whose first entry is in $A$ and whose second entry is in $B$:
 >
 > $$A \times B \stackrel{\text{def}}{=}{\mathopen{}\left\{(a, b) : a \in A \text{ and } b \in B\right\}\mathclose{}}$$
 
@@ -375,7 +379,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 18 (Cartesian product of several sets)** For a [natural number](#def-natural-numbers) $n$ and [sets](#def-set) $A_1, A_2, \ldots, A_n$, the **Cartesian product** ([Wikipedia contributors 2026c](#ref-wikipedia_cartesian_product)) $A_1 \times A_2 \times \cdots \times A_n$ is the [set](#def-set) of $n$-[tuples](#def-tuple) whose $i$th entry is in $A_i$ for each $i$:
+> **Definition 19 (Cartesian product of several sets)** For a [natural number](#def-natural-numbers) $n$ and [sets](#def-set) $A_1, A_2, \ldots, A_n$, the **Cartesian product** ([Wikipedia contributors 2026c](#ref-wikipedia_cartesian_product)) $A_1 \times A_2 \times \cdots \times A_n$ is the [set](#def-set) of $n$-[tuples](#def-tuple) whose $i$th entry is in $A_i$ for each $i$:
 >
 > $$A_1 \times \cdots \times A_n \stackrel{\text{def}}{=}{\mathopen{}\left\{(a_1, \ldots, a_n) : a_i \in A_i \text{ for each } i\right\}\mathclose{}}$$
 
@@ -383,10 +387,10 @@ flowchart TB
 >
 > **Example 16 (Cartesian products)**  
 >
-> - The choices in [Exercise 5](#exr-menu) are the Cartesian product ${\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}}$ ([Definition 17](#def-cartesian-product)).
+> - The choices in [Exercise 5](#exr-menu) are the Cartesian product ${\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}}$ ([Definition 18](#def-cartesian-product)).
 > - ${\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}}$ is a different set: it holds $(\text{ham}, \text{rye})$, which is not $(\text{rye}, \text{ham})$ ([Example 14](#exm-tuple-not-set)).
 > - $\mathbb{R}\times \mathbb{R}$ is the set of points $(x, y)$ in the plane.
-> - Adding a choice of drink gives $3$-tuples ([Definition 18](#def-cartesian-product-many)), such as $(\text{rye}, \text{ham}, \text{tea}) \in {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{tea}, \text{juice}\right\}\mathclose{}}$.
+> - Adding a choice of drink gives $3$-tuples ([Definition 19](#def-cartesian-product-many)), such as $(\text{rye}, \text{ham}, \text{tea}) \in {\mathopen{}\left\{\text{rye}, \text{wheat}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{ham}, \text{cheese}, \text{tomato}\right\}\mathclose{}} \times {\mathopen{}\left\{\text{tea}, \text{juice}\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -436,23 +440,24 @@ flowchart TB
 # Definitions on this page
 
 - [Definition 1 (Set)](#def-set)
-- [Definition 2 (Roster notation)](#def-roster-notation)
-- [Definition 3 (Natural numbers)](#def-natural-numbers)
-- [Definition 4 (Non-negative integers)](#def-nonnegative-integers)
-- [Definition 5 (Real numbers)](#def-real-numbers)
-- [Definition 6 (Reciprocal (multiplicative inverse))](#def-reciprocal)
-- [Definition 7 (Set-builder notation)](#def-set-builder)
-- [Definition 8 (Empty set)](#def-empty-set)
-- [Definition 9 (Set-builder notation with an expression)](#def-set-builder-expression)
-- [Definition 10 (Finite set)](#def-finite-set)
-- [Definition 11 (Cardinality)](#def-cardinality)
-- [Definition 12 (Infinite set)](#def-infinite-set)
-- [Definition 13 (Countable set)](#def-countable-set)
-- [Definition 14 (Countably infinite set)](#def-countably-infinite)
-- [Definition 15 (Ordered pair)](#def-ordered-pair)
-- [Definition 16 (Tuple)](#def-tuple)
-- [Definition 17 (Cartesian product)](#def-cartesian-product)
-- [Definition 18 (Cartesian product of several sets)](#def-cartesian-product-many)
+- [Definition 2 (Element)](#def-element)
+- [Definition 3 (Roster notation)](#def-roster-notation)
+- [Definition 4 (Natural numbers)](#def-natural-numbers)
+- [Definition 5 (Non-negative integers)](#def-nonnegative-integers)
+- [Definition 6 (Real numbers)](#def-real-numbers)
+- [Definition 7 (Reciprocal (multiplicative inverse))](#def-reciprocal)
+- [Definition 8 (Set-builder notation)](#def-set-builder)
+- [Definition 9 (Empty set)](#def-empty-set)
+- [Definition 10 (Set-builder notation with an expression)](#def-set-builder-expression)
+- [Definition 11 (Finite set)](#def-finite-set)
+- [Definition 12 (Cardinality)](#def-cardinality)
+- [Definition 13 (Infinite set)](#def-infinite-set)
+- [Definition 14 (Countable set)](#def-countable-set)
+- [Definition 15 (Countably infinite set)](#def-countably-infinite)
+- [Definition 16 (Ordered pair)](#def-ordered-pair)
+- [Definition 17 (Tuple)](#def-tuple)
+- [Definition 18 (Cartesian product)](#def-cartesian-product)
+- [Definition 19 (Cartesian product of several sets)](#def-cartesian-product-many)
 
 # References
 
@@ -472,24 +477,26 @@ Wikipedia contributors. 2026c. *Cartesian Product — Wikipedia, the Free Encycl
 
 Wikipedia contributors. 2026d. *Countable Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Countable_set>.
 
-Wikipedia contributors. 2026e. *Empty Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Empty_set>.
+Wikipedia contributors. 2026e. *Element (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Element_(mathematics)>.
 
-Wikipedia contributors. 2026f. *Finite Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Finite_set>.
+Wikipedia contributors. 2026f. *Empty Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Empty_set>.
 
-Wikipedia contributors. 2026g. *Infinite Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Infinite_set>.
+Wikipedia contributors. 2026g. *Finite Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Finite_set>.
 
-Wikipedia contributors. 2026h. *Multiplicative Inverse — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Multiplicative_inverse>.
+Wikipedia contributors. 2026h. *Infinite Set — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Infinite_set>.
 
-Wikipedia contributors. 2026i. *Natural Number — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Natural_number>.
+Wikipedia contributors. 2026i. *Multiplicative Inverse — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Multiplicative_inverse>.
 
-Wikipedia contributors. 2026j. *Ordered Pair — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Ordered_pair>.
+Wikipedia contributors. 2026j. *Natural Number — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Natural_number>.
 
-Wikipedia contributors. 2026k. *Real Number — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Real_number>.
+Wikipedia contributors. 2026k. *Ordered Pair — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Ordered_pair>.
 
-Wikipedia contributors. 2026l. *Set (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Set_(mathematics)>.
+Wikipedia contributors. 2026l. *Real Number — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Real_number>.
 
-Wikipedia contributors. 2026m. *Set-Builder Notation — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Set-builder_notation>.
+Wikipedia contributors. 2026m. *Set (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Set_(mathematics)>.
 
-Wikipedia contributors. 2026n. *Tuple — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Tuple>.
+Wikipedia contributors. 2026n. *Set-Builder Notation — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Set-builder_notation>.
+
+Wikipedia contributors. 2026o. *Tuple — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Tuple>.
 
 Back to top
