@@ -18,7 +18,9 @@ They include no `_subfiles/` file from it.
 A subfile that no page here includes belongs on the site that shows it, not here.
 Assessments, solutions and labs belong in the private `Morrison-Lab/mcsg` repository, never here.
 The CSCI 201 syllabus, calendar and Canvas sync belong in `Morrison-Lab/csci201`, the course-logistics shell ([mcs#94](https://github.com/Morrison-Lab/mcs/issues/94)).
-`chapters/syllabus.qmd` and `chapters/calendar.qmd` here are link-out pages to that site, so edit the originals there.
+The navbar and sidebar link that site's syllabus, calendar, and prerequisite self-test directly.
+`chapters/syllabus.qmd`, `chapters/calendar.qmd`, and `chapters/prerequisite-self-test.qmd` stay only to forward old links there, through `chapters/_forward-to-csci201.qmd`.
+Edit the originals in csci201.
 
 Authoritative style guides:
 
@@ -68,6 +70,12 @@ Authoritative style guides:
   mcs has no notes submodule since mcs#133.
   The same file serves mcs, ifp, and dsc, so change it in all three.
   To cite another lab site's id, write `@mds:def-foo` or `[text](@mds:def-foo)`, which `cross-site-xrefs.lua` links from that site's published `anchor-index.json`
+- `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
+  HTML only: the filter, listed at `pre-ast`, gives each div living in its own subfile (`_*.qmd`) a pencil link that opens that subfile in GitHub's editor
+  ([qwt#254](https://github.com/Morrison-Lab/qwt/issues/254)).
+  It maps each id to the subfile whose first div fence holds it, so it relies on one div per subfile,
+  and the script builds each URL from the page's "Edit this page" link.
+  An id two subfiles define, or a subfile in a submodule, gets no link, and `div-edit-links: false` turns a page's links off
 - `topic-neighborhoods.lua` --- filter, vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit it here),
   that puts two diagrams on each page that the CSCI 201 topic map names:
   one at the top, of the earlier topics that the page's topics build on,

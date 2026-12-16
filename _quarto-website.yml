@@ -58,14 +58,17 @@ website:
         href: index.qmd
       # Menus group the chapters by topic, as on the lab's public notes sites
       # (rme, mds, sds); keep them in the sidebar's order and grouping.
+      # The logistics pages live on the csci201 site, so link there directly.
+      # chapters/calendar.qmd, syllabus.qmd and prerequisite-self-test.qmd
+      # stay only to forward old links; keep them out of the menus.
       - text: "Course Logistics"
         menu:
           - text: "Calendar (on the csci201 site)"
-            href: chapters/calendar.qmd
+            href: https://morrison-lab.github.io/csci201/chapters/calendar.html
           - text: "Syllabus (on the csci201 site)"
-            href: chapters/syllabus.qmd
-          - text: "Prerequisite Self-Test"
-            href: chapters/prerequisite-self-test.qmd
+            href: https://morrison-lab.github.io/csci201/chapters/syllabus.html
+          - text: "Prerequisite Self-Test (on the csci201 site)"
+            href: https://morrison-lab.github.io/csci201/chapters/prerequisite-self-test.html
       - text: "Logic"
         menu:
           - text: "Propositional Logic"
@@ -106,8 +109,12 @@ website:
         menu:
           - text: "Loop Invariants"
             href: chapters/loop-invariants.qmd
-          - text: "Recurrences and Growth"
+          - text: "Recurrence Relations"
             href: chapters/recurrences-growth.qmd
+          - text: "Asymptotic Notation"
+            href: chapters/asymptotic-notation.qmd
+          - text: "Growth Rates"
+            href: chapters/growth-rates.qmd
       # The chapters that moved out on 2026-12-08 (their old pages here
       # redirect); external links, so the sidebar and page navigation skip them.
       - text: "More Notes"
@@ -144,10 +151,11 @@ website:
       - section: "Course Logistics"
         contents:
           - text: "Calendar (on the csci201 site)"
-            href: chapters/calendar.qmd
+            href: https://morrison-lab.github.io/csci201/chapters/calendar.html
           - text: "Syllabus (on the csci201 site)"
-            href: chapters/syllabus.qmd
-          - chapters/prerequisite-self-test.qmd
+            href: https://morrison-lab.github.io/csci201/chapters/syllabus.html
+          - text: "Prerequisite Self-Test (on the csci201 site)"
+            href: https://morrison-lab.github.io/csci201/chapters/prerequisite-self-test.html
       - section: "Logic"
         contents:
           - chapters/propositional-logic.qmd
@@ -175,6 +183,8 @@ website:
         contents:
           - chapters/loop-invariants.qmd
           - chapters/recurrences-growth.qmd
+          - chapters/asymptotic-notation.qmd
+          - chapters/growth-rates.qmd
       - notation.qmd
       - dependency-tree.qmd
 

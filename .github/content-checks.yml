@@ -29,6 +29,9 @@ checks:
   check-index-parens: false
   check-inline-examples: false
   check-joined-clauses: false
+  # Off (mcs#352): its fixes (\predvar, \outvar) name statistical roles,
+  # while mcs writes x and n as a function's argument on nearly every page.
+  check-literal-math-letters: false
   check-local-macros: false
   check-lone-subfloats: false
   check-merge-drops: false
@@ -44,7 +47,3 @@ checks:
   check-swallowed-citations: false
   check-tautological-equations: false
   check-title-references: false
-  # mcs has no .github/own-works.yml, so this check only warns that it is
-  # skipping, and the annotation gate fails on the warning. It stays off until
-  # mcs lists its own works there.
-  check-self-credits: false
