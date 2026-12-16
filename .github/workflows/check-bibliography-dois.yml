@@ -31,7 +31,9 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-bibliography-dois.yml@v3
     with:
       # These books have no DOI (barkerplummer2011language and rudin1976principles
-      # came from mds/references.bib, mcs#133).
+      # came from mds/references.bib, mcs#133; hammack2018book, Book of Proof,
+      # is self-published with an ISBN and no DOI, mcs#375).
       exclude-keys: >-
         cormen2009introduction knuth1997art
         barkerplummer2011language rudin1976principles
+        hammack2018book
