@@ -5,7 +5,8 @@ but only 9 for the second,
 since it must differ from the first,
 then 8 for the third and 7 for the fourth.
 So $10 \cdot 9 \cdot 8 \cdot 7 = 5040$ codes use four different digits.
-@fig-lock-codes-distinct-tree draws these choices as a [tree](@dsc:def-rooted-tree) of prefixes.
+@fig-lock-codes-distinct-tree draws these choices as a [tree](@dsc:def-rooted-tree) of prefixes,
+where a prefix of a code is an initial [string](#def-string) of it, such as 04 for the code 0471.
 
 The count of [permutations](#thm-permutations-count) gives this answer as a formula.
 
@@ -48,7 +49,7 @@ plot_prefix_tree(
 )
 ```
 
-The codes of @exr-lock-codes-distinct as a [tree](@dsc:def-rooted-tree), cut down to one path.
+This [tree](@dsc:def-rooted-tree) shows the codes of @exr-lock-codes-distinct, cut down to one path.
 A prefix's children add one digit that the prefix does not already use,
 so a prefix of length 0, 1, 2, or 3 has 10, 9, 8, or 7 children.
 Only the prefixes on the path to 0471 show their children.

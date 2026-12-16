@@ -1,7 +1,7 @@
 #' Plot a prefix tree cut down to one path
 #'
 #' Draws the strings counted in a counting exercise as a tree of prefixes.
-#' Drawing every node is out of the question (a 4-digit lock has 10 000
+#' Drawing every node is impractical (a 4-digit lock has 10 000
 #' codes), so only the prefixes on `path` show their children; every other
 #' prefix gets a dashed stub for the subtree left out.
 #' A label at the right of each depth gives the number of prefixes there.
@@ -29,6 +29,9 @@ plot_prefix_tree <- function(alphabet, path, distinct = FALSE,
   names(fills) <- kinds
   fills <- fills[!duplicated(names(fills))]
 
+  # lint-project lints R/ without loading the package, so object_usage_linter
+  # cannot see the sibling functions or the imported .data pronoun.
+  # nolint start: object_usage_linter.
   layout <- prefix_tree_layout(alphabet, path, distinct, kinds)
   layout$nodes$kind <- factor(layout$nodes$kind, levels = names(fills))
   counts <- prefix_tree_counts(alphabet, path, distinct, noun)
@@ -77,4 +80,5 @@ plot_prefix_tree <- function(alphabet, path, distinct = FALSE,
       legend.position = "bottom",
       plot.background = ggplot2::element_rect(fill = "white", colour = NA)
     )
+  # nolint end
 }

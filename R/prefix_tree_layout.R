@@ -25,7 +25,11 @@ prefix_tree_layout <- function(alphabet, path, distinct, kinds) {
   parent_x <- nodes$x
   for (d in seq_len(depth)) {
     prefix <- path[seq_len(d - 1)]
+    # lint-project lints R/ without loading the package, so
+    # object_usage_linter cannot see next_symbols().
+    # nolint start: object_usage_linter.
     symbols <- next_symbols(prefix, alphabet, distinct)
+    # nolint end
     # Center the children under the full width of the alphabet.
     child_x <- seq_along(symbols) + (width - length(symbols)) / 2
     on_path <- symbols == path[d]

@@ -11,6 +11,9 @@
 prefix_tree_counts <- function(alphabet, path, distinct, noun) {
   # Mid dot, written as a code point to keep this file ASCII.
   mid_dot <- intToUtf8(183)
+  # lint-project lints R/ without loading the package, so object_usage_linter
+  # cannot see next_symbols() and format_count().
+  # nolint start: object_usage_linter.
   depth <- length(path)
   choices <- vapply(
     seq_len(depth),
@@ -36,4 +39,5 @@ prefix_tree_counts <- function(alphabet, path, distinct, noun) {
     ),
     y = -seq_len(depth)
   )
+  # nolint end
 }
