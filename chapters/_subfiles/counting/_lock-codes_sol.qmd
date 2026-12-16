@@ -10,6 +10,51 @@ there are $10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$ codes.
 This answer multiplies the number of choices at each step.
 The [product principle](#thm-product-principle) says why that is right.
 
-{{< include _subfiles/counting/_lock-codes-tree_fig.qmd >}}
+::: {#fig-lock-codes-tree}
+
+```{r}
+#| label: lock-codes-tree-alt
+#| include: false
+fig_alt <- paste(
+  "A tree drawn with its root, labeled empty, at the top.",
+  "The root has ten children, the one-digit prefixes 0 to 9.",
+  "Only prefix 0 shows its children, the ten prefixes 00 to 09;",
+  "the other nine end in dashed stubs.",
+  "Of those, only 04 shows its children, 040 to 049,",
+  "and of those, only 044 shows its children,",
+  "the ten codes 0440 to 0449, with 0447 highlighted.",
+  "Labels at the right count each level:",
+  "10 prefixes, 10 times 10 = 100 prefixes,",
+  "10 times 10 times 10 = 1000 prefixes,",
+  "and 10 times 10 times 10 times 10 = 10 000 codes."
+)
+```
+
+```{r}
+#| label: lock-codes-tree-plot
+#| fig-alt: !expr fig_alt
+#| fig-width: 8
+#| fig-height: 4.5
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+helpers <- c(
+  "format_count", "next_symbols", "prefix_tree_layout",
+  "prefix_tree_counts", "plot_prefix_tree"
+)
+for (helper in helpers) source(file.path("..", "R", paste0(helper, ".R")))
+plot_prefix_tree(
+  alphabet = as.character(0:9),
+  path = c("0", "4", "4", "7"),
+  example = "the code 0447 of the exercise"
+)
+```
+
+The codes of @exr-lock-codes as a [tree](@dsc:def-rooted-tree), cut down to one path.
+Each node is a prefix of a code, and its children add one more digit,
+so each prefix has 10 children
+and the leaves at the bottom are the codes.
+Only the prefixes on the path to 0447 show their children.
+Every other prefix has 10 children too, left out at its dashed stub.
+
+:::
 
 :::
