@@ -9,16 +9,18 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Math for Computer Science – Counting</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Math for Computer Science – Counting</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -56,12 +124,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -149,7 +217,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -161,8 +229,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -191,7 +258,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -256,25 +323,21 @@
       init();
     }
   })();
-  </script>
-  <meta name="rainbow-parens" data-math="true" data-code="*">
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Counting</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Counting</h1>
   <p class="subtitle">The addition and product principles, permutations, combinations, inclusion-exclusion and the pigeonhole principle</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-15 18:47:04 (PST)</p>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-simple">
+  <p class="date">Last modified: 2026-12-15 18:54:59 (PST)</p>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -295,41 +358,76 @@
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-lock-codes" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-lock-codes" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Codes for a bike lock)</strong></span> A bike lock has four dials, and each dial shows one of the ten digits 0 to 9. A code is the four digits in order, such as 0 4 4 7. How many codes are there?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-lock-codes" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>There are 10 choices for the first dial. For each of them there are 10 choices for the second dial, so the first two dials have <span class="math inline">\(10 \cdot 10 = 100\)</span> settings. Going on dial by dial, there are <span class="math inline">\(10 \cdot 10 \cdot 10 \cdot 10 = 10\,000\)</span> codes.</p>
+</section><section class="slide level2"><div id="sol-lock-codes" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>There are 10 choices for the first dial. For each of them there are 10 choices for the second dial, so the first two dials have <span class="math inline">\(10 \cdot 10 = 100\)</span> settings. Going on dial by dial, there are <span class="math inline">\(10 \cdot 10 \cdot 10 \cdot 10 = 10\,000\)</span> codes. <a href="#/fig-lock-codes-tree" class="quarto-xref">Figure&nbsp;1</a> draws these choices as a <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a> of prefixes, where a prefix of a code is an initial <a href="../chapters/recursion.html#def-string">string</a> of it, such as 04 for the code 0447.</p>
 <p>This answer multiplies the number of choices at each step. The <a href="#/thm-product-principle">product principle</a> says why that is right.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".</span></span>
+<span id="cb1-2"><a aria-label="2"></a>helpers <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">"format_count"</span>, <span class="st">"next_symbols"</span>, <span class="st">"prefix_tree_layout"</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"prefix_tree_counts"</span>, <span class="st">"plot_prefix_tree"</span></span>
+<span id="cb1-5"><a aria-label="5"></a>)</span>
+<span id="cb1-6"><a aria-label="6"></a><span class="cf">for</span> (helper <span class="cf">in</span> helpers) <span class="fu">source</span>(<span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"R"</span>, <span class="fu">paste0</span>(helper, <span class="st">".R"</span>)))</span>
+<span id="cb1-7"><a aria-label="7"></a><span class="fu">plot_prefix_tree</span>(</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="at">alphabet =</span> <span class="fu">as.character</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">9</span>),</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="at">path =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"4"</span>, <span class="st">"4"</span>, <span class="st">"7"</span>),</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="at">example =</span> <span class="st">"the code 0447 of the exercise"</span></span>
+<span id="cb1-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-lock-codes-tree" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lock-codes-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: This <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a> shows the codes of <a href="#/exr-lock-codes" class="quarto-xref">Exercise&nbsp;1</a>, cut down to one path. Each node is a prefix of a code, and its children add one more digit, so each prefix has 10 children and the leaves at the bottom are the codes. Only the prefixes on the path to 0447 show their children. Every other prefix has 10 children too, left out at its dashed stub.
+</figcaption><div aria-describedby="fig-lock-codes-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="counting_files/figure-html/lock-codes-tree-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: This tree shows the codes of Exercise&nbsp;1, cut down to one path. Each node is a prefix of a code, and its children add one more digit, so each prefix has 10 children and the leaves at the bottom are the codes. Only the prefixes on the path to 0447 show their children. Every other prefix has 10 children too, left out at its dashed stub."><img data-src="counting_files/figure-html/lock-codes-tree-plot-1.png" alt="A tree drawn with its root, labeled empty, at the top. The root has ten children, the one-digit prefixes 0 to 9. Only prefix 0 shows its children, the ten prefixes 00 to 09; the other nine end in dashed stubs. Of those, only 04 shows its children, 040 to 049, and of those, only 044 shows its children, the ten codes 0440 to 0449, with 0447 highlighted. Labels at the right count each level: 10 prefixes, 10 times 10 = 100 prefixes, 10 times 10 times 10 = 1000 prefixes, and 10 times 10 times 10 times 10 = 10 000 codes." width="768"></a></p>
+</figure>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-lock-codes-distinct" class="theorem exercise">
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-lock-codes-distinct" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Codes for a bike lock with four different digits)</strong></span> How many codes for the lock of <a href="#/exr-lock-codes" class="quarto-xref">Exercise&nbsp;1</a> use four different digits?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-lock-codes-distinct" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>There are still 10 choices for the first dial, but only 9 for the second, since it must differ from the first, then 8 for the third and 7 for the fourth. So <span class="math inline">\(10 \cdot 9 \cdot 8 \cdot 7 = 5040\)</span> codes use four different digits.</p>
+</section><section class="slide level2"><div id="sol-lock-codes-distinct" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>There are still 10 choices for the first dial, but only 9 for the second, since it must differ from the first, then 8 for the third and 7 for the fourth. So <span class="math inline">\(10 \cdot 9 \cdot 8 \cdot 7 = 5040\)</span> codes use four different digits. <a href="#/fig-lock-codes-distinct-tree" class="quarto-xref">Figure&nbsp;2</a> draws these choices as a <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a> of prefixes, where a prefix of a code is an initial <a href="../chapters/recursion.html#def-string">string</a> of it, such as 04 for the code 0471.</p>
 <p>The count of <a href="#/thm-permutations-count">permutations</a> gives this answer as a formula.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".</span></span>
+<span id="cb2-2"><a aria-label="2"></a>helpers <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="st">"format_count"</span>, <span class="st">"next_symbols"</span>, <span class="st">"prefix_tree_layout"</span>,</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="st">"prefix_tree_counts"</span>, <span class="st">"plot_prefix_tree"</span></span>
+<span id="cb2-5"><a aria-label="5"></a>)</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="cf">for</span> (helper <span class="cf">in</span> helpers) <span class="fu">source</span>(<span class="fu">file.path</span>(<span class="st">".."</span>, <span class="st">"R"</span>, <span class="fu">paste0</span>(helper, <span class="st">".R"</span>)))</span>
+<span id="cb2-7"><a aria-label="7"></a><span class="fu">plot_prefix_tree</span>(</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="at">alphabet =</span> <span class="fu">as.character</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">9</span>),</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="at">path =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"4"</span>, <span class="st">"7"</span>, <span class="st">"1"</span>),</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="at">distinct =</span> <span class="cn">TRUE</span></span>
+<span id="cb2-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-lock-codes-distinct-tree" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lock-codes-distinct-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: This <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a> shows the codes of <a href="#/exr-lock-codes-distinct" class="quarto-xref">Exercise&nbsp;2</a>, cut down to one path. A prefix’s children add one digit that the prefix does not already use, so a prefix of length 0, 1, 2, or 3 has 10, 9, 8, or 7 children. Only the prefixes on the path to 0471 show their children. Every other prefix of the same length has as many children, left out at its dashed stub.
+</figcaption><div aria-describedby="fig-lock-codes-distinct-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="counting_files/figure-html/lock-codes-distinct-tree-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: This tree shows the codes of Exercise&nbsp;2, cut down to one path. A prefix’s children add one digit that the prefix does not already use, so a prefix of length 0, 1, 2, or 3 has 10, 9, 8, or 7 children. Only the prefixes on the path to 0471 show their children. Every other prefix of the same length has as many children, left out at its dashed stub."><img data-src="counting_files/figure-html/lock-codes-distinct-tree-plot-1.png" alt="A tree drawn with its root, labeled empty, at the top. The root has ten children, the one-digit prefixes 0 to 9. Only prefix 0 shows its children, the nine prefixes 01 to 09; the other nine one-digit prefixes end in dashed stubs. Of those, only 04 shows its children, the eight prefixes 041, 042, 043, 045, 046, 047, 048, and 049, and of those, only 047 shows its children, the seven codes 0471, 0472, 0473, 0475, 0476, 0478, and 0479. Labels at the right count each level: 10 prefixes, 10 times 9 = 90 prefixes, 10 times 9 times 8 = 720 prefixes, and 10 times 9 times 8 times 7 = 5040 codes." width="768"></a></p>
+</figure>
 </div>
-</section>
-<section>
-<section id="sec-addition-product" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> The addition and product principles</h1>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section><section id="sec-addition-product" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> The addition and product principles</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="thm-addition-principle" class="theorem">
+</section><section class="slide level2"><div id="thm-addition-principle" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Addition principle: the size of a union of two disjoint finite sets is the sum of their sizes)</strong></span> If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <a href="../chapters/sets.html#def-disjoint-sets">disjoint</a> <a href="../chapters/sets.html#def-finite-set">finite sets</a>, then the <a href="../chapters/sets.html#def-cardinality">cardinality</a> of their <a href="../chapters/sets.html#def-union">union</a> is the sum of their cardinalities:</p>
 <p><span id="eq-addition-principle"><span class="math display">\[
 {\mathopen{}\left|A \cup B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|B\right|\mathclose{}}.
@@ -338,31 +436,19 @@
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(m = {\mathopen{}\left|A\right|\mathclose{}}\)</span> and <span class="math inline">\(n = {\mathopen{}\left|B\right|\mathclose{}}\)</span>. List the elements of <span class="math inline">\(A\)</span> as <span class="math inline">\(a_1, \ldots, a_m\)</span>, each exactly once, and the elements of <span class="math inline">\(B\)</span> as <span class="math inline">\(b_1, \ldots, b_n\)</span>. The combined list <span class="math inline">\(a_1, \ldots, a_m, b_1, \ldots, b_n\)</span> has <span class="math inline">\(m + n\)</span> entries, and every element of <span class="math inline">\(A \cup B\)</span> appears in it. No element appears twice: each list has no repeats, and no element of <span class="math inline">\(A\)</span> is also an element of <span class="math inline">\(B\)</span>, because <span class="math inline">\(A \cap B = \emptyset\)</span>. So the combined list names each element of <span class="math inline">\(A \cup B\)</span> exactly once, and <span class="math inline">\({\mathopen{}\left|A \cup B\right|\mathclose{}} = m + n\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett adds the sizes of <a href="../chapters/sets.html#def-disjoint-sets">disjoint sets</a> in <a href="https://www.youtube.com/watch?v=gLfpNYg9Hyk">The summation rule for disjoint unions</a> (6 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 <p>Luvreet Sangha splits counting problems into cases and adds the counts in <a href="https://www.youtube.com/watch?v=6kn69pgVOOU">6.1.2 Counting Problems with Addition (Cases)</a> (5 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-addition-principle" class="theorem example">
+</section><section class="slide level2"><div id="exm-addition-principle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Choosing one course)</strong></span> &nbsp;</p>
 <!-- no-figure: one sum of two counts; nothing to plot -->
 <p>A student must take one more course, either one of the 4 mathematics courses offered this term or one of the 6 computer science courses. No course is in both <a href="../chapters/recursion.html#def-list">lists</a>, so the two <a href="../chapters/sets.html#def-set">sets</a> of courses are <a href="../chapters/sets.html#def-disjoint-sets">disjoint</a>, and by the <a href="#/thm-addition-principle">addition principle</a> the student has <span class="math inline">\(4 + 6 = 10\)</span> choices.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-addition-principle-many" class="proof remark">
+</section><section class="slide level2"><div id="rem-addition-principle-many" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (More than two sets). </span>Applying the <a href="#/thm-addition-principle">addition principle</a> once for each new <a href="../chapters/sets.html#def-set">set</a>, an <a href="../chapters/induction.html#def-proof-by-induction">induction</a> on the number of sets shows that the <a href="../chapters/sets.html#def-union">union</a> of <a href="../chapters/sets.html#def-pairwise-disjoint">pairwise disjoint</a> <a href="../chapters/sets.html#def-finite-set">finite sets</a> <span class="math inline">\(A_1, \ldots, A_k\)</span> has <span class="math inline">\({\mathopen{}\left|A_1\right|\mathclose{}} + \cdots + {\mathopen{}\left|A_k\right|\mathclose{}}\)</span> elements.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-product-principle" class="theorem">
+</section><section class="slide level2"><div id="thm-product-principle" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Product principle: the size of a Cartesian product of two finite sets is the product of their sizes)</strong></span> If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <a href="../chapters/sets.html#def-finite-set">finite sets</a>, then the <a href="../chapters/sets.html#def-cardinality">cardinality</a> of their <a href="../chapters/sets.html#def-cartesian-product">Cartesian product</a> is the product of their cardinalities:</p>
 <p><span id="eq-product-principle"><span class="math display">\[
 {\mathopen{}\left|A \times B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} \cdot {\mathopen{}\left|B\right|\mathclose{}}.
@@ -379,24 +465,15 @@
 = (m + 1) n.
 \tag{3}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Luvreet Sangha counts passwords, license plates and other <a href="../chapters/recursion.html#def-string">strings</a> by multiplying the choices at each step in <a href="https://www.youtube.com/watch?v=Of4WiVIXv2M">6.1.1 Counting Problems with Multiplication</a> (10 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-product-principle" class="theorem example">
+</section><section class="slide level2"><div id="exm-product-principle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Shirts and pants)</strong></span> &nbsp;</p>
 <!-- no-figure: one product of two counts; nothing to plot -->
 <p>With 3 shirts <span class="math inline">\(S = {\mathopen{}\left\{\text{red}, \text{blue}, \text{gray}\right\}\mathclose{}}\)</span> and 2 pairs of pants <span class="math inline">\(P = {\mathopen{}\left\{\text{jeans}, \text{khakis}\right\}\mathclose{}}\)</span>, an outfit is an <a href="../chapters/sets.html#def-ordered-pair">ordered pair</a> in <span class="math inline">\(S \times P\)</span>, such as <span class="math inline">\((\text{red}, \text{jeans})\)</span>. By the <a href="#/thm-product-principle">product principle</a> there are <span class="math inline">\(3 \cdot 2 = 6\)</span> outfits.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-tuples-count" class="theorem">
+</section><section class="slide level2"><div id="thm-tuples-count" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (There are <span class="math inline">\(n^k\)</span> <span class="math inline">\(k\)</span>-tuples of elements of a set of <span class="math inline">\(n\)</span> elements)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="../chapters/sets.html#def-finite-set">finite set</a> with <span class="math inline">\(n\)</span> elements, and let <span class="math inline">\(k\)</span> be a <a href="../chapters/sets.html#def-natural-numbers">natural number</a>. The number of <span class="math inline">\(k\)</span>-<a href="../chapters/sets.html#def-tuple">tuples</a> whose entries are all in <span class="math inline">\(A\)</span>, with repeats allowed, is <span class="math inline">\(n^k\)</span>:</p>
 <p><span id="eq-tuples-count"><span class="math display">\[
 {\mathopen{}\left|A \times \cdots \times A\right|\mathclose{}} = n^k,
@@ -406,35 +483,21 @@
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <span class="math inline">\(k\)</span>-tuples with entries in <span class="math inline">\(A\)</span> make up the <a href="../chapters/sets.html#def-cartesian-product-many">Cartesian product</a> <span class="math inline">\(A \times \cdots \times A\)</span> of <span class="math inline">\(k\)</span> copies of <span class="math inline">\(A\)</span>. We prove that it has <span class="math inline">\(n^k\)</span> elements by <a href="../chapters/induction.html#def-proof-by-induction">induction</a> on <span class="math inline">\(k\)</span>. For <span class="math inline">\(k = 0\)</span>, the only <span class="math inline">\(0\)</span>-tuple is the empty tuple <span class="math inline">\(()\)</span>, so there is <span class="math inline">\(1 = n^0\)</span> of them. Suppose that there are <span class="math inline">\(n^k\)</span> such <span class="math inline">\(k\)</span>-tuples. A <span class="math inline">\((k + 1)\)</span>-tuple <span class="math inline">\((a_1, \ldots, a_k, a_{k+1})\)</span> matches the <a href="../chapters/sets.html#def-ordered-pair">ordered pair</a> <span class="math inline">\(((a_1, \ldots, a_k), a_{k+1})\)</span>, whose first entry is a <span class="math inline">\(k\)</span>-tuple and whose second entry is in <span class="math inline">\(A\)</span>. By the <a href="#/thm-product-principle">product principle</a>, there are <span class="math inline">\(n^k \cdot n = n^{k + 1}\)</span> such pairs, so there are <span class="math inline">\(n^{k + 1}\)</span> such <span class="math inline">\((k + 1)\)</span>-tuples.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-tuples-count" class="theorem example">
+</section><section class="slide level2"><div id="exm-tuples-count" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Bit strings)</strong></span> &nbsp;</p>
 <!-- no-figure: one power of 2; nothing to plot -->
 <p>A bit <a href="../chapters/recursion.html#def-string">string</a> of length 8, such as <code>01100101</code>, is an 8-<a href="../chapters/sets.html#def-tuple">tuple</a> with entries in <span class="math inline">\({\mathopen{}\left\{0, 1\right\}\mathclose{}}\)</span>. By the <a href="#/thm-tuples-count">count of tuples</a>, there are <span class="math inline">\(2^8 = 256\)</span> of them, which is why one byte can store 256 different values.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-permutations" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> Permutations</h1>
+</section></section><section><section id="sec-permutations" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Permutations</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="def-permutation" class="theorem definition">
+</section><section class="slide level2"><div id="def-permutation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Permutation, <span class="math inline">\(k\)</span>-permutation)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="../chapters/sets.html#def-finite-set">finite set</a> with <span class="math inline">\(n\)</span> elements, and let <span class="math inline">\(k\)</span> be a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a>. A <strong><a href="https://en.wiktionary.org/wiki/permutation">permutation</a></strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_permutation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a <a href="../chapters/recursion.html#def-list">list</a> of all the elements of <span class="math inline">\(A\)</span> in some order, with no element appearing twice. A <strong><span class="math inline">\(k\)</span>-permutation</strong> of <span class="math inline">\(A\)</span> is a <span class="math inline">\(k\)</span>-<a href="../chapters/sets.html#def-tuple">tuple</a> of elements of <span class="math inline">\(A\)</span> in which no element appears twice. So a permutation of <span class="math inline">\(A\)</span> is an <span class="math inline">\(n\)</span>-permutation of <span class="math inline">\(A\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett counts the ways to rearrange the letters of a word in <a href="https://www.youtube.com/watch?v=a7X8N1h0yWg">Permutations: How many ways to rearrange the letters in a word?</a> (7 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-permutation" class="theorem example">
+</section><section class="slide level2"><div id="exm-permutation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Permutations of <span class="math inline">\({\mathopen{}\left\{a, b, c\right\}\mathclose{}}\)</span>)</strong></span> &nbsp;</p>
 <!-- no-figure: a short list of tuples; nothing to plot -->
 <p>The <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\({\mathopen{}\left\{a, b, c\right\}\mathclose{}}\)</span> has six <a href="#/def-permutation">permutations</a>:</p>
@@ -443,10 +506,7 @@
 \tag{5}\]</span></span></p>
 <p>Its <span class="math inline">\(2\)</span>-permutations are the six pairs <span class="math inline">\((a, b)\)</span>, <span class="math inline">\((b, a)\)</span>, <span class="math inline">\((a, c)\)</span>, <span class="math inline">\((c, a)\)</span>, <span class="math inline">\((b, c)\)</span> and <span class="math inline">\((c, b)\)</span>. The pair <span class="math inline">\((a, a)\)</span> is not one, because <span class="math inline">\(a\)</span> appears twice.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-permutations-count" class="theorem">
+</section><section class="slide level2"><div id="thm-permutations-count" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (A set of <span class="math inline">\(n\)</span> elements has <span class="math inline">\(\frac{{{n}!}}{{{(n - k)}!}}\)</span> <span class="math inline">\(k\)</span>-permutations)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="../chapters/sets.html#def-finite-set">finite set</a> with <span class="math inline">\(n\)</span> elements, and let <span class="math inline">\(k\)</span> be a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a> that is at most <span class="math inline">\(n\)</span>. The number of <span class="math inline">\(k\)</span>-<a href="#/def-permutation">permutations</a> of <span class="math inline">\(A\)</span> is</p>
 <p><span id="eq-permutations-count"><span class="math display">\[
 n (n - 1) \cdots (n - k + 1) = \frac{{{n}!}}{{{(n - k)}!}}.
@@ -465,23 +525,15 @@ P(k + 1)
 \tag{7}\]</span></span></p>
 <p>The last step uses <span class="math inline">\({{(n - k)}!} = (n - k) \cdot {{(n - k - 1)}!}\)</span>, from the <a href="../chapters/growth-rates.html#def-factorial">definition of the factorial</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-permutations-count" class="theorem example">
+</section><section class="slide level2"><div id="exm-permutations-count" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Medals in a race)</strong></span> &nbsp;</p>
 <!-- no-figure: one product of three counts; nothing to plot -->
 <p>Eight runners finish a race with no ties. The gold, silver and bronze medalists, in that order, form a <span class="math inline">\(3\)</span>-<a href="#/def-permutation">permutation</a> of the 8 runners. By the <a href="#/thm-permutations-count">count of permutations</a>, there are <span class="math inline">\(8 \cdot 7 \cdot 6 = \frac{{{8}!}}{{{5}!}} = 336\)</span> ways to award the medals.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-combinations" class="title-slide slide level1 center" data-number="3">
-<h1><span class="header-section-number">3</span> Combinations</h1>
+</section></section><section><section id="sec-combinations" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Combinations</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="thm-binomial-formula" class="theorem">
+</section><section class="slide level2"><div id="thm-binomial-formula" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The binomial coefficient <span class="math inline">\({\binom{n}{k}}\)</span> equals <span class="math inline">\(\frac{{{n}!}}{{{k}!} \, {{(n - k)}!}}\)</span>)</strong></span> Let <span class="math inline">\(n\)</span> be a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a>, and let <span class="math inline">\(k\)</span> be a nonnegative integer that is at most <span class="math inline">\(n\)</span>. Then the <a href="../chapters/sets.html#def-binomial-coefficient">binomial coefficient</a> <span class="math inline">\({\binom{n}{k}}\)</span> is</p>
 <p><span id="eq-binomial-formula"><span class="math display">\[
 {\binom{n}{k}} = \frac{{{n}!}}{{{k}!} \, {{(n - k)}!}}.
@@ -497,16 +549,10 @@ P(k + 1)
 \tag{9}\]</span></span></p>
 <p>Dividing both sides by <span class="math inline">\({{k}!}\)</span> gives the formula.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett counts the ways to choose <span class="math inline">\(r\)</span> items from <span class="math inline">\(n\)</span> in <a href="https://www.youtube.com/watch?v=6KYp4zjqT6s">Combinations Formula</a> (7 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-binomial-formula" class="theorem example">
+</section><section class="slide level2"><div id="exm-binomial-formula" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Committees and poker hands)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic on two binomial coefficients; nothing to plot -->
 <p>A club of 10 members picks a committee of 3, with no roles inside the committee. A committee is a <a href="../chapters/sets.html#def-subset">subset</a> of the members with 3 elements, so by the <a href="#/thm-binomial-formula">formula for binomial coefficients</a> there are</p>
@@ -518,15 +564,10 @@ P(k + 1)
 \tag{10}\]</span></span></p>
 <p>committees. If the committee instead has a chair, a secretary and a treasurer, the order matters, and there are <span class="math inline">\(10 \cdot 9 \cdot 8 = 720\)</span> ways to fill the roles, <span class="math inline">\({{3}!} = 6\)</span> times as many. In the same way, a poker hand is a 5-element subset of a 52-card deck, and there are <span class="math inline">\({\binom{52}{5}} = 2\,598\,960\)</span> hands.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-inclusion-exclusion" class="title-slide slide level1 center" data-number="4">
-<h1><span class="header-section-number">4</span> Inclusion-exclusion</h1>
+</section></section><section><section id="sec-inclusion-exclusion" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Inclusion-exclusion</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="thm-inclusion-exclusion" class="theorem">
+</section><section class="slide level2"><div id="thm-inclusion-exclusion" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Inclusion-exclusion: the size of a union of two finite sets is the sum of their sizes minus the size of their intersection)</strong></span> If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <a href="../chapters/sets.html#def-finite-set">finite sets</a>, then the <a href="../chapters/sets.html#def-cardinality">cardinality</a> of their <a href="../chapters/sets.html#def-union">union</a> is</p>
 <p><span id="eq-inclusion-exclusion"><span class="math display">\[
 {\mathopen{}\left|A \cup B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|B\right|\mathclose{}} - {\mathopen{}\left|A \cap B\right|\mathclose{}}.
@@ -543,25 +584,16 @@ P(k + 1)
 \tag{13}\]</span></span></p>
 <p>Solving <a href="#/eq-inclusion-exclusion-b" class="quarto-xref">Equation&nbsp;13</a> for <span class="math inline">\({\mathopen{}\left|{B \setminus A}\right|\mathclose{}}\)</span> and substituting into <a href="#/eq-inclusion-exclusion-union" class="quarto-xref">Equation&nbsp;12</a> gives the claim.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett counts the <a href="../chapters/sets.html#def-union">union</a> of two <a href="../chapters/sets.html#def-set">sets</a> that overlap in <a href="https://www.youtube.com/watch?v=U_kOuvs6zcw">Counting formula for two intersecting sets</a> (8 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>, and of three sets in <a href="https://www.youtube.com/watch?v=41TcebW7-4c">Counting with Triple Intersections</a> (11 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 <p>Luvreet Sangha works examples of inclusion and exclusion in <a href="https://www.youtube.com/watch?v=Pbf3mmSjLnw">6.1.4 Principle of Inclusion/Exclusion</a> (11 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-inclusion-exclusion" class="theorem example">
+</section><section class="slide level2"><div id="exm-inclusion-exclusion" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Multiples of 2 or 3)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic on three counts; nothing to plot -->
 <p>How many of the <a href="../chapters/direct-proof.html#def-integers">integers</a> from 1 to 100 are multiples of 2 or of 3? Let <span class="math inline">\(A\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of multiples of 2 in that range and <span class="math inline">\(B\)</span> the set of multiples of 3. Then <span class="math inline">\({\mathopen{}\left|A\right|\mathclose{}} = 50\)</span> and <span class="math inline">\({\mathopen{}\left|B\right|\mathclose{}} = 33\)</span>. A number is a multiple of both 2 and 3 exactly when it is a multiple of 6, so <span class="math inline">\({\mathopen{}\left|A \cap B\right|\mathclose{}} = 16\)</span>. By <a href="#/thm-inclusion-exclusion">inclusion-exclusion</a>, <span class="math inline">\({\mathopen{}\left|A \cup B\right|\mathclose{}} = 50 + 33 - 16 = 67\)</span>. Adding <span class="math inline">\(50 + 33\)</span> alone would count each of the 16 multiples of 6 twice.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-inclusion-exclusion-three" class="proof remark">
+</section><section class="slide level2"><div id="rem-inclusion-exclusion-three" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Three sets). </span>For three <a href="../chapters/sets.html#def-finite-set">finite sets</a>, the same reasoning gives</p>
 <p><span id="eq-inclusion-exclusion-three"><span class="math display">\[
 {\mathopen{}\left|A \cup B \cup C\right|\mathclose{}}
@@ -571,15 +603,10 @@ P(k + 1)
 \tag{14}\]</span></span></p>
 <p>The sum of the three sizes counts an element in exactly two of the <a href="../chapters/sets.html#def-set">sets</a> twice, and the three pairwise terms subtract it once. An element in all three sets is counted three times, then subtracted three times, and the last term adds it back once. The general principle alternates in the same way for any number of sets <span class="citation" data-cites="wikipedia_inclusion_exclusion_principle">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-pigeonhole" class="title-slide slide level1 center" data-number="5">
-<h1><span class="header-section-number">5</span> The pigeonhole principle</h1>
+</section></section><section><section id="sec-pigeonhole" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> The pigeonhole principle</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="thm-pigeonhole" class="theorem">
+</section><section class="slide level2"><div id="thm-pigeonhole" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Pigeonhole principle: two different elements of a larger finite set have the same image under a function to a smaller set)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="../chapters/sets.html#def-finite-set">finite sets</a>, where <span class="math inline">\(A\)</span> has more elements than <span class="math inline">\(B\)</span> (<span class="math inline">\({\mathopen{}\left|A\right|\mathclose{}} &gt; {\mathopen{}\left|B\right|\mathclose{}}\)</span>), and let <span class="math inline">\(f : A \to B\)</span> be a <a href="../chapters/functions.html#def-function">function</a>. Then some two different elements of <span class="math inline">\(A\)</span> have the same <a href="../chapters/functions.html#def-image">image</a>:</p>
 <p><span id="eq-pigeonhole"><span class="math display">\[
 \exists a, a' \in A : (a \neq a') \land (f(a) = f(a')).
@@ -590,42 +617,29 @@ P(k + 1)
 <p><a href="../chapters/induction.html#def-proof-by-induction">Base case</a>, <span class="math inline">\(n = 0\)</span>: then <span class="math inline">\(B\)</span> is empty and <span class="math inline">\(A\)</span> is not, so no <a href="../chapters/functions.html#def-function">function</a> from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> exists, and the claim holds <a href="../chapters/predicates-quantifiers.html#def-vacuous-truth">vacuously</a>.</p>
 <p>Inductive step: suppose the claim holds whenever the <a href="../chapters/functions.html#def-codomain">codomain</a> has <span class="math inline">\(n\)</span> elements, and let <span class="math inline">\({\mathopen{}\left|B\right|\mathclose{}} = n + 1\)</span> and <span class="math inline">\({\mathopen{}\left|A\right|\mathclose{}} &gt; n + 1\)</span>. Choose an element <span class="math inline">\(b\)</span> of <span class="math inline">\(B\)</span>.</p>
 <ul>
-<li><strong>Case 1: two different elements of <span class="math inline">\(A\)</span> have <a href="../chapters/functions.html#def-image">image</a> <span class="math inline">\(b\)</span>.</strong> Then we are done.</li>
-<li><strong>Case 2: at most one element of <span class="math inline">\(A\)</span> has image <span class="math inline">\(b\)</span>.</strong> Let <span class="math inline">\(A'\)</span> be <span class="math inline">\(A\)</span> with that element removed, if there is one. Then <span class="math inline">\({\mathopen{}\left|A'\right|\mathclose{}} \ge {\mathopen{}\left|A\right|\mathclose{}} - 1\)</span>, and hence <span class="math inline">\({\mathopen{}\left|A'\right|\mathclose{}} &gt; n\)</span>. Let <span class="math inline">\(B'\)</span> be <span class="math inline">\(B\)</span> with <span class="math inline">\(b\)</span> removed, so <span class="math inline">\({\mathopen{}\left|B'\right|\mathclose{}} = n\)</span>. Every element of <span class="math inline">\(A'\)</span> has an image in <span class="math inline">\(B'\)</span>, so <span class="math inline">\(f\)</span> restricted to <span class="math inline">\(A'\)</span> is a function from <span class="math inline">\(A'\)</span> to <span class="math inline">\(B'\)</span>. By the <a href="../chapters/induction.html#def-proof-by-induction">induction hypothesis</a>, two different elements of <span class="math inline">\(A'\)</span> have the same image, and they are also elements of <span class="math inline">\(A\)</span>.</li>
+<li>
+<strong>Case 1: two different elements of <span class="math inline">\(A\)</span> have <a href="../chapters/functions.html#def-image">image</a> <span class="math inline">\(b\)</span>.</strong> Then we are done.</li>
+<li>
+<strong>Case 2: at most one element of <span class="math inline">\(A\)</span> has image <span class="math inline">\(b\)</span>.</strong> Let <span class="math inline">\(A'\)</span> be <span class="math inline">\(A\)</span> with that element removed, if there is one. Then <span class="math inline">\({\mathopen{}\left|A'\right|\mathclose{}} \ge {\mathopen{}\left|A\right|\mathclose{}} - 1\)</span>, and hence <span class="math inline">\({\mathopen{}\left|A'\right|\mathclose{}} &gt; n\)</span>. Let <span class="math inline">\(B'\)</span> be <span class="math inline">\(B\)</span> with <span class="math inline">\(b\)</span> removed, so <span class="math inline">\({\mathopen{}\left|B'\right|\mathclose{}} = n\)</span>. Every element of <span class="math inline">\(A'\)</span> has an image in <span class="math inline">\(B'\)</span>, so <span class="math inline">\(f\)</span> restricted to <span class="math inline">\(A'\)</span> is a function from <span class="math inline">\(A'\)</span> to <span class="math inline">\(B'\)</span>. By the <a href="../chapters/induction.html#def-proof-by-induction">induction hypothesis</a>, two different elements of <span class="math inline">\(A'\)</span> have the same image, and they are also elements of <span class="math inline">\(A\)</span>.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Luvreet Sangha states the pigeonhole principle and works short examples in <a href="https://www.youtube.com/watch?v=ndCADOFRU5E">6.2.1 Pigeonhole Principle Method + Quick Examples</a> (14 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-pigeonhole" class="theorem example">
+</section><section class="slide level2"><div id="exm-pigeonhole" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Birth months)</strong></span> &nbsp;</p>
 <!-- no-figure: a single application of the principle; nothing to plot -->
 <p>Among any 13 people, two were born in the same month. Let <span class="math inline">\(A\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of the 13 people, <span class="math inline">\(B\)</span> the set of the 12 months, and <span class="math inline">\(f : A \to B\)</span> the <a href="../chapters/functions.html#def-function">function</a> that gives each person’s birth month. Since <span class="math inline">\({\mathopen{}\left|A\right|\mathclose{}} = 13 &gt; 12 = {\mathopen{}\left|B\right|\mathclose{}}\)</span>, the <a href="#/thm-pigeonhole">pigeonhole principle</a> gives two different people with the same birth month. It does not say which two, or which month.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-pigeonhole-sums" class="theorem example">
+</section><section class="slide level2"><div id="exm-pigeonhole-sums" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Two numbers that add to 9)</strong></span> &nbsp;</p>
 <!-- no-figure: a pairing of eight numbers; nothing to plot -->
 <p>Choose any 5 different numbers from <span class="math inline">\({\mathopen{}\left\{1, 2, \ldots, 8\right\}\mathclose{}}\)</span>. Then two of the chosen numbers add up to 9. To see why, split the eight numbers into the four pairs <span class="math inline">\({\mathopen{}\left\{1, 8\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathopen{}\left\{2, 7\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathopen{}\left\{3, 6\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{4, 5\right\}\mathclose{}}\)</span>, each of which adds up to 9. Send each chosen number to the pair that contains it. This is a <a href="../chapters/functions.html#def-function">function</a> from a <a href="../chapters/sets.html#def-set">set</a> of 5 numbers to a set of 4 pairs, so by the <a href="#/thm-pigeonhole">pigeonhole principle</a> two different chosen numbers go to the same pair, and those two numbers add up to 9. With only 4 numbers the claim can fail. No two of <span class="math inline">\(1, 2, 3, 4\)</span> add up to 9.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-pigeonhole-name" class="proof remark">
+</section><section class="slide level2"><div id="rem-pigeonhole-name" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Pigeons and holes). </span>The name comes from the picture of <span class="math inline">\(n + 1\)</span> pigeons flying into <span class="math inline">\(n\)</span> holes: some hole must get at least two pigeons <span class="citation" data-cites="wikipedia_pigeonhole_principle">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span>. In the language of <a href="../chapters/functions.html#def-function">functions</a>, the <a href="#/thm-pigeonhole">pigeonhole principle</a> says that a function from a larger <a href="../chapters/sets.html#def-finite-set">finite set</a> to a smaller one is never <a href="https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-injective">injective</a>.</p>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="read-counting" class="reading" title="Another take">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="read-counting" class="reading" title="Another take">
 <ul>
 <li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers counting in Chapter 3: the multiplication, addition, and subtraction principles, <a href="#/def-permutation">permutations</a>, counting <a href="../chapters/sets.html#def-subset">subsets</a>, inclusion-exclusion, and the pigeonhole principle.</li>
 <li>Margaret Fleck’s <a href="https://mfleck.cs.illinois.edu/building-blocks/version-1.4/functions-one-to-one.html"><em>Building Blocks for Theoretical Computer Science</em></a> covers the pigeonhole principle and permutations in Sections 8.3 and 8.4.</li>
@@ -906,9 +920,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1022,9 +1034,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</script><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-bazettdiscrete" class="csl-entry" role="listitem">
 Bazett, Trefor. n.d. <em>Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)</em>. YouTube playlist. <a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS">https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS</a>.
 </div>
@@ -1045,30 +1055,14 @@ Wikipedia contributors. 2026c. <em>Pigeonhole Principle — <span>Wikipedia</spa
 </div>
 </div>
 </section></section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1259,8 +1253,7 @@ Wikipedia contributors. 2026c. <em>Pigeonhole Principle — <span>Wikipedia</spa
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1304,8 +1297,7 @@ Wikipedia contributors. 2026c. <em>Pigeonhole Principle — <span>Wikipedia</spa
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1535,7 +1527,38 @@ Wikipedia contributors. 2026c. <em>Pigeonhole Principle — <span>Wikipedia</spa
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-15 18:47:04 (PST)
+Last modified: 2026-12-15 18:54:59 (PST)
 
 > **NOTE:**
 >
@@ -26,9 +26,29 @@ Last modified: 2026-12-15 18:47:04 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. There are 10 choices for the first dial. For each of them there are 10 choices for the second dial, so the first two dials have $10 \cdot 10 = 100$ settings. Going on dial by dial, there are $10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$ codes.
+> *Solution 1*. There are 10 choices for the first dial. For each of them there are 10 choices for the second dial, so the first two dials have $10 \cdot 10 = 100$ settings. Going on dial by dial, there are $10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$ codes. [Figure 1](#fig-lock-codes-tree) draws these choices as a [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree) of prefixes, where a prefix of a code is an initial [string](../chapters/recursion.llms.md#def-string) of it, such as 04 for the code 0447.
 >
 > This answer multiplies the number of choices at each step. The [product principle](#thm-product-principle) says why that is right.
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> helpers <- c(
+>   "format_count", "next_symbols", "prefix_tree_layout",
+>   "prefix_tree_counts", "plot_prefix_tree"
+> )
+> for (helper in helpers) source(file.path("..", "R", paste0(helper, ".R")))
+> plot_prefix_tree(
+>   alphabet = as.character(0:9),
+>   path = c("0", "4", "4", "7"),
+>   example = "the code 0447 of the exercise"
+> )
+> ```
+>
+> [![A tree drawn with its root, labeled empty, at the top. The root has ten children, the one-digit prefixes 0 to 9. Only prefix 0 shows its children, the ten prefixes 00 to 09; the other nine end in dashed stubs. Of those, only 04 shows its children, 040 to 049, and of those, only 044 shows its children, the ten codes 0440 to 0449, with 0447 highlighted. Labels at the right count each level: 10 prefixes, 10 times 10 = 100 prefixes, 10 times 10 times 10 = 1000 prefixes, and 10 times 10 times 10 times 10 = 10 000 codes.](counting_files/figure-html/lock-codes-tree-plot-1.png)](counting_files/figure-html/lock-codes-tree-plot-1.png "Figure 1: This tree shows the codes of Exercise 1, cut down to one path. Each node is a prefix of a code, and its children add one more digit, so each prefix has 10 children and the leaves at the bottom are the codes. Only the prefixes on the path to 0447 show their children. Every other prefix has 10 children too, left out at its dashed stub.")
+>
+> Figure 1: This [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree) shows the codes of [Exercise 1](#exr-lock-codes), cut down to one path. Each node is a prefix of a code, and its children add one more digit, so each prefix has 10 children and the leaves at the bottom are the codes. Only the prefixes on the path to 0447 show their children. Every other prefix has 10 children too, left out at its dashed stub.
 
 > **NOTE:**
 >
@@ -36,9 +56,29 @@ Last modified: 2026-12-15 18:47:04 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. There are still 10 choices for the first dial, but only 9 for the second, since it must differ from the first, then 8 for the third and 7 for the fourth. So $10 \cdot 9 \cdot 8 \cdot 7 = 5040$ codes use four different digits.
+> *Solution 2*. There are still 10 choices for the first dial, but only 9 for the second, since it must differ from the first, then 8 for the third and 7 for the fourth. So $10 \cdot 9 \cdot 8 \cdot 7 = 5040$ codes use four different digits. [Figure 2](#fig-lock-codes-distinct-tree) draws these choices as a [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree) of prefixes, where a prefix of a code is an initial [string](../chapters/recursion.llms.md#def-string) of it, such as 04 for the code 0471.
 >
 > The count of [permutations](#thm-permutations-count) gives this answer as a formula.
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> helpers <- c(
+>   "format_count", "next_symbols", "prefix_tree_layout",
+>   "prefix_tree_counts", "plot_prefix_tree"
+> )
+> for (helper in helpers) source(file.path("..", "R", paste0(helper, ".R")))
+> plot_prefix_tree(
+>   alphabet = as.character(0:9),
+>   path = c("0", "4", "7", "1"),
+>   distinct = TRUE
+> )
+> ```
+>
+> [![A tree drawn with its root, labeled empty, at the top. The root has ten children, the one-digit prefixes 0 to 9. Only prefix 0 shows its children, the nine prefixes 01 to 09; the other nine one-digit prefixes end in dashed stubs. Of those, only 04 shows its children, the eight prefixes 041, 042, 043, 045, 046, 047, 048, and 049, and of those, only 047 shows its children, the seven codes 0471, 0472, 0473, 0475, 0476, 0478, and 0479. Labels at the right count each level: 10 prefixes, 10 times 9 = 90 prefixes, 10 times 9 times 8 = 720 prefixes, and 10 times 9 times 8 times 7 = 5040 codes.](counting_files/figure-html/lock-codes-distinct-tree-plot-1.png)](counting_files/figure-html/lock-codes-distinct-tree-plot-1.png "Figure 2: This tree shows the codes of Exercise 2, cut down to one path. A prefix’s children add one digit that the prefix does not already use, so a prefix of length 0, 1, 2, or 3 has 10, 9, 8, or 7 children. Only the prefixes on the path to 0471 show their children. Every other prefix of the same length has as many children, left out at its dashed stub.")
+>
+> Figure 2: This [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree) shows the codes of [Exercise 2](#exr-lock-codes-distinct), cut down to one path. A prefix’s children add one digit that the prefix does not already use, so a prefix of length 0, 1, 2, or 3 has 10, 9, 8, or 7 children. Only the prefixes on the path to 0471 show their children. Every other prefix of the same length has as many children, left out at its dashed stub.
 
 # 1 The addition and product principles
 
