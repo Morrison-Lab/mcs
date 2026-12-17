@@ -89,6 +89,19 @@ jobs:
         with:
           name: pr-preview-site
           path: preview_artifact/
+      # Fails when a node link on the dependency tree points at a page or anchor
+      # the render lacks (mcs#390). The check is gha's own script, read from the
+      # same tag the build uses, so mcs keeps no copy of it.
+      - name: Check out gha for the dependency-link check
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Morrison-Lab/gha
+          ref: v3
+          path: .gha
+          persist-credentials: false
+          sparse-checkout: build-dependency-graph
+      - name: Check dependency-tree links
+        run: python3 .gha/build-dependency-graph/check_dependency_links.py --site preview_artifact/site --json dependency-graph.json
       - name: Add banners to preview pages
         run: python3 .github/scripts/add-page-banners.py
         env:

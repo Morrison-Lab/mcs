@@ -86,7 +86,10 @@ Authoritative style guides:
   A `pre-render` step writes `dependency-graph.json` (git-ignored), and only `dependency-tree.qmd` loads the script.
   The builder and script are vendored copies of gha's [`build-dependency-graph`](https://github.com/Morrison-Lab/gha/tree/main/build-dependency-graph) action, which lds, mds, pds and sds vendor too:
   change them in gha and copy them back, since a local `pre-render` step needs a copy here
-  (ending the copies is [gha#1797](https://github.com/Morrison-Lab/gha/issues/1797))
+  (ending the copies is [gha#1797](https://github.com/Morrison-Lab/gha/issues/1797)).
+  The JSON's `pages` key tells the script where the pages sit relative to the JSON, since `dependency-tree.qmd` is at the root and the pages are in `chapters/`.
+  Without it, every node link on the tree pointed at a missing page, as [mcs#390](https://github.com/Morrison-Lab/mcs/issues/390) reports.
+  The preview workflow runs gha's `check_dependency_links.py` on the rendered site, read from gha's `v3` tag rather than copied here, and fails on a node link whose page or anchor the render lacks
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt` --- the knitr engine that runs `{racket}` chunks ([mcs#131](https://github.com/Morrison-Lab/mcs/issues/131)).
   knitr and Quarto have no Racket engine, so a chapter with racket chunks includes `_subfiles/_racket-setup.qmd` once, after the macros include, to register it.
   Each chunk runs in a fresh `racket` process that first replays the page's earlier racket chunks silently,
