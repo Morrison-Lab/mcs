@@ -1,0 +1,71 @@
+::: {#exm-euler-diagram}
+#### A subset in each kind of diagram
+
+Let $L$ be the [set](#def-set) of letters in the word LOGIC, as in @exm-venn-diagram,
+and let $C$ be the set of letters in the word COG.
+Every letter of COG is in LOGIC,
+so $C \subseteq L$.
+@fig-euler-letters draws $C$ and $L$ both ways.
+
+```{r}
+#| label: fig-euler-letters
+#| echo: false
+#| fig-width: 3
+#| fig-height: 2
+#| layout-ncol: 2
+#| fig-cap: >-
+#|   The letters of LOGIC ($L$) and of COG ($C$),
+#|   in a Venn diagram and in an Euler diagram.
+#| fig-subcap:
+#|   - 'Venn diagram, with $C \setminus L$ shaded'
+#|   - 'Euler diagram'
+#| fig-alt:
+#|   - >-
+#|     A Venn diagram in a rectangle S with overlapping circles C and L.
+#|     The overlap holds C, O and G, circle L outside C holds L and I,
+#|     and the part of circle C outside L is shaded and holds no letter.
+#|   - >-
+#|     An Euler diagram in a rectangle S: circle C lies inside circle L.
+#|     Circle C holds C, O and G, and circle L outside C holds L and I.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_venn.R"))
+source(file.path("..", "R", "plot_one_venn.R"))
+venn <- "Venn"
+euler <- "Euler"
+letters_circles <- data.frame(
+  panel = c(venn, venn, euler, euler),
+  set = c("C", "L", "C", "L"),
+  x = c(2.1, 3.6, 2.6, 3.1),
+  y = 2,
+  r = c(1.1, 1.4, 0.75, 1.4)
+)
+letters_elements <- data.frame(
+  panel = c(venn, venn, euler, euler),
+  x = c(2.85, 4.3, 2.6, 4.05),
+  y = 2,
+  label = c("C\nO\nG", "L\nI", "C O G", "L\nI")
+)
+euler_letters <- plot_venn(
+  letters_circles,
+  panels = list(
+    "Venn" = function(inside) inside$C & !inside$L,
+    "Euler" = function(inside) rep(FALSE, nrow(inside))
+  ),
+  labels = letters_elements
+)
+invisible(lapply(euler_letters, print))
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-euler-letters
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
