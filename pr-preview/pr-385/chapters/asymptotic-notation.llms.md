@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-16 22:35:12 (PST)
+Last modified: 2026-12-16 22:55:21 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -104,11 +104,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (The witnesses for** $2 n^3 + 40 = O(n^3)$, plotted) [Figure 1](#fig-cubic-big-o-witnesses) plots $f(n) = 2 n^3 + 40$ and $3 \, g(n) = 3 n^3$ with the [witnesses](#def-witness) $c = 3$ and $N = 4$ from [Example 2](#exm-cubic-big-o). At $n = 3$, $f(3) = 94$ is still above $3 \cdot 3^3 = 81$. In the shaded region $n \ge 4$, the curve $3 n^3$ stays above $f(n)$, as [big-O](#def-big-o) asks.
+> **Example 3 (Plotting** $2 n^3 + 40 = O(n^3)$) [Figure 1](#fig-cubic-big-o-witnesses) plots $f(n) = 2 n^3 + 40$ against $3 n^3$, with the [witnesses](#def-witness) $c = 3$ and $N = 4$ from [Example 2](#exm-cubic-big-o). In the shaded region $n \ge 4$, $3 n^3$ stays above $f(n)$, as [big-O](#def-big-o) asks.
 >
-> [![Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is higher up to n = 3, and from n = 4 on, in a shaded region, the orange curve stays above it and pulls away.](asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png)](asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png "Figure 1: The function f(n) = 2 n^3 + 40 and the bound c \, g(n) = 3 n^3 for n = 0, \ldots, 8, with the region n \ge N = 4 shaded.")
+> [![Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is higher up to n = 3, and from n = 4 on, in a shaded region, the orange curve stays above it and pulls away.](asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png)](asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png "Figure 1: The function f(n) = 2 n^3 + 40 and the bound 3 n^3, with n \ge 4 shaded.")
 >
-> Figure 1: The [function](../chapters/functions.llms.md#def-function) $f(n) = 2 n^3 + 40$ and the bound $c \, g(n) = 3 n^3$ for $n = 0, \ldots, 8$, with the region $n \ge N = 4$ shaded.
+> Figure 1: The [function](../chapters/functions.llms.md#def-function) $f(n) = 2 n^3 + 40$ and the bound $3 n^3$, with $n \ge 4$ shaded.
 >
 > Show code
 >
@@ -171,11 +171,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (The witnesses for** $3n + 5 = O(n)$, plotted) [Figure 2](#fig-big-o-witnesses) plots $f(n) = 3n + 5$ and $4 \, g(n) = 4n$ with the [witnesses](#def-witness) $c = 4$ and $N = 5$ from [Example 4](#exm-big-o). Below $n = 5$, the line $3n + 5$ lies above $4n$. In the shaded region $n \ge 5$, the line $3n + 5$ never rises above $4n$, which is what [big-O](#def-big-o) asks for.
+> **Example 5 (Plotting** $3n + 5 = O(n)$) [Figure 2](#fig-big-o-witnesses) plots $f(n) = 3n + 5$ against $4n$, with the [witnesses](#def-witness) $c = 4$ and $N = 5$ from [Example 4](#exm-big-o). In the shaded region $n \ge 5$, $f(n)$ never rises above $4n$, as [big-O](#def-big-o) asks.
 >
-> [![Two lines over n from 0 to 12: f(n) = 3n + 5 in blue and 4n in orange. The blue line starts higher, the lines meet at n = 5, and from n = 5 on, in a shaded region, the orange line stays above the blue one.](asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png)](asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png "Figure 2: The function f(n) = 3n + 5 and the bound c \, g(n) = 4n for n = 0, \ldots, 12, with the region n \ge N = 5 shaded.")
+> [![Two lines over n from 0 to 12: f(n) = 3n + 5 in blue and 4n in orange. The blue line starts higher, the lines meet at n = 5, and from n = 5 on, in a shaded region, the orange line stays above the blue one.](asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png)](asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png "Figure 2: The function f(n) = 3n + 5 and the bound 4n, with n \ge 5 shaded.")
 >
-> Figure 2: The [function](../chapters/functions.llms.md#def-function) $f(n) = 3n + 5$ and the bound $c \, g(n) = 4n$ for $n = 0, \ldots, 12$, with the region $n \ge N = 5$ shaded.
+> Figure 2: The [function](../chapters/functions.llms.md#def-function) $f(n) = 3n + 5$ and the bound $4n$, with $n \ge 5$ shaded.
 >
 > Show code
 >
@@ -267,11 +267,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (The bounds for** $2 n^3 + 40 = \Theta(n^3)$, plotted) [Figure 3](#fig-cubic-big-theta-bounds) plots $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$. The lower curve $2 n^3$ uses the [witnesses](#def-witness) $c = 2$ and $N = 1$ from [Example 6](#exm-cubic-big-omega), so $f(n)$ stays above it, as [big-Omega](#def-big-omega) asks. The upper curve $3 n^3$ uses $c = 3$ and $N = 4$ from [Example 2](#exm-cubic-big-o). From $n = 4$ on, in the shaded region, $f(n)$ lies between the two curves, as [big-Theta](#def-big-theta) asks.
+> **Example 9 (Plotting** $2 n^3 + 40 = \Theta(n^3)$) [Figure 3](#fig-cubic-big-theta-bounds) plots $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$. These curves use the [witnesses](#def-witness) for [big-Omega](#def-big-omega) in [Example 6](#exm-cubic-big-omega) and for [big-O](#def-big-o) in [Example 2](#exm-cubic-big-o). In the shaded region $n \ge 4$, both bounds hold, as [big-Theta](#def-big-theta) asks.
 >
-> [![Three curves over n from 0 to 8: 2n^3 in green, f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is always above the green one. From n = 4 on, in a shaded region, the blue curve lies between the green and orange curves.](asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png)](asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png "Figure 3: The function f(n) = 2 n^3 + 40 between 2 n^3 and 3 n^3 for n = 0, \ldots, 8, with the region n \ge 4, where both bounds hold, shaded.")
+> [![Three curves over n from 0 to 8: 2n^3 in green, f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is always above the green one. From n = 4 on, in a shaded region, the blue curve lies between the green and orange curves.](asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png)](asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png "Figure 3: The function f(n) = 2 n^3 + 40 between 2 n^3 and 3 n^3, with n \ge 4 shaded.")
 >
-> Figure 3: The [function](../chapters/functions.llms.md#def-function) $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$ for $n = 0, \ldots, 8$, with the region $n \ge 4$, where both bounds hold, shaded.
+> Figure 3: The [function](../chapters/functions.llms.md#def-function) $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$, with $n \ge 4$ shaded.
 >
 > Show code
 >
@@ -316,11 +316,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (The bounds for** $3n + 5 = \Theta(n)$, plotted) [Figure 4](#fig-big-theta-bounds) plots $f(n) = 3n + 5$ between $3n$ and $4n$. The lower line $3n$ uses the [witnesses](#def-witness) $c = 3$ and $N = 1$ from [Example 7](#exm-big-omega), so $f(n)$ stays above it from $n = 1$ on, as [big-Omega](#def-big-omega) asks. The upper line $4n$ uses $c = 4$ and $N = 5$ from [Example 4](#exm-big-o). From $n = 5$ on, in the shaded region, $f(n)$ lies between the two lines, as [big-Theta](#def-big-theta) asks.
+> **Example 11 (Plotting** $3n + 5 = \Theta(n)$) [Figure 4](#fig-big-theta-bounds) plots $f(n) = 3n + 5$ between $3n$ and $4n$. These lines use the [witnesses](#def-witness) for [big-Omega](#def-big-omega) in [Example 7](#exm-big-omega) and for [big-O](#def-big-o) in [Example 4](#exm-big-o). In the shaded region $n \ge 5$, both bounds hold, as [big-Theta](#def-big-theta) asks.
 >
-> [![Three lines over n from 0 to 12: 3n in green, f(n) = 3n + 5 in blue and 4n in orange. The blue line is always above the green one. From n = 5 on, in a shaded region, the blue line lies between the green and orange lines.](asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png)](asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png "Figure 4: The function f(n) = 3n + 5 between 3n and 4n for n = 0, \ldots, 12, with the region n \ge 5, where both bounds hold, shaded.")
+> [![Three lines over n from 0 to 12: 3n in green, f(n) = 3n + 5 in blue and 4n in orange. The blue line is always above the green one. From n = 5 on, in a shaded region, the blue line lies between the green and orange lines.](asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png)](asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png "Figure 4: The function f(n) = 3n + 5 between 3n and 4n, with n \ge 5 shaded.")
 >
-> Figure 4: The [function](../chapters/functions.llms.md#def-function) $f(n) = 3n + 5$ between $3n$ and $4n$ for $n = 0, \ldots, 12$, with the region $n \ge 5$, where both bounds hold, shaded.
+> Figure 4: The [function](../chapters/functions.llms.md#def-function) $f(n) = 3n + 5$ between $3n$ and $4n$, with $n \ge 5$ shaded.
 >
 > Show code
 >
@@ -396,11 +396,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 13 (The ratio** $n^2 / n^3$, plotted) [Figure 5](#fig-cubic-dominates-quadratic-ratio) plots the ratio $n^2 / n^3 = 1 / n$ from [Example 12](#exm-cubic-dominates-quadratic). For $\varepsilon= 0.1$, the choice $N = 10 \ge 1 / \varepsilon$ works: in the shaded region $n \ge 10$, the ratio stays at or below the line at $0.1$. A smaller $\varepsilon$ moves the line down and $N$ to the right, but the ratio still falls below the line, which is what [little-o](#def-little-o) asks for every $\varepsilon> 0$.
+> **Example 13 (Plotting the ratio** $n^2 / n^3$) [Figure 5](#fig-cubic-dominates-quadratic-ratio) plots the ratio $n^2 / n^3 = 1 / n$ from [Example 12](#exm-cubic-dominates-quadratic). For $\varepsilon= 0.1$, the ratio is at most $0.1$ in the shaded region $n \ge 10$. A smaller $\varepsilon$ works with a larger $N$, as [little-o](#def-little-o) requires.
 >
-> [![Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio starts at 1 and falls toward 0. A horizontal dashed line marks epsilon = 0.1, and from n = 10 on, in a shaded region, every point is at or below that line.](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png)](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png "Figure 5: The ratio n^2 / n^3 = 1 / n for n = 1, \ldots, 30, with the line \varepsilon= 0.1 and the region n \ge N = 10 shaded.")
+> [![Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio starts at 1 and falls toward 0. A horizontal dashed line marks epsilon = 0.1, and from n = 10 on, in a shaded region, every point is at or below that line.](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png)](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png "Figure 5: The ratio 1 / n, with the line \varepsilon= 0.1 and the region n \ge 10 shaded.")
 >
-> Figure 5: The ratio $n^2 / n^3 = 1 / n$ for $n = 1, \ldots, 30$, with the line $\varepsilon= 0.1$ and the region $n \ge N = 10$ shaded.
+> Figure 5: The ratio $1 / n$, with the line $\varepsilon= 0.1$ and the region $n \ge 10$ shaded.
 >
 > Show code
 >
@@ -541,11 +541,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 15 (The ratio** $\ln x / x$, plotted) [Figure 6](#fig-log-linear-ratio) plots the ratio $\ln x / x$ from [Example 14](#exm-log-linear-limit) for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$. The ratio rises to a largest value of about $0.37$ and then falls toward $0$, as the limit in [Example 14](#exm-log-linear-limit) says it must.
+> **Example 15 (Plotting the ratio** $\ln x / x$) [Figure 6](#fig-log-linear-ratio) plots the ratio $\ln x / x$ from [Example 14](#exm-log-linear-limit) for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$. The ratio rises to a largest value of about $0.37$ and then falls toward $0$, as the limit in [Example 14](#exm-log-linear-limit) says it must.
 >
-> [![A curve of the ratio ln x / x for x from 1 to 100. It starts at 0, rises to a peak of about 0.37 at x = e, about 2.72, and then falls slowly toward 0, reaching about 0.05 at x = 100.](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png)](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png "Figure 6: The ratio \ln x / x for x \in \mathopen{}\left[1, 100\right]\mathclose{}, which tends to 0 as x grows.")
+> [![A curve of the ratio ln x / x for x from 1 to 100. It starts at 0, rises to a peak of about 0.37 at x = e, about 2.72, and then falls slowly toward 0, reaching about 0.05 at x = 100.](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png)](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png "Figure 6: The ratio \ln x / x for x \in \mathopen{}\left[1, 100\right]\mathclose{}, which tends to 0.")
 >
-> Figure 6: The ratio $\ln x / x$ for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$, which tends to $0$ as $x$ grows.
+> Figure 6: The ratio $\ln x / x$ for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$, which tends to $0$.
 >
 > Show code
 >
