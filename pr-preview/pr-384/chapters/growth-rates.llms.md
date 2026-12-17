@@ -16,7 +16,7 @@ Common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-16 20:20:06 (PST)
+Last modified: 2026-12-16 20:44:59 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -80,7 +80,11 @@ flowchart TB
 > - $\log_{10} 1000 = 3$, since $10^3 = 1000$;
 > - $\log_2 2^n = n$ for every integer $n$.
 >
-> The logarithm $\log_2 n$ grows by 1 each time $n$ doubles: $\log_2 (2 n) = \log_2 n + 1$, since $2^{\log_2 n + 1} = 2 \cdot 2^{\log_2 n} = 2 n$. In [Figure 1](#fig-logarithm), the large points at $n = 1, 2, 4, 8, 16$ climb one step each, while the gaps between them double.
+> The logarithm $\log_2 n$ grows by 1 each time $n$ doubles: $\log_2 (2 n) = \log_2 n + 1$, since $2^{\log_2 n + 1} = 2 \cdot 2^{\log_2 n} = 2 n$.
+
+> **NOTE:**
+>
+> **Example 2 (The logarithm, plotted)** In [Figure 1](#fig-logarithm), the large points at $n = 1, 2, 4, 8, 16$ climb one step each, while the gaps between them double.
 >
 > Show code
 >
@@ -121,14 +125,16 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (Factorials)**  
+> **Example 3 (Factorials)**  
 >
 > - ${{3}!} = 1 \cdot 2 \cdot 3 = 6$.
 > - ${{4}!} = 1 \cdot 2 \cdot 3 \cdot 4 = 24$.
 > - ${{5}!} = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$, which is the number of orders in which $5$ different books can stand on a shelf: $5$ choices for the first, then $4$ for the second, and so on.
 > - ${{0}!} = 1$, by the [definition of the factorial](#def-factorial).
+
+> **NOTE:**
 >
-> [Figure 2](#fig-factorial) plots these values with ${{1}!}$ and ${{2}!}$: each one is the one before it times $n$, so the points climb faster at each step.
+> **Example 4 (Factorials, plotted)** [Figure 2](#fig-factorial) plots ${{n}!}$ for $n = 0, \ldots, 5$: each value is the one before it times $n$, so the points climb faster at each step.
 >
 > Show code
 >
@@ -197,7 +203,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at the [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$ from 2 to 16. The $y$-axis is on a log scale, where equal steps up multiply the value by the same factor, so that $1$ and ${{16}!}$ fit on one plot. From $n = 4$ on, to the right of the dashed line, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem), from $1$ at the bottom to ${{n}!}$ at the top. To the left of the dashed line, the last two links of the chain fail: $3^2 = 9 > 8 = 2^3$. Also ${{n}!} < 2^n$ at $n = 2$ and $n = 3$, such as ${{3}!} = 6 < 8 = 2^3$. That failure is why the theorem starts at $n = 4$.
+> **Example 5 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at the [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$ from 2 to 16, on a log scale, where equal steps up multiply the value by the same factor. From $n = 4$ on, right of the dashed line, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem). To the left of the line the links $n^2 \le 2^n$ and $2^n \le {{n}!}$ fail because $3^2 > 2^3$ and ${{3}!} < 2^3$. So the theorem starts at $n = 4$.
 >
 > Show code
 >
@@ -254,9 +260,9 @@ flowchart TB
 > growth_chain_plot
 > ```
 >
-> [![Seven curves for n from 2 to 16 on a log-scale y-axis. From bottom to top at n = 16 they are 1, the logarithm of n to base 2, n, n times the logarithm of n, n squared, 2 to the n, and n factorial, which reaches about 2 times 10 to the 13. A dashed vertical line marks n = 4. Left of it, n squared is above 2 to the n at n = 3, and 2 to the n is above n factorial.](growth-rates_files/figure-html/growth-chain-plot-1.png)](growth-rates_files/figure-html/growth-chain-plot-1.png "Figure 3: The functions of Theorem 1 at n = 2, \ldots, 16, on a log scale. The dashed line marks n = 4, where the theorem starts.")
+> [![Seven curves for n from 2 to 16 on a log-scale y-axis. From bottom to top at n = 16 they are 1, the logarithm of n to base 2, n, n times the logarithm of n, n squared, 2 to the n, and n factorial, which reaches about 2 times 10 to the 13. A dashed vertical line marks n = 4. Left of it, n squared is above 2 to the n at n = 3, and 2 to the n is above n factorial.](growth-rates_files/figure-html/growth-chain-plot-1.png)](growth-rates_files/figure-html/growth-chain-plot-1.png "Figure 3: The functions of Theorem 1 at n = 2, \ldots, 16, on a log scale, with a dashed line at n = 4.")
 >
-> Figure 3: The [functions](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at $n = 2, \ldots, 16$, on a log scale. The dashed line marks $n = 4$, where the [theorem](../chapters/direct-proof.llms.md#def-theorem) starts.
+> Figure 3: The [functions](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at $n = 2, \ldots, 16$, on a log scale, with a dashed line at $n = 4$.
 
 > **NOTE:**
 >
@@ -308,7 +314,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (A loop, then a nested loop)** The algorithm `pairs` takes an array `A[1..n]` of numbers, where $n \ge 1$:
+> **Example 6 (A loop, then a nested loop)** The algorithm `pairs` takes an array `A[1..n]` of numbers, where $n \ge 1$:
 >
 > ``` text
 > procedure pairs(A, n)    // A[1..n] is an array of numbers, n >= 1
@@ -322,7 +328,11 @@ flowchart TB
 >     return s + t
 > ```
 >
-> Count each run of an assignment inside a loop as one step. The first loop takes $n$ steps, and the nested loops take $n \cdot n = n^2$ steps, as in [Solution 2](#sol-table-loops), so the algorithm takes $f(n) = n + n^2$ steps. Since $n \le n^2$ and $n^2 \le n^2$ for every natural number $n$, both $n = O(n^2)$ and $n^2 = O(n^2)$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$, so $f(n) = O(n^2)$ by [Theorem: Sums of big-O functions](../chapters/asymptotic-notation.llms.md#thm-sum-rule). Also $f(n) \ge n^2$, so $f(n) = \Omega(n^2)$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = 1$, $N = 1$. So $f(n) = \Theta(n^2)$ ([Definition: Big-Theta](../chapters/asymptotic-notation.llms.md#def-big-theta)): the nested loops decide the growth, and the first loop does not. [Figure 4](#fig-loops-in-sequence) shows this: the gap between $f(n)$ and $n^2$ is the $n$ steps of the first loop, which is small next to $n^2$ once $n$ is large. The step count $f(n)$ stays at or below $2 n^2$.
+> Count each run of an assignment inside a loop as one step. The first loop takes $n$ steps, and the nested loops take $n \cdot n = n^2$ steps, as in [Solution 2](#sol-table-loops), so the algorithm takes $f(n) = n + n^2$ steps. Since $n \le n^2$ and $n^2 \le n^2$ for every natural number $n$, both $n = O(n^2)$ and $n^2 = O(n^2)$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$, so $f(n) = O(n^2)$ by [Theorem: Sums of big-O functions](../chapters/asymptotic-notation.llms.md#thm-sum-rule). Also $f(n) \ge n^2$, so $f(n) = \Omega(n^2)$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = 1$, $N = 1$. So $f(n) = \Theta(n^2)$ ([Definition: Big-Theta](../chapters/asymptotic-notation.llms.md#def-big-theta)): the nested loops decide the growth, and the first loop does not.
+
+> **NOTE:**
+>
+> **Example 7 (The step count of pairs, plotted)** [Figure 4](#fig-loops-in-sequence) plots the step count $f(n) = n + n^2$ of `pairs`. The gap between $f(n)$ and $n^2$ is the $n$ steps of the first loop, which is small next to $n^2$ once $n$ is large, and $f(n)$ stays at or below $2 n^2$.
 >
 > Show code
 >
@@ -361,7 +371,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (A loop with the same recurrence as `pal`)** The algorithm `pal_loop` tests whether a string is a palindrome ([Definition: Palindrome](../chapters/recursion.llms.md#def-palindrome)) with a loop instead of recursion:
+> **Example 8 (A loop with the same recurrence as `pal`)** The algorithm `pal_loop` tests whether a string is a palindrome ([Definition: Palindrome](../chapters/recursion.llms.md#def-palindrome)) with a loop instead of recursion:
 >
 > ``` text
 > procedure pal_loop(s)    // s is a string s[1] s[2] ... s[n] of n symbols
@@ -379,7 +389,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/direct-proof.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
+> **Example 9 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/direct-proof.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
 >
 > - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$.
 > - $f(n) \ge 1$ since $n \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the definition of the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)), so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = \frac{1}{2}$, $N = 1$.
