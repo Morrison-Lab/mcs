@@ -44,6 +44,7 @@ source(file.path("..", "R", "plot_venn.R"))
 source(file.path("..", "R", "plot_one_venn.R"))
 with_b <- c("B", "A union B")
 with_c <- c("C", "A union C")
+# each panel draws two circles, so each panel name appears twice in a row
 union_circles <- data.frame(
   panel = rep(c(with_b, with_c), each = 2),
   set = c("A", "B", "A", "B", "A", "C", "A", "C"),

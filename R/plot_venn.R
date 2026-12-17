@@ -43,7 +43,11 @@ plot_venn <- function(circles, panels, labels = NULL, universe = "S") {
   plots <- lapply(names(panels), function(title) {
     sets <- in_panel(circles, title)
     text <- if (is.null(labels)) NULL else in_panel(labels, title)
+    # lint-project lints R/ without loading the package, so it cannot see
+    # plot_one_venn() in R/plot_one_venn.R
+    # nolint start: object_usage_linter.
     plot_one_venn(sets, grid, panels[[title]], text, universe)
+    # nolint end
   })
   stats::setNames(plots, names(panels))
 }
