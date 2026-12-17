@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -52,7 +52,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 1 (Filter in either order)** A [data pipeline](https://en.wikipedia.org/wiki/Pipeline_(software)) takes the [list](../chapters/recursion.llms.md#def-list) of [integers](../chapters/direct-proof.llms.md#def-integers) $3, 8, 12, 15, 20, 27, 30$ and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the [odd](../chapters/direct-proof.llms.md#def-odd) numbers among those (each step is a [filter](https://en.wikipedia.org/wiki/Filter_(higher-order_function))). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?
+> **Exercise 1 (Filter in either order)** A [data pipeline](https://en.wikipedia.org/wiki/Pipeline_(software)) takes the [list](../chapters/recursion.llms.md#def-list) of [integers](../chapters/divisibility.llms.md#def-integers) $3, 8, 12, 15, 20, 27, 30$ and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the [odd](../chapters/divisibility.llms.md#def-odd) numbers among those (each step is a [filter](https://en.wikipedia.org/wiki/Filter_(higher-order_function))). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?
 
 > **NOTE:**
 >
@@ -255,12 +255,12 @@ flowchart TB
 >
 > **Example 5 (Two kinds of odd number)** Claim: ${\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}$.
 >
-> ($\subseteq$) Let $x$ be in the left-hand side. If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$. If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$. Both $2k$ and $2k + 1$ are integers ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so either way $x$ is in the right-hand side.
+> ($\subseteq$) Let $x$ be in the left-hand side. If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$. If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$. Both $2k$ and $2k + 1$ are integers ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so either way $x$ is in the right-hand side.
 >
-> ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)).
+> ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)).
 >
-> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
-> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
 >
 > Either way, $x$ is in the left-hand side. So the two sets are equal ([Theorem 2](#thm-double-inclusion)).
 

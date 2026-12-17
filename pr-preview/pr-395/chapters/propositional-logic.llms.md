@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 > **NOTE:**
 >
@@ -84,7 +84,7 @@ Last modified: 2026-12-17 13:22:43 (PST)
 > **Example 1 (Propositions, and a sentence that is not one)**  
 >
 > - “$2 + 3 = 5$” is a proposition, and it is true.
-> - “$7$ is [even](../chapters/direct-proof.llms.md#def-even-odd)” is a proposition, and it is false.
+> - “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition, and it is false.
 > - “$x > 2$” is not a proposition on its own: it is true when $x = 3$ and false when $x = 1$, so it has no truth value until $x$ is given a value.
 
 > **NOTE:**
@@ -216,7 +216,7 @@ Last modified: 2026-12-17 13:22:43 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Truth values of connectives)** Let $P$ be “$2 + 3 = 5$”, which is true, and let $Q$ be “$7$ is [even](../chapters/direct-proof.llms.md#def-even-odd)”, which is false.
+> **Example 7 (Truth values of connectives)** Let $P$ be “$2 + 3 = 5$”, which is true, and let $Q$ be “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)”, which is false.
 >
 > - $\neg Q$, “$7$ is not even”, is true, because $Q$ is false.
 > - $P \land Q$ is false, because $Q$ is false.
@@ -501,7 +501,7 @@ Last modified: 2026-12-17 13:22:43 (PST)
 >
 > **Example 13 (“If and only if” with equal and different truth values)** Take $x = 4$.
 >
-> - “$x$ is [even](../chapters/direct-proof.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
+> - “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
 > - “$x > 3 \Leftrightarrow x > 5$” is false: $4 > 3$ is true, but $4 > 5$ is false.
 
 > **NOTE:**
@@ -546,6 +546,9 @@ Last modified: 2026-12-17 13:22:43 (PST)
 > - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook on propositional and first-order logic, with truth tables and natural deduction.
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers logic in Chapter 2, as a tool for writing proofs.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers the connectives and conditionals in Part I, with programs for building truth tables and checking proofs. The book is not free. Its software needs a paid registration for each student, so it is optional reading.
+
+> **NOTE:**
+>
 > - Michael Genesereth’s [*Introduction to Logic*](https://www.coursera.org/learn/logic-introduction), an online course from Stanford on Coursera, covers [propositional logic](../chapters/direct-proof.llms.md#def-propositional-logic) and then relational logic. Its [introductory video](https://www.youtube.com/watch?v=vk4xLZv1V2w) describes what the course covers.
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html), a free book that remixes Levasseur and Doerr’s [*Applied Discrete Structures*](https://discretemath.org/) with other open texts, covers [propositions](#def-proposition), [truth tables](https://icsatkcc.github.io/DM4CS/section4_2-truth-tables.html), equivalence, and the [laws of logic](https://icsatkcc.github.io/DM4CS/section4_4-logic-laws.html) in Sections 4.1 to 4.4.
 

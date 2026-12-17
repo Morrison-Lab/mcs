@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -748,7 +748,7 @@ Figure 9: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [
 >
 > **Example 16 (Closed and not closed)**  
 >
-> - The [even](../chapters/direct-proof.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
+> - The [even](../chapters/divisibility.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
 > - The odd integers are not closed under addition: $1$ and $3$ are odd, but $1 + 3 = 4$ is even.
 > - The [collection](../chapters/subsets.llms.md#def-collection) of all [subsets](../chapters/subsets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$ is closed under [union](../chapters/set-operations.llms.md#def-union): the union of two subsets of $S$ is again a [subset](../chapters/subsets.llms.md#def-subset) of $S$.
 

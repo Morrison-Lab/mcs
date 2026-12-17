@@ -6,7 +6,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -51,7 +51,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Double and add a power of 2)** A sequence ([Definition: Sequence](../chapters/induction.llms.md#def-sequence)) starts with $b_0 = 0$, and for every integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) $n \ge 1$ the term $b_n$ is twice the term before it, plus $2^n$. Find $b_1$, $b_2$, $b_3$, $b_4$ and $b_5$.
+> **Exercise 2 (Double and add a power of 2)** A sequence ([Definition: Sequence](../chapters/induction.llms.md#def-sequence)) starts with $b_0 = 0$, and for every integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) $n \ge 1$ the term $b_n$ is twice the term before it, plus $2^n$. Find $b_1$, $b_2$, $b_3$, $b_4$ and $b_5$.
 
 > **NOTE:**
 >

@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 13:22:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 13:56:52 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -448,7 +448,7 @@
 <p>In <a href="#/sol-root-trace" class="quarto-xref">Solution&nbsp;2</a>, the body of <code>root</code> runs four times, and its condition is tested five times: once before each pass through the body, and once more when the loop stops.</p>
 </div>
 </section><section class="slide level2"><div id="def-floor" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Floor)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/floor">floor</a></strong> <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> of a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_floor_ceiling">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is the largest <a href="../chapters/direct-proof.html#def-integers">integer</a> that is at most <span class="math inline">\(x\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Floor)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/floor">floor</a></strong> <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> of a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_floor_ceiling">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is the largest <a href="../chapters/divisibility.html#def-integers">integer</a> that is at most <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-floor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Floors)</strong></span> &nbsp;</p>
@@ -456,7 +456,7 @@
 <li>
 <span class="math inline">\(\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2\)</span>, by the <a href="#/def-floor">definition of the floor</a>.</li>
 <li>
-<span class="math inline">\(\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3\)</span>, because <span class="math inline">\(3\)</span> is already an <a href="../chapters/direct-proof.html#def-integers">integer</a>.</li>
+<span class="math inline">\(\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3\)</span>, because <span class="math inline">\(3\)</span> is already an <a href="../chapters/divisibility.html#def-integers">integer</a>.</li>
 <li>
 <span class="math inline">\(\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2\)</span>, because <span class="math inline">\(-2 \le -1.5 &lt; -1\)</span>.</li>
 </ul>
@@ -583,7 +583,7 @@ n &lt; (r + 1)^2,
 <span class="header-section-number">3</span> Termination</h1>
 
 </section><section class="slide level2"><div id="exr-halving-stops" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
+<p><span class="theorem-title"><strong>Exercise 4 (A loop that halves)</strong></span> The algorithm <code>halvings</code> takes a <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> and counts how many times <span class="math inline">\(n\)</span> can be halved, rounding down, before it reaches 1:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a>procedure halvings(n)    // n is a positive integer</span>
 <span id="cb5-2"><a aria-label="2"></a>    k := n</span>
 <span id="cb5-3"><a aria-label="3"></a>    c := 0</span>
@@ -594,7 +594,7 @@ n &lt; (r + 1)^2,
 <p>Here <code>floor(x)</code> is the floor <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> (<a href="#/def-floor" class="quarto-xref">Definition&nbsp;1</a>) of <span class="math inline">\(x\)</span>. Explain why the loop stops for every positive integer <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-halving-stops" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>First, <code>k</code> is a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> at every test of the guard. At the first test <span class="math inline">\(k = n\)</span>, a positive integer. If <span class="math inline">\(k\)</span> is a positive integer and the guard <span class="math inline">\(k \ge 2\)</span> is true, then <span class="math inline">\(k / 2 \ge 1\)</span>, so the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is an integer that is at least 1. So, by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, “<code>k</code> is a positive integer” is a <a href="#/def-loop-invariant">loop invariant</a>.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>First, <code>k</code> is a <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> at every test of the guard. At the first test <span class="math inline">\(k = n\)</span>, a positive integer. If <span class="math inline">\(k\)</span> is a positive integer and the guard <span class="math inline">\(k \ge 2\)</span> is true, then <span class="math inline">\(k / 2 \ge 1\)</span>, so the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is an integer that is at least 1. So, by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, “<code>k</code> is a positive integer” is a <a href="#/def-loop-invariant">loop invariant</a>.</p>
 <p>Second, each pass through the body makes <code>k</code> smaller: the new value is <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{} \le k / 2 &lt; k\)</span>, since <span class="math inline">\(k &gt; 0\)</span>. Both values are integers, so <code>k</code> decreases by at least 1.</p>
 <p>So, if the body runs at least <span class="math inline">\(j\)</span> times, then at the test after the first <span class="math inline">\(j\)</span> passes, <span class="math inline">\(1 \le k \le n - j\)</span>, and so <span class="math inline">\(j \le n - 1\)</span>. The body runs at most <span class="math inline">\(n - 1\)</span> times, and the loop stops.</p>
 </div>

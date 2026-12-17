@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -65,9 +65,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
+> *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
 >
-> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $x + y$ is not odd.
+> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $x + y$ is not odd.
 >
 > That proves “if $x = y$, then $x + y$ is not odd”. Why proving this proposition proves the one we were asked about is the subject of this section.
 
@@ -123,7 +123,7 @@ flowchart TB
 >
 > A direct proof would start from $5 \nmid xy$, which says only that $xy$ is not $5$ times an integer, and gives no equation to work with. By [De Morgan’s law for a conjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-logic), the negation of “$5 \nmid x$ and $5 \nmid y$” is “$5 \mid x$ or $5 \mid y$”, so the contrapositive ([Definition 1](#def-contrapositive)) is “if $5 \mid x$ or $5 \mid y$, then $5 \mid xy$”. We prove it by cases ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
 >
-> **Case 1:** $5 \mid x$. Then $x = 5c$ for some integer $c$ ([Definition: Divides](../chapters/direct-proof.llms.md#def-divides)), so
+> **Case 1:** $5 \mid x$. Then $x = 5c$ for some integer $c$ ([Definition: Divides](../chapters/divisibility.llms.md#def-divides)), so
 >
 > $$\begin{aligned}
 > xy
@@ -133,7 +133,7 @@ flowchart TB
 > && \text{(regroup the product)}
 > \end{aligned}$$
 >
-> and $c y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $5 \mid xy$.
+> and $c y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $5 \mid xy$.
 >
 > **Case 2:** $5 \mid y$. Then $y = 5d$ for some integer $d$, so $xy = x (5d) = 5 (x d)$, and $x d$ is an integer, so $5 \mid xy$.
 >
@@ -143,7 +143,7 @@ flowchart TB
 >
 > **Example 5 (If** $x^2 + 3x < 0$, then $x < 0$) Claim: for every [real number](../chapters/sets.llms.md#def-real-numbers) $x$, if $x^2 + 3x < 0$, then $x < 0$.
 >
-> A [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) would have to start from the [inequality](../chapters/direct-proof.llms.md#def-inequality) $x^2 + 3x < 0$, which says little about $x$ on its own. The contrapositive ([Definition 1](#def-contrapositive)) is “if $x \ge 0$, then $x^2 + 3x \ge 0$”, and its assumption is easier to use.
+> A [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) would have to start from the [inequality](../chapters/divisibility.llms.md#def-inequality) $x^2 + 3x < 0$, which says little about $x$ on its own. The contrapositive ([Definition 1](#def-contrapositive)) is “if $x \ge 0$, then $x^2 + 3x \ge 0$”, and its assumption is easier to use.
 >
 > Suppose $x \ge 0$. Then $x^2 = x \cdot x \ge 0$, because a product of two nonnegative numbers is nonnegative, and $3x \ge 0$, because $3 > 0$ and $x \ge 0$. So
 >
@@ -175,7 +175,7 @@ flowchart TB
 >
 > *Solution 3*. We prove the contrapositive ([Definition 2](#def-proof-by-contrapositive)): if $3 \mid n$, then $3 \mid n^2$.
 >
-> Suppose $3 \mid n$. Then $n = 3c$ for some integer $c$ ([Definition: Divides](../chapters/direct-proof.llms.md#def-divides)), so
+> Suppose $3 \mid n$. Then $n = 3c$ for some integer $c$ ([Definition: Divides](../chapters/divisibility.llms.md#def-divides)), so
 >
 > $$\begin{aligned}
 > n^2
@@ -187,7 +187,7 @@ flowchart TB
 > && \text{(write } 9 = 3 \cdot 3 \text{)}
 > \end{aligned}$$
 >
-> and $3 c^2$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $3 \mid n^2$. By [Theorem 1](#thm-contrapositive), this proves the original proposition.
+> and $3 c^2$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $3 \mid n^2$. By [Theorem 1](#thm-contrapositive), this proves the original proposition.
 
 # 2 Proof by contradiction
 
@@ -209,7 +209,7 @@ flowchart TB
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}$$
 >
-> and $2m + 3n$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $3 \mid 1$ ([Definition: Divides](../chapters/direct-proof.llms.md#def-divides)).
+> and $2m + 3n$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $3 \mid 1$ ([Definition: Divides](../chapters/divisibility.llms.md#def-divides)).
 >
 > But $3 \nmid 1$: since $3 \cdot 0 = 0 < 1 < 3 = 3 \cdot 1$, no integer $c$ has $3c = 1$. So $3 \mid 1$ and $3 \nmid 1$, which is impossible. The assumption must be false, so there are no integers $m$ and $n$ with $6m + 9n = 1$.
 
@@ -225,7 +225,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/direct-proof.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
+> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/divisibility.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
 >
 > $$\begin{aligned}
 > 2j &= 2k + 1
@@ -345,7 +345,7 @@ flowchart TB
 > && \text{(difference of squares)}
 > \end{aligned}$$
 >
-> Since $x \ge 1$ and $y \ge 1$, $x + y \ge 2$. Dividing both sides by $x + y$ gives $x - y = \frac{1}{x + y}$, and $0 < \frac{1}{x + y} \le \frac{1}{2}$, so $x - y$ is strictly between $0$ and $1$ and is not an integer. But $x - y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)). That is a contradiction, so there are no such $x$ and $y$.
+> Since $x \ge 1$ and $y \ge 1$, $x + y \ge 2$. Dividing both sides by $x + y$ gives $x - y = \frac{1}{x + y}$, and $0 < \frac{1}{x + y} \le \frac{1}{2}$, so $x - y$ is strictly between $0$ and $1$ and is not an integer. But $x - y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)). That is a contradiction, so there are no such $x$ and $y$.
 
 # 3 Irrational numbers
 
@@ -359,7 +359,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (Rational numbers)** A **rational number** ([Wikipedia contributors 2026g](#ref-wikipedia_rational_number)) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are integers ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) and $b \ne 0$. The set of rational numbers is written $\mathbb{Q}$:
+> **Definition 4 (Rational numbers)** A **rational number** ([Wikipedia contributors 2026g](#ref-wikipedia_rational_number)) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are integers ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) and $b \ne 0$. The set of rational numbers is written $\mathbb{Q}$:
 >
 > $$\mathbb{Q} \stackrel{\text{def}}{=}\mathopen{}\left\{\frac{a}{b} : a \in \mathbb{Z},\ b \in \mathbb{Z},\ b \ne 0\right\}\mathclose{}$$
 
@@ -386,7 +386,7 @@ flowchart TB
 >
 > **Example 11 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/direct-proof.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026h](#ref-wikipedia_square_root_of_2)).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/divisibility.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ ([Wikipedia contributors 2026h](#ref-wikipedia_square_root_of_2)).
 > - $\pi = 3.14159\ldots$ is irrational ([Wikipedia contributors 2026f](#ref-wikipedia_proof_that_pi_is_irrational)).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 
@@ -438,39 +438,39 @@ flowchart TB
 >
 > *Solution 7*.
 >
-> - $51 = 3 \cdot 17$, so $3$ divides $51$ ([Definition: Divides](../chapters/direct-proof.llms.md#def-divides)).
+> - $51 = 3 \cdot 17$, so $3$ divides $51$ ([Definition: Divides](../chapters/divisibility.llms.md#def-divides)).
 > - $57 = 3 \cdot 19$, so $3$ divides $57$.
 > - $53$ is not divisible by $2$, $3$, $5$ or $7$, because it lies strictly between two multiples of each: $2 \cdot 26 = 52 < 53 < 54 = 2 \cdot 27$, $3 \cdot 17 = 51 < 53 < 54 = 3 \cdot 18$, $5 \cdot 10 = 50 < 53 < 55 = 5 \cdot 11$, and $7 \cdot 7 = 49 < 53 < 56 = 7 \cdot 8$. A divisor $d$ of $53$ with $1 < d < 53$ would pair with $\frac{53}{d}$, and one of the two would be at most $7$, because $8 \cdot 8 = 64 > 53$. It would be one of $2, \ldots, 7$, and $4$ or $6$ would make $2$ a divisor too, since $2$ divides both ([Exercise: Divisors of divisors](../chapters/direct-proof.llms.md#exr-divides-transitive)). So $53$ has no positive divisors other than $1$ and $53$.
 
 > **NOTE:**
 >
-> **Definition 6 (Prime number)** An [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/direct-proof.llms.md#def-divides) it ([Wikipedia contributors 2026d](#ref-wikipedia_prime_number)).
+> **Definition 6 (Prime number)** An [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/divisibility.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it ([Wikipedia contributors 2026d](#ref-wikipedia_prime_number)).
 
 > **NOTE:**
 >
 > **Example 13 (Primes and non-primes)**  
 >
-> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/direct-proof.llms.md#def-divides) $7$, and no [integer](../chapters/direct-proof.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
+> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/divisibility.llms.md#def-divides) $7$, and no [integer](../chapters/divisibility.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
 > - $9$ is not prime, because $3$ divides $9$.
 > - $1$ is not prime, because the definition requires $n \ge 2$.
 
 > **NOTE:**
 >
-> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/direct-proof.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/direct-proof.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
+> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/divisibility.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/divisibility.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
 >
 > Under that rule, which integers would be [prime](#def-prime)?
 
 > **NOTE:**
 >
-> *Solution 8*. No [integer](../chapters/direct-proof.llms.md#def-integers) would be [prime](#def-prime).
+> *Solution 8*. No [integer](../chapters/divisibility.llms.md#def-integers) would be [prime](#def-prime).
 >
-> Every integer $a \ne 0$ would [divide](../chapters/direct-proof.llms.md#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
+> Every integer $a \ne 0$ would [divide](../chapters/divisibility.llms.md#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
 >
 > Under that rule, “$a$ divides $b$” would say only that $a \ne 0$ or $b = 0$. Requiring $c$ to be an integer is what gives the definition of divides, and the definition of prime built on it, something to say.
 
 > **NOTE:**
 >
-> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/direct-proof.llms.md#def-divides) $n$:
+> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
 >
 > $$p \mid n.
 > \tag{1}$$
@@ -505,7 +505,7 @@ flowchart TB
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}$$
 >
-> Since $s - t$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), $p \mid 1$. But $p \ge 2$, and $p \cdot 0 = 0 < 1 < p = p \cdot 1$, so no integer $c$ has $p c = 1$, and $p \nmid 1$. That is a contradiction, so there are infinitely many primes.
+> Since $s - t$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $p \mid 1$. But $p \ge 2$, and $p \cdot 0 = 0 < 1 < p = p \cdot 1$, so no integer $c$ has $p c = 1$, and $p \nmid 1$. That is a contradiction, so there are infinitely many primes.
 
 > **NOTE:**
 >

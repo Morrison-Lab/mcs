@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 13:22:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 13:56:52 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -359,7 +359,7 @@ x^2
 <div id="exm-biconditional-split" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Proving an “if and only if” in two parts)</strong></span> &nbsp;</p>
 <!-- no-figure: two short conditionals; nothing to plot -->
-<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>. By <a href="#/thm-biconditional-split">a biconditional is two conditionals</a>, to prove “<span class="math inline">\(n\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> <span class="math inline">\(n + 2\)</span> is even”, it is enough to prove both conditionals:</p>
+<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. By <a href="#/thm-biconditional-split">a biconditional is two conditionals</a>, to prove “<span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> <span class="math inline">\(n + 2\)</span> is even”, it is enough to prove both conditionals:</p>
 <ul>
 <li>If <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n + 2 = 2m + 2 = 2(m + 1)\)</span>, which is even, since <span class="math inline">\(m + 1\)</span> is an integer.</li>
 <li>If <span class="math inline">\(n + 2\)</span> is even, then <span class="math inline">\(n + 2 = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n = 2m - 2 = 2(m - 1)\)</span>, which is even, since <span class="math inline">\(m - 1\)</span> is an integer.</li>
@@ -405,11 +405,11 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 </ul>
 <p>By <a href="#/thm-equivalent-cycle" class="quarto-xref">Theorem&nbsp;2</a>, three conditionals show that all three have the same truth value.</p>
 <ul>
-<li><span class="math inline">\(P_1 \Rightarrow P_2\)</span>: if <span class="math inline">\(n = 2k + 1\)</span> (<a href="../chapters/direct-proof.html#def-odd">Definition: Odd integer</a>), then <span class="math inline">\(n + 1 = 2k + 2 = 2(k + 1)\)</span>.</li>
+<li><span class="math inline">\(P_1 \Rightarrow P_2\)</span>: if <span class="math inline">\(n = 2k + 1\)</span> (<a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>), then <span class="math inline">\(n + 1 = 2k + 2 = 2(k + 1)\)</span>.</li>
 <li><span class="math inline">\(P_2 \Rightarrow P_3\)</span>: if <span class="math inline">\(n + 1 = 2m\)</span>, then <span class="math inline">\(n - 1 = 2m - 2 = 2(m - 1)\)</span>.</li>
 <li><span class="math inline">\(P_3 \Rightarrow P_1\)</span>: if <span class="math inline">\(n - 1 = 2j\)</span>, then <span class="math inline">\(n = 2j + 1\)</span>.</li>
 </ul>
-<p>In each step the new multiplier, <span class="math inline">\(k + 1\)</span>, <span class="math inline">\(m - 1\)</span> or <span class="math inline">\(j\)</span>, is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>). Proving all six conditionals between pairs would have taken twice as many steps.</p>
+<p>In each step the new multiplier, <span class="math inline">\(k + 1\)</span>, <span class="math inline">\(m - 1\)</span> or <span class="math inline">\(j\)</span>, is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>). Proving all six conditionals between pairs would have taken twice as many steps.</p>
 <!-- no-figure: a chain of three conditionals; nothing to plot -->
 </div>
 </section>
@@ -418,10 +418,10 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <div id="exm-equivalent-cycle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Three equivalent statements)</strong></span> &nbsp;</p>
 <!-- no-figure: a short chain of implications; nothing to plot -->
-<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/direct-proof.html#def-integers">integer</a>, and let:</p>
+<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>, and let:</p>
 <ul>
-<li><span class="math inline">\(P_1\)</span> be “<span class="math inline">\(n\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a>”;</li>
-<li><span class="math inline">\(P_2\)</span> be “<span class="math inline">\(n + 1\)</span> is <a href="../chapters/direct-proof.html#def-odd">odd</a>”;</li>
+<li><span class="math inline">\(P_1\)</span> be “<span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”;</li>
+<li><span class="math inline">\(P_2\)</span> be “<span class="math inline">\(n + 1\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>”;</li>
 <li><span class="math inline">\(P_3\)</span> be “<span class="math inline">\(n + 2\)</span> is even”.</li>
 </ul>
 <p>If <span class="math inline">\(n = 2m\)</span>, then <span class="math inline">\(n + 1 = 2m + 1\)</span>, so <span class="math inline">\(P_1 \Rightarrow P_2\)</span>. If <span class="math inline">\(n + 1 = 2m + 1\)</span>, then <span class="math inline">\(n + 2 = 2(m + 1)\)</span>, so <span class="math inline">\(P_2 \Rightarrow P_3\)</span>. If <span class="math inline">\(n + 2 = 2m\)</span>, then <span class="math inline">\(n = 2(m - 1)\)</span>, so <span class="math inline">\(P_3 \Rightarrow P_1\)</span>. By <a href="#/thm-equivalent-cycle">a cycle of conditionals</a>, the three <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> are all true or all false. Three conditionals were enough, where checking each pair both ways would take six.</p>
@@ -480,9 +480,9 @@ x - y
 <section class="slide level2">
 
 <div id="exm-constructive-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A constructive proof)</strong></span> Claim: there are <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (A constructive proof)</strong></span> Claim: there are <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>.</p>
 <p>Proof: take <span class="math inline">\(m = 0\)</span> and <span class="math inline">\(n = 1\)</span>. Then <span class="math inline">\(m + n = 0 + 1 = 1\)</span>.</p>
-<p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#/def-constructive-proof">constructive proof</a>, since it names an <a href="../chapters/direct-proof.html#def-integers">integer</a> for each of the two <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>.</p>
+<p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#/def-constructive-proof">constructive proof</a>, since it names an <a href="../chapters/divisibility.html#def-integers">integer</a> for each of the two <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -518,8 +518,8 @@ x^y
 <section class="slide level2">
 
 <div id="exm-nonconstructive-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A non-constructive proof)</strong></span> Claim: among any three <a href="../chapters/direct-proof.html#def-integers">integers</a>, there are two that are both <a href="../chapters/direct-proof.html#def-even-odd">even</a> or both <a href="../chapters/direct-proof.html#def-odd">odd</a>.</p>
-<p>Proof: each <a href="../chapters/direct-proof.html#def-integers">integer</a> is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.</p>
+<p><span class="theorem-title"><strong>Example 7 (A non-constructive proof)</strong></span> Claim: among any three <a href="../chapters/divisibility.html#def-integers">integers</a>, there are two that are both <a href="../chapters/divisibility.html#def-even-odd">even</a> or both <a href="../chapters/divisibility.html#def-odd">odd</a>.</p>
+<p>Proof: each <a href="../chapters/divisibility.html#def-integers">integer</a> is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.</p>
 <p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#/def-nonconstructive-proof">non-constructive proof</a>, since it does not say which two of the integers share their parity.</p>
 </div>
 </section></section>
@@ -561,8 +561,8 @@ x^y
 <section class="slide level2">
 
 <div id="exm-disproof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A disproof)</strong></span> Claim: every <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> is <a href="../chapters/direct-proof.html#def-odd">odd</a>.</p>
-<p><a href="#/def-disproof">Disproof</a>: the <a href="../chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(2\)</span> is prime, and <span class="math inline">\(2\)</span> is not odd, since <span class="math inline">\(2 = 2k + 1\)</span> would need <span class="math inline">\(k = 1/2\)</span>, which is not an integer. So there is a prime that is not odd, which is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of the claim.</p>
+<p><span class="theorem-title"><strong>Example 9 (A disproof)</strong></span> Claim: every <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> is <a href="../chapters/divisibility.html#def-odd">odd</a>.</p>
+<p><a href="#/def-disproof">Disproof</a>: the <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(2\)</span> is prime, and <span class="math inline">\(2\)</span> is not odd, since <span class="math inline">\(2 = 2k + 1\)</span> would need <span class="math inline">\(k = 1/2\)</span>, which is not an integer. So there is a prime that is not odd, which is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of the claim.</p>
 <p>This disproof gives a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a>, <span class="math inline">\(2\)</span>.</p>
 </div>
 </section>
@@ -587,7 +587,7 @@ x^y
 <section class="slide level2">
 
 <div id="sol-six-four-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>The proposition is false. Applying <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a> to each of its two quantifiers in turn, its negation is “for all integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>, <span class="math inline">\(6m + 4n \ne 3\)</span>”, and we prove that. Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers. Then <span class="math inline">\(6m + 4n = 2(3m + 2n)\)</span>, and <span class="math inline">\(3m + 2n\)</span> is an integer (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n\)</span> is even (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>). But <span class="math inline">\(3 = 2 \cdot 1 + 1\)</span> is odd (<a href="../chapters/direct-proof.html#def-odd">Definition: Odd integer</a>), and no integer is both even and odd (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n \ne 3\)</span>.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The proposition is false. Applying <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a> to each of its two quantifiers in turn, its negation is “for all integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>, <span class="math inline">\(6m + 4n \ne 3\)</span>”, and we prove that. Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers. Then <span class="math inline">\(6m + 4n = 2(3m + 2n)\)</span>, and <span class="math inline">\(3m + 2n\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n\)</span> is even (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>). But <span class="math inline">\(3 = 2 \cdot 1 + 1\)</span> is odd (<a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>), and no integer is both even and odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n \ne 3\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">

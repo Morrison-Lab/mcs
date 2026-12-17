@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 > **NOTE:**
 >
@@ -305,7 +305,7 @@ Last modified: 2026-12-17 13:22:43 (PST)
 >
 > **Example 9 (Removing a double negation)**  
 >
-> Let $P$ be the [proposition](../chapters/propositional-logic.llms.md#def-proposition) “$7$ is [odd](../chapters/direct-proof.llms.md#def-odd)”. Then $\neg \neg P$ is “it is not the case that $7$ is not odd”. By [double negation](#thm-double-negation), $\neg \neg P$ says the same thing as $P$: $7$ is odd.
+> Let $P$ be the [proposition](../chapters/propositional-logic.llms.md#def-proposition) “$7$ is [odd](../chapters/divisibility.llms.md#def-odd)”. Then $\neg \neg P$ is “it is not the case that $7$ is not odd”. By [double negation](#thm-double-negation), $\neg \neg P$ says the same thing as $P$: $7$ is odd.
 
 > **NOTE:**
 >
@@ -512,7 +512,7 @@ Last modified: 2026-12-17 13:22:43 (PST)
 >
 > **Example 17 (Negating “every integer is even”)**  
 >
-> Let $S$ be the [integers](../chapters/direct-proof.llms.md#def-integers), and let $P(x)$ be “$x$ is [even](../chapters/direct-proof.llms.md#def-even-odd)”. By [De Morgan’s law for a universal quantifier](#thm-negate-quantifiers), $\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)$: the [negation](../chapters/propositional-logic.llms.md#def-not) of “every [integer](../chapters/direct-proof.llms.md#def-integers) is even” is “some integer is not even”. By [De Morgan’s law for an existential quantifier](#thm-negate-existential), $\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)$: the negation of “some integer is even” is “no integer is even”.
+> Let $S$ be the [integers](../chapters/divisibility.llms.md#def-integers), and let $P(x)$ be “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”. By [De Morgan’s law for a universal quantifier](#thm-negate-quantifiers), $\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)$: the [negation](../chapters/propositional-logic.llms.md#def-not) of “every [integer](../chapters/divisibility.llms.md#def-integers) is even” is “some integer is not even”. By [De Morgan’s law for an existential quantifier](#thm-negate-existential), $\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)$: the negation of “some integer is even” is “no integer is even”.
 
 > **NOTE:**
 >

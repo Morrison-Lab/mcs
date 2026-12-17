@@ -6,7 +6,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-17 13:22:43 (PST)
+Last modified: 2026-12-17 13:56:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -85,7 +85,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Recursive definition)** Let $n_0$ be an integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)). A **[recursive definition](https://en.wiktionary.org/wiki/recursive_definition)** ([Wikipedia contributors 2026e](#ref-wikipedia_recursive_definition)) of a function ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) $f$ on the integers $n \ge n_0$ has two parts:
+> **Definition 1 (Recursive definition)** Let $n_0$ be an integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)). A **[recursive definition](https://en.wiktionary.org/wiki/recursive_definition)** ([Wikipedia contributors 2026e](#ref-wikipedia_recursive_definition)) of a function ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) $f$ on the integers $n \ge n_0$ has two parts:
 >
 > 1.  *Base case:* the value of $f$ is given directly at $n_0$, and possibly at a few more of the smallest inputs.
 > 2.  *Recursive rule:* $f(n)$ at every other input $n$ is given in terms of the values of $f$ at inputs that are smaller than $n$ and at least $n_0$.
@@ -164,7 +164,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (The natural numbers, defined recursively)** The natural numbers ([Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) are a recursively defined set ([Definition 2](#def-recursive-set)). The [base case](#def-recursive-set) is $0 \in \mathbb{N}$, and the recursive rule is that if $n \in \mathbb{N}$, then $n + 1 \in \mathbb{N}$. The base case gives 0, one application of the rule gives $0 + 1 = 1$, a second gives $1 + 1 = 2$, and so on. The [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) have the same recursive rule, with the base case 1.
+> **Example 4 (The natural numbers, defined recursively)** The natural numbers ([Definition: Natural numbers](../chapters/sets.llms.md#def-natural-numbers)) are a recursively defined set ([Definition 2](#def-recursive-set)). The [base case](#def-recursive-set) is $0 \in \mathbb{N}$, and the recursive rule is that if $n \in \mathbb{N}$, then $n + 1 \in \mathbb{N}$. The base case gives 0, one application of the rule gives $0 + 1 = 1$, a second gives $1 + 1 = 2$, and so on. The [positive integers](../chapters/divisibility.llms.md#def-positive-integer) have the same recursive rule, with the base case 1.
 
 > **NOTE:**
 >
@@ -476,42 +476,42 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 7 (The largest common divisor of 12 and 18)** Find the largest [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) that [divides](../chapters/direct-proof.llms.md#def-divides) both 12 and 18.
+> **Exercise 7 (The largest common divisor of 12 and 18)** Find the largest [positive integer](../chapters/divisibility.llms.md#def-positive-integer) that [divides](../chapters/divisibility.llms.md#def-divides) both 12 and 18.
 
 > **NOTE:**
 >
-> *Solution 7*. Each of 1, 2, 3, 4, 6, and 12 [divides](../chapters/direct-proof.llms.md#def-divides) 12, and no other [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) does. Of those six [integers](../chapters/direct-proof.llms.md#def-integers), 1, 2, 3, and 6 also divide 18, since $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6 = 6 \cdot 3$, while 4 and 12 do not. So the largest positive integer that divides both 12 and 18 is 6.
+> *Solution 7*. Each of 1, 2, 3, 4, 6, and 12 [divides](../chapters/divisibility.llms.md#def-divides) 12, and no other [positive integer](../chapters/divisibility.llms.md#def-positive-integer) does. Of those six [integers](../chapters/divisibility.llms.md#def-integers), 1, 2, 3, and 6 also divide 18, since $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6 = 6 \cdot 3$, while 4 and 12 do not. So the largest positive integer that divides both 12 and 18 is 6.
 
 > **NOTE:**
 >
-> **Definition 10 (Common divisor)** Let $a$ and $b$ each be an [integer](../chapters/direct-proof.llms.md#def-integers). An integer $d$ is a **[common divisor](https://en.wikipedia.org/wiki/Common_divisor)** of $a$ and $b$ ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)) if $d$ [divides](../chapters/direct-proof.llms.md#def-divides) both $a$ and $b$, that is, $d \mid a$ and $d \mid b$.
+> **Definition 10 (Common divisor)** Let $a$ and $b$ each be an [integer](../chapters/divisibility.llms.md#def-integers). An integer $d$ is a **[common divisor](https://en.wikipedia.org/wiki/Common_divisor)** of $a$ and $b$ ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)) if $d$ [divides](../chapters/divisibility.llms.md#def-divides) both $a$ and $b$, that is, $d \mid a$ and $d \mid b$.
 
 > **NOTE:**
 >
-> **Definition 11 (Greatest common divisor,** $\gcd(a, b)$) Let $a$ and $b$ each be an [integer](../chapters/direct-proof.llms.md#def-integers), not both 0. The **[greatest common divisor](https://en.wiktionary.org/wiki/greatest_common_divisor)** of $a$ and $b$, denoted $\gcd(a, b)$ ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)), is the largest [common divisor](#def-common-divisor) of $a$ and $b$.
+> **Definition 11 (Greatest common divisor,** $\gcd(a, b)$) Let $a$ and $b$ each be an [integer](../chapters/divisibility.llms.md#def-integers), not both 0. The **[greatest common divisor](https://en.wiktionary.org/wiki/greatest_common_divisor)** of $a$ and $b$, denoted $\gcd(a, b)$ ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)), is the largest [common divisor](#def-common-divisor) of $a$ and $b$.
 
 > **NOTE:**
 >
-> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/direct-proof.llms.md#def-integers) is [divisible](../chapters/direct-proof.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ ([Koltun 2008](#ref-koltun2008cs103x), Theorem 4.2.1(b)), so $a$ and $b$ have [finitely many](../chapters/sets.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/direct-proof.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)).
+> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/divisibility.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ ([Koltun 2008](#ref-koltun2008cs103x), Theorem 4.2.1(b)), so $a$ and $b$ have [finitely many](../chapters/sets.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)).
 
 > **NOTE:**
 >
 > **Example 13 (Three greatest common divisors)**  
 >
 > - The [greatest common divisor](#def-gcd) $\gcd(12, 18)$ is 6, by [Exercise 7](#exr-common-divisors).
-> - $\gcd(9, 0) = 9$: every [integer](../chapters/direct-proof.llms.md#def-integers) [divides](../chapters/direct-proof.llms.md#def-divides) 0, since $0 = d \cdot 0$, so the [common divisors](#def-common-divisor) of 9 and 0 are the divisors of 9, and the largest divisor of 9 is 9.
+> - $\gcd(9, 0) = 9$: every [integer](../chapters/divisibility.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, since $0 = d \cdot 0$, so the [common divisors](#def-common-divisor) of 9 and 0 are the divisors of 9, and the largest divisor of 9 is 9.
 > - $\gcd(-8, 12) = 4$: an integer $d$ divides $-8$ exactly when $d$ divides 8, so the common divisors of $-8$ and 12 are those of 8 and 12, which are $\pm 1$, $\pm 2$, and $\pm 4$.
 
 > **NOTE:**
 >
-> **Lemma 1 (Replacing a number by its remainder keeps the greatest common divisor)** Let $b$ be a nonzero [integer](../chapters/direct-proof.llms.md#def-integers), and let $a$, $q$, and $r$ be integers with $a = q b + r$. Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$, so replacing $a$ by $r$ keeps the [greatest common divisor](#def-gcd) ([Koltun 2008](#ref-koltun2008cs103x), Lemma 4.3.1):
+> **Lemma 1 (Replacing a number by its remainder keeps the greatest common divisor)** Let $b$ be a nonzero [integer](../chapters/divisibility.llms.md#def-integers), and let $a$, $q$, and $r$ be integers with $a = q b + r$. Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$, so replacing $a$ by $r$ keeps the [greatest common divisor](#def-gcd) ([Koltun 2008](#ref-koltun2008cs103x), Lemma 4.3.1):
 >
 > $$\gcd(a, b) = \gcd(b, r).
 > \tag{1}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $d$ be a [common divisor](#def-common-divisor) of $b$ and $r$. Then $b = d s$ and $r = d t$ for some [integers](../chapters/direct-proof.llms.md#def-integers) $s$ and $t$, by the definition of [divides](../chapters/direct-proof.llms.md#def-divides), so
+> *Proof*. Let $d$ be a [common divisor](#def-common-divisor) of $b$ and $r$. Then $b = d s$ and $r = d t$ for some [integers](../chapters/divisibility.llms.md#def-integers) $s$ and $t$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides), so
 >
 > $$a = q b + r = q d s + d t = d (q s + t).
 > \tag{2}$$
@@ -529,11 +529,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 8 (The greatest common divisor of 252 and 198)** Find the [greatest common divisor](#def-gcd) $\gcd(252, 198)$ by applying [Lemma 1](#lem-gcd-remainder) with $r$ the [remainder](../chapters/direct-proof.llms.md#def-remainder) of the first number modulo the second, until the second number is 0.
+> **Exercise 8 (The greatest common divisor of 252 and 198)** Find the [greatest common divisor](#def-gcd) $\gcd(252, 198)$ by applying [Lemma 1](#lem-gcd-remainder) with $r$ the [remainder](../chapters/divisibility.llms.md#def-remainder) of the first number modulo the second, until the second number is 0.
 
 > **NOTE:**
 >
-> *Solution 8*. Each row [divides](../chapters/direct-proof.llms.md#def-divides) the first number by the second, and [Lemma 1](#lem-gcd-remainder) replaces the pair by the second number and the [remainder](../chapters/direct-proof.llms.md#def-remainder).
+> *Solution 8*. Each row [divides](../chapters/divisibility.llms.md#def-divides) the first number by the second, and [Lemma 1](#lem-gcd-remainder) replaces the pair by the second number and the [remainder](../chapters/divisibility.llms.md#def-remainder).
 >
 > |   Pair   |         Division         | Next pair |
 > |:--------:|:------------------------:|:---------:|
@@ -542,16 +542,16 @@ flowchart TB
 > |  54, 36  |  $54 = 1 \cdot 36 + 18$  |  36, 18   |
 > |  36, 18  |  $36 = 2 \cdot 18 + 0$   |   18, 0   |
 >
-> So $\gcd(252, 198) = \gcd(18, 0) = 18$, since the largest divisor of 18 is 18 and every [integer](../chapters/direct-proof.llms.md#def-integers) divides 0.
+> So $\gcd(252, 198) = \gcd(18, 0) = 18$, since the largest divisor of 18 is 18 and every [integer](../chapters/divisibility.llms.md#def-integers) divides 0.
 
 > **NOTE:**
 >
 > **Definition 12 (Euclid’s algorithm)** **[Euclid’s algorithm](https://en.wiktionary.org/wiki/Euclid%27s_algorithm)** ([Koltun 2008, sec. 4.3](#ref-koltun2008cs103x)) is the [recursive algorithm](#def-recursive-algorithm) that computes the [greatest common divisor](#def-gcd) $\gcd(a, b)$ for [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers) $a$ and $b$, not both 0:
 >
 > - [base case](#def-recursive-algorithm): if $b = 0$, it returns $a$;
-> - recursive rule: if $b > 0$, it returns $\gcd\mathopen{}\left(b, {a \bmod b}\right)\mathclose{}$, where ${a \bmod b}$ is the [remainder of](../chapters/direct-proof.llms.md#def-remainder) $a$ modulo $b$.
+> - recursive rule: if $b > 0$, it returns $\gcd\mathopen{}\left(b, {a \bmod b}\right)\mathclose{}$, where ${a \bmod b}$ is the [remainder of](../chapters/divisibility.llms.md#def-remainder) $a$ modulo $b$.
 >
-> The base case is right because every [integer](../chapters/direct-proof.llms.md#def-integers) [divides](../chapters/direct-proof.llms.md#def-divides) 0, so the largest [common divisor](#def-common-divisor) of $a$ and 0 is $a$. The recursive rule is right by [Lemma 1](#lem-gcd-remainder), since $a = q b + {a \bmod b}$. Each recursive call has a smaller second number, since ${a \bmod b} < b$, and the second number is never negative, so the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) reaches the base case.
+> The base case is right because every [integer](../chapters/divisibility.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, so the largest [common divisor](#def-common-divisor) of $a$ and 0 is $a$. The recursive rule is right by [Lemma 1](#lem-gcd-remainder), since $a = q b + {a \bmod b}$. Each recursive call has a smaller second number, since ${a \bmod b} < b$, and the second number is never negative, so the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) reaches the base case.
 
 > **NOTE:**
 >
@@ -585,11 +585,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 9 (Writing 18 from 252 and 198)** [Exercise 8](#exr-euclid-trace) found that $\gcd(252, 198) = 18$. Find [integers](../chapters/direct-proof.llms.md#def-integers) $u$ and $v$ with $18 = 252 u + 198 v$, by solving each line of the table in [Solution 8](#sol-euclid-trace) for its [remainder](../chapters/direct-proof.llms.md#def-remainder) and substituting, starting from the last line with a nonzero remainder.
+> **Exercise 9 (Writing 18 from 252 and 198)** [Exercise 8](#exr-euclid-trace) found that $\gcd(252, 198) = 18$. Find [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with $18 = 252 u + 198 v$, by solving each line of the table in [Solution 8](#sol-euclid-trace) for its [remainder](../chapters/divisibility.llms.md#def-remainder) and substituting, starting from the last line with a nonzero remainder.
 
 > **NOTE:**
 >
-> *Solution 9*. Solved for their [remainders](../chapters/direct-proof.llms.md#def-remainder), the first three lines of the table in [Solution 8](#sol-euclid-trace) say
+> *Solution 9*. Solved for their [remainders](../chapters/divisibility.llms.md#def-remainder), the first three lines of the table in [Solution 8](#sol-euclid-trace) say
 >
 > $$\begin{aligned}
 > 54 &= 252 - 1 \cdot 198,
@@ -619,25 +619,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 13 (Integer linear combination)** Let $a$ and $b$ each be an [integer](../chapters/direct-proof.llms.md#def-integers). An integer $z$ is an **[integer](https://en.wiktionary.org/wiki/integer) [linear combination](https://en.wiktionary.org/wiki/linear_combination)** of $a$ and $b$ ([Koltun 2008, sec. 4.2](#ref-koltun2008cs103x)) if there are integers $u$ and $v$ with
+> **Definition 13 (Integer linear combination)** Let $a$ and $b$ each be an [integer](../chapters/divisibility.llms.md#def-integers). An integer $z$ is an **[integer](https://en.wiktionary.org/wiki/integer) [linear combination](https://en.wiktionary.org/wiki/linear_combination)** of $a$ and $b$ ([Koltun 2008, sec. 4.2](#ref-koltun2008cs103x)) if there are integers $u$ and $v$ with
 >
 > $$z = u a + v b.
 > \tag{6}$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Bezout’s identity: the greatest common divisor is an integer linear combination)** Let $a$ and $b$ each be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), not both 0. Then the [greatest common divisor](#def-gcd) of $a$ and $b$ is an [integer linear combination](#def-integer-combination) of $a$ and $b$ ([Koltun 2008](#ref-koltun2008cs103x), Theorem 4.4.1): there are [integers](../chapters/direct-proof.llms.md#def-integers) $u$ and $v$ with
+> **Theorem 1 (Bezout’s identity: the greatest common divisor is an integer linear combination)** Let $a$ and $b$ each be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), not both 0. Then the [greatest common divisor](#def-gcd) of $a$ and $b$ is an [integer linear combination](#def-integer-combination) of $a$ and $b$ ([Koltun 2008](#ref-koltun2008cs103x), Theorem 4.4.1): there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with
 >
 > $$\gcd(a, b) = u a + v b.
 > \tag{7}$$
 
 > **NOTE:**
 >
-> *Proof*. The proof is by [strong induction](../chapters/induction.llms.md#def-strong-induction) on $b$, starting at $b = 0$. Let $P(b)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0, there are [integers](../chapters/direct-proof.llms.md#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$”.
+> *Proof*. The proof is by [strong induction](../chapters/induction.llms.md#def-strong-induction) on $b$, starting at $b = 0$. Let $P(b)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0, there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$”.
 >
-> Suppose $b = 0$, so $a > 0$. Then $a$ [divides](../chapters/direct-proof.llms.md#def-divides) both $a$ and 0, and no divisor of $a$ is larger than $a$, so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
+> Suppose $b = 0$, so $a > 0$. Then $a$ [divides](../chapters/divisibility.llms.md#def-divides) both $a$ and 0, and no divisor of $a$ is larger than $a$, so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
 >
-> Suppose $b \ge 1$, and that $P(k)$ holds for every integer $k \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. By [Theorem: Each integer is](../chapters/direct-proof.llms.md#thm-quotient-remainder) $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$, $a = q b + r$ for some integers $q$ and $r$ with $r \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. Since $b \ge 1$, the pair $b$ and $r$ is not both 0, so the [strong induction hypothesis](../chapters/induction.llms.md#def-strong-induction) $P(r)$, applied with $b$ in place of $a$, gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$. Then
+> Suppose $b \ge 1$, and that $P(k)$ holds for every integer $k \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. By [Theorem: Each integer is](../chapters/divisibility.llms.md#thm-quotient-remainder) $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$, $a = q b + r$ for some integers $q$ and $r$ with $r \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. Since $b \ge 1$, the pair $b$ and $r$ is not both 0, so the [strong induction hypothesis](../chapters/induction.llms.md#def-strong-induction) $P(r)$, applied with $b$ in place of $a$, gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$. Then
 >
 > $$\begin{aligned}
 > \gcd(a, b)
@@ -656,7 +656,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 10 (Undoing multiplication by 7 modulo 40)** Find an [integer](../chapters/direct-proof.llms.md#def-integers) $x$ with $x \in {\mathopen{}\left\{0, 1, \ldots, 39\right\}\mathclose{}}$ such that $7 x$ is [congruent](../chapters/direct-proof.llms.md#def-congruence) to 1 modulo 40.
+> **Exercise 10 (Undoing multiplication by 7 modulo 40)** Find an [integer](../chapters/divisibility.llms.md#def-integers) $x$ with $x \in {\mathopen{}\left\{0, 1, \ldots, 39\right\}\mathclose{}}$ such that $7 x$ is [congruent](../chapters/divisibility.llms.md#def-congruence) to 1 modulo 40.
 
 > **NOTE:**
 >
@@ -686,18 +686,18 @@ flowchart TB
 > \end{aligned}
 > \tag{9}$$
 >
-> So $7 \cdot (-17) - 1 = -3 \cdot 40$, and 40 [divides](../chapters/direct-proof.llms.md#def-divides) $7 \cdot (-17) - 1$. By [Theorem: Two integers are congruent modulo](../chapters/direct-proof.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $7 \cdot (-17) \equiv 1 \pmod{40}$. Adding 40 to $-17$ keeps the [congruence](../chapters/direct-proof.llms.md#def-congruence) and gives $x = 23$. To check: $7 \cdot 23 = 161 = 4 \cdot 40 + 1$.
+> So $7 \cdot (-17) - 1 = -3 \cdot 40$, and 40 [divides](../chapters/divisibility.llms.md#def-divides) $7 \cdot (-17) - 1$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $7 \cdot (-17) \equiv 1 \pmod{40}$. Adding 40 to $-17$ keeps the [congruence](../chapters/divisibility.llms.md#def-congruence) and gives $x = 23$. To check: $7 \cdot 23 = 161 = 4 \cdot 40 + 1$.
 
 > **NOTE:**
 >
-> **Definition 14 (Inverse modulo** $n$) Let $n$ be a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer), and let $a$ be an [integer](../chapters/direct-proof.llms.md#def-integers). An integer $x$ is an **inverse of** $a$ modulo $n$ ([Koltun 2008, sec. 6.2](#ref-koltun2008cs103x)) if $a x$ is [congruent](../chapters/direct-proof.llms.md#def-congruence) to 1 modulo $n$:
+> **Definition 14 (Inverse modulo** $n$) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be an [integer](../chapters/divisibility.llms.md#def-integers). An integer $x$ is an **inverse of** $a$ modulo $n$ ([Koltun 2008, sec. 6.2](#ref-koltun2008cs103x)) if $a x$ is [congruent](../chapters/divisibility.llms.md#def-congruence) to 1 modulo $n$:
 >
 > $$a x \equiv 1 \pmod{n}.
 > \tag{10}$$
 
 > **NOTE:**
 >
-> **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1 ([Koltun 2008](#ref-koltun2008cs103x), Theorem 6.2.1):
+> **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1 ([Koltun 2008](#ref-koltun2008cs103x), Theorem 6.2.1):
 >
 > $$\mathopen{}\left(\exists x \in \mathbb{Z}: a x \equiv 1 \pmod{n}\right)\mathclose{}
 > \iff
@@ -706,15 +706,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. Suppose first that $\gcd(a, n) = 1$. By [Theorem 1](#thm-bezout), $1 = u a + v n$ for some integers $u$ and $v$, so $a u - 1 = (-v) n$, with $-v$ an [integer](../chapters/direct-proof.llms.md#def-integers), and $n$ [divides](../chapters/direct-proof.llms.md#def-divides) $a u - 1$. By [Theorem: Two integers are congruent modulo](../chapters/direct-proof.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $a u \equiv 1 \pmod{n}$, so $u$ is an [inverse of](#def-modular-inverse) $a$ modulo $n$.
+> *Proof*. Suppose first that $\gcd(a, n) = 1$. By [Theorem 1](#thm-bezout), $1 = u a + v n$ for some integers $u$ and $v$, so $a u - 1 = (-v) n$, with $-v$ an [integer](../chapters/divisibility.llms.md#def-integers), and $n$ [divides](../chapters/divisibility.llms.md#def-divides) $a u - 1$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $a u \equiv 1 \pmod{n}$, so $u$ is an [inverse of](#def-modular-inverse) $a$ modulo $n$.
 >
-> Suppose instead that $a x \equiv 1 \pmod{n}$ for some integer $x$. By [Theorem: Two integers are congruent modulo](../chapters/direct-proof.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $1 = a x - k n$. Let $d$ be a [common divisor](#def-common-divisor) of $a$ and $n$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then $1 = d (s x - k t)$, so $d$ divides 1, and $d \le 1$. Since 1 is itself a common divisor of $a$ and $n$, $\gcd(a, n) = 1$.
+> Suppose instead that $a x \equiv 1 \pmod{n}$ for some integer $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $1 = a x - k n$. Let $d$ be a [common divisor](#def-common-divisor) of $a$ and $n$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then $1 = d (s x - k t)$, so $d$ divides 1, and $d \le 1$. Since 1 is itself a common divisor of $a$ and $n$, $\gcd(a, n) = 1$.
 
 > **NOTE:**
 >
 > **Example 15 (6 has no inverse modulo 9)**  
 >
-> Since 3 [divides](../chapters/direct-proof.llms.md#def-divides) both 6 and 9, $\gcd(6, 9) = 3$, so by [Theorem 2](#thm-modular-inverse), 6 has no [inverse modulo 9](#def-modular-inverse). Checking every $x$ from 0 to 8 agrees: the [remainders](../chapters/direct-proof.llms.md#def-remainder) of $6 x$ modulo 9 are 0, 6, 3, 0, 6, 3, 0, 6 and 3, and none of them is 1.
+> Since 3 [divides](../chapters/divisibility.llms.md#def-divides) both 6 and 9, $\gcd(6, 9) = 3$, so by [Theorem 2](#thm-modular-inverse), 6 has no [inverse modulo 9](#def-modular-inverse). Checking every $x$ from 0 to 8 agrees: the [remainders](../chapters/divisibility.llms.md#def-remainder) of $6 x$ modulo 9 are 0, 6, 3, 0, 6, 3, 0, 6 and 3, and none of them is 1.
 
 > **NOTE:**
 >
@@ -735,7 +735,7 @@ flowchart TB
 > ; '(18 4 -5)
 > ```
 >
-> The answer matches [Solution 9](#sol-bezout-search). By the proof of [Theorem 2](#thm-modular-inverse), when $\gcd(a, n) = 1$, the $u$ that `bezout` returns is an [inverse of](#def-modular-inverse) $a$ modulo $n$, and its [remainder modulo](../chapters/direct-proof.llms.md#def-remainder) $n$ is an inverse between 0 and $n - 1$. The function `inverse` returns that remainder, or `#f` when $\gcd(a, n) \ne 1$:
+> The answer matches [Solution 9](#sol-bezout-search). By the proof of [Theorem 2](#thm-modular-inverse), when $\gcd(a, n) = 1$, the $u$ that `bezout` returns is an [inverse of](#def-modular-inverse) $a$ modulo $n$, and its [remainder modulo](../chapters/divisibility.llms.md#def-remainder) $n$ is an inverse between 0 and $n - 1$. The function `inverse` returns that remainder, or `#f` when $\gcd(a, n) \ne 1$:
 >
 > ``` racket
 > (define (inverse a n)
@@ -805,7 +805,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 17 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 15](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)) integer.
+> **Example 17 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 15](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)) integer.
 >
 > **Base case.** The base case names 1, and $1 = 2 \cdot 0 + 1$ is positive and odd.
 >
@@ -870,7 +870,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 5 (The function** $d$ counts digits) Let $d$ be the function of [Example 3](#exm-digit-count). For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
+> **Theorem 5 (The function** $d$ counts digits) Let $d$ be the function of [Example 3](#exm-digit-count). For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
 >
 > $$10^{d(n) - 1} \le n < 10^{d(n)},$$
 >
