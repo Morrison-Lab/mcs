@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-17 01:06:12 (PST)
+Last modified: 2026-12-17 01:59:26 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -283,17 +283,24 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. On the left, $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. On the right, $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
+> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. In [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
 >
-> [![Two Venn diagrams, each with circles A and B in a rectangle S, and the intersection of A and B shaded. On the left, titled "A = {2, 4}", circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded. On the right, titled "A = {2, 5}", the circles overlap; the shaded overlap holds 2, A alone holds 5, and B alone holds 1, 3 and 4.](set-proofs_files/figure-html/subset-intersection-venn-plot-1.png)](set-proofs_files/figure-html/subset-intersection-venn-plot-1.png "Figure 2: A \cap B shaded, with A inside B (left) and A not inside B (right).")
+> [![A Venn diagram with circles A and B in a rectangle S. Circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded as the intersection.](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png)](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png "Figure 2 (a): A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}")
 >
-> Figure 2: $A \cap B$ shaded, with $A$ inside $B$ (left) and $A$ not inside $B$ (right).
+> \(a\) $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$
+>
+> [![A Venn diagram with overlapping circles A and B in a rectangle S. The shaded overlap holds 2, A alone holds 5, and B alone holds 1, 3 and 4.](set-proofs_files/figure-html/fig-subset-intersection-venn-2.png)](set-proofs_files/figure-html/fig-subset-intersection-venn-2.png "Figure 2 (b): A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}")
+>
+> \(b\) $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$
+>
+> Figure 2: $A \cap B$ shaded for $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$, with $A$ inside $B$ and with $A$ not inside $B$.
 >
 > Show code
 >
 > ``` downlit
 > # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
 > source(file.path("..", "R", "plot_venn.R"))
+> source(file.path("..", "R", "plot_one_venn.R"))
 > nested <- "A = {2, 4}"
 > crossing <- "A = {2, 5}"
 > subset_circles <- data.frame(
@@ -317,7 +324,7 @@ flowchart TB
 >   ),
 >   labels = subset_elements
 > )
-> subset_intersection_venn
+> invisible(lapply(subset_intersection_venn, print))
 > ```
 
 > **NOTE:**
@@ -366,17 +373,32 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 8](#exm-de-morgan) in the regions of a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). The left panel shades $(A \cup B)^c$, the points outside both circles. The right panel shades $A^c \cap B^c$, the points outside $A$ that are also outside $B$. The two shaded regions are the same, as [Theorem 4](#thm-de-morgan) says.
+> **Example 9 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 8](#exm-de-morgan) in a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). [Figure 3 (b)](#fig-de-morgan-venn-2) and [Figure 3 (c)](#fig-de-morgan-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 3 (d)](#fig-de-morgan-venn-4) shades their [intersection](../chapters/set-operations.llms.md#def-intersection), the same region as $(A \cup B)^c$ in [Figure 3 (a)](#fig-de-morgan-venn-1).
 >
-> [![Two copies of a Venn diagram: a rectangle S holding overlapping circles A and B. The faces 4 and 6 are in A only, 2 is in both circles, 1 and 3 are in B only, and 5 is outside both. The left copy is titled "the complement of A union B" and the right copy "the complements of A and B, intersected". In both copies exactly the part of S outside both circles, which holds 5, is shaded.](set-proofs_files/figure-html/de-morgan-venn-plot-1.png)](set-proofs_files/figure-html/de-morgan-venn-plot-1.png "Figure 3: (A \cup B)^c (left) and A^c \cap B^c (right) shaded, for the die faces of Example 8.")
+> [![A Venn diagram: a rectangle S holding overlapping circles A and B. The faces 4 and 6 are in A only, 2 is in both circles, 1 and 3 are in B only, and 5 is outside both. Only the part outside both circles, which holds 5, is shaded.](set-proofs_files/figure-html/fig-de-morgan-venn-1.png)](set-proofs_files/figure-html/fig-de-morgan-venn-1.png "Figure 3 (a): (A \cup B)^c")
 >
-> Figure 3: $(A \cup B)^c$ (left) and $A^c \cap B^c$ (right) shaded, for the die faces of [Example 8](#exm-de-morgan).
+> \(a\) $(A \cup B)^c$
+>
+> [![The same Venn diagram with everything outside circle A shaded: the faces 1, 3 and 5.](set-proofs_files/figure-html/fig-de-morgan-venn-2.png)](set-proofs_files/figure-html/fig-de-morgan-venn-2.png "Figure 3 (b): A^c")
+>
+> \(b\) $A^c$
+>
+> [![The same Venn diagram with everything outside circle B shaded: the faces 4, 6 and 5.](set-proofs_files/figure-html/fig-de-morgan-venn-3.png)](set-proofs_files/figure-html/fig-de-morgan-venn-3.png "Figure 3 (c): B^c")
+>
+> \(c\) $B^c$
+>
+> [![The same Venn diagram with only the part outside both circles shaded, which holds 5.](set-proofs_files/figure-html/fig-de-morgan-venn-4.png)](set-proofs_files/figure-html/fig-de-morgan-venn-4.png "Figure 3 (d): A^c \cap B^c")
+>
+> \(d\) $A^c \cap B^c$
+>
+> Figure 3: The four sets of [Theorem 4](#thm-de-morgan) for the die faces of [Example 8](#exm-de-morgan).
 >
 > Show code
 >
 > ``` downlit
 > # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
 > source(file.path("..", "R", "plot_venn.R"))
+> source(file.path("..", "R", "plot_one_venn.R"))
 > two_sets <- data.frame(
 >   set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
 > )
@@ -388,13 +410,14 @@ flowchart TB
 > de_morgan_venn <- plot_venn(
 >   two_sets,
 >   panels = list(
->     "the complement of A union B" = function(inside) !(inside$A | inside$B),
->     "the complements of A and B, intersected" =
->       function(inside) !inside$A & !inside$B
+>     "complement of the union" = function(inside) !(inside$A | inside$B),
+>     "complement of A" = function(inside) !inside$A,
+>     "complement of B" = function(inside) !inside$B,
+>     "intersection of the complements" = function(inside) !inside$A & !inside$B
 >   ),
 >   labels = die_faces
 > )
-> de_morgan_venn
+> invisible(lapply(de_morgan_venn, print))
 > ```
 
 > **NOTE:**
@@ -443,17 +466,32 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 10](#exm-de-morgan-intersection) the same way. The left panel shades $(A \cap B)^c$, everything but the overlap of the circles. The right panel shades $A^c \cup B^c$, the points that miss at least one of the two circles. The two shaded regions are the same, as [Theorem 5](#thm-de-morgan-intersection) says.
+> **Example 11 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 10](#exm-de-morgan-intersection) the same way. [Figure 4 (b)](#fig-de-morgan-intersection-venn-2) and [Figure 4 (c)](#fig-de-morgan-intersection-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 4 (d)](#fig-de-morgan-intersection-venn-4) shades their [union](../chapters/set-operations.llms.md#def-union), the same region as $(A \cap B)^c$ in [Figure 4 (a)](#fig-de-morgan-intersection-venn-1).
 >
-> [![Two copies of the Venn diagram of the die faces: a rectangle S holding overlapping circles A and B, with 4 and 6 in A only, 2 in both, 1 and 3 in B only, and 5 outside both. The left copy is titled "the complement of A intersect B" and the right copy "the complements of A and B, united". In both copies everything except the overlap of the circles, which holds 2, is shaded.](set-proofs_files/figure-html/de-morgan-intersection-venn-plot-1.png)](set-proofs_files/figure-html/de-morgan-intersection-venn-plot-1.png "Figure 4: (A \cap B)^c (left) and A^c \cup B^c (right) shaded, for the die faces of Example 10.")
+> [![A Venn diagram of the die faces: a rectangle S holding overlapping circles A and B, with 4 and 6 in A only, 2 in both, 1 and 3 in B only, and 5 outside both. Everything except the overlap of the circles, which holds 2, is shaded.](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-1.png)](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-1.png "Figure 4 (a): (A \cap B)^c")
 >
-> Figure 4: $(A \cap B)^c$ (left) and $A^c \cup B^c$ (right) shaded, for the die faces of [Example 10](#exm-de-morgan-intersection).
+> \(a\) $(A \cap B)^c$
+>
+> [![The same Venn diagram with everything outside circle A shaded: the faces 1, 3 and 5.](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-2.png)](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-2.png "Figure 4 (b): A^c")
+>
+> \(b\) $A^c$
+>
+> [![The same Venn diagram with everything outside circle B shaded: the faces 4, 6 and 5.](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-3.png)](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-3.png "Figure 4 (c): B^c")
+>
+> \(c\) $B^c$
+>
+> [![The same Venn diagram with everything except the overlap of the circles shaded, so every face but 2.](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-4.png)](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-4.png "Figure 4 (d): A^c \cup B^c")
+>
+> \(d\) $A^c \cup B^c$
+>
+> Figure 4: The four sets of [Theorem 5](#thm-de-morgan-intersection) for the die faces of [Example 10](#exm-de-morgan-intersection).
 >
 > Show code
 >
 > ``` downlit
 > # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
 > source(file.path("..", "R", "plot_venn.R"))
+> source(file.path("..", "R", "plot_one_venn.R"))
 > two_sets <- data.frame(
 >   set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
 > )
@@ -465,13 +503,14 @@ flowchart TB
 > de_morgan_intersection_venn <- plot_venn(
 >   two_sets,
 >   panels = list(
->     "the complement of A intersect B" = function(inside) !(inside$A & inside$B),
->     "the complements of A and B, united" =
->       function(inside) !inside$A | !inside$B
+>     "complement of the intersection" = function(inside) !(inside$A & inside$B),
+>     "complement of A" = function(inside) !inside$A,
+>     "complement of B" = function(inside) !inside$B,
+>     "union of the complements" = function(inside) !inside$A | !inside$B
 >   ),
 >   labels = die_faces
 > )
-> de_morgan_intersection_venn
+> invisible(lapply(de_morgan_intersection_venn, print))
 > ```
 
 > **NOTE:**
@@ -706,41 +745,59 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> **Example 17 (Picturing the counterexample)** [Figure 8](#fig-union-cancel-venn) draws the [sets](../chapters/sets.llms.md#def-set) of [Example 16](#exm-union-cancel). Each shaded [union](../chapters/set-operations.llms.md#def-union) holds only the [element](../chapters/sets.llms.md#def-element) 1, so $A \cup B = A \cup C$. But circle $B$ holds 1, and circle $C$ holds nothing, so $B \ne C$.
+> **Example 17 (Picturing the counterexample)** [Figure 8](#fig-union-cancel-venn) draws the [sets](../chapters/sets.llms.md#def-set) of [Example 16](#exm-union-cancel). [Figure 8 (a)](#fig-union-cancel-venn-1) and [Figure 8 (c)](#fig-union-cancel-venn-3) shade the operands $B$ and $C$: circle $B$ holds the [element](../chapters/sets.llms.md#def-element) 1, and circle $C$ holds nothing, so $B \ne C$. [Figure 8 (b)](#fig-union-cancel-venn-2) and [Figure 8 (d)](#fig-union-cancel-venn-4) shade the [unions](../chapters/set-operations.llms.md#def-union) with $A$. Each holds only the element 1, so $A \cup B = A \cup C$.
 >
-> [![Two Venn diagrams in a rectangle S, each with the union of its two circles shaded. On the left, titled "A union B", circles A and B overlap and the element 1 sits in the overlap. On the right, titled "A union C", circles A and C overlap, the element 1 sits in A outside C, and C holds no element.](set-proofs_files/figure-html/union-cancel-venn-plot-1.png)](set-proofs_files/figure-html/union-cancel-venn-plot-1.png "Figure 8: A \cup B (left) and A \cup C (right) shaded, for A = B = {\mathopen{}\left\{1\right\}\mathclose{}} and C = \emptyset.")
+> [![A Venn diagram in a rectangle S with overlapping circles A and B and the element 1 in their overlap. Circle B is shaded.](set-proofs_files/figure-html/fig-union-cancel-venn-1.png)](set-proofs_files/figure-html/fig-union-cancel-venn-1.png "Figure 8 (a): B")
 >
-> Figure 8: $A \cup B$ (left) and $A \cup C$ (right) shaded, for $A = B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $C = \emptyset$.
+> \(a\) $B$
+>
+> [![The same diagram of circles A and B with both circles shaded, holding only 1.](set-proofs_files/figure-html/fig-union-cancel-venn-2.png)](set-proofs_files/figure-html/fig-union-cancel-venn-2.png "Figure 8 (b): A \cup B")
+>
+> \(b\) $A \cup B$
+>
+> [![A Venn diagram in a rectangle S with overlapping circles A and C. The element 1 sits in A outside C, and C holds no element. Circle C is shaded.](set-proofs_files/figure-html/fig-union-cancel-venn-3.png)](set-proofs_files/figure-html/fig-union-cancel-venn-3.png "Figure 8 (c): C")
+>
+> \(c\) $C$
+>
+> [![The same diagram of circles A and C with both circles shaded, holding only 1.](set-proofs_files/figure-html/fig-union-cancel-venn-4.png)](set-proofs_files/figure-html/fig-union-cancel-venn-4.png "Figure 8 (d): A \cup C")
+>
+> \(d\) $A \cup C$
+>
+> Figure 8: $B$, $A \cup B$, $C$ and $A \cup C$ shaded, for $A = B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $C = \emptyset$.
 >
 > Show code
 >
 > ``` downlit
 > # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
 > source(file.path("..", "R", "plot_venn.R"))
-> with_b <- "A union B"
-> with_c <- "A union C"
+> source(file.path("..", "R", "plot_one_venn.R"))
+> with_b <- c("B", "A union B")
+> with_c <- c("C", "A union C")
+> # each panel draws two circles, so each panel name appears twice in a row
 > union_circles <- data.frame(
->   panel = c(with_b, with_b, with_c, with_c),
->   set = c("A", "B", "A", "C"),
->   x = c(2.3, 3.7, 2.3, 3.7),
->   y = c(2, 2, 2, 2),
->   r = c(1.3, 1.3, 1.3, 1.3)
+>   panel = rep(c(with_b, with_c), each = 2),
+>   set = c("A", "B", "A", "B", "A", "C", "A", "C"),
+>   x = rep(c(2.3, 3.7), 4),
+>   y = 2,
+>   r = 1.3
 > )
 > union_elements <- data.frame(
 >   panel = c(with_b, with_c),
->   x = c(3, 1.6),
->   y = c(2, 2),
->   label = c("1", "1")
+>   x = c(3, 3, 1.6, 1.6),
+>   y = 2,
+>   label = "1"
 > )
 > union_cancel_venn <- plot_venn(
 >   union_circles,
 >   panels = list(
+>     "B" = function(inside) inside$B,
 >     "A union B" = function(inside) inside$A | inside$B,
+>     "C" = function(inside) inside$C,
 >     "A union C" = function(inside) inside$A | inside$C
 >   ),
 >   labels = union_elements
 > )
-> union_cancel_venn
+> invisible(lapply(union_cancel_venn, print))
 > ```
 
 > **NOTE:**
