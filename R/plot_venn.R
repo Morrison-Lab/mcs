@@ -79,6 +79,9 @@ plot_venn <- function(circles, panels, labels = NULL, universe = "S",
     }))
   }
 
+  # lint-project lints R/ without loading the package, so object_usage_linter
+  # cannot see the imported .data pronoun (as in plot_prefix_tree.R).
+  # nolint start: object_usage_linter.
   venn_plot <- ggplot2::ggplot() +
     ggplot2::geom_raster(
       data = stack("shaded"),
@@ -118,5 +121,6 @@ plot_venn <- function(circles, panels, labels = NULL, universe = "S",
         size = 5
       )
   }
+  # nolint end
   venn_plot
 }
