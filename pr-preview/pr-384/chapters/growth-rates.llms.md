@@ -16,7 +16,7 @@ Common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-16 21:18:27 (PST)
+Last modified: 2026-12-16 21:27:42 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -203,7 +203,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) on a log scale, where equal steps up multiply the value by the same factor. Right of the dashed line at $n = 4$, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem). At $n = 3$ the links $n^2 \le 2^n$ and $2^n \le {{n}!}$ fail, since $3^2 > 2^3$ and ${{3}!} < 2^3$.
+> **Example 5 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) on a log scale. Right of the dashed line at $n = 4$, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem). At $n = 3$ the links $n^2 \le 2^n$ and $2^n \le {{n}!}$ fail, since $3^2 > 2^3$ and ${{3}!} < 2^3$.
 >
 > [![Seven curves for n from 2 to 16 on a log-scale y-axis. From bottom to top at n = 16 they are 1, the logarithm of n to base 2, n, n times the logarithm of n, n squared, 2 to the n, and n factorial, which reaches about 2 times 10 to the 13. A dashed vertical line marks n = 4. Left of it, n squared is above 2 to the n at n = 3, and 2 to the n is above n factorial.](growth-rates_files/figure-html/growth-chain-plot-1.png)](growth-rates_files/figure-html/growth-chain-plot-1.png "Figure 3: The functions of Theorem 1 at n = 2, \ldots, 16, on a log scale, with a dashed line at n = 4.")
 >
