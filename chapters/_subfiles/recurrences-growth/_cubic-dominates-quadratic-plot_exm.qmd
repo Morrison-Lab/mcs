@@ -1,0 +1,72 @@
+::: {#exm-cubic-dominates-quadratic-plot}
+#### The ratio $n^2 / n^3$, plotted
+
+@fig-cubic-dominates-quadratic-ratio plots the ratio $n^2 / n^3 = 1 / n$ from @exm-cubic-dominates-quadratic.
+For $\eps = 0.1$, the choice $N = 10 \ge 1 / \eps$ works:
+in the shaded region $n \ge 10$, the ratio stays at or below the line at $0.1$.
+A smaller $\eps$ moves the line down and $N$ to the right,
+but the ratio still falls below the line,
+which is what [little-o](#def-little-o) asks for every $\eps > 0$.
+
+::: {#fig-cubic-dominates-quadratic-ratio}
+
+```{r}
+#| label: cubic-dominates-quadratic-ratio-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 3.2
+#| fig-alt: >-
+#|   Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio
+#|   starts at 1 and falls toward 0. A horizontal dashed line marks
+#|   epsilon = 0.1, and from n = 10 on, in a shaded region, every point is
+#|   at or below that line.
+
+epsilon <- 0.1
+witness_n <- 10
+inputs <- 1:30
+ratios <- data.frame(n = inputs, ratio = inputs^2 / inputs^3)
+
+little_o_plot <- ggplot2::ggplot(ratios) +
+  ggplot2::aes(x = n, y = ratio) +
+  ggplot2::annotate(
+    "rect",
+    xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+    fill = "grey85", alpha = 0.5
+  ) +
+  ggplot2::geom_hline(yintercept = epsilon, linetype = "dashed") +
+  ggplot2::annotate(
+    "text",
+    x = Inf, y = epsilon, label = "epsilon = 0.1",
+    hjust = 1.1, vjust = -0.5
+  ) +
+  ggplot2::geom_vline(xintercept = witness_n, linetype = "dotted") +
+  ggplot2::annotate(
+    "text",
+    x = witness_n, y = Inf, label = "N = 10", hjust = -0.1, vjust = 1.5
+  ) +
+  ggplot2::geom_point(size = 1.5, colour = "#0072B2") +
+  ggplot2::labs(x = "Input, n", y = "Ratio, n^2 / n^3") +
+  ggplot2::theme_minimal()
+
+little_o_plot
+```
+
+The ratio $n^2 / n^3 = 1 / n$ for $n = 1, \ldots, 30$,
+with the line $\eps = 0.1$ and the region $n \ge N = 10$ shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: cubic-dominates-quadratic-ratio-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

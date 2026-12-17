@@ -1,0 +1,76 @@
+::: {#exm-big-o-plot}
+#### The witnesses for $3n + 5 = O(n)$, plotted
+
+@fig-big-o-witnesses plots $f(n) = 3n + 5$ and $4 \, g(n) = 4n$
+with the [witnesses](#def-witness) $c = 4$ and $N = 5$ from @exm-big-o.
+Below $n = 5$, the line $3n + 5$ lies above $4n$.
+In the shaded region $n \ge 5$, the line $3n + 5$ never rises above $4n$,
+which is what [big-O](#def-big-o) asks for.
+
+::: {#fig-big-o-witnesses}
+
+```{r}
+#| label: big-o-witnesses-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 3.2
+#| fig-alt: >-
+#|   Two lines over n from 0 to 12: f(n) = 3n + 5 in blue and 4n in
+#|   orange. The blue line starts higher, the lines meet at n = 5, and
+#|   from n = 5 on, in a shaded region, the orange line stays above the
+#|   blue one.
+
+witness_n <- 5
+inputs <- 0:12
+curves <- rbind(
+  data.frame(n = inputs, value = 3 * inputs + 5, curve = "f(n) = 3n + 5"),
+  data.frame(n = inputs, value = 4 * inputs, curve = "c g(n) = 4n")
+)
+
+big_o_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve) +
+  ggplot2::annotate(
+    "rect",
+    xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+    fill = "grey85", alpha = 0.5
+  ) +
+  ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+  ggplot2::annotate(
+    "text",
+    x = witness_n, y = Inf, label = "N = 5", hjust = -0.1, vjust = 1.5
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c("f(n) = 3n + 5" = "#0072B2", "c g(n) = 4n" = "#D55E00")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(0, 12, by = 2) # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "right")
+
+big_o_plot
+```
+
+The [function](#def-function) $f(n) = 3n + 5$ and the bound $c \, g(n) = 4n$
+for $n = 0, \ldots, 12$,
+with the region $n \ge N = 5$ shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: big-o-witnesses-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

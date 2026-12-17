@@ -1,0 +1,77 @@
+::: {#exm-cubic-big-theta-plot}
+#### The bounds for $2 n^3 + 40 = \Theta(n^3)$, plotted
+
+@fig-cubic-big-theta-bounds plots $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$.
+The lower curve $2 n^3$ uses the [witnesses](#def-witness) $c = 2$ and $N = 1$ from @exm-cubic-big-omega,
+so $f(n)$ stays above it, as [big-Omega](#def-big-omega) asks.
+The upper curve $3 n^3$ uses $c = 3$ and $N = 4$ from @exm-cubic-big-o.
+From $n = 4$ on, in the shaded region, $f(n)$ lies between the two curves,
+as [big-Theta](#def-big-theta) asks.
+
+::: {#fig-cubic-big-theta-bounds}
+
+```{r}
+#| label: cubic-big-theta-bounds-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 3.2
+#| fig-alt: >-
+#|   Three curves over n from 0 to 8: 2n^3 in green, f(n) = 2n^3 + 40 in
+#|   blue and 3n^3 in orange. The blue curve is always above the green one.
+#|   From n = 4 on, in a shaded region, the blue curve lies between the
+#|   green and orange curves.
+
+witness_n <- 4
+inputs <- 0:8
+curve_names <- c("3n^3", "f(n) = 2n^3 + 40", "2n^3")
+curves <- rbind(
+  data.frame(n = inputs, value = 3 * inputs^3, curve = curve_names[1]),
+  data.frame(n = inputs, value = 2 * inputs^3 + 40, curve = curve_names[2]),
+  data.frame(n = inputs, value = 2 * inputs^3, curve = curve_names[3])
+)
+curves$curve <- factor(curves$curve, levels = curve_names)
+
+cubic_big_theta_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve) +
+  ggplot2::annotate(
+    "rect",
+    xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+    fill = "grey85", alpha = 0.5
+  ) +
+  ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+  ggplot2::annotate(
+    "text",
+    x = witness_n, y = Inf, label = "n = 4", hjust = -0.1, vjust = 1.5
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = stats::setNames(c("#D55E00", "#0072B2", "#009E73"), curve_names)
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "right")
+
+cubic_big_theta_plot
+```
+
+The [function](#def-function) $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$
+for $n = 0, \ldots, 8$,
+with the region $n \ge 4$, where both bounds hold, shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: cubic-big-theta-bounds-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
