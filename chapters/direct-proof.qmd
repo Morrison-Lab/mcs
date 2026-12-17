@@ -1,6 +1,6 @@
 ---
-title: "Inference and Direct Proof"
-subtitle: "What follows from what, and how to write it down"
+title: "Direct Proof"
+subtitle: "How to write down what follows from what"
 format:
   html: default
   revealjs:
@@ -18,12 +18,9 @@ format:
 
 Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Logic 4, Proofs Intro, Direct Proof",
 which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.
-The rules of inference, the definition of "divides",
-the observation that a definition's "if" means "if and only if",
-the template for a direct proof,
-and the ideas of proof by cases and "without loss of generality" come from those notes.
-The divisibility form of congruence modulo $n$, and the point that congruence is not the mod operator,
-come from the same authors' "Contrapositive Proof" lecture notes.
+The template for a direct proof,
+and the ideas of [proof by cases](#def-proof-by-cases) and "without loss of generality",
+come from those notes.
 The exercises are new.
 :::
 
@@ -35,235 +32,7 @@ The exercises are new.
 
 {{< include _subfiles/direct-proof/_midpoint_sol.qmd >}}
 
-# Rules of inference {#sec-inference}
-
-{{< include _subfiles/direct-proof/_valid-arguments_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments-converse_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments-converse_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments-contrapositive_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments-contrapositive_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments-disjunction_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_valid-arguments-disjunction_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_logical-argument_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_logical-argument_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_premise_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_premise_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_conclusion_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_conclusion_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_conclusion-order_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_argument_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_logical-entailment_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_logical-entailment_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_logical-entailment_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_entailment-symbols_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_rule-of-inference_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_rule-of-inference_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_rule-of-inference_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_inference-rules_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_inference-rules_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_modus-ponens_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_modus-tollens_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_modus-ponens-tollens_videos.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_disjunctive-syllogism_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_addition-rule_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_simplification_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_conjunction-rule_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_inference-rules_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_fallacies_rem.qmd >}}
-
-# Even, odd, divisible and congruent {#sec-even-odd-divides}
-
-{{< include _subfiles/direct-proof/_two-k_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_two-k_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_integers_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_integers_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_inequality_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/proof-writing/_inequality_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_even-odd_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_even-odd_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_integer-closure_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_definitions-iff_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_divides_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_divides_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_racket-divides_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_minus-eight_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_minus-eight_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_quotient-remainder_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_remainder_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_remainder_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_congruence_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_congruence_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../_subfiles/number-systems/_congruence-divides_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_congruence_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/direct-proof/_congruence-notation_rem.qmd >}}
-
-# Direct proof {#sec-direct-proof}
+# Definitions, proofs, and results {#sec-direct-proof}
 
 {{< include _subfiles/direct-proof/_odd-linear_exr.qmd >}}
 
@@ -498,6 +267,10 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/direct-proof/_direct-proof_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/direct-proof/_direct-proof-more_reading.qmd >}}
 
 {{< slidebreak >}}
 
