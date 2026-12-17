@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-17 13:56:52 (PST)
+Last modified: 2026-12-17 14:16:54 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -440,13 +440,13 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Solution 4*. Let $n$ be an integer. Every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so one of these cases holds.
+> *Solution 4*. Let $n$ be an integer. Every integer is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure), so one of these cases holds.
 >
-> **Case 1:** $n$ is even. By [Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd), $n = 2 k$ for some integer $k$, and $$n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).$$
+> **Case 1:** $n$ is even. By the [definition of even](../chapters/divisibility.llms.md#def-even-odd), $n = 2 k$ for some integer $k$, and $$n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).$$
 >
-> **Case 2:** $n$ is odd. By [Definition: Odd integer](../chapters/divisibility.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$, and $$n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k + 2 = 2 (2 k^2 + 3 k + 1).$$
+> **Case 2:** $n$ is odd. By the [definition of odd](../chapters/divisibility.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$, and $$n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k + 2 = 2 (2 k^2 + 3 k + 1).$$
 >
-> In each case, $n^2 + n$ is $2$ times an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $n^2 + n$ is even, by [Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd).
+> In each case, $n^2 + n$ is $2$ times [an integer](../chapters/divisibility.llms.md#rem-integer-closure), so $n^2 + n$ is [even](../chapters/divisibility.llms.md#def-even-odd).
 
 > **NOTE:**
 >
