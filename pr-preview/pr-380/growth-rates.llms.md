@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-16 12:46:18 (PST)
+Last modified: 2026-12-16 15:47:20 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `growth-rates.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
