@@ -1,0 +1,16 @@
+# Sets
+
+Code
+
+Published
+
+Last modified: 2026-12-17 01:21:58 (PST)
+
+This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `sets.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
+
+- the [Sets](chapters/sets.llms.md) chapter: [sets](chapters/sets.llms.md#def-set), [set-builder notation](chapters/sets.llms.md#def-set-builder), [cardinality](chapters/sets.llms.md#def-cardinality), and [Cartesian products](chapters/sets.llms.md#def-cartesian-product)
+- the [Subsets](chapters/subsets.llms.md) chapter: [subsets](chapters/subsets.llms.md#def-subset), [intervals](chapters/subsets.llms.md#def-interval), [power sets](chapters/subsets.llms.md#def-power-set), [collections](chapters/subsets.llms.md#def-collection), [indexed families](chapters/subsets.llms.md#def-indexed-family), and [binomial coefficients](chapters/subsets.llms.md#def-binomial-coefficient)
+- the [Set Operations](chapters/set-operations.llms.md) chapter: [union](chapters/set-operations.llms.md#def-union), [intersection](chapters/set-operations.llms.md#def-intersection), [difference](chapters/set-operations.llms.md#def-set-difference), [complement](chapters/set-operations.llms.md#def-complement), and [disjoint sets](chapters/set-operations.llms.md#def-disjoint-sets)
+- the [Proofs with Sets](chapters/set-proofs.llms.md) chapter: De Morgan’s laws for sets
+
+Back to top
