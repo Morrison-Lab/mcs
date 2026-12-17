@@ -25,7 +25,9 @@ Also $f(n) \ge n^2$, so $f(n) = \Omega(n^2)$ (@def-big-omega) with $c = 1$, $N =
 So $f(n) = \Theta(n^2)$ (@def-big-theta): the nested loops decide the growth, and the first loop does not.
 @fig-loops-in-sequence shows this:
 the gap between $f(n)$ and $n^2$ is the $n$ steps of the first loop,
-which is small next to $n^2$ once $n$ is large, and $f(n)$ stays at or below $2 n^2$.
+which is small next to $n^2$
+once $n$ is large.
+The step count $f(n)$ stays at or below $2 n^2$.
 
 ::: {#fig-loops-in-sequence}
 
