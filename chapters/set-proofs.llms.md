@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-16 23:37:16 (PST)
+Last modified: 2026-12-17 01:06:12 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -149,6 +159,52 @@ flowchart TB
 >
 > **Example 3 (A chain of subsets)** Let $D$ be the disk of [Exercise 3](#exr-disk-square), and let $H = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y \le 2\right\}\mathclose{}}$. [Solution 3](#sol-disk-square) shows that $D \subseteq [-1, 1] \times [-1, 1]$. Every point $(x, y)$ of $[-1, 1] \times [-1, 1]$ has $x \le 1$ and $y \le 1$, so $x + y \le 2$, and so $[-1, 1] \times [-1, 1] \subseteq H$. By [Theorem 1](#thm-subset-transitive), $D \subseteq H$.
 
+> **NOTE:**
+>
+> **Example 4 (Picturing the chain of subsets)** [Figure 1](#fig-subset-chain) draws the three [sets](../chapters/sets.llms.md#def-set) of [Example 3](#exm-subset-transitive). The disk $D$ sits inside the square $[-1, 1] \times [-1, 1]$, and the square sits inside the shaded half-plane $H$. So $D$ sits inside $H$, as [Theorem 1](#thm-subset-transitive) says.
+>
+> [![The plane from -2 to 2.5 on both axes. The half-plane H, the points on or below the line x + y = 2, is shaded. Inside it is the square from -1 to 1 on both axes, and inside the square is the unit disk D. The line x + y = 2 touches the square only at its corner (1, 1).](set-proofs_files/figure-html/subset-chain-plot-1.png)](set-proofs_files/figure-html/subset-chain-plot-1.png "Figure 1: D inside the square, inside the shaded half-plane H.")
+>
+> Figure 1: $D$ inside the square, inside the shaded half-plane $H$.
+>
+> Show code
+>
+> ``` downlit
+> angles <- seq(0, 2 * pi, length.out = 200)
+> disk <- data.frame(x = cos(angles), y = sin(angles))
+> square <- data.frame(x = c(-1, 1, 1, -1), y = c(-1, -1, 1, 1))
+> # H cut to the plotted window: the corners below the line x + y = 2
+> half_plane <- data.frame(
+>   x = c(-2, 2.5, 2.5, -0.5, -2),
+>   y = c(-2, -2, -0.5, 2.5, 2.5)
+> )
+>
+> subset_chain_plot <- ggplot2::ggplot() +
+>   ggplot2::geom_polygon(
+>     data = half_plane, ggplot2::aes(x = x, y = y),
+>     fill = "#56B4E9", alpha = 0.4
+>   ) +
+>   ggplot2::geom_abline(intercept = 2, slope = -1) +
+>   ggplot2::geom_polygon(
+>     data = square, ggplot2::aes(x = x, y = y),
+>     fill = NA, colour = "black"
+>   ) +
+>   ggplot2::geom_path(data = disk, ggplot2::aes(x = x, y = y)) +
+>   ggplot2::annotate(
+>     "text", x = c(0, 0, 1.6), y = c(0, -1.3, 1.6),
+>     label = c("D", "[-1, 1] x [-1, 1]", "x + y = 2"),
+>     fontface = c("italic", "plain", "plain"), size = 4.5
+>   ) +
+>   ggplot2::annotate(
+>     "text", x = -1.6, y = -1.6, label = "H", fontface = "italic", size = 5
+>   ) +
+>   ggplot2::coord_equal(xlim = c(-2, 2.5), ylim = c(-2, 2.5), expand = FALSE) +
+>   ggplot2::labs(x = "First coordinate, x", y = "Second coordinate, y") +
+>   ggplot2::theme_minimal()
+>
+> subset_chain_plot
+> ```
+
 # 3 Proving set equality
 
 > **NOTE:**
@@ -197,7 +253,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (Two kinds of odd number)** Claim: ${\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}$.
+> **Example 5 (Two kinds of odd number)** Claim: ${\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}$.
 >
 > ($\subseteq$) Let $x$ be in the left-hand side. If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$. If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$. Both $2k$ and $2k + 1$ are integers ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so either way $x$ is in the right-hand side.
 >
@@ -220,10 +276,49 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (Intersecting with a larger set)** Let $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$.
+> **Example 6 (Intersecting with a larger set)** Let $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$.
 >
 > - ${\mathopen{}\left\{2, 4\right\}\mathclose{}} \subseteq B$, and ${\mathopen{}\left\{2, 4\right\}\mathclose{}} \cap B = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$, as [Theorem 3](#thm-subset-intersection) says.
 > - ${\mathopen{}\left\{2, 5\right\}\mathclose{}} \not\subseteq B$, since $5 \notin B$, and ${\mathopen{}\left\{2, 5\right\}\mathclose{}} \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}$, which is not ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. On the left, $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. On the right, $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
+>
+> [![Two Venn diagrams, each with circles A and B in a rectangle S, and the intersection of A and B shaded. On the left, titled "A = {2, 4}", circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded. On the right, titled "A = {2, 5}", the circles overlap; the shaded overlap holds 2, A alone holds 5, and B alone holds 1, 3 and 4.](set-proofs_files/figure-html/subset-intersection-venn-plot-1.png)](set-proofs_files/figure-html/subset-intersection-venn-plot-1.png "Figure 2: A \cap B shaded, with A inside B (left) and A not inside B (right).")
+>
+> Figure 2: $A \cap B$ shaded, with $A$ inside $B$ (left) and $A$ not inside $B$ (right).
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> source(file.path("..", "R", "plot_venn.R"))
+> nested <- "A = {2, 4}"
+> crossing <- "A = {2, 5}"
+> subset_circles <- data.frame(
+>   panel = c(nested, nested, crossing, crossing),
+>   set = c("A", "B", "A", "B"),
+>   x = c(2.5, 3, 2.1, 3.6),
+>   y = c(2, 2, 2, 2),
+>   r = c(0.8, 1.6, 1, 1.4)
+> )
+> subset_elements <- data.frame(
+>   panel = c(nested, nested, crossing, crossing, crossing),
+>   x = c(2.5, 4, 2.75, 1.6, 4.3),
+>   y = c(2, 2, 2, 2, 2),
+>   label = c("2   4", "1   3", "2", "5", "1  3  4")
+> )
+> subset_intersection_venn <- plot_venn(
+>   subset_circles,
+>   panels = stats::setNames(
+>     rep(list(function(inside) inside$A & inside$B), 2),
+>     c(nested, crossing)
+>   ),
+>   labels = subset_elements
+> )
+> subset_intersection_venn
+> ```
 
 > **NOTE:**
 >
@@ -251,7 +346,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (De Morgan’s law for a union of die rolls)**  
+> **Example 8 (De Morgan’s law for a union of die rolls)**  
 >
 > In $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, as in [Example: Combining sets of die rolls](../chapters/set-operations.llms.md#exm-set-operations), so $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ and $B^c = {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$. Then
 >
@@ -268,6 +363,39 @@ flowchart TB
 > \end{aligned}$$
 >
 > as [De Morgan’s law for a union](#thm-de-morgan) says.
+
+> **NOTE:**
+>
+> **Example 9 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 8](#exm-de-morgan) in the regions of a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). The left panel shades $(A \cup B)^c$, the points outside both circles. The right panel shades $A^c \cap B^c$, the points outside $A$ that are also outside $B$. The two shaded regions are the same, as [Theorem 4](#thm-de-morgan) says.
+>
+> [![Two copies of a Venn diagram: a rectangle S holding overlapping circles A and B. The faces 4 and 6 are in A only, 2 is in both circles, 1 and 3 are in B only, and 5 is outside both. The left copy is titled "the complement of A union B" and the right copy "the complements of A and B, intersected". In both copies exactly the part of S outside both circles, which holds 5, is shaded.](set-proofs_files/figure-html/de-morgan-venn-plot-1.png)](set-proofs_files/figure-html/de-morgan-venn-plot-1.png "Figure 3: (A \cup B)^c (left) and A^c \cap B^c (right) shaded, for the die faces of Example 8.")
+>
+> Figure 3: $(A \cup B)^c$ (left) and $A^c \cap B^c$ (right) shaded, for the die faces of [Example 8](#exm-de-morgan).
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> source(file.path("..", "R", "plot_venn.R"))
+> two_sets <- data.frame(
+>   set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
+> )
+> die_faces <- data.frame(
+>   x = c(1.6, 3, 4.4, 5.4),
+>   y = c(2, 2, 2, 0.6),
+>   label = c("4   6", "2", "1   3", "5")
+> )
+> de_morgan_venn <- plot_venn(
+>   two_sets,
+>   panels = list(
+>     "the complement of A union B" = function(inside) !(inside$A | inside$B),
+>     "the complements of A and B, intersected" =
+>       function(inside) !inside$A & !inside$B
+>   ),
+>   labels = die_faces
+> )
+> de_morgan_venn
+> ```
 
 > **NOTE:**
 >
@@ -295,9 +423,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (De Morgan’s law for an intersection of die rolls)**  
+> **Example 10 (De Morgan’s law for an intersection of die rolls)**  
 >
-> With $S$, $A$ and $B$ as in [Example 6](#exm-de-morgan),
+> With $S$, $A$ and $B$ as in [Example 8](#exm-de-morgan),
 >
 > $$\begin{aligned}
 > (A \cap B)^c &= {\mathopen{}\left\{2\right\}\mathclose{}}^c \\
@@ -315,6 +443,39 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Example 11 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 10](#exm-de-morgan-intersection) the same way. The left panel shades $(A \cap B)^c$, everything but the overlap of the circles. The right panel shades $A^c \cup B^c$, the points that miss at least one of the two circles. The two shaded regions are the same, as [Theorem 5](#thm-de-morgan-intersection) says.
+>
+> [![Two copies of the Venn diagram of the die faces: a rectangle S holding overlapping circles A and B, with 4 and 6 in A only, 2 in both, 1 and 3 in B only, and 5 outside both. The left copy is titled "the complement of A intersect B" and the right copy "the complements of A and B, united". In both copies everything except the overlap of the circles, which holds 2, is shaded.](set-proofs_files/figure-html/de-morgan-intersection-venn-plot-1.png)](set-proofs_files/figure-html/de-morgan-intersection-venn-plot-1.png "Figure 4: (A \cap B)^c (left) and A^c \cup B^c (right) shaded, for the die faces of Example 10.")
+>
+> Figure 4: $(A \cap B)^c$ (left) and $A^c \cup B^c$ (right) shaded, for the die faces of [Example 10](#exm-de-morgan-intersection).
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> source(file.path("..", "R", "plot_venn.R"))
+> two_sets <- data.frame(
+>   set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
+> )
+> die_faces <- data.frame(
+>   x = c(1.6, 3, 4.4, 5.4),
+>   y = c(2, 2, 2, 0.6),
+>   label = c("4   6", "2", "1   3", "5")
+> )
+> de_morgan_intersection_venn <- plot_venn(
+>   two_sets,
+>   panels = list(
+>     "the complement of A intersect B" = function(inside) !(inside$A & inside$B),
+>     "the complements of A and B, united" =
+>       function(inside) !inside$A | !inside$B
+>   ),
+>   labels = die_faces
+> )
+> de_morgan_intersection_venn
+> ```
+
+> **NOTE:**
+>
 > **Theorem 6 (Canceling a factor of a Cartesian product)** Let $A$, $B$ and $C$ be sets with $C \ne \emptyset$. If $A \times C = B \times C$, then $A = B$ ([Definition: Cartesian product](../chapters/sets.llms.md#def-cartesian-product)).
 
 > **NOTE:**
@@ -329,9 +490,42 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (Why** $C$ must not be empty) The condition $C \ne \emptyset$ in [Theorem 6](#thm-cartesian-cancel) is needed. Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{2\right\}\mathclose{}}$ and $C = \emptyset$. A pair in $A \times C$ would need a second entry in $C$, and $C$ has none, so $A \times C = \emptyset$, and likewise $B \times C = \emptyset$. So $A \times C = B \times C$, but $A \ne B$.
+> **Example 12 (Why** $C$ must not be empty) The condition $C \ne \emptyset$ in [Theorem 6](#thm-cartesian-cancel) is needed. Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{2\right\}\mathclose{}}$ and $C = \emptyset$. A pair in $A \times C$ would need a second entry in $C$, and $C$ has none, so $A \times C = \emptyset$, and likewise $B \times C = \emptyset$. So $A \times C = B \times C$, but $A \ne B$.
 >
 > The proof uses the condition in its first step, to find an element $c \in C$.
+
+> **NOTE:**
+>
+> **Example 13 (Reading** $A$ off $A \times C$) Let $A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ and $C = {\mathopen{}\left\{4, 5\right\}\mathclose{}}$. [Figure 5](#fig-cartesian-grid) plots each pair $(a, c)$ of $A \times C$ as a point. Each $a \in A$ gets a column of points, one for each $c \in C$. So the first entries of the points are exactly $A$, as the proof of [Theorem 6](#thm-cartesian-cancel) uses. When $C = \emptyset$, there are no points to read, as in [Example 12](#exm-cartesian-cancel).
+>
+> [![Six points in a grid, with the first entry a from 1 to 3 across and the second entry c, 4 or 5, up. Each point is labeled with its pair, from (1, 4) to (3, 5). Each of the three columns, a = 1, 2 and 3, holds two points.](set-proofs_files/figure-html/cartesian-grid-plot-1.png)](set-proofs_files/figure-html/cartesian-grid-plot-1.png "Figure 5: The six pairs of A \times C, one column for each element of A.")
+>
+> Figure 5: The six pairs of $A \times C$, one column for each [element](../chapters/sets.llms.md#def-element) of $A$.
+>
+> Show code
+>
+> ``` downlit
+> set_a <- 1:3
+> set_c <- 4:5
+> pairs <- expand.grid(a = set_a, c = set_c)
+> pairs$label <- sprintf("(%d, %d)", pairs$a, pairs$c)
+>
+> cartesian_grid_plot <- ggplot2::ggplot(pairs) +
+>   ggplot2::aes(x = a, y = c) +
+>   ggplot2::geom_point(size = 3, colour = "#0072B2") +
+>   ggplot2::geom_text(ggplot2::aes(label = label), vjust = -1.2) +
+>   ggplot2::scale_x_continuous(
+>     breaks = set_a, limits = c(0.5, 3.5) # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::scale_y_continuous(
+>     breaks = set_c, limits = c(3.5, 5.8) # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::labs(x = "First entry, a in A", y = "Second entry, c in C") +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(panel.grid.minor = ggplot2::element_blank())
+>
+> cartesian_grid_plot
+> ```
 
 # 4 Implicit and generative descriptions
 
@@ -366,12 +560,12 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
+> **Example 14 (A line as the pairs that pass a test)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
 >
 > - $(1, 3) \in M$, since $2 \cdot 1 + 1 = 3$.
 > - $(1, 1) \notin M$, since $2 \cdot 1 + 1 = 3 \ne 1$.
 >
-> The test decides membership for any pair but hands us no elements of $M$: to draw the line in [Figure 1](#fig-implicit-description), we first have to find pairs that pass.
+> The test decides membership for any pair but hands us no elements of $M$: to draw the line in [Figure 6](#fig-implicit-description), we first have to find pairs that pass.
 
 Show code
 
@@ -405,9 +599,9 @@ implicit_plot <- ggplot2::ggplot() +
 implicit_plot
 ```
 
-[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-1-1.png)](set-proofs_files/figure-html/unnamed-chunk-1-1.png "Figure 1: The line y= 2x+ 1 of Example 9, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it.")
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-6-1.png)](set-proofs_files/figure-html/unnamed-chunk-6-1.png "Figure 6: The line y= 2x+ 1 of Example 14, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it.")
 
-Figure 1: The line $y= 2x+ 1$ of [Example 9](#exm-implicit-description), with the pair $(1, 3)$, which passes its test, and the pair $(1, 1)$, which fails it.
+Figure 6: The line $y= 2x+ 1$ of [Example 14](#exm-implicit-description), with the pair $(1, 3)$, which passes its test, and the pair $(1, 1)$, which fails it.
 
 > **NOTE:**
 >
@@ -417,7 +611,7 @@ Figure 1: The line $y= 2x+ 1$ of [Example 9](#exm-implicit-description), with 
 
 > **NOTE:**
 >
-> **Example 10 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 9](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 2](#fig-generative-description) show:
+> **Example 15 (A line as the pairs that a rule builds)** In [Exercise 5](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 14](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 7](#fig-generative-description) show:
 >
 > | $t$          |    $-1$    |   $0$    |   $1$    |   $2$    |
 > |:-------------|:----------:|:--------:|:--------:|:--------:|
@@ -457,16 +651,16 @@ generative_plot <- ggplot2::ggplot() +
 generative_plot
 ```
 
-[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-2-1.png)](set-proofs_files/figure-html/unnamed-chunk-2-1.png "Figure 2: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example 10 builds, each labeled with the parameter t that builds it.")
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-7-1.png)](set-proofs_files/figure-html/unnamed-chunk-7-1.png "Figure 7: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example 15 builds, each labeled with the parameter t that builds it.")
 
-Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [Example 10](#exm-generative-description) builds, each labeled with the parameter $t$ that builds it.
+Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [Example 15](#exm-generative-description) builds, each labeled with the parameter $t$ that builds it.
 
 > **NOTE:**
 >
 > *Remark 4* (Choosing between the two descriptions). The two descriptions of a [set](../chapters/sets.llms.md#def-set) suit different tasks.
 >
 > - **Testing membership:** an [implicit description](#def-implicit-description) gives a test to run on the candidate, while a [generative description](#def-generative-description) asks for a parameter that builds it, which is an existence proof ([Remark 1](#rem-membership)).
-> - **Listing or drawing elements:** a generative description builds an element from each parameter, as the table in [Example 10](#exm-generative-description) does, while an implicit description leaves us to search for elements that pass its test.
+> - **Listing or drawing elements:** a generative description builds an element from each parameter, as the table in [Example 15](#exm-generative-description) does, while an implicit description leaves us to search for elements that pass its test.
 
 > **NOTE:**
 >
@@ -506,9 +700,48 @@ Figure 2: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> **Example 11 (A union does not cancel)** Claim to disprove: for all sets $A$, $B$ and $C$, if $A \cup B = A \cup C$, then $B = C$.
+> **Example 16 (A union does not cancel)** Claim to disprove: for all sets $A$, $B$ and $C$, if $A \cup B = A \cup C$, then $B = C$.
 >
 > Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $C = \emptyset$. Then $A \cup B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $A \cup C = {\mathopen{}\left\{1\right\}\mathclose{}}$, so $A \cup B = A \cup C$, but $B \ne C$. So the claim is false.
+
+> **NOTE:**
+>
+> **Example 17 (Picturing the counterexample)** [Figure 8](#fig-union-cancel-venn) draws the [sets](../chapters/sets.llms.md#def-set) of [Example 16](#exm-union-cancel). Each shaded [union](../chapters/set-operations.llms.md#def-union) holds only the [element](../chapters/sets.llms.md#def-element) 1, so $A \cup B = A \cup C$. But circle $B$ holds 1, and circle $C$ holds nothing, so $B \ne C$.
+>
+> [![Two Venn diagrams in a rectangle S, each with the union of its two circles shaded. On the left, titled "A union B", circles A and B overlap and the element 1 sits in the overlap. On the right, titled "A union C", circles A and C overlap, the element 1 sits in A outside C, and C holds no element.](set-proofs_files/figure-html/union-cancel-venn-plot-1.png)](set-proofs_files/figure-html/union-cancel-venn-plot-1.png "Figure 8: A \cup B (left) and A \cup C (right) shaded, for A = B = {\mathopen{}\left\{1\right\}\mathclose{}} and C = \emptyset.")
+>
+> Figure 8: $A \cup B$ (left) and $A \cup C$ (right) shaded, for $A = B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $C = \emptyset$.
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> source(file.path("..", "R", "plot_venn.R"))
+> with_b <- "A union B"
+> with_c <- "A union C"
+> union_circles <- data.frame(
+>   panel = c(with_b, with_b, with_c, with_c),
+>   set = c("A", "B", "A", "C"),
+>   x = c(2.3, 3.7, 2.3, 3.7),
+>   y = c(2, 2, 2, 2),
+>   r = c(1.3, 1.3, 1.3, 1.3)
+> )
+> union_elements <- data.frame(
+>   panel = c(with_b, with_c),
+>   x = c(3, 1.6),
+>   y = c(2, 2),
+>   label = c("1", "1")
+> )
+> union_cancel_venn <- plot_venn(
+>   union_circles,
+>   panels = list(
+>     "A union B" = function(inside) inside$A | inside$B,
+>     "A union C" = function(inside) inside$A | inside$C
+>   ),
+>   labels = union_elements
+> )
+> union_cancel_venn
+> ```
 
 > **NOTE:**
 >
