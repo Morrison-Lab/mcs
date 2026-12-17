@@ -1,3 +1,9 @@
+::: {#exm-logarithm-plot}
+#### The logarithm, plotted
+
+In @fig-logarithm, the large points at $n = 1, 2, 4, 8, 16$ climb one step each,
+while the gaps between them double.
+
 ::: {#fig-logarithm}
 
 ```{r}
@@ -6,6 +12,8 @@
 #| code-fold: true
 #| message: false
 #| warning: false
+#| fig-width: !expr if (knitr::pandoc_to("revealjs")) 10 else 7
+#| fig-height: !expr if (knitr::pandoc_to("revealjs")) 3.5 else 5
 #| fig-alt: >-
 #|   Points of the logarithm of n to base 2 for n from 1 to 16, rising
 #|   from 0 to 4 and flattening out. Large points at n = 1, 2, 4, 8 and 16
@@ -35,5 +43,7 @@ logarithm_plot
 
 The values of $\log_2 n$ for $n = 1, \ldots, 16$.
 The large points are the powers of 2.
+
+:::
 
 :::

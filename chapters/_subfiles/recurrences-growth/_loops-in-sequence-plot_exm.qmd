@@ -1,3 +1,12 @@
+::: {#exm-loops-in-sequence-plot}
+#### The step count of pairs, plotted
+
+@fig-loops-in-sequence plots the step count $f(n) = n + n^2$ of `pairs`.
+The gap between $f(n)$ and $n^2$ is the $n$ steps of the first loop,
+which is small next to $n^2$
+once $n$ is large,
+and $f(n)$ stays at or below $2 n^2$.
+
 ::: {#fig-loops-in-sequence}
 
 ```{r}
@@ -6,6 +15,8 @@
 #| code-fold: true
 #| message: false
 #| warning: false
+#| fig-width: !expr if (knitr::pandoc_to("revealjs")) 10 else 7
+#| fig-height: !expr if (knitr::pandoc_to("revealjs")) 3.5 else 5
 #| fig-alt: >-
 #|   Three curves for n from 1 to 20. The step count n plus n squared
 #|   lies between the curve of n squared below it and the curve of
@@ -40,5 +51,7 @@ loops_plot
 ```
 
 The step count $f(n) = n + n^2$ of `pairs`, between $n^2$ and $2 n^2$, for $n = 1, \ldots, 20$.
+
+:::
 
 :::

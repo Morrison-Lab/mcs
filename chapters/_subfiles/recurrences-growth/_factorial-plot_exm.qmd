@@ -1,3 +1,10 @@
+::: {#exm-factorial-plot}
+#### Factorials, plotted
+
+@fig-factorial plots $\factorial{n}$ for $n = 0, \ldots, 5$:
+each value is the one before it times $n$,
+so the points climb faster at each step.
+
 ::: {#fig-factorial}
 
 ```{r}
@@ -6,6 +13,8 @@
 #| code-fold: true
 #| message: false
 #| warning: false
+#| fig-width: !expr if (knitr::pandoc_to("revealjs")) 10 else 7
+#| fig-height: !expr if (knitr::pandoc_to("revealjs")) 3.5 else 5
 #| fig-alt: >-
 #|   Points of n factorial for n from 0 to 5, labelled with their values
 #|   1, 1, 2, 6, 24 and 120. The points stay near the bottom up to n = 3
@@ -28,5 +37,7 @@ factorial_plot
 ```
 
 The [factorials](#def-factorial) $\factorial{n}$ for $n = 0, \ldots, 5$.
+
+:::
 
 :::
