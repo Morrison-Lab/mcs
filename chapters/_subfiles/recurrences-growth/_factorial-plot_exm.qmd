@@ -1,0 +1,53 @@
+::: {#exm-factorial-plot}
+#### Factorials, plotted
+
+@fig-factorial plots $\factorial{n}$ for $n = 0, \ldots, 5$:
+each value is the one before it times $n$,
+so the points climb faster at each step.
+
+::: {#fig-factorial}
+
+```{r}
+#| label: factorial-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Points of n factorial for n from 0 to 5, labelled with their values
+#|   1, 1, 2, 6, 24 and 120. The points stay near the bottom up to n = 3
+#|   and then rise steeply.
+
+inputs <- 0:5
+factorials <- data.frame(n = inputs, value = factorial(inputs))
+
+factorial_plot <- ggplot2::ggplot(factorials) +
+  ggplot2::aes(x = n, y = value, label = value) +
+  ggplot2::geom_point(size = 2.5, colour = "#0072B2") +
+  ggplot2::geom_text(vjust = -1) +
+  ggplot2::scale_y_continuous(
+    expand = ggplot2::expansion(mult = c(0.05, 0.15))
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Factorial, n!") +
+  ggplot2::theme_minimal()
+
+factorial_plot
+```
+
+The [factorials](#def-factorial) $\factorial{n}$ for $n = 0, \ldots, 5$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: factorial-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
