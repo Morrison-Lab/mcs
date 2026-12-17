@@ -1,0 +1,62 @@
+::: {#exm-de-morgan-venn}
+#### Picturing De Morgan's law for a union
+
+@fig-de-morgan-venn writes the die faces of @exm-de-morgan in the regions of a Venn diagram.
+The left panel shades $(A \cup B)^c$, the points outside both circles.
+The right panel shades $A^c \cap B^c$, the points outside $A$ that are also outside $B$.
+The two shaded regions are the same, as @thm-de-morgan says.
+
+::: {#fig-de-morgan-venn}
+
+```{r}
+#| label: de-morgan-venn-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two copies of a Venn diagram: a rectangle S holding overlapping circles
+#|   A and B. The faces 4 and 6 are in A only, 2 is in both circles, 1 and 3
+#|   are in B only, and 5 is outside both. The left copy is titled "the
+#|   complement of A union B" and the right copy "the complements of A and B,
+#|   intersected". In both copies exactly the part of S outside both circles,
+#|   which holds 5, is shaded.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_venn.R"))
+two_sets <- data.frame(
+  set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
+)
+die_faces <- data.frame(
+  x = c(1.6, 3, 4.4, 5.4),
+  y = c(2, 2, 2, 0.6),
+  label = c("4   6", "2", "1   3", "5")
+)
+de_morgan_venn <- plot_venn(
+  two_sets,
+  panels = list(
+    "the complement of A union B" = function(inside) !(inside$A | inside$B),
+    "the complements of A and B, intersected" =
+      function(inside) !inside$A & !inside$B
+  ),
+  labels = die_faces
+)
+de_morgan_venn
+```
+
+$(A \cup B)^c$ (left) and $A^c \cap B^c$ (right) shaded,
+for the die faces of @exm-de-morgan.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: de-morgan-venn-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

@@ -1,0 +1,65 @@
+::: {#exm-union-cancel-venn}
+#### Picturing the counterexample
+
+@fig-union-cancel-venn draws the sets of @exm-union-cancel.
+Each shaded union holds only the element 1, so $A \cup B = A \cup C$.
+But circle $B$ holds 1 and circle $C$ holds nothing, so $B \ne C$.
+
+::: {#fig-union-cancel-venn}
+
+```{r}
+#| label: union-cancel-venn-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two Venn diagrams in a rectangle S, each with the union of its two
+#|   circles shaded. On the left, titled "A union B", circles A and B
+#|   overlap and the element 1 sits in the overlap. On the right, titled
+#|   "A union C", circles A and C overlap, the element 1 sits in A outside
+#|   C, and C holds no element.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_venn.R"))
+with_b <- "A union B"
+with_c <- "A union C"
+union_circles <- data.frame(
+  panel = c(with_b, with_b, with_c, with_c),
+  set = c("A", "B", "A", "C"),
+  x = c(2.3, 3.7, 2.3, 3.7),
+  y = c(2, 2, 2, 2),
+  r = c(1.3, 1.3, 1.3, 1.3)
+)
+union_elements <- data.frame(
+  panel = c(with_b, with_c),
+  x = c(3, 1.6),
+  y = c(2, 2),
+  label = c("1", "1")
+)
+union_cancel_venn <- plot_venn(
+  union_circles,
+  panels = list(
+    "A union B" = function(inside) inside$A | inside$B,
+    "A union C" = function(inside) inside$A | inside$C
+  ),
+  labels = union_elements
+)
+union_cancel_venn
+```
+
+$A \cup B$ (left) and $A \cup C$ (right) shaded, for $A = B = \set{1}$ and $C = \emptyset$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: union-cancel-venn-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
