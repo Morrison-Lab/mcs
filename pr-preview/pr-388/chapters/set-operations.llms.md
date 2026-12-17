@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-17 02:34:14 (PST)
+Last modified: 2026-12-17 03:04:40 (PST)
 
 > **NOTE:**
 >
@@ -186,12 +186,7 @@ Last modified: 2026-12-17 02:34:14 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 4](#exm-venn-diagram), and let $C$ be the set of letters in the word COG, which are C, O, and G. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 2](#fig-euler-letters) draws $C$ and $L$ both ways.
->
-> - The [Venn diagram](#def-venn-diagram) in [Figure 2 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
-> - The [Euler diagram](#def-euler-diagram) in [Figure 2 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
->
-> A diagram can be both kinds. In [Example 4](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 1](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 10](#def-euler-diagram) too.
+> **Example 7 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 4](#exm-venn-diagram), and let $C$ be the set of letters in the word COG. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 2](#fig-euler-letters) draws $C$ and $L$ both ways.
 >
 > [![A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.](set-operations_files/figure-html/fig-euler-letters-1.png)](set-operations_files/figure-html/fig-euler-letters-1.png "Figure 2 (a): Venn diagram, with C \setminus L shaded")
 >
@@ -234,6 +229,15 @@ Last modified: 2026-12-17 02:34:14 (PST)
 > )
 > invisible(lapply(euler_letters, print))
 > ```
+
+> **NOTE:**
+>
+> *Remark 3* (Reading the two diagrams of COG and LOGIC).
+>
+> - The [Venn diagram](#def-venn-diagram) in [Figure 2 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
+> - The [Euler diagram](#def-euler-diagram) in [Figure 2 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
+>
+> A diagram can be both kinds. In [Example 4](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 1](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 10](#def-euler-diagram) too.
 
 > **NOTE:**
 >

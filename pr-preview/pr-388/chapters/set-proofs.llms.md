@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-17 02:34:14 (PST)
+Last modified: 2026-12-17 03:04:40 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -283,7 +283,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. That panel is an [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram), not a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram): it has no region for $A \setminus B$, which is empty. In [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5. That panel draws all four regions, so it is a Venn diagram.
+> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In the [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. In the [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram) [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
 >
 > [![An Euler diagram with circles A and B in a rectangle S. Circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded as the intersection.](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png)](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png "Figure 2 (a): A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}")
 >

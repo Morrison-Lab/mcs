@@ -349,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 02:34:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 03:04:40 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -509,12 +509,7 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <p>An <strong>Euler diagram</strong> of some <a href="../chapters/sets.html#def-set">sets</a> draws each set as a closed curve inside a rectangle that stands for the set <span class="math inline">\(S\)</span> the sets are <a href="../chapters/subsets.html#def-subset">subsets</a> of <span class="citation" data-cites="wikipedia_euler_diagram wiktionary_euler_diagram">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>; <a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026a</a>)</span>. It draws a region for a way to be in some of the sets and not in the others only when some <a href="../chapters/sets.html#def-element">element</a> of <span class="math inline">\(S\)</span> is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and <a href="#/def-disjoint-sets">disjoint sets</a> are drawn as curves that do not meet.</p>
 </div>
 </section><section class="slide level2"><div id="exm-euler-diagram" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A subset in each kind of diagram)</strong></span> Let <span class="math inline">\(L\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of letters in the word LOGIC, as in <a href="#/exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, and let <span class="math inline">\(C\)</span> be the set of letters in the word COG, which are C, O, and G. Every letter of COG is in LOGIC, so <span class="math inline">\(C \subseteq L\)</span>. <a href="#/fig-euler-letters" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(C\)</span> and <span class="math inline">\(L\)</span> both ways.</p>
-<ul>
-<li>The <a href="#/def-venn-diagram">Venn diagram</a> in <a href="#/fig-euler-letters-1" class="quarto-xref">Figure&nbsp;2 (a)</a> has a region for <span class="math inline">\(C \setminus L\)</span>, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: <span class="math inline">\(C \setminus L = \emptyset\)</span>.</li>
-<li>The <a href="#/def-euler-diagram">Euler diagram</a> in <a href="#/fig-euler-letters-2" class="quarto-xref">Figure&nbsp;2 (b)</a> has no region for <span class="math inline">\(C \setminus L\)</span>: it draws circle <span class="math inline">\(C\)</span> inside circle <span class="math inline">\(L\)</span>, which shows <span class="math inline">\(C \subseteq L\)</span> at a glance.</li>
-</ul>
-<p>A diagram can be both kinds. In <a href="#/exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, every region of the Venn diagram of <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span> in <a href="#/fig-venn-letters" class="quarto-xref">Figure&nbsp;1</a> holds a letter, so no region is empty, and that diagram meets <a href="#/def-euler-diagram" class="quarto-xref">Definition&nbsp;10</a> too.</p>
+<p><span class="theorem-title"><strong>Example 7 (A subset in each kind of diagram)</strong></span> Let <span class="math inline">\(L\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of letters in the word LOGIC, as in <a href="#/exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, and let <span class="math inline">\(C\)</span> be the set of letters in the word COG. Every letter of COG is in LOGIC, so <span class="math inline">\(C \subseteq L\)</span>. <a href="#/fig-euler-letters" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(C\)</span> and <span class="math inline">\(L\)</span> both ways.</p>
 <div id="fig-euler-letters" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-euler-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The letters of LOGIC (<span class="math inline">\(L\)</span>) and of COG (<span class="math inline">\(C\)</span>), in a Venn diagram and in an Euler diagram.
@@ -544,6 +539,14 @@ Figure&nbsp;2: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 </div>
 </figure>
 </div>
+</div>
+</section><section class="slide level2"><div id="rem-euler-letters" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Reading the two diagrams of COG and LOGIC). </span></p>
+<ul>
+<li>The <a href="#/def-venn-diagram">Venn diagram</a> in <a href="#/fig-euler-letters-1" class="quarto-xref">Figure&nbsp;2 (a)</a> has a region for <span class="math inline">\(C \setminus L\)</span>, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: <span class="math inline">\(C \setminus L = \emptyset\)</span>.</li>
+<li>The <a href="#/def-euler-diagram">Euler diagram</a> in <a href="#/fig-euler-letters-2" class="quarto-xref">Figure&nbsp;2 (b)</a> has no region for <span class="math inline">\(C \setminus L\)</span>: it draws circle <span class="math inline">\(C\)</span> inside circle <span class="math inline">\(L\)</span>, which shows <span class="math inline">\(C \subseteq L\)</span> at a glance.</li>
+</ul>
+<p>A diagram can be both kinds. In <a href="#/exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, every region of the Venn diagram of <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span> in <a href="#/fig-venn-letters" class="quarto-xref">Figure&nbsp;1</a> holds a letter, so no region is empty, and that diagram meets <a href="#/def-euler-diagram" class="quarto-xref">Definition&nbsp;10</a> too.</p>
 </div>
 </section><section class="slide level2"><div id="read-sets" class="reading" title="Going further">
 <ul>
