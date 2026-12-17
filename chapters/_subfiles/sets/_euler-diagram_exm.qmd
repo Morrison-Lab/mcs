@@ -2,17 +2,21 @@
 #### A subset in each kind of diagram
 
 Let $L$ be the [set](#def-set) of letters in the word LOGIC, as in @exm-venn-diagram,
-and let $C$ be the set of letters in the word COG, which are C, O, and G.
+and let $C$ be the set of letters in the word COG,
+which are C, O, and G.
 Every letter of COG is in LOGIC, so $C \subseteq L$.
 @fig-euler-letters draws $C$ and $L$ both ways.
 
 - The [Venn diagram](#def-venn-diagram) in @fig-euler-letters-1 has a region for $C \setminus L$, the letters of COG that are not in LOGIC.
-  That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
+  That region is shaded,
+  and it holds no letter: $C \setminus L = \emptyset$.
 - The [Euler diagram](#def-euler-diagram) in @fig-euler-letters-2 has no region for $C \setminus L$:
   it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
 
-Every region of the Venn diagram of $L$ and $M$ in @fig-venn-letters holds a letter,
-so that diagram is an Euler diagram too.
+A diagram can be both kinds.
+In @exm-venn-diagram, every region of the Venn diagram of $L$ and $M$ in @fig-venn-letters holds a letter,
+so no region is empty,
+and that diagram meets @def-euler-diagram too.
 
 ```{r}
 #| label: fig-euler-letters
