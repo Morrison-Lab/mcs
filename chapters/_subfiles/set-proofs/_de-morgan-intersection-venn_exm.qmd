@@ -1,0 +1,63 @@
+::: {#exm-de-morgan-intersection-venn}
+#### Picturing De Morgan's law for an intersection
+
+@fig-de-morgan-intersection-venn draws the die faces of @exm-de-morgan-intersection the same way.
+The left panel shades $(A \cap B)^c$, everything but the overlap of the circles.
+The right panel shades $A^c \cup B^c$, the points that miss at least one of the two circles.
+The two shaded regions are the same,
+as @thm-de-morgan-intersection says.
+
+::: {#fig-de-morgan-intersection-venn}
+
+```{r}
+#| label: de-morgan-intersection-venn-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two copies of the Venn diagram of the die faces: a rectangle S holding
+#|   overlapping circles A and B, with 4 and 6 in A only, 2 in both, 1 and 3
+#|   in B only, and 5 outside both. The left copy is titled "the complement
+#|   of A intersect B" and the right copy "the complements of A and B,
+#|   united". In both copies everything except the overlap of the circles,
+#|   which holds 2, is shaded.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_venn.R"))
+two_sets <- data.frame(
+  set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
+)
+die_faces <- data.frame(
+  x = c(1.6, 3, 4.4, 5.4),
+  y = c(2, 2, 2, 0.6),
+  label = c("4   6", "2", "1   3", "5")
+)
+de_morgan_intersection_venn <- plot_venn(
+  two_sets,
+  panels = list(
+    "the complement of A intersect B" = function(inside) !(inside$A & inside$B),
+    "the complements of A and B, united" =
+      function(inside) !inside$A | !inside$B
+  ),
+  labels = die_faces
+)
+de_morgan_intersection_venn
+```
+
+$(A \cap B)^c$ (left) and $A^c \cup B^c$ (right) shaded,
+for the die faces of @exm-de-morgan-intersection.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: de-morgan-intersection-venn-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
