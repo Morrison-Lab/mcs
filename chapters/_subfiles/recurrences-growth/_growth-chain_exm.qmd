@@ -1,25 +1,20 @@
 ::: {#exm-growth-chain}
 #### The chain of growth rates, plotted
 
-@fig-growth-chain plots each [function](#def-function) of @thm-growth-chain
-at the [natural numbers](#def-natural-numbers) $n$ from 2 to 16,
-on a log scale,
+@fig-growth-chain plots each [function](#def-function) of @thm-growth-chain on a log scale,
 where equal steps up multiply the value by the same factor.
-From $n = 4$ on, right of the dashed line, the curves keep the order of the [theorem](#def-theorem).
-To the left of the line the links $n^2 \le 2^n$ and $2^n \le \factorial{n}$ fail
-because $3^2 > 2^3$ and $\factorial{3} < 2^3$.
-So the theorem starts at $n = 4$.
+Right of the dashed line at $n = 4$, the curves keep the order of the [theorem](#def-theorem).
+At $n = 3$ two links fail: $3^2 > 2^3$ and $\factorial{3} < 2^3$.
 
 ::: {#fig-growth-chain}
 
 ```{r}
 #| label: growth-chain-plot
-#| echo: !expr knitr::is_html_output()
-#| code-fold: true
+#| echo: false
 #| message: false
 #| warning: false
-#| fig-width: !expr if (knitr::pandoc_to("revealjs")) 10 else 7
-#| fig-height: !expr if (knitr::pandoc_to("revealjs")) 2.8 else 5
+#| fig-width: 7
+#| fig-height: 3
 #| fig-alt: >-
 #|   Seven curves for n from 2 to 16 on a log-scale y-axis.
 #|   From bottom to top at n = 16 they are 1, the logarithm of n to base 2,
@@ -82,6 +77,17 @@ growth_chain_plot
 
 The [functions](#def-function) of @thm-growth-chain at $n = 2, \ldots, 16$, on a log scale,
 with a dashed line at $n = 4$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: growth-chain-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
 
 :::
 

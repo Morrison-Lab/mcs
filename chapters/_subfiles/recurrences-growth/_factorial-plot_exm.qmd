@@ -9,12 +9,11 @@ so the points climb faster at each step.
 
 ```{r}
 #| label: factorial-plot
-#| echo: !expr knitr::is_html_output()
-#| code-fold: true
+#| echo: false
 #| message: false
 #| warning: false
-#| fig-width: !expr if (knitr::pandoc_to("revealjs")) 10 else 7
-#| fig-height: !expr if (knitr::pandoc_to("revealjs")) 3.5 else 5
+#| fig-width: 7
+#| fig-height: 3.5
 #| fig-alt: >-
 #|   Points of n factorial for n from 0 to 5, labelled with their values
 #|   1, 1, 2, 6, 24 and 120. The points stay near the bottom up to n = 3
@@ -37,6 +36,17 @@ factorial_plot
 ```
 
 The [factorials](#def-factorial) $\factorial{n}$ for $n = 0, \ldots, 5$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: factorial-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
 
 :::
 
