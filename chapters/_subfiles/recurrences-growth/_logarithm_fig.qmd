@@ -1,0 +1,39 @@
+::: {#fig-logarithm}
+
+```{r}
+#| label: logarithm-plot
+#| echo: !expr knitr::is_html_output()
+#| code-fold: true
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Points of the logarithm of n to base 2 for n from 1 to 16, rising
+#|   from 0 to 4 and flattening out. Large points at n = 1, 2, 4, 8 and 16
+#|   sit at heights 0, 1, 2, 3 and 4.
+
+inputs <- 1:16
+logs <- data.frame(
+  n = inputs,
+  value = log2(inputs),
+  power_of_two = log2(inputs) == round(log2(inputs))
+)
+
+logarithm_plot <- ggplot2::ggplot(logs) +
+  ggplot2::aes(x = n, y = value) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(
+    ggplot2::aes(size = power_of_two),
+    colour = "#0072B2",
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_size_manual(values = c(1, 3)) +
+  ggplot2::labs(x = "Input, n", y = expression("Logarithm," ~ log[2] * n)) +
+  ggplot2::theme_minimal()
+
+logarithm_plot
+```
+
+The values of $\log_2 n$ for $n = 1, \ldots, 16$.
+The large points are the powers of 2.
+
+:::

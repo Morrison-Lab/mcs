@@ -1,0 +1,44 @@
+::: {#fig-loops-in-sequence}
+
+```{r}
+#| label: loops-in-sequence-plot
+#| echo: !expr knitr::is_html_output()
+#| code-fold: true
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Three curves for n from 1 to 20. The step count n plus n squared
+#|   lies between the curve of n squared below it and the curve of
+#|   2 times n squared above it. At n = 20 they are 400, 420 and 800.
+
+inputs <- 1:20
+step_labels <- c("n^2", "f(n) = n + n^2", "2n^2")
+step_counts <- data.frame(
+  n = rep(inputs, length(step_labels)),
+  curve = factor(
+    rep(step_labels, each = length(inputs)),
+    levels = step_labels
+  ),
+  steps = c(inputs^2, inputs + inputs^2, 2 * inputs^2)
+)
+
+loops_plot <- ggplot2::ggplot(step_counts) +
+  ggplot2::aes(x = n, y = steps, colour = curve, linetype = curve) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(
+    values = c("#000000", "#0072B2", "#000000")
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c("dashed", "solid", "dotted")
+  ) +
+  ggplot2::labs(
+    x = "Input, n", y = "Steps", colour = NULL, linetype = NULL
+  ) +
+  ggplot2::theme_minimal()
+
+loops_plot
+```
+
+The step count $f(n) = n + n^2$ of `pairs`, between $n^2$ and $2 n^2$, for $n = 1, \ldots, 20$.
+
+:::
