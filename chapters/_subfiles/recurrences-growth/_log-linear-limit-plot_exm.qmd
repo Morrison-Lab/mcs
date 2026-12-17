@@ -1,0 +1,51 @@
+::: {#exm-log-linear-limit-plot}
+#### Plotting the ratio $\ln x / x$
+
+@fig-log-linear-ratio plots the ratio $\ln x / x$ from @exm-log-linear-limit for $x \in \sb{1, 100}$.
+The ratio rises to a largest value of about $0.37$
+and then falls toward $0$,
+as the limit in @exm-log-linear-limit says it must.
+
+::: {#fig-log-linear-ratio}
+
+```{r}
+#| label: log-linear-ratio-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   A curve of the ratio ln x / x for x from 1 to 100. It starts at 0,
+#|   rises to a peak of about 0.37 at x = e, about 2.72, and then falls
+#|   slowly toward 0, reaching about 0.05 at x = 100.
+
+ratio <- data.frame(x = seq(1, 100, length.out = 400))
+ratio$value <- log(ratio$x) / ratio$x
+
+log_linear_plot <- ggplot2::ggplot(ratio) +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey50") +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::labs(x = "Input, x", y = "Ratio, ln x / x") +
+  ggplot2::theme_minimal()
+
+log_linear_plot
+```
+
+The ratio $\ln x / x$ for $x \in \sb{1, 100}$, which tends to $0$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: log-linear-ratio-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

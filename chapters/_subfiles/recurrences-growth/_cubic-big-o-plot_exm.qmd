@@ -1,0 +1,71 @@
+::: {#exm-cubic-big-o-plot}
+#### Plotting $2 n^3 + 40 = O(n^3)$
+
+@fig-cubic-big-o-witnesses plots $f(n) = 2 n^3 + 40$ against $3 n^3$,
+with the [witnesses](#def-witness) $c = 3$ and $N = 4$ from @exm-cubic-big-o.
+In the shaded region $n \ge 4$, $3 n^3$ stays above $f(n)$,
+as [big-O](#def-big-o) asks.
+
+::: {#fig-cubic-big-o-witnesses}
+
+```{r}
+#| label: cubic-big-o-witnesses-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 3n^3 in
+#|   orange. The blue curve is higher up to n = 3, and from n = 4 on, in a
+#|   shaded region, the orange curve stays above it and pulls away.
+
+witness_n <- 4
+inputs <- 0:8
+curves <- rbind(
+  data.frame(
+    n = inputs, value = 2 * inputs^3 + 40, curve = "f(n) = 2n^3 + 40"
+  ),
+  data.frame(n = inputs, value = 3 * inputs^3, curve = "c g(n) = 3n^3")
+)
+
+cubic_big_o_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve) +
+  ggplot2::annotate(
+    "rect",
+    xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+    fill = "grey85", alpha = 0.5
+  ) +
+  ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+  ggplot2::annotate(
+    "text",
+    x = witness_n, y = Inf, label = "N = 4", hjust = -0.1, vjust = 1.5
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c("f(n) = 2n^3 + 40" = "#0072B2", "c g(n) = 3n^3" = "#D55E00")
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "right")
+
+cubic_big_o_plot
+```
+
+The [function](#def-function) $f(n) = 2 n^3 + 40$ and the bound $3 n^3$, with $n \ge 4$ shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: cubic-big-o-witnesses-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
