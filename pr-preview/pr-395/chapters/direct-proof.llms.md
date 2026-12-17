@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-17 14:16:54 (PST)
+Last modified: 2026-12-17 14:55:38 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -440,7 +440,9 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Solution 4*. Let $n$ be an integer. Every integer is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure), so one of these cases holds.
+> *Solution 4*.
+>
+> Let $n$ be an integer. Every integer is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure), so one of these cases holds.
 >
 > **Case 1:** $n$ is even. By the [definition of even](../chapters/divisibility.llms.md#def-even-odd), $n = 2 k$ for some integer $k$, and $$n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).$$
 >

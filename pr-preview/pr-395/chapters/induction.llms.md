@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-17 14:16:54 (PST)
+Last modified: 2026-12-17 14:55:38 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -652,6 +652,7 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers induction and strong induction in Chapter 4, beside sequences and recurrences.
 > - Velleman ([2019](#ref-velleman2019prove)) is a structured introduction to proof techniques, including [proof by induction](#def-proof-by-induction).
 > - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.
+> - MIT’s [Mathematics for Computer Science](https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/) (6.1200J, spring 2024) on MIT OpenCourseWare posts its course materials free online and covers [induction](#def-proof-by-induction).
 
 > **NOTE:**
 >

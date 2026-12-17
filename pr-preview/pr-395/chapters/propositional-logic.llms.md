@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-17 14:16:54 (PST)
+Last modified: 2026-12-17 14:55:38 (PST)
 
 > **NOTE:**
 >
@@ -544,11 +544,13 @@ Last modified: 2026-12-17 14:16:54 (PST)
 > **NOTE:**
 >
 > - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook on propositional and first-order logic, with truth tables and natural deduction.
-> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers logic in Chapter 2, as a tool for writing proofs.
-> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers the connectives and conditionals in Part I, with programs for building truth tables and checking proofs. The book is not free. Its software needs a paid registration for each student, so it is optional reading.
+> - [Carnap](https://carnap.io/) is a free website for logic exercises that checks [truth tables](#def-truth-table) and [proofs](../chapters/direct-proof.llms.md#def-proof) as you write them.
+> - The Open Logic Project’s [proof checker](https://proofs.openlogicproject.org/) checks natural deduction proofs in the style of *forall x*.
 
 > **NOTE:**
 >
+> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers logic in Chapter 2, as a tool for writing proofs.
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers the connectives and conditionals in Part I, with programs for building truth tables and checking proofs. The book is not free. Its software needs a paid registration for each student, so it is optional reading.
 > - Michael Genesereth’s [*Introduction to Logic*](https://www.coursera.org/learn/logic-introduction), an online course from Stanford on Coursera, covers [propositional logic](../chapters/direct-proof.llms.md#def-propositional-logic) and then relational logic. Its [introductory video](https://www.youtube.com/watch?v=vk4xLZv1V2w) describes what the course covers.
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html), a free book that remixes Levasseur and Doerr’s [*Applied Discrete Structures*](https://discretemath.org/) with other open texts, covers [propositions](#def-proposition), [truth tables](https://icsatkcc.github.io/DM4CS/section4_2-truth-tables.html), equivalence, and the [laws of logic](https://icsatkcc.github.io/DM4CS/section4_4-logic-laws.html) in Sections 4.1 to 4.4.
 
