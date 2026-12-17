@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-17 01:59:26 (PST)
+Last modified: 2026-12-17 03:31:17 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -283,9 +283,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. In [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
+> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In the [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. In the [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram) [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
 >
-> [![A Venn diagram with circles A and B in a rectangle S. Circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded as the intersection.](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png)](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png "Figure 2 (a): A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}")
+> [![An Euler diagram with circles A and B in a rectangle S. Circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded as the intersection.](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png)](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png "Figure 2 (a): A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}")
 >
 > \(a\) $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$
 >
@@ -735,7 +735,7 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region.
+> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region. An [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) can leave out the region this search needs, so draw a Venn diagram for it.
 
 > **NOTE:**
 >

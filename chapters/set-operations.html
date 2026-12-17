@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>Set Operations – Math for Computer Science</title>
 <style>
 /* Default styles provided by pandoc.
@@ -82,7 +78,6 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
-
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
@@ -116,8 +111,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -140,8 +134,7 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-<script>
+}</script><script>
 // Theme dropdown: Light, Off-white, Parchment, Dark. Quarto's own toggle
 // handles light/dark and remembers it; the two tinted palettes are a
 // data-palette attribute on <html>. The choice is kept under "lds-theme"
@@ -204,10 +197,69 @@ div.csl-indent {
     apply(choice, false);
   });
 })();
-</script>
-<meta name="rainbow-parens" data-math="true" data-code="*">
-<script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script>
-<style>
+</script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-reading.callout {
   border-left-color: #00695C;
 }
@@ -236,15 +288,15 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-exr.callout {
+  border-left-color: #FFA500;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -256,46 +308,6 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -305,16 +317,6 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -326,22 +328,8 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 </style>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -366,11 +354,8 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="../styles.css">
+</script><link rel="stylesheet" href="../styles.css">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -544,9 +529,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Math for Computer Science</span>
@@ -557,7 +540,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link active" href="../index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
@@ -565,8 +548,8 @@ window.Quarto = {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-course-logistics" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Course Logistics</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-course-logistics">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-course-logistics">
+<li>
     <a class="dropdown-item" href="https://morrison-lab.github.io/csci201/chapters/calendar.html">
  <span class="dropdown-text">Calendar (on the csci201 site)</span></a>
   </li>  
@@ -579,13 +562,13 @@ window.Quarto = {
  <span class="dropdown-text">Prerequisite Self-Test (on the csci201 site)</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logic" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Logic</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-logic">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-logic">
+<li>
     <a class="dropdown-item" href="../chapters/propositional-logic.html">
  <span class="dropdown-text">Propositional Logic</span></a>
   </li>  
@@ -598,13 +581,13 @@ window.Quarto = {
  <span class="dropdown-text">Logical Equivalence and Negation</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proofs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Proofs</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-proofs">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proofs">
+<li>
     <a class="dropdown-item" href="../chapters/direct-proof.html">
  <span class="dropdown-text">Inference and Direct Proof</span></a>
   </li>  
@@ -617,13 +600,13 @@ window.Quarto = {
  <span class="dropdown-text">Proving Non-Conditional Statements</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Sets</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
+<li>
     <a class="dropdown-item" href="../chapters/sets.html">
  <span class="dropdown-text">Sets</span></a>
   </li>  
@@ -640,13 +623,13 @@ window.Quarto = {
  <span class="dropdown-text">Proofs with Sets</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Functions</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-functions">
+<li>
     <a class="dropdown-item" href="../chapters/functions.html">
  <span class="dropdown-text">Functions</span></a>
   </li>  
@@ -655,13 +638,13 @@ window.Quarto = {
  <span class="dropdown-text">Expressions and Algorithms</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-induction-and-recursion" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Induction and Recursion</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-induction-and-recursion">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-induction-and-recursion">
+<li>
     <a class="dropdown-item" href="../chapters/induction.html">
  <span class="dropdown-text">Induction</span></a>
   </li>  
@@ -670,7 +653,7 @@ window.Quarto = {
  <span class="dropdown-text">Recursion</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="../chapters/counting.html"> 
 <span class="menu-text">Counting</span></a>
@@ -679,8 +662,8 @@ window.Quarto = {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algorithm-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Algorithm Analysis</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-algorithm-analysis">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algorithm-analysis">
+<li>
     <a class="dropdown-item" href="../chapters/loop-invariants.html">
  <span class="dropdown-text">Loop Invariants</span></a>
   </li>  
@@ -697,13 +680,13 @@ window.Quarto = {
  <span class="dropdown-text">Growth Rates</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-more-notes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">More Notes</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-more-notes">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-more-notes">
+<li>
     <a class="dropdown-item" href="https://morrison-lab.github.io/ifp/">
  <span class="dropdown-text">Introduction to Functional Programming (IFP)</span></a>
   </li>  
@@ -712,7 +695,7 @@ window.Quarto = {
  <span class="dropdown-text">Discrete Structures (dsc)</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="../notation.html"> 
 <span class="menu-text">Notation</span></a>
@@ -722,14 +705,14 @@ window.Quarto = {
 <span class="menu-text">Dependency Tree</span></a>
   </li>  
 </ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Morrison-Lab/mcs"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -740,9 +723,7 @@ window.Quarto = {
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -750,15 +731,11 @@ window.Quarto = {
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -769,8 +746,8 @@ window.Quarto = {
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Course Logistics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="https://morrison-lab.github.io/csci201/chapters/calendar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Calendar (on the csci201 site)</span></a>
@@ -789,14 +766,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-2-label">Logic</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/propositional-logic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Propositional Logic</span></a>
@@ -815,14 +792,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-3-label">Proofs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/direct-proof.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Inference and Direct Proof</span></a>
@@ -841,14 +818,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/sets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Sets</span></a>
@@ -873,14 +850,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-5-label">Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Functions</span></a>
@@ -893,14 +870,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-6-label">Induction and Recursion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/induction.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Mathematical Induction</span></a>
@@ -913,7 +890,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/counting.html" class="sidebar-item-text sidebar-link">
@@ -925,8 +902,8 @@ window.Quarto = {
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-7-label">Algorithm Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/loop-invariants.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loop Invariants</span></a>
@@ -951,7 +928,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../notation.html" class="sidebar-item-text sidebar-link">
@@ -965,29 +942,22 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-set-operations" id="toc-sec-set-operations" class="nav-link active" data-scroll-target="#sec-set-operations"><span class="header-section-number">1</span> Union, intersection, and difference</a></li>
+<li><a href="#sec-set-operations" id="toc-sec-set-operations" class="nav-link active" data-scroll-target="#sec-set-operations"><span class="header-section-number">1</span> Union, intersection, and difference</a></li>
   <li><a href="#sec-complements" id="toc-sec-complements" class="nav-link" data-scroll-target="#sec-complements"><span class="header-section-number">2</span> Complements and disjoint sets</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mcs/edit/main/chapters/set-operations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mcs/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mcs/blob/main/chapters/set-operations.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="set-operations-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="set-operations-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="set-operations.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mcs/edit/main/chapters/set-operations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mcs/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mcs/blob/main/chapters/set-operations.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="set-operations-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="set-operations-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="set-operations.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/sets.html">Sets</a></li><li class="breadcrumb-item"><a href="../chapters/set-operations.html">Set Operations</a></li></ol></nav>
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Set Operations</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/sets.html">Sets</a></li><li class="breadcrumb-item"><a href="../chapters/set-operations.html">Set Operations</a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Set Operations</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 <p class="subtitle lead">Union, intersection, difference and complement</p>
 </div>
 
@@ -999,7 +969,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-17 01:59:26 (PST)</p>
+      <p class="date">Last modified: 2026-12-17 03:31:17 (PST)</p>
     </div>
   </div>
   
@@ -1008,10 +978,7 @@ window.Quarto = {
   
 
 
-</header>
-
-
-<div class="callout callout-style-simple callout-note callout-titled">
+</header><div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1028,12 +995,12 @@ window.Quarto = {
 <li>union, intersection, difference, complement and the universal set (with its example of the even integers), with their other notations;</li>
 <li>Venn diagrams.</li>
 </ul>
-<p>The exercises are new.</p>
+<p>The definition and example of an <a href="#def-euler-diagram">Euler diagram</a> and the exercises are new.</p>
 </div>
 </div>
 </div>
-<section id="sec-set-operations" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Union, intersection, and difference</h1>
+<section id="sec-set-operations" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Union, intersection, and difference</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1043,8 +1010,10 @@ window.Quarto = {
 <div id="exr-shared-keywords" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Keywords in two languages)</strong></span> A code editor <a href="https://en.wikipedia.org/wiki/Syntax_highlighting">highlights</a> the <a href="https://en.wikipedia.org/wiki/Reserved_word">keywords</a> of <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Python</a> and of <a href="https://en.wikipedia.org/wiki/C_(programming_language)">C</a>. These are the keywords each language uses for branches and loops:</p>
 <ul>
-<li><a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">Python</a>: <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">if</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">elif</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">else</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"><code class="sourceCode python"><span class="cf">for</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"><code class="sourceCode python"><span class="cf">while</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-break-statement"><code class="sourceCode python"><span class="cf">break</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-continue-statement"><code class="sourceCode python"><span class="cf">continue</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"><code class="sourceCode python"><span class="cf">return</span></code></a>;</li>
-<li><a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C</a> (section 6.4.1 of the C11 standard draft): <a href="https://en.cppreference.com/w/c/keyword/if"><code class="sourceCode c"><span class="cf">if</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/else"><code class="sourceCode c"><span class="cf">else</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/switch"><code class="sourceCode c"><span class="cf">switch</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/case"><code class="sourceCode c"><span class="cf">case</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/default"><code class="sourceCode c"><span class="cf">default</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/for"><code class="sourceCode c"><span class="cf">for</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/while"><code class="sourceCode c"><span class="cf">while</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/do"><code class="sourceCode c"><span class="cf">do</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/break"><code class="sourceCode c"><span class="cf">break</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/continue"><code class="sourceCode c"><span class="cf">continue</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/return"><code class="sourceCode c"><span class="cf">return</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/goto"><code class="sourceCode c"><span class="cf">goto</span></code></a>.</li>
+<li>
+<a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">Python</a>: <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">if</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">elif</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">else</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"><code class="sourceCode python"><span class="cf">for</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"><code class="sourceCode python"><span class="cf">while</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-break-statement"><code class="sourceCode python"><span class="cf">break</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-continue-statement"><code class="sourceCode python"><span class="cf">continue</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"><code class="sourceCode python"><span class="cf">return</span></code></a>;</li>
+<li>
+<a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C</a> (section 6.4.1 of the C11 standard draft): <a href="https://en.cppreference.com/w/c/keyword/if"><code class="sourceCode c"><span class="cf">if</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/else"><code class="sourceCode c"><span class="cf">else</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/switch"><code class="sourceCode c"><span class="cf">switch</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/case"><code class="sourceCode c"><span class="cf">case</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/default"><code class="sourceCode c"><span class="cf">default</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/for"><code class="sourceCode c"><span class="cf">for</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/while"><code class="sourceCode c"><span class="cf">while</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/do"><code class="sourceCode c"><span class="cf">do</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/break"><code class="sourceCode c"><span class="cf">break</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/continue"><code class="sourceCode c"><span class="cf">continue</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/return"><code class="sourceCode c"><span class="cf">return</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/goto"><code class="sourceCode c"><span class="cf">goto</span></code></a>.</li>
 </ul>
 <p>Which of these words are keywords in both languages?</p>
 </div>
@@ -1107,7 +1076,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-union" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Union)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/union">union</a></strong> <span class="citation" data-cites="wikipedia_union_set_theory">(<a href="#ref-wikipedia_union_set_theory" role="doc-biblioref">Wikipedia contributors 2026d</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that are in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Union)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/union">union</a></strong> <span class="citation" data-cites="wikipedia_union_set_theory">(<a href="#ref-wikipedia_union_set_theory" role="doc-biblioref">Wikipedia contributors 2026e</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that are in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both:</p>
 <p><span id="eqn-a4aa4650" class="equation-anchor-auto"><span class="math display">\[A \cup B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ or } x \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
 </div>
@@ -1132,7 +1101,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="def-intersection" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Intersection)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/intersection">intersection</a></strong> <span class="citation" data-cites="wikipedia_intersection_set_theory">(<a href="#ref-wikipedia_intersection_set_theory" role="doc-biblioref">Wikipedia contributors 2026c</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that are in both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Intersection)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/intersection">intersection</a></strong> <span class="citation" data-cites="wikipedia_intersection_set_theory">(<a href="#ref-wikipedia_intersection_set_theory" role="doc-biblioref">Wikipedia contributors 2026d</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that are in both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
 <p><span id="eqn-c8b8a8b5" class="equation-anchor-auto"><span class="math display">\[A \cap B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ and } x \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
 </div>
@@ -1204,10 +1173,14 @@ window.Quarto = {
 <div id="exm-set-operations" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Combining sets of die rolls)</strong></span> Let <span class="math inline">\(A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> (the even rolls) and <span class="math inline">\(B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> (the rolls of at most 3). Then:</p>
 <ul>
-<li><span class="math inline">\(A \cup B = {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}\)</span>, the rolls that are even or at most 3;</li>
-<li><span class="math inline">\(A \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, the only roll that is both;</li>
-<li><span class="math inline">\(A \setminus B = {\mathopen{}\left\{4, 6\right\}\mathclose{}}\)</span>, the even rolls greater than 3;</li>
-<li><span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \cap {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}} = \emptyset\)</span>: no roll is both even and odd.</li>
+<li>
+<span class="math inline">\(A \cup B = {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}\)</span>, the rolls that are even or at most 3;</li>
+<li>
+<span class="math inline">\(A \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, the only roll that is both;</li>
+<li>
+<span class="math inline">\(A \setminus B = {\mathopen{}\left\{4, 6\right\}\mathclose{}}\)</span>, the even rolls greater than 3;</li>
+<li>
+<span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \cap {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}} = \emptyset\)</span>: no roll is both even and odd.</li>
 </ul>
 </div>
 </div>
@@ -1236,9 +1209,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="sec-complements" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Complements and disjoint sets</h1>
+</section><section id="sec-complements" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Complements and disjoint sets</h1>
 <div class="callout callout-style-simple callout-def no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1309,7 +1281,8 @@ window.Quarto = {
 <div id="def-venn-diagram" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Venn diagram)</strong></span> &nbsp;</p>
 <!-- no-figure: @fig-venn-letters in @exm-venn-diagram, right after this definition, draws one -->
-<p>A <strong><a href="https://en.wiktionary.org/wiki/Venn_diagram">Venn diagram</a></strong> draws sets as overlapping circles inside a rectangle <span class="citation" data-cites="wikipedia_venn_diagram">(<a href="#ref-wikipedia_venn_diagram" role="doc-biblioref">Wikipedia contributors 2026e</a>)</span>, which stands for the set <span class="math inline">\(S\)</span> that the sets are subsets of, as in <a href="#def-complement" class="quarto-xref">Definition&nbsp;6</a>. Each region of the picture stands for the elements that are in some of the sets and not in the others.</p>
+<!-- removed-content-ok: the old one-sentence definition is rewritten here to require a region for every combination of sets, which separates it from def-euler-diagram -->
+<p>A <strong>Venn diagram</strong> of <span class="math inline">\(n\)</span> <a href="../chapters/sets.html#def-set">sets</a> draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set <span class="math inline">\(S\)</span> that the sets are <a href="../chapters/subsets.html#def-subset">subsets</a> of, as in <a href="#def-complement" class="quarto-xref">Definition&nbsp;6</a>, and overlaps the curves so that each of the <span class="math inline">\(2^n\)</span> ways to be in some of the sets and not in the others has its own region, even a region that no <a href="../chapters/sets.html#def-element">element</a> is in <span class="citation" data-cites="wikipedia_venn_diagram wiktionary_venn_diagram">(<a href="#ref-wikipedia_venn_diagram" role="doc-biblioref">Wikipedia contributors 2026f</a>; <a href="#ref-wiktionary_venn_diagram" role="doc-biblioref">Wiktionary contributors 2026b</a>)</span>. Each region stands for the elements that are in exactly the sets whose curves surround it.</p>
 </div>
 </div>
 </div>
@@ -1323,11 +1296,9 @@ window.Quarto = {
 <div id="exm-venn-diagram" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Letters of two words)</strong></span> Let <span class="math inline">\(L\)</span> be the set of letters in the word LOGIC, and <span class="math inline">\(M\)</span> the set of letters in the word MAGIC, inside the set <span class="math inline">\(S\)</span> of the 26 letters of the alphabet. <a href="#fig-venn-letters" class="quarto-xref">Figure&nbsp;1</a> draws them.</p>
 <div id="fig-venn-letters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C.">
-<figure class="quarto-float quarto-float-fig figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and of MAGIC (<span class="math inline">\(M\)</span>), with <span class="math inline">\(L \cap M\)</span> shaded.
-</figcaption>
-<div aria-describedby="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../images/venn-letters.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The letters of LOGIC (L) and of MAGIC (M), with L \cap M shaded."><img src="../images/venn-letters.png" class="img-fluid figure-img" style="width:60.0%" alt="A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C."></a>
 </div>
 </figure>
@@ -1392,6 +1363,108 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-euler-diagram" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Euler diagram)</strong></span> &nbsp;</p>
+<!-- no-figure: @fig-euler-letters in @exm-euler-diagram, right after this definition, draws one -->
+<p>An <strong>Euler diagram</strong> of some <a href="../chapters/sets.html#def-set">sets</a> draws each set as a closed curve inside a rectangle that stands for the set <span class="math inline">\(S\)</span> the sets are <a href="../chapters/subsets.html#def-subset">subsets</a> of <span class="citation" data-cites="wikipedia_euler_diagram wiktionary_euler_diagram">(<a href="#ref-wikipedia_euler_diagram" role="doc-biblioref">Wikipedia contributors 2026c</a>; <a href="#ref-wiktionary_euler_diagram" role="doc-biblioref">Wiktionary contributors 2026a</a>)</span>. It draws a region for a way to be in some of the sets and not in the others only when some <a href="../chapters/sets.html#def-element">element</a> of <span class="math inline">\(S\)</span> is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and <a href="#def-disjoint-sets">disjoint sets</a> are drawn as curves that do not meet.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-euler-diagram" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A subset in each kind of diagram)</strong></span> Let <span class="math inline">\(L\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of letters in the word LOGIC, as in <a href="#exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, and let <span class="math inline">\(C\)</span> be the set of letters in the word COG. Every letter of COG is in LOGIC, so <span class="math inline">\(C \subseteq L\)</span>. <a href="#fig-euler-letters" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(C\)</span> and <span class="math inline">\(L\)</span> both ways.</p>
+<div id="fig-euler-letters" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-euler-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The letters of LOGIC (<span class="math inline">\(L\)</span>) and of COG (<span class="math inline">\(C\)</span>), in a Venn diagram and in an Euler diagram.
+</figcaption><div aria-describedby="fig-euler-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-euler-letters" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-euler-letters-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.">
+<figure class="quarto-float quarto-subfloat-fig figure"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-euler-letters-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Venn diagram, with <span class="math inline">\(C \setminus L\)</span> shaded
+</figcaption><div aria-describedby="fig-euler-letters-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-operations_files/figure-html/fig-euler-letters-1.png" class="lightbox" data-gallery="fig-euler-letters" title="Figure&nbsp;2&nbsp;(a): Venn diagram, with C \setminus L shaded"><img src="set-operations_files/figure-html/fig-euler-letters-1.png" class="img-fluid figure-img" data-ref-parent="fig-euler-letters" alt="A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-euler-letters" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-euler-letters-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I.">
+<figure class="quarto-float quarto-subfloat-fig figure"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-euler-letters-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Euler diagram
+</figcaption><div aria-describedby="fig-euler-letters-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-operations_files/figure-html/fig-euler-letters-2.png" class="lightbox" data-gallery="fig-euler-letters" title="Figure&nbsp;2&nbsp;(b): Euler diagram"><img src="set-operations_files/figure-html/fig-euler-letters-2.png" class="img-fluid figure-img" data-ref-parent="fig-euler-letters" alt="An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_venn.R"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_one_venn.R"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">venn</span> <span class="op">&lt;-</span> <span class="st">"Venn"</span></span>
+<span><span class="va">euler</span> <span class="op">&lt;-</span> <span class="st">"Euler"</span></span>
+<span><span class="va">letters_circles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  panel <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">venn</span>, <span class="va">venn</span>, <span class="va">euler</span>, <span class="va">euler</span><span class="op">)</span>,</span>
+<span>  set <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"C"</span>, <span class="st">"L"</span>, <span class="st">"C"</span>, <span class="st">"L"</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2.1</span>, <span class="fl">3.6</span>, <span class="fl">2.6</span>, <span class="fl">3.1</span><span class="op">)</span>,</span>
+<span>  y <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.1</span>, <span class="fl">1.4</span>, <span class="fl">0.75</span>, <span class="fl">1.4</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">letters_elements</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  panel <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">venn</span>, <span class="va">venn</span>, <span class="va">euler</span>, <span class="va">euler</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2.85</span>, <span class="fl">4.3</span>, <span class="fl">2.6</span>, <span class="fl">4.05</span><span class="op">)</span>,</span>
+<span>  y <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"C\nO\nG"</span>, <span class="st">"L\nI"</span>, <span class="st">"C O G"</span>, <span class="st">"L\nI"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">euler_letters</span> <span class="op">&lt;-</span> <span class="fu">plot_venn</span><span class="op">(</span></span>
+<span>  <span class="va">letters_circles</span>,</span>
+<span>  panels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Venn"</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">inside</span><span class="op">)</span> <span class="va">inside</span><span class="op">$</span><span class="va">C</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">inside</span><span class="op">$</span><span class="va">L</span>,</span>
+<span>    <span class="st">"Euler"</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">inside</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">inside</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="va">letters_elements</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/invisible.html">invisible</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">euler_letters</span>, <span class="va">print</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-euler-letters" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Reading the two diagrams of COG and LOGIC). </span></p>
+<ul>
+<li>The <a href="#def-venn-diagram">Venn diagram</a> in <a href="#fig-euler-letters-1" class="quarto-xref">Figure&nbsp;2 (a)</a> has a region for <span class="math inline">\(C \setminus L\)</span>, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: <span class="math inline">\(C \setminus L = \emptyset\)</span>.</li>
+<li>The <a href="#def-euler-diagram">Euler diagram</a> in <a href="#fig-euler-letters-2" class="quarto-xref">Figure&nbsp;2 (b)</a> has no region for <span class="math inline">\(C \setminus L\)</span>: it draws circle <span class="math inline">\(C\)</span> inside circle <span class="math inline">\(L\)</span>, which shows <span class="math inline">\(C \subseteq L\)</span> at a glance.</li>
+</ul>
+<p>A diagram can be both kinds. In <a href="#exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, every region of the Venn diagram of <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span> in <a href="#fig-venn-letters" class="quarto-xref">Figure&nbsp;1</a> holds a letter, so no region is empty, and that diagram meets <a href="#def-euler-diagram" class="quarto-xref">Definition&nbsp;10</a> too.</p>
+</div>
+</div>
+</div>
+</div>
 <div id="read-sets" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
@@ -1406,23 +1479,27 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
-<li><span class="citation" data-cites="devlin1993joy">Devlin (<a href="#ref-devlin1993joy" role="doc-biblioref">1993</a>)</span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
-<li><span class="citation" data-cites="halmos1974naive">Halmos (<a href="#ref-halmos1974naive" role="doc-biblioref">1974</a>)</span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
-<li><span class="citation" data-cites="enderton2001logic">Enderton (<a href="#ref-enderton2001logic" role="doc-biblioref">2001</a>)</span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
-<li><span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. (<a href="#ref-barkerplummer2011language" role="doc-biblioref">2011</a>)</span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
+<li>
+<span class="citation" data-cites="devlin1993joy">Devlin (<a href="#ref-devlin1993joy" role="doc-biblioref">1993</a>)</span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
+<li>
+<span class="citation" data-cites="halmos1974naive">Halmos (<a href="#ref-halmos1974naive" role="doc-biblioref">1974</a>)</span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
+<li>
+<span class="citation" data-cites="enderton2001logic">Enderton (<a href="#ref-enderton2001logic" role="doc-biblioref">2001</a>)</span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
+<li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. (<a href="#ref-barkerplummer2011language" role="doc-biblioref">2011</a>)</span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
 </ul>
 <p>For optional practice proving facts about subsets, unions, intersections and complements, the <a href="../chapters/set-proofs.html#rem-set-theory-game">Set Theory Game</a> checks each proof in Lean.</p>
 <p>Courses at Western Washington University:</p>
 <ul>
-<li><a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165288">CSCI 301, Formal Languages and Functional Programming</a> covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language. <!-- check-term-links: allow: functional programming, not a functional in the analysis sense --></li>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165288">CSCI 301, Formal Languages and Functional Programming</a> covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language. <!-- check-term-links: allow: functional programming, not a functional in the analysis sense -->
+</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-</section>
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
+</section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-union"><span class="quarto-xref">Definition&nbsp;1</span> (Union)</a></li>
 <li><a href="#def-indexed-union"><span class="quarto-xref">Definition&nbsp;2</span> (Union of a family of sets)</a></li>
@@ -1433,10 +1510,8 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <li><a href="#def-venn-diagram"><span class="quarto-xref">Definition&nbsp;7</span> (Venn diagram)</a></li>
 <li><a href="#def-disjoint-sets"><span class="quarto-xref">Definition&nbsp;8</span> (Disjoint sets)</a></li>
 <li><a href="#def-pairwise-disjoint"><span class="quarto-xref">Definition&nbsp;9</span> (Pairwise disjoint sets, mutually disjoint sets)</a></li>
-</ul>
-</section>
-<section id="references" class="level1 unnumbered">
-<h1 class="unnumbered">References</h1>
+<li><a href="#def-euler-diagram"><span class="quarto-xref">Definition&nbsp;10</span> (Euler diagram)</a></li>
+</ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
 Barker-Plummer, Dave, Jon Barwise, and John Etchemendy. 2011. <em>Language, Proof and Logic</em>. 2nd ed. CSLI Publications. <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>.
@@ -1462,22 +1537,30 @@ Wikipedia contributors. 2026a. <em>Complement (Set Theory) — <span>Wikipedia</
 <div id="ref-wikipedia_disjoint_sets" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026b. <em>Disjoint Sets — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Disjoint_sets">https://en.wikipedia.org/wiki/Disjoint_sets</a>.
 </div>
+<div id="ref-wikipedia_euler_diagram" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026c. <em>Euler Diagram — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Euler_diagram">https://en.wikipedia.org/wiki/Euler_diagram</a>.
+</div>
 <div id="ref-wikipedia_intersection_set_theory" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026c. <em>Intersection (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Intersection_(set_theory)">https://en.wikipedia.org/wiki/Intersection_(set_theory)</a>.
+Wikipedia contributors. 2026d. <em>Intersection (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Intersection_(set_theory)">https://en.wikipedia.org/wiki/Intersection_(set_theory)</a>.
 </div>
 <div id="ref-wikipedia_union_set_theory" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em>Union (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Union_(set_theory)">https://en.wikipedia.org/wiki/Union_(set_theory)</a>.
+Wikipedia contributors. 2026e. <em>Union (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Union_(set_theory)">https://en.wikipedia.org/wiki/Union_(set_theory)</a>.
 </div>
 <div id="ref-wikipedia_venn_diagram" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026e. <em>Venn Diagram — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Venn_diagram">https://en.wikipedia.org/wiki/Venn_diagram</a>.
+Wikipedia contributors. 2026f. <em>Venn Diagram — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Venn_diagram">https://en.wikipedia.org/wiki/Venn_diagram</a>.
+</div>
+<div id="ref-wiktionary_euler_diagram" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026a. <em>Euler Diagram — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/Euler_diagram">https://en.wiktionary.org/wiki/Euler_diagram</a>.
+</div>
+<div id="ref-wiktionary_venn_diagram" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026b. <em>Venn Diagram — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/Venn_diagram">https://en.wiktionary.org/wiki/Venn_diagram</a>.
 </div>
 </div>
 
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-complement":"_subfiles/sets/_complement_def.qmd","def-disjoint-sets":"_subfiles/sets/_disjoint-sets_def.qmd","def-indexed-intersection":"_subfiles/sets/_indexed-intersection_def.qmd","def-indexed-union":"_subfiles/sets/_indexed-union_def.qmd","def-intersection":"_subfiles/sets/_intersection_def.qmd","def-pairwise-disjoint":"_subfiles/sets/_pairwise-disjoint_def.qmd","def-set-difference":"_subfiles/sets/_set-difference_def.qmd","def-union":"_subfiles/sets/_union_def.qmd","def-venn-diagram":"chapters/_subfiles/sets/_venn-diagram_def.qmd","exm-complement":"_subfiles/sets/_complement_exm.qmd","exm-indexed-union-intersection":"_subfiles/sets/_indexed-union-intersection_exm.qmd","exm-pairwise-disjoint":"_subfiles/sets/_pairwise-disjoint_exm.qmd","exm-set-operations":"_subfiles/sets/_set-operations_exm.qmd","exm-venn-diagram":"chapters/_subfiles/sets/_venn-diagram_exm.qmd","exr-build-sets":"chapters/_subfiles/sets/_build-sets_exr.qmd","exr-shared-keywords":"chapters/_subfiles/sets/_shared-keywords_exr.qmd","read-sets":"chapters/_subfiles/sets/_sets_reading.qmd","rem-complement-notation":"chapters/_subfiles/sets/_complement-notation_rem.qmd","rem-difference-notation":"chapters/_subfiles/sets/_difference-notation_rem.qmd","sol-build-sets":"chapters/_subfiles/sets/_build-sets_sol.qmd","sol-shared-keywords":"chapters/_subfiles/sets/_shared-keywords_sol.qmd"},"page":"chapters/set-operations.qmd"}</script>
-<style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-complement":"_subfiles/sets/_complement_def.qmd","def-disjoint-sets":"_subfiles/sets/_disjoint-sets_def.qmd","def-euler-diagram":"chapters/_subfiles/sets/_euler-diagram_def.qmd","def-indexed-intersection":"_subfiles/sets/_indexed-intersection_def.qmd","def-indexed-union":"_subfiles/sets/_indexed-union_def.qmd","def-intersection":"_subfiles/sets/_intersection_def.qmd","def-pairwise-disjoint":"_subfiles/sets/_pairwise-disjoint_def.qmd","def-set-difference":"_subfiles/sets/_set-difference_def.qmd","def-union":"_subfiles/sets/_union_def.qmd","def-venn-diagram":"chapters/_subfiles/sets/_venn-diagram_def.qmd","exm-complement":"_subfiles/sets/_complement_exm.qmd","exm-euler-diagram":"chapters/_subfiles/sets/_euler-diagram_exm.qmd","exm-indexed-union-intersection":"_subfiles/sets/_indexed-union-intersection_exm.qmd","exm-pairwise-disjoint":"_subfiles/sets/_pairwise-disjoint_exm.qmd","exm-set-operations":"_subfiles/sets/_set-operations_exm.qmd","exm-venn-diagram":"chapters/_subfiles/sets/_venn-diagram_exm.qmd","exr-build-sets":"chapters/_subfiles/sets/_build-sets_exr.qmd","exr-shared-keywords":"chapters/_subfiles/sets/_shared-keywords_exr.qmd","read-sets":"chapters/_subfiles/sets/_sets_reading.qmd","rem-complement-notation":"chapters/_subfiles/sets/_complement-notation_rem.qmd","rem-difference-notation":"chapters/_subfiles/sets/_difference-notation_rem.qmd","rem-euler-letters":"chapters/_subfiles/sets/_euler-diagram_rem.qmd","sol-build-sets":"chapters/_subfiles/sets/_build-sets_sol.qmd","sol-shared-keywords":"chapters/_subfiles/sets/_shared-keywords_sol.qmd"},"page":"chapters/set-operations.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -1577,9 +1660,7 @@ Wikipedia contributors. 2026e. <em>Venn Diagram — <span>Wikipedia</span><span>
     addEditLinks();
   }
 })();
-</script>
-
-<script>
+</script><script>
 const theoremLikeClasses = new Set([
   "thm",
   "theorem",
@@ -1755,9 +1836,7 @@ window.addEventListener("load", () => {
   normalizeInternalAnchorLinkIcons();
   moveTheoremDivAnchorsInlineWithRetry();
 });
-</script>
-
-<script>
+</script><script>
 function getQuartoHeadingAnchorIcon() {
   const afterBodyScript = document.getElementById("quarto-html-after-body");
   if (!afterBodyScript) {
@@ -2030,12 +2109,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<script>
+</script></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
 // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -2079,8 +2153,7 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
     panes[index].insertBefore(fold, panes[index].firstChild);
   });
 });
-</script>
-<!--
+</script><!--
 Page-navigation helpers for the HTML format, included after the body of every
 page by `include-after-body: page-navigation.html` under `format.html` in
 _quarto-website.yml. Vendored from Morrison-Lab/lbt (a private repo).
@@ -2104,8 +2177,7 @@ the text, the sidebar, or the table of contents:
 
 Both are hidden below Bootstrap's large breakpoint, where the sidebar
 collapses and there is no gutter to put them in.
--->
-<style>
+--><style>
 .page-nav-arrow {
   position: fixed;
   top: 50%;
@@ -2228,8 +2300,7 @@ document.addEventListener("DOMContentLoaded", function () {
   place();
   window.addEventListener("resize", place);
 });
-</script>
-<script>
+</script><script>
 // A link to an id that has moved to another page of this site: when the page
 // holds no element with the link's #id, look the id up in anchor-index.json,
 // which the site's anchor-index.py post-render step writes at the site root,
@@ -2382,8 +2453,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "complete") afterMath();
   else window.addEventListener("load", afterMath);
 })();
-</script>
-<script id="quarto-html-after-body" type="application/javascript">
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -2956,12 +3026,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="../chapters/subsets.html" class="pagination-link" aria-label="Subsets">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Subsets</span>
       </a>          
@@ -2972,156 +3039,166 @@ document.addEventListener("DOMContentLoaded", function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Set Operations"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Union, intersection, difference and complement"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: set-operations-slides.html</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: set-operations-handout.pdf</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: set-operations.docx</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>:::: {.callout-note appearance='simple' collapse=true}</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Sets 0" to "Sets 3",</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>These come from those notes:</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>union, intersection, difference, complement and the universal set (with its example of the even integers), with their other notations;</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Venn diagrams.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>The exercises are new.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>::::</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu"># Union, intersection, and difference {#sec-set-operations}</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_shared-keywords_exr.qmd &gt;}}</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_shared-keywords_sol.qmd &gt;}}</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_build-sets_exr.qmd &gt;}}</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_build-sets_sol.qmd &gt;}}</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_union_def.qmd &gt;}}</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_indexed-union_def.qmd &gt;}}</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_intersection_def.qmd &gt;}}</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_union-intersection_videos.qmd &gt;}}</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_indexed-intersection_def.qmd &gt;}}</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_set-difference_def.qmd &gt;}}</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_difference-notation_rem.qmd &gt;}}</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_set-operations_exm.qmd &gt;}}</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_indexed-union-intersection_exm.qmd &gt;}}</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="fu"># Complements and disjoint sets {#sec-complements}</span></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_complement_def.qmd &gt;}}</span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_complement_videos.qmd &gt;}}</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_complement-notation_rem.qmd &gt;}}</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_complement_exm.qmd &gt;}}</span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_venn-diagram_def.qmd &gt;}}</span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_venn-diagram_exm.qmd &gt;}}</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_disjoint-sets_def.qmd &gt;}}</span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_pairwise-disjoint_def.qmd &gt;}}</span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_pairwise-disjoint_exm.qmd &gt;}}</span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets_reading.qmd &gt;}}</span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Set Operations"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Union, intersection, difference and complement"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: set-operations-slides.html</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: set-operations-handout.pdf</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: set-operations.docx</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>:::: {.callout-note appearance='simple' collapse=true}</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Sets 0" to "Sets 3",</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>These come from those notes:</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>union, intersection, difference, complement and the universal set (with its example of the even integers), with their other notations;</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Venn diagrams.</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>The definition and example of an <span class="co">[</span><span class="ot">Euler diagram</span><span class="co">](#def-euler-diagram)</span> and the exercises are new.</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="fu"># Union, intersection, and difference {#sec-set-operations}</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_shared-keywords_exr.qmd &gt;}}</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_shared-keywords_sol.qmd &gt;}}</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_build-sets_exr.qmd &gt;}}</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_build-sets_sol.qmd &gt;}}</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_union_def.qmd &gt;}}</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_indexed-union_def.qmd &gt;}}</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_intersection_def.qmd &gt;}}</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_union-intersection_videos.qmd &gt;}}</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_indexed-intersection_def.qmd &gt;}}</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_set-difference_def.qmd &gt;}}</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_difference-notation_rem.qmd &gt;}}</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_set-operations_exm.qmd &gt;}}</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_indexed-union-intersection_exm.qmd &gt;}}</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="fu"># Complements and disjoint sets {#sec-complements}</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_complement_def.qmd &gt;}}</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_complement_videos.qmd &gt;}}</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_complement-notation_rem.qmd &gt;}}</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_complement_exm.qmd &gt;}}</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_venn-diagram_def.qmd &gt;}}</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_venn-diagram_exm.qmd &gt;}}</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_disjoint-sets_def.qmd &gt;}}</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_pairwise-disjoint_def.qmd &gt;}}</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_pairwise-disjoint_exm.qmd &gt;}}</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_euler-diagram_def.qmd &gt;}}</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_euler-diagram_exm.qmd &gt;}}</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_euler-diagram_rem.qmd &gt;}}</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets_reading.qmd &gt;}}</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       <ul class="footer-items list-unstyled">
-    <li class="nav-item">
+<li class="nav-item">
  Douglas Ezra Morrison, adapting materials by Kameron Decker Harris, Scott Wehrwein, and others as acknowledged throughout
   </li>  
 </ul>
-    </div>   
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Morrison-Lab/mcs/edit/main/chapters/set-operations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mcs/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mcs/blob/main/chapters/set-operations.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
-    <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link" href="https://github.com/Morrison-Lab/mcs/issues/new/choose">
 <p>Found a typo or error, or have a request or suggestion? Open an issue.</p>
 </a>
   </li>  
 </ul>
-    </div>
+</div>
   </div>
-</footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
@@ -3153,8 +3230,6 @@ document.addEventListener("DOMContentLoaded", function () {
   
 })();
           </script>
-
-
 
 
 </body></html>

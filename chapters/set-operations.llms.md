@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-17 01:59:26 (PST)
+Last modified: 2026-12-17 03:31:17 (PST)
 
 > **NOTE:**
 >
@@ -15,7 +25,7 @@ Last modified: 2026-12-17 01:59:26 (PST)
 > - union, intersection, difference, complement and the universal set (with its example of the even integers), with their other notations;
 > - Venn diagrams.
 >
-> The exercises are new.
+> The definition and example of an [Euler diagram](#def-euler-diagram) and the exercises are new.
 
 # 1 Union, intersection, and difference
 
@@ -44,7 +54,7 @@ Last modified: 2026-12-17 01:59:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Union)** The **[union](https://en.wiktionary.org/wiki/union)** ([Wikipedia contributors 2026d](#ref-wikipedia_union_set_theory)) of sets $A$ and $B$, written $A \cup B$, is the set of elements that are in $A$, in $B$, or in both:
+> **Definition 1 (Union)** The **[union](https://en.wiktionary.org/wiki/union)** ([Wikipedia contributors 2026e](#ref-wikipedia_union_set_theory)) of sets $A$ and $B$, written $A \cup B$, is the set of elements that are in $A$, in $B$, or in both:
 >
 > $$A \cup B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ or } x \in B\right\}\mathclose{}}$$
 
@@ -54,7 +64,7 @@ Last modified: 2026-12-17 01:59:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Intersection)** The **[intersection](https://en.wiktionary.org/wiki/intersection)** ([Wikipedia contributors 2026c](#ref-wikipedia_intersection_set_theory)) of sets $A$ and $B$, written $A \cap B$, is the set of elements that are in both $A$ and $B$:
+> **Definition 3 (Intersection)** The **[intersection](https://en.wiktionary.org/wiki/intersection)** ([Wikipedia contributors 2026d](#ref-wikipedia_intersection_set_theory)) of sets $A$ and $B$, written $A \cap B$, is the set of elements that are in both $A$ and $B$:
 >
 > $$A \cap B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ and } x \in B\right\}\mathclose{}}$$
 
@@ -133,7 +143,7 @@ Last modified: 2026-12-17 01:59:26 (PST)
 >
 > **Definition 7 (Venn diagram)**  
 >
-> A **[Venn diagram](https://en.wiktionary.org/wiki/Venn_diagram)** draws sets as overlapping circles inside a rectangle ([Wikipedia contributors 2026e](#ref-wikipedia_venn_diagram)), which stands for the set $S$ that the sets are subsets of, as in [Definition 6](#def-complement). Each region of the picture stands for the elements that are in some of the sets and not in the others.
+> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in ([Wikipedia contributors 2026f](#ref-wikipedia_venn_diagram); [Wiktionary contributors 2026b](#ref-wiktionary_venn_diagram)). Each region stands for the elements that are in exactly the sets whose curves surround it.
 
 > **NOTE:**
 >
@@ -170,6 +180,67 @@ Last modified: 2026-12-17 01:59:26 (PST)
 
 > **NOTE:**
 >
+> **Definition 10 (Euler diagram)**  
+>
+> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of ([Wikipedia contributors 2026c](#ref-wikipedia_euler_diagram); [Wiktionary contributors 2026a](#ref-wiktionary_euler_diagram)). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
+
+> **NOTE:**
+>
+> **Example 7 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 4](#exm-venn-diagram), and let $C$ be the set of letters in the word COG. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 2](#fig-euler-letters) draws $C$ and $L$ both ways.
+>
+> [![A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.](set-operations_files/figure-html/fig-euler-letters-1.png)](set-operations_files/figure-html/fig-euler-letters-1.png "Figure 2 (a): Venn diagram, with C \setminus L shaded")
+>
+> \(a\) Venn diagram, with $C \setminus L$ shaded
+>
+> [![An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I.](set-operations_files/figure-html/fig-euler-letters-2.png)](set-operations_files/figure-html/fig-euler-letters-2.png "Figure 2 (b): Euler diagram")
+>
+> \(b\) Euler diagram
+>
+> Figure 2: The letters of LOGIC ($L$) and of COG ($C$), in a Venn diagram and in an Euler diagram.
+>
+> Show code
+>
+> ``` downlit
+> # knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+> source(file.path("..", "R", "plot_venn.R"))
+> source(file.path("..", "R", "plot_one_venn.R"))
+> venn <- "Venn"
+> euler <- "Euler"
+> letters_circles <- data.frame(
+>   panel = c(venn, venn, euler, euler),
+>   set = c("C", "L", "C", "L"),
+>   x = c(2.1, 3.6, 2.6, 3.1),
+>   y = 2,
+>   r = c(1.1, 1.4, 0.75, 1.4)
+> )
+> letters_elements <- data.frame(
+>   panel = c(venn, venn, euler, euler),
+>   x = c(2.85, 4.3, 2.6, 4.05),
+>   y = 2,
+>   label = c("C\nO\nG", "L\nI", "C O G", "L\nI")
+> )
+> euler_letters <- plot_venn(
+>   letters_circles,
+>   panels = list(
+>     "Venn" = function(inside) inside$C & !inside$L,
+>     "Euler" = function(inside) rep(FALSE, nrow(inside))
+>   ),
+>   labels = letters_elements
+> )
+> invisible(lapply(euler_letters, print))
+> ```
+
+> **NOTE:**
+>
+> *Remark 3* (Reading the two diagrams of COG and LOGIC).
+>
+> - The [Venn diagram](#def-venn-diagram) in [Figure 2 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
+> - The [Euler diagram](#def-euler-diagram) in [Figure 2 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
+>
+> A diagram can be both kinds. In [Example 4](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 1](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 10](#def-euler-diagram) too.
+
+> **NOTE:**
+>
 > - Devlin ([1993](#ref-devlin1993joy)) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
 > - Halmos ([1974](#ref-halmos1974naive)) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
 > - Enderton ([2001](#ref-enderton2001logic)) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
@@ -192,6 +263,7 @@ Last modified: 2026-12-17 01:59:26 (PST)
 - [Definition 7 (Venn diagram)](#def-venn-diagram)
 - [Definition 8 (Disjoint sets)](#def-disjoint-sets)
 - [Definition 9 (Pairwise disjoint sets, mutually disjoint sets)](#def-pairwise-disjoint)
+- [Definition 10 (Euler diagram)](#def-euler-diagram)
 
 # References
 
@@ -211,10 +283,16 @@ Wikipedia contributors. 2026a. *Complement (Set Theory) — Wikipedia, the Free 
 
 Wikipedia contributors. 2026b. *Disjoint Sets — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Disjoint_sets>.
 
-Wikipedia contributors. 2026c. *Intersection (Set Theory) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Intersection_(set_theory)>.
+Wikipedia contributors. 2026c. *Euler Diagram — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Euler_diagram>.
 
-Wikipedia contributors. 2026d. *Union (Set Theory) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Union_(set_theory)>.
+Wikipedia contributors. 2026d. *Intersection (Set Theory) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Intersection_(set_theory)>.
 
-Wikipedia contributors. 2026e. *Venn Diagram — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Venn_diagram>.
+Wikipedia contributors. 2026e. *Union (Set Theory) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Union_(set_theory)>.
+
+Wikipedia contributors. 2026f. *Venn Diagram — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Venn_diagram>.
+
+Wiktionary contributors. 2026a. *Euler Diagram — Wiktionary, the Free Dictionary*. <https://en.wiktionary.org/wiki/Euler_diagram>.
+
+Wiktionary contributors. 2026b. *Venn Diagram — Wiktionary, the Free Dictionary*. <https://en.wiktionary.org/wiki/Venn_diagram>.
 
 Back to top

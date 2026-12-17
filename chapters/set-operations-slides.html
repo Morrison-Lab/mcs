@@ -12,16 +12,15 @@
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Math for Computer Science – Set Operations</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Math for Computer Science – Set Operations</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -125,12 +124,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -218,7 +217,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -230,8 +229,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -260,7 +258,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -325,25 +323,21 @@
       init();
     }
   })();
-  </script>
-  <meta name="rainbow-parens" data-math="true" data-code="*">
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Set Operations</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Set Operations</h1>
   <p class="subtitle">Union, intersection, difference and complement</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 01:59:26 (PST)</p>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-simple">
+  <p class="date">Last modified: 2026-12-17 03:31:17 (PST)</p>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -357,108 +351,73 @@
 <li>union, intersection, difference, complement and the universal set (with its example of the even integers), with their other notations;</li>
 <li>Venn diagrams.</li>
 </ul>
-<p>The exercises are new.</p>
+<p>The definition and example of an <a href="#/def-euler-diagram">Euler diagram</a> and the exercises are new.</p>
 </div>
 </div>
 </div>
-</section>
-<section>
-<section id="sec-set-operations" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> Union, intersection, and difference</h1>
+</section><section><section id="sec-set-operations" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Union, intersection, and difference</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="exr-shared-keywords" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-shared-keywords" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Keywords in two languages)</strong></span> A code editor <a href="https://en.wikipedia.org/wiki/Syntax_highlighting">highlights</a> the <a href="https://en.wikipedia.org/wiki/Reserved_word">keywords</a> of <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Python</a> and of <a href="https://en.wikipedia.org/wiki/C_(programming_language)">C</a>. These are the keywords each language uses for branches and loops:</p>
 <ul>
-<li><a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">Python</a>: <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">if</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">elif</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">else</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"><code class="sourceCode python"><span class="cf">for</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"><code class="sourceCode python"><span class="cf">while</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-break-statement"><code class="sourceCode python"><span class="cf">break</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-continue-statement"><code class="sourceCode python"><span class="cf">continue</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"><code class="sourceCode python"><span class="cf">return</span></code></a>;</li>
-<li><a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C</a> (section 6.4.1 of the C11 standard draft): <a href="https://en.cppreference.com/w/c/keyword/if"><code class="sourceCode c"><span class="cf">if</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/else"><code class="sourceCode c"><span class="cf">else</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/switch"><code class="sourceCode c"><span class="cf">switch</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/case"><code class="sourceCode c"><span class="cf">case</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/default"><code class="sourceCode c"><span class="cf">default</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/for"><code class="sourceCode c"><span class="cf">for</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/while"><code class="sourceCode c"><span class="cf">while</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/do"><code class="sourceCode c"><span class="cf">do</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/break"><code class="sourceCode c"><span class="cf">break</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/continue"><code class="sourceCode c"><span class="cf">continue</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/return"><code class="sourceCode c"><span class="cf">return</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/goto"><code class="sourceCode c"><span class="cf">goto</span></code></a>.</li>
+<li>
+<a href="https://docs.python.org/3/reference/lexical_analysis.html#keywords">Python</a>: <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">if</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">elif</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"><code class="sourceCode python"><span class="cf">else</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"><code class="sourceCode python"><span class="cf">for</span></code></a>, <a href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"><code class="sourceCode python"><span class="cf">while</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-break-statement"><code class="sourceCode python"><span class="cf">break</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-continue-statement"><code class="sourceCode python"><span class="cf">continue</span></code></a>, <a href="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"><code class="sourceCode python"><span class="cf">return</span></code></a>;</li>
+<li>
+<a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">C</a> (section 6.4.1 of the C11 standard draft): <a href="https://en.cppreference.com/w/c/keyword/if"><code class="sourceCode c"><span class="cf">if</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/else"><code class="sourceCode c"><span class="cf">else</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/switch"><code class="sourceCode c"><span class="cf">switch</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/case"><code class="sourceCode c"><span class="cf">case</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/default"><code class="sourceCode c"><span class="cf">default</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/for"><code class="sourceCode c"><span class="cf">for</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/while"><code class="sourceCode c"><span class="cf">while</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/do"><code class="sourceCode c"><span class="cf">do</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/break"><code class="sourceCode c"><span class="cf">break</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/continue"><code class="sourceCode c"><span class="cf">continue</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/return"><code class="sourceCode c"><span class="cf">return</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/goto"><code class="sourceCode c"><span class="cf">goto</span></code></a>.</li>
 </ul>
 <p>Which of these words are keywords in both languages?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-shared-keywords" class="proof solution">
+</section><section class="slide level2"><div id="sol-shared-keywords" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Seven words are keywords in both languages: <a href="https://en.cppreference.com/w/c/keyword/if"><code class="sourceCode c"><span class="cf">if</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/else"><code class="sourceCode c"><span class="cf">else</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/for"><code class="sourceCode c"><span class="cf">for</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/while"><code class="sourceCode c"><span class="cf">while</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/break"><code class="sourceCode c"><span class="cf">break</span></code></a>, <a href="https://en.cppreference.com/w/c/keyword/continue"><code class="sourceCode c"><span class="cf">continue</span></code></a>, and <a href="https://en.cppreference.com/w/c/keyword/return"><code class="sourceCode c"><span class="cf">return</span></code></a>.</p>
 <p>The answer does not depend on the order in which the words are listed. A word listed twice would still count once. A collection where only membership matters, and not order or repetition, is a <a href="../chapters/sets.html#def-set">set</a>, defined on the <a href="../chapters/sets.html#sec-sets">Sets</a> page. The question asked for the words that belong to both sets, their <a href="#/def-intersection">intersection</a>. Other questions about the editor ask for other combinations, such as the words in either list (the <a href="#/def-union">union</a>), or the words in the Python list but not in the C list (the <a href="#/def-set-difference">difference</a>). The rest of the <a href="#/sec-set-operations">Set operations</a> section defines all three.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-build-sets" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-build-sets" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Two sets from their overlap)</strong></span> Find sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> whose common elements are exactly <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and whose elements together are exactly <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-build-sets" class="proof solution">
+</section><section class="slide level2"><div id="sol-build-sets" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> and <span class="math inline">\(B = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}\)</span> work: the elements in both are <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, and the elements in one or the other are <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>. So do <span class="math inline">\(A = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}\)</span> and <span class="math inline">\(B = {\mathopen{}\left\{2, 3\right\}\mathclose{}}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-union" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Union)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/union">union</a></strong> <span class="citation" data-cites="wikipedia_union_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that are in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both:</p>
+</section><section class="slide level2"><div id="def-union" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Union)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/union">union</a></strong> <span class="citation" data-cites="wikipedia_union_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that are in <span class="math inline">\(A\)</span>, in <span class="math inline">\(B\)</span>, or in both:</p>
 <p><span id="eqn-a4aa4650" class="equation-anchor-auto"><span class="math display">\[A \cup B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ or } x \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-indexed-union" class="theorem definition">
+</section><section class="slide level2"><div id="def-indexed-union" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Union of a family of sets)</strong></span> Let <span class="math inline">\(I\)</span> be a set of indices, such as <span class="math inline">\(\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span> or <span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>, and let <span class="math inline">\(A_i\)</span> be a set for each <span class="math inline">\(i \in I\)</span>. The <strong>union</strong> of the sets <span class="math inline">\(A_i\)</span>, written <span class="math inline">\(\bigcup_{i \in I} A_i\)</span>, is the set of elements that are in at least one <span class="math inline">\(A_i\)</span>. For <span class="math inline">\(I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span>, it is also written <span class="math inline">\(\bigcup_{i=1}^{n} A_i\)</span> or <span class="math inline">\(A_1 \cup \cdots \cup A_n\)</span>, and for <span class="math inline">\(I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>, it is written <span class="math inline">\(\bigcup_{i=1}^{\infty} A_i\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-intersection" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Intersection)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/intersection">intersection</a></strong> <span class="citation" data-cites="wikipedia_intersection_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that are in both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
+</section><section class="slide level2"><div id="def-intersection" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Intersection)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/intersection">intersection</a></strong> <span class="citation" data-cites="wikipedia_intersection_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that are in both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
 <p><span id="eqn-c8b8a8b5" class="equation-anchor-auto"><span class="math display">\[A \cap B \stackrel{\text{def}}{=}{\mathopen{}\left\{x : x \in A \text{ and } x \in B\right\}\mathclose{}}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett defines the union of two sets in <a href="https://www.youtube.com/watch?v=EF3m9bSbtdI">The union of two sets</a> (5 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 <p>Trefor Bazett defines set intersection in <a href="https://www.youtube.com/watch?v=zEvQTK17xzY">a video on intersecting two sets</a> (6 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 <p>Luvreet Sangha draws unions and intersections as Venn diagrams in <a href="https://www.youtube.com/watch?v=dRQYhJhyAMo">2.2.1 Venn Diagrams, Intersection, and Union</a> (5 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-indexed-intersection" class="theorem definition">
+</section><section class="slide level2"><div id="def-indexed-intersection" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Intersection of a family of sets)</strong></span> Let <span class="math inline">\(I\)</span> be a nonempty set of indices, such as <span class="math inline">\(\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span> or <span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>, and let <span class="math inline">\(A_i\)</span> be a set for each <span class="math inline">\(i \in I\)</span>. The <strong>intersection</strong> of the sets <span class="math inline">\(A_i\)</span>, written <span class="math inline">\(\bigcap_{i \in I} A_i\)</span>, is the set of elements that are in every <span class="math inline">\(A_i\)</span>. For <span class="math inline">\(I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span>, it is also written <span class="math inline">\(\bigcap_{i=1}^{n} A_i\)</span> or <span class="math inline">\(A_1 \cap \cdots \cap A_n\)</span>, and for <span class="math inline">\(I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>, it is written <span class="math inline">\(\bigcap_{i=1}^{\infty} A_i\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-set-difference" class="theorem definition">
+</section><section class="slide level2"><div id="def-set-difference" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Set difference)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/set_difference">set difference</a></strong> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> of sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, written <span class="math inline">\(A \setminus B\)</span>, is the set of elements of <span class="math inline">\(A\)</span> that are not in <span class="math inline">\(B\)</span>:</p>
 <p><span id="eqn-21e30f5c" class="equation-anchor-auto"><span class="math display">\[A \setminus B \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in A : x \notin B\right\}\mathclose{}}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-difference-notation" class="proof remark">
+</section><section class="slide level2"><div id="rem-difference-notation" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Other notation for the set difference). </span>Some sources write <span class="math inline">\(A - B\)</span> for <span class="math inline">\(A \setminus B\)</span> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-set-operations" class="theorem example">
+</section><section class="slide level2"><div id="exm-set-operations" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Combining sets of die rolls)</strong></span> Let <span class="math inline">\(A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> (the even rolls) and <span class="math inline">\(B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span> (the rolls of at most 3). Then:</p>
 <ul>
-<li><span class="math inline">\(A \cup B = {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}\)</span>, the rolls that are even or at most 3;</li>
-<li><span class="math inline">\(A \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, the only roll that is both;</li>
-<li><span class="math inline">\(A \setminus B = {\mathopen{}\left\{4, 6\right\}\mathclose{}}\)</span>, the even rolls greater than 3;</li>
-<li><span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \cap {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}} = \emptyset\)</span>: no roll is both even and odd.</li>
+<li>
+<span class="math inline">\(A \cup B = {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}\)</span>, the rolls that are even or at most 3;</li>
+<li>
+<span class="math inline">\(A \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, the only roll that is both;</li>
+<li>
+<span class="math inline">\(A \setminus B = {\mathopen{}\left\{4, 6\right\}\mathclose{}}\)</span>, the even rolls greater than 3;</li>
+<li>
+<span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \cap {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}} = \emptyset\)</span>: no roll is both even and odd.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-indexed-union-intersection" class="theorem example">
+</section><section class="slide level2"><div id="exm-indexed-union-intersection" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Unions and intersections of many sets)</strong></span> &nbsp;</p>
 <ul>
 <li><p><span id="eqn-d574f486" class="equation-anchor-auto"><span class="math display">\[
@@ -472,35 +431,21 @@
 </ul>
 <!-- no-figure: set computations; the displayed sets are the result -->
 </div>
-</section></section>
-<section>
-<section id="sec-complements" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> Complements and disjoint sets</h1>
+</section></section><section><section id="sec-complements" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Complements and disjoint sets</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="def-complement" class="theorem definition">
+</section><section class="slide level2"><div id="def-complement" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Complement)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="../chapters/subsets.html#def-subset">subset</a> of a set <span class="math inline">\(S\)</span>. The <strong><a href="https://en.wiktionary.org/wiki/complement">complement</a></strong> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> of <span class="math inline">\(A\)</span> in <span class="math inline">\(S\)</span> is the set difference (<a href="#/def-set-difference" class="quarto-xref">Definition&nbsp;5</a>) <span class="math inline">\(S \setminus A\)</span>: the elements of <span class="math inline">\(S\)</span> that are not in <span class="math inline">\(A\)</span>. When the set <span class="math inline">\(S\)</span> is clear from context, the complement of <span class="math inline">\(A\)</span> is written <span class="math inline">\(A^c\)</span>:</p>
 <p><span id="eqn-ccfb5e6d" class="equation-anchor-auto"><span class="math display">\[A^c \stackrel{\text{def}}{=}S \setminus A = {\mathopen{}\left\{x \in S : x \notin A\right\}\mathclose{}}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett defines the universe and the complement of a set in <a href="https://www.youtube.com/watch?v=G4NLidjwbEA">Universes and Complements in Set Theory</a> (3 min) <span class="citation" data-cites="bazettdiscrete">(<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span>.</p>
 <p>Luvreet Sangha defines the complement and the set difference in <a href="https://www.youtube.com/watch?v=n8Wv434Hb9I">2.2.2 Complement and Set Difference</a> (6 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-complement-notation" class="proof remark">
+</section><section class="slide level2"><div id="rem-complement-notation" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (The universal set, and other notation for the complement). </span>The set <span class="math inline">\(S\)</span> in <a href="#/def-complement" class="quarto-xref">Definition&nbsp;6</a> is sometimes called the <em>universal set</em>. Which universal set to use depends on the context: for a set of even integers it might be <span class="math inline">\(\mathbb{Z}\)</span>, and for a set of letters it might be the 26 letters of the alphabet. Some sources write <span class="math inline">\(\overline{A}\)</span> for <span class="math inline">\(A^c\)</span> <span class="citation" data-cites="wikipedia_complement_set_theory">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-complement" class="theorem example">
+</section><section class="slide level2"><div id="exm-complement" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Complements of sets of die rolls)</strong></span> Let <span class="math inline">\(S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span> be the possible rolls of a die.</p>
 <ul>
 <li>The complement of the even rolls <span class="math inline">\(A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> is <span class="math inline">\(A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}\)</span>, the odd rolls.</li>
@@ -508,25 +453,18 @@
 </ul>
 <p>The complement depends on <span class="math inline">\(S\)</span>: in <span class="math inline">\(S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span>, the complement of <span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> is <span class="math inline">\({\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}\)</span>, but in <span class="math inline">\(S = {\mathopen{}\left\{2, 4, 6, 8\right\}\mathclose{}}\)</span>, it is <span class="math inline">\({\mathopen{}\left\{8\right\}\mathclose{}}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-venn-diagram" class="theorem definition">
+</section><section class="slide level2"><div id="def-venn-diagram" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Venn diagram)</strong></span> &nbsp;</p>
 <!-- no-figure: @fig-venn-letters in @exm-venn-diagram, right after this definition, draws one -->
-<p>A <strong><a href="https://en.wiktionary.org/wiki/Venn_diagram">Venn diagram</a></strong> draws sets as overlapping circles inside a rectangle <span class="citation" data-cites="wikipedia_venn_diagram">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span>, which stands for the set <span class="math inline">\(S\)</span> that the sets are subsets of, as in <a href="#/def-complement" class="quarto-xref">Definition&nbsp;6</a>. Each region of the picture stands for the elements that are in some of the sets and not in the others.</p>
+<!-- removed-content-ok: the old one-sentence definition is rewritten here to require a region for every combination of sets, which separates it from def-euler-diagram -->
+<p>A <strong>Venn diagram</strong> of <span class="math inline">\(n\)</span> <a href="../chapters/sets.html#def-set">sets</a> draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set <span class="math inline">\(S\)</span> that the sets are <a href="../chapters/subsets.html#def-subset">subsets</a> of, as in <a href="#/def-complement" class="quarto-xref">Definition&nbsp;6</a>, and overlaps the curves so that each of the <span class="math inline">\(2^n\)</span> ways to be in some of the sets and not in the others has its own region, even a region that no <a href="../chapters/sets.html#def-element">element</a> is in <span class="citation" data-cites="wikipedia_venn_diagram wiktionary_venn_diagram">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026f</a>; <a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026b</a>)</span>. Each region stands for the elements that are in exactly the sets whose curves surround it.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-venn-diagram" class="theorem example">
+</section><section class="slide level2"><div id="exm-venn-diagram" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Letters of two words)</strong></span> Let <span class="math inline">\(L\)</span> be the set of letters in the word LOGIC, and <span class="math inline">\(M\)</span> the set of letters in the word MAGIC, inside the set <span class="math inline">\(S\)</span> of the 26 letters of the alphabet. <a href="#/fig-venn-letters" class="quarto-xref">Figure&nbsp;1</a> draws them.</p>
 <div id="fig-venn-letters" class="quarto-float quarto-figure quarto-figure-center" alt="A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C.">
-<figure class="quarto-float quarto-float-fig">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and of MAGIC (<span class="math inline">\(M\)</span>), with <span class="math inline">\(L \cap M\)</span> shaded.
-</figcaption>
-<div aria-describedby="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="fig-venn-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../images/venn-letters.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The letters of LOGIC (L) and of MAGIC (M), with L \cap M shaded."><img data-src="../images/venn-letters.png" style="width:60.0%" alt="A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C."></a>
 </div>
 </figure>
@@ -538,57 +476,87 @@ Figure&nbsp;1: The letters of LOGIC (<span class="math inline">\(L\)</span>) and
 <li>Everything in the rectangle outside circle <span class="math inline">\(L\)</span> is <span class="math inline">\(L^c\)</span>, the 21 letters not in LOGIC.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-disjoint-sets" class="theorem definition">
+</section><section class="slide level2"><div id="def-disjoint-sets" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Disjoint sets)</strong></span> Two <a href="../chapters/sets.html#def-set">sets</a> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <strong>disjoint</strong> if their <a href="#/def-intersection">intersection</a> is the <a href="../chapters/sets.html#def-empty-set">empty set</a>:</p>
 <p><span id="eqn-d5a965a1" class="equation-anchor-auto"><span class="math display">\[A \cap B = \emptyset\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-disjoint-sets" class="theorem example">
+</section><section class="slide level2"><div id="exm-disjoint-sets" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Two disjoint sets of die rolls)</strong></span> For the die rolls <span class="math inline">\(D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#exm-set">sets of die rolls</a>), the sets <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{5, 6\right\}\mathclose{}}\)</span> are disjoint: no roll is in both. The sets <span class="math inline">\({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span> are not, because <span class="math inline">\(2\)</span> is in both.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-pairwise-disjoint" class="theorem definition">
+</section><section class="slide level2"><div id="def-pairwise-disjoint" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Pairwise disjoint sets, mutually disjoint sets)</strong></span> Some <a href="../chapters/sets.html#def-set">sets</a> <span class="math inline">\(A_1, A_2, \ldots\)</span> (a list that may end or go on without end) are <strong>pairwise disjoint</strong> <span class="citation" data-cites="wikipedia_disjoint_sets">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> (also called <strong>mutually disjoint</strong>) when every two of them are <a href="#/def-disjoint-sets">disjoint</a>:</p>
 <p><span id="eqn-440e9885" class="equation-anchor-auto"><span class="math display">\[A_i \cap A_j = \emptyset \quad \text{for all } i \neq j\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-pairwise-disjoint" class="theorem example">
+</section><section class="slide level2"><div id="exm-pairwise-disjoint" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Low, middle and high die rolls)</strong></span> For the die rolls <span class="math inline">\(D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span> (<a href="../chapters/sets.html#exm-set">sets of die rolls</a>), the sets <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathopen{}\left\{3, 4\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{5, 6\right\}\mathclose{}}\)</span> are <a href="#/def-pairwise-disjoint">pairwise disjoint</a>: no roll is in more than one of them. The sets <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathopen{}\left\{3, 4\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{2, 5\right\}\mathclose{}}\)</span> are not, because <span class="math inline">\(2\)</span> is in both the first and the third.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="read-sets" class="reading" title="Going further">
+</section><section class="slide level2"><div id="def-euler-diagram" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Euler diagram)</strong></span> &nbsp;</p>
+<!-- no-figure: @fig-euler-letters in @exm-euler-diagram, right after this definition, draws one -->
+<p>An <strong>Euler diagram</strong> of some <a href="../chapters/sets.html#def-set">sets</a> draws each set as a closed curve inside a rectangle that stands for the set <span class="math inline">\(S\)</span> the sets are <a href="../chapters/subsets.html#def-subset">subsets</a> of <span class="citation" data-cites="wikipedia_euler_diagram wiktionary_euler_diagram">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>; <a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026a</a>)</span>. It draws a region for a way to be in some of the sets and not in the others only when some <a href="../chapters/sets.html#def-element">element</a> of <span class="math inline">\(S\)</span> is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and <a href="#/def-disjoint-sets">disjoint sets</a> are drawn as curves that do not meet.</p>
+</div>
+</section><section class="slide level2"><div id="exm-euler-diagram" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A subset in each kind of diagram)</strong></span> Let <span class="math inline">\(L\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of letters in the word LOGIC, as in <a href="#/exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, and let <span class="math inline">\(C\)</span> be the set of letters in the word COG. Every letter of COG is in LOGIC, so <span class="math inline">\(C \subseteq L\)</span>. <a href="#/fig-euler-letters" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(C\)</span> and <span class="math inline">\(L\)</span> both ways.</p>
+<div id="fig-euler-letters" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-euler-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The letters of LOGIC (<span class="math inline">\(L\)</span>) and of COG (<span class="math inline">\(C\)</span>), in a Venn diagram and in an Euler diagram.
+</figcaption><div aria-describedby="fig-euler-letters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-euler-letters" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-euler-letters-1" class="quarto-float quarto-figure quarto-figure-center" alt="A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-euler-letters-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Venn diagram, with <span class="math inline">\(C \setminus L\)</span> shaded
+</figcaption><div aria-describedby="fig-euler-letters-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-operations_files/figure-html/fig-euler-letters-1.png" class="lightbox" data-gallery="fig-euler-letters" title="Figure&nbsp;2&nbsp;(a): Venn diagram, with C \setminus L shaded"><img data-src="set-operations_files/figure-html/fig-euler-letters-1.png" data-ref-parent="fig-euler-letters" alt="A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-euler-letters" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-euler-letters-2" class="quarto-float quarto-figure quarto-figure-center" alt="An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-euler-letters-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Euler diagram
+</figcaption><div aria-describedby="fig-euler-letters-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-operations_files/figure-html/fig-euler-letters-2.png" class="lightbox" data-gallery="fig-euler-letters" title="Figure&nbsp;2&nbsp;(b): Euler diagram"><img data-src="set-operations_files/figure-html/fig-euler-letters-2.png" data-ref-parent="fig-euler-letters" alt="An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-euler-letters" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Reading the two diagrams of COG and LOGIC). </span></p>
 <ul>
-<li><span class="citation" data-cites="devlin1993joy">Devlin (<a href="#/references" role="doc-biblioref" onclick="">1993</a>)</span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
-<li><span class="citation" data-cites="halmos1974naive">Halmos (<a href="#/references" role="doc-biblioref" onclick="">1974</a>)</span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
-<li><span class="citation" data-cites="enderton2001logic">Enderton (<a href="#/references" role="doc-biblioref" onclick="">2001</a>)</span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
-<li><span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. (<a href="#/references" role="doc-biblioref" onclick="">2011</a>)</span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
+<li>The <a href="#/def-venn-diagram">Venn diagram</a> in <a href="#/fig-euler-letters-1" class="quarto-xref">Figure&nbsp;2 (a)</a> has a region for <span class="math inline">\(C \setminus L\)</span>, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: <span class="math inline">\(C \setminus L = \emptyset\)</span>.</li>
+<li>The <a href="#/def-euler-diagram">Euler diagram</a> in <a href="#/fig-euler-letters-2" class="quarto-xref">Figure&nbsp;2 (b)</a> has no region for <span class="math inline">\(C \setminus L\)</span>: it draws circle <span class="math inline">\(C\)</span> inside circle <span class="math inline">\(L\)</span>, which shows <span class="math inline">\(C \subseteq L\)</span> at a glance.</li>
+</ul>
+<p>A diagram can be both kinds. In <a href="#/exm-venn-diagram" class="quarto-xref">Example&nbsp;4</a>, every region of the Venn diagram of <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span> in <a href="#/fig-venn-letters" class="quarto-xref">Figure&nbsp;1</a> holds a letter, so no region is empty, and that diagram meets <a href="#/def-euler-diagram" class="quarto-xref">Definition&nbsp;10</a> too.</p>
+</div>
+</section><section class="slide level2"><div id="read-sets" class="reading" title="Going further">
+<ul>
+<li>
+<span class="citation" data-cites="devlin1993joy">Devlin (<a href="#/references" role="doc-biblioref" onclick="">1993</a>)</span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
+<li>
+<span class="citation" data-cites="halmos1974naive">Halmos (<a href="#/references" role="doc-biblioref" onclick="">1974</a>)</span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
+<li>
+<span class="citation" data-cites="enderton2001logic">Enderton (<a href="#/references" role="doc-biblioref" onclick="">2001</a>)</span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
+<li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. (<a href="#/references" role="doc-biblioref" onclick="">2011</a>)</span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
 </ul>
 <p>For optional practice proving facts about subsets, unions, intersections and complements, the <a href="../chapters/set-proofs.html#rem-set-theory-game">Set Theory Game</a> checks each proof in Lean.</p>
 <p>Courses at Western Washington University:</p>
 <ul>
-<li><a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165288">CSCI 301, Formal Languages and Functional Programming</a> covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language. <!-- check-term-links: allow: functional programming, not a functional in the analysis sense --></li>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165288">CSCI 301, Formal Languages and Functional Programming</a> covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language. <!-- check-term-links: allow: functional programming, not a functional in the analysis sense -->
+</li>
 </ul>
 </div>
-</section></section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
 Barker-Plummer, Dave, Jon Barwise, and John Etchemendy. 2011. <em>Language, Proof and Logic</em>. 2nd ed. CSLI Publications. <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>.
 </div>
@@ -613,14 +581,23 @@ Wikipedia contributors. 2026a. <em>Complement (Set Theory) — <span>Wikipedia</
 <div id="ref-wikipedia_disjoint_sets" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026b. <em>Disjoint Sets — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Disjoint_sets">https://en.wikipedia.org/wiki/Disjoint_sets</a>.
 </div>
+<div id="ref-wikipedia_euler_diagram" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026c. <em>Euler Diagram — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Euler_diagram">https://en.wikipedia.org/wiki/Euler_diagram</a>.
+</div>
 <div id="ref-wikipedia_intersection_set_theory" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026c. <em>Intersection (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Intersection_(set_theory)">https://en.wikipedia.org/wiki/Intersection_(set_theory)</a>.
+Wikipedia contributors. 2026d. <em>Intersection (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Intersection_(set_theory)">https://en.wikipedia.org/wiki/Intersection_(set_theory)</a>.
 </div>
 <div id="ref-wikipedia_union_set_theory" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em>Union (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Union_(set_theory)">https://en.wikipedia.org/wiki/Union_(set_theory)</a>.
+Wikipedia contributors. 2026e. <em>Union (Set Theory) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Union_(set_theory)">https://en.wikipedia.org/wiki/Union_(set_theory)</a>.
 </div>
 <div id="ref-wikipedia_venn_diagram" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026e. <em>Venn Diagram — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Venn_diagram">https://en.wikipedia.org/wiki/Venn_diagram</a>.
+Wikipedia contributors. 2026f. <em>Venn Diagram — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Venn_diagram">https://en.wikipedia.org/wiki/Venn_diagram</a>.
+</div>
+<div id="ref-wiktionary_euler_diagram" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026a. <em>Euler Diagram — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/Euler_diagram">https://en.wiktionary.org/wiki/Euler_diagram</a>.
+</div>
+<div id="ref-wiktionary_venn_diagram" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026b. <em>Venn Diagram — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/Venn_diagram">https://en.wiktionary.org/wiki/Venn_diagram</a>.
 </div>
 </div>
 
@@ -898,9 +875,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1014,33 +989,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1231,8 +1188,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1276,8 +1232,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1507,8 +1462,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
     (function() {
       let previousOnload = window.onload;
       window.onload = () => {
@@ -1540,6 +1494,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       
     })();
               </script>
-    
+
 
 </body></html>
