@@ -1,11 +1,9 @@
 ::: {#exm-cubic-big-o-plot}
-#### The witnesses for $2 n^3 + 40 = O(n^3)$, plotted
+#### Plotting $2 n^3 + 40 = O(n^3)$
 
-@fig-cubic-big-o-witnesses plots $f(n) = 2 n^3 + 40$ and $3 \, g(n) = 3 n^3$
+@fig-cubic-big-o-witnesses plots $f(n) = 2 n^3 + 40$ against $3 n^3$,
 with the [witnesses](#def-witness) $c = 3$ and $N = 4$ from @exm-cubic-big-o.
-At $n = 3$, $f(3) = 94$ is still above $3 \cdot 3^3 = 81$.
-In the shaded region $n \ge 4$, the curve $3 n^3$ stays above $f(n)$,
-as [big-O](#def-big-o) asks.
+In the shaded region $n \ge 4$, $3 n^3$ stays above $f(n)$, as [big-O](#def-big-o) asks.
 
 ::: {#fig-cubic-big-o-witnesses}
 
@@ -15,7 +13,7 @@ as [big-O](#def-big-o) asks.
 #| message: false
 #| warning: false
 #| fig-width: 7
-#| fig-height: 3.2
+#| fig-height: 2.8
 #| fig-alt: >-
 #|   Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 3n^3 in
 #|   orange. The blue curve is higher up to n = 3, and from n = 4 on, in a
@@ -54,9 +52,7 @@ cubic_big_o_plot <- ggplot2::ggplot(curves) +
 cubic_big_o_plot
 ```
 
-The [function](#def-function) $f(n) = 2 n^3 + 40$ and the bound $c \, g(n) = 3 n^3$
-for $n = 0, \ldots, 8$,
-with the region $n \ge N = 4$ shaded.
+The [function](#def-function) $f(n) = 2 n^3 + 40$ and the bound $3 n^3$, with $n \ge 4$ shaded.
 
 :::
 

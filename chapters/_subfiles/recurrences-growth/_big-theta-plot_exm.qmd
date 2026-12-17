@@ -1,12 +1,10 @@
 ::: {#exm-big-theta-plot}
-#### The bounds for $3n + 5 = \Theta(n)$, plotted
+#### Plotting $3n + 5 = \Theta(n)$
 
 @fig-big-theta-bounds plots $f(n) = 3n + 5$ between $3n$ and $4n$.
-The lower line $3n$ uses the [witnesses](#def-witness) $c = 3$ and $N = 1$ from @exm-big-omega,
-so $f(n)$ stays above it from $n = 1$ on, as [big-Omega](#def-big-omega) asks.
-The upper line $4n$ uses $c = 4$ and $N = 5$ from @exm-big-o.
-From $n = 5$ on, in the shaded region, $f(n)$ lies between the two lines,
-as [big-Theta](#def-big-theta) asks.
+These lines use the [witnesses](#def-witness) for [big-Omega](#def-big-omega) in @exm-big-omega
+and for [big-O](#def-big-o) in @exm-big-o.
+In the shaded region $n \ge 5$, both bounds hold, as [big-Theta](#def-big-theta) asks.
 
 ::: {#fig-big-theta-bounds}
 
@@ -16,7 +14,7 @@ as [big-Theta](#def-big-theta) asks.
 #| message: false
 #| warning: false
 #| fig-width: 7
-#| fig-height: 3.2
+#| fig-height: 2.8
 #| fig-alt: >-
 #|   Three lines over n from 0 to 12: 3n in green, f(n) = 3n + 5 in blue
 #|   and 4n in orange. The blue line is always above the green one. From
@@ -60,9 +58,7 @@ big_theta_plot <- ggplot2::ggplot(curves) +
 big_theta_plot
 ```
 
-The [function](#def-function) $f(n) = 3n + 5$ between $3n$ and $4n$
-for $n = 0, \ldots, 12$,
-with the region $n \ge 5$, where both bounds hold, shaded.
+The [function](#def-function) $f(n) = 3n + 5$ between $3n$ and $4n$, with $n \ge 5$ shaded.
 
 :::
 

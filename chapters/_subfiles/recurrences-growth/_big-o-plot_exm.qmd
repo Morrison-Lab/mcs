@@ -1,11 +1,9 @@
 ::: {#exm-big-o-plot}
-#### The witnesses for $3n + 5 = O(n)$, plotted
+#### Plotting $3n + 5 = O(n)$
 
-@fig-big-o-witnesses plots $f(n) = 3n + 5$ and $4 \, g(n) = 4n$
+@fig-big-o-witnesses plots $f(n) = 3n + 5$ against $4n$,
 with the [witnesses](#def-witness) $c = 4$ and $N = 5$ from @exm-big-o.
-Below $n = 5$, the line $3n + 5$ lies above $4n$.
-In the shaded region $n \ge 5$, the line $3n + 5$ never rises above $4n$,
-which is what [big-O](#def-big-o) asks for.
+In the shaded region $n \ge 5$, $f(n)$ never rises above $4n$, as [big-O](#def-big-o) asks.
 
 ::: {#fig-big-o-witnesses}
 
@@ -15,7 +13,7 @@ which is what [big-O](#def-big-o) asks for.
 #| message: false
 #| warning: false
 #| fig-width: 7
-#| fig-height: 3.2
+#| fig-height: 2.8
 #| fig-alt: >-
 #|   Two lines over n from 0 to 12: f(n) = 3n + 5 in blue and 4n in
 #|   orange. The blue line starts higher, the lines meet at n = 5, and
@@ -56,9 +54,7 @@ big_o_plot <- ggplot2::ggplot(curves) +
 big_o_plot
 ```
 
-The [function](#def-function) $f(n) = 3n + 5$ and the bound $c \, g(n) = 4n$
-for $n = 0, \ldots, 12$,
-with the region $n \ge N = 5$ shaded.
+The [function](#def-function) $f(n) = 3n + 5$ and the bound $4n$, with $n \ge 5$ shaded.
 
 :::
 

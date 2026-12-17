@@ -1,12 +1,9 @@
 ::: {#exm-cubic-dominates-quadratic-plot}
-#### The ratio $n^2 / n^3$, plotted
+#### Plotting the ratio $n^2 / n^3$
 
 @fig-cubic-dominates-quadratic-ratio plots the ratio $n^2 / n^3 = 1 / n$ from @exm-cubic-dominates-quadratic.
-For $\eps = 0.1$, the choice $N = 10 \ge 1 / \eps$ works:
-in the shaded region $n \ge 10$, the ratio stays at or below the line at $0.1$.
-A smaller $\eps$ moves the line down and $N$ to the right,
-but the ratio still falls below the line,
-which is what [little-o](#def-little-o) asks for every $\eps > 0$.
+For $\eps = 0.1$, the ratio is at most $0.1$ in the shaded region $n \ge 10$.
+A smaller $\eps$ works with a larger $N$, as [little-o](#def-little-o) requires.
 
 ::: {#fig-cubic-dominates-quadratic-ratio}
 
@@ -16,7 +13,7 @@ which is what [little-o](#def-little-o) asks for every $\eps > 0$.
 #| message: false
 #| warning: false
 #| fig-width: 7
-#| fig-height: 3.2
+#| fig-height: 2.8
 #| fig-alt: >-
 #|   Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio
 #|   starts at 1 and falls toward 0. A horizontal dashed line marks
@@ -53,8 +50,7 @@ little_o_plot <- ggplot2::ggplot(ratios) +
 little_o_plot
 ```
 
-The ratio $n^2 / n^3 = 1 / n$ for $n = 1, \ldots, 30$,
-with the line $\eps = 0.1$ and the region $n \ge N = 10$ shaded.
+The ratio $1 / n$, with the line $\eps = 0.1$ and the region $n \ge 10$ shaded.
 
 :::
 

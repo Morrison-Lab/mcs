@@ -1,12 +1,10 @@
 ::: {#exm-cubic-big-theta-plot}
-#### The bounds for $2 n^3 + 40 = \Theta(n^3)$, plotted
+#### Plotting $2 n^3 + 40 = \Theta(n^3)$
 
 @fig-cubic-big-theta-bounds plots $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$.
-The lower curve $2 n^3$ uses the [witnesses](#def-witness) $c = 2$ and $N = 1$ from @exm-cubic-big-omega,
-so $f(n)$ stays above it, as [big-Omega](#def-big-omega) asks.
-The upper curve $3 n^3$ uses $c = 3$ and $N = 4$ from @exm-cubic-big-o.
-From $n = 4$ on, in the shaded region, $f(n)$ lies between the two curves,
-as [big-Theta](#def-big-theta) asks.
+These curves use the [witnesses](#def-witness) for [big-Omega](#def-big-omega) in @exm-cubic-big-omega
+and for [big-O](#def-big-o) in @exm-cubic-big-o.
+In the shaded region $n \ge 4$, both bounds hold, as [big-Theta](#def-big-theta) asks.
 
 ::: {#fig-cubic-big-theta-bounds}
 
@@ -16,7 +14,7 @@ as [big-Theta](#def-big-theta) asks.
 #| message: false
 #| warning: false
 #| fig-width: 7
-#| fig-height: 3.2
+#| fig-height: 2.8
 #| fig-alt: >-
 #|   Three curves over n from 0 to 8: 2n^3 in green, f(n) = 2n^3 + 40 in
 #|   blue and 3n^3 in orange. The blue curve is always above the green one.
@@ -57,9 +55,7 @@ cubic_big_theta_plot <- ggplot2::ggplot(curves) +
 cubic_big_theta_plot
 ```
 
-The [function](#def-function) $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$
-for $n = 0, \ldots, 8$,
-with the region $n \ge 4$, where both bounds hold, shaded.
+The [function](#def-function) $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$, with $n \ge 4$ shaded.
 
 :::
 
