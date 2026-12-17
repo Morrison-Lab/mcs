@@ -16,7 +16,7 @@ Common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-16 20:44:59 (PST)
+Last modified: 2026-12-16 21:06:28 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -86,6 +86,10 @@ flowchart TB
 >
 > **Example 2 (The logarithm, plotted)** In [Figure 1](#fig-logarithm), the large points at $n = 1, 2, 4, 8, 16$ climb one step each, while the gaps between them double.
 >
+> [![Points of the logarithm of n to base 2 for n from 1 to 16, rising from 0 to 4 and flattening out. Large points at n = 1, 2, 4, 8 and 16 sit at heights 0, 1, 2, 3 and 4.](growth-rates_files/figure-html/logarithm-plot-1.png)](growth-rates_files/figure-html/logarithm-plot-1.png "Figure 1: The values of \log_2 n for n = 1, \ldots, 16. The large points are the powers of 2.")
+>
+> Figure 1: The values of $\log_2 n$ for $n = 1, \ldots, 16$. The large points are the powers of 2.
+>
 > Show code
 >
 > ``` downlit
@@ -110,10 +114,6 @@ flowchart TB
 >
 > logarithm_plot
 > ```
->
-> [![Points of the logarithm of n to base 2 for n from 1 to 16, rising from 0 to 4 and flattening out. Large points at n = 1, 2, 4, 8 and 16 sit at heights 0, 1, 2, 3 and 4.](growth-rates_files/figure-html/logarithm-plot-1.png)](growth-rates_files/figure-html/logarithm-plot-1.png "Figure 1: The values of \log_2 n for n = 1, \ldots, 16. The large points are the powers of 2.")
->
-> Figure 1: The values of $\log_2 n$ for $n = 1, \ldots, 16$. The large points are the powers of 2.
 
 > **NOTE:**
 >
@@ -136,6 +136,10 @@ flowchart TB
 >
 > **Example 4 (Factorials, plotted)** [Figure 2](#fig-factorial) plots ${{n}!}$ for $n = 0, \ldots, 5$: each value is the one before it times $n$, so the points climb faster at each step.
 >
+> [![Points of n factorial for n from 0 to 5, labelled with their values 1, 1, 2, 6, 24 and 120. The points stay near the bottom up to n = 3 and then rise steeply.](growth-rates_files/figure-html/factorial-plot-1.png)](growth-rates_files/figure-html/factorial-plot-1.png "Figure 2: The factorials {{n}!} for n = 0, \ldots, 5.")
+>
+> Figure 2: The [factorials](#def-factorial) ${{n}!}$ for $n = 0, \ldots, 5$.
+>
 > Show code
 >
 > ``` downlit
@@ -154,10 +158,6 @@ flowchart TB
 >
 > factorial_plot
 > ```
->
-> [![Points of n factorial for n from 0 to 5, labelled with their values 1, 1, 2, 6, 24 and 120. The points stay near the bottom up to n = 3 and then rise steeply.](growth-rates_files/figure-html/factorial-plot-1.png)](growth-rates_files/figure-html/factorial-plot-1.png "Figure 2: The factorials {{n}!} for n = 0, \ldots, 5.")
->
-> Figure 2: The [factorials](#def-factorial) ${{n}!}$ for $n = 0, \ldots, 5$.
 
 > **NOTE:**
 >
@@ -203,7 +203,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at the [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$ from 2 to 16, on a log scale, where equal steps up multiply the value by the same factor. From $n = 4$ on, right of the dashed line, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem). To the left of the line the links $n^2 \le 2^n$ and $2^n \le {{n}!}$ fail because $3^2 > 2^3$ and ${{3}!} < 2^3$. So the theorem starts at $n = 4$.
+> **Example 5 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) on a log scale, where equal steps up multiply the value by the same factor. Right of the dashed line at $n = 4$, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem). At $n = 3$ the links $n^2 \le 2^n$ and $2^n \le {{n}!}$ fail, since $3^2 > 2^3$ and ${{3}!} < 2^3$.
+>
+> [![Seven curves for n from 2 to 16 on a log-scale y-axis. From bottom to top at n = 16 they are 1, the logarithm of n to base 2, n, n times the logarithm of n, n squared, 2 to the n, and n factorial, which reaches about 2 times 10 to the 13. A dashed vertical line marks n = 4. Left of it, n squared is above 2 to the n at n = 3, and 2 to the n is above n factorial.](growth-rates_files/figure-html/growth-chain-plot-1.png)](growth-rates_files/figure-html/growth-chain-plot-1.png "Figure 3: The functions of Theorem 1 at n = 2, \ldots, 16, on a log scale, with a dashed line at n = 4.")
+>
+> Figure 3: The [functions](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at $n = 2, \ldots, 16$, on a log scale, with a dashed line at $n = 4$.
 >
 > Show code
 >
@@ -259,10 +263,6 @@ flowchart TB
 >
 > growth_chain_plot
 > ```
->
-> [![Seven curves for n from 2 to 16 on a log-scale y-axis. From bottom to top at n = 16 they are 1, the logarithm of n to base 2, n, n times the logarithm of n, n squared, 2 to the n, and n factorial, which reaches about 2 times 10 to the 13. A dashed vertical line marks n = 4. Left of it, n squared is above 2 to the n at n = 3, and 2 to the n is above n factorial.](growth-rates_files/figure-html/growth-chain-plot-1.png)](growth-rates_files/figure-html/growth-chain-plot-1.png "Figure 3: The functions of Theorem 1 at n = 2, \ldots, 16, on a log scale, with a dashed line at n = 4.")
->
-> Figure 3: The [functions](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at $n = 2, \ldots, 16$, on a log scale, with a dashed line at $n = 4$.
 
 > **NOTE:**
 >
@@ -332,7 +332,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (The step count of pairs, plotted)** [Figure 4](#fig-loops-in-sequence) plots the step count $f(n) = n + n^2$ of `pairs`. The gap between $f(n)$ and $n^2$ is the $n$ steps of the first loop, which is small next to $n^2$ once $n$ is large, and $f(n)$ stays at or below $2 n^2$.
+> **Example 7 (The step count of pairs, plotted)** [Figure 4](#fig-loops-in-sequence) plots the step count $f(n) = n + n^2$ of `pairs`. Its first loop adds $n$ steps to the $n^2$ of the second, so $f(n)$ stays between $n^2$ and $2 n^2$.
+>
+> [![Three curves for n from 1 to 20. The step count n plus n squared lies between the curve of n squared below it and the curve of 2 times n squared above it. At n = 20 they are 400, 420 and 800.](growth-rates_files/figure-html/loops-in-sequence-plot-1.png)](growth-rates_files/figure-html/loops-in-sequence-plot-1.png "Figure 4: The step count f(n) = n + n^2 of pairs, between n^2 and 2 n^2, for n = 1, \ldots, 20.")
+>
+> Figure 4: The step count $f(n) = n + n^2$ of `pairs`, between $n^2$ and $2 n^2$, for $n = 1, \ldots, 20$.
 >
 > Show code
 >
@@ -364,10 +368,6 @@ flowchart TB
 >
 > loops_plot
 > ```
->
-> [![Three curves for n from 1 to 20. The step count n plus n squared lies between the curve of n squared below it and the curve of 2 times n squared above it. At n = 20 they are 400, 420 and 800.](growth-rates_files/figure-html/loops-in-sequence-plot-1.png)](growth-rates_files/figure-html/loops-in-sequence-plot-1.png "Figure 4: The step count f(n) = n + n^2 of pairs, between n^2 and 2 n^2, for n = 1, \ldots, 20.")
->
-> Figure 4: The step count $f(n) = n + n^2$ of `pairs`, between $n^2$ and $2 n^2$, for $n = 1, \ldots, 20$.
 
 > **NOTE:**
 >
@@ -420,7 +420,7 @@ flowchart TB
 > root_plot
 > ```
 >
-> [![Points for the floor of the square root of n, for n from 1 to 100, rise in steps from 1 to 10. They stay on or below the curve of the square root of n and above the curve of half the square root of n.](growth-rates_files/figure-html/unnamed-chunk-1-1.png)](growth-rates_files/figure-html/unnamed-chunk-1-1.png)
+> [![Points for the floor of the square root of n, for n from 1 to 100, rise in steps from 1 to 10. They stay on or below the curve of the square root of n and above the curve of half the square root of n.](growth-rates_files/figure-html/unnamed-chunk-5-1.png)](growth-rates_files/figure-html/unnamed-chunk-5-1.png)
 >
 > Since $\sqrt{n} \le n$ for $n \ge 1$, the body of `root` runs no more times than the body of a loop with $n$ passes: on $n = 10^6$, its body runs $1000$ times.
 
