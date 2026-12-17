@@ -16,7 +16,7 @@ Common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-16 16:51:25 (PST)
+Last modified: 2026-12-16 22:26:19 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -84,6 +84,39 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Example 2 (The logarithm, plotted)** In [Figure 1](#fig-logarithm), the large points at $n = 1, 2, 4, 8, 16$ climb one step each, while the gaps between them double.
+>
+> [![Points of the logarithm of n to base 2 for n from 1 to 16, rising from 0 to 4 and flattening out. Large points at n = 1, 2, 4, 8 and 16 sit at heights 0, 1, 2, 3 and 4.](growth-rates_files/figure-html/logarithm-plot-1.png)](growth-rates_files/figure-html/logarithm-plot-1.png "Figure 1: The values of \log_2 n for n = 1, \ldots, 16. The large points are the powers of 2.")
+>
+> Figure 1: The values of $\log_2 n$ for $n = 1, \ldots, 16$. The large points are the powers of 2.
+>
+> Show code
+>
+> ``` downlit
+> inputs <- 1:16
+> logs <- data.frame(
+>   n = inputs,
+>   value = log2(inputs),
+>   power_of_two = log2(inputs) == round(log2(inputs))
+> )
+>
+> logarithm_plot <- ggplot2::ggplot(logs) +
+>   ggplot2::aes(x = n, y = value) +
+>   ggplot2::geom_line(colour = "#0072B2") +
+>   ggplot2::geom_point(
+>     ggplot2::aes(size = power_of_two),
+>     colour = "#0072B2",
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::scale_size_manual(values = c(1, 3)) +
+>   ggplot2::labs(x = "Input, n", y = expression("Logarithm," ~ log[2] * n)) +
+>   ggplot2::theme_minimal()
+>
+> logarithm_plot
+> ```
+
+> **NOTE:**
+>
 > *Remark 1* (The base of a logarithm is a constant factor). For every real number $x > 0$, let $y = \log_{10} x$ ([Definition 1](#def-logarithm)). Then $x = 10^y = \mathopen{}\left(2^{\log_2 10}\right)\mathclose{}^y = 2^{y \log_2 10}$, so $\log_2 x = \log_2 10 \cdot \log_{10} x$. The factor $\log_2 10$, about 3.32, does not depend on $x$, so $\log_2 n = \Theta(\log_{10} n)$ ([Definition: Big-Theta](../chapters/asymptotic-notation.llms.md#def-big-theta)), with $c = \log_2 10$ and $N = 1$ as witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) for both the big-O and the big-Omega bound. For this reason big-O bounds often write $\log n$ without a base.
 
 > **NOTE:**
@@ -92,12 +125,39 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (Factorials)**  
+> **Example 3 (Factorials)**  
 >
 > - ${{3}!} = 1 \cdot 2 \cdot 3 = 6$.
 > - ${{4}!} = 1 \cdot 2 \cdot 3 \cdot 4 = 24$.
 > - ${{5}!} = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$, which is the number of orders in which $5$ different books can stand on a shelf: $5$ choices for the first, then $4$ for the second, and so on.
 > - ${{0}!} = 1$, by the [definition of the factorial](#def-factorial).
+
+> **NOTE:**
+>
+> **Example 4 (Factorials, plotted)** [Figure 2](#fig-factorial) plots ${{n}!}$ for $n = 0, \ldots, 5$: each value is the one before it times $n$, so the points climb faster at each step.
+>
+> [![Points of n factorial for n from 0 to 5, labelled with their values 1, 1, 2, 6, 24 and 120. The points stay near the bottom up to n = 3 and then rise steeply.](growth-rates_files/figure-html/factorial-plot-1.png)](growth-rates_files/figure-html/factorial-plot-1.png "Figure 2: The factorials {{n}!} for n = 0, \ldots, 5.")
+>
+> Figure 2: The [factorials](#def-factorial) ${{n}!}$ for $n = 0, \ldots, 5$.
+>
+> Show code
+>
+> ``` downlit
+> inputs <- 0:5
+> factorials <- data.frame(n = inputs, value = factorial(inputs))
+>
+> factorial_plot <- ggplot2::ggplot(factorials) +
+>   ggplot2::aes(x = n, y = value, label = value) +
+>   ggplot2::geom_point(size = 2.5, colour = "#0072B2") +
+>   ggplot2::geom_text(vjust = -1) +
+>   ggplot2::scale_y_continuous(
+>     expand = ggplot2::expansion(mult = c(0.05, 0.15))
+>   ) +
+>   ggplot2::labs(x = "Input, n", y = "Factorial, n!") +
+>   ggplot2::theme_minimal()
+>
+> factorial_plot
+> ```
 
 > **NOTE:**
 >
@@ -140,6 +200,69 @@ flowchart TB
 > && \text{(} 2 < k + 1 \text{)}
 > \\&= (k + 1)!.
 > \end{aligned}$$
+
+> **NOTE:**
+>
+> **Example 5 (The chain of growth rates, plotted)** [Figure 3](#fig-growth-chain) plots each [function](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) on a log scale. Right of the dashed line at $n = 4$, the curves keep the order of the [theorem](../chapters/direct-proof.llms.md#def-theorem). At $n = 3$ the links $n^2 \le 2^n$ and $2^n \le {{n}!}$ fail, since $3^2 > 2^3$ and ${{3}!} < 2^3$.
+>
+> [![Seven curves for n from 2 to 16 on a log-scale y-axis. From bottom to top at n = 16 they are 1, the logarithm of n to base 2, n, n times the logarithm of n, n squared, 2 to the n, and n factorial, which reaches about 2 times 10 to the 13. A dashed vertical line marks n = 4. Left of it, n squared is above 2 to the n at n = 3, and 2 to the n is above n factorial.](growth-rates_files/figure-html/growth-chain-plot-1.png)](growth-rates_files/figure-html/growth-chain-plot-1.png "Figure 3: The functions of Theorem 1 at n = 2, \ldots, 16, on a log scale, with a dashed line at n = 4.")
+>
+> Figure 3: The [functions](../chapters/functions.llms.md#def-function) of [Theorem 1](#thm-growth-chain) at $n = 2, \ldots, 16$, on a log scale, with a dashed line at $n = 4$.
+>
+> Show code
+>
+> ``` downlit
+> inputs <- 2:16
+> growth_labels <- c(
+>   "1", "log[2]*n", "n", "n*log[2]*n", "n^2", "2^n", "n*'!'"
+> )
+> growth <- data.frame(
+>   n = rep(inputs, length(growth_labels)),
+>   rate = factor(
+>     rep(growth_labels, each = length(inputs)),
+>     levels = growth_labels
+>   ),
+>   value = c(
+>     rep(1, length(inputs)),
+>     log2(inputs),
+>     inputs,
+>     inputs * log2(inputs),
+>     inputs^2,
+>     2^inputs,
+>     factorial(inputs)
+>   )
+> )
+> growth_ends <- growth[growth$n == max(inputs), ]
+>
+> growth_chain_plot <- ggplot2::ggplot(growth) +
+>   ggplot2::aes(x = n, y = value, colour = rate) +
+>   ggplot2::geom_vline(xintercept = 4, linetype = "dashed") +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(size = 1) +
+>   ggplot2::geom_text(
+>     data = growth_ends,
+>     ggplot2::aes(label = rate),
+>     parse = TRUE,
+>     hjust = 0,
+>     nudge_x = 0.3,
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::scale_y_log10(labels = scales::label_comma()) +
+>   ggplot2::scale_x_continuous(
+>     expand = ggplot2::expansion(mult = c(0.02, 0.2))
+>   ) +
+>   ggplot2::scale_colour_manual(
+>     values = c(
+>       "#000000", "#E69F00", "#56B4E9", "#009E73",
+>       "#CC79A7", "#0072B2", "#D55E00"
+>     ),
+>     guide = "none"
+>   ) +
+>   ggplot2::labs(x = "Input, n", y = "Value (log scale)") +
+>   ggplot2::theme_minimal()
+>
+> growth_chain_plot
+> ```
 
 > **NOTE:**
 >
@@ -191,7 +314,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (A loop, then a nested loop)** The algorithm `pairs` takes an array `A[1..n]` of numbers, where $n \ge 1$:
+> **Example 6 (A loop, then a nested loop)** The algorithm `pairs` takes an array `A[1..n]` of numbers, where $n \ge 1$:
 >
 > ``` text
 > procedure pairs(A, n)    // A[1..n] is an array of numbers, n >= 1
@@ -209,7 +332,46 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (A loop with the same recurrence as `pal`)** The algorithm `pal_loop` tests whether a string is a palindrome ([Definition: Palindrome](../chapters/recursion.llms.md#def-palindrome)) with a loop instead of recursion:
+> **Example 7 (The step count of pairs, plotted)** [Figure 4](#fig-loops-in-sequence) plots the step count $f(n) = n + n^2$ of `pairs`. Its first loop adds $n$ steps to the $n^2$ of the second, so $f(n)$ stays between $n^2$ and $2 n^2$.
+>
+> [![Three curves for n from 1 to 20. The step count n plus n squared lies between the curve of n squared below it and the curve of 2 times n squared above it. At n = 20 they are 400, 420 and 800.](growth-rates_files/figure-html/loops-in-sequence-plot-1.png)](growth-rates_files/figure-html/loops-in-sequence-plot-1.png "Figure 4: The step count f(n) = n + n^2 of pairs, between n^2 and 2 n^2, for n = 1, \ldots, 20.")
+>
+> Figure 4: The step count $f(n) = n + n^2$ of `pairs`, between $n^2$ and $2 n^2$, for $n = 1, \ldots, 20$.
+>
+> Show code
+>
+> ``` downlit
+> inputs <- 1:20
+> step_labels <- c("n^2", "f(n) = n + n^2", "2n^2")
+> step_counts <- data.frame(
+>   n = rep(inputs, length(step_labels)),
+>   curve = factor(
+>     rep(step_labels, each = length(inputs)),
+>     levels = step_labels
+>   ),
+>   steps = c(inputs^2, inputs + inputs^2, 2 * inputs^2)
+> )
+>
+> loops_plot <- ggplot2::ggplot(step_counts) +
+>   ggplot2::aes(x = n, y = steps, colour = curve, linetype = curve) +
+>   ggplot2::geom_line() +
+>   ggplot2::scale_colour_manual(
+>     values = c("#000000", "#0072B2", "#000000")
+>   ) +
+>   ggplot2::scale_linetype_manual(
+>     values = c("dashed", "solid", "dotted")
+>   ) +
+>   ggplot2::labs(
+>     x = "Input, n", y = "Steps", colour = NULL, linetype = NULL
+>   ) +
+>   ggplot2::theme_minimal()
+>
+> loops_plot
+> ```
+
+> **NOTE:**
+>
+> **Example 8 (A loop with the same recurrence as `pal`)** The algorithm `pal_loop` tests whether a string is a palindrome ([Definition: Palindrome](../chapters/recursion.llms.md#def-palindrome)) with a loop instead of recursion:
 >
 > ``` text
 > procedure pal_loop(s)    // s is a string s[1] s[2] ... s[n] of n symbols
@@ -227,7 +389,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/direct-proof.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
+> **Example 9 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/direct-proof.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
 >
 > - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$.
 > - $f(n) \ge 1$ since $n \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the definition of the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)), so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = \frac{1}{2}$, $N = 1$.
@@ -258,7 +420,7 @@ flowchart TB
 > root_plot
 > ```
 >
-> [![Points for the floor of the square root of n, for n from 1 to 100, rise in steps from 1 to 10. They stay on or below the curve of the square root of n and above the curve of half the square root of n.](growth-rates_files/figure-html/unnamed-chunk-1-1.png)](growth-rates_files/figure-html/unnamed-chunk-1-1.png)
+> [![Points for the floor of the square root of n, for n from 1 to 100, rise in steps from 1 to 10. They stay on or below the curve of the square root of n and above the curve of half the square root of n.](growth-rates_files/figure-html/unnamed-chunk-5-1.png)](growth-rates_files/figure-html/unnamed-chunk-5-1.png)
 >
 > Since $\sqrt{n} \le n$ for $n \ge 1$, the body of `root` runs no more times than the body of a loop with $n$ passes: on $n = 10^6$, its body runs $1000$ times.
 
