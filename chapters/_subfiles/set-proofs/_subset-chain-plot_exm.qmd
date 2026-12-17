@@ -1,7 +1,7 @@
 ::: {#exm-subset-chain-plot}
 #### Picturing the chain of subsets
 
-@fig-subset-chain draws the three sets of @exm-subset-transitive.
+@fig-subset-chain draws the three [sets](#def-set) of @exm-subset-transitive.
 The disk $D$ sits inside the square $[-1, 1] \times [-1, 1]$,
 and the square sits inside the shaded half-plane $H$.
 So $D$ sits inside $H$, as @thm-subset-transitive says.
@@ -48,7 +48,7 @@ subset_chain_plot <- ggplot2::ggplot() +
     "text", x = -1.6, y = -1.6, label = "H", fontface = "italic", size = 5
   ) +
   ggplot2::coord_equal(xlim = c(-2, 2.5), ylim = c(-2, 2.5), expand = FALSE) +
-  ggplot2::labs(x = "x", y = "y") +
+  ggplot2::labs(x = "First coordinate, x", y = "Second coordinate, y") +
   ggplot2::theme_minimal()
 
 subset_chain_plot
