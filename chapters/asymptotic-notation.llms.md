@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-16 22:26:19 (PST)
+Last modified: 2026-12-16 23:37:16 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -94,7 +104,51 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (The function** $3n + 5$ is big-O of $n$)  
+> **Example 3 (Plotting** $2 n^3 + 40 = O(n^3)$) [Figure 1](#fig-cubic-big-o-witnesses) plots $f(n) = 2 n^3 + 40$ against $3 n^3$, with the [witnesses](#def-witness) $c = 3$ and $N = 4$ from [Example 2](#exm-cubic-big-o). In the shaded region $n \ge 4$, $3 n^3$ stays above $f(n)$, as [big-O](#def-big-o) asks.
+>
+> [![Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is higher up to n = 3, and from n = 4 on, in a shaded region, the orange curve stays above it and pulls away.](asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png)](asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png "Figure 1: The function f(n) = 2 n^3 + 40 and the bound 3 n^3, with n \ge 4 shaded.")
+>
+> Figure 1: The [function](../chapters/functions.llms.md#def-function) $f(n) = 2 n^3 + 40$ and the bound $3 n^3$, with $n \ge 4$ shaded.
+>
+> Show code
+>
+> ``` downlit
+> witness_n <- 4
+> inputs <- 0:8
+> curves <- rbind(
+>   data.frame(
+>     n = inputs, value = 2 * inputs^3 + 40, curve = "f(n) = 2n^3 + 40"
+>   ),
+>   data.frame(n = inputs, value = 3 * inputs^3, curve = "c g(n) = 3n^3")
+> )
+>
+> cubic_big_o_plot <- ggplot2::ggplot(curves) +
+>   ggplot2::aes(x = n, y = value, colour = curve) +
+>   ggplot2::annotate(
+>     "rect",
+>     xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+>     fill = "grey85", alpha = 0.5
+>   ) +
+>   ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+>   ggplot2::annotate(
+>     "text",
+>     x = witness_n, y = Inf, label = "N = 4", hjust = -0.1, vjust = 1.5
+>   ) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(size = 1.5) +
+>   ggplot2::scale_colour_manual(
+>     values = c("f(n) = 2n^3 + 40" = "#0072B2", "c g(n) = 3n^3" = "#D55E00")
+>   ) +
+>   ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "right")
+>
+> cubic_big_o_plot
+> ```
+
+> **NOTE:**
+>
+> **Example 4 (The function** $3n + 5$ is big-O of $n$)  
 >
 > Let $f(n) = 3n + 5$ and $g(n) = n$. To show $f(n) = O(g(n))$ by [Definition 1](#def-big-o), choose the witnesses ([Definition 2](#def-witness)) $c = 4$ and $N = 5$. For every [natural number](../chapters/sets.llms.md#def-natural-numbers) $n \ge 5$,
 >
@@ -117,6 +171,51 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Example 5 (Plotting** $3n + 5 = O(n)$) [Figure 2](#fig-big-o-witnesses) plots $f(n) = 3n + 5$ against $4n$, with the [witnesses](#def-witness) $c = 4$ and $N = 5$ from [Example 4](#exm-big-o). In the shaded region $n \ge 5$, $f(n)$ never rises above $4n$, as [big-O](#def-big-o) asks.
+>
+> [![Two lines over n from 0 to 12: f(n) = 3n + 5 in blue and 4n in orange. The blue line starts higher, the lines meet at n = 5, and from n = 5 on, in a shaded region, the orange line stays above the blue one.](asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png)](asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png "Figure 2: The function f(n) = 3n + 5 and the bound 4n, with n \ge 5 shaded.")
+>
+> Figure 2: The [function](../chapters/functions.llms.md#def-function) $f(n) = 3n + 5$ and the bound $4n$, with $n \ge 5$ shaded.
+>
+> Show code
+>
+> ``` downlit
+> witness_n <- 5
+> inputs <- 0:12
+> curves <- rbind(
+>   data.frame(n = inputs, value = 3 * inputs + 5, curve = "f(n) = 3n + 5"),
+>   data.frame(n = inputs, value = 4 * inputs, curve = "c g(n) = 4n")
+> )
+>
+> big_o_plot <- ggplot2::ggplot(curves) +
+>   ggplot2::aes(x = n, y = value, colour = curve) +
+>   ggplot2::annotate(
+>     "rect",
+>     xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+>     fill = "grey85", alpha = 0.5
+>   ) +
+>   ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+>   ggplot2::annotate(
+>     "text",
+>     x = witness_n, y = Inf, label = "N = 5", hjust = -0.1, vjust = 1.5
+>   ) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(size = 1.5) +
+>   ggplot2::scale_colour_manual(
+>     values = c("f(n) = 3n + 5" = "#0072B2", "c g(n) = 4n" = "#D55E00")
+>   ) +
+>   ggplot2::scale_x_continuous(
+>     breaks = seq(0, 12, by = 2) # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "right")
+>
+> big_o_plot
+> ```
+
+> **NOTE:**
+>
 > *Remark 1* (The equals sign in big-O notation is one-way). $O(g(n))$ stands for the set of functions that are big-O of $g(n)$ ([Definition 1](#def-big-o)), and $f(n) = O(g(n))$ says that $f$ belongs to that set. Cormen et al. ([2009, sec. 3.1](#ref-cormen2009introduction)) write $f(n) = O(g(n))$ to mean that $f(n)$ is a member of the set $O(g(n))$. So $n = O(n^2)$ is true. But $n^2 = O(n)$ is false, and the statement cannot be read from right to left.
 
 > **NOTE:**
@@ -125,7 +224,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (**$2 n^3 + 40 = \Omega(n^3)$) For every natural number $n \ge 1$,
+> **Example 6 (**$2 n^3 + 40 = \Omega(n^3)$) For every natural number $n \ge 1$,
 >
 > $$\begin{aligned}
 > \mathopen{}\left|2 n^3 + 40\right|\mathclose{}
@@ -140,7 +239,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (The function** $3n + 5$ is big-Omega of $n$)  
+> **Example 7 (The function** $3n + 5$ is big-Omega of $n$)  
 >
 > Let $f(n) = 3n + 5$ and $g(n) = n$. To show $f(n) = \Omega(g(n))$ by [Definition 3](#def-big-omega), choose the witnesses ([Definition 2](#def-witness)) $c = 3$ and $N = 1$. For every [natural number](../chapters/sets.llms.md#def-natural-numbers) $n \ge 1$,
 >
@@ -164,11 +263,104 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (**$2 n^3 + 40 = \Theta(n^3)$) By [Example 2](#exm-cubic-big-o), $2 n^3 + 40 = O(n^3)$, and by [Example 4](#exm-cubic-big-omega), $2 n^3 + 40 = \Omega(n^3)$. So $2 n^3 + 40 = \Theta(n^3)$ by [Definition 4](#def-big-theta). The constant 40 and the factor 2 do not change how fast $2 n^3 + 40$ grows.
+> **Example 8 (**$2 n^3 + 40 = \Theta(n^3)$) By [Example 2](#exm-cubic-big-o), $2 n^3 + 40 = O(n^3)$, and by [Example 6](#exm-cubic-big-omega), $2 n^3 + 40 = \Omega(n^3)$. So $2 n^3 + 40 = \Theta(n^3)$ by [Definition 4](#def-big-theta). The constant 40 and the factor 2 do not change how fast $2 n^3 + 40$ grows.
 
 > **NOTE:**
 >
-> **Example 7 (The function** $3n + 5$ is big-Theta of $n$) Let $f(n) = 3n + 5$ and $g(n) = n$. By [Example 3](#exm-big-o), $f(n) = O(n)$, and by [Example 5](#exm-big-omega), $f(n) = \Omega(n)$. Therefore $f(n) = \Theta(n)$ by [Definition 4](#def-big-theta).
+> **Example 9 (Plotting** $2 n^3 + 40 = \Theta(n^3)$) [Figure 3](#fig-cubic-big-theta-bounds) plots $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$. These curves use the [witnesses](#def-witness) for [big-Omega](#def-big-omega) in [Example 6](#exm-cubic-big-omega) and for [big-O](#def-big-o) in [Example 2](#exm-cubic-big-o). In the shaded region $n \ge 4$, both bounds hold, as [big-Theta](#def-big-theta) asks.
+>
+> [![Three curves over n from 0 to 8: 2n^3 in green, f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is always above the green one. From n = 4 on, in a shaded region, the blue curve lies between the green and orange curves.](asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png)](asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png "Figure 3: The function f(n) = 2 n^3 + 40 between 2 n^3 and 3 n^3, with n \ge 4 shaded.")
+>
+> Figure 3: The [function](../chapters/functions.llms.md#def-function) $f(n) = 2 n^3 + 40$ between $2 n^3$ and $3 n^3$, with $n \ge 4$ shaded.
+>
+> Show code
+>
+> ``` downlit
+> witness_n <- 4
+> inputs <- 0:8
+> curve_names <- c("3n^3", "f(n) = 2n^3 + 40", "2n^3")
+> curves <- rbind(
+>   data.frame(n = inputs, value = 3 * inputs^3, curve = curve_names[1]),
+>   data.frame(n = inputs, value = 2 * inputs^3 + 40, curve = curve_names[2]),
+>   data.frame(n = inputs, value = 2 * inputs^3, curve = curve_names[3])
+> )
+> curves$curve <- factor(curves$curve, levels = curve_names)
+>
+> cubic_big_theta_plot <- ggplot2::ggplot(curves) +
+>   ggplot2::aes(x = n, y = value, colour = curve) +
+>   ggplot2::annotate(
+>     "rect",
+>     xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+>     fill = "grey85", alpha = 0.5
+>   ) +
+>   ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+>   ggplot2::annotate(
+>     "text",
+>     x = witness_n, y = Inf, label = "n = 4", hjust = -0.1, vjust = 1.5
+>   ) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(size = 1.5) +
+>   ggplot2::scale_colour_manual(
+>     values = stats::setNames(c("#D55E00", "#0072B2", "#009E73"), curve_names)
+>   ) +
+>   ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "right")
+>
+> cubic_big_theta_plot
+> ```
+
+> **NOTE:**
+>
+> **Example 10 (The function** $3n + 5$ is big-Theta of $n$) Let $f(n) = 3n + 5$ and $g(n) = n$. By [Example 4](#exm-big-o), $f(n) = O(n)$, and by [Example 7](#exm-big-omega), $f(n) = \Omega(n)$. Therefore $f(n) = \Theta(n)$ by [Definition 4](#def-big-theta).
+
+> **NOTE:**
+>
+> **Example 11 (Plotting** $3n + 5 = \Theta(n)$) [Figure 4](#fig-big-theta-bounds) plots $f(n) = 3n + 5$ between $3n$ and $4n$. These lines use the [witnesses](#def-witness) for [big-Omega](#def-big-omega) in [Example 7](#exm-big-omega) and for [big-O](#def-big-o) in [Example 4](#exm-big-o). In the shaded region $n \ge 5$, both bounds hold, as [big-Theta](#def-big-theta) asks.
+>
+> [![Three lines over n from 0 to 12: 3n in green, f(n) = 3n + 5 in blue and 4n in orange. The blue line is always above the green one. From n = 5 on, in a shaded region, the blue line lies between the green and orange lines.](asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png)](asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png "Figure 4: The function f(n) = 3n + 5 between 3n and 4n, with n \ge 5 shaded.")
+>
+> Figure 4: The [function](../chapters/functions.llms.md#def-function) $f(n) = 3n + 5$ between $3n$ and $4n$, with $n \ge 5$ shaded.
+>
+> Show code
+>
+> ``` downlit
+> witness_n <- 5
+> inputs <- 0:12
+> curve_names <- c("4n", "f(n) = 3n + 5", "3n")
+> curves <- rbind(
+>   data.frame(n = inputs, value = 4 * inputs, curve = curve_names[1]),
+>   data.frame(n = inputs, value = 3 * inputs + 5, curve = curve_names[2]),
+>   data.frame(n = inputs, value = 3 * inputs, curve = curve_names[3])
+> )
+> curves$curve <- factor(curves$curve, levels = curve_names)
+>
+> big_theta_plot <- ggplot2::ggplot(curves) +
+>   ggplot2::aes(x = n, y = value, colour = curve) +
+>   ggplot2::annotate(
+>     "rect",
+>     xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+>     fill = "grey85", alpha = 0.5
+>   ) +
+>   ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+>   ggplot2::annotate(
+>     "text",
+>     x = witness_n, y = Inf, label = "n = 5", hjust = -0.1, vjust = 1.5
+>   ) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(size = 1.5) +
+>   ggplot2::scale_colour_manual(
+>     values = stats::setNames(c("#D55E00", "#0072B2", "#009E73"), curve_names)
+>   ) +
+>   ggplot2::scale_x_continuous(
+>     breaks = seq(0, 12, by = 2) # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "right")
+>
+> big_theta_plot
+> ```
 
 > **NOTE:**
 >
@@ -177,7 +369,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (A cubic dominates a quadratic)**  
+> **Example 12 (A cubic dominates a quadratic)**  
 >
 > Let $f(n) = n^2$ and $g(n) = n^3$, and let $\varepsilon> 0$. Choose a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $N \ge 1 / \varepsilon$. For every integer $n \ge N$,
 >
@@ -201,6 +393,47 @@ flowchart TB
 > \tag{2}$$
 >
 > So for every $\varepsilon> 0$ there is such an $N$, and $n^2 = o(n^3)$ by [Definition 5](#def-little-o): $n^3$ dominates $n^2$.
+
+> **NOTE:**
+>
+> **Example 13 (Plotting the ratio** $n^2 / n^3$) [Figure 5](#fig-cubic-dominates-quadratic-ratio) plots the ratio $n^2 / n^3 = 1 / n$ from [Example 12](#exm-cubic-dominates-quadratic). For $\varepsilon= 0.1$, the ratio is at most $0.1$ in the shaded region $n \ge 10$. A smaller $\varepsilon$ works with a larger $N$, as [little-o](#def-little-o) requires.
+>
+> [![Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio starts at 1 and falls toward 0. A horizontal dashed line marks epsilon = 0.1, and from n = 10 on, in a shaded region, every point is at or below that line.](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png)](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png "Figure 5: The ratio 1 / n, with the line \varepsilon= 0.1 and the region n \ge 10 shaded.")
+>
+> Figure 5: The ratio $1 / n$, with the line $\varepsilon= 0.1$ and the region $n \ge 10$ shaded.
+>
+> Show code
+>
+> ``` downlit
+> epsilon <- 0.1
+> witness_n <- 10
+> inputs <- 1:30
+> ratios <- data.frame(n = inputs, ratio = inputs^2 / inputs^3)
+>
+> little_o_plot <- ggplot2::ggplot(ratios) +
+>   ggplot2::aes(x = n, y = ratio) +
+>   ggplot2::annotate(
+>     "rect",
+>     xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+>     fill = "grey85", alpha = 0.5
+>   ) +
+>   ggplot2::geom_hline(yintercept = epsilon, linetype = "dashed") +
+>   ggplot2::annotate(
+>     "text",
+>     x = Inf, y = epsilon, label = "epsilon = 0.1",
+>     hjust = 1.1, vjust = -0.5
+>   ) +
+>   ggplot2::geom_vline(xintercept = witness_n, linetype = "dotted") +
+>   ggplot2::annotate(
+>     "text",
+>     x = witness_n, y = Inf, label = "N = 10", hjust = -0.1, vjust = 1.5
+>   ) +
+>   ggplot2::geom_point(size = 1.5, colour = "#0072B2") +
+>   ggplot2::labs(x = "Input, n", y = "Ratio, n^2 / n^3") +
+>   ggplot2::theme_minimal()
+>
+> little_o_plot
+> ```
 
 > **NOTE:**
 >
@@ -242,7 +475,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (Proving a bound with witnesses). To prove $f(n) = O(g(n))$ ([Definition 1](#def-big-o)), name a pair of witnesses ([Definition 2](#def-witness)) $c$ and $N$, then verify that $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$ for every integer $n \ge N$. [Example 3](#exm-big-o) does this. A proof of $f(n) = \Omega(g(n))$ ([Definition 3](#def-big-omega)) works the same way, with the inequality reversed. [Example 5](#exm-big-omega) does this. To disprove $f(n) = O(g(n))$, show that no pair of witnesses works: for every $c > 0$ and every $N$, find an integer $n \ge N$ with $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$. The solution to [Exercise 2](#exr-not-big-o) works one such disproof, and [Remark 2](#rem-disprove-big-o) explains why it cannot fix $c$ and $N$ in advance.
+> *Remark 3* (Proving a bound with witnesses). To prove $f(n) = O(g(n))$ ([Definition 1](#def-big-o)), name a pair of witnesses ([Definition 2](#def-witness)) $c$ and $N$, then verify that $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$ for every integer $n \ge N$. [Example 4](#exm-big-o) does this. A proof of $f(n) = \Omega(g(n))$ ([Definition 3](#def-big-omega)) works the same way, with the inequality reversed. [Example 7](#exm-big-omega) does this. To disprove $f(n) = O(g(n))$, show that no pair of witnesses works: for every $c > 0$ and every $N$, find an integer $n \ge N$ with $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$. The solution to [Exercise 2](#exr-not-big-o) works one such disproof, and [Remark 2](#rem-disprove-big-o) explains why it cannot fix $c$ and $N$ in advance.
 
 > **NOTE:**
 >
@@ -290,7 +523,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (Comparing** $\ln n$ with $n$ by a limit)  
+> **Example 14 (Comparing** $\ln n$ with $n$ by a limit)  
 >
 > To find the limit in [Theorem 2](#thm-limit-test), we can replace $n$ with a real variable $x$ and use [Theorem 3](#thm-lhopital). Let $f(n) = \ln n$ and $g(n) = n$, with $F(x) = \ln x$ and $G(x) = x$ for $x \ge 1$. Both $F(x)$ and $G(x)$ tend to $\infty$ as $x \to \infty$. Their derivatives give
 >
@@ -305,6 +538,30 @@ flowchart TB
 > \tag{6}$$
 >
 > which tends to $0$ as $x \to \infty$. By [Theorem 3](#thm-lhopital), $\ln n / n \to 0$. Then part 1 of [Theorem 2](#thm-limit-test) gives $\ln n = O(n)$, and part 3 shows that $\ln n = \Omega(n)$ is false.
+
+> **NOTE:**
+>
+> **Example 15 (Plotting the ratio** $\ln x / x$) [Figure 6](#fig-log-linear-ratio) plots the ratio $\ln x / x$ from [Example 14](#exm-log-linear-limit) for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$. The ratio rises to a largest value of about $0.37$ and then falls toward $0$, as the limit in [Example 14](#exm-log-linear-limit) says it must.
+>
+> [![A curve of the ratio ln x / x for x from 1 to 100. It starts at 0, rises to a peak of about 0.37 at x = e, about 2.72, and then falls slowly toward 0, reaching about 0.05 at x = 100.](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png)](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png "Figure 6: The ratio \ln x / x for x \in \mathopen{}\left[1, 100\right]\mathclose{}, which tends to 0.")
+>
+> Figure 6: The ratio $\ln x / x$ for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$, which tends to $0$.
+>
+> Show code
+>
+> ``` downlit
+> ratio <- data.frame(x = seq(1, 100, length.out = 400))
+> ratio$value <- log(ratio$x) / ratio$x
+>
+> log_linear_plot <- ggplot2::ggplot(ratio) +
+>   ggplot2::aes(x = x, y = value) +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey50") +
+>   ggplot2::geom_line(colour = "#0072B2") +
+>   ggplot2::labs(x = "Input, x", y = "Ratio, ln x / x") +
+>   ggplot2::theme_minimal()
+>
+> log_linear_plot
+> ```
 
 > **NOTE:**
 >

@@ -9,16 +9,18 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Math for Computer Science – Asymptotic Notation</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Math for Computer Science – Asymptotic Notation</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -56,12 +58,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -149,7 +151,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -161,8 +163,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -191,7 +192,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -256,25 +257,21 @@
       init();
     }
   })();
-  </script>
-  <meta name="rainbow-parens" data-math="true" data-code="*">
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Asymptotic Notation</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Asymptotic Notation</h1>
   <p class="subtitle">Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-16 22:26:19 (PST)</p>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-simple">
+  <p class="date">Last modified: 2026-12-16 23:37:16 (PST)</p>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -288,33 +285,23 @@
 </div>
 </div>
 </div>
-</section>
-<section>
-<section id="sec-asymptotic-notation" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> Big-O and its relatives</h1>
+</section><section><section id="sec-asymptotic-notation" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Big-O and its relatives</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="exr-linear-quadratic" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-linear-quadratic" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Which running time is better?)</strong></span> One algorithm takes <span class="math inline">\(100 n\)</span> steps on an input of size <span class="math inline">\(n\)</span>, and another takes <span class="math inline">\(n^2\)</span> steps. Compare <span class="math inline">\(100 n\)</span> with <span class="math inline">\(n^2\)</span> for <span class="math inline">\(n = 10, 50, 100, 200, 1000\)</span>. Which algorithm takes fewer steps on small inputs, and which on large ones?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-linear-quadratic" class="proof solution">
+</section><section class="slide level2"><div id="sol-linear-quadratic" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <table class="caption-top">
-<thead>
-<tr class="header">
+<thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(n\)</span></th>
 <th style="text-align: center;">10</th>
 <th style="text-align: center;">50</th>
 <th style="text-align: center;">100</th>
 <th style="text-align: center;">200</th>
 <th style="text-align: center;">1000</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(100 n\)</span></td>
@@ -336,30 +323,18 @@
 </table>
 <p>The second algorithm takes fewer steps when <span class="math inline">\(n &lt; 100\)</span>, and the two take the same number at <span class="math inline">\(n = 100\)</span>. For every <span class="math inline">\(n &gt; 100\)</span>, <span class="math inline">\(n^2 = n \cdot n &gt; 100 n\)</span>, so the first algorithm takes fewer steps, and the ratio <span class="math inline">\(n^2 / (100 n) = n / 100\)</span> grows without bound. The factor 100 decides which is better on small inputs; the powers <span class="math inline">\(n\)</span> and <span class="math inline">\(n^2\)</span> decide which is better on large ones.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-big-o" class="theorem definition">
+</section><section class="slide level2"><div id="def-big-o" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Big-O)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big-O">big-O</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>; <a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 0.3</a>)</span>, written <span class="math inline">\(f(n) = O(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eqn-809841c0" class="equation-anchor-auto"><span class="math display">\[
 |f(n)| \le c \, |g(n)|.
 \]</span></span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most a fixed multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. The “there exist” is an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, and the “for every” is a <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>MIT’s 6.042J bounds sums and introduces asymptotic notation in <a href="https://www.youtube.com/watch?v=X9eErxRjQEI">Lecture 13: Sums and Asymptotics</a> (84 min) <span class="citation" data-cites="leighton2010mcs">(<a href="#/references" role="doc-biblioref" onclick=""><span class="nocase">Leighton and van Dijk</span> 2010</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-witness" class="theorem definition">
+</section><section class="slide level2"><div id="def-witness" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Witnesses)</strong></span> A <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> for which the inequality in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a> holds for every integer <span class="math inline">\(n \ge N\)</span> are a pair of <strong><a href="https://en.wiktionary.org/wiki/witnesses">witnesses</a></strong> for <span class="math inline">\(f(n) = O(g(n))\)</span>. Some books write <span class="math inline">\(n_0\)</span> for <span class="math inline">\(N\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-pal-big-o" class="theorem example">
+</section><section class="slide level2"><div id="exm-pal-big-o" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The running time of <code>pal</code> is <span class="math inline">\(O(n)\)</span>)</strong></span> By <a href="../chapters/recurrences-growth.html#exm-pal-running-time">Example: The running time of <code>pal</code></a>, <code>pal</code> takes <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> steps on a string of <span class="math inline">\(n\)</span> symbols. For every natural number <span class="math inline">\(n \ge 2\)</span>,</p>
 <p><span id="eqn-58e0d660" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -375,10 +350,7 @@
 \]</span></span></p>
 <p>so <span class="math inline">\(c = 1\)</span> and <span class="math inline">\(N = 2\)</span> are witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) for <span class="math inline">\(T(n) = O(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>). At <span class="math inline">\(n = 1\)</span>, also <span class="math inline">\(T(1) = 1 \le 1\)</span>, so <span class="math inline">\(c = 1\)</span> and <span class="math inline">\(N = 1\)</span> are witnesses too. Witnesses are not unique: any larger <span class="math inline">\(c\)</span> or <span class="math inline">\(N\)</span> works as well.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-cubic-big-o" class="theorem example">
+</section><section class="slide level2"><div id="exm-cubic-big-o" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Finding witnesses for <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span>)</strong></span> To prove <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>), we look for witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>. Since <span class="math inline">\(2 n^3 + 40 &gt; 2 n^3\)</span>, the term <span class="math inline">\(2 n^3\)</span> needs <span class="math inline">\(c &gt; 2\)</span>. With <span class="math inline">\(c = 3\)</span>, the inequality <span class="math inline">\(2 n^3 + 40 \le 3 n^3\)</span> is the same as <span class="math inline">\(40 \le n^3\)</span>, which holds when <span class="math inline">\(n \ge 4\)</span>, since <span class="math inline">\(4^3 = 64\)</span>, but not when <span class="math inline">\(n = 3\)</span>, since <span class="math inline">\(3^3 = 27\)</span>. So for every natural number <span class="math inline">\(n \ge 4\)</span>,</p>
 <p><span id="eqn-3d39e9b6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -392,11 +364,26 @@
 \]</span></span></p>
 <p>and <span class="math inline">\(c = 3\)</span>, <span class="math inline">\(N = 4\)</span> are witnesses. A larger <span class="math inline">\(c\)</span> allows a smaller <span class="math inline">\(N\)</span>: since <span class="math inline">\(40 \le 40 n^3\)</span> for every <span class="math inline">\(n \ge 1\)</span>, the pair <span class="math inline">\(c = 42\)</span>, <span class="math inline">\(N = 1\)</span> also works.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-big-o" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The function <span class="math inline">\(3n + 5\)</span> is big-O of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-cubic-big-o-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Plotting <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span>)</strong></span> <a href="#/fig-cubic-big-o-witnesses" class="quarto-xref">Figure&nbsp;1</a> plots <span class="math inline">\(f(n) = 2 n^3 + 40\)</span> against <span class="math inline">\(3 n^3\)</span>, with the <a href="#/def-witness">witnesses</a> <span class="math inline">\(c = 3\)</span> and <span class="math inline">\(N = 4\)</span> from <a href="#/exm-cubic-big-o" class="quarto-xref">Example&nbsp;2</a>. In the shaded region <span class="math inline">\(n \ge 4\)</span>, <span class="math inline">\(3 n^3\)</span> stays above <span class="math inline">\(f(n)\)</span>, as <a href="#/def-big-o">big-O</a> asks.</p>
+<div id="fig-cubic-big-o-witnesses" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cubic-big-o-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(f(n) = 2 n^3 + 40\)</span> and the bound <span class="math inline">\(3 n^3\)</span>, with <span class="math inline">\(n \ge 4\)</span> shaded.
+</figcaption><div aria-describedby="fig-cubic-big-o-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The function f(n) = 2 n^3 + 40 and the bound 3 n^3, with n \ge 4 shaded."><img data-src="asymptotic-notation_files/figure-html/cubic-big-o-witnesses-plot-1.png" alt="Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is higher up to n = 3, and from n = 4 on, in a shaded region, the orange curve stays above it and pulls away." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-big-o" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The function <span class="math inline">\(3n + 5\)</span> is big-O of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
 <!-- no-figure: a chain of inequalities checks the witnesses; the display is the content -->
 <p>Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = O(g(n))\)</span> by <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>, choose the witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c = 4\)</span> and <span class="math inline">\(N = 5\)</span>. For every <a href="../chapters/sets.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 5\)</span>,</p>
 <p><span id="eqn-c9cd1351" class="equation-anchor-auto"><span class="math display">\[
@@ -417,25 +404,34 @@
 \]</span></span></p>
 <p>which is the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> in <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a> with <span class="math inline">\(c = 4\)</span>. Hence <span class="math inline">\(3n + 5 = O(n)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-big-o-equals-sign" class="proof remark">
+</section><section class="slide level2"><div id="exm-big-o-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Plotting <span class="math inline">\(3n + 5 = O(n)\)</span>)</strong></span> <a href="#/fig-big-o-witnesses" class="quarto-xref">Figure&nbsp;2</a> plots <span class="math inline">\(f(n) = 3n + 5\)</span> against <span class="math inline">\(4n\)</span>, with the <a href="#/def-witness">witnesses</a> <span class="math inline">\(c = 4\)</span> and <span class="math inline">\(N = 5\)</span> from <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;4</a>. In the shaded region <span class="math inline">\(n \ge 5\)</span>, <span class="math inline">\(f(n)\)</span> never rises above <span class="math inline">\(4n\)</span>, as <a href="#/def-big-o">big-O</a> asks.</p>
+<div id="fig-big-o-witnesses" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-big-o-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(f(n) = 3n + 5\)</span> and the bound <span class="math inline">\(4n\)</span>, with <span class="math inline">\(n \ge 5\)</span> shaded.
+</figcaption><div aria-describedby="fig-big-o-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The function f(n) = 3n + 5 and the bound 4n, with n \ge 5 shaded."><img data-src="asymptotic-notation_files/figure-html/big-o-witnesses-plot-1.png" alt="Two lines over n from 0 to 12: f(n) = 3n + 5 in blue and 4n in orange. The blue line starts higher, the lines meet at n = 5, and from n = 5 on, in a shaded region, the orange line stays above the blue one." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-big-o-equals-sign" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The equals sign in big-O notation is one-way). </span><span class="math inline">\(O(g(n))\)</span> stands for the set of functions that are big-O of <span class="math inline">\(g(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>), and <span class="math inline">\(f(n) = O(g(n))\)</span> says that <span class="math inline">\(f\)</span> belongs to that set. <span class="citation" data-cites="cormen2009introduction">Cormen et al. (<a href="#/references" role="doc-biblioref" onclick="">2009, sec. 3.1</a>)</span> write <span class="math inline">\(f(n) = O(g(n))\)</span> to mean that <span class="math inline">\(f(n)\)</span> is a member of the set <span class="math inline">\(O(g(n))\)</span>. So <span class="math inline">\(n = O(n^2)\)</span> is true. But <span class="math inline">\(n^2 = O(n)\)</span> is false, and the statement cannot be read from right to left.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-big-omega" class="theorem definition">
+</section><section class="slide level2"><div id="def-big-omega" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Big-Omega)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big_O_notation#Family_of_Bachmann%E2%80%93Landau_notations">big-Omega</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>, when there exist a <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(c &gt; 0\)</span> and a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eqn-cbeda397" class="equation-anchor-auto"><span class="math display">\[
 |f(n)| \ge c \, |g(n)|.
 \]</span></span> In words, from some point <span class="math inline">\(N\)</span> on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at least a fixed positive multiple <span class="math inline">\(c\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>. As for big-O, such <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> are a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) for <span class="math inline">\(f(n) = \Omega(g(n))\)</span>. Dividing by <span class="math inline">\(c\)</span> shows that <span class="math inline">\(f(n) = \Omega(g(n))\)</span> exactly when <span class="math inline">\(g(n) = O(f(n))\)</span> in the sense of <a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-cubic-big-omega" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (<span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span>)</strong></span> For every natural number <span class="math inline">\(n \ge 1\)</span>,</p>
+</section><section class="slide level2"><div id="exm-cubic-big-omega" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (<span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span>)</strong></span> For every natural number <span class="math inline">\(n \ge 1\)</span>,</p>
 <p><span id="eqn-a496d720" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left|2 n^3 + 40\right|\mathclose{}
@@ -448,11 +444,8 @@
 \]</span></span></p>
 <p>so <span class="math inline">\(c = 2\)</span> and <span class="math inline">\(N = 1\)</span> are witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) for <span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-big-omega" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The function <span class="math inline">\(3n + 5\)</span> is big-Omega of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-big-omega" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (The function <span class="math inline">\(3n + 5\)</span> is big-Omega of <span class="math inline">\(n\)</span>)</strong></span> &nbsp;</p>
 <!-- no-figure: a chain of inequalities checks the witnesses; the display is the content -->
 <p>Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. To show <span class="math inline">\(f(n) = \Omega(g(n))\)</span> by <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>, choose the witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c = 3\)</span> and <span class="math inline">\(N = 1\)</span>. For every <a href="../chapters/sets.html#def-natural-numbers">natural number</a> <span class="math inline">\(n \ge 1\)</span>,</p>
 <p><span id="eqn-17aadbbb" class="equation-anchor-auto"><span class="math display">\[
@@ -470,37 +463,58 @@
 \]</span></span></p>
 <p>which is the <a href="../chapters/direct-proof.html#def-inequality">inequality</a> in <a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a> with <span class="math inline">\(c = 3\)</span>. Hence <span class="math inline">\(3n + 5 = \Omega(n)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-big-theta" class="theorem definition">
+</section><section class="slide level2"><div id="def-big-theta" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Big-Theta)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong><a href="https://en.wikipedia.org/wiki/Big-Theta">big-Theta</a></strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="wikipedia_big_o_notation">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>, when both <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o">big-O</a>) and <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega">big-Omega</a>). In words, <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are within fixed multiples of each other, from some point on.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-cubic-big-theta" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (<span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span>)</strong></span> By <a href="#/exm-cubic-big-o" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span>, and by <a href="#/exm-cubic-big-omega" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span>. So <span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>. The constant 40 and the factor 2 do not change how fast <span class="math inline">\(2 n^3 + 40\)</span> grows.</p>
+</section><section class="slide level2"><div id="exm-cubic-big-theta" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (<span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span>)</strong></span> By <a href="#/exm-cubic-big-o" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(2 n^3 + 40 = O(n^3)\)</span>, and by <a href="#/exm-cubic-big-omega" class="quarto-xref">Example&nbsp;6</a>, <span class="math inline">\(2 n^3 + 40 = \Omega(n^3)\)</span>. So <span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>. The constant 40 and the factor 2 do not change how fast <span class="math inline">\(2 n^3 + 40\)</span> grows.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-big-theta" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The function <span class="math inline">\(3n + 5\)</span> is big-Theta of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. By <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(f(n) = O(n)\)</span>, and by <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;5</a>, <span class="math inline">\(f(n) = \Omega(n)\)</span>. Therefore <span class="math inline">\(f(n) = \Theta(n)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>.</p>
+</section><section class="slide level2"><div id="exm-cubic-big-theta-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Plotting <span class="math inline">\(2 n^3 + 40 = \Theta(n^3)\)</span>)</strong></span> <a href="#/fig-cubic-big-theta-bounds" class="quarto-xref">Figure&nbsp;3</a> plots <span class="math inline">\(f(n) = 2 n^3 + 40\)</span> between <span class="math inline">\(2 n^3\)</span> and <span class="math inline">\(3 n^3\)</span>. These curves use the <a href="#/def-witness">witnesses</a> for <a href="#/def-big-omega">big-Omega</a> in <a href="#/exm-cubic-big-omega" class="quarto-xref">Example&nbsp;6</a> and for <a href="#/def-big-o">big-O</a> in <a href="#/exm-cubic-big-o" class="quarto-xref">Example&nbsp;2</a>. In the shaded region <span class="math inline">\(n \ge 4\)</span>, both bounds hold, as <a href="#/def-big-theta">big-Theta</a> asks.</p>
+<div id="fig-cubic-big-theta-bounds" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cubic-big-theta-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(f(n) = 2 n^3 + 40\)</span> between <span class="math inline">\(2 n^3\)</span> and <span class="math inline">\(3 n^3\)</span>, with <span class="math inline">\(n \ge 4\)</span> shaded.
+</figcaption><div aria-describedby="fig-cubic-big-theta-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The function f(n) = 2 n^3 + 40 between 2 n^3 and 3 n^3, with n \ge 4 shaded."><img data-src="asymptotic-notation_files/figure-html/cubic-big-theta-bounds-plot-1.png" alt="Three curves over n from 0 to 8: 2n^3 in green, f(n) = 2n^3 + 40 in blue and 3n^3 in orange. The blue curve is always above the green one. From n = 4 on, in a shaded region, the blue curve lies between the green and orange curves." width="672"></a></p>
+</figure>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-little-o" class="theorem definition">
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-big-theta" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The function <span class="math inline">\(3n + 5\)</span> is big-Theta of <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(f(n) = 3n + 5\)</span> and <span class="math inline">\(g(n) = n\)</span>. By <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(f(n) = O(n)\)</span>, and by <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;7</a>, <span class="math inline">\(f(n) = \Omega(n)\)</span>. Therefore <span class="math inline">\(f(n) = \Theta(n)\)</span> by <a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-big-theta-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Plotting <span class="math inline">\(3n + 5 = \Theta(n)\)</span>)</strong></span> <a href="#/fig-big-theta-bounds" class="quarto-xref">Figure&nbsp;4</a> plots <span class="math inline">\(f(n) = 3n + 5\)</span> between <span class="math inline">\(3n\)</span> and <span class="math inline">\(4n\)</span>. These lines use the <a href="#/def-witness">witnesses</a> for <a href="#/def-big-omega">big-Omega</a> in <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;7</a> and for <a href="#/def-big-o">big-O</a> in <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;4</a>. In the shaded region <span class="math inline">\(n \ge 5\)</span>, both bounds hold, as <a href="#/def-big-theta">big-Theta</a> asks.</p>
+<div id="fig-big-theta-bounds" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-big-theta-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(f(n) = 3n + 5\)</span> between <span class="math inline">\(3n\)</span> and <span class="math inline">\(4n\)</span>, with <span class="math inline">\(n \ge 5\)</span> shaded.
+</figcaption><div aria-describedby="fig-big-theta-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The function f(n) = 3n + 5 between 3n and 4n, with n \ge 5 shaded."><img data-src="asymptotic-notation_files/figure-html/big-theta-bounds-plot-1.png" alt="Three lines over n from 0 to 12: 3n in green, f(n) = 3n + 5 in blue and 4n in orange. The blue line is always above the green one. From n = 5 on, in a shaded region, the blue line lies between the green and orange lines." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-little-o" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Little-o (dominates))</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. Then <span class="math inline">\(f(n)\)</span> is <strong>little-o</strong> of <span class="math inline">\(g(n)\)</span> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 0.3</a>)</span>, written <span class="math inline">\(f(n) = o(g(n))\)</span>, when, for every <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(\varepsilon&gt; 0\)</span>, there exists a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N\)</span> such that, for every integer <span class="math inline">\(n \ge N\)</span>, <span id="eq-little-o"><span class="math display">\[
 |f(n)| \le \varepsilon\, |g(n)|.
 \tag{1}\]</span></span> In words, from some point on, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of <span class="math inline">\(f(n)\)</span> is at most any fixed fraction <span class="math inline">\(\varepsilon\)</span> of the absolute value of <span class="math inline">\(g(n)\)</span>, however small. When <span class="math inline">\(f(n) = o(g(n))\)</span>, we also say that <span class="math inline">\(g(n)\)</span> <strong>dominates</strong> <span class="math inline">\(f(n)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-cubic-dominates-quadratic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A cubic dominates a quadratic)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-cubic-dominates-quadratic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A cubic dominates a quadratic)</strong></span> &nbsp;</p>
 <!-- no-figure: a one-line inequality chain checks the witness; the display is the content -->
 <p>Let <span class="math inline">\(f(n) = n^2\)</span> and <span class="math inline">\(g(n) = n^3\)</span>, and let <span class="math inline">\(\varepsilon&gt; 0\)</span>. Choose a <a href="../chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(N \ge 1 / \varepsilon\)</span>. For every integer <span class="math inline">\(n \ge N\)</span>,</p>
 <p><span id="eq-cubic-dominates-quadratic"><span class="math display">\[
@@ -524,49 +538,47 @@
 \tag{2}\]</span></span></p>
 <p>So for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is such an <span class="math inline">\(N\)</span>, and <span class="math inline">\(n^2 = o(n^3)\)</span> by <a href="#/def-little-o" class="quarto-xref">Definition&nbsp;5</a>: <span class="math inline">\(n^3\)</span> dominates <span class="math inline">\(n^2\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-sum-rule" class="theorem">
+</section><section class="slide level2"><div id="exm-cubic-dominates-quadratic-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Plotting the ratio <span class="math inline">\(n^2 / n^3\)</span>)</strong></span> <a href="#/fig-cubic-dominates-quadratic-ratio" class="quarto-xref">Figure&nbsp;5</a> plots the ratio <span class="math inline">\(n^2 / n^3 = 1 / n\)</span> from <a href="#/exm-cubic-dominates-quadratic" class="quarto-xref">Example&nbsp;12</a>. For <span class="math inline">\(\varepsilon= 0.1\)</span>, the ratio is at most <span class="math inline">\(0.1\)</span> in the shaded region <span class="math inline">\(n \ge 10\)</span>. A smaller <span class="math inline">\(\varepsilon\)</span> works with a larger <span class="math inline">\(N\)</span>, as <a href="#/def-little-o">little-o</a> requires.</p>
+<div id="fig-cubic-dominates-quadratic-ratio" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cubic-dominates-quadratic-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The ratio <span class="math inline">\(1 / n\)</span>, with the line <span class="math inline">\(\varepsilon= 0.1\)</span> and the region <span class="math inline">\(n \ge 10\)</span> shaded.
+</figcaption><div aria-describedby="fig-cubic-dominates-quadratic-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The ratio 1 / n, with the line \varepsilon= 0.1 and the region n \ge 10 shaded."><img data-src="asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png" alt="Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio starts at 1 and falls toward 0. A horizontal dashed line marks epsilon = 0.1, and from n = 10 on, in a shaded region, every point is at or below that line." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-sum-rule" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Sums of big-O functions)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. If <span class="math inline">\(f(n)\)</span> and <span class="math inline">\(g(n)\)</span> are both <a href="#/def-big-o">big-O</a> of <span class="math inline">\(h(n)\)</span>, then so is their sum:</p>
 <p><span id="eq-sum-rule"><span class="math display">\[
 f(n) + g(n) = O(h(n)).
 \tag{3}\]</span></span></p>
 </div>
-</section></section>
-<section>
-<section id="sec-disproving-bounds" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> Disproving a bound</h1>
+</section></section><section><section id="sec-disproving-bounds" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Disproving a bound</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="exr-not-big-o" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-not-big-o" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Is <span class="math inline">\(n \cdot 2^n\)</span> big-O of <span class="math inline">\(2^n\)</span>?)</strong></span> By <a href="../chapters/recurrences-growth.html#thm-double-plus-power-closed">Theorem: A closed form for <span class="math inline">\(b_n = 2 b_{n-1} + 2^n\)</span></a>, the sequence of <a href="../chapters/recurrences-growth.html#exm-double-plus-power-sequence">Example: The sequence <span class="math inline">\(b_n\)</span>, defined recursively</a> has <span class="math inline">\(b_n = n \cdot 2^n\)</span>. Show that <span class="math inline">\(n \cdot 2^n = O(2^n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>) is false.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-not-big-o" class="proof solution">
+</section><section class="slide level2"><div id="sol-not-big-o" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>We use proof by contradiction (<a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">Definition: Proof by contradiction</a>). Suppose <span class="math inline">\(n \cdot 2^n = O(2^n)\)</span>, with witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(N\)</span>. Then <span class="math inline">\(n \cdot 2^n \le c \cdot 2^n\)</span> for every natural number <span class="math inline">\(n \ge N\)</span>, and dividing by <span class="math inline">\(2^n &gt; 0\)</span> gives <span class="math inline">\(n \le c\)</span> for every natural number <span class="math inline">\(n \ge N\)</span>.</p>
 <p>Let <span class="math inline">\(n = N + \mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1\)</span>, where <span class="math inline">\(\mathopen{}\left\lfloor c\right\rfloor\mathclose{}\)</span> is the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(c\)</span>. Then <span class="math inline">\(n\)</span> is a natural number with <span class="math inline">\(n \ge N\)</span>, so <span class="math inline">\(n \le c\)</span>. But <span class="math inline">\(\mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1 &gt; c\)</span> by the definition of the floor, and <span class="math inline">\(N \ge 1\)</span>, so <span class="math inline">\(n &gt; c\)</span>. This is a contradiction, so <span class="math inline">\(n \cdot 2^n = O(2^n)\)</span> is false.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-disprove-big-o" class="proof remark">
+</section><section class="slide level2"><div id="rem-disprove-big-o" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (How to disprove a big-O bound). </span>The statement <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>) says that there exist <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(N\)</span> such that every <span class="math inline">\(n \ge N\)</span> has <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>. Its negation says that for every <span class="math inline">\(c &gt; 0\)</span> and every <span class="math inline">\(N\)</span>, some natural number <span class="math inline">\(n \ge N\)</span> has <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} &gt; c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>, by the rules for negating the existential (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>) and universal (<a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">Definition: Universal quantifier</a>) quantifiers. So a disproof cannot pick <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>: like <a href="#/sol-not-big-o" class="quarto-xref">Solution&nbsp;2</a>, it takes any <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> and finds such an <span class="math inline">\(n\)</span>, which depends on <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>. Checking that the inequality fails for a few chosen <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> is not a disproof.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-witness-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Proving a bound with witnesses). </span>To prove <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>), name a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>, then verify that <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for every integer <span class="math inline">\(n \ge N\)</span>. <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;3</a> does this. A proof of <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>) works the same way, with the inequality reversed. <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;5</a> does this. To disprove <span class="math inline">\(f(n) = O(g(n))\)</span>, show that no pair of witnesses works: for every <span class="math inline">\(c &gt; 0\)</span> and every <span class="math inline">\(N\)</span>, find an integer <span class="math inline">\(n \ge N\)</span> with <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} &gt; c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>. The solution to <a href="#/exr-not-big-o" class="quarto-xref">Exercise&nbsp;2</a> works one such disproof, and <a href="#/rem-disprove-big-o" class="quarto-xref">Remark&nbsp;2</a> explains why it cannot fix <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> in advance.</p>
+</section><section class="slide level2"><div id="rem-witness-method" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Proving a bound with witnesses). </span>To prove <span class="math inline">\(f(n) = O(g(n))\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>), name a pair of witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>) <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span>, then verify that <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for every integer <span class="math inline">\(n \ge N\)</span>. <a href="#/exm-big-o" class="quarto-xref">Example&nbsp;4</a> does this. A proof of <span class="math inline">\(f(n) = \Omega(g(n))\)</span> (<a href="#/def-big-omega" class="quarto-xref">Definition&nbsp;3</a>) works the same way, with the inequality reversed. <a href="#/exm-big-omega" class="quarto-xref">Example&nbsp;7</a> does this. To disprove <span class="math inline">\(f(n) = O(g(n))\)</span>, show that no pair of witnesses works: for every <span class="math inline">\(c &gt; 0\)</span> and every <span class="math inline">\(N\)</span>, find an integer <span class="math inline">\(n \ge N\)</span> with <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} &gt; c \mathopen{}\left|g(n)\right|\mathclose{}\)</span>. The solution to <a href="#/exr-not-big-o" class="quarto-xref">Exercise&nbsp;2</a> works one such disproof, and <a href="#/rem-disprove-big-o" class="quarto-xref">Remark&nbsp;2</a> explains why it cannot fix <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> in advance.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="thm-limit-test" class="theorem">
+</section><section class="slide level2 scrollable"><div id="thm-limit-test" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Limit test: a finite limit of <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> makes <span class="math inline">\(f(n) = O(g(n))\)</span>)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be <a href="../chapters/functions.html#def-function">functions</a> from the <a href="../chapters/direct-proof.html#def-positive-integer">positive integers</a> to the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, with <span class="math inline">\(g(n)\)</span> nonzero (<span class="math inline">\(g(n) \ne 0\)</span>) for every <span class="math inline">\(n\)</span> from some point on, and let <span class="math inline">\(r(n) = \mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> for those <span class="math inline">\(n\)</span>. Write <span class="math inline">\(r(n) \to L\)</span> when <span class="math inline">\(L\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">limit</a> of <span class="math inline">\(r(n)\)</span> as <span class="math inline">\(n \to \infty\)</span>. If the ratio <span class="math inline">\(r(n)\)</span> has a finite limit, then <span class="math inline">\(f(n)\)</span> is big-O of <span class="math inline">\(g(n)\)</span> (<a href="#/def-big-o" class="quarto-xref">Definition&nbsp;1</a>):</p>
 <p><span id="eq-limit-test"><span class="math display">\[
 \mathopen{}\left(r(n) \to L \text{ for a real number } L\right)\mathclose{}
@@ -581,16 +593,10 @@ f(n) = O(g(n)).
 <li>If <span class="math inline">\(r(n) \to \infty\)</span>, meaning that for every real number <span class="math inline">\(M\)</span> there is an <span class="math inline">\(N\)</span> with <span class="math inline">\(r(n) &gt; M\)</span> for every <span class="math inline">\(n \ge N\)</span>, then <span class="math inline">\(f(n) = O(g(n))\)</span> is false.</li>
 </ol>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-limit-test" class="proof remark">
+</section><section class="slide level2"><div id="rem-limit-test" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Limits are a shortcut, not a replacement). </span><a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;2</a> turns a limit into witnesses (<a href="#/def-witness" class="quarto-xref">Definition&nbsp;2</a>). When the limit is easy to find, it saves choosing <span class="math inline">\(c\)</span> and <span class="math inline">\(N\)</span> by hand. It says nothing when the limit does not exist, and a bound can still hold then. For <span class="math inline">\(f(n) = \mathopen{}\left(2 + (-1)^n\right)\mathclose{} n\)</span> and <span class="math inline">\(g(n) = n\)</span>, the ratio <span class="math inline">\(\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}\)</span> alternates between <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>, so it has no limit. Yet <span class="math inline">\(c = 3\)</span>, <span class="math inline">\(N = 1\)</span> are witnesses for <span class="math inline">\(f(n) = O(n)\)</span>, and <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span> are witnesses for <span class="math inline">\(f(n) = \Omega(n)\)</span>, so <span class="math inline">\(f(n) = \Theta(n)\)</span> (<a href="#/def-big-theta" class="quarto-xref">Definition&nbsp;4</a>). In such cases, the witness method (<a href="#/rem-witness-method" class="quarto-xref">Remark&nbsp;3</a>) settles the bound.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-lhopital" class="theorem">
+</section><section class="slide level2"><div id="thm-lhopital" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (L’Hôpital’s rule: if <span class="math inline">\(F'(x) / G'(x) \to L\)</span>, then <span class="math inline">\(F(x) / G(x) \to L\)</span>)</strong></span> Let <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> be <a href="../chapters/functions.html#def-function">functions</a> of a real variable <span class="math inline">\(x\)</span> that tend to infinity (<span class="math inline">\(F(x) \to \infty\)</span> and <span class="math inline">\(G(x) \to \infty\)</span>) as <span class="math inline">\(x \to \infty\)</span>. Suppose both are <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable</a> from some point on, with <span class="math inline">\(G'(x)\)</span> nonzero (<span class="math inline">\(G'(x) \ne 0\)</span>) there, and suppose <span class="math inline">\(F'(x) / G'(x) \to L\)</span> as <span class="math inline">\(x \to \infty\)</span> for a real number <span class="math inline">\(L\)</span>. Then the ratio <span class="math inline">\(F(x) / G(x)\)</span> has the same limit <span class="citation" data-cites="wikipedia_lhopitals_rule">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>:</p>
 <p><span id="eq-lhopital"><span class="math display">\[
 \frac{F'(x)}{G'(x)} \to L
@@ -599,11 +605,8 @@ f(n) = O(g(n)).
 \tag{5}\]</span></span></p>
 <p>In particular, the values at the positive integers have that limit too: <span class="math inline">\(F(n) / G(n) \to L\)</span> as <span class="math inline">\(n \to \infty\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-log-linear-limit" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Comparing <span class="math inline">\(\ln n\)</span> with <span class="math inline">\(n\)</span> by a limit)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-log-linear-limit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Comparing <span class="math inline">\(\ln n\)</span> with <span class="math inline">\(n\)</span> by a limit)</strong></span> &nbsp;</p>
 <!-- no-figure: a symbolic limit; the derivatives are the display -->
 <p>To find the limit in <a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;2</a>, we can replace <span class="math inline">\(n\)</span> with a real variable <span class="math inline">\(x\)</span> and use <a href="#/thm-lhopital" class="quarto-xref">Theorem&nbsp;3</a>. Let <span class="math inline">\(f(n) = \ln n\)</span> and <span class="math inline">\(g(n) = n\)</span>, with <span class="math inline">\(F(x) = \ln x\)</span> and <span class="math inline">\(G(x) = x\)</span> for <span class="math inline">\(x \ge 1\)</span>. Both <span class="math inline">\(F(x)\)</span> and <span class="math inline">\(G(x)\)</span> tend to <span class="math inline">\(\infty\)</span> as <span class="math inline">\(x \to \infty\)</span>. Their derivatives give</p>
 <p><span id="eq-log-linear-derivatives"><span class="math display">\[
@@ -618,31 +621,37 @@ f(n) = O(g(n)).
 \tag{6}\]</span></span></p>
 <p>which tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(x \to \infty\)</span>. By <a href="#/thm-lhopital" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\(\ln n / n \to 0\)</span>. Then part 1 of <a href="#/thm-limit-test" class="quarto-xref">Theorem&nbsp;2</a> gives <span class="math inline">\(\ln n = O(n)\)</span>, and part 3 shows that <span class="math inline">\(\ln n = \Omega(n)\)</span> is false.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="read-asymptotic-notation" class="reading" title="Another take">
+</section><section class="slide level2"><div id="exm-log-linear-limit-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Plotting the ratio <span class="math inline">\(\ln x / x\)</span>)</strong></span> <a href="#/fig-log-linear-ratio" class="quarto-xref">Figure&nbsp;6</a> plots the ratio <span class="math inline">\(\ln x / x\)</span> from <a href="#/exm-log-linear-limit" class="quarto-xref">Example&nbsp;14</a> for <span class="math inline">\(x \in \mathopen{}\left[1, 100\right]\mathclose{}\)</span>. The ratio rises to a largest value of about <span class="math inline">\(0.37\)</span> and then falls toward <span class="math inline">\(0\)</span>, as the limit in <a href="#/exm-log-linear-limit" class="quarto-xref">Example&nbsp;14</a> says it must.</p>
+<div id="fig-log-linear-ratio" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-log-linear-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The ratio <span class="math inline">\(\ln x / x\)</span> for <span class="math inline">\(x \in \mathopen{}\left[1, 100\right]\mathclose{}\)</span>, which tends to <span class="math inline">\(0\)</span>.
+</figcaption><div aria-describedby="fig-log-linear-ratio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The ratio \ln x / x for x \in \mathopen{}\left[1, 100\right]\mathclose{}, which tends to 0."><img data-src="asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png" alt="A curve of the ratio ln x / x for x from 1 to 100. It starts at 0, rises to a peak of about 0.37 at x = e, about 2.72, and then falls slowly toward 0, reaching about 0.05 at x = 100." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="read-asymptotic-notation" class="reading" title="Another take">
 <ul>
 <li>James Aspnes’s <a href="http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf"><em>Notes on Discrete Mathematics</em></a>, for Yale’s CPSC 202, cover sums in Chapter 6 and asymptotic notation, including big-O, in Chapter 7.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="read-recurrences-growth-further" class="reading" title="Going further">
+</section><section class="slide level2"><div id="read-recurrences-growth-further" class="reading" title="Going further">
 <ul>
 <li>The <a href="https://morrison-lab.github.io/acc/">Algorithmic Computability and Complexity</a> notes use big-O notation to define <a href="https://morrison-lab.github.io/acc/p-and-np.html">P and NP</a>, the classes of problems that an algorithm can solve, or check a solution to, in polynomial time. Its <a href="https://morrison-lab.github.io/acc/reductions.html">Reductions</a> page turns one problem into another, to show that the first is no harder than the second, and its <a href="https://morrison-lab.github.io/acc/kolmogorov-complexity.html">Kolmogorov complexity</a> page measures the information in a string by the length of the shortest program that prints it.</li>
 </ul>
 </div>
-</section></section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-arora2009computational" class="csl-entry" role="listitem">
 Arora, Sanjeev, and Boaz Barak. 2009. <em>Computational Complexity: A Modern Approach</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511804090">https://doi.org/10.1017/CBO9780511804090</a>.
 </div>
@@ -934,9 +943,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1050,33 +1057,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1267,8 +1256,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1312,8 +1300,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1543,7 +1530,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>
