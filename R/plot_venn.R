@@ -102,7 +102,7 @@ plot_venn <- function(circles, panels, labels = NULL, universe = "S",
       "text", x = 0.25, y = 3.75, label = universe,
       fontface = "italic", size = 5
     ) +
-    ggplot2::facet_wrap(ggplot2::vars(panel), ncol = ncol, drop = FALSE) +
+    ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = ncol, drop = FALSE) +
     ggplot2::coord_equal(xlim = c(0, 6), ylim = c(0, 4), expand = FALSE) +
     ggplot2::theme_void(base_size = 14) +
     ggplot2::theme(
