@@ -6,7 +6,7 @@ Elements, set-builder notation, cardinality and products
 
 Published
 
-Last modified: 2026-12-16 15:55:23 (PST)
+Last modified: 2026-12-16 16:51:25 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -59,6 +59,10 @@ flowchart TB
 > **NOTE:**
 >
 > *Remark 1* (Naive and formal set theory). [Definition 1](#def-set) is the informal (“naive”) notion of a set, which is all these notes need. Formal set theory states axioms for sets instead ([Wikipedia contributors 2026m](#ref-wikipedia_set_mathematics)). One of those axioms, the *axiom of extensionality*, is the second half of [Definition 1](#def-set): two sets are equal when they have exactly the same [elements](#def-element).
+
+> **NOTE:**
+>
+> *Remark 2* (Russell’s paradox). The naive view of [Remark 1](#rem-naive-set) lets any description of objects define a [set](#def-set). That freedom leads to a [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction) known as *Russell’s paradox* ([Hammack 2018, sec. 1.10](#ref-hammack2018book)). Suppose that $R$ is a set whose [elements](#def-element) are exactly the sets that are not elements of themselves. If $R \in R$, then $R$ is a set that is an element of itself, so $R \notin R$. If $R \notin R$, then $R$ is a set that is not an element of itself, so $R \in R$. Each case contradicts itself, so no such set $R$ exists. The [axioms](../chapters/direct-proof.llms.md#def-axiom) of formal set theory avoid the paradox by saying which descriptions define sets.
 
 > **NOTE:**
 >
@@ -129,7 +133,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (A working definition). [Definition 6](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin ([1976](#ref-rudin1976principles), Appendix to Chapter 1) constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
+> *Remark 3* (A working definition). [Definition 6](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin ([1976](#ref-rudin1976principles), Appendix to Chapter 1) constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
 
 > **NOTE:**
 >
@@ -156,7 +160,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (Sets of numbers). These notes use these sets of numbers:
+> *Remark 4* (Sets of numbers). These notes use these sets of numbers:
 >
 > | Symbol | Name | Elements |
 > |:--:|:---|:---|
@@ -193,7 +197,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026f](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
+> *Remark 5* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ ([Wikipedia contributors 2026f](#ref-wikipedia_empty_set)). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -257,7 +261,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (Two meanings of $\mathopen{}\left|\cdot\right|\mathclose{}$). Applied to a set, the bars $\mathopen{}\left|A\right|\mathclose{}$ mean the cardinality of $A$. Applied to a number, $\mathopen{}\left|x\right|\mathclose{}$ means its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value), or its [modulus](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-modulus) when $x$ is complex. For example, $\mathopen{}\left|{\mathopen{}\left\{-3\right\}\mathclose{}}\right|\mathclose{} = 1$, but $\mathopen{}\left|-3\right|\mathclose{} = 3$.
+> *Remark 6* (Two meanings of $\mathopen{}\left|\cdot\right|\mathclose{}$). Applied to a set, the bars $\mathopen{}\left|A\right|\mathclose{}$ mean the cardinality of $A$. Applied to a number, $\mathopen{}\left|x\right|\mathclose{}$ means its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value), or its [modulus](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-modulus) when $x$ is complex. For example, $\mathopen{}\left|{\mathopen{}\left\{-3\right\}\mathclose{}}\right|\mathclose{} = 1$, but $\mathopen{}\left|-3\right|\mathclose{} = 3$.
 
 > **NOTE:**
 >
@@ -274,7 +278,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (Sets can be elements of sets). The elements of a set can themselves be sets. For example, $S = {\mathopen{}\left\{{\mathopen{}\left\{1, 2\right\}\mathclose{}}, 3, {\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}$ has three elements: the set ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, the number $3$, and the set ${\mathopen{}\left\{3\right\}\mathclose{}}$. So ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \in S$, but $1 \notin S$, because $1$ is an element of an element of $S$, not an element of $S$. And $3 \ne {\mathopen{}\left\{3\right\}\mathclose{}}$: one is a number, and the other is a set with one element. So $\mathopen{}\left|S\right|\mathclose{} = 3$ ([Definition 12](#def-cardinality)).
+> *Remark 7* (Sets can be elements of sets). The elements of a set can themselves be sets. For example, $S = {\mathopen{}\left\{{\mathopen{}\left\{1, 2\right\}\mathclose{}}, 3, {\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}$ has three elements: the set ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, the number $3$, and the set ${\mathopen{}\left\{3\right\}\mathclose{}}$. So ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \in S$, but $1 \notin S$, because $1$ is an element of an element of $S$, not an element of $S$. And $3 \ne {\mathopen{}\left\{3\right\}\mathclose{}}$: one is a number, and the other is a set with one element. So $\mathopen{}\left|S\right|\mathclose{} = 3$ ([Definition 12](#def-cardinality)).
 
 > **NOTE:**
 >
@@ -302,7 +306,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 7* (Numbers with only one decimal expansion). These notes use one more fact about the real numbers without proving it. A real number has two decimal expansions only if one of them ends in repeating $9$s and the other in repeating $0$s, as $0.999\ldots$ and $1.000\ldots$ do ([Remark 2](#rem-real-numbers-working-definition)). So a number whose decimal places are all $4$s and $5$s, such as $0.545454\ldots$, has only one decimal expansion.
+> *Remark 8* (Numbers with only one decimal expansion). These notes use one more fact about the real numbers without proving it. A real number has two decimal expansions only if one of them ends in repeating $9$s and the other in repeating $0$s, as $0.999\ldots$ and $1.000\ldots$ do ([Remark 3](#rem-real-numbers-working-definition)). So a number whose decimal places are all $4$s and $5$s, such as $0.545454\ldots$, has only one decimal expansion.
 
 > **NOTE:**
 >
@@ -315,7 +319,7 @@ flowchart TB
 > - $5$, if the $n$th decimal place of $r_n$ is not $5$;
 > - $4$, if the $n$th decimal place of $r_n$ is $5$.
 >
-> Then $d$ is a real number, so $d = r_m$ for some $m$. The decimal places of $d$ are all $4$s and $5$s, so $d$ has only one decimal expansion ([Remark 7](#rem-unique-expansion)), and the expansion chosen for $r_m$ must be that one. But the two expansions differ in the $m$th decimal place, by the choice of $d$. That is a contradiction, so $\mathbb{R}$ is not countable.
+> Then $d$ is a real number, so $d = r_m$ for some $m$. The decimal places of $d$ are all $4$s and $5$s, so $d$ has only one decimal expansion ([Remark 8](#rem-unique-expansion)), and the expansion chosen for $r_m$ must be that one. But the two expansions differ in the $m$th decimal place, by the choice of $d$. That is a contradiction, so $\mathbb{R}$ is not countable.
 
 > **NOTE:**
 >
@@ -462,6 +466,8 @@ flowchart TB
 # References
 
 Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
+
+Hammack, Richard. 2018. *Book of Proof*. 3rd ed. Richard Hammack. <https://richardhammack.github.io/BookOfProof/>.
 
 International Organization for Standardization. 2019. *ISO 80000-2:2019, Quantities and Units — Part 2: Mathematics*. <https://www.iso.org/standard/64973.html>.
 

@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-16 15:55:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-16 16:51:25 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -330,6 +330,12 @@
 
 <div id="rem-naive-set" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Naive and formal set theory). </span><a href="#/def-set" class="quarto-xref">Definition&nbsp;1</a> is the informal (“naive”) notion of a set, which is all these notes need. Formal set theory states axioms for sets instead <span class="citation" data-cites="wikipedia_set_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026m</a>)</span>. One of those axioms, the <em>axiom of extensionality</em>, is the second half of <a href="#/def-set" class="quarto-xref">Definition&nbsp;1</a>: two sets are equal when they have exactly the same <a href="#/def-element">elements</a>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-russell-paradox" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Russell’s paradox). </span>The naive view of <a href="#/rem-naive-set" class="quarto-xref">Remark&nbsp;1</a> lets any description of objects define a <a href="#/def-set">set</a>. That freedom leads to a <a href="../chapters/equivalence-negation.html#def-contradiction">contradiction</a> known as <em>Russell’s paradox</em> <span class="citation" data-cites="hammack2018book">(<a href="#/references" role="doc-biblioref" onclick="">Hammack 2018, sec. 1.10</a>)</span>. Suppose that <span class="math inline">\(R\)</span> is a set whose <a href="#/def-element">elements</a> are exactly the sets that are not elements of themselves. If <span class="math inline">\(R \in R\)</span>, then <span class="math inline">\(R\)</span> is a set that is an element of itself, so <span class="math inline">\(R \notin R\)</span>. If <span class="math inline">\(R \notin R\)</span>, then <span class="math inline">\(R\)</span> is a set that is not an element of itself, so <span class="math inline">\(R \in R\)</span>. Each case contradicts itself, so no such set <span class="math inline">\(R\)</span> exists. The <a href="../chapters/direct-proof.html#def-axiom">axioms</a> of formal set theory avoid the paradox by saying which descriptions define sets.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -433,7 +439,7 @@
 <section class="slide level2">
 
 <div id="rem-real-numbers-working-definition" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (A working definition). </span><a href="#/def-real-numbers" class="quarto-xref">Definition&nbsp;6</a> is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. <span class="citation" data-cites="rudin1976principles">Rudin (<a href="#/references" role="doc-biblioref" onclick="">1976</a>, Appendix to Chapter 1)</span> constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, <span class="math inline">\(0.999\ldots\)</span> and <span class="math inline">\(1.000\ldots\)</span> are the same real number, <span class="math inline">\(1\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (A working definition). </span><a href="#/def-real-numbers" class="quarto-xref">Definition&nbsp;6</a> is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. <span class="citation" data-cites="rudin1976principles">Rudin (<a href="#/references" role="doc-biblioref" onclick="">1976</a>, Appendix to Chapter 1)</span> constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, <span class="math inline">\(0.999\ldots\)</span> and <span class="math inline">\(1.000\ldots\)</span> are the same real number, <span class="math inline">\(1\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -470,7 +476,7 @@
 <section class="slide level2">
 
 <div id="rem-number-sets" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Sets of numbers). </span>These notes use these sets of numbers:</p>
+<p><span class="proof-title"><em>Remark 4</em> (Sets of numbers). </span>These notes use these sets of numbers:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -548,7 +554,7 @@
 <section class="slide level2">
 
 <div id="rem-empty-set-notation" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Other notation for the empty set). </span>Other sources write <span class="math inline">\({\mathopen{}\left\{\right\}\mathclose{}}\)</span> for <span class="math inline">\(\emptyset\)</span> <span class="citation" data-cites="wikipedia_empty_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026f</a>)</span>. Some sources call it the <strong>null set</strong>, but in measure theory a “null set” usually means a set of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero" class="cross-site-xref">measure zero</a>, which need not be empty. For example, the interval <span class="math inline">\([0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}\)</span> has length <span class="math inline">\(0 - 0 = 0\)</span>, so it is a null set in that sense, but it is not empty, because <span class="math inline">\(0 \in {\mathopen{}\left\{0\right\}\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Other notation for the empty set). </span>Other sources write <span class="math inline">\({\mathopen{}\left\{\right\}\mathclose{}}\)</span> for <span class="math inline">\(\emptyset\)</span> <span class="citation" data-cites="wikipedia_empty_set">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026f</a>)</span>. Some sources call it the <strong>null set</strong>, but in measure theory a “null set” usually means a set of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero" class="cross-site-xref">measure zero</a>, which need not be empty. For example, the interval <span class="math inline">\([0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}\)</span> has length <span class="math inline">\(0 - 0 = 0\)</span>, so it is a null set in that sense, but it is not empty, because <span class="math inline">\(0 \in {\mathopen{}\left\{0\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -638,7 +644,7 @@
 <section class="slide level2">
 
 <div id="rem-cardinality-bars" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Two meanings of <span class="math inline">\(\mathopen{}\left|\cdot\right|\mathclose{}\)</span>). </span>Applied to a set, the bars <span class="math inline">\(\mathopen{}\left|A\right|\mathclose{}\)</span> mean the cardinality of <span class="math inline">\(A\)</span>. Applied to a number, <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span> means its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a>, or its <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-modulus" class="cross-site-xref">modulus</a> when <span class="math inline">\(x\)</span> is complex. For example, <span class="math inline">\(\mathopen{}\left|{\mathopen{}\left\{-3\right\}\mathclose{}}\right|\mathclose{} = 1\)</span>, but <span class="math inline">\(\mathopen{}\left|-3\right|\mathclose{} = 3\)</span>.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Two meanings of <span class="math inline">\(\mathopen{}\left|\cdot\right|\mathclose{}\)</span>). </span>Applied to a set, the bars <span class="math inline">\(\mathopen{}\left|A\right|\mathclose{}\)</span> mean the cardinality of <span class="math inline">\(A\)</span>. Applied to a number, <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span> means its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a>, or its <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-modulus" class="cross-site-xref">modulus</a> when <span class="math inline">\(x\)</span> is complex. For example, <span class="math inline">\(\mathopen{}\left|{\mathopen{}\left\{-3\right\}\mathclose{}}\right|\mathclose{} = 1\)</span>, but <span class="math inline">\(\mathopen{}\left|-3\right|\mathclose{} = 3\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -663,7 +669,7 @@
 <section class="slide level2">
 
 <div id="rem-sets-of-sets" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Sets can be elements of sets). </span>The elements of a set can themselves be sets. For example, <span class="math inline">\(S = {\mathopen{}\left\{{\mathopen{}\left\{1, 2\right\}\mathclose{}}, 3, {\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}\)</span> has three elements: the set <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>, the number <span class="math inline">\(3\)</span>, and the set <span class="math inline">\({\mathopen{}\left\{3\right\}\mathclose{}}\)</span>. So <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}} \in S\)</span>, but <span class="math inline">\(1 \notin S\)</span>, because <span class="math inline">\(1\)</span> is an element of an element of <span class="math inline">\(S\)</span>, not an element of <span class="math inline">\(S\)</span>. And <span class="math inline">\(3 \ne {\mathopen{}\left\{3\right\}\mathclose{}}\)</span>: one is a number, and the other is a set with one element. So <span class="math inline">\(\mathopen{}\left|S\right|\mathclose{} = 3\)</span> (<a href="#/def-cardinality" class="quarto-xref">Definition&nbsp;12</a>).</p>
+<p><span class="proof-title"><em>Remark 7</em> (Sets can be elements of sets). </span>The elements of a set can themselves be sets. For example, <span class="math inline">\(S = {\mathopen{}\left\{{\mathopen{}\left\{1, 2\right\}\mathclose{}}, 3, {\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}}\)</span> has three elements: the set <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>, the number <span class="math inline">\(3\)</span>, and the set <span class="math inline">\({\mathopen{}\left\{3\right\}\mathclose{}}\)</span>. So <span class="math inline">\({\mathopen{}\left\{1, 2\right\}\mathclose{}} \in S\)</span>, but <span class="math inline">\(1 \notin S\)</span>, because <span class="math inline">\(1\)</span> is an element of an element of <span class="math inline">\(S\)</span>, not an element of <span class="math inline">\(S\)</span>. And <span class="math inline">\(3 \ne {\mathopen{}\left\{3\right\}\mathclose{}}\)</span>: one is a number, and the other is a set with one element. So <span class="math inline">\(\mathopen{}\left|S\right|\mathclose{} = 3\)</span> (<a href="#/def-cardinality" class="quarto-xref">Definition&nbsp;12</a>).</p>
 </div>
 </section>
 <section class="slide level2">
@@ -700,7 +706,7 @@
 <section class="slide level2">
 
 <div id="rem-unique-expansion" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Numbers with only one decimal expansion). </span>These notes use one more fact about the real numbers without proving it. A real number has two decimal expansions only if one of them ends in repeating <span class="math inline">\(9\)</span>s and the other in repeating <span class="math inline">\(0\)</span>s, as <span class="math inline">\(0.999\ldots\)</span> and <span class="math inline">\(1.000\ldots\)</span> do (<a href="#/rem-real-numbers-working-definition" class="quarto-xref">Remark&nbsp;2</a>). So a number whose decimal places are all <span class="math inline">\(4\)</span>s and <span class="math inline">\(5\)</span>s, such as <span class="math inline">\(0.545454\ldots\)</span>, has only one decimal expansion.</p>
+<p><span class="proof-title"><em>Remark 8</em> (Numbers with only one decimal expansion). </span>These notes use one more fact about the real numbers without proving it. A real number has two decimal expansions only if one of them ends in repeating <span class="math inline">\(9\)</span>s and the other in repeating <span class="math inline">\(0\)</span>s, as <span class="math inline">\(0.999\ldots\)</span> and <span class="math inline">\(1.000\ldots\)</span> do (<a href="#/rem-real-numbers-working-definition" class="quarto-xref">Remark&nbsp;3</a>). So a number whose decimal places are all <span class="math inline">\(4\)</span>s and <span class="math inline">\(5\)</span>s, such as <span class="math inline">\(0.545454\ldots\)</span>, has only one decimal expansion.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -844,6 +850,9 @@ r_4 &amp;= 0.555\mathbf{5}\ldots
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-bazettdiscrete" class="csl-entry" role="listitem">
 Bazett, Trefor. n.d. <em>Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)</em>. YouTube playlist. <a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS">https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS</a>.
+</div>
+<div id="ref-hammack2018book" class="csl-entry" role="listitem">
+Hammack, Richard. 2018. <em>Book of Proof</em>. 3rd ed. Richard Hammack. <a href="https://richardhammack.github.io/BookOfProof/">https://richardhammack.github.io/BookOfProof/</a>.
 </div>
 <div id="ref-iso80000_2_2019" class="csl-entry" role="listitem">
 International Organization for Standardization. 2019. <em><span>ISO</span> 80000-2:2019, Quantities and Units — Part 2: Mathematics</em>. <a href="https://www.iso.org/standard/64973.html">https://www.iso.org/standard/64973.html</a>.
