@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-17 01:21:58 (PST)
+Last modified: 2026-12-17 01:40:29 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -373,7 +373,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 8](#exm-de-morgan) in the regions of a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). [Figure 3 (a)](#fig-de-morgan-venn-1) shades $(A \cup B)^c$, the points outside both circles. [Figure 3 (b)](#fig-de-morgan-venn-2) and [Figure 3 (c)](#fig-de-morgan-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 3 (d)](#fig-de-morgan-venn-4) shades their [intersection](../chapters/set-operations.llms.md#def-intersection) $A^c \cap B^c$, the points in both of those regions. It is the same region as [Figure 3 (a)](#fig-de-morgan-venn-1), as [Theorem 4](#thm-de-morgan) says.
+> **Example 9 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 8](#exm-de-morgan) in a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). [Figure 3 (b)](#fig-de-morgan-venn-2) and [Figure 3 (c)](#fig-de-morgan-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 3 (d)](#fig-de-morgan-venn-4) shades their [intersection](../chapters/set-operations.llms.md#def-intersection), the same region as $(A \cup B)^c$ in [Figure 3 (a)](#fig-de-morgan-venn-1).
 >
 > [![A Venn diagram: a rectangle S holding overlapping circles A and B. The faces 4 and 6 are in A only, 2 is in both circles, 1 and 3 are in B only, and 5 is outside both. Only the part outside both circles, which holds 5, is shaded.](set-proofs_files/figure-html/fig-de-morgan-venn-1.png)](set-proofs_files/figure-html/fig-de-morgan-venn-1.png "Figure 3 (a): (A \cup B)^c")
 >
@@ -391,7 +391,7 @@ flowchart TB
 >
 > \(d\) $A^c \cap B^c$
 >
-> Figure 3: $(A \cup B)^c$ and $A^c \cap B^c$ shaded, with the complements in between, for the die faces of [Example 8](#exm-de-morgan).
+> Figure 3: The four sets of [Theorem 4](#thm-de-morgan) for the die faces of [Example 8](#exm-de-morgan).
 >
 > Show code
 >
@@ -466,7 +466,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 10](#exm-de-morgan-intersection) the same way. [Figure 4 (a)](#fig-de-morgan-intersection-venn-1) shades $(A \cap B)^c$, everything but the overlap of the circles. [Figure 4 (b)](#fig-de-morgan-intersection-venn-2) and [Figure 4 (c)](#fig-de-morgan-intersection-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 4 (d)](#fig-de-morgan-intersection-venn-4) shades their [union](../chapters/set-operations.llms.md#def-union) $A^c \cup B^c$, the points in at least one of those regions. It is the same region as [Figure 4 (a)](#fig-de-morgan-intersection-venn-1), as [Theorem 5](#thm-de-morgan-intersection) says.
+> **Example 11 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 10](#exm-de-morgan-intersection) the same way. [Figure 4 (b)](#fig-de-morgan-intersection-venn-2) and [Figure 4 (c)](#fig-de-morgan-intersection-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 4 (d)](#fig-de-morgan-intersection-venn-4) shades their [union](../chapters/set-operations.llms.md#def-union), the same region as $(A \cap B)^c$ in [Figure 4 (a)](#fig-de-morgan-intersection-venn-1).
 >
 > [![A Venn diagram of the die faces: a rectangle S holding overlapping circles A and B, with 4 and 6 in A only, 2 in both, 1 and 3 in B only, and 5 outside both. Everything except the overlap of the circles, which holds 2, is shaded.](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-1.png)](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-1.png "Figure 4 (a): (A \cap B)^c")
 >
@@ -484,7 +484,7 @@ flowchart TB
 >
 > \(d\) $A^c \cup B^c$
 >
-> Figure 4: $(A \cap B)^c$ and $A^c \cup B^c$ shaded, with the complements in between, for the die faces of [Example 10](#exm-de-morgan-intersection).
+> Figure 4: The four sets of [Theorem 5](#thm-de-morgan-intersection) for the die faces of [Example 10](#exm-de-morgan-intersection).
 >
 > Show code
 >
