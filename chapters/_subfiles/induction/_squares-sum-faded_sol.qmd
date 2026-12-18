@@ -1,0 +1,22 @@
+::: {#sol-squares-sum-faded}
+
+Multiplying out and then factoring fills the two boxes:
+
+$$
+\ba
+k(2k + 1) + 6(k + 1) &= 2k^2 + 7k + 6
+&& \text{(first box)}
+\\ 2k^2 + 7k + 6 &= (k + 2)(2k + 3)
+&& \text{(factor)}
+\\ \frac{(k + 1)(2k^2 + 7k + 6)}{6} &= \frac{(k + 1)(k + 2)(2k + 3)}{6}
+&& \text{(second box)}
+\ea
+$$ {#eq-squares-sum-faded-boxes}
+
+The second box is the goal's right side.
+So the claim holds for $k + 1$,
+and by [induction](#def-proof-by-induction) it holds for every [positive integer](#def-positive-integer).
+<!-- lemma-ok: induction conclusion restates the exercise's claim -->
+<!-- restated-ok: the claim is stated in the exercise; this is induction practice, not a new result -->
+
+:::
