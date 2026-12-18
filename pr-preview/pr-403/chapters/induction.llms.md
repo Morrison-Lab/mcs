@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-18 05:26:43 (PST)
+Last modified: 2026-12-18 05:42:31 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -281,7 +281,7 @@ flowchart TB
 > $$1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}.
 > \tag{5}$$
 >
-> The proof below follows [Example 3](#exm-geometric-sum), with $n_0 = 1$.
+> This exercise’s proof follows [Example 3](#exm-geometric-sum), with $n_0 = 1$.
 >
 > **Base case.** With one term, both sides equal 1: $1^2 = 1 = \frac{1 \cdot 2 \cdot 3}{6}$.
 >
