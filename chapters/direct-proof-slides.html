@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 14:00:27 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 15:07:53 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -348,6 +348,16 @@
 </div>
 </div>
 <p>The <a href="#/def-proof">proofs</a> on this page use the <a href="../chapters/rules-of-inference.html#def-rule-of-inference">rules of inference</a> from the <a href="../chapters/rules-of-inference.html">Rules of Inference</a> page and the definitions of <a href="../chapters/divisibility.html#def-even-odd">even and odd</a> and <a href="../chapters/divisibility.html#def-divides">divides</a> from the <a href="../chapters/divisibility.html">Divisibility</a> page.</p>
+</section><section class="slide level2"><div id="obj-direct-proof" class="objectives">
+<p>After this chapter, you can:</p>
+<ul>
+<li>tell a <a href="#/def-definition">definition</a>, an <a href="#/def-axiom">axiom</a>, a <a href="#/def-theorem">theorem</a>, a <a href="#/def-lemma">lemma</a>, and a <a href="#/def-corollary">corollary</a> apart;</li>
+<li>write a <a href="#/def-direct-proof">direct proof</a> of a <a href="../chapters/propositional-logic.html#def-implies">conditional</a> about <a href="../chapters/divisibility.html#def-even-odd">even and odd</a> <a href="../chapters/divisibility.html#def-integers">integers</a> or <a href="../chapters/divisibility.html#def-divides">divisibility</a>;</li>
+<li>split a <a href="#/def-proof">proof</a> into cases with a <a href="#/def-proof-by-cases">proof by cases</a>;</li>
+<li>
+<a href="#/sec-annotate-each-step">annotate each step</a> of a proof with the definition, <a href="#/def-result">result</a>, or rule it uses.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="exr-midpoint" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (A safer middle index)</strong></span> The <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">binary search</a> in <a href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>’s standard library, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)"><code>Arrays.binarySearch</code></a>, used to compute the middle of a range with <code>mid = (low + high) / 2</code>. When <code>low</code> and <code>high</code> are both large, the sum <code>low + high</code> is larger than the largest <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"><code>int</code></a>, <span class="math inline">\(2^{31} - 1\)</span>. The sum then <a href="https://en.wikipedia.org/wiki/Integer_overflow">wraps around</a> to a negative number, and the search fails with an error <span class="citation" data-cites="bloch2006binarysearch">(<a href="#/references" role="doc-biblioref" onclick="">Bloch 2006</a>)</span>. The fix computes <code>mid = low + (high - low) / 2</code>. Here <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29" class="racket-doc-link" title="/ in the Racket documentation"><code>/</code></a> divides and <a href="../chapters/loop-invariants.html#def-floor">rounds the result down</a> to an <a href="../chapters/divisibility.html#def-integers">integer</a>. Let <code>low</code> and <code>high</code> be <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> with <span class="math inline">\(\text{low} \le \text{high}\)</span>. Is <code>mid</code> always in the <a href="../chapters/subsets.html#def-closed-interval">interval</a> <span class="math inline">\([\text{low}, \text{high}]\)</span>?</p>
 </div>

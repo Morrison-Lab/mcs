@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-18 14:00:27 (PST)
+Last modified: 2026-12-18 15:07:53 (PST)
 
 > **NOTE:**
 >
@@ -20,6 +20,15 @@ Last modified: 2026-12-18 14:00:27 (PST)
 > - disproving a proposition by proving its negation.
 >
 > The exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - prove an [if and only if](../chapters/propositional-logic.llms.md#def-iff) [statement](../chapters/propositional-logic.llms.md#def-proposition) by [proving each direction](#thm-biconditional-split);
+> - prove that several statements are equivalent with a [cycle of conditionals](#thm-equivalent-cycle);
+> - prove that something exists with a [constructive proof](#def-constructive-proof) or a [nonconstructive proof](#def-nonconstructive-proof);
+> - [disprove](#def-disproof) a universal statement with a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample).
 
 > **NOTE:**
 >

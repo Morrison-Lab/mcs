@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-18 14:00:27 (PST)
+Last modified: 2026-12-18 15:07:53 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -42,6 +42,16 @@ flowchart TB
 > - Euclid’s proof that there are infinitely many primes.
 >
 > The exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - write the [contrapositive](#def-contrapositive) of a [conditional](../chapters/propositional-logic.llms.md#def-implies), and explain [why the two are equivalent](#thm-contrapositive);
+> - prove a conditional with a [proof by contrapositive](#def-proof-by-contrapositive);
+> - prove a [statement](../chapters/propositional-logic.llms.md#def-proposition) with a [proof by contradiction](#def-proof-by-contradiction);
+> - follow the [proofs](../chapters/direct-proof.llms.md#def-proof) that the [square root of 2 is irrational](#thm-sqrt-two) and that [there are infinitely many primes](#thm-infinitely-many-primes);
+> - [choose a proof method](#sec-choosing-method) for a given statement.
 
 > **NOTE:**
 >

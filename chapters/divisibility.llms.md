@@ -6,11 +6,20 @@ Even and odd integers, divisibility and congruence
 
 Published
 
-Last modified: 2026-12-18 14:00:27 (PST)
+Last modified: 2026-12-18 15:07:53 (PST)
 
 > **NOTE:**
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The definition of “[divides](#def-divides)” and the observation that a definition’s “if” means “[if and only if](../chapters/propositional-logic.llms.md#def-iff)” come from those notes. The divisibility form of congruence modulo $n$, and the point that congruence is not the mod operator, come from the same authors’ “Contrapositive Proof” lecture notes. The exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - check from the definition whether an [integer](#def-integers) is [even or odd](#def-even-odd);
+> - check from the definition whether one integer [divides](#def-divides) another;
+> - find the quotient and the [remainder](#def-remainder) of one integer divided by another, using the [quotient-remainder theorem](#thm-quotient-remainder);
+> - check whether two integers are [congruent modulo](#def-congruence) a [positive integer](#def-positive-integer), by [checking whether it divides their difference](#thm-congruence-divides).
 
 # 1 Even and odd
 

@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-18 14:00:27 (PST)
+Last modified: 2026-12-18 15:07:53 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -30,6 +30,15 @@ flowchart TB
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The template for a direct proof, and the ideas of [proof by cases](#def-proof-by-cases) and “without loss of generality”, come from those notes. The exercises are new.
 
 The [proofs](#def-proof) on this page use the [rules of inference](../chapters/rules-of-inference.llms.md#def-rule-of-inference) from the [Rules of Inference](../chapters/rules-of-inference.llms.md) page and the definitions of [even and odd](../chapters/divisibility.llms.md#def-even-odd) and [divides](../chapters/divisibility.llms.md#def-divides) from the [Divisibility](../chapters/divisibility.llms.md) page.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - tell a [definition](#def-definition), an [axiom](#def-axiom), a [theorem](#def-theorem), a [lemma](#def-lemma), and a [corollary](#def-corollary) apart;
+> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implies) about [even and odd](../chapters/divisibility.llms.md#def-even-odd) [integers](../chapters/divisibility.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
+> - split a [proof](#def-proof) into cases with a [proof by cases](#def-proof-by-cases);
+> - [annotate each step](#sec-annotate-each-step) of a proof with the definition, [result](#def-result), or rule it uses.
 
 > **NOTE:**
 >
