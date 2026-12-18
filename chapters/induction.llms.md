@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-18 13:51:26 (PST)
+Last modified: 2026-12-18 14:00:27 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -276,10 +276,121 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Exercise 4 (A sum of squares, with two steps left blank)** Claim: for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+>
+> $$1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}.
+> \tag{5}$$
+>
+> Its proof follows the steps of [Example 3](#exm-geometric-sum), with $n_0 = 1$.
+>
+> **Base case.** With one term, both sides equal 1: $1^2 = 1 = \frac{1 \cdot 2 \cdot 3}{6}$.
+>
+> Prove the claim by finding the two boxes in the inductive step, which the next two exercises lay out.
+
+> **NOTE:**
+>
+> **Exercise 5 (A sum of squares, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
+> 1^2 + 2^2 + \cdots + k^2 &= \frac{k(k + 1)(2k + 1)}{6}
+> && \text{(hypothesis)}
+> \\ 1^2 + 2^2 + \cdots + (k + 1)^2 &= \frac{(k + 1)(k + 2)(2k + 3)}{6},
+> && \text{(goal)}
+> \end{aligned}
+> \tag{6}$$ since $(k + 1) + 1 = k + 2$ and $2(k + 1) + 1 = 2k + 3$.
+>
+> Prove the goal from the hypothesis with the chain of equalities in the next exercise.
+
+> **NOTE:**
+>
+> **Exercise 6 (A sum of squares, continued: the chain)** $$\begin{aligned}
+> & 1^2 + 2^2 + \cdots + (k + 1)^2
+> = \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2
+> && \text{(hypothesis)}
+> \\&= \frac{(k + 1) \mathopen{}\left(k(2k + 1) + 6(k + 1)\right)\mathclose{}}{6}
+> && \text{(factor out } \tfrac{k + 1}{6} \text{)}
+> \\&= \frac{(k + 1) \cdot \boxed{\phantom{xxxxxx}}}{6}
+> && \text{(multiply out)}
+> \\&= \boxed{\phantom{xxxxxx}}.
+> && \text{(factor)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Find the [expression](../chapters/expressions-algorithms.llms.md#def-expression) in each box.
+
+> **NOTE:**
+>
+> *Solution 4*. Multiplying out and then factoring fills the two boxes:
+>
+> $$\begin{aligned}
+> k(2k + 1) + 6(k + 1) &= 2k^2 + 7k + 6
+> && \text{(first box)}
+> \\ 2k^2 + 7k + 6 &= (k + 2)(2k + 3)
+> && \text{(factor)}
+> \\ \frac{(k + 1)(2k^2 + 7k + 6)}{6} &= \frac{(k + 1)(k + 2)(2k + 3)}{6}
+> && \text{(second box)}
+> \end{aligned}
+> \tag{8}$$
+>
+> The second box is the goal’s right side. So the claim holds for $k + 1$, and by [induction](#def-proof-by-induction) it holds for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer).
+
+> **NOTE:**
+>
+> **Exercise 7 (A sum of cubes, with the algebra left to you)** Claim: for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+>
+> $$1^3 + 2^3 + \cdots + n^3 = \mathopen{}\left(\frac{n(n + 1)}{2}\right)\mathclose{}^2.
+> \tag{9}$$
+>
+> This proof leaves more to you than [Exercise 4](#exr-squares-sum-faded) does.
+>
+> **Base case.** With one term, both sides equal 1: $1^3 = 1 = \mathopen{}\left(\frac{1 \cdot 2}{2}\right)\mathclose{}^2$.
+>
+> Prove the claim by proving the inductive step, which the next exercise lays out.
+
+> **NOTE:**
+>
+> **Exercise 8 (A sum of cubes, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
+> 1^3 + 2^3 + \cdots + k^3 &= \mathopen{}\left(\frac{k(k + 1)}{2}\right)\mathclose{}^2
+> && \text{(hypothesis)}
+> \\ 1^3 + 2^3 + \cdots + (k + 1)^3 &= \mathopen{}\left(\frac{(k + 1)(k + 2)}{2}\right)\mathclose{}^2.
+> && \text{(goal)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Prove the inductive step with a chain of equalities from the goal’s left side to its right side, giving a reason beside each step.
+
+> **NOTE:**
+>
+> *Solution 5*. $$\begin{aligned}
+> & 1^3 + 2^3 + \cdots + k^3 + (k + 1)^3
+> \\&= \frac{k^2 (k + 1)^2}{4} + (k + 1)^3
+> && \text{(induction hypothesis)}
+> \\&= \frac{(k + 1)^2 \mathopen{}\left[k^2 + 4(k + 1)\right]\mathclose{}}{4}
+> && \text{(factor out } \tfrac{(k + 1)^2}{4} \text{)}
+> \\&= \frac{(k + 1)^2 (k^2 + 4k + 4)}{4}
+> && \text{(multiply out)}
+> \end{aligned}
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Solution 6*. Continuing from the last line of [Solution 5](#sol-cubes-sum-faded):
+>
+> $$\begin{aligned}
+> & \frac{(k + 1)^2 (k^2 + 4k + 4)}{4}
+> \\&= \frac{(k + 1)^2 (k + 2)^2}{4}
+> && \text{(} k^2 + 4k + 4 = (k + 2)^2 \text{)}
+> \\&= \mathopen{}\left(\frac{(k + 1)(k + 2)}{2}\right)\mathclose{}^2.
+> && \text{(square of a quotient)}
+> \end{aligned}
+> \tag{12}$$
+>
+> So the claim holds for $k + 1$, and by [induction](#def-proof-by-induction) it holds for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer).
+
+> **NOTE:**
+>
 > **Theorem 1 (Every integer is even or odd, and none is both)** Every [integer](../chapters/divisibility.llms.md#def-integers) is [even](../chapters/divisibility.llms.md#def-even-odd) or [odd](../chapters/divisibility.llms.md#def-odd), and no integer is both. Let $E(n)$ denote “$n$ is even”, and let $O(n)$ denote “$n$ is odd”. Then
 >
 > $$\forall n \in \mathbb{Z},\ \mathopen{}\left(E(n) \lor O(n)\right)\mathclose{} \land \neg \mathopen{}\left(E(n) \land O(n)\right)\mathclose{}.
-> \tag{5}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -315,11 +426,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (When does** $2^n$ catch up with $n^2$?) Compare $n^2$ with $2^n$ for $n = 1, 2, \ldots, 6$. Find the smallest natural number $n_0$ such that $n^2 \le 2^n$ holds for $n_0$ and for every $n$ you checked after it.
+> **Exercise 9 (When does** $2^n$ catch up with $n^2$?) Compare $n^2$ with $2^n$ for $n = 1, 2, \ldots, 6$. Find the smallest natural number $n_0$ such that $n^2 \le 2^n$ holds for $n_0$ and for every $n$ you checked after it.
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 7*.
 >
 > |  $n$  |  1  |  2  |  3  |  4  |  5  |  6  |
 > |:-----:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -332,7 +443,7 @@ flowchart TB
 >
 > **Example 5 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) $n \ge 4$.
 >
-> Let $P(n)$ be the inequality $n^2 \le 2^n$ ([Definition: Inequality](../chapters/divisibility.llms.md#def-inequality)), and follow [Remark 3](#rem-induction-template) with $n_0 = 4$. [Solution 4](#sol-squares-powers) shows that $n_0 = 1$ would not work, since $P(3)$ is false.
+> Let $P(n)$ be the inequality $n^2 \le 2^n$ ([Definition: Inequality](../chapters/divisibility.llms.md#def-inequality)), and follow [Remark 3](#rem-induction-template) with $n_0 = 4$. [Solution 7](#sol-squares-powers) shows that $n_0 = 1$ would not work, since $P(3)$ is false.
 >
 > **Base case.** $4^2 = 16 \le 16 = 2^4$.
 >
@@ -355,11 +466,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (Breaking a chocolate bar)** A chocolate bar is a row of $n$ squares. One break splits one piece into two pieces along a line between squares. How many breaks does it take to split a bar of 1, 2, 3 or 4 squares into single squares? Does the answer depend on where you break first?
+> **Exercise 10 (Breaking a chocolate bar)** A chocolate bar is a row of $n$ squares. One break splits one piece into two pieces along a line between squares. How many breaks does it take to split a bar of 1, 2, 3 or 4 squares into single squares? Does the answer depend on where you break first?
 
 > **NOTE:**
 >
-> *Solution 5*. A bar of 1 square takes 0 breaks, 2 squares take 1, 3 squares take 2, and 4 squares take 3. For 4 squares, breaking first in the middle gives two pieces of 2 squares, which take 1 break each, for $1 + 1 + 1 = 3$ breaks; breaking first at one end gives pieces of 1 and 3 squares, which take 0 and 2 breaks, for $1 + 0 + 2 = 3$ breaks. For these bars, the answer does not depend on where you break first.
+> *Solution 8*. A bar of 1 square takes 0 breaks, 2 squares take 1, 3 squares take 2, and 4 squares take 3. For 4 squares, breaking first in the middle gives two pieces of 2 squares, which take 1 break each, for $1 + 1 + 1 = 3$ breaks; breaking first at one end gives pieces of 1 and 3 squares, which take 0 and 2 breaks, for $1 + 0 + 2 = 3$ breaks. For these bars, the answer does not depend on where you break first.
 
 > **NOTE:**
 >
@@ -382,7 +493,7 @@ flowchart TB
 > **Theorem 2 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
 >
 > $$m = n - 1.
-> \tag{6}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
@@ -406,19 +517,19 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 6 (Splitting 360 two ways)** Start once from $360 = 8 \cdot 45$ and once from $360 = 12 \cdot 30$. Each time, split every factor that is not [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) into a product of two smaller factors above $1$, and repeat until every factor is prime. Compare the lists of primes that the two starts give.
+> **Exercise 11 (Splitting 360 two ways)** Start once from $360 = 8 \cdot 45$ and once from $360 = 12 \cdot 30$. Each time, split every factor that is not [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) into a product of two smaller factors above $1$, and repeat until every factor is prime. Compare the lists of primes that the two starts give.
 
 > **NOTE:**
 >
-> *Solution 6*. From $360 = 8 \cdot 45$: $8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2$ and $45 = 5 \cdot 9 = 5 \cdot 3 \cdot 3$, so
+> *Solution 9*. From $360 = 8 \cdot 45$: $8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2$ and $45 = 5 \cdot 9 = 5 \cdot 3 \cdot 3$, so
 >
 > $$360 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 3 \cdot 3.
-> \tag{7}$$
+> \tag{15}$$
 >
 > From $360 = 12 \cdot 30$: $12 = 2 \cdot 6 = 2 \cdot 2 \cdot 3$ and $30 = 2 \cdot 15 = 2 \cdot 3 \cdot 5$, so
 >
 > $$360 = 2 \cdot 2 \cdot 3 \cdot 2 \cdot 3 \cdot 5.
-> \tag{8}$$
+> \tag{16}$$
 >
 > Sorted from smallest to largest, both lists are $2, 2, 2, 3, 3, 5$: three $2$s, two $3$s and one $5$. Each split gives factors smaller than the number split, so the splitting has to stop. Different starts gave the same primes, the same number of times each.
 
@@ -427,16 +538,16 @@ flowchart TB
 > **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/divisibility.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
 >
 > $$n = p_1 p_2 \cdots p_k.
-> \tag{9}$$
+> \tag{17}$$
 >
-> A prime $n$ has the prime factorization $n$, a list of one prime. In [Solution 6](#sol-factor-360), both starts give the prime factorization $2, 2, 2, 3, 3, 5$ of $360$.
+> A prime $n$ has the prime factorization $n$, a list of one prime. In [Solution 9](#sol-factor-360), both starts give the prime factorization $2, 2, 2, 3, 3, 5$ of $360$.
 
 > **NOTE:**
 >
 > **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one ([Wikipedia contributors 2026b](#ref-wikipedia_fundamental_theorem_of_arithmetic)): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
 >
 > $$n = p_1 p_2 \cdots p_k,
-> \tag{10}$$
+> \tag{18}$$
 >
 > and if also $n = q_1 q_2 \cdots q_l$ for primes $q_1 \le q_2 \le \cdots \le q_l$, then $l = k$ and $q_i = p_i$ for every $i$.
 
@@ -457,7 +568,7 @@ flowchart TB
 > So $p_1 \ne q_1$. If $p_1 > q_1$, swap the names of the two lists, so that $p_1 < q_1$. Let $Q = q_2 \cdots q_l$. It is a product of $l - 1 \ge 1$ primes, so $Q \ge 2$. Let
 >
 > $$m = n - p_1 Q.
-> \tag{11}$$
+> \tag{19}$$
 >
 > Then
 >
@@ -468,7 +579,7 @@ flowchart TB
 > \\&= (q_1 - p_1) Q.
 > && \text{(distributive law)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{20}$$
 >
 > Since $q_1 - p_1 \ge 1$ and $Q \ge 2$, $m \ge 2$. Since $p_1 Q > 0$, $m < n$. Also
 >
@@ -479,7 +590,7 @@ flowchart TB
 > \\&= p_1 r,
 > && \text{(distributive law)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{21}$$
 >
 > where $r = p_2 \cdots p_k - Q$. The number $r$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), and $r = m / p_1 > 0$.
 >
@@ -493,13 +604,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 7 (Counting** $1$ as a prime) The definition of [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) requires $n \ge 2$, so $1$ is not prime. Suppose instead that $1$ counted as prime.
+> **Exercise 12 (Counting** $1$ as a prime) The definition of [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) requires $n \ge 2$, so $1$ is not prime. Suppose instead that $1$ counted as prime.
 >
 > Under that rule, which part of [Theorem 3](#thm-fundamental-arithmetic) would be false?
 
 > **NOTE:**
 >
-> *Solution 7*. The uniqueness half of [Theorem 3](#thm-fundamental-arithmetic) would be false. With $1$ counted as [prime](../chapters/contrapositive-contradiction.llms.md#def-prime), each of the following would be a [prime factorization](#def-prime-factorization) of $6$:
+> *Solution 10*. The uniqueness half of [Theorem 3](#thm-fundamental-arithmetic) would be false. With $1$ counted as [prime](../chapters/contrapositive-contradiction.llms.md#def-prime), each of the following would be a [prime factorization](#def-prime-factorization) of $6$:
 >
 > - $2, 3$, since $2 \cdot 3 = 6$;
 > - $1, 2, 3$, since $1 \cdot 2 \cdot 3 = 6$;
