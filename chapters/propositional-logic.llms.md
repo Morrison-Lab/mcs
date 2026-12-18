@@ -16,11 +16,22 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-18 03:33:55 (PST)
+Last modified: 2026-12-18 13:51:26 (PST)
 
 > **NOTE:**
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 1” and “Logic 2”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The examples of propositions, the truth tables to decode, the list of English phrasings of a conditional, and the “only if” example come from those notes; the other exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - decide whether a sentence is a [proposition](#def-proposition);
+> - find the truth value of a compound proposition built with [not](#def-not), [and](#def-and), and [or](#def-or);
+> - build a [truth table](#def-truth-table) for a compound proposition;
+> - state when a [conditional](#def-implies) is true, and form its [converse](#def-converse);
+> - rewrite “only if”, “[sufficient](#def-sufficient-condition)”, and “[necessary](#def-necessary-condition)” phrasings as conditionals;
+> - find the truth value of a [biconditional](#def-iff).
 
 > **NOTE:**
 >

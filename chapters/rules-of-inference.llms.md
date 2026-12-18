@@ -6,11 +6,20 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-18 03:33:55 (PST)
+Last modified: 2026-12-18 13:51:26 (PST)
 
 > **NOTE:**
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The [rules of inference](#def-rule-of-inference) come from those notes. The exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - name the [premises](#def-premise) and the [conclusion](#def-conclusion) of a [logical argument](#def-logical-argument);
+> - decide with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) whether the premises [logically entail](#def-logical-entailment) the conclusion;
+> - name the [rule of inference](#def-rule-of-inference) that a step of an [argument](#def-logical-argument) uses, such as [modus ponens](#thm-modus-ponens) or [modus tollens](#thm-modus-tollens);
+> - spot an argument that [affirms the consequent](#rem-fallacies) or [denies the antecedent](#rem-fallacies).
 
 # 1 Valid arguments
 

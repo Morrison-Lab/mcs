@@ -16,11 +16,21 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-18 03:33:55 (PST)
+Last modified: 2026-12-18 13:51:26 (PST)
 
 > **NOTE:**
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The truth table for the distributive law of “and” over “or” comes from those notes; the exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - show that two [propositions](../chapters/propositional-logic.llms.md#def-proposition) are [logically equivalent](#def-logically-equivalent) with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table);
+> - decide whether a proposition is a [tautology](#def-tautology) or a [contradiction](#def-contradiction);
+> - rewrite a proposition with [De Morgan’s laws](#thm-de-morgan-logic), the [distributive laws](#thm-distributive), and [double negation](#thm-double-negation);
+> - [negate a conditional](#thm-negate-conditional);
+> - [negate a quantified proposition](#thm-negate-quantifiers) by moving the negation past each [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier).
 
 > **NOTE:**
 >

@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 03:33:55 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 13:51:26 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -353,6 +353,21 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 2” and “Logic 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The convention that a conditional about a variable means “for all” comes from those notes; the exercises are new.</p>
 </div>
 </div>
+</div>
+</section><section class="slide level2"><div id="obj-predicates-quantifiers" class="objectives">
+<p>After this chapter, you can:</p>
+<ul>
+<li>find the truth value of a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> at given values of its variables;</li>
+<li>decide whether a <a href="#/def-universal-quantifier">universally quantified</a> or <a href="#/def-existential-quantifier">existentially quantified</a> <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true over a <a href="../chapters/sets.html#def-finite-set">finite</a> <a href="#/def-domain-of-discourse">domain of discourse</a>;</li>
+<li>disprove a universal claim with a <a href="#/def-counterexample">counterexample</a>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="obj-predicates-quantifiers-2" class="objectives" title="Learning objectives (continued)">
+<p>After this chapter, you can also:</p>
+<ul>
+<li>find the truth value of a quantified <a href="../chapters/propositional-logic.html#def-implies">conditional</a>, including a <a href="#/def-vacuous-truth">vacuously true</a> one;</li>
+<li>translate a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> with nested <a href="#/def-quantifier">quantifiers</a> into English, and explain why their order matters.</li>
+</ul>
 </div>
 </section><section class="slide level2"><div id="exr-leap-year-tests" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Four passing tests)</strong></span> A function <code>is_leap(y)</code> returns true exactly when the year <span class="math inline">\(y\)</span> is <a href="../chapters/divisibility.html#def-divides">divisible</a> by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the <a href="https://en.wikipedia.org/wiki/Gregorian_calendar">Gregorian calendar</a>, a year is a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which <code>is_leap</code> gives the wrong answer.</p>
