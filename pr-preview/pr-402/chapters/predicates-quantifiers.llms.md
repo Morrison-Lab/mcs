@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-18 03:52:49 (PST)
+Last modified: 2026-12-18 05:11:41 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -32,8 +32,11 @@ flowchart TB
 > - find the truth value of a [predicate](../chapters/propositional-logic.llms.md#def-predicate) at given values of its variables;
 > - decide whether a [universally quantified](#def-universal-quantifier) or [existentially quantified](#def-existential-quantifier) [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true over a [finite](../chapters/sets.llms.md#def-finite-set) [domain of discourse](#def-domain-of-discourse);
 > - disprove a universal claim with a [counterexample](#def-counterexample);
+
+> **NOTE:**
+>
 > - find the truth value of a quantified [conditional](../chapters/propositional-logic.llms.md#def-implies), including a [vacuously true](#def-vacuous-truth) one;
-> - translate a proposition with nested [quantifiers](#def-quantifier) into English, and explain why their order matters.
+> - translate a [proposition](../chapters/propositional-logic.llms.md#def-proposition) with nested [quantifiers](#def-quantifier) into English, and explain why their order matters.
 
 > **NOTE:**
 >

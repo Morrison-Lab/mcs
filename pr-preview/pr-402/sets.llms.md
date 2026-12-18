@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-18 03:52:49 (PST)
+Last modified: 2026-12-18 05:11:41 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `sets.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
