@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 15:15:26 (PST)
+Last modified: 2026-12-17 17:19:46 (PST)
 
 # Welcome
 
@@ -51,7 +51,7 @@ The notes are available in multiple formats:
 
 # License
 
-The notes are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0), and their code under the MIT License; the `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/mcs) says which covers what.
+The notes are released under the [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) license (CC BY-SA 4.0), and their code under the MIT License. The `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/mcs) says which covers what.
 
 # Definitions on this page
 

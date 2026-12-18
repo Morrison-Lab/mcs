@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-17 15:15:26 (PST)
+Last modified: 2026-12-17 17:19:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -652,6 +652,10 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers induction and strong induction in Chapter 4, beside sequences and recurrences.
 > - Velleman ([2019](#ref-velleman2019prove)) is a structured introduction to proof techniques, including [proof by induction](#def-proof-by-induction).
 > - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.
+> - MIT’s [Mathematics for Computer Science](https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/) (6.1200J, spring 2024) on MIT OpenCourseWare posts its course materials free online, induction among its topics.
+
+> **NOTE:**
+>
 > - Stanford’s CS 103 posts an [induction proofwriting checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist) of what to check in a proof by induction.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers inductive definitions and induction in Chapter 16. It is optional reading, since the book is not free.
 

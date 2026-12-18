@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-17 15:15:26 (PST)
+Last modified: 2026-12-17 17:19:46 (PST)
 
 > **NOTE:**
 >
@@ -544,6 +544,10 @@ Last modified: 2026-12-17 15:15:26 (PST)
 > **NOTE:**
 >
 > - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook on propositional and first-order logic, with truth tables and natural deduction.
+> - [Carnap](https://carnap.io/) is a free website for logic exercises that checks [truth tables](#def-truth-table) and [proofs](../chapters/direct-proof.llms.md#def-proof) as you write them, and the Open Logic Project’s [proof checker](https://proofs.openlogicproject.org/) checks natural deduction proofs in the style of *forall x*.
+
+> **NOTE:**
+>
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers logic in Chapter 2, as a tool for writing proofs.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers the connectives and conditionals in Part I, with programs for building truth tables and checking proofs. The book is not free. Its software needs a paid registration for each student, so it is optional reading.
 > - Michael Genesereth’s [*Introduction to Logic*](https://www.coursera.org/learn/logic-introduction), an online course from Stanford on Coursera, covers [propositional logic](../chapters/direct-proof.llms.md#def-propositional-logic) and then relational logic. Its [introductory video](https://www.youtube.com/watch?v=vk4xLZv1V2w) describes what the course covers.

@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-17 15:15:26 (PST)
+Last modified: 2026-12-17 17:19:46 (PST)
 
 > **NOTE:**
 >
@@ -344,6 +344,10 @@ Last modified: 2026-12-17 15:15:26 (PST)
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers counting in Chapter 3: the multiplication, addition, and subtraction principles, [permutations](#def-permutation), counting [subsets](../chapters/subsets.llms.md#def-subset), inclusion-exclusion, and the pigeonhole principle.
 > - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/functions-one-to-one.html) covers the pigeonhole principle and permutations in Sections 8.3 and 8.4.
+
+> **NOTE:**
+>
+> - Mitchel Keller and William Trotter’s [*Applied Combinatorics*](https://www.appliedcombinatorics.org/), free online under a [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license, covers counting with [strings](../chapters/recursion.llms.md#def-string), [sets](../chapters/sets.llms.md#def-set), and [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient), then inclusion-exclusion and [recurrence relations](../chapters/recurrences-growth.llms.md#def-recurrence-relation).
 
 # Definitions on this page
 
