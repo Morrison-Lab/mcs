@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-18 05:42:31 (PST)
+Last modified: 2026-12-18 05:51:56 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -281,7 +281,7 @@ flowchart TB
 > $$1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}.
 > \tag{5}$$
 >
-> This exercise’s proof follows [Example 3](#exm-geometric-sum), with $n_0 = 1$.
+> Its proof follows the steps of [Example 3](#exm-geometric-sum), with $n_0 = 1$.
 >
 > **Base case.** With one term, both sides equal 1: $1^2 = 1 = \frac{1 \cdot 2 \cdot 3}{6}$.
 >
@@ -289,7 +289,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (A sum of squares, continued: the inductive step)** **Inductive step.** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
+> **Exercise 5 (A sum of squares, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
 > 1^2 + 2^2 + \cdots + k^2 &= \frac{k(k + 1)(2k + 1)}{6}
 > && \text{(hypothesis)}
 > \\ 1^2 + 2^2 + \cdots + (k + 1)^2 &= \frac{(k + 1)(k + 2)(2k + 3)}{6},
@@ -301,11 +301,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 6 (A sum of squares, continued: the chain of equalities)** Starting from the goal’s left side,
->
-> $$\begin{aligned}
-> & 1^2 + 2^2 + \cdots + k^2 + (k + 1)^2
-> \\&= \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2
+> **Exercise 6 (A sum of squares, continued: the chain)** $$\begin{aligned}
+> & 1^2 + 2^2 + \cdots + (k + 1)^2
+> = \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2
 > && \text{(hypothesis)}
 > \\&= \frac{(k + 1) \mathopen{}\left(k(2k + 1) + 6(k + 1)\right)\mathclose{}}{6}
 > && \text{(factor out } \tfrac{k + 1}{6} \text{)}
@@ -316,7 +314,7 @@ flowchart TB
 > \end{aligned}
 > \tag{7}$$
 >
-> Find the [expression](../chapters/expressions-algorithms.llms.md#def-expression) in each box, so that the chain of equalities ends at the goal’s right side.
+> Find the [expression](../chapters/expressions-algorithms.llms.md#def-expression) in each box.
 
 > **NOTE:**
 >
@@ -349,7 +347,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 8 (A sum of cubes, continued: the inductive step)** **Inductive step.** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
+> **Exercise 8 (A sum of cubes, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
 > 1^3 + 2^3 + \cdots + k^3 &= \mathopen{}\left(\frac{k(k + 1)}{2}\right)\mathclose{}^2
 > && \text{(hypothesis)}
 > \\ 1^3 + 2^3 + \cdots + (k + 1)^3 &= \mathopen{}\left(\frac{(k + 1)(k + 2)}{2}\right)\mathclose{}^2.
