@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-18 15:08:47 (PST)
+Last modified: 2026-12-18 15:41:55 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -29,11 +29,11 @@ flowchart TB
 >
 > After this chapter, you can:
 >
-> - name the [argument](#def-argument) and the [value](#def-value) of a [function](#def-function) at that argument, and tell a [constant of a function](#def-constant) from its arguments;
-> - tell an [operator](#def-operator) from a [functional](#def-functional);
+> - name the [argument](#def-argument) and the [value](#def-value) of a [function](#def-function) at that argument;
+> - tell a [constant of a function](#def-constant) from its arguments, and an [operator](#def-operator) from a [functional](#def-functional);
 > - find the [domain](#def-domain), [codomain](#def-codomain), [image](#def-image), and [preimage](#def-preimage) of a function, and draw its [graph](#def-graph);
-> - check whether a function has an [inverse function](#def-inverse-function), and find it when it does;
-> - write the [composition](#def-composition) of two functions and name its [inner function](#def-inner-function) and [outer function](#def-outer-function);
+> - find the [inverse function](#def-inverse-function) of a function that has one;
+> - name the [inner function](#def-inner-function) and [outer function](#def-outer-function) of a [composition](#def-composition);
 > - check whether a [set](../chapters/sets.llms.md#def-set) is [closed under an operation](#def-closed-under).
 
 # 1 Functions, arguments and values
