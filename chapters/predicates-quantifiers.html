@@ -203,36 +203,6 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 <script type="application/json" id="racket-doc-links-map">{"racket":{">":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29","andmap":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","odd?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._odd~3f%29%29","ormap":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29","string-length":"https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-length%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -243,25 +213,15 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -276,16 +236,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -311,6 +261,66 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   content: '\f518' !important;
   background-image: none;
 }
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -320,16 +330,6 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -591,8 +591,16 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-proofs">
 <li>
+    <a class="dropdown-item" href="../chapters/rules-of-inference.html">
+ <span class="dropdown-text">Rules of Inference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/divisibility.html">
+ <span class="dropdown-text">Divisibility</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/direct-proof.html">
- <span class="dropdown-text">Inference and Direct Proof</span></a>
+ <span class="dropdown-text">Direct Proof</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/contrapositive-contradiction.html">
@@ -804,8 +812,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/rules-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rules of Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/divisibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Divisibility</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/direct-proof.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Inference and Direct Proof</span></a>
+ <span class="menu-text">Direct Proof</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -976,7 +996,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-17 17:19:46 (PST)</p>
+      <p class="date">Last modified: 2026-12-17 17:38:30 (PST)</p>
     </div>
   </div>
   
@@ -1023,7 +1043,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exr-leap-year-tests" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Four passing tests)</strong></span> A function <code>is_leap(y)</code> returns true exactly when the year <span class="math inline">\(y\)</span> is <a href="../chapters/direct-proof.html#def-divides">divisible</a> by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the <a href="https://en.wikipedia.org/wiki/Gregorian_calendar">Gregorian calendar</a>, a year is a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which <code>is_leap</code> gives the wrong answer.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Four passing tests)</strong></span> A function <code>is_leap(y)</code> returns true exactly when the year <span class="math inline">\(y\)</span> is <a href="../chapters/divisibility.html#def-divides">divisible</a> by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the <a href="https://en.wikipedia.org/wiki/Gregorian_calendar">Gregorian calendar</a>, a year is a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which <code>is_leap</code> gives the wrong answer.</p>
 </div>
 </div>
 </div>
@@ -1138,7 +1158,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <div id="exm-domain-of-discourse" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The domain changes the truth value)</strong></span> &nbsp;</p>
 <!-- no-figure: two short cases; nothing to plot -->
-<p>Let <span class="math inline">\(P(x)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “<span class="math inline">\(x^2 = 2\)</span>”. If its <a href="#def-domain-of-discourse">domain of discourse</a> is the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, then <span class="math inline">\(P(x)\)</span> is true for <span class="math inline">\(x = \sqrt{2}\)</span>. If its domain of discourse is the <a href="../chapters/direct-proof.html#def-integers">integers</a>, then <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span>, since the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the <a href="../chapters/direct-proof.html#def-integers">integers</a> are <span class="math inline">\(0, 1, 4, 9, \ldots\)</span>, and none of them is <span class="math inline">\(2\)</span>.</p>
+<p>Let <span class="math inline">\(P(x)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “<span class="math inline">\(x^2 = 2\)</span>”. If its <a href="#def-domain-of-discourse">domain of discourse</a> is the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, then <span class="math inline">\(P(x)\)</span> is true for <span class="math inline">\(x = \sqrt{2}\)</span>. If its domain of discourse is the <a href="../chapters/divisibility.html#def-integers">integers</a>, then <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span>, since the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the <a href="../chapters/divisibility.html#def-integers">integers</a> are <span class="math inline">\(0, 1, 4, 9, \ldots\)</span>, and none of them is <span class="math inline">\(2\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1374,7 +1394,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exm-universal-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A universally quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a>”.</p>
+<p><span class="theorem-title"><strong>Example 2 (A universally quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”.</p>
 <ul>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(6\)</span> are all even.</li>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{2, 3, 4\right\}\mathclose{}, P(x)\)</span>” is false, because <span class="math inline">\(P(3)\)</span> is false.</li>
@@ -1390,7 +1410,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exm-existential-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (An existentially quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a>”.</p>
+<p><span class="theorem-title"><strong>Example 3 (An existentially quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”.</p>
 <ul>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(P(2)\)</span> is true.</li>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 3, 5\right\}\mathclose{}, P(x)\)</span>” is false, because none of <span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, and <span class="math inline">\(5\)</span> is even.</li>
@@ -1406,7 +1426,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exm-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Quantified propositions)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x &gt; 2\)</span>”, for <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(x\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 4 (Quantified propositions)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x &gt; 2\)</span>”, for <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(x\)</span>.</p>
 <ul>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(P(3)\)</span> is true.</li>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is false, because <span class="math inline">\(P(1)\)</span> is false.</li>
@@ -2335,15 +2355,35 @@ Figure&nbsp;1: The shelf of tokens.
 <div class="callout-body-container callout-body">
 <ul>
 <li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#exr-token-world" class="quarto-xref">Exercise&nbsp;22</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="read-predicates-quantifiers-more" class="watch-anchor">
+<div class="callout callout-style-default callout-reading callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Reading</span>Another take, continued
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
 <li>
 <a href="https://forallx.openlogicproject.org/"><em>forall x: Calgary</em></a>, by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.</li>
+<li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a> covers <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> over a universe and <a href="https://icsatkcc.github.io/DM4CS/section4_6-quantifiers.html">quantifiers</a> in Sections 4.5 and 4.6.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2352,7 +2392,7 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -2418,7 +2458,7 @@ Wikipedia contributors. 2026e. <em>Vacuous Truth — <span>Wikipedia</span><span
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-counterexample":"_subfiles/proof-writing/_counterexample_def.qmd","def-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_def.qmd","def-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_def.qmd","def-quantifier":"_subfiles/proof-writing/_quantifier_def.qmd","def-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_def.qmd","def-vacuous-truth":"_subfiles/sets/_vacuous-truth_def.qmd","exm-counterexample":"_subfiles/proof-writing/_counterexample_exm.qmd","exm-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_exm.qmd","exm-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_exm.qmd","exm-quantifier":"_subfiles/proof-writing/_quantifier_exm.qmd","exm-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_exm.qmd","exr-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_exr.qmd","exr-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_exr.qmd","exr-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd","exr-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd","exr-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd","exr-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd","exr-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd","exr-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_exr.qmd","exr-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_exr.qmd","exr-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_exr.qmd","exr-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_exr.qmd","exr-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_exr.qmd","exr-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_exr.qmd","exr-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd","exr-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd","exr-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_exr.qmd","exr-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_exr.qmd","exr-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_exr.qmd","exr-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_exr.qmd","exr-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_exr.qmd","exr-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_exr.qmd","exr-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_exr.qmd","exr-translate":"chapters/_subfiles/predicates-quantifiers/_translate_exr.qmd","exr-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd","exr-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd","read-predicates-quantifiers":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd","rem-domain":"chapters/_subfiles/predicates-quantifiers/_domain_rem.qmd","rem-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_rem.qmd","rem-one-or-all":"chapters/_subfiles/predicates-quantifiers/_one-or-all_rem.qmd","rem-quantifier-notation":"chapters/_subfiles/predicates-quantifiers/_quantifier-notation_rem.qmd","rem-quantifier-order":"chapters/_subfiles/predicates-quantifiers/_quantifier-order_rem.qmd","rem-racket-predicates":"chapters/_subfiles/predicates-quantifiers/_racket-predicates_rem.qmd","rem-racket-quantifiers":"chapters/_subfiles/predicates-quantifiers/_racket-quantifiers_rem.qmd","sol-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_sol.qmd","sol-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_sol.qmd","sol-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd","sol-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd","sol-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd","sol-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd","sol-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd","sol-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_sol.qmd","sol-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_sol.qmd","sol-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_sol.qmd","sol-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_sol.qmd","sol-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_sol.qmd","sol-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_sol.qmd","sol-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd","sol-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd","sol-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_sol.qmd","sol-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_sol.qmd","sol-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_sol.qmd","sol-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_sol.qmd","sol-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_sol.qmd","sol-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_sol.qmd","sol-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_sol.qmd","sol-translate":"chapters/_subfiles/predicates-quantifiers/_translate_sol.qmd","sol-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd","sol-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd"},"page":"chapters/predicates-quantifiers.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-counterexample":"_subfiles/proof-writing/_counterexample_def.qmd","def-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_def.qmd","def-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_def.qmd","def-quantifier":"_subfiles/proof-writing/_quantifier_def.qmd","def-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_def.qmd","def-vacuous-truth":"_subfiles/sets/_vacuous-truth_def.qmd","exm-counterexample":"_subfiles/proof-writing/_counterexample_exm.qmd","exm-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_exm.qmd","exm-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_exm.qmd","exm-quantifier":"_subfiles/proof-writing/_quantifier_exm.qmd","exm-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_exm.qmd","exr-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_exr.qmd","exr-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_exr.qmd","exr-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd","exr-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd","exr-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd","exr-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd","exr-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd","exr-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_exr.qmd","exr-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_exr.qmd","exr-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_exr.qmd","exr-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_exr.qmd","exr-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_exr.qmd","exr-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_exr.qmd","exr-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd","exr-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd","exr-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_exr.qmd","exr-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_exr.qmd","exr-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_exr.qmd","exr-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_exr.qmd","exr-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_exr.qmd","exr-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_exr.qmd","exr-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_exr.qmd","exr-translate":"chapters/_subfiles/predicates-quantifiers/_translate_exr.qmd","exr-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd","exr-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd","read-predicates-quantifiers":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd","read-predicates-quantifiers-more":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers-more_reading.qmd","rem-domain":"chapters/_subfiles/predicates-quantifiers/_domain_rem.qmd","rem-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_rem.qmd","rem-one-or-all":"chapters/_subfiles/predicates-quantifiers/_one-or-all_rem.qmd","rem-quantifier-notation":"chapters/_subfiles/predicates-quantifiers/_quantifier-notation_rem.qmd","rem-quantifier-order":"chapters/_subfiles/predicates-quantifiers/_quantifier-order_rem.qmd","rem-racket-predicates":"chapters/_subfiles/predicates-quantifiers/_racket-predicates_rem.qmd","rem-racket-quantifiers":"chapters/_subfiles/predicates-quantifiers/_racket-quantifiers_rem.qmd","sol-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_sol.qmd","sol-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_sol.qmd","sol-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd","sol-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd","sol-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd","sol-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd","sol-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd","sol-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_sol.qmd","sol-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_sol.qmd","sol-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_sol.qmd","sol-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_sol.qmd","sol-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_sol.qmd","sol-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_sol.qmd","sol-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd","sol-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd","sol-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_sol.qmd","sol-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_sol.qmd","sol-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_sol.qmd","sol-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_sol.qmd","sol-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_sol.qmd","sol-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_sol.qmd","sol-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_sol.qmd","sol-translate":"chapters/_subfiles/predicates-quantifiers/_translate_sol.qmd","sol-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd","sol-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd"},"page":"chapters/predicates-quantifiers.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -4220,10 +4260,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb4-321"><a href="#cb4-321" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-322"><a href="#cb4-322" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd &gt;}}</span>
 <span id="cb4-323"><a href="#cb4-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-324"><a href="#cb4-324" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb4-324"><a href="#cb4-324" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-325"><a href="#cb4-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-326"><a href="#cb4-326" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb4-327"><a href="#cb4-327" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-326"><a href="#cb4-326" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicates-quantifiers-more_reading.qmd &gt;}}</span>
+<span id="cb4-327"><a href="#cb4-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-328"><a href="#cb4-328" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb4-329"><a href="#cb4-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-330"><a href="#cb4-330" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb4-331"><a href="#cb4-331" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

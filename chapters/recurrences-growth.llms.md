@@ -6,7 +6,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -51,7 +51,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Double and add a power of 2)** A sequence ([Definition: Sequence](../chapters/induction.llms.md#def-sequence)) starts with $b_0 = 0$, and for every integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) $n \ge 1$ the term $b_n$ is twice the term before it, plus $2^n$. Find $b_1$, $b_2$, $b_3$, $b_4$ and $b_5$.
+> **Exercise 2 (Double and add a power of 2)** A sequence ([Definition: Sequence](../chapters/induction.llms.md#def-sequence)) starts with $b_0 = 0$, and for every integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) $n \ge 1$ the term $b_n$ is twice the term before it, plus $2^n$. Find $b_1$, $b_2$, $b_3$, $b_4$ and $b_5$.
 
 > **NOTE:**
 >
@@ -450,6 +450,7 @@ flowchart TB
 >
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers solving [recurrence relations](#def-recurrence-relation) in Chapter 4.
 > - Section 1.2.3 of Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) finds the order of growth of recursive Scheme procedures.
+> - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) solves linear [recurrence relations](#def-recurrence-relation) with constant coefficients in [Section 13.1](https://icsatkcc.github.io/DM4CS/s-recurrence-relations.html), and introduces [generating functions](https://icsatkcc.github.io/DM4CS/s-generating-functions.html) in Section 13.3.
 
 > **NOTE:**
 >

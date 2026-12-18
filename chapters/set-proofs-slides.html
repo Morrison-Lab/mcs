@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 17:19:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 17:38:30 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -358,7 +358,7 @@
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-filter-order" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Filter in either order)</strong></span> A <a href="https://en.wikipedia.org/wiki/Pipeline_(software)">data pipeline</a> takes the <a href="../chapters/recursion.html#def-list">list</a> of <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(3, 8, 12, 15, 20, 27, 30\)</span> and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the <a href="../chapters/direct-proof.html#def-odd">odd</a> numbers among those (each step is a <a href="https://en.wikipedia.org/wiki/Filter_(higher-order_function)">filter</a>). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Filter in either order)</strong></span> A <a href="https://en.wikipedia.org/wiki/Pipeline_(software)">data pipeline</a> takes the <a href="../chapters/recursion.html#def-list">list</a> of <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(3, 8, 12, 15, 20, 27, 30\)</span> and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the <a href="../chapters/divisibility.html#def-odd">odd</a> numbers among those (each step is a <a href="https://en.wikipedia.org/wiki/Filter_(higher-order_function)">filter</a>). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?</p>
 </div>
 </section><section class="slide level2"><div id="sol-filter-order" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Yes. The first version keeps <span class="math inline">\(12, 15, 20, 27, 30\)</span>, and then <span class="math inline">\(15, 27\)</span>. The second version keeps <span class="math inline">\(3, 15, 27\)</span>, and then <span class="math inline">\(15, 27\)</span>. Both keep <span class="math inline">\(15\)</span> and <span class="math inline">\(27\)</span>.</p>
@@ -494,11 +494,11 @@ So <span class="math inline">\(A = B\)</span>.</div>
 </div>
 </section><section class="slide level2"><div id="exm-odd-forms" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Two kinds of odd number)</strong></span> Claim: <span class="math inline">\({\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</p>
-<p>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(x\)</span> be in the left-hand side. If <span class="math inline">\(x = 4k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, then <span class="math inline">\(x = 2(2k) + 1\)</span>. If <span class="math inline">\(x = 4k + 3\)</span> for some integer <span class="math inline">\(k\)</span>, then <span class="math inline">\(x = 2(2k + 1) + 1\)</span>. Both <span class="math inline">\(2k\)</span> and <span class="math inline">\(2k + 1\)</span> are integers (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so either way <span class="math inline">\(x\)</span> is in the right-hand side.</p>
-<p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\(x = 2m + 1\)</span> for some integer <span class="math inline">\(m\)</span>. The integer <span class="math inline">\(m\)</span> is even or odd (<a href="../chapters/direct-proof.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>).</p>
+<p>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(x\)</span> be in the left-hand side. If <span class="math inline">\(x = 4k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, then <span class="math inline">\(x = 2(2k) + 1\)</span>. If <span class="math inline">\(x = 4k + 3\)</span> for some integer <span class="math inline">\(k\)</span>, then <span class="math inline">\(x = 2(2k + 1) + 1\)</span>. Both <span class="math inline">\(2k\)</span> and <span class="math inline">\(2k + 1\)</span> are integers (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so either way <span class="math inline">\(x\)</span> is in the right-hand side.</p>
+<p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\(x = 2m + 1\)</span> for some integer <span class="math inline">\(m\)</span>. The integer <span class="math inline">\(m\)</span> is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>).</p>
 <ul>
-<li>If <span class="math inline">\(m\)</span> is even, then <span class="math inline">\(m = 2j\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/direct-proof.html#def-even-odd">Definition: Even integer</a>), so <span class="math inline">\(x = 2(2j) + 1 = 4j + 1\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
-<li>If <span class="math inline">\(m\)</span> is odd, then <span class="math inline">\(m = 2j + 1\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/direct-proof.html#def-odd">Definition: Odd integer</a>), so <span class="math inline">\(x = 2(2j + 1) + 1 = 4j + 3\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
+<li>If <span class="math inline">\(m\)</span> is even, then <span class="math inline">\(m = 2j\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>), so <span class="math inline">\(x = 2(2j) + 1 = 4j + 1\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
+<li>If <span class="math inline">\(m\)</span> is odd, then <span class="math inline">\(m = 2j + 1\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>), so <span class="math inline">\(x = 2(2j + 1) + 1 = 4j + 3\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
 </ul>
 <p>Either way, <span class="math inline">\(x\)</span> is in the left-hand side. So the two sets are equal (<a href="#/thm-double-inclusion" class="quarto-xref">Theorem&nbsp;2</a>).</p>
 </div>
@@ -1023,6 +1023,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 <ul>
 <li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers <a href="../chapters/direct-proof.html#def-proof">proofs</a> about <a href="../chapters/sets.html#def-set">sets</a>, including <a href="../chapters/subsets.html#def-subset">subset</a> and set-equality proofs, in Chapter 8.</li>
 <li>Margaret Fleck’s <a href="https://mfleck.cs.illinois.edu/building-blocks/version-1.4/sets.html"><em>Building Blocks for Theoretical Computer Science</em></a> shows how to prove set inclusion in Section 5.10 of Chapter 5.</li>
+<li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a> covers <a href="https://icsatkcc.github.io/DM4CS/section6_1-proof-methods-sets.html">methods of proof for sets</a> and the laws of set theory in Sections 6.1 and 6.2.</li>
 </ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>

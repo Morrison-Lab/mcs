@@ -16,7 +16,7 @@ Common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -282,7 +282,7 @@ flowchart TB
 > - *exponential*, for $2^n$;
 > - *factorial*, for $n!$.
 >
-> Other powers of $n$ fit between $n$ and $2^n$. For [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $a \le b$, $n^a \le n^b$ for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
+> Other powers of $n$ fit between $n$ and $2^n$. For [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $a \le b$, $n^a \le n^b$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
 
 # 2 Counting the steps of loops
 
@@ -389,7 +389,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/direct-proof.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
+> **Example 9 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/divisibility.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [natural numbers](../chapters/sets.llms.md#def-natural-numbers) $n$.
 >
 > - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$.
 > - $f(n) \ge 1$ since $n \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the definition of the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)), so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = \frac{1}{2}$, $N = 1$.
@@ -427,6 +427,7 @@ flowchart TB
 > **NOTE:**
 >
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers rates of growth in Chapter 4.
+> - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers the [growth of functions](https://icsatkcc.github.io/DM4CS/section8_6-Growth-of-Functions.html) in Section 8.6.
 
 > **NOTE:**
 >

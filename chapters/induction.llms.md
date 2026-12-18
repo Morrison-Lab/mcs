@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -53,7 +53,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Adding unit fractions of neighbors)** Consider the claim that for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
+> **Exercise 2 (Adding unit fractions of neighbors)** Consider the claim that for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
 >
 > $$\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{n(n + 1)} = \frac{n}{n + 1}.$$
 >
@@ -65,7 +65,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 3 (From one positive integer to the next)** Continuing from [Exercise 2](#exr-unit-fractions), suppose the claim holds for some [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $k$. Add the next term, $\frac{1}{(k + 1)(k + 2)}$, to both sides, and show that the claim then holds for $k + 1$.
+> **Exercise 3 (From one positive integer to the next)** Continuing from [Exercise 2](#exr-unit-fractions), suppose the claim holds for some [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $k$. Add the next term, $\frac{1}{(k + 1)(k + 2)}$, to both sides, and show that the claim then holds for $k + 1$.
 
 > **NOTE:**
 >
@@ -90,7 +90,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Proof by induction)** Let $n_0$ be an [integer](../chapters/direct-proof.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the integers $n \ge n_0$. A **[proof by induction](https://en.wikipedia.org/wiki/Proof_by_induction)** ([Wikipedia contributors 2026c](#ref-wikipedia_mathematical_induction)) on $n$ shows that $P(n)$ holds for every integer $n \ge n_0$ by showing two things:
+> **Definition 1 (Proof by induction)** Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the integers $n \ge n_0$. A **[proof by induction](https://en.wikipedia.org/wiki/Proof_by_induction)** ([Wikipedia contributors 2026c](#ref-wikipedia_mathematical_induction)) on $n$ shows that $P(n)$ holds for every integer $n \ge n_0$ by showing two things:
 >
 > 1.  **Base case:** $P(n_0)$ holds.
 > 2.  **Inductive step:** for every integer $n > n_0$, if $P(n - 1)$ holds, then $P(n)$ holds.
@@ -113,7 +113,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 1 (Sum of the first** $n$ positive integers) For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
+> **Example 1 (Sum of the first** $n$ positive integers) For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
 >
 > $$\sum_{i=1}^ni = \frac{n(n+1)}{2}.$$
 >
@@ -206,7 +206,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (A sum of products of neighbors)** Claim: for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$,
+> **Example 2 (A sum of products of neighbors)** Claim: for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
 >
 > $$1 \cdot 2 + 2 \cdot 3 + \cdots + n(n + 1) = \frac{n(n + 1)(n + 2)}{3}.$$
 >
@@ -276,14 +276,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (Every integer is even or odd, and none is both)** Every [integer](../chapters/direct-proof.llms.md#def-integers) is [even](../chapters/direct-proof.llms.md#def-even-odd) or [odd](../chapters/direct-proof.llms.md#def-odd), and no integer is both. Let $E(n)$ denote “$n$ is even”, and let $O(n)$ denote “$n$ is odd”. Then
+> **Theorem 1 (Every integer is even or odd, and none is both)** Every [integer](../chapters/divisibility.llms.md#def-integers) is [even](../chapters/divisibility.llms.md#def-even-odd) or [odd](../chapters/divisibility.llms.md#def-odd), and no integer is both. Let $E(n)$ denote “$n$ is even”, and let $O(n)$ denote “$n$ is odd”. Then
 >
 > $$\forall n \in \mathbb{Z},\ \mathopen{}\left(E(n) \lor O(n)\right)\mathclose{} \land \neg \mathopen{}\left(E(n) \land O(n)\right)\mathclose{}.
 > \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. *Every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) is even or [odd](../chapters/direct-proof.llms.md#def-odd).* We use [induction](#def-proof-by-induction) on $n$, starting at $n_0 = 0$. Let $P(n)$ be the claim that $n$ is even or odd.
+> *Proof*. *Every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) is even or [odd](../chapters/divisibility.llms.md#def-odd).* We use [induction](#def-proof-by-induction) on $n$, starting at $n_0 = 0$. Let $P(n)$ be the claim that $n$ is even or odd.
 >
 > *Base case.* $0 = 2 \cdot 0$, so $0$ is even.
 >
@@ -295,7 +295,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (Classifying** $10$ and $-7$) By [Theorem 1](#thm-even-or-odd), each of $10$ and $-7$ is [even](../chapters/direct-proof.llms.md#def-even-odd) or [odd](../chapters/direct-proof.llms.md#def-odd), and not both.
+> **Example 4 (Classifying** $10$ and $-7$) By [Theorem 1](#thm-even-or-odd), each of $10$ and $-7$ is [even](../chapters/divisibility.llms.md#def-even-odd) or [odd](../chapters/divisibility.llms.md#def-odd), and not both.
 >
 > - $10 = 2 \cdot 5$, so $10$ is even. It is not also odd: $10 = 2 b + 1$ would give $2 b = 9$, and no integer $b$ satisfies that, since $2 \cdot 4 = 8 < 9 < 10 = 2 \cdot 5$.
 > - $-7 = 2 \cdot (-4) + 1$, so $-7$ is odd. It is not also even: $-7 = 2 a$ would need $a$ to be between $-4 = -8 / 2$ and $-3 = -6 / 2$, and no integer is strictly between them.
@@ -330,9 +330,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/direct-proof.llms.md#def-integers)) $n \ge 4$.
+> **Example 5 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) $n \ge 4$.
 >
-> Let $P(n)$ be the inequality $n^2 \le 2^n$ ([Definition: Inequality](../chapters/direct-proof.llms.md#def-inequality)), and follow [Remark 3](#rem-induction-template) with $n_0 = 4$. [Solution 4](#sol-squares-powers) shows that $n_0 = 1$ would not work, since $P(3)$ is false.
+> Let $P(n)$ be the inequality $n^2 \le 2^n$ ([Definition: Inequality](../chapters/divisibility.llms.md#def-inequality)), and follow [Remark 3](#rem-induction-template) with $n_0 = 4$. [Solution 4](#sol-squares-powers) shows that $n_0 = 1$ would not work, since $P(3)$ is false.
 >
 > **Base case.** $4^2 = 16 \le 16 = 2^4$.
 >
@@ -363,7 +363,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Proof by strong induction)** Let $n_0$ be an [integer](../chapters/direct-proof.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [integers](../chapters/direct-proof.llms.md#def-integers) $n \ge n_0$. A **[proof](https://en.wiktionary.org/wiki/proof) by [strong induction](https://en.wikipedia.org/wiki/Strong_induction)** ([Wikipedia contributors 2026c](#ref-wikipedia_mathematical_induction)) on $n$ shows that $P(n)$ holds for every integer $n \ge n_0$ by showing one thing: for every integer $n \ge n_0$, if $P(k)$ holds for every integer $k$ with $n_0 \le k < n$, then $P(n)$ holds.
+> **Definition 2 (Proof by strong induction)** Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [integers](../chapters/divisibility.llms.md#def-integers) $n \ge n_0$. A **[proof](https://en.wiktionary.org/wiki/proof) by [strong induction](https://en.wikipedia.org/wiki/Strong_induction)** ([Wikipedia contributors 2026c](#ref-wikipedia_mathematical_induction)) on $n$ shows that $P(n)$ holds for every integer $n \ge n_0$ by showing one thing: for every integer $n \ge n_0$, if $P(k)$ holds for every integer $k$ with $n_0 \le k < n$, then $P(n)$ holds.
 >
 > The assumption that $P(k)$ holds for every integer $k$ with $n_0 \le k < n$ is the **strong induction hypothesis**.
 >
@@ -379,7 +379,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 2 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
+> **Theorem 2 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
 >
 > $$m = n - 1.
 > \tag{6}$$
@@ -424,7 +424,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/direct-proof.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
+> **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/divisibility.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
 >
 > $$n = p_1 p_2 \cdots p_k.
 > \tag{9}$$
@@ -433,7 +433,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one ([Wikipedia contributors 2026b](#ref-wikipedia_fundamental_theorem_of_arithmetic)): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
+> **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one ([Wikipedia contributors 2026b](#ref-wikipedia_fundamental_theorem_of_arithmetic)): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
 >
 > $$n = p_1 p_2 \cdots p_k,
 > \tag{10}$$
@@ -481,7 +481,7 @@ flowchart TB
 > \end{aligned}
 > \tag{13}$$
 >
-> where $r = p_2 \cdots p_k - Q$. The number $r$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), and $r = m / p_1 > 0$.
+> where $r = p_2 \cdots p_k - Q$. The number $r$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), and $r = m / p_1 > 0$.
 >
 > Now we build two prime factorizations of $m$. Each is sorted after its parts are put together. The first is $p_1$ together with a prime factorization of $r$ when $r \ge 2$, which exists by the existence part, or $p_1$ alone when $r = 1$. It has $p_1$ on it. The second is $q_2, \ldots, q_l$ together with a prime factorization of $q_1 - p_1$ when $q_1 - p_1 \ge 2$, or $q_2, \ldots, q_l$ alone when $q_1 - p_1 = 1$. None of $q_2, \ldots, q_l$ is $p_1$, since no prime is on both of the original lists. Suppose $p_1$ were on the prime factorization of $q_1 - p_1$. Then $q_1 - p_1 = p_1 t$ for some integer $t$, so $q_1 = p_1 (t + 1)$, and $p_1 \mid q_1$. Since $q_1$ is prime and $p_1 \ge 2$, that would make $p_1 = q_1$, which is false. So $p_1$ is not on the second prime factorization of $m$, and the two prime factorizations of $m$ are different.
 >
@@ -505,11 +505,11 @@ flowchart TB
 > - $1, 2, 3$, since $1 \cdot 2 \cdot 3 = 6$;
 > - $1, 1, 2, 3$, since $1 \cdot 1 \cdot 2 \cdot 3 = 6$.
 >
-> Adding another $1$ to the front never changes the product, so $6$, and every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 2$, would have infinitely many prime factorizations. The existence half of [Theorem 3](#thm-fundamental-arithmetic) would still hold. Leaving $1$ out of the primes keeps [Theorem 3](#thm-fundamental-arithmetic) true as stated, without “apart from $1$s” added to it.
+> Adding another $1$ to the front never changes the product, so $6$, and every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$, would have infinitely many prime factorizations. The existence half of [Theorem 3](#thm-fundamental-arithmetic) would still hold. Leaving $1$ out of the primes keeps [Theorem 3](#thm-fundamental-arithmetic) true as stated, without “apart from $1$s” added to it.
 
 > **NOTE:**
 >
-> **Definition 4 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ ([Wikipedia contributors 2026e](#ref-wikipedia_sequence)) is a [function](../chapters/functions.llms.md#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
+> **Definition 4 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ ([Wikipedia contributors 2026e](#ref-wikipedia_sequence)) is a [function](../chapters/functions.llms.md#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
 
 > **NOTE:**
 >
@@ -570,7 +570,7 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
-> **Definition 7 (Recursively defined sequence)** Let $n_0$ be an [integer](../chapters/direct-proof.llms.md#def-integers) and $m$ a positive integer. A [sequence](#def-sequence) $a_{n_0}, a_{n_0 + 1}, \ldots$ is **recursively defined** ([Wikipedia contributors 2026d](#ref-wikipedia_recurrence_relation)) by two things:
+> **Definition 7 (Recursively defined sequence)** Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers) and $m$ a positive integer. A [sequence](#def-sequence) $a_{n_0}, a_{n_0 + 1}, \ldots$ is **recursively defined** ([Wikipedia contributors 2026d](#ref-wikipedia_recurrence_relation)) by two things:
 >
 > 1.  **Initial [terms](#def-sequence-term):** specific [values](../chapters/functions.llms.md#def-value) for $a_{n_0}, \ldots, a_{n_0 + m - 1}$.
 > 2.  **Recurrence:** a rule that gives $a_n$ from the $m$ entries $a_{n-1}, \ldots, a_{n-m}$ just before it, for every integer $n \ge n_0 + m$.
@@ -583,11 +583,11 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
-> **Example 8 (Powers of 3)** The [sequence](#def-sequence) $a_0, a_1, \ldots$ with initial [term](#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
+> **Example 8 (Powers of 3)** The [sequence](#def-sequence) $a_0, a_1, \ldots$ with initial [term](#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
 
 > **NOTE:**
 >
-> **Definition 8 (Fibonacci sequence)** The **[Fibonacci sequence](https://en.wiktionary.org/wiki/Fibonacci_sequence)** $F_1, F_2, \ldots$ ([Wikipedia contributors 2026a](#ref-wikipedia_fibonacci_sequence)) is the [recursively defined sequence](#def-recursive-sequence) with $m = 2$, initial [terms](#def-sequence-term) $F_1 = 1$ and $F_2 = 1$, and recurrence $F_n = F_{n-1} + F_{n-2}$ for every [integer](../chapters/direct-proof.llms.md#def-integers) $n \ge 3$.
+> **Definition 8 (Fibonacci sequence)** The **[Fibonacci sequence](https://en.wiktionary.org/wiki/Fibonacci_sequence)** $F_1, F_2, \ldots$ ([Wikipedia contributors 2026a](#ref-wikipedia_fibonacci_sequence)) is the [recursively defined sequence](#def-recursive-sequence) with $m = 2$, initial [terms](#def-sequence-term) $F_1 = 1$ and $F_2 = 1$, and recurrence $F_n = F_{n-1} + F_{n-2}$ for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 3$.
 
 > **NOTE:**
 >
@@ -599,7 +599,7 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 
 > **NOTE:**
 >
-> **Example 10 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../chapters/direct-proof.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
+> **Example 10 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../chapters/divisibility.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
 >
 > **[Base cases](#def-proof-by-induction),** $n = 1$ and $n = 2$. The step below uses the two entries $F_{n-1}$ and $F_{n-2}$ before $F_n$, which do not exist for $n = 1$ and $n = 2$, so these two cases are shown directly:
 >
@@ -611,7 +611,7 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 > && \text{(} 1 < 4 \text{)}
 > \end{aligned}$$
 >
-> **Step of the [strong induction](#def-strong-induction),** $n \ge 3$. Let $n \ge 3$, and suppose $P(k)$ holds for every [integer](../chapters/direct-proof.llms.md#def-integers) $k$ with $1 \le k < n$. Then $k = n - 1$ and $k = n - 2$ both satisfy $1 \le k < n$, so $F_{n-1} < 2^{n-1}$ and $F_{n-2} < 2^{n-2}$. Therefore
+> **Step of the [strong induction](#def-strong-induction),** $n \ge 3$. Let $n \ge 3$, and suppose $P(k)$ holds for every [integer](../chapters/divisibility.llms.md#def-integers) $k$ with $1 \le k < n$. Then $k = n - 1$ and $k = n - 2$ both satisfy $1 \le k < n$, so $F_{n-1} < 2^{n-1}$ and $F_{n-2} < 2^{n-2}$. Therefore
 >
 > $$\begin{aligned}
 > F_n
@@ -652,12 +652,13 @@ Figure 1: The first ten [terms](#def-sequence-term) of the [sequences](#def-seq
 > - Oscar Levin’s [*Discrete Mathematics: An Open Introduction*](https://discrete.openmathbooks.org/dmoi4.html) covers induction and strong induction in Chapter 4, beside sequences and recurrences.
 > - Velleman ([2019](#ref-velleman2019prove)) is a structured introduction to proof techniques, including [proof by induction](#def-proof-by-induction).
 > - James Aspnes’s [*Notes on Discrete Mathematics*](http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf), for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.
-> - MIT’s [Mathematics for Computer Science](https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/) (6.1200J, spring 2024) on MIT OpenCourseWare posts its course materials free online, induction among its topics.
+> - MIT’s [Mathematics for Computer Science](https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/) (6.1200J, spring 2024) on MIT OpenCourseWare posts its course materials free online and covers [induction](#def-proof-by-induction).
 
 > **NOTE:**
 >
 > - Stanford’s CS 103 posts an [induction proofwriting checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist) of what to check in a proof by induction.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers inductive definitions and induction in Chapter 16. It is optional reading, since the book is not free.
+> - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [mathematical induction](https://icsatkcc.github.io/DM4CS/section5_2-induction.html) in Section 5.2, and [revisits it](https://icsatkcc.github.io/DM4CS/Section14_1.html) in Section 14.1, with ordinary and [strong induction](#def-strong-induction).
 
 > **NOTE:**
 >

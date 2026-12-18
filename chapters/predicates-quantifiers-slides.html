@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 17:19:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 17:38:30 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -355,7 +355,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-leap-year-tests" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Four passing tests)</strong></span> A function <code>is_leap(y)</code> returns true exactly when the year <span class="math inline">\(y\)</span> is <a href="../chapters/direct-proof.html#def-divides">divisible</a> by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the <a href="https://en.wikipedia.org/wiki/Gregorian_calendar">Gregorian calendar</a>, a year is a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which <code>is_leap</code> gives the wrong answer.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Four passing tests)</strong></span> A function <code>is_leap(y)</code> returns true exactly when the year <span class="math inline">\(y\)</span> is <a href="../chapters/divisibility.html#def-divides">divisible</a> by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the <a href="https://en.wikipedia.org/wiki/Gregorian_calendar">Gregorian calendar</a>, a year is a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which <code>is_leap</code> gives the wrong answer.</p>
 </div>
 </section><section class="slide level2"><div id="sol-leap-year-tests" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>The year 1900 is divisible by 4, so <code>is_leap(1900)</code> returns true. But 1900 is divisible by 100 and not by 400, so 1900 was not a leap year.</p>
@@ -390,7 +390,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="exm-domain-of-discourse" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The domain changes the truth value)</strong></span> &nbsp;</p>
 <!-- no-figure: two short cases; nothing to plot -->
-<p>Let <span class="math inline">\(P(x)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “<span class="math inline">\(x^2 = 2\)</span>”. If its <a href="#/def-domain-of-discourse">domain of discourse</a> is the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, then <span class="math inline">\(P(x)\)</span> is true for <span class="math inline">\(x = \sqrt{2}\)</span>. If its domain of discourse is the <a href="../chapters/direct-proof.html#def-integers">integers</a>, then <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span>, since the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the <a href="../chapters/direct-proof.html#def-integers">integers</a> are <span class="math inline">\(0, 1, 4, 9, \ldots\)</span>, and none of them is <span class="math inline">\(2\)</span>.</p>
+<p>Let <span class="math inline">\(P(x)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “<span class="math inline">\(x^2 = 2\)</span>”. If its <a href="#/def-domain-of-discourse">domain of discourse</a> is the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, then <span class="math inline">\(P(x)\)</span> is true for <span class="math inline">\(x = \sqrt{2}\)</span>. If its domain of discourse is the <a href="../chapters/divisibility.html#def-integers">integers</a>, then <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span>, since the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the <a href="../chapters/divisibility.html#def-integers">integers</a> are <span class="math inline">\(0, 1, 4, 9, \ldots\)</span>, and none of them is <span class="math inline">\(2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-domain" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Predicates with more than one variable). </span>A predicate can have more than one variable: “<span class="math inline">\(x &lt; y\)</span>” is a predicate <span class="math inline">\(P(x, y)\)</span> in the two variables <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>. Its <a href="#/def-domain-of-discourse">domain</a> is a set of pairs, such as the pairs <span class="math inline">\((x, y)\)</span> of real numbers.</p>
@@ -462,21 +462,21 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Luvreet Sangha defines the existential quantifier in <a href="https://www.youtube.com/watch?v=bO0R8H6H0u4">1.4.3 There Exists Quantifier</a> (5 min) <span class="citation" data-cites="sangha2024discrete">(<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-universal-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A universally quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a>”.</p>
+<p><span class="theorem-title"><strong>Example 2 (A universally quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”.</p>
 <ul>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(6\)</span> are all even.</li>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{2, 3, 4\right\}\mathclose{}, P(x)\)</span>” is false, because <span class="math inline">\(P(3)\)</span> is false.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-existential-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (An existentially quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/direct-proof.html#def-even-odd">even</a>”.</p>
+<p><span class="theorem-title"><strong>Example 3 (An existentially quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”.</p>
 <ul>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(P(2)\)</span> is true.</li>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 3, 5\right\}\mathclose{}, P(x)\)</span>” is false, because none of <span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, and <span class="math inline">\(5\)</span> is even.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Quantified propositions)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x &gt; 2\)</span>”, for <a href="../chapters/direct-proof.html#def-integers">integers</a> <span class="math inline">\(x\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 4 (Quantified propositions)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x &gt; 2\)</span>”, for <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(x\)</span>.</p>
 <ul>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(P(3)\)</span> is true.</li>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is false, because <span class="math inline">\(P(1)\)</span> is false.</li>
@@ -830,8 +830,13 @@ Figure&nbsp;1: The shelf of tokens.
 </section><section class="slide level2"><div id="read-predicates-quantifiers" class="reading" title="Another take">
 <ul>
 <li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a> does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-predicates-quantifiers-more" class="reading" title="Another take, continued">
+<ul>
 <li>
 <a href="https://forallx.openlogicproject.org/"><em>forall x: Calgary</em></a>, by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.</li>
+<li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a> covers <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> over a universe and <a href="https://icsatkcc.github.io/DM4CS/section4_6-quantifiers.html">quantifiers</a> in Sections 4.5 and 4.6.</li>
 </ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>

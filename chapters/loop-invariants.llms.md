@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -112,14 +112,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Floor)** The **[floor](https://en.wiktionary.org/wiki/floor)** $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ of a [real number](../chapters/sets.llms.md#def-real-numbers) $x$ ([Wikipedia contributors 2026b](#ref-wikipedia_floor_ceiling)) is the largest [integer](../chapters/direct-proof.llms.md#def-integers) that is at most $x$.
+> **Definition 1 (Floor)** The **[floor](https://en.wiktionary.org/wiki/floor)** $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ of a [real number](../chapters/sets.llms.md#def-real-numbers) $x$ ([Wikipedia contributors 2026b](#ref-wikipedia_floor_ceiling)) is the largest [integer](../chapters/divisibility.llms.md#def-integers) that is at most $x$.
 
 > **NOTE:**
 >
 > **Example 1 (Floors)**  
 >
 > - $\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2$, by the [definition of the floor](#def-floor).
-> - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/direct-proof.llms.md#def-integers).
+> - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/divisibility.llms.md#def-integers).
 > - $\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2$, because $-2 \le -1.5 < -1$.
 >
 > The [graph](../chapters/functions.llms.md#def-graph) of $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is a staircase: each step starts at an integer, with a filled dot, and stops before the next integer, at an open dot.
@@ -282,7 +282,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (A loop that halves)** The algorithm `halvings` takes a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) $n$ and counts how many times $n$ can be halved, rounding down, before it reaches 1:
+> **Exercise 4 (A loop that halves)** The algorithm `halvings` takes a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$ and counts how many times $n$ can be halved, rounding down, before it reaches 1:
 >
 > ``` text
 > procedure halvings(n)    // n is a positive integer
@@ -298,7 +298,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 4*. First, `k` is a [positive integer](../chapters/direct-proof.llms.md#def-positive-integer) at every test of the guard. At the first test $k = n$, a positive integer. If $k$ is a positive integer and the guard $k \ge 2$ is true, then $k / 2 \ge 1$, so the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is an integer that is at least 1. So, by [Theorem 1](#thm-loop-invariant), “`k` is a positive integer” is a [loop invariant](#def-loop-invariant).
+> *Solution 4*. First, `k` is a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) at every test of the guard. At the first test $k = n$, a positive integer. If $k$ is a positive integer and the guard $k \ge 2$ is true, then $k / 2 \ge 1$, so the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is an integer that is at least 1. So, by [Theorem 1](#thm-loop-invariant), “`k` is a positive integer” is a [loop invariant](#def-loop-invariant).
 >
 > Second, each pass through the body makes `k` smaller: the new value is $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{} \le k / 2 < k$, since $k > 0$. Both values are integers, so `k` decreases by at least 1.
 >
@@ -525,6 +525,7 @@ flowchart TB
 > **NOTE:**
 >
 > - Jessica Su’s [notes for Lecture 1](https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture1.pdf) of Stanford’s [algorithms](../chapters/expressions-algorithms.llms.md#def-algorithm) course CS 161 prove insertion sort correct with a [loop invariant](#def-loop-invariant), checked in three parts: initialization, maintenance, and termination. They then measure how long insertion sort takes to run.
+> - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) proves a fast exponentiation [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) correct with a [loop invariant](#def-loop-invariant) in [Section 14.2](https://icsatkcc.github.io/DM4CS/Section14_2.html), which the book marks as under construction.
 
 > **NOTE:**
 >

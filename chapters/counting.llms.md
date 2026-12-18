@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 > **NOTE:**
 >
@@ -286,7 +286,7 @@ Last modified: 2026-12-17 17:19:46 (PST)
 >
 > **Example 7 (Multiples of 2 or 3)**  
 >
-> How many of the [integers](../chapters/direct-proof.llms.md#def-integers) from 1 to 100 are multiples of 2 or of 3? Let $A$ be the [set](../chapters/sets.llms.md#def-set) of multiples of 2 in that range and $B$ the set of multiples of 3. Then ${\mathopen{}\left|A\right|\mathclose{}} = 50$ and ${\mathopen{}\left|B\right|\mathclose{}} = 33$. A number is a multiple of both 2 and 3 exactly when it is a multiple of 6, so ${\mathopen{}\left|A \cap B\right|\mathclose{}} = 16$. By [inclusion-exclusion](#thm-inclusion-exclusion), ${\mathopen{}\left|A \cup B\right|\mathclose{}} = 50 + 33 - 16 = 67$. Adding $50 + 33$ alone would count each of the 16 multiples of 6 twice.
+> How many of the [integers](../chapters/divisibility.llms.md#def-integers) from 1 to 100 are multiples of 2 or of 3? Let $A$ be the [set](../chapters/sets.llms.md#def-set) of multiples of 2 in that range and $B$ the set of multiples of 3. Then ${\mathopen{}\left|A\right|\mathclose{}} = 50$ and ${\mathopen{}\left|B\right|\mathclose{}} = 33$. A number is a multiple of both 2 and 3 exactly when it is a multiple of 6, so ${\mathopen{}\left|A \cap B\right|\mathclose{}} = 16$. By [inclusion-exclusion](#thm-inclusion-exclusion), ${\mathopen{}\left|A \cup B\right|\mathclose{}} = 50 + 33 - 16 = 67$. Adding $50 + 33$ alone would count each of the 16 multiples of 6 twice.
 
 > **NOTE:**
 >
@@ -348,14 +348,13 @@ Last modified: 2026-12-17 17:19:46 (PST)
 > **NOTE:**
 >
 > - Mitchel Keller and William Trotter’s [*Applied Combinatorics*](https://www.appliedcombinatorics.org/), free online under a [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license, covers counting with [strings](../chapters/recursion.llms.md#def-string), [sets](../chapters/sets.llms.md#def-set), and [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient), then inclusion-exclusion and [recurrence relations](../chapters/recurrences-growth.llms.md#def-recurrence-relation).
+> - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [the rule of products](https://icsatkcc.github.io/DM4CS/section2_1-the-rule-of-products.html), [permutations](#def-permutation), the law of addition, combinations, [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient), and counting with repetition in Chapter 2.
 
 # Definitions on this page
 
 - [Definition 1 (Permutation,](#def-permutation) $k$-permutation)
 
-Back to top
-
-## References
+# References
 
 Bazett, Trefor. n.d. *Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, Etc)*. YouTube playlist. <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>.
 
@@ -368,3 +367,5 @@ Wikipedia contributors. 2026a. *Inclusion–Exclusion Principle — Wikipedia, t
 Wikipedia contributors. 2026b. *Permutation — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Permutation>.
 
 Wikipedia contributors. 2026c. *Pigeonhole Principle — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Pigeonhole_principle>.
+
+Back to top

@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -27,7 +27,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 1 (Four passing tests)** A function `is_leap(y)` returns true exactly when the year $y$ is [divisible](../chapters/direct-proof.llms.md#def-divides) by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar), a year is a [leap year](https://en.wikipedia.org/wiki/Leap_year) when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which `is_leap` gives the wrong answer.
+> **Exercise 1 (Four passing tests)** A function `is_leap(y)` returns true exactly when the year $y$ is [divisible](../chapters/divisibility.llms.md#def-divides) by 4. It gives the right answer for 2000, 2020, 2023 and 2024. In the [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar), a year is a [leap year](https://en.wikipedia.org/wiki/Leap_year) when it is divisible by 4, except that a year divisible by 100 is a leap year only when it is also divisible by 400. Find a year for which `is_leap` gives the wrong answer.
 
 > **NOTE:**
 >
@@ -65,7 +65,7 @@ flowchart TB
 >
 > **Example 1 (The domain changes the truth value)**  
 >
-> Let $P(x)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](../chapters/sets.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](../chapters/direct-proof.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](../chapters/direct-proof.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
+> Let $P(x)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](../chapters/sets.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](../chapters/divisibility.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](../chapters/divisibility.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
 
 > **NOTE:**
 >
@@ -153,21 +153,21 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/direct-proof.llms.md#def-even-odd)”.
+> **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
 >
 > - “$\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)$” is true, because $2$, $4$, and $6$ are all even.
 > - “$\forall x \in \mathopen{}\left\{2, 3, 4\right\}\mathclose{}, P(x)$” is false, because $P(3)$ is false.
 
 > **NOTE:**
 >
-> **Example 3 (An existentially quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/direct-proof.llms.md#def-even-odd)”.
+> **Example 3 (An existentially quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
 >
 > - “$\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is true, because $P(2)$ is true.
 > - “$\exists x \in \mathopen{}\left\{1, 3, 5\right\}\mathclose{}, P(x)$” is false, because none of $1$, $3$, and $5$ is even.
 
 > **NOTE:**
 >
-> **Example 4 (Quantified propositions)** Let $P(x)$ be the predicate “$x > 2$”, for [integers](../chapters/direct-proof.llms.md#def-integers) $x$.
+> **Example 4 (Quantified propositions)** Let $P(x)$ be the predicate “$x > 2$”, for [integers](../chapters/divisibility.llms.md#def-integers) $x$.
 >
 > - “$\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is true, because $P(3)$ is true.
 > - “$\forall x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is false, because $P(1)$ is false.
@@ -497,7 +497,11 @@ flowchart TB
 > **NOTE:**
 >
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 22](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
+
+> **NOTE:**
+>
 > - [*forall x: Calgary*](https://forallx.openlogicproject.org/), by Thomas-Bolduc and Zach of the Open Logic Project, is a free textbook that covers first-order logic and its quantifiers.
+> - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [propositions](../chapters/propositional-logic.llms.md#def-proposition) over a universe and [quantifiers](https://icsatkcc.github.io/DM4CS/section4_6-quantifiers.html) in Sections 4.5 and 4.6.
 
 > **NOTE:**
 >

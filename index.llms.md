@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 # Welcome
 
@@ -12,7 +12,7 @@ This website collects the lecture notes for [CSCI 201](https://catalog.wwu.edu/s
 
 > **NOTE:**
 >
-> **Definition 1 (Discrete mathematics)** **[Discrete mathematics](https://en.wiktionary.org/wiki/discrete_mathematics)** is the part of mathematics that studies objects built from [countable sets](chapters/sets.llms.md#def-countable-set), such as the [integers](chapters/direct-proof.llms.md#def-integers), [finite sets](chapters/sets.llms.md#def-finite-set), [propositions](chapters/propositional-logic.llms.md#def-proposition), and [graphs](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges). It contrasts with [calculus](https://en.wikipedia.org/wiki/Calculus), which studies quantities that range over the [real numbers](chapters/sets.llms.md#def-real-numbers), a set that is not countable.
+> **Definition 1 (Discrete mathematics)** **[Discrete mathematics](https://en.wiktionary.org/wiki/discrete_mathematics)** is the part of mathematics that studies objects built from [countable sets](chapters/sets.llms.md#def-countable-set), such as the [integers](chapters/divisibility.llms.md#def-integers), [finite sets](chapters/sets.llms.md#def-finite-set), [propositions](chapters/propositional-logic.llms.md#def-proposition), and [graphs](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-graph-vertices-edges). It contrasts with [calculus](https://en.wikipedia.org/wiki/Calculus), which studies quantities that range over the [real numbers](chapters/sets.llms.md#def-real-numbers), a set that is not countable.
 
 > **NOTE:**
 >

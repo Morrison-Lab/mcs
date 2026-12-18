@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 > **NOTE:**
 >
@@ -82,7 +82,7 @@ Last modified: 2026-12-17 17:19:46 (PST)
 >
 > **Example 1 (Proving an “if and only if” in two parts)**  
 >
-> Let $n$ be an [integer](../chapters/direct-proof.llms.md#def-integers). By [a biconditional is two conditionals](#thm-biconditional-split), to prove “$n$ is [even](../chapters/direct-proof.llms.md#def-even-odd) [if and only if](../chapters/propositional-logic.llms.md#def-iff) $n + 2$ is even”, it is enough to prove both conditionals:
+> Let $n$ be an [integer](../chapters/divisibility.llms.md#def-integers). By [a biconditional is two conditionals](#thm-biconditional-split), to prove “$n$ is [even](../chapters/divisibility.llms.md#def-even-odd) [if and only if](../chapters/propositional-logic.llms.md#def-iff) $n + 2$ is even”, it is enough to prove both conditionals:
 >
 > - If $n$ is even, then $n = 2m$ for some integer $m$, so $n + 2 = 2m + 2 = 2(m + 1)$, which is even, since $m + 1$ is an integer.
 > - If $n + 2$ is even, then $n + 2 = 2m$ for some integer $m$, so $n = 2m - 2 = 2(m - 1)$, which is even, since $m - 1$ is an integer.
@@ -126,20 +126,20 @@ Last modified: 2026-12-17 17:19:46 (PST)
 >
 > By [Theorem 2](#thm-equivalent-cycle), three conditionals show that all three have the same truth value.
 >
-> - $P_1 \Rightarrow P_2$: if $n = 2k + 1$ ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), then $n + 1 = 2k + 2 = 2(k + 1)$.
+> - $P_1 \Rightarrow P_2$: if $n = 2k + 1$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), then $n + 1 = 2k + 2 = 2(k + 1)$.
 > - $P_2 \Rightarrow P_3$: if $n + 1 = 2m$, then $n - 1 = 2m - 2 = 2(m - 1)$.
 > - $P_3 \Rightarrow P_1$: if $n - 1 = 2j$, then $n = 2j + 1$.
 >
-> In each step the new multiplier, $k + 1$, $m - 1$ or $j$, is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)). Proving all six conditionals between pairs would have taken twice as many steps.
+> In each step the new multiplier, $k + 1$, $m - 1$ or $j$, is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)). Proving all six conditionals between pairs would have taken twice as many steps.
 
 > **NOTE:**
 >
 > **Example 3 (Three equivalent statements)**  
 >
-> Let $n$ be an [integer](../chapters/direct-proof.llms.md#def-integers), and let:
+> Let $n$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let:
 >
-> - $P_1$ be “$n$ is [even](../chapters/direct-proof.llms.md#def-even-odd)”;
-> - $P_2$ be “$n + 1$ is [odd](../chapters/direct-proof.llms.md#def-odd)”;
+> - $P_1$ be “$n$ is [even](../chapters/divisibility.llms.md#def-even-odd)”;
+> - $P_2$ be “$n + 1$ is [odd](../chapters/divisibility.llms.md#def-odd)”;
 > - $P_3$ be “$n + 2$ is even”.
 >
 > If $n = 2m$, then $n + 1 = 2m + 1$, so $P_1 \Rightarrow P_2$. If $n + 1 = 2m + 1$, then $n + 2 = 2(m + 1)$, so $P_2 \Rightarrow P_3$. If $n + 2 = 2m$, then $n = 2(m - 1)$, so $P_3 \Rightarrow P_1$. By [a cycle of conditionals](#thm-equivalent-cycle), the three [propositions](../chapters/propositional-logic.llms.md#def-proposition) are all true or all false. Three conditionals were enough, where checking each pair both ways would take six.
@@ -184,11 +184,11 @@ Last modified: 2026-12-17 17:19:46 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (A constructive proof)** Claim: there are [integers](../chapters/direct-proof.llms.md#def-integers) $m$ and $n$ with $m + n = 1$.
+> **Example 5 (A constructive proof)** Claim: there are [integers](../chapters/divisibility.llms.md#def-integers) $m$ and $n$ with $m + n = 1$.
 >
 > Proof: take $m = 0$ and $n = 1$. Then $m + n = 0 + 1 = 1$.
 >
-> This [proof](../chapters/direct-proof.llms.md#def-proof) is a [constructive proof](#def-constructive-proof), since it names an [integer](../chapters/direct-proof.llms.md#def-integers) for each of the two [existential quantifiers](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier).
+> This [proof](../chapters/direct-proof.llms.md#def-proof) is a [constructive proof](#def-constructive-proof), since it names an [integer](../chapters/divisibility.llms.md#def-integers) for each of the two [existential quantifiers](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier).
 
 > **NOTE:**
 >
@@ -221,9 +221,9 @@ Last modified: 2026-12-17 17:19:46 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (A non-constructive proof)** Claim: among any three [integers](../chapters/direct-proof.llms.md#def-integers), there are two that are both [even](../chapters/direct-proof.llms.md#def-even-odd) or both [odd](../chapters/direct-proof.llms.md#def-odd).
+> **Example 7 (A non-constructive proof)** Claim: among any three [integers](../chapters/divisibility.llms.md#def-integers), there are two that are both [even](../chapters/divisibility.llms.md#def-even-odd) or both [odd](../chapters/divisibility.llms.md#def-odd).
 >
-> Proof: each [integer](../chapters/direct-proof.llms.md#def-integers) is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.
+> Proof: each [integer](../chapters/divisibility.llms.md#def-integers) is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.
 >
 > This [proof](../chapters/direct-proof.llms.md#def-proof) is a [non-constructive proof](#def-nonconstructive-proof), since it does not say which two of the integers share their parity.
 
@@ -252,9 +252,9 @@ Last modified: 2026-12-17 17:19:46 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (A disproof)** Claim: every [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) is [odd](../chapters/direct-proof.llms.md#def-odd).
+> **Example 9 (A disproof)** Claim: every [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) is [odd](../chapters/divisibility.llms.md#def-odd).
 >
-> [Disproof](#def-disproof): the [integer](../chapters/direct-proof.llms.md#def-integers) $2$ is prime, and $2$ is not odd, since $2 = 2k + 1$ would need $k = 1/2$, which is not an integer. So there is a prime that is not odd, which is the [negation](../chapters/propositional-logic.llms.md#def-not) of the claim.
+> [Disproof](#def-disproof): the [integer](../chapters/divisibility.llms.md#def-integers) $2$ is prime, and $2$ is not odd, since $2 = 2k + 1$ would need $k = 1/2$, which is not an integer. So there is a prime that is not odd, which is the [negation](../chapters/propositional-logic.llms.md#def-not) of the claim.
 >
 > This disproof gives a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample), $2$.
 
@@ -272,7 +272,7 @@ Last modified: 2026-12-17 17:19:46 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. The proposition is false. Applying [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential) to each of its two quantifiers in turn, its negation is “for all integers $m$ and $n$, $6m + 4n \ne 3$”, and we prove that. Let $m$ and $n$ be integers. Then $6m + 4n = 2(3m + 2n)$, and $3m + 2n$ is an integer ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n$ is even ([Definition: Even integer](../chapters/direct-proof.llms.md#def-even-odd)). But $3 = 2 \cdot 1 + 1$ is odd ([Definition: Odd integer](../chapters/direct-proof.llms.md#def-odd)), and no integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/direct-proof.llms.md#rem-integer-closure)), so $6m + 4n \ne 3$.
+> *Solution 6*. The proposition is false. Applying [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential) to each of its two quantifiers in turn, its negation is “for all integers $m$ and $n$, $6m + 4n \ne 3$”, and we prove that. Let $m$ and $n$ be integers. Then $6m + 4n = 2(3m + 2n)$, and $3m + 2n$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $6m + 4n$ is even ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)). But $3 = 2 \cdot 1 + 1$ is odd ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), and no integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $6m + 4n \ne 3$.
 
 > **NOTE:**
 >

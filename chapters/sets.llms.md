@@ -6,7 +6,7 @@ Elements, set-builder notation, cardinality and products
 
 Published
 
-Last modified: 2026-12-17 17:19:46 (PST)
+Last modified: 2026-12-17 17:38:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -82,17 +82,17 @@ flowchart TB
 >
 > **Example 2 (Rosters of vowels and odd integers)**  
 >
-> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the [odd integers](../chapters/direct-proof.llms.md#def-odd) from $1$ to $99$ are ${\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}$, where the ellipsis stands for the odd integers from $7$ to $97$. Listing an element twice does not add an element, and the order of the list does not matter: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$, ${\mathopen{}\left\{e, a\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
+> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the [odd integers](../chapters/divisibility.llms.md#def-odd) from $1$ to $99$ are ${\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}$, where the ellipsis stands for the odd integers from $7$ to $97$. Listing an element twice does not add an element, and the order of the list does not matter: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$, ${\mathopen{}\left\{e, a\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
 
 > **NOTE:**
 >
-> **Definition 4 (Natural numbers)** The **[natural numbers](https://en.wiktionary.org/wiki/natural_numbers)** are $0$ and the [positive integers](../chapters/direct-proof.llms.md#def-positive-integer), as the international standard on mathematical signs and symbols defines them ([International Organization for Standardization 2019](#ref-iso80000_2_2019); [Wikipedia contributors 2026j](#ref-wikipedia_natural_number)):
+> **Definition 4 (Natural numbers)** The **[natural numbers](https://en.wiktionary.org/wiki/natural_numbers)** are $0$ and the [positive integers](../chapters/divisibility.llms.md#def-positive-integer), as the international standard on mathematical signs and symbols defines them ([International Organization for Standardization 2019](#ref-iso80000_2_2019); [Wikipedia contributors 2026j](#ref-wikipedia_natural_number)):
 >
 > $$\mathbb{N}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}$$
 
 > **NOTE:**
 >
-> **Definition 5 (Non-negative integers)** The **[non-negative integers](https://en.wikipedia.org/wiki/Non-negative_integers)** are the [integers](../chapters/direct-proof.llms.md#def-integers) greater than or equal to $0$: $0, 1, 2, 3, \ldots$
+> **Definition 5 (Non-negative integers)** The **[non-negative integers](https://en.wikipedia.org/wiki/Non-negative_integers)** are the [integers](../chapters/divisibility.llms.md#def-integers) greater than or equal to $0$: $0, 1, 2, 3, \ldots$
 
 > **NOTE:**
 >
@@ -123,7 +123,7 @@ flowchart TB
 > - The words vary too. “Positive integers” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “non-negative integers” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous. “Whole numbers” usually includes $0$, but can also mean all of the integers, negative ones included. “Counting numbers” usually starts at $1$, but some sources include $0$.
 > - Some older texts write $J$ for the natural numbers.
 >
-> When a statement needs its numbers to start at $1$, these notes say “[positive integer](../chapters/direct-proof.llms.md#def-positive-integer)” instead of “natural number”.
+> When a statement needs its numbers to start at $1$, these notes say “[positive integer](../chapters/divisibility.llms.md#def-positive-integer)” instead of “natural number”.
 >
 > Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1388446538), which cites ISO 80000-2:2019 and the textbooks using each notation.
 
@@ -165,7 +165,7 @@ flowchart TB
 > | Symbol | Name | Elements |
 > |:--:|:---|:---|
 > | $\mathbb{N}$ | [natural numbers](#def-natural-numbers) | $0, 1, 2, \ldots$ |
-> | $\mathbb{Z}$ | [integers](../chapters/direct-proof.llms.md#def-integers) | $\ldots, -2, -1, 0, 1, 2, \ldots$ |
+> | $\mathbb{Z}$ | [integers](../chapters/divisibility.llms.md#def-integers) | $\ldots, -2, -1, 0, 1, 2, \ldots$ |
 > | $\mathbb{Q}$ | [rational numbers](../chapters/contrapositive-contradiction.llms.md#def-rational-numbers) | fractions $\frac{a}{b}$ of integers with $b \ne 0$ |
 > | $\mathbb{R}$ | [real numbers](#def-real-numbers) | decimal expansions |
 
@@ -189,7 +189,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Even die rolls in set-builder notation)** ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is the set of [even](../chapters/direct-proof.llms.md#def-even-odd) rolls, and ${\mathopen{}\left\{x \in \mathbb{R}: x > 0\right\}\mathclose{}}$ is the set of positive [real numbers](#def-real-numbers).
+> **Example 6 (Even die rolls in set-builder notation)** ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is the set of [even](../chapters/divisibility.llms.md#def-even-odd) rolls, and ${\mathopen{}\left\{x \in \mathbb{R}: x > 0\right\}\mathclose{}}$ is the set of positive [real numbers](#def-real-numbers).
 
 > **NOTE:**
 >
@@ -302,7 +302,7 @@ flowchart TB
 >
 > - ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ is countable, because it is finite.
 > - The [non-negative integers](#def-nonnegative-integers) ${\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}}$ are countably infinite: the sequence $0, 1, 2, \ldots$ lists them.
-> - The [integers](../chapters/direct-proof.llms.md#def-integers) are countably infinite too: the sequence $0, 1, -1, 2, -2, 3, -3, \ldots$ lists every one of them.
+> - The [integers](../chapters/divisibility.llms.md#def-integers) are countably infinite too: the sequence $0, 1, -1, 2, -2, 3, -3, \ldots$ lists every one of them.
 
 > **NOTE:**
 >
