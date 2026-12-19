@@ -64,14 +64,14 @@ Authoritative style guides:
   They began as verbatim copies of the `mds` files, which are named `_<type>-<stem>.qmd`;
   the rename changed no content, so every `#id` survives
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx and run `quarto update Morrison-Lab/qwx`; the same files serve mcs, ifp, dsc and csci201).
+  fix them in qwx and run `quarto update Morrison-Lab/qwx`; the same files serve mcs, ifp, dsc, and csci201).
   `cross-page-refs.lua` turns a cross-reference to a div on another page (`@def-predicate`, cited by an mds definition) into a link to that page;
   Quarto resolves `@id` only within a page, so without it the reference renders as "?@def-predicate".
   It also repoints the links mds text carries (`[text](#def-foo)`, `[text](number-systems.qmd#def-foo)`) at the page here that defines the id,
   and leaves an id no page here defines alone (`cross-page-refs: fallbacks: []` in `_quarto.yml`).
   mcs has no notes submodule since mcs#133.
   To cite another lab site's id, write `@mds:def-foo` or `[text](@mds:def-foo)`, which `cross-site-xrefs.lua` links from that site's published `anchor-index.json`.
-  `a11y.lua`, with `a11y.css` and `a11y.js`, fixes the accessibility problems the WCAG 2.1 AA audit found ([csci201#203](https://github.com/Morrison-Lab/csci201/issues/203)).
+  `a11y.lua`, with `a11y.css` and `a11y.js`, fixes [the accessibility problems the WCAG 2.1 AA audit found](https://github.com/Morrison-Lab/csci201/issues/203).
   `label-first.lua`, listed by path for PDF only, runs after Quarto's own filters: it moves the `\label` of each remark and solution from the end of its environment to just after its title,
   because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
