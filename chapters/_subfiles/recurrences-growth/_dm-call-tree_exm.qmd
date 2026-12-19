@@ -1,0 +1,84 @@
+::: {#exm-dm-call-tree}
+#### The calls that `(dm 3)` makes
+
+@fig-dm-call-tree draws the calls that `(dm 3)` of @exr-twice-calls makes as a [tree](@dsc:def-rooted-tree),
+with each call joined to the two calls it makes.
+The calls of `(dm 0)` are the leaves.
+Each level has twice as many calls as the level above it,
+so the tree has $2^3 = 8$ leaves, as @thm-twice-base-calls says.
+
+::: {#fig-dm-call-tree}
+
+```{r}
+#| label: dm-call-tree-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   A tree with four levels. The root is (dm 3). It has two children
+#|   (dm 2), each has two children (dm 1), and each of those has two
+#|   children (dm 0). The bottom level holds eight calls of (dm 0),
+#|   shaded orange.
+
+top_n <- 3
+levels <- 0:top_n
+nodes <- do.call(rbind, lapply(levels, function(depth) {
+  width <- 2^depth
+  data.frame(
+    depth = depth,
+    index = seq_len(width),
+    x = (seq_len(width) - 0.5) / width,
+    label = paste0("(dm ", top_n - depth, ")")
+  )
+}))
+children <- nodes[nodes$depth > 0, ]
+parents <- nodes[match(
+  paste(children$depth - 1, ceiling(children$index / 2)),
+  paste(nodes$depth, nodes$index)
+), ]
+edges <- data.frame(
+  x = parents$x, y = -parents$depth,
+  xend = children$x, yend = -children$depth
+)
+nodes$leaf <- nodes$depth == top_n
+
+call_tree_plot <- ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    data = edges,
+    mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+    colour = "grey50"
+  ) +
+  ggplot2::geom_label(
+    data = nodes,
+    mapping = ggplot2::aes(x = x, y = -depth, label = label, fill = leaf),
+    family = "mono",
+    size = 3
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "white", "TRUE" = "#E69F00"),
+    guide = "none"
+  ) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.3)) +
+  ggplot2::theme_void()
+
+call_tree_plot
+```
+
+The calls that `(dm 3)` makes, with the $2^3 = 8$ calls of `(dm 0)` shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: dm-call-tree-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
