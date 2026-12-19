@@ -15,16 +15,22 @@
 #'   rule does to build each element from the one before, such as
 #'   `c("add 1", "add 1")`.
 #' @param more Whether to end with an arrow to "...", for a set that goes on.
+#' @param parse Whether to read `elements` as plotmath, such as `"lambda"`
+#'   for the empty string.
+#'   Plotmath draws a Greek letter on every graphics device, where a literal
+#'   one fails on the PDF device.
 #' @returns A ggplot.
 #' @noRd
-plot_build_chain <- function(elements, steps, more = FALSE) {
+plot_build_chain <- function(elements, steps, more = FALSE, parse = FALSE) {
   stopifnot(
     is.character(elements),
     is.character(steps),
     length(elements) >= 1,
     length(steps) == length(elements) - 1,
     is.logical(more),
-    length(more) == 1
+    length(more) == 1,
+    is.logical(parse),
+    length(parse) == 1
   )
   n_elements <- length(elements)
   kinds <- c(
@@ -85,6 +91,7 @@ plot_build_chain <- function(elements, steps, more = FALSE) {
         x = .data$x, y = .data$y, label = .data$label, fill = .data$kind
       ),
       size = 3.8,
+      parse = parse,
       key_glyph = "rect"
     )
   if (more) {
