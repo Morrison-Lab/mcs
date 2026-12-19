@@ -1,0 +1,70 @@
+::: {#exm-double-plus-power-closed-plot}
+#### Plotting $b_n$ against $n \cdot 2^n$
+
+@fig-double-plus-power-closed plots the terms $b_0, b_1, \ldots, b_8$ that the [recurrence relation](#def-recurrence-relation) of @exm-double-plus-power-sequence gives, as points,
+against the [closed form](#def-closed-form) $n \cdot 2^n$ of @thm-double-plus-power-closed, as a curve.
+Every point lies on the curve.
+
+::: {#fig-double-plus-power-closed}
+
+```{r}
+#| label: double-plus-power-closed-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   A curve of n times 2 to the n for n from 0 to 8, rising from 0 to
+#|   2048, with nine points at n = 0, 1, ..., 8 for the terms b_n that
+#|   the recurrence relation gives. Each point sits on the curve.
+
+b_term <- function(n) {
+  if (n == 0) {
+    return(0)
+  }
+  2 * b_term(n - 1) + 2^n
+}
+
+terms <- data.frame(n = 0:8)
+terms$value <- vapply(terms$n, b_term, numeric(1))
+curve_n <- seq(0, 8, by = 0.05)
+closed_form <- data.frame(n = curve_n, value = curve_n * 2^curve_n)
+
+closed_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = closed_form,
+    mapping = ggplot2::aes(x = n, y = value),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = terms,
+    mapping = ggplot2::aes(x = n, y = value),
+    colour = "#D55E00",
+    size = 2
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = 0:8 # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(x = "Index, n", y = "Value") +
+  ggplot2::theme_minimal()
+
+closed_plot
+```
+
+The terms $b_n$ from the [recurrence relation](#def-recurrence-relation) (points) and the [closed form](#def-closed-form) $n \cdot 2^n$ (curve).
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: double-plus-power-closed-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

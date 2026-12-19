@@ -1,0 +1,73 @@
+::: {#exm-double-plus-power-unrolling-plot}
+#### Picturing the unrolling of $b_5$
+
+@fig-double-plus-power-unrolling draws the lines of @exm-double-plus-power-iteration for $n = 5$ and $k = 0, 1, \ldots, 5$.
+Each bar has length $b_5 = 160$.
+Its blue part is $2^k b_{5-k}$.
+Its orange part is $k \cdot 2^5$.
+Each step moves $2^5 = 32$ from the first part to the second,
+until at $k = 5$ the first part is $2^5 b_0 = 0$.
+
+::: {#fig-double-plus-power-unrolling}
+
+```{r}
+#| label: double-plus-power-unrolling-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.2
+#| fig-alt: >-
+#|   Six horizontal bars, one for each k from 0 to 5, each 160 long.
+#|   Each bar has a blue part, 2 to the k times b of 5 minus k, and an
+#|   orange part, k times 2 to the 5. The blue part shrinks by 32 at each
+#|   step: 160, 128, 96, 64, 32 and 0, while the orange part grows from 0
+#|   to 160.
+
+b_term <- function(n) {
+  if (n == 0) {
+    return(0)
+  }
+  2 * b_term(n - 1) + 2^n
+}
+
+top_n <- 5
+steps <- 0:top_n
+left_over <- vapply(top_n - steps, b_term, numeric(1)) * 2^steps
+unrolled <- steps * 2^top_n
+bars <- data.frame(
+  k = factor(rep(steps, 2), levels = rev(steps)),
+  value = c(left_over, unrolled),
+  part = rep(c("2^k b(5 - k)", "k 2^5"), each = length(steps))
+)
+
+unrolling_plot <- ggplot2::ggplot(bars) +
+  ggplot2::aes(x = value, y = k, fill = part) +
+  ggplot2::geom_col(width = 0.7) +
+  ggplot2::scale_fill_manual(
+    values = c("2^k b(5 - k)" = "#0072B2", "k 2^5" = "#D55E00"),
+    labels = expression(2^k ~ b[5 - k], k %.% 2^5)
+  ) +
+  ggplot2::labs(x = "Value", y = "Steps, k", fill = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "right")
+
+unrolling_plot
+```
+
+The two parts of $b_5 = 2^k b_{5-k} + k \cdot 2^5$, for $k = 0, 1, \ldots, 5$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: double-plus-power-unrolling-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
