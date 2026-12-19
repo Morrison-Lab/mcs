@@ -3,7 +3,8 @@
 
 @fig-double-plus-power-unrolling draws the lines of @exm-double-plus-power-iteration for $n = 5$ and $k = 0, 1, \ldots, 5$.
 Each bar has length $b_5 = 160$.
-Its blue part is $2^k b_{5-k}$, and its orange part is $k \cdot 2^5$.
+Its blue part is $2^k b_{5-k}$.
+Its orange part is $k \cdot 2^5$.
 Each step moves $2^5 = 32$ from the first part to the second,
 until at $k = 5$ the first part is $2^5 b_0 = 0$.
 
@@ -44,7 +45,8 @@ unrolling_plot <- ggplot2::ggplot(bars) +
   ggplot2::aes(x = value, y = k, fill = part) +
   ggplot2::geom_col(width = 0.7) +
   ggplot2::scale_fill_manual(
-    values = c("2^k b(5 - k)" = "#0072B2", "k 2^5" = "#D55E00")
+    values = c("2^k b(5 - k)" = "#0072B2", "k 2^5" = "#D55E00"),
+    labels = expression(2^k ~ b[5 - k], k %.% 2^5)
   ) +
   ggplot2::labs(x = "Value", y = "Steps, k", fill = NULL) +
   ggplot2::theme_minimal() +
