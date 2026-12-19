@@ -6,11 +6,19 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-18 18:36:38 (PST)
+Last modified: 2026-12-18 18:48:51 (PST)
 
 > **NOTE:**
 >
 > These definitions were taught in the Functional Programming chapter, which moved to [*Introduction to Functional Programming*](https://morrison-lab.github.io/ifp/) on 2026-12-08, and then sat in the [Functions](../chapters/functions.llms.md) chapter until 2026-12-10. They keep the same ids, because the other chapters and the lab’s other notes cite them.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - draw the [parse tree](#def-parse-tree) of an [expression](#def-expression);
+> - say which [function](../chapters/functions.llms.md#def-function) an expression [denotes](#def-denotes);
+> - write an [algorithm](#def-algorithm) as unambiguous steps, and say which function it [computes](#def-computes).
 
 # 1 Expressions and parse trees
 

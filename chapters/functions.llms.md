@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, and operations
 
 Published
 
-Last modified: 2026-12-18 18:36:38 (PST)
+Last modified: 2026-12-18 18:48:51 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -24,6 +24,16 @@ flowchart TB
 > **NOTE:**
 >
 > These definitions were taught in the Functional Programming and Relations chapters, which moved to [*Introduction to Functional Programming*](https://morrison-lab.github.io/ifp/) and [*Discrete Structures for Computing*](https://morrison-lab.github.io/dsc/) on 2026-12-08. They stay here, with the same ids, because the other chapters and the lab’s other notes cite them. Expressions, parse trees and algorithms are in the [Expressions and Algorithms](../chapters/expressions-algorithms.llms.md) chapter.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - name the [argument](#def-argument) and [value](#def-value) of a [function](#def-function), and tell a [constant of a function](#def-constant) from an argument;
+> - tell an [operator](#def-operator) from a [functional](#def-functional);
+> - find a function’s [domain](#def-domain), [codomain](#def-codomain), [image](#def-image), [preimage](#def-preimage), [graph](#def-graph), and [inverse function](#def-inverse-function);
+> - name the [inner function](#def-inner-function) and [outer function](#def-outer-function) of a [composition](#def-composition);
+> - check whether a [set](../chapters/sets.llms.md#def-set) is [closed under an operation](#def-closed-under).
 
 # 1 Functions, arguments and values
 

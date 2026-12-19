@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-18 18:36:38 (PST)
+Last modified: 2026-12-18 18:48:51 (PST)
 
 > **NOTE:**
 >
@@ -19,6 +19,16 @@ Last modified: 2026-12-18 18:36:38 (PST)
 > - the pigeonhole principle.
 >
 > Everything else is new: the exercises, the examples, the theorems’ wording and their proofs.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - count a [union](../chapters/set-operations.llms.md#def-union) of [disjoint sets](../chapters/set-operations.llms.md#def-disjoint-sets) with the [addition principle](#thm-addition-principle);
+> - count a [Cartesian product](../chapters/sets.llms.md#def-cartesian-product) with the [product principle](#thm-product-principle);
+> - count the $k$-permutations of a [set](../chapters/sets.llms.md#def-set), and its [subsets](../chapters/subsets.llms.md#def-subset) of size $k$ with a [binomial coefficient](../chapters/subsets.llms.md#def-binomial-coefficient);
+> - count a union of two sets that overlap with [inclusion-exclusion](#thm-inclusion-exclusion);
+> - show that two [elements](../chapters/sets.llms.md#def-element) share an [image](../chapters/functions.llms.md#def-image) with the [pigeonhole principle](#thm-pigeonhole).
 
 > **NOTE:**
 >

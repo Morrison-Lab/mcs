@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-18 18:36:38 (PST)
+Last modified: 2026-12-18 18:48:51 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -38,6 +38,17 @@ flowchart TB
 > - the exercises and the other examples;
 > - the fundamental theorem of arithmetic and its proof;
 > - the text of the false proof.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - write a [proof by induction](#def-proof-by-induction), with its [base case](#def-proof-by-induction), [induction hypothesis](#def-proof-by-induction), and inductive step;
+> - prove what a sum equals, such as a [geometric sum](#exm-geometric-sum), by [induction](#def-proof-by-induction);
+> - start an induction at any [integer](../chapters/divisibility.llms.md#def-integers);
+> - write a [proof by strong induction](#def-strong-induction);
+> - find the [terms](#def-sequence-term) of a [recursively defined sequence](#def-recursive-sequence);
+> - find the step that fails in a [false proof by induction](#sec-induction-fails).
 
 > **NOTE:**
 >

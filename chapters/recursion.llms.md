@@ -6,7 +6,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-18 18:36:38 (PST)
+Last modified: 2026-12-18 18:48:51 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -43,6 +43,16 @@ flowchart TB
 > The section on [Bezout’s identity](#thm-bezout) follows Sections 4.4 and 6.2 of the same notes: the definition of an [integer linear combination](#def-integer-combination), Bezout’s identity with its [proof by strong induction](../chapters/induction.llms.md#def-strong-induction), and the [theorem](../chapters/direct-proof.llms.md#def-theorem) that $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when $\gcd(a, n) = 1$.
 >
 > Everything else is new: the exercises, the other examples, the Racket functions, the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), the other theorems and their [proofs](../chapters/direct-proof.llms.md#def-proof).
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - give a [recursive definition](#def-recursive-definition) of a [sequence](../chapters/induction.llms.md#def-sequence) or a [set](#def-recursive-set), with its [base case](#def-recursive-definition);
+> - build [strings](#def-string) and [palindromes](#def-palindrome) from their [recursive definitions](#def-recursive-definition);
+> - write a [recursive algorithm](#def-recursive-algorithm) in Racket, such as one on [lists](#def-list);
+> - find a [greatest common divisor](#def-gcd) with [Euclid’s algorithm](#def-euclids-algorithm), and an [inverse modulo](#def-modular-inverse) $n$;
+> - prove a property of a [recursively defined set](#def-recursive-set) with [structural induction](#def-structural-induction).
 
 > **NOTE:**
 >
