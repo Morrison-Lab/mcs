@@ -1,0 +1,40 @@
+::: {#exm-string-build}
+#### Building $\mathtt{GAT}$ step by step
+
+@fig-string-build draws the three steps of @exm-string.
+The [base case](#def-recursive-set) gives the empty [string](#def-string) $\lambda$,
+and each application of the rule adds one symbol of the [alphabet](#def-alphabet) $\Sigma$ to the end.
+
+```{r}
+#| label: fig-string-build
+#| echo: false
+#| fig-width: 7
+#| fig-height: 1.5
+#| fig-cap: The string GAT, built from the empty string by the rule.
+#| fig-alt: >-
+#|   Four boxes in a row, labeled lambda, G, GA and GAT.
+#|   The box for lambda is shaded as built by the base case,
+#|   and the others are shaded as built by the recursive rule.
+#|   Arrows between the boxes are labeled add G, add A and add T.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_build_chain.R"))
+print(plot_build_chain(
+  elements = c("lambda", "G", "GA", "GAT"),
+  steps = c("add G", "add A", "add T"),
+  parse = TRUE
+))
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-string-build
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
