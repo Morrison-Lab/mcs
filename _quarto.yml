@@ -35,12 +35,13 @@ course-notes:
   site-url: "https://morrison-lab.github.io/mcs/"
 
 filters:
-  # Turns @mcs:def-function, a label on another lab notes site, into a link
-  # to it (qwt#230); first, so later filters see links, not citations.
-  - cross-site-xrefs.lua
-  # Runs first, so a cited id on another page becomes a link before
-  # Quarto's cross-reference filter marks it unresolved.
-  - cross-page-refs.lua
+  # The lab's shared filters, from Morrison-Lab/qwx (update with
+  # `quarto update Morrison-Lab/qwx`, never by hand): cross-site-xrefs.lua
+  # turns @mds:def-foo into a link to that site; cross-page-refs.lua turns a
+  # cited id on another page into a link before Quarto's cross-reference
+  # filter marks it unresolved; a11y.lua fixes accessibility (csci201#203).
+  # First, so later filters see links, not citations.
+  - Morrison-Lab/qwx
   # Adds a "WWU courses" note from the CSCI 201 course-connections data.
   - course-notes
   # Puts a "how this page connects" diagram, from the CSCI 201 topic map,
@@ -73,7 +74,7 @@ format:
       - _extensions/coatless-quarto/custom-callout/fa.lua
       # Keeps each remark's and solution's \label with its title, so a
       # callout box split across pages cannot drop it (see the filter).
-      - path: label-first.lua
+      - path: _extensions/Morrison-Lab/qwx/label-first.lua
         at: post-render
     include-in-header:
       text: |
