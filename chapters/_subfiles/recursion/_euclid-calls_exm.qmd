@@ -1,0 +1,43 @@
+::: {#exm-euclid-calls}
+#### The calls of Euclid's algorithm on 252 and 198
+
+@fig-euclid-calls draws [Euclid's algorithm](#def-euclids-algorithm) on the pairs of @sol-euclid-trace.
+Each call passes the second number and the [remainder](#def-remainder) to the next call,
+until $\gcd(18, 0)$ answers 18 by the [base case](#def-recursive-algorithm).
+Every earlier call returns that same 18, since the recursive rule adds nothing to it.
+
+```{r}
+#| label: fig-euclid-calls
+#| echo: false
+#| fig-width: 9
+#| fig-height: 1.8
+#| fig-cap: The calls that compute $\gcd(252, 198)$, and the value each call returns.
+#| fig-alt: >-
+#|   Five boxes in a row, labeled gcd(252, 198), gcd(198, 54), gcd(54, 36),
+#|   gcd(36, 18) and gcd(18, 0).
+#|   An arrow labeled calls points from each box to the next one on its right.
+#|   The last box, gcd(18, 0), is shaded as the base case.
+#|   Arrows below the boxes point left, and each is labeled returns 18.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_call_chain.R"))
+plot_call_chain(
+  calls = c(
+    "gcd(252, 198)", "gcd(198, 54)", "gcd(54, 36)", "gcd(36, 18)", "gcd(18, 0)"
+  ),
+  returns = rep("18", 5)
+)
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-euclid-calls
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
