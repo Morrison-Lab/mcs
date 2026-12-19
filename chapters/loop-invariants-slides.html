@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 18:48:51 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 21:38:08 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -359,6 +359,15 @@
 <p>Everything else is new: the algorithms, the exercises, the examples, the theorems and their proofs.</p>
 </div>
 </div>
+</div>
+</section><section class="slide level2"><div id="obj-loop-invariants" class="objectives">
+<p>After this chapter, you can:</p>
+<ul>
+<li>state an <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>’s goal as a <a href="#/def-precondition">precondition</a> and a <a href="#/def-postcondition">postcondition</a>;</li>
+<li>find a <a href="#/def-loop-invariant">loop invariant</a> for a <code>while</code> loop;</li>
+<li>prove that a loop stops, using a <a href="#/def-loop-variant">loop variant</a>;</li>
+<li>prove that an algorithm is a <a href="#/def-correct-algorithm">correct algorithm</a>, using <a href="#/thm-loop-invariant">the loop invariant theorem</a>.</li>
+</ul>
 </div>
 </section><section class="slide level2"><div id="exr-leap-day-loop" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (A music player that froze)</strong></span> Microsoft <a href="https://en.wikipedia.org/wiki/Zune">Zune</a> 30 music players froze on December 31, 2008. Microsoft said that a clock <a href="https://en.wikipedia.org/wiki/Device_driver">driver</a> mishandled the last day of a <a href="https://en.wikipedia.org/wiki/Leap_year">leap year</a> <span class="citation" data-cites="wikipedia_zune_30">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span>. The loop below turns a day number <code>days</code> into a year, counting January 1, 1980 as day 1. It fails in the same way:</p>

@@ -6,7 +6,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-18 18:48:51 (PST)
+Last modified: 2026-12-18 21:38:08 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -34,6 +34,15 @@ flowchart TB
 > The topics of this chapter follow the course calendar and Kameron Decker Harris’s Fall 2026 lecture notes, which name recurrence relations and order of growth as the topics after recursive algorithms. Order of growth is on the [Asymptotic Notation](../chapters/asymptotic-notation.llms.md) page and the [Growth Rates](../chapters/growth-rates.llms.md) page. One idea comes from those notes: the running time of a recursive function is the running time of its recursive call plus the work outside it.
 >
 > Everything else is new: the exercises, the examples, the Racket functions, the [theorems](../chapters/direct-proof.llms.md#def-theorem), and their [proofs](../chapters/direct-proof.llms.md#def-proof). The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `pal` comes from an earlier chapter of these notes.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - compute terms of a [sequence](../chapters/induction.llms.md#def-sequence) from a [recurrence relation](#def-recurrence-relation);
+> - guess a [closed form](#def-closed-form) for a recurrence by [iteration](#def-iteration);
+> - prove the guess by [induction](../chapters/induction.llms.md#def-proof-by-induction);
+> - write a recurrence for the [running time](#def-running-time) of a recursive [function](../chapters/functions.llms.md#def-function).
 
 > **NOTE:**
 >

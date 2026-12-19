@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-18 18:48:51 (PST)
+Last modified: 2026-12-18 21:38:08 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -40,6 +40,15 @@ flowchart TB
 > Kameron Decker Harris’s Fall 2026 lecture notes and the course calendar choose the topics of this chapter. Those notes name [recurrence relations](../chapters/recurrences-growth.llms.md#def-recurrence-relation) and order of growth as the topics after [recursive algorithms](../chapters/recursion.llms.md#def-recursive-algorithm). Recurrence relations are on the [Recurrence Relations](../chapters/recurrences-growth.llms.md) page, and common growth rates on the [Growth Rates](../chapters/growth-rates.llms.md) page.
 >
 > Everything on this page is new: the exercises, the examples, the [theorems](../chapters/direct-proof.llms.md#def-theorem), and their [proofs](../chapters/direct-proof.llms.md#def-proof). The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `pal` comes from an earlier chapter of these notes.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - prove that $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$ from the [definition of big-O](#def-big-o), by finding a [witness](#def-witness);
+> - tell [big-O](#def-big-o), [big-Omega](#def-big-omega), [big-Theta](#def-big-theta), and [little-o](#def-little-o) apart;
+> - prove that one [function](../chapters/functions.llms.md#def-function) is not [big-O](#def-big-o) of another;
+> - compare two growth rates with [the limit test](#thm-limit-test).
 
 # 1 Big-O and its relatives
 

@@ -16,7 +16,7 @@ Common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-18 18:48:51 (PST)
+Last modified: 2026-12-18 21:38:08 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -40,6 +40,14 @@ flowchart TB
 > Kameron Decker Harris’s Fall 2026 lecture notes and the course calendar choose the topics of this chapter. Those notes name [recurrence relations](../chapters/recurrences-growth.llms.md#def-recurrence-relation) and order of growth as the topics after [recursive algorithms](../chapters/recursion.llms.md#def-recursive-algorithm). Recurrence relations are on the [Recurrence Relations](../chapters/recurrences-growth.llms.md) page, and [big-O notation](../chapters/asymptotic-notation.llms.md#def-big-o) on the [Asymptotic Notation](../chapters/asymptotic-notation.llms.md) page.
 >
 > Everything on this page is new: the exercises, the examples, the [algorithms](../chapters/expressions-algorithms.llms.md#def-algorithm) `pal_loop`, `table`, and `pairs`, the [theorems](../chapters/direct-proof.llms.md#def-theorem), and their [proofs](../chapters/direct-proof.llms.md#def-proof). The algorithms `pal` and `root` come from earlier chapters of these notes.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - compute a [logarithm](#def-logarithm) and a [factorial](#def-factorial);
+> - order the common growth rates, from constant to factorial, using [the chain of growth rates](#thm-growth-chain);
+> - count the steps of nested and consecutive loops, and give the count in [big-O](../chapters/asymptotic-notation.llms.md#def-big-o) form.
 
 # 1 Common growth rates
 

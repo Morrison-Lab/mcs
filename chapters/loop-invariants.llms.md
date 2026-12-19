@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-18 18:48:51 (PST)
+Last modified: 2026-12-18 21:38:08 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -42,6 +42,15 @@ flowchart TB
 > - invariants for a loop inside another loop.
 >
 > Everything else is new: the algorithms, the exercises, the examples, the theorems and their proofs.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - state an [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)’s goal as a [precondition](#def-precondition) and a [postcondition](#def-postcondition);
+> - find a [loop invariant](#def-loop-invariant) for a `while` loop;
+> - prove that a loop stops, using a [loop variant](#def-loop-variant);
+> - prove that an algorithm is a [correct algorithm](#def-correct-algorithm), using [the loop invariant theorem](#thm-loop-invariant).
 
 > **NOTE:**
 >

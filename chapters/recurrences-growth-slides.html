@@ -337,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 18:48:51 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 21:38:08 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -353,6 +353,15 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Everything else is new: the exercises, the examples, the Racket functions, the <a href="../chapters/direct-proof.html#def-theorem">theorems</a>, and their <a href="../chapters/direct-proof.html#def-proof">proofs</a>. The <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> <code>pal</code> comes from an earlier chapter of these notes.</p>
 </div>
 </div>
+</div>
+</section><section class="slide level2"><div id="obj-recurrences-growth" class="objectives">
+<p>After this chapter, you can:</p>
+<ul>
+<li>compute terms of a <a href="../chapters/induction.html#def-sequence">sequence</a> from a <a href="#/def-recurrence-relation">recurrence relation</a>;</li>
+<li>guess a <a href="#/def-closed-form">closed form</a> for a recurrence by <a href="#/def-iteration">iteration</a>;</li>
+<li>prove the guess by <a href="../chapters/induction.html#def-proof-by-induction">induction</a>;</li>
+<li>write a recurrence for the <a href="#/def-running-time">running time</a> of a recursive <a href="../chapters/functions.html#def-function">function</a>.</li>
+</ul>
 </div>
 </section><section class="slide level2"><div id="exr-sort-a-million" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Sorting a million numbers)</strong></span> <a href="https://en.wikipedia.org/wiki/Insertion_sort">Insertion sort</a> makes at most <span class="math inline">\(n(n - 1)/2\)</span> comparisons to sort a list of <span class="math inline">\(n\)</span> numbers, and <a href="https://en.wikipedia.org/wiki/Merge_sort">merge sort</a> makes at most <span class="math inline">\(n {\mathopen{}\left\lceil\log_2 n\right\rceil\mathclose{}}\)</span>, where <span class="math inline">\({\mathopen{}\left\lceil x\right\rceil\mathclose{}}\)</span> is the <a href="https://en.wikipedia.org/wiki/Floor_and_ceiling_functions">ceiling</a> of <span class="math inline">\(x\)</span>. Suppose a computer makes <span class="math inline">\(10^9\)</span> comparisons per second. For a list of <span class="math inline">\(n = 10^6\)</span> numbers, about how long does each sort take in the worst case?</p>
