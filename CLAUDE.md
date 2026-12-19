@@ -63,13 +63,17 @@ Authoritative style guides:
   They are named `_<stem>_<type>.qmd`, like the chapter subfiles (`_big-o_def.qmd`).
   They began as verbatim copies of the `mds` files, which are named `_<type>-<stem>.qmd`;
   the rename changed no content, so every `#id` survives
-- `cross-page-refs.lua` --- turns a cross-reference to a div on another page (`@def-predicate`, cited by an mds definition) into a link to that page;
+- `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
+  fix them in qwx and run `quarto update Morrison-Lab/qwx`; the same files serve mcs, ifp, dsc, and csci201).
+  `cross-page-refs.lua` turns a cross-reference to a div on another page (`@def-predicate`, cited by an mds definition) into a link to that page;
   Quarto resolves `@id` only within a page, so without it the reference renders as "?@def-predicate".
   It also repoints the links mds text carries (`[text](#def-foo)`, `[text](number-systems.qmd#def-foo)`) at the page here that defines the id,
   and leaves an id no page here defines alone (`cross-page-refs: fallbacks: []` in `_quarto.yml`).
   mcs has no notes submodule since mcs#133.
-  The same file serves mcs, ifp, and dsc, so change it in all three.
-  To cite another lab site's id, write `@mds:def-foo` or `[text](@mds:def-foo)`, which `cross-site-xrefs.lua` links from that site's published `anchor-index.json`
+  To cite another lab site's id, write `@mds:def-foo` or `[text](@mds:def-foo)`, which `cross-site-xrefs.lua` links from that site's published `anchor-index.json`.
+  `a11y.lua`, with `a11y.css` and `a11y.js`, fixes [the accessibility problems the WCAG 2.1 AA audit found](https://github.com/Morrison-Lab/csci201/issues/203).
+  `label-first.lua`, listed by path for PDF only, runs after Quarto's own filters: it moves the `\label` of each remark and solution from the end of its environment to just after its title,
+  because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
   HTML only: the filter, listed at `pre-ast`, gives each div living in its own subfile (`_*.qmd`) a pencil link that opens that subfile in GitHub's editor
   ([qwt#254](https://github.com/Morrison-Lab/qwt/issues/254)).
@@ -103,8 +107,6 @@ Authoritative style guides:
   update it with `quarto add Morrison-Lab/course-notes`, not by hand).
   It reads `data/course-connections.yml` from the default branch of `Morrison-Lab/csci201` at render time (cached for an hour in `.quarto/course-notes/`) and matches a page by the topics' `url` against `course-notes: site-url:` in `_quarto.yml`, so no page carries a course list;
   edit the data there, not the pages
-- `label-first.lua` --- PDF only, after Quarto's own filters: moves the `\label` of each remark and solution from the end of its environment to just after its title,
-  because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes);
