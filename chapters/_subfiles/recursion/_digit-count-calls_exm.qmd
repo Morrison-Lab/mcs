@@ -1,0 +1,44 @@
+::: {#exm-digit-count-calls}
+#### The calls that count the digits of 2026
+
+@fig-digit-count-calls draws the computation of $d(2026)$ in @exm-digit-count.
+The arrows above the boxes pass smaller and smaller [inputs](#def-argument) to the right,
+until $d(2)$ answers 1 by the [base case](#def-recursive-definition).
+The arrows below carry the values back to the left,
+each 1 more than the one before.
+The arrow left of the first box is the final answer, 4.
+
+```{r}
+#| label: fig-digit-count-calls
+#| echo: false
+#| fig-width: 8
+#| fig-height: 1.8
+#| fig-cap: The calls that compute $d(2026)$, and the value each call returns.
+#| fig-alt: >-
+#|   Four boxes in a row, labeled d(2026), d(202), d(20) and d(2).
+#|   An arrow labeled calls points from each box to the next one on its right.
+#|   The last box, d(2), is shaded as the base case.
+#|   Arrows below the boxes point left and are labeled with the returned values:
+#|   d(2) returns 1, d(20) returns 1 + 1 = 2, d(202) returns 1 + 2 = 3,
+#|   and d(2026) returns 1 + 3 = 4.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_call_chain.R"))
+plot_call_chain(
+  calls = c("d(2026)", "d(202)", "d(20)", "d(2)"),
+  returns = c("1 + 3 = 4", "1 + 2 = 3", "1 + 1 = 2", "1")
+)
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-digit-count-calls
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

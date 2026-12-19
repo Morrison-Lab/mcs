@@ -1,0 +1,61 @@
+::: {#exm-palindrome-calls}
+#### The calls of `pal` on two strings
+
+@fig-palindrome-calls draws the calls of `pal` in @sol-palindrome-trace and @exm-palindrome-recursive.
+In @fig-palindrome-calls-1, each call strips a matching pair of symbols,
+until `pal(v)` answers true by the [base case](#def-recursive-algorithm).
+In @fig-palindrome-calls-2, `pal(ecu)` answers false,
+since `e` and `u` differ.
+Each earlier call returns the same value as the call it made.
+
+```{r}
+#| label: fig-palindrome-calls
+#| echo: false
+#| fig-width: 4.5
+#| fig-height: 1.7
+#| layout-ncol: 2
+#| fig-cap: The calls of `pal`, and the value each call returns.
+#| fig-subcap:
+#|   - '`pal(level)`'
+#|   - '`pal(recur)`'
+#| fig-alt:
+#|   - >-
+#|     Three boxes in a row, labeled pal(level), pal(eve) and pal(v).
+#|     An arrow labeled calls points from each box to the next one.
+#|     The last box, pal(v), is shaded as a call that answers directly.
+#|     Arrows below the boxes point left, and each is labeled returns true.
+#|   - >-
+#|     Two boxes, labeled pal(recur) and pal(ecu),
+#|     with an arrow labeled calls from the first to the second.
+#|     The second box is shaded as a call that answers directly.
+#|     Arrows below the boxes point left, and each is labeled returns false.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_call_chain.R"))
+answers <- "a call that answers directly"
+print(plot_call_chain(
+  calls = c("pal(level)", "pal(eve)", "pal(v)"),
+  returns = rep("true", 3),
+  base = answers,
+  legend_rows = 2
+))
+print(plot_call_chain(
+  calls = c("pal(recur)", "pal(ecu)"),
+  returns = rep("false", 2),
+  base = answers,
+  legend_rows = 2
+))
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-palindrome-calls
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
