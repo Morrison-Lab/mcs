@@ -1,0 +1,55 @@
+::: {#exm-first-rest-cells}
+#### The cons cells of `'(7 2 9)`
+
+@fig-first-rest-cells draws the list `L` of @exm-first-rest as three cons cells.
+Each cell holds an element and an arrow to the rest of the list,
+and the slash in the last cell is `empty`.
+`(first L)` is the element in the first cell,
+and `(rest L)` is the list that starts at the second cell.
+
+```{r}
+#| label: fig-first-rest-cells
+#| echo: false
+#| fig-width: 5
+#| fig-height: 2
+#| fig-cap: The list `'(7 2 9)` as cons cells.
+#| fig-alt: >-
+#|   Three cons cells in a row, each drawn as two boxes.
+#|   The left boxes hold 7, 2 and 9.
+#|   The right box of each of the first two cells holds an arrow
+#|   to the next cell, and the right box of the last cell is crossed out.
+#|   An arrow labeled L points to the first cell,
+#|   an arrow labeled (first L) points up at the 7,
+#|   and an arrow labeled (rest L) points down at the second cell.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_cons_cells.R"))
+print(plot_cons_cells(
+  cells = data.frame(
+    x = c(1, 2.5, 4),
+    y = 0,
+    value = c("7", "2", "9"),
+    rest = c(2, 3, NA),
+    kind = "a cons cell"
+  ),
+  pointers = data.frame(
+    label = c("L", "(rest L)", "(first L)"),
+    to = c(1, 2, 1),
+    side = c("left", "top", "bottom")
+  ),
+  fills = c("a cons cell" = "#CCE5F6")
+))
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-first-rest-cells
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

@@ -1,0 +1,60 @@
+::: {#exm-append-cells}
+#### The cons cells of `(app '(1 2) '(3))`
+
+@fig-append-cells draws the cells of @exm-append.
+`app` builds a new cell for each element of `L`,
+and the last new cell points to the first cell of `M`.
+So `app` copies `L` and shares `M`.
+
+```{r}
+#| label: fig-append-cells
+#| echo: false
+#| fig-width: 5
+#| fig-height: 3
+#| fig-cap: The cells of `L`, `M` and `(app L M)`.
+#| fig-alt: >-
+#|   Five cons cells, each drawn as two boxes.
+#|   At the top, an arrow labeled L points to the cells of L,
+#|   holding 1 and 2, and the last of them is crossed out.
+#|   At the middle right, an arrow labeled M points to the one cell of M,
+#|   holding 3 and crossed out.
+#|   At the bottom, an arrow labeled (app L M) points to two new cells,
+#|   holding 1 and 2, and the second of them has an arrow
+#|   up to the cell of M.
+
+# knitr runs a chapter's chunks in chapters/, so the package's R/ is "../R".
+source(file.path("..", "R", "plot_cons_cells.R"))
+kinds <- c(
+  "a cell of L" = "#F9DDBF",
+  "a cell of M" = "#D5E8C4",
+  "a new cell that app builds" = "#CCE5F6"
+)
+print(plot_cons_cells(
+  cells = data.frame(
+    x = c(1, 2.5, 4, 1, 2.5),
+    y = c(1, 1, 0, -1, -1),
+    value = c("1", "2", "3", "1", "2"),
+    rest = c(2, NA, NA, 5, 3),
+    kind = names(kinds)[c(1, 1, 2, 3, 3)]
+  ),
+  pointers = data.frame(
+    label = c("L", "M", "(app L M)"),
+    to = c(1, 3, 4),
+    side = c("left", "top", "left")
+  ),
+  fills = kinds
+))
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: fig-append-cells
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
