@@ -6,7 +6,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-18 15:39:46 (PST)
+Last modified: 2026-12-18 16:14:22 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -48,12 +48,10 @@ flowchart TB
 >
 > After this chapter, you can:
 >
-> - give a [recursive definition](#def-recursive-definition) of a [sequence](../chapters/induction.llms.md#def-sequence) or of a [recursively defined set](#def-recursive-set);
-> - name the [base case](#def-recursive-definition) and the recursive rule of each;
-> - build the [strings](#def-string) over an [alphabet](#def-alphabet) and the [palindromes](#def-palindrome) from their [recursive definitions](#def-recursive-definition);
-> - write a [recursive algorithm](#def-recursive-algorithm) in Racket, including one on [lists](#def-list), such as [length](#def-list-length) or [append](#def-append);
-> - find the [greatest common divisor](#def-gcd) of two [integers](../chapters/divisibility.llms.md#def-integers) with [Euclid’s algorithm](#def-euclids-algorithm);
-> - find an [inverse modulo](#def-modular-inverse) $n$, or show that none exists, using [Bezout’s identity](#thm-bezout);
+> - give a [recursive definition](#def-recursive-definition) of a [sequence](../chapters/induction.llms.md#def-sequence) or a [set](#def-recursive-set), with its [base case](#def-recursive-definition);
+> - build [strings](#def-string) and [palindromes](#def-palindrome) from their [recursive definitions](#def-recursive-definition);
+> - write a [recursive algorithm](#def-recursive-algorithm) in Racket, such as one on [lists](#def-list);
+> - find a [greatest common divisor](#def-gcd) with [Euclid’s algorithm](#def-euclids-algorithm), and an [inverse modulo](#def-modular-inverse) $n$;
 > - prove a property of a [recursively defined set](#def-recursive-set) with [structural induction](#def-structural-induction).
 
 > **NOTE:**

@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-18 15:39:46 (PST)
+Last modified: 2026-12-18 16:14:22 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -43,11 +43,11 @@ flowchart TB
 >
 > After this chapter, you can:
 >
-> - write a [proof by induction](#def-proof-by-induction), naming its [base case](#def-proof-by-induction), its [induction hypothesis](#def-proof-by-induction), and its inductive step;
-> - prove what a sum equals, such as the [sum of a geometric sequence](#exm-geometric-sum), by [induction](#def-proof-by-induction);
-> - start an induction at an [integer](../chapters/divisibility.llms.md#def-integers) other than 0 or 1;
-> - write a [proof by strong induction](#def-strong-induction), as in the proof of the [fundamental theorem of arithmetic](#thm-fundamental-arithmetic);
-> - find the [terms](#def-sequence-term) of a [recursively defined sequence](#def-recursive-sequence), such as the [Fibonacci sequence](#def-fibonacci-sequence);
+> - write a [proof by induction](#def-proof-by-induction), with its [base case](#def-proof-by-induction), [induction hypothesis](#def-proof-by-induction), and inductive step;
+> - prove what a sum equals, such as a [geometric sum](#exm-geometric-sum), by [induction](#def-proof-by-induction);
+> - start an induction at any [integer](../chapters/divisibility.llms.md#def-integers);
+> - write a [proof by strong induction](#def-strong-induction);
+> - find the [terms](#def-sequence-term) of a [recursively defined sequence](#def-recursive-sequence);
 > - find the step that fails in a [false proof by induction](#sec-induction-fails).
 
 > **NOTE:**
