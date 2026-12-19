@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-18 21:38:08 (PST)
+Last modified: 2026-12-19 12:59:10 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -211,6 +221,48 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Example 6 (Picturing the unrolling of** $b_5$) [Figure 1](#fig-double-plus-power-unrolling) draws the lines of [Example 5](#exm-double-plus-power-iteration) for $n = 5$ and $k = 0, 1, \ldots, 5$. Each bar has length $b_5 = 160$. Its blue part is $2^k b_{5-k}$. Its orange part is $k \cdot 2^5$. Each step moves $2^5 = 32$ from the first part to the second, until at $k = 5$ the first part is $2^5 b_0 = 0$.
+>
+> [![Six horizontal bars, one for each k from 0 to 5, each 160 long. Each bar has a blue part, 2 to the k times b of 5 minus k, and an orange part, k times 2 to the 5. The blue part shrinks by 32 at each step: 160, 128, 96, 64, 32 and 0, while the orange part grows from 0 to 160.](recurrences-growth_files/figure-html/double-plus-power-unrolling-plot-1.png)](recurrences-growth_files/figure-html/double-plus-power-unrolling-plot-1.png "Figure 1: The two parts of b_5 = 2^k b_{5-k} + k \cdot 2^5, for k = 0, 1, \ldots, 5.")
+>
+> Figure 1: The two parts of $b_5 = 2^k b_{5-k} + k \cdot 2^5$, for $k = 0, 1, \ldots, 5$.
+>
+> Show code
+>
+> ``` downlit
+> b_term <- function(n) {
+>   if (n == 0) {
+>     return(0)
+>   }
+>   2 * b_term(n - 1) + 2^n
+> }
+>
+> top_n <- 5
+> steps <- 0:top_n
+> left_over <- vapply(top_n - steps, b_term, numeric(1)) * 2^steps
+> unrolled <- steps * 2^top_n
+> bars <- data.frame(
+>   k = factor(rep(steps, 2), levels = rev(steps)),
+>   value = c(left_over, unrolled),
+>   part = rep(c("2^k b(5 - k)", "k 2^5"), each = length(steps))
+> )
+>
+> unrolling_plot <- ggplot2::ggplot(bars) +
+>   ggplot2::aes(x = value, y = k, fill = part) +
+>   ggplot2::geom_col(width = 0.7) +
+>   ggplot2::scale_fill_manual(
+>     values = c("2^k b(5 - k)" = "#0072B2", "k 2^5" = "#D55E00"),
+>     labels = expression(2^k ~ b[5 - k], k %.% 2^5)
+>   ) +
+>   ggplot2::labs(x = "Value", y = "Steps, k", fill = NULL) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "right")
+>
+> unrolling_plot
+> ```
+
+> **NOTE:**
+>
 > *Remark 1* (Iteration gives a guess). In [Example 5](#exm-double-plus-power-iteration), the formula for general $k$ came from the three cases $k = 1, 2, 3$. Nothing proved that the pattern continues, so the closed form $b_n = n \cdot 2^n$ is still a guess. Induction ([Definition: Proof by induction](../chapters/induction.llms.md#def-proof-by-induction)) turns such a guess into a theorem, with the recurrence relation in the inductive step.
 
 # 3 Checking a closed form by induction
@@ -263,6 +315,50 @@ flowchart TB
 
 > **NOTE:**
 >
+> **Example 7 (Plotting** $b_n$ against $n \cdot 2^n$) [Figure 2](#fig-double-plus-power-closed) plots the terms $b_0, b_1, \ldots, b_8$ that the [recurrence relation](#def-recurrence-relation) of [Example 1](#exm-double-plus-power-sequence) gives, as points, against the [closed form](#def-closed-form) $n \cdot 2^n$ of [Theorem 1](#thm-double-plus-power-closed), as a curve. Every point lies on the curve.
+>
+> [![A curve of n times 2 to the n for n from 0 to 8, rising from 0 to 2048, with nine points at n = 0, 1, ..., 8 for the terms b_n that the recurrence relation gives. Each point sits on the curve.](recurrences-growth_files/figure-html/double-plus-power-closed-plot-1.png)](recurrences-growth_files/figure-html/double-plus-power-closed-plot-1.png "Figure 2: The terms b_n from the recurrence relation (points) and the closed form n \cdot 2^n (curve).")
+>
+> Figure 2: The terms $b_n$ from the [recurrence relation](#def-recurrence-relation) (points) and the [closed form](#def-closed-form) $n \cdot 2^n$ (curve).
+>
+> Show code
+>
+> ``` downlit
+> b_term <- function(n) {
+>   if (n == 0) {
+>     return(0)
+>   }
+>   2 * b_term(n - 1) + 2^n
+> }
+>
+> terms <- data.frame(n = 0:8)
+> terms$value <- vapply(terms$n, b_term, numeric(1))
+> curve_n <- seq(0, 8, by = 0.05)
+> closed_form <- data.frame(n = curve_n, value = curve_n * 2^curve_n)
+>
+> closed_plot <- ggplot2::ggplot() +
+>   ggplot2::geom_line(
+>     data = closed_form,
+>     mapping = ggplot2::aes(x = n, y = value),
+>     colour = "#0072B2"
+>   ) +
+>   ggplot2::geom_point(
+>     data = terms,
+>     mapping = ggplot2::aes(x = n, y = value),
+>     colour = "#D55E00",
+>     size = 2
+>   ) +
+>   ggplot2::scale_x_continuous(
+>     breaks = 0:8 # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::labs(x = "Index, n", y = "Value") +
+>   ggplot2::theme_minimal()
+>
+> closed_plot
+> ```
+
+> **NOTE:**
+>
 > **Theorem 2 (A closed form for** $e_n = 3 e_{n-1} + 2^n$) Let $e_0, e_1, \ldots$ be the sequence with $e_0 = 1$ and $e_n = 3 e_{n-1} + 2^n$ for every integer $n \ge 1$. Then $e_n = 3^{n+1} - 2^{n+1}$, as guessed in [Exercise 4](#exr-triple-plus-power-check), for every non-negative integer ([Definition: Non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
 
 > **NOTE:**
@@ -288,7 +384,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (A guess that fails)** The sequence of [Exercise 4](#exr-triple-plus-power-check) starts $e_0 = 1$, $e_1 = 5$, which are $5^0$ and $5^1$. So one might guess $e_n = 5^n$. The guess fails at $n = 2$, since $e_2 = 19$ and $5^2 = 25$.
+> **Example 8 (A guess that fails)** The sequence of [Exercise 4](#exr-triple-plus-power-check) starts $e_0 = 1$, $e_1 = 5$, which are $5^0$ and $5^1$. So one might guess $e_n = 5^n$. The guess fails at $n = 2$, since $e_2 = 19$ and $5^2 = 25$.
 >
 > An attempt to prove the guess by induction ([Definition: Proof by induction](../chapters/induction.llms.md#def-proof-by-induction)) shows where it goes wrong. Supposing $e_k = 5^k$, the recurrence relation gives
 >
@@ -302,7 +398,56 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (Finding a closed form, then proving it). Iteration ([Definition 5](#def-iteration)) and checking small cases, as in [Exercise 4](#exr-triple-plus-power-check), find a closed form ([Definition 2](#def-closed-form)) to try. Induction proves it, as in [Theorem 1](#thm-double-plus-power-closed) and [Theorem 2](#thm-triple-plus-power-closed), or shows that it is wrong, as in [Example 6](#exm-wrong-guess). A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.
+> **Example 9 (Plotting the wrong guess)** [Figure 3](#fig-wrong-guess) plots the terms $e_0, e_1, \ldots, e_5$ of [Example 8](#exm-wrong-guess) against the guess $5^n$. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:
+>
+> $$5^5 = 3125 > 2660 = 4 e_5.
+> \tag{2}$$
+>
+> [![Two sequences for n from 0 to 5 on a logarithmic vertical axis: the terms e_n (1, 5, 19, 65, 211, 665) in blue and the guess 5 to the n (1, 5, 25, 125, 625, 3125) in orange. They meet at n = 0 and n = 1, and the orange points rise above the blue ones from n = 2 on.](recurrences-growth_files/figure-html/wrong-guess-plot-1.png)](recurrences-growth_files/figure-html/wrong-guess-plot-1.png "Figure 3: The terms e_n and the wrong guess 5^n, on a logarithmic scale.")
+>
+> Figure 3: The terms $e_n$ and the wrong guess $5^n$, on a logarithmic scale.
+>
+> Show code
+>
+> ``` downlit
+> e_term <- function(n) {
+>   if (n == 0) {
+>     return(1)
+>   }
+>   3 * e_term(n - 1) + 2^n
+> }
+>
+> inputs <- 0:5
+> sequences <- rbind(
+>   data.frame(
+>     n = inputs,
+>     value = vapply(inputs, e_term, numeric(1)),
+>     sequence = "e(n)"
+>   ),
+>   data.frame(n = inputs, value = 5^inputs, sequence = "5^n")
+> )
+>
+> wrong_guess_plot <- ggplot2::ggplot(sequences) +
+>   ggplot2::aes(x = n, y = value, colour = sequence) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(size = 2) +
+>   ggplot2::scale_colour_manual(
+>     values = c("e(n)" = "#0072B2", "5^n" = "#D55E00")
+>   ) +
+>   ggplot2::scale_y_log10(
+>     breaks = c(1, 10, 100, 1000), # check-unexplained-choices: allow
+>     labels = c("1", "10", "100", "1000")
+>   ) +
+>   ggplot2::labs(x = "Index, n", y = "Value", colour = NULL) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "right")
+>
+> wrong_guess_plot
+> ```
+
+> **NOTE:**
+>
+> *Remark 2* (Finding a closed form, then proving it). Iteration ([Definition 5](#def-iteration)) and checking small cases, as in [Exercise 4](#exr-triple-plus-power-check), find a closed form ([Definition 2](#def-closed-form)) to try. Induction proves it, as in [Theorem 1](#thm-double-plus-power-closed) and [Theorem 2](#thm-triple-plus-power-closed), or shows that it is wrong, as in [Example 8](#exm-wrong-guess). A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.
 
 # 4 Running times of recursive algorithms
 
@@ -327,7 +472,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (The running time of `pal`)** Take the size ([Remark 3](#rem-size-step)) of the input of `pal` ([Exercise: Is it a palindrome?](../chapters/recursion.llms.md#exr-palindrome-trace)) to be the number $n$ of symbols in the string, and count each call of `pal` as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on `s[2..n-1]` passes the shorter string as a pair of positions in `s`, which takes a fixed number of operations; copying its $n - 2$ symbols into a new string would add about $n$ steps to every call. Let $T(n)$ be the running time ([Definition 6](#def-running-time)). The running time of a call is the running time of its recursive call plus the work outside it.
+> **Example 10 (The running time of `pal`)** Take the size ([Remark 3](#rem-size-step)) of the input of `pal` ([Exercise: Is it a palindrome?](../chapters/recursion.llms.md#exr-palindrome-trace)) to be the number $n$ of symbols in the string, and count each call of `pal` as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on `s[2..n-1]` passes the shorter string as a pair of positions in `s`, which takes a fixed number of operations; copying its $n - 2$ symbols into a new string would add about $n$ steps to every call. Let $T(n)$ be the running time ([Definition 6](#def-running-time)). The running time of a call is the running time of its recursive call plus the work outside it.
 >
 > - When $n \le 1$, `pal` returns without calling itself, so $T(0) = T(1) = 1$.
 > - When $n \ge 2$, the call that takes longest is one whose first and last symbols match, since otherwise `pal` returns at once. It calls `pal` on a string of $n - 2$ symbols, which can be any such string, so $T(n) = T(n - 2) + 1$.
@@ -349,7 +494,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A closed form for the running time of `pal`)** Let $T(0) = T(1) = 1$ and $T(n) = T(n - 2) + 1$ for every integer $n \ge 2$, as in [Example 7](#exm-pal-running-time). Then $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) for every non-negative integer ([Definition: Non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
+> **Theorem 3 (A closed form for the running time of `pal`)** Let $T(0) = T(1) = 1$ and $T(n) = T(n - 2) + 1$ for every integer $n \ge 2$, as in [Example 10](#exm-pal-running-time). Then $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) for every non-negative integer ([Definition: Non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
 
 > **NOTE:**
 >
@@ -432,6 +577,61 @@ flowchart TB
 > **Inductive step.** Let $k \ge 0$ be an integer, and suppose $B(k) = 2^k$. Then $B(k + 1) = 2 B(k) = 2 \cdot 2^k = 2^{k + 1}$.
 >
 > So $B(n) = 2^n$ for every non-negative integer $n$. Each of these calls is a step, so `(dm n)` takes at least $2^n$ steps.
+
+> **NOTE:**
+>
+> **Example 11 (The calls that `(dm 3)` makes)** [Figure 4](#fig-dm-call-tree) draws the calls that `(dm 3)` of [Exercise 6](#exr-twice-calls) makes as a [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree), with each call joined to the two calls it makes. The calls of `(dm 0)` are the leaves. Each level has twice as many calls as the level above it, so the tree has $2^3 = 8$ leaves, as [Theorem 4](#thm-twice-base-calls) says.
+>
+> [![A tree with four levels. The root is (dm 3). It has two children (dm 2), each has two children (dm 1), and each of those has two children (dm 0). The bottom level holds eight calls of (dm 0), shaded orange.](recurrences-growth_files/figure-html/dm-call-tree-plot-1.png)](recurrences-growth_files/figure-html/dm-call-tree-plot-1.png "Figure 4: The calls that (dm 3) makes, with the 2^3 = 8 calls of (dm 0) shaded.")
+>
+> Figure 4: The calls that `(dm 3)` makes, with the $2^3 = 8$ calls of `(dm 0)` shaded.
+>
+> Show code
+>
+> ``` downlit
+> top_n <- 3
+> levels <- 0:top_n
+> nodes <- do.call(rbind, lapply(levels, function(depth) {
+>   width <- 2^depth
+>   data.frame(
+>     depth = depth,
+>     index = seq_len(width),
+>     x = (seq_len(width) - 0.5) / width,
+>     label = paste0("(dm ", top_n - depth, ")")
+>   )
+> }))
+> children <- nodes[nodes$depth > 0, ]
+> parents <- nodes[match(
+>   paste(children$depth - 1, ceiling(children$index / 2)),
+>   paste(nodes$depth, nodes$index)
+> ), ]
+> edges <- data.frame(
+>   x = parents$x, y = -parents$depth,
+>   xend = children$x, yend = -children$depth
+> )
+> nodes$leaf <- nodes$depth == top_n
+>
+> call_tree_plot <- ggplot2::ggplot() +
+>   ggplot2::geom_segment(
+>     data = edges,
+>     mapping = ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+>     colour = "grey50"
+>   ) +
+>   ggplot2::geom_label(
+>     data = nodes,
+>     mapping = ggplot2::aes(x = x, y = -depth, label = label, fill = leaf),
+>     family = "mono",
+>     size = 3
+>   ) +
+>   ggplot2::scale_fill_manual(
+>     values = c("FALSE" = "white", "TRUE" = "#E69F00"),
+>     guide = "none"
+>   ) +
+>   ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.3)) +
+>   ggplot2::theme_void()
+>
+> call_tree_plot
+> ```
 
 > **NOTE:**
 >

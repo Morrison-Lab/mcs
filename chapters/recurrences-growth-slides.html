@@ -12,7 +12,10 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Math for Computer Science – Recurrence Relations</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -337,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 21:38:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-19 12:59:10 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -506,6 +509,24 @@ b_n
 \]</span></span></p>
 <p>This agrees with <a href="#/sol-double-plus-power-terms" class="quarto-xref">Solution&nbsp;2</a>: for example, <span class="math inline">\(5 \cdot 2^5 = 160 = b_5\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-double-plus-power-unrolling-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Picturing the unrolling of <span class="math inline">\(b_5\)</span>)</strong></span> <a href="#/fig-double-plus-power-unrolling" class="quarto-xref">Figure&nbsp;1</a> draws the lines of <a href="#/exm-double-plus-power-iteration" class="quarto-xref">Example&nbsp;5</a> for <span class="math inline">\(n = 5\)</span> and <span class="math inline">\(k = 0, 1, \ldots, 5\)</span>. Each bar has length <span class="math inline">\(b_5 = 160\)</span>. Its blue part is <span class="math inline">\(2^k b_{5-k}\)</span>. Its orange part is <span class="math inline">\(k \cdot 2^5\)</span>. Each step moves <span class="math inline">\(2^5 = 32\)</span> from the first part to the second, until at <span class="math inline">\(k = 5\)</span> the first part is <span class="math inline">\(2^5 b_0 = 0\)</span>.</p>
+<div id="fig-double-plus-power-unrolling" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-double-plus-power-unrolling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The two parts of <span class="math inline">\(b_5 = 2^k b_{5-k} + k \cdot 2^5\)</span>, for <span class="math inline">\(k = 0, 1, \ldots, 5\)</span>.
+</figcaption><div aria-describedby="fig-double-plus-power-unrolling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="recurrences-growth_files/figure-html/double-plus-power-unrolling-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The two parts of b_5 = 2^k b_{5-k} + k \cdot 2^5, for k = 0, 1, \ldots, 5."><img data-src="recurrences-growth_files/figure-html/double-plus-power-unrolling-plot-1.png" alt="Six horizontal bars, one for each k from 0 to 5, each 160 long. Each bar has a blue part, 2 to the k times b of 5 minus k, and an orange part, k times 2 to the 5. The blue part shrinks by 32 at each step: 160, 128, 96, 64, 32 and 0, while the orange part grows from 0 to 160." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="rem-iteration-guess" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Iteration gives a guess). </span>In <a href="#/exm-double-plus-power-iteration" class="quarto-xref">Example&nbsp;5</a>, the formula for general <span class="math inline">\(k\)</span> came from the three cases <span class="math inline">\(k = 1, 2, 3\)</span>. Nothing proved that the pattern continues, so the closed form <span class="math inline">\(b_n = n \cdot 2^n\)</span> is still a guess. Induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>) turns such a guess into a theorem, with the recurrence relation in the inductive step.</p>
 </div>
@@ -566,11 +587,29 @@ e_n = 3 e_{n-1} + 2^n
 </section><section class="slide level2"><div id="thm-double-plus-power-closed" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (A closed form for <span class="math inline">\(b_n = 2 b_{n-1} + 2^n\)</span>)</strong></span> Let <span class="math inline">\(b_0, b_1, \ldots\)</span> be the sequence with <span class="math inline">\(b_0 = 0\)</span> and <span class="math inline">\(b_n = 2 b_{n-1} + 2^n\)</span> for every integer <span class="math inline">\(n \ge 1\)</span> (<a href="#/exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a>). Then <span class="math inline">\(b_n = n \cdot 2^n\)</span> for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-double-plus-power-closed-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Plotting <span class="math inline">\(b_n\)</span> against <span class="math inline">\(n \cdot 2^n\)</span>)</strong></span> <a href="#/fig-double-plus-power-closed" class="quarto-xref">Figure&nbsp;2</a> plots the terms <span class="math inline">\(b_0, b_1, \ldots, b_8\)</span> that the <a href="#/def-recurrence-relation">recurrence relation</a> of <a href="#/exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a> gives, as points, against the <a href="#/def-closed-form">closed form</a> <span class="math inline">\(n \cdot 2^n\)</span> of <a href="#/thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a>, as a curve. Every point lies on the curve.</p>
+<div id="fig-double-plus-power-closed" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-double-plus-power-closed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The terms <span class="math inline">\(b_n\)</span> from the <a href="#/def-recurrence-relation">recurrence relation</a> (points) and the <a href="#/def-closed-form">closed form</a> <span class="math inline">\(n \cdot 2^n\)</span> (curve).
+</figcaption><div aria-describedby="fig-double-plus-power-closed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="recurrences-growth_files/figure-html/double-plus-power-closed-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The terms b_n from the recurrence relation (points) and the closed form n \cdot 2^n (curve)."><img data-src="recurrences-growth_files/figure-html/double-plus-power-closed-plot-1.png" alt="A curve of n times 2 to the n for n from 0 to 8, rising from 0 to 2048, with nine points at n = 0, 1, ..., 8 for the terms b_n that the recurrence relation gives. Each point sits on the curve." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="thm-triple-plus-power-closed" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A closed form for <span class="math inline">\(e_n = 3 e_{n-1} + 2^n\)</span>)</strong></span> Let <span class="math inline">\(e_0, e_1, \ldots\)</span> be the sequence with <span class="math inline">\(e_0 = 1\)</span> and <span class="math inline">\(e_n = 3 e_{n-1} + 2^n\)</span> for every integer <span class="math inline">\(n \ge 1\)</span>. Then <span class="math inline">\(e_n = 3^{n+1} - 2^{n+1}\)</span>, as guessed in <a href="#/exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a>, for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-wrong-guess" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A guess that fails)</strong></span> The sequence of <a href="#/exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a> starts <span class="math inline">\(e_0 = 1\)</span>, <span class="math inline">\(e_1 = 5\)</span>, which are <span class="math inline">\(5^0\)</span> and <span class="math inline">\(5^1\)</span>. So one might guess <span class="math inline">\(e_n = 5^n\)</span>. The guess fails at <span class="math inline">\(n = 2\)</span>, since <span class="math inline">\(e_2 = 19\)</span> and <span class="math inline">\(5^2 = 25\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (A guess that fails)</strong></span> The sequence of <a href="#/exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a> starts <span class="math inline">\(e_0 = 1\)</span>, <span class="math inline">\(e_1 = 5\)</span>, which are <span class="math inline">\(5^0\)</span> and <span class="math inline">\(5^1\)</span>. So one might guess <span class="math inline">\(e_n = 5^n\)</span>. The guess fails at <span class="math inline">\(n = 2\)</span>, since <span class="math inline">\(e_2 = 19\)</span> and <span class="math inline">\(5^2 = 25\)</span>.</p>
 <p>An attempt to prove the guess by induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>) shows where it goes wrong. Supposing <span class="math inline">\(e_k = 5^k\)</span>, the recurrence relation gives</p>
 <p><span id="eqn-164ed5b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -581,8 +620,29 @@ e_{k + 1}
 \]</span></span></p>
 <p>and the inductive step needs this to equal <span class="math inline">\(5^{k + 1} = 5 \cdot 5^k\)</span>, which happens only when <span class="math inline">\(2^{k + 1} = 2 \cdot 5^k\)</span>, that is, only when <span class="math inline">\(k = 0\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-wrong-guess-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Plotting the wrong guess)</strong></span> <a href="#/fig-wrong-guess" class="quarto-xref">Figure&nbsp;3</a> plots the terms <span class="math inline">\(e_0, e_1, \ldots, e_5\)</span> of <a href="#/exm-wrong-guess" class="quarto-xref">Example&nbsp;8</a> against the guess <span class="math inline">\(5^n\)</span>. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:</p>
+<p><span id="eq-wrong-guess-gap"><span class="math display">\[
+5^5 = 3125 &gt; 2660 = 4 e_5.
+\tag{2}\]</span></span></p>
+<div id="fig-wrong-guess" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wrong-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The terms <span class="math inline">\(e_n\)</span> and the wrong guess <span class="math inline">\(5^n\)</span>, on a logarithmic scale.
+</figcaption><div aria-describedby="fig-wrong-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="recurrences-growth_files/figure-html/wrong-guess-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The terms e_n and the wrong guess 5^n, on a logarithmic scale."><img data-src="recurrences-growth_files/figure-html/wrong-guess-plot-1.png" alt="Two sequences for n from 0 to 5 on a logarithmic vertical axis: the terms e_n (1, 5, 19, 65, 211, 665) in blue and the guess 5 to the n (1, 5, 25, 125, 625, 3125) in orange. They meet at n = 0 and n = 1, and the orange points rise above the blue ones from n = 2 on." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="rem-iteration-induction" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Finding a closed form, then proving it). </span>Iteration (<a href="#/def-iteration" class="quarto-xref">Definition&nbsp;5</a>) and checking small cases, as in <a href="#/exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a>, find a closed form (<a href="#/def-closed-form" class="quarto-xref">Definition&nbsp;2</a>) to try. Induction proves it, as in <a href="#/thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/thm-triple-plus-power-closed" class="quarto-xref">Theorem&nbsp;2</a>, or shows that it is wrong, as in <a href="#/exm-wrong-guess" class="quarto-xref">Example&nbsp;6</a>. A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Finding a closed form, then proving it). </span>Iteration (<a href="#/def-iteration" class="quarto-xref">Definition&nbsp;5</a>) and checking small cases, as in <a href="#/exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a>, find a closed form (<a href="#/def-closed-form" class="quarto-xref">Definition&nbsp;2</a>) to try. Induction proves it, as in <a href="#/thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/thm-triple-plus-power-closed" class="quarto-xref">Theorem&nbsp;2</a>, or shows that it is wrong, as in <a href="#/exm-wrong-guess" class="quarto-xref">Example&nbsp;8</a>. A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.</p>
 </div>
 </section></section><section><section id="sec-recursive-running-time" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Running times of recursive algorithms</h1>
@@ -604,7 +664,7 @@ e_{k + 1}
 <p><span class="theorem-title"><strong>Definition 6 (Running time)</strong></span> Fix, for an algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>), the size of an input and what one step is (<a href="#/rem-size-step" class="quarto-xref">Remark&nbsp;3</a>). The <strong><a href="https://en.wiktionary.org/wiki/running_time">running time</a></strong> <span class="citation" data-cites="wikipedia_time_complexity">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> of the algorithm is the function <span class="math inline">\(T\)</span> (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) whose value <span class="math inline">\(T(n)\)</span> is the largest number of steps that the algorithm takes on any input of size <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pal-running-time" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The running time of <code>pal</code>)</strong></span> Take the size (<a href="#/rem-size-step" class="quarto-xref">Remark&nbsp;3</a>) of the input of <code>pal</code> (<a href="../chapters/recursion.html#exr-palindrome-trace">Exercise: Is it a palindrome?</a>) to be the number <span class="math inline">\(n\)</span> of symbols in the string, and count each call of <code>pal</code> as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on <code>s[2..n-1]</code> passes the shorter string as a pair of positions in <code>s</code>, which takes a fixed number of operations; copying its <span class="math inline">\(n - 2\)</span> symbols into a new string would add about <span class="math inline">\(n\)</span> steps to every call. Let <span class="math inline">\(T(n)\)</span> be the running time (<a href="#/def-running-time" class="quarto-xref">Definition&nbsp;6</a>). The running time of a call is the running time of its recursive call plus the work outside it.</p>
+<p><span class="theorem-title"><strong>Example 10 (The running time of <code>pal</code>)</strong></span> Take the size (<a href="#/rem-size-step" class="quarto-xref">Remark&nbsp;3</a>) of the input of <code>pal</code> (<a href="../chapters/recursion.html#exr-palindrome-trace">Exercise: Is it a palindrome?</a>) to be the number <span class="math inline">\(n\)</span> of symbols in the string, and count each call of <code>pal</code> as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on <code>s[2..n-1]</code> passes the shorter string as a pair of positions in <code>s</code>, which takes a fixed number of operations; copying its <span class="math inline">\(n - 2\)</span> symbols into a new string would add about <span class="math inline">\(n\)</span> steps to every call. Let <span class="math inline">\(T(n)\)</span> be the running time (<a href="#/def-running-time" class="quarto-xref">Definition&nbsp;6</a>). The running time of a call is the running time of its recursive call plus the work outside it.</p>
 <ul>
 <li>When <span class="math inline">\(n \le 1\)</span>, <code>pal</code> returns without calling itself, so <span class="math inline">\(T(0) = T(1) = 1\)</span>.</li>
 <li>When <span class="math inline">\(n \ge 2\)</span>, the call that takes longest is one whose first and last symbols match, since otherwise <code>pal</code> returns at once. It calls <code>pal</code> on a string of <span class="math inline">\(n - 2\)</span> symbols, which can be any such string, so <span class="math inline">\(T(n) = T(n - 2) + 1\)</span>.</li>
@@ -625,7 +685,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 <p>which gives <span class="math inline">\(T(8) = 5\)</span>, as in <a href="#/sol-pal-calls" class="quarto-xref">Solution&nbsp;5</a>. <a href="#/thm-pal-running-time" class="quarto-xref">Theorem&nbsp;3</a> proves it.</p>
 </div>
 </section><section class="slide level2"><div id="thm-pal-running-time" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (A closed form for the running time of <code>pal</code>)</strong></span> Let <span class="math inline">\(T(0) = T(1) = 1\)</span> and <span class="math inline">\(T(n) = T(n - 2) + 1\)</span> for every integer <span class="math inline">\(n \ge 2\)</span>, as in <a href="#/exm-pal-running-time" class="quarto-xref">Example&nbsp;7</a>. Then <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3 (A closed form for the running time of <code>pal</code>)</strong></span> Let <span class="math inline">\(T(0) = T(1) = 1\)</span> and <span class="math inline">\(T(n) = T(n - 2) + 1\)</span> for every integer <span class="math inline">\(n \ge 2\)</span>, as in <a href="#/exm-pal-running-time" class="quarto-xref">Example&nbsp;10</a>. Then <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>.</p>
 </div>
 </section></section><section><section id="sec-two-calls" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Two recursive calls</h1>
@@ -661,6 +721,24 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 </div>
 </section><section class="slide level2"><div id="thm-twice-base-calls" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Two calls of size <span class="math inline">\(n - 1\)</span> give <span class="math inline">\(2^n\)</span> base cases)</strong></span> For every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers</a>) <span class="math inline">\(n\)</span>, the calls that <code>(dm n)</code> of <a href="#/exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> makes include exactly <span class="math inline">\(2^n\)</span> calls of <code>(dm 0)</code>, counting <code>(dm 0)</code> itself when <span class="math inline">\(n = 0\)</span>. So, counting each call as one step, the running time (<a href="#/def-running-time" class="quarto-xref">Definition&nbsp;6</a>) of <code>dm</code> satisfies <span class="math inline">\(T(n) \ge 2^n\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-dm-call-tree" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The calls that <code>(dm 3)</code> makes)</strong></span> <a href="#/fig-dm-call-tree" class="quarto-xref">Figure&nbsp;4</a> draws the calls that <code>(dm 3)</code> of <a href="#/exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> makes as a <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a>, with each call joined to the two calls it makes. The calls of <code>(dm 0)</code> are the leaves. Each level has twice as many calls as the level above it, so the tree has <span class="math inline">\(2^3 = 8\)</span> leaves, as <a href="#/thm-twice-base-calls" class="quarto-xref">Theorem&nbsp;4</a> says.</p>
+<div id="fig-dm-call-tree" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dm-call-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The calls that <code>(dm 3)</code> makes, with the <span class="math inline">\(2^3 = 8\)</span> calls of <code>(dm 0)</code> shaded.
+</figcaption><div aria-describedby="fig-dm-call-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="recurrences-growth_files/figure-html/dm-call-tree-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The calls that (dm 3) makes, with the 2^3 = 8 calls of (dm 0) shaded."><img data-src="recurrences-growth_files/figure-html/dm-call-tree-plot-1.png" alt="A tree with four levels. The root is (dm 3). It has two children (dm 2), each has two children (dm 1), and each of those has two children (dm 0). The bottom level holds eight calls of (dm 0), shaded orange." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-twice-fix" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (One call instead of two). </span>The function <code>dm</code> of <a href="#/exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> finds the same value <span class="math inline">\(a_{n-1}\)</span> twice. Writing the recursive rule of <a href="../chapters/recursion.html#exm-doubling-sequence">Example: The double-minus-one sequence, defined recursively</a> directly, with one recursive call,</p>
@@ -1567,7 +1645,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 <script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
