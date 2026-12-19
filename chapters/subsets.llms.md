@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-18 17:23:55 (PST)
+Last modified: 2026-12-18 18:36:38 (PST)
 
 > **NOTE:**
 >
@@ -15,6 +15,16 @@ Last modified: 2026-12-18 17:23:55 (PST)
 > - [subsets](#def-subset), [strict subsets](#def-strict-subset), and [power sets](#def-power-set).
 >
 > The exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - tell an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) from a [subset](#def-subset) of it, and a subset from a [strict subset](#def-strict-subset);
+> - write an [interval](#def-interval) of [real numbers](../chapters/sets.llms.md#def-real-numbers) with brackets;
+> - write out the [power set](#def-power-set) of a small set;
+> - write an [indexed family](#def-indexed-family) of sets with an [index set](#def-index-set);
+> - count the subsets of a given size with a [binomial coefficient](#def-binomial-coefficient).
 
 # 1 Subsets and power sets
 

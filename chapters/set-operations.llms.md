@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-18 17:23:55 (PST)
+Last modified: 2026-12-18 18:36:38 (PST)
 
 > **NOTE:**
 >
@@ -26,6 +26,15 @@ Last modified: 2026-12-18 17:23:55 (PST)
 > - Venn diagrams.
 >
 > The definition and example of an [Euler diagram](#def-euler-diagram) and the exercises are new.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - find the [union](#def-union), [intersection](#def-intersection), [difference](#def-set-difference), and [complement](#def-complement) of [sets](../chapters/sets.llms.md#def-set);
+> - take unions and intersections over an [indexed family](#def-indexed-union) of sets;
+> - draw a [Venn diagram](#def-venn-diagram) or an [Euler diagram](#def-euler-diagram) of sets;
+> - check whether sets are [disjoint](#def-disjoint-sets) or [pairwise disjoint](#def-pairwise-disjoint).
 
 # 1 Union, intersection, and difference
 

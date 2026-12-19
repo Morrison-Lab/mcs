@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-18 17:23:55 (PST)
+Last modified: 2026-12-18 18:36:38 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -49,6 +49,16 @@ flowchart TB
 > - the theorem that a nonempty factor cancels from both sides of an equation between Cartesian products, with the proof of its first half.
 >
 > Everything else is new: the exercises, the other examples and theorems, the second half of that proof, the membership test for a set built with an expression, and the section on disproving a claim about sets.
+
+> **NOTE:**
+>
+> After this chapter, you can:
+>
+> - prove that an object is an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) given in [set-builder notation](../chapters/sets.llms.md#def-set-builder);
+> - prove directly or by the [contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) that one set is a [subset](../chapters/subsets.llms.md#def-subset) of another;
+> - prove that two sets are equal by [double inclusion](#thm-double-inclusion);
+> - describe a set [implicitly](#def-implicit-description) or [generatively](#def-generative-description);
+> - disprove a claim about sets with a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample).
 
 > **NOTE:**
 >
