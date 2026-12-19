@@ -16,7 +16,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-19 09:50:50 (PST)
+Last modified: 2026-12-19 10:10:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -398,7 +398,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (Plotting the wrong guess)** [Figure 3](#fig-wrong-guess) plots the terms $e_0, e_1, \ldots, e_5$ of [Example 8](#exm-wrong-guess) against the guess $5^n$. The vertical axis is logarithmic, so each step up multiplies by 10. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:
+> **Example 9 (Plotting the wrong guess)** [Figure 3](#fig-wrong-guess) plots the terms $e_0, e_1, \ldots, e_5$ of [Example 8](#exm-wrong-guess) against the guess $5^n$. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:
 >
 > $$5^5 = 3125 > 2660 = 4 e_5.
 > \tag{2}$$
