@@ -6,10 +6,11 @@ the same reasoning gives
 
 $$
 \card{A \cup B \cup C}
-= \card{A} + \card{B} + \card{C}
-- \card{A \cap B} - \card{A \cap C} - \card{B \cap C}
-+ \card{A \cap B \cap C}.
+= \underbrace{\card{A} + \card{B} + \card{C}}_{\text{inclusion}}
+\underbrace{- \card{A \cap B} - \card{A \cap C} - \card{B \cap C}}_{\text{exclusion}}
+\underbrace{+ \card{A \cap B \cap C}}_{\text{inclusion}}.
 $$ {#eq-inclusion-exclusion-three}
+<!-- removed-content-ok: the display keeps every term; only underbraces labeling the inclusion and exclusion terms were added -->
 
 The sum of the three sizes counts an element in exactly two of the [sets](#def-set) twice,
 and the three pairwise terms subtract it once.
