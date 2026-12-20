@@ -1,0 +1,41 @@
+::: {#exm-derangements-three}
+#### The derangements of three numbers
+<!-- no-figure: the table below lists all six permutations; a drawing would repeat it -->
+
+Let $S$ be the [set](#def-set) of the $\factorial{3} = 6$ [permutations](#def-permutation) of $\set{1, 2, 3}$.
+For $i = 1, 2, 3$,
+let $A_i$ be the set of permutations $(a_1, a_2, a_3)$ in $S$ with $a_i = i$.
+A permutation is a [derangement](#def-derangement) exactly when it is in none of the sets $A_i$.
+Each permutation in $S$ is either in $A_1 \cup A_2 \cup A_3$ or a derangement, and not both,
+so by the [addition principle](#thm-addition-principle)
+
+$$
+D_3 = \card{S} - \card{A_1 \cup A_2 \cup A_3}.
+$$ {#eq-derangements-three-complement}
+
+Fixing $a_1 = 1$ leaves the permutations of the other two numbers,
+so $\card{A_1} = \factorial{2} = 2$,
+and in the same way $\card{A_2} = \card{A_3} = 2$.
+Fixing two positions fixes the third one too,
+so each [intersection](#def-intersection) of two of the sets holds only $(1, 2, 3)$,
+and so does $A_1 \cap A_2 \cap A_3$.
+By the three-set formula @eq-inclusion-exclusion-three,
+
+$$
+\card{A_1 \cup A_2 \cup A_3} = 2 + 2 + 2 - 1 - 1 - 1 + 1 = 4.
+$$ {#eq-derangements-three-union}
+
+So $D_3 = 6 - 4 = 2$.
+The table lists all six permutations,
+and shows that the two derangements are $(2, 3, 1)$ and $(3, 1, 2)$.
+
+| Permutation | Positions $i$ with $a_i = i$ |
+|:-----------:|:----------------------------:|
+| $(1, 2, 3)$ | 1, 2, 3                      |
+| $(1, 3, 2)$ | 1                            |
+| $(2, 1, 3)$ | 3                            |
+| $(2, 3, 1)$ | none                         |
+| $(3, 1, 2)$ | none                         |
+| $(3, 2, 1)$ | 2                            |
+
+:::

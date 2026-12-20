@@ -1,0 +1,29 @@
+::: {#rem-derangements-count}
+#### A formula for $D_n$
+
+The argument of @exm-derangements-three works for every [positive integer](#def-positive-integer) $n$,
+with the inclusion-exclusion principle for $n$ [sets](#def-set),
+which these notes do not state [@wikipedia_inclusion_exclusion_principle].
+Fixing $k$ chosen positions leaves the $\factorial{(n - k)}$ [permutations](#def-permutation) of the other numbers,
+and there are $\binomial{n}{k}$ ways to choose the $k$ positions.
+So the number of [derangements](#def-derangement) is
+
+$$
+D_n = \sum_{k=0}^{n} (-1)^k \binomial{n}{k} \factorial{(n - k)}
+$$ {#eq-derangements-count}
+
+[@koltun2008cs103x, Section 11.2].
+The term with $k = 0$ is $\factorial{n}$, all the permutations,
+and the other terms subtract the permutations that keep some number in its own position.
+By the [binomial formula](#thm-binomial-formula),
+$\binomial{n}{k} \factorial{(n - k)} = \frac{\factorial{n}}{\factorial{k}}$,
+so
+
+$$
+D_n = \factorial{n} \sum_{k=0}^{n} \frac{(-1)^k}{\factorial{k}}.
+$$ {#eq-derangements-count-factorials}
+
+As $n$ grows, the sum approaches $1/e$, where $e \approx 2.718$,
+so about 37% of the permutations of a large set are derangements [@koltun2008cs103x, Section 11.2].
+
+:::
