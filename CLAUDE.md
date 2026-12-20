@@ -109,6 +109,9 @@ Authoritative style guides:
   edit the data there, not the pages
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
+- `data/sources.csv` --- the record of the openly licensed materials surveyed for the notes, one row per work with its license and the pages it covers
+  (ai-config's `shared/workflow/survey-open-materials.md`).
+  `.github/workflows/check-sources-record.yml` calls gha's `check-sources-record`, which fails a PR that adds a page no row covers
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes);
   the choice is saved under `lds-theme` (reading the older `mln-theme` as a fallback), shared with the slides and with the other sites on this origin
 - `page-navigation.html` --- HTML include (`format.html.include-after-body`) that adds floating previous/next arrows in the page margins and fixes navbar highlighting now that Home is in the sidebar;
