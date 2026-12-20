@@ -3,10 +3,17 @@
 
 If $A$ and $B$ are [finite sets](#def-finite-set),
 then the [cardinality](#def-cardinality) of their [union](#def-union) is
+the sum of their sizes
+minus the size of their [intersection](#def-intersection):
 
 $$
-\card{A \cup B} = \card{A} + \card{B} - \card{A \cap B}.
+\card{A \cup B}
+= \underbrace{\card{A} + \card{B}}_{\text{inclusion}}
+\underbrace{- \card{A \cap B}}_{\text{exclusion}}.
 $$ {#eq-inclusion-exclusion}
+
+The inclusion terms count each element of $A \cap B$ twice,
+and the exclusion term subtracts one of those counts.
 
 :::
 
