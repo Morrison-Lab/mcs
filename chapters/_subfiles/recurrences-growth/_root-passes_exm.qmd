@@ -4,7 +4,7 @@
 The [algorithm](#def-algorithm) `root` of @exr-root-trace returns $r = \floor{\sqrt{n}}$ (@mds:def-square-root), the largest [integer](#def-integers) whose square is at most $n$,
 and its body adds 1 to `r` on each pass, starting from 0.
 So on [input](#def-argument) $n$ the body runs exactly $\floor{\sqrt{n}}$ times.
-Let $f(n) = \floor{\sqrt{n}}$, for [natural numbers](#def-natural-numbers) $n$.
+Let $f(n) = \floor{\sqrt{n}}$, for [non-negative integers](#def-nonnegative-integers) $n$.
 
 - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ (@def-big-o) with witnesses (@def-witness) $c = 1$, $N = 1$.
 - $f(n) \ge 1$ since $n \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the definition of the floor (@def-floor),
