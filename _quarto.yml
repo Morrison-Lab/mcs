@@ -4,6 +4,11 @@ profile:
 bibliography:
   - references.bib
 
+# Numbered citations, as in lds: `[@key]` prints "[1]" and an in-text
+# `@key` prints "Author [1]". The style and its filter are shared through
+# the latex-macros submodule (Morrison-Lab/macros, citations/README.md).
+csl: latex-macros/citations/numeric-author.csl
+
 # Read by cross-page-refs.lua: no other site is a submodule here, so an id
 # no page of this site defines is left alone. Cite another lab site's id as
 # @mds:def-foo instead (cross-site-xrefs.lua).
@@ -64,6 +69,9 @@ filters:
   # Links each Racket name in code to its definition in the Racket
   # documentation, as code-link does for R.
   - Morrison-Lab/racket-doc-links
+  # Prints a bracketed citation as its number alone (see `csl:` above);
+  # Quarto runs it before citeproc.
+  - latex-macros/citations/numeric-citations.lua
 
 format:
   pdf:

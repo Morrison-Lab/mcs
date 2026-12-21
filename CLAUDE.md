@@ -68,6 +68,9 @@ Authoritative style guides:
   the rename changed no content, so every `#id` survives
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
   fix them in qwx and run `quarto update Morrison-Lab/qwx`; the same files serve mcs, ifp, dsc, and csci201).
+  `watch-callouts.lua` folds and anchors each Watch (`.videos`) and Read (`.reading`) callout.
+  The site lists it by path, before custom-callout.
+  It was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12).
   `cross-page-refs.lua` turns a cross-reference to a div on another page (`@def-predicate`, cited by an mds definition) into a link to that page;
   Quarto resolves `@id` only within a page, so without it the reference renders as "?@def-predicate".
   It also repoints the links mds text carries (`[text](#def-foo)`, `[text](number-systems.qmd#def-foo)`) at the page here that defines the id,
@@ -97,8 +100,10 @@ Authoritative style guides:
   The JSON's `pages` key tells the script where the pages sit relative to the JSON, since `dependency-tree.qmd` is at the root and the pages are in `chapters/`.
   Without it, every node link on the tree pointed at a missing page, as [mcs#390](https://github.com/Morrison-Lab/mcs/issues/390) reports.
   The preview workflow runs gha's `check_dependency_links.py` on the rendered site, read from gha's `v3` tag rather than copied here, and fails on a node link whose page or anchor the render lacks
-- `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt` --- the knitr engine that runs `{racket}` chunks ([mcs#131](https://github.com/Morrison-Lab/mcs/issues/131)).
-  knitr and Quarto have no Racket engine, so a chapter with racket chunks includes `_subfiles/_racket-setup.qmd` once, after the macros include, to register it.
+- `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- [the knitr engine that runs `{racket}` chunks](https://github.com/Morrison-Lab/mcs/issues/131).
+  knitr and Quarto have no Racket engine, so a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include, to register it.
+  [Vendored from `Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt/issues/257) by `.github/workflows/sync-site-scaffolding.yml`;
+  do not edit them here, edit them in qwt.
   Each chunk runs in a fresh `racket` process that first replays the page's earlier racket chunks silently,
   so a chunk can use what an earlier one defined;
   the page then shows the value of each top-level form as the Racket REPL prints it, prefixed with `;`.
