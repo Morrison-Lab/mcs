@@ -1,0 +1,19 @@
+::: {#sol-token-world-patterns}
+<!-- no-figure: the shelf holds only blue squares, and the argument names no token -->
+
+Only $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
+
+No token is a circle, so no token is a red circle.
+So $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+
+Pick any token $x$.
+$\text{Circle}(x)$ is false,
+so the [implication](#def-implies) $\text{Circle}(x) \Rightarrow \text{Red}(x)$ is true.
+So $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
+
+The second formula is true on a shelf with no circles at all, <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines -->
+so it does not say "some circle is red".
+The first formula says it, <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines -->
+as @rem-quantifier-translation-patterns states.
+
+:::
