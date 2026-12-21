@@ -45,6 +45,9 @@ Authoritative style guides:
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
   Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
+- `tools/install-extensions.py`, `tools/install_extensions/` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit, which is [under the AGPL 3.0 (csci201#32)](https://github.com/Morrison-Lab/csci201/issues/32), so it is not vendored.
+  Vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here; edit them in qwt).
+  The filters list the extension by path, because Quarto resolves an extension by name before the `pre-render` step runs
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
