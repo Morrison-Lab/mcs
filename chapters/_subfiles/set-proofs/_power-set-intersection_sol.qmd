@@ -1,0 +1,24 @@
+::: {#sol-power-set-intersection}
+
+By @thm-double-inclusion, the two [sets](#def-set) are equal once each is shown to be a [subset](#def-subset) of the other.
+
+First, let $S \in \powerset{A \cap B}$,
+so $S \subseteq A \cap B$.
+To show $S \subseteq A$, let $x \in S$.
+Then $x \in A \cap B$,
+so $x \in A$.
+So $S \subseteq A$,
+which means $S \in \powerset{A}$.
+The same [argument](#def-argument), keeping $x \in B$ instead, shows $S \in \powerset{B}$.
+So $S \in \powerset{A} \cap \powerset{B}$.
+
+Next, let $S \in \powerset{A} \cap \powerset{B}$,
+so $S \subseteq A$ and $S \subseteq B$.
+To show $S \subseteq A \cap B$, let $x \in S$.
+Since $S \subseteq A$, $x \in A$,
+and since $S \subseteq B$, $x \in B$.
+So $x \in A \cap B$,
+and $S \subseteq A \cap B$,
+which means $S \in \powerset{A \cap B}$.
+
+:::

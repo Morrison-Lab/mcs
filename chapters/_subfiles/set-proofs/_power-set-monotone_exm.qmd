@@ -1,0 +1,14 @@
+::: {#exm-power-set-monotone}
+#### Outlining a power-set proof
+
+<!-- no-figure: the example is a proof outline, with no set to draw -->
+
+Let $A$ and $B$ be [sets](#def-set) with $A \subseteq B$.
+To prove that the [power sets](#def-power-set) satisfy $\powerset{A} \subseteq \powerset{B}$,
+unpack the goal one layer at a time, from the outside in:
+
+- the [subset](#def-subset) row of @rem-assume-prove-relations says to take an arbitrary $S \in \powerset{A}$ and show $S \in \powerset{B}$;
+- the power-set row of @rem-assume-prove-membership turns the fact "$S \in \powerset{A}$" into $S \subseteq A$,
+  and turns the goal "$S \in \powerset{B}$" into $S \subseteq B$.
+
+:::
