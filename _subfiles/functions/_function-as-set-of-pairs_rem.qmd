@@ -5,9 +5,11 @@
 In formal set theory, what a function *is* is described in terms of [ordered pairs](#def-ordered-pair)
 and its graph (@def-graph):
 the set of pairs $G = \set{(a, f(a)) : a \in A} \subseteq A \times B$.
-Authors define a function formally in one of two ways, and @def-function takes the first:
+Authors define a function formally in one of two ways,
+and @def-function takes the first:
 
-1. **As its graph** [@halmos1974naive, Section 8, p. 30]: the function is the set of its pairs, as in @eq-function, and the [statement](#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$. <!-- check-term-links: allow: a list label naming a convention, not a defined term -->
+1. **As its graph** [@halmos1974naive, Section 8, p. 30]: the function is the set of its pairs, as in @eq-function, <!-- check-term-links: allow: a list label naming a convention, not a defined term -->
+   and the [statement](#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$.
    Under this convention, the codomain $B$ is specified alongside the graph in the declaration $f : A \to B$.
 2. **As a triple $(A, B, G)$**: the function consists of the domain $A$, the codomain $B$, and the graph $G \subseteq A \times B$.
    This explicit packaging retains the codomain $B$ as part of the function itself, distinguishing functions that have the same graph but different codomains (such as a function mapping into $\reals$ versus into integers).
