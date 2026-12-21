@@ -1,23 +1,10 @@
 ::: {#rem-assume-prove}
-#### Using and proving membership statements
+#### Using and proving set statements
 
 Every [statement](#def-proposition) about [sets](#def-set) plays one of two roles in a [proof](#def-proof).
 A statement you already know, such as a hypothesis, is something you may *use*.
 A statement you are trying to reach is something you must *show*.
-Unpacking the definitions tells you what each role means for a statement that an object is an [element](#def-element) of a set:
-
-| Statement | Definition | When you know it, you may use | To prove it, show |
-|:--|:--|:--|:--|
-| $x \in \set{y \in U : P(y)}$ | [set-builder notation](#def-set-builder) | $x \in U$ and $P(x)$ | $x \in U$ and $P(x)$ |
-| $x \in A \cap B$ | [intersection](#def-intersection) | $x \in A$ and $x \in B$ | $x \in A$ and $x \in B$ |
-| $x \in A \cup B$ | [union](#def-union) | $x \in A$ or $x \in B$, split into those two cases | $x \in A$ or $x \in B$ (one of the two is enough) |
-| $x \in A \setminus B$ | [difference](#def-set-difference) | $x \in A$ and $x \notin B$ | $x \in A$ and $x \notin B$ |
-| $S \in \powerset{A}$ | [power set](#def-power-set) | $S \subseteq A$ | $S \subseteq A$ |
-
-The two right-hand columns of each row hold the same facts,
-because each row is a definition read in both directions.
-Only the union row has different entries in its two columns:
-knowing an "or" means writing a [proof by cases](#def-proof-by-cases),
-while proving an "or" needs only one of its parts.
+Unpacking a statement's definition tells you what it gives you in the first role
+and what it asks of you in the second.
 
 :::

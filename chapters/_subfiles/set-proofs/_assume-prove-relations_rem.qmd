@@ -1,26 +1,11 @@
 ::: {#rem-assume-prove-relations}
-#### Using and proving statements that compare two sets
+#### Using and proving subset and equality statements
 
-[Statements](#def-proposition) that compare two [sets](#def-set) play the same two roles as membership statements (@rem-assume-prove):
+[Subset](#def-subset) and equality [statements](#def-proposition) about two [sets](#def-set) play the same two roles (@rem-assume-prove) as membership statements (@rem-assume-prove-membership):
 
-| Statement | Definition | When you know it, you may use | To prove it, show |
-|:--|:--|:--|:--|
-| $A \subseteq B$ | [subset](#def-subset) | any particular [element](#def-element) of $A$ is an element of $B$ | an arbitrary element of $A$ is an element of $B$ |
-| $A = B$ | [equal sets](#def-set) | $A \subseteq B$ and $B \subseteq A$, and either set may replace the other | $A \subseteq B$ and $B \subseteq A$, by [double inclusion](#thm-double-inclusion) |
-| $A \not\subseteq B$ | [negation](#def-not) of subset | some element of $A$ is not in $B$, and you may name it | one particular element of $A$ that is not in $B$ |
-| $A \neq B$ | negation of equality | some element is in one set and not in the other | one particular element in one set and not in the other |
-
-Here the two right-hand columns differ in who chooses the element:
-
-- **Subset claims.**
-  To prove one, you may not choose the element:
-  it is arbitrary,
-  and the proof may use only that it is in $A$.
-  To use one you already know, you choose it:
-  you apply the claim to whichever element of $A$ the proof needs.
-- **Non-subset and not-equal claims.**
-  For $\not\subseteq$ and $\neq$, the roles swap:
-  to prove one, you choose a [counterexample](#def-counterexample),
-  and to use one, you get an element you did not choose.
+| Statement | When you know it, you may use | To prove it, show |
+|:--|:--|:--|
+| $A \subseteq B$ | any particular [element](#def-element) of $A$ is in $B$ | an arbitrary element of $A$ is in $B$ |
+| $A = B$ | $A \subseteq B$ and $B \subseteq A$, and either set may replace the other | $A \subseteq B$ and $B \subseteq A$, by [double inclusion](#thm-double-inclusion) |
 
 :::
