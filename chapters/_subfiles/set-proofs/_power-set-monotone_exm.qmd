@@ -4,18 +4,21 @@
 <!-- no-figure: the example is a proof outline; its one instance lists every element, which a diagram would only repeat -->
 
 Let $A$ and $B$ be [sets](#def-set) with $A \subseteq B$.
-To prove $\powerset{A} \subseteq \powerset{B}$ (@def-power-set),
+To prove that the [power sets](#def-power-set) satisfy $\powerset{A} \subseteq \powerset{B}$,
 unpack the goal one layer at a time, from the outside in:
 
 - the [subset](#def-subset) row of @rem-assume-prove-relations says to take an arbitrary $S \in \powerset{A}$ and show $S \in \powerset{B}$;
-- the [power-set](#def-power-set) row of @rem-assume-prove turns the fact "$S \in \powerset{A}$" into $S \subseteq A$,
+- the power-set row of @rem-assume-prove turns the fact "$S \in \powerset{A}$" into $S \subseteq A$,
   and turns the goal "$S \in \powerset{B}$" into $S \subseteq B$.
 
 The proof follows that outline.
-Let $S \in \powerset{A}$, so $S \subseteq A$.
-Then $S \subseteq A$ and $A \subseteq B$, so $S \subseteq B$ by @thm-subset-transitive.
+Let $S \in \powerset{A}$,
+so $S \subseteq A$.
+Then $S \subseteq A$ and $A \subseteq B$,
+so $S \subseteq B$ by @thm-subset-transitive.
 So $S \in \powerset{B}$.
-Since $S$ was an arbitrary [element](#def-element) of $\powerset{A}$, $\powerset{A} \subseteq \powerset{B}$.
+Since $S$ was an arbitrary [element](#def-element) of $\powerset{A}$,
+$\powerset{A} \subseteq \powerset{B}$.
 
 For instance, let $A = \set{1}$ and $B = \set{1, 2}$.
 Then $\powerset{A} = \set{\emptyset, \set{1}}$

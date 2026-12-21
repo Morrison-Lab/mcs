@@ -6,18 +6,18 @@ A statement you already know, such as a hypothesis, is something you may *use*.
 A statement you are trying to reach is something you must *show*.
 Unpacking the definitions tells you what each role means for a statement that an object is an [element](#def-element) of a set:
 
-| Statement | When you know it, you may use | To prove it, show |
-|:--|:--|:--|
-| $x \in \set{y \in U : P(y)}$ ([set-builder](#def-set-builder)) | $x \in U$ and $P(x)$ | $x \in U$ and $P(x)$ |
-| $x \in A \cap B$ ([intersection](#def-intersection)) | $x \in A$ and $x \in B$ | $x \in A$ and $x \in B$ |
-| $x \in A \cup B$ ([union](#def-union)) | $x \in A$ or $x \in B$, so split into those two cases | $x \in A$ or $x \in B$ (one of the two is enough) |
-| $x \in A \setminus B$ ([difference](#def-set-difference)) | $x \in A$ and $x \notin B$ | $x \in A$ and $x \notin B$ |
-| $S \in \powerset{A}$ ([power set](#def-power-set)) | $S \subseteq A$ | $S \subseteq A$ |
+| Statement | Definition | When you know it, you may use | To prove it, show |
+|:--|:--|:--|:--|
+| $x \in \set{y \in U : P(y)}$ | [set-builder notation](#def-set-builder) | $x \in U$ and $P(x)$ | $x \in U$ and $P(x)$ |
+| $x \in A \cap B$ | [intersection](#def-intersection) | $x \in A$ and $x \in B$ | $x \in A$ and $x \in B$ |
+| $x \in A \cup B$ | [union](#def-union) | $x \in A$ or $x \in B$, split into those two cases | $x \in A$ or $x \in B$ (one of the two is enough) |
+| $x \in A \setminus B$ | [difference](#def-set-difference) | $x \in A$ and $x \notin B$ | $x \in A$ and $x \notin B$ |
+| $S \in \powerset{A}$ | [power set](#def-power-set) | $S \subseteq A$ | $S \subseteq A$ |
 
-The two columns of each row hold the same facts,
+The two right-hand columns of each row hold the same facts,
 because each row is a definition read in both directions.
-Only the union row differs in practice:
-knowing an "or" means handling both cases (@def-proof-by-cases),
+Only the union row has different entries in its two columns:
+knowing an "or" means writing a [proof by cases](#def-proof-by-cases),
 while proving an "or" needs only one of its parts.
 
 :::
