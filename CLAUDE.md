@@ -102,7 +102,8 @@ Authoritative style guides:
   The preview workflow runs gha's `check_dependency_links.py` on the rendered site, read from gha's `v3` tag rather than copied here, and fails on a node link whose page or anchor the render lacks
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- [the knitr engine that runs `{racket}` chunks](https://github.com/Morrison-Lab/mcs/issues/131).
   knitr and Quarto have no Racket engine, so a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include, to register it.
-  [Vendored from `Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt/issues/257) by `.github/workflows/sync-site-scaffolding.yml`; do not edit them here, edit them in qwt
+  [Vendored from `Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt/issues/257) by `.github/workflows/sync-site-scaffolding.yml`;
+  do not edit them here, edit them in qwt.
   Each chunk runs in a fresh `racket` process that first replays the page's earlier racket chunks silently,
   so a chunk can use what an earlier one defined;
   the page then shows the value of each top-level form as the Racket REPL prints it, prefixed with `;`.
