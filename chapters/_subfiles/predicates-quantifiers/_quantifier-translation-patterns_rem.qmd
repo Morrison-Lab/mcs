@@ -1,0 +1,18 @@
+::: {#rem-quantifier-translation-patterns}
+#### "Every" goes with an implication, and "some" goes with a conjunction
+
+"Every $P$ is a $Q$" translates to $\forall x, (P(x) \Rightarrow Q(x))$.
+The [implication](#def-implies) limits the claim to the values of $x$ that make $P(x)$ true.
+"Some $P$ is a $Q$" translates to $\exists x, (P(x) \land Q(x))$.
+It asks for one value of $x$ that has both properties.
+
+Swapping the connectives gives a different [statement](#def-proposition).
+$\forall x, (P(x) \land Q(x))$ says that every $x$ has both properties,
+so it is false as soon as one $x$ makes $P(x)$ false.
+$\exists x, (P(x) \Rightarrow Q(x))$ is true as soon as one $x$ makes $P(x)$ false,
+because an implication with a false hypothesis is true.
+So a $\forall$ whose body is a conjunction,
+or an $\exists$ whose body is an implication,
+is almost always a translation mistake.
+
+:::
