@@ -7,7 +7,9 @@ So on [input](#def-argument) $n$ the body runs exactly $\floor{\sqrt{n}}$ times.
 Let $f(n) = \floor{\sqrt{n}}$, for [non-negative integers](#def-nonnegative-integers) $n$.
 
 - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ (@def-big-o) with witnesses (@def-witness) $c = 1$, $N = 1$.
-- For $n \ge 1$, $f(n) \ge 1$, and $\sqrt{n} < f(n) + 1 \le 2 f(n)$ by the [definition of the floor](#def-floor),
+- $\sqrt{n} < f(n) + 1$ by the [definition of the floor](#def-floor).
+  For $n \ge 1$, $f(n) \ge 1$, so $f(n) + 1 \le 2 f(n)$.
+  Together, $\sqrt{n} < 2 f(n)$,
   so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ (@def-big-omega) with $c = \frac{1}{2}$, $N = 1$.
 
 So $f(n) = \Theta(\sqrt{n})$ (@def-big-theta).
