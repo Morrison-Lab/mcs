@@ -4,7 +4,7 @@
 \name{mcs-package}
 \alias{mcs}
 \alias{mcs-package}
-\title{mcs: Math for Computer Science}
+\title{mcs: Mathematics for Computational Sciences}
 \description{
 Lecture notes for CSCI 201, math for computer science. Includes support for multiple output formats including HTML, DOCX, RevealJS slides, and PDF handouts.
 }
