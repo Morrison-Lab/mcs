@@ -1,0 +1,22 @@
+::: {#rem-assume-prove-relations}
+#### Using and proving statements that compare two sets
+
+[Statements](#def-proposition) that compare two [sets](#def-set) play the same two roles as membership statements (@rem-assume-prove):
+
+| Statement | When you know it, you may use | To prove it, show |
+|:--|:--|:--|
+| $A \subseteq B$ ([subset](#def-subset)) | any particular [element](#def-element) of $A$ is an element of $B$ | an arbitrary element of $A$ is an element of $B$ |
+| $A = B$ ([equal sets](#def-set)) | $A \subseteq B$ and $B \subseteq A$, so either set may replace the other | $A \subseteq B$ and $B \subseteq A$ (@thm-double-inclusion) |
+| $A \not\subseteq B$ | some element of $A$ is not in $B$, and you may name it | one particular element of $A$ that is not in $B$ |
+| $A \neq B$ | some element is in one set and not in the other | one particular element in one set and not in the other |
+
+Here the two columns differ in who chooses the element.
+To prove a subset claim, you may not choose it:
+the element is arbitrary, and the proof may use only that it is in $A$.
+To use a subset claim you already know, you choose it:
+you apply the claim to whichever element of $A$ the proof needs.
+For $\not\subseteq$ and $\neq$, the roles swap:
+to prove one, you choose a [counterexample](#def-counterexample),
+and to use one, you get an element you did not choose.
+
+:::
