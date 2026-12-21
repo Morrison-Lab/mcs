@@ -1,0 +1,24 @@
+@tbl-logical-equivalences collects the [logical equivalences](#def-logically-equivalent) used most often in proofs,
+with the names most sources give them [@wikipedia_logical_equivalence].
+The last column names the result or exercise on these pages that shows each one.
+A row with no result there can be checked with a [truth table](#def-truth-table),
+as @def-logically-equivalent describes.
+
+| Name | Equivalences | Shown in |
+|:-----|:-------------|:---------|
+| Identity laws | $(P \land T) \equiv P$; $(P \lor F) \equiv P$ | a truth table |
+| Domination laws | $(P \lor T) \equiv T$; $(P \land F) \equiv F$ | a truth table |
+| Idempotent laws | $(P \land P) \equiv P$; $(P \lor P) \equiv P$ | a truth table |
+| Double negation | $\neg \neg P \equiv P$ | @thm-double-negation |
+| Commutative laws | $(P \land Q) \equiv (Q \land P)$; $(P \lor Q) \equiv (Q \lor P)$ | a truth table |
+| Associative laws | $((P \land Q) \land R) \equiv (P \land (Q \land R))$; $((P \lor Q) \lor R) \equiv (P \lor (Q \lor R))$ | a truth table |
+| Distributive laws | $(P \land (Q \lor R)) \equiv ((P \land Q) \lor (P \land R))$; $(P \lor (Q \land R)) \equiv ((P \lor Q) \land (P \lor R))$ | @thm-distributive |
+| De Morgan's laws | $\neg (P \land Q) \equiv (\neg P \lor \neg Q)$; $\neg (P \lor Q) \equiv (\neg P \land \neg Q)$ | @thm-de-morgan-logic, @thm-de-morgan-disjunction |
+| Absorption laws | $(P \lor (P \land Q)) \equiv P$; $(P \land (P \lor Q)) \equiv P$ | @exr-absorption (the first law) |
+| Negation laws | $(P \lor \neg P) \equiv T$; $(P \land \neg P) \equiv F$ | a truth table |
+| Conditional as a disjunction | $(P \Rightarrow Q) \equiv (\neg P \lor Q)$ | @cor-conditional-as-or |
+| Negated conditional | $\neg (P \Rightarrow Q) \equiv (P \land \neg Q)$ | @thm-negate-conditional |
+| Contrapositive | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | @thm-contrapositive |
+| Biconditional as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | @thm-biconditional-split |
+
+: Logical equivalences, where $P$, $Q$, and $R$ are [propositions](#def-proposition), $T$ is a [tautology](#def-tautology), and $F$ is a [contradiction](#def-contradiction) {#tbl-logical-equivalences}
