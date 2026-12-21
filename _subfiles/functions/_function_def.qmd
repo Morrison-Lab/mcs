@@ -4,14 +4,17 @@
 A **[function](https://en.wiktionary.org/wiki/function)** $f$ from a set $A$ to a set $B$,
 [@wikipedia_function_mathematics]
 written $f : A \to B$,
-[assigns](#rem-function-as-set-of-pairs) to each element $a \in A$
-exactly one element $f(a) \in B$.
+is a subset of the [Cartesian product](#def-cartesian-product) $A \times B$
+that contains, for each element $a \in A$,
+exactly one [ordered pair](#def-ordered-pair) whose first entry is $a$
+[@halmos1974naive, Section 8, p. 30]:
 
-A function is also called a **[map](https://en.wiktionary.org/wiki/map)** (or **[mapping](https://en.wiktionary.org/wiki/mapping)**)
-or a **[transformation](https://en.wiktionary.org/wiki/transformation)**;
-on this site the three words mean the same thing,
-although some authors reserve "transformation"
-for a function from a set to itself.
-We also say that $f$ **maps** each $a \in A$ to $f(a)$.
+$$
+f \subseteq A \times B
+\text{ and, for each } a \in A,
+\text{ exactly one } b \in B \text{ has } (a, b) \in f
+$$ {#eq-function}
+
+When $(a, b) \in f$, we write $f(a) = b$.
 
 :::
