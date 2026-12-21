@@ -1,13 +1,15 @@
 :::{#rem-function-as-set-of-pairs}
 #### What a function is fundamentally
 
-@def-function defines a [function](#def-function) as a [set](#def-set) of [ordered pairs](#def-ordered-pair),
-which is the same set as its [graph](#def-graph):
-$G = \set{(a, f(a)) : a \in A} \subseteq A \times B$.
+@def-function takes the [graph](#def-graph) view:
+a [function](#def-function) is its graph,
+the [subset](#def-subset) $G = \set{(a, f(a)) : a \in A}$ of $A \times B$.
 Authors define a function formally in one of two ways:
 
-1. **As its graph** [@halmos1974naive, Section 8, p. 30], as @def-function does: a function is a [subset](#def-subset) of $A \times B$ containing exactly one pair $(a, b)$ for each $a \in A$, where $b = f(a)$, and the [statement](#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$. <!-- check-term-links: allow: the bold text labels one of two conventions in a list, not a defined term -->
-   Under this convention, the codomain $B$ is specified alongside the graph in the declaration $f : A \to B$.
+1. **As its graph**, as @def-function does [@halmos1974naive, Section 8, p. 30]. <!-- check-term-links: allow: the bold text labels one of two conventions in a list, not a defined term -->
+   Under this convention,
+   the [statement](#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$,
+   and the [codomain](#def-codomain) $B$ is specified alongside the graph in the declaration $f : A \to B$.
 2. **As a triple $(A, B, G)$**: the function consists of the domain $A$, the codomain $B$, and the graph $G \subseteq A \times B$.
    This explicit packaging retains the codomain $B$ as part of the function itself, distinguishing functions that have the same graph but different codomains (such as a function mapping into $\reals$ versus into integers).
 
