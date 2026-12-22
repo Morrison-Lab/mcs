@@ -1,63 +1,61 @@
 ::: {#thm-append-length}
 #### Appending adds lengths
 
-For all lists $L$ and $M$ (@def-list),
+The [append](#def-append) of two [lists](#def-list)
+has the sum of their [lengths](#def-list-length) as its length.
+If $L$ and $M$ are lists, then
 
 $$
-\operatorname{len}\paren{\operatorname{app}(L, M)} = \operatorname{len}(L) + \operatorname{len}(M),
-$$
-
-where $\operatorname{len}$ is the length (@def-list-length) and $\operatorname{app}$ is the append (@def-append).
+\lenf{\appf{L}{M}} = \lenf{L} + \lenf{M}.
+$$ {#eq-append-length}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
 ::: proof
 
 Let $M$ be a list.
-We use structural induction (@def-structural-induction) on $L$,
-with $P(L)$ the equation $\operatorname{len}\paren{\operatorname{app}(L, M)} = \operatorname{len}(L) + \operatorname{len}(M)$.
+We use [structural induction](#def-structural-induction) on $L$,
+with $P(L)$ the equation in @eq-append-length.
 
 **Base case.**
-The base case of @def-list names only the empty list, and
+The base case of @def-list names only the empty list.
+For that list,
 
 $$
 \ba
-\operatorname{len}\paren{\operatorname{app}(\mathtt{empty}, M)}
-&= \operatorname{len}(M)
-&& \text{(definition of } \operatorname{app} \text{)}
-\\&= 0 + \operatorname{len}(M)
-\\&= \operatorname{len}(\mathtt{empty}) + \operatorname{len}(M).
-&& \text{(definition of } \operatorname{len} \text{)}
+& \lenf{\appf{\mathtt{empty}}{M}}
+\\&= \lenf{M}
+&& \text{(definition of $\app$)}
+\\&= 0 + \lenf{M}
+&& \text{(adding 0)}
+\\&= \lenf{\mathtt{empty}} + \lenf{M}.
+&& \text{(definition of $\len$)}
 \ea
-$$
+$$ {#eq-append-length-base}
 
 **Inductive step.**
-The recursive rule builds $\operatorname{cons}(x, L)$ from an element $x$ and a list $L$.
+The recursive rule builds $\consf{x}{L}$ from an [element](#def-element) $x$ and a list $L$.
 Suppose $P(L)$.
 Then
 
 $$
 \ba
-& \operatorname{len}\paren{\operatorname{app}\paren{\operatorname{cons}(x, L), M}}
-\\&= \operatorname{len}\paren{\operatorname{cons}\paren{x, \operatorname{app}(L, M)}}
-&& \text{(definition of } \operatorname{app} \text{)}
-\\&= 1 + \operatorname{len}\paren{\operatorname{app}(L, M)}
-&& \text{(definition of } \operatorname{len} \text{)}
-\\&= 1 + \operatorname{len}(L) + \operatorname{len}(M)
-&& \text{(induction hypothesis } P(L) \text{)}
-\\&= \operatorname{len}\paren{\operatorname{cons}(x, L)} + \operatorname{len}(M),
-&& \text{(definition of } \operatorname{len} \text{)}
+& \lenf{\appf{\consf{x}{L}}{M}}
+\\&= \lenf{\consf{x}{\appf{L}{M}}}
+&& \text{(definition of $\app$)}
+\\&= 1 + \lenf{\appf{L}{M}}
+&& \text{(definition of $\len$)}
+\\&= 1 + \lenf{L} + \lenf{M}
+&& \text{(induction hypothesis $P(L)$)}
+\\&= \lenf{\consf{x}{L}} + \lenf{M},
+&& \text{(definition of $\len$)}
 \ea
-$$
+$$ {#eq-append-length-step}
 
-which is $P\paren{\operatorname{cons}(x, L)}$.
+which is $P\paren{\consf{x}{L}}$.
 By structural induction, $P(L)$ holds for every list $L$.
 Since $M$ was any list, the equation holds for all lists $L$ and $M$.
-
-:::
 
 :::

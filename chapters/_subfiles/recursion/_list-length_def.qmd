@@ -1,14 +1,18 @@
 ::: {#def-list-length}
 #### Length of a list
 
-The **length** $\operatorname{len}(L)$ of a list $L$ (@def-list) is defined recursively,
-following the two parts of the definition of a list:
+The **length** $\lenf{L}$ of a [list](#def-list) $L$ is defined recursively,
+following the two parts of the definition of a list.
+The length of the empty list is
 
 $$
-\ba
-\operatorname{len}(\mathtt{empty}) &= 0,
-\\ \operatorname{len}\paren{\operatorname{cons}(x, L)} &= 1 + \operatorname{len}(L).
-\ea
+\lenf{\mathtt{empty}} \eqdef 0,
+$$ {#eq-list-length-base}
+
+and the length of a list built by the recursive rule is
+
 $$
+\lenf{\consf{x}{L}} \eqdef 1 + \lenf{L}.
+$$ {#eq-list-length-rule}
 
 :::
