@@ -2,12 +2,35 @@
 
 In dollars, the costs are $40 + 0.05 n$ at Shop A, $10 + 0.2 n$ at Shop B, and $0.5 n$ at Shop C.
 
-| Copies, $n$ | Shop A | Shop B | Shop C | Cheapest |
-|---:|---:|---:|---:|:---:|
-| 10 | 40.50 | 12.00 | 5.00 | C |
-| 100 | 45.00 | 30.00 | 50.00 | B |
-| 1000 | 90.00 | 210.00 | 500.00 | A |
-| 10000 | 540.00 | 2010.00 | 5000.00 | A |
+@tbl-print-shops gives the costs at each $n$.
+
+```{r}
+#| label: tbl-print-shops
+#| echo: false
+#| tbl-cap: "The total cost in dollars at each shop, and the cheapest shop, for each number of copies."
+
+copies <- c(10, 100, 1000, 10000)
+shop_a <- 40 + 0.05 * copies
+shop_b <- 10 + 0.2 * copies
+shop_c <- 0.5 * copies
+cost_matrix <- cbind(shop_a, shop_b, shop_c)
+cheapest <- c("A", "B", "C")[max.col(-cost_matrix)]
+dollars <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
+
+costs <- data.frame(
+  copies = formatC(copies, format = "d", big.mark = ","),
+  shop_a = dollars(shop_a),
+  shop_b = dollars(shop_b),
+  shop_c = dollars(shop_c),
+  cheapest = cheapest
+)
+
+knitr::kable(
+  costs,
+  col.names = c("Copies, n", "Shop A", "Shop B", "Shop C", "Cheapest"),
+  align = "rrrrc"
+)
+```
 
 The cheapest shop changes as $n$ grows.
 For a few copies, the setup fee decides the cost,
