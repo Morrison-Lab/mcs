@@ -48,7 +48,7 @@ doubling_die_plot <- ggplot2::ggplot(rolls) +
 
 if (knitr::is_html_output()) {
   htmltools::div(
-    role = "group",
+    role = "img",
     `aria-label` = fig_alt,
     plotly::ggplotly(doubling_die_plot) |>
       plotly::layout(legend = list(orientation = "h", y = -0.2))
