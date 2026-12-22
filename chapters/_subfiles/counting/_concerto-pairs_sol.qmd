@@ -24,7 +24,7 @@ fig_alt <- paste(
 #| label: concerto-pairs-plot
 #| fig-alt: !expr fig_alt
 #| fig-width: 5
-#| fig-height: 3.5
+#| fig-height: 2.5
 seasons <- c("Spring", "Summer", "Autumn", "Winter")
 pairs <- expand.grid(first = seasons, second = seasons)
 different <- pairs$first != pairs$second
@@ -40,9 +40,8 @@ ggplot2::ggplot(programs) +
   ggplot2::theme(panel.grid = ggplot2::element_blank())
 ```
 
-The 12 programs of @exr-concerto-pairs, one for each filled cell.
-Each row has 3 filled cells,
-because the second concerto differs from the first.
+Each filled cell is one of the 12 programs of @exr-concerto-pairs.
+Each row has 3 of them.
 
 :::
 
