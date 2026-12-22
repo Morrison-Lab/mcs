@@ -1,15 +1,19 @@
 ::: {#def-append}
 #### Appending two lists
 
-The **append** $\operatorname{app}(L, M)$ of two lists $L$ and $M$ (@def-list),
+The **append** $\appf{L}{M}$ of two [lists](#def-list) $L$ and $M$,
 the list of the elements of $L$ followed by the elements of $M$,
-is defined recursively on $L$:
+is defined recursively on $L$.
+Appending $M$ to the empty list gives
 
 $$
-\ba
-\operatorname{app}(\mathtt{empty}, M) &= M,
-\\ \operatorname{app}\paren{\operatorname{cons}(x, L), M} &= \operatorname{cons}\paren{x, \operatorname{app}(L, M)}.
-\ea
+\appf{\mathtt{empty}}{M} \eqdef M,
+$$ {#eq-append-base}
+
+and appending $M$ to a list built by the recursive rule gives
+
 $$
+\appf{\consf{x}{L}}{M} \eqdef \consf{x}{\appf{L}{M}}.
+$$ {#eq-append-rule}
 
 :::
