@@ -1,23 +1,22 @@
 ::: {#exm-reals-uncountable}
 #### The diagonal number for a list
 
-Suppose a list of real numbers starts
+In the proof of @thm-reals-uncountable, the $n$th decimal place of $d$ is $5$,
+unless that of $r_n$ is $5$, and then it is $4$.
+For the numbers in @exm-diagonal-digits, $d$ is $0.5554\ldots$ (@fig-diagonal-number).
 
-$$
-\ba
-r_1 &= 0.\mathbf{7}071\ldots \\
-r_2 &= 3.1\mathbf{4}15\ldots \\
-r_3 &= -2.71\mathbf{8}2\ldots \\
-r_4 &= 0.555\mathbf{5}\ldots
-\ea
-$$
+::: {#fig-diagonal-number}
 
-The bold digits are the $n$th decimal places of the $r_n$: $7$, $4$, $8$ and $5$.
-The proof of @thm-reals-uncountable builds $d = 0.5554\ldots$,
-which differs from $r_1$ in the first decimal place, from $r_2$ in the second,
-from $r_3$ in the third, and from $r_4$ in the fourth.
-However the list continues, $d$ is not on it.
+| Decimal place  | 1 | 2 | 3 | 4 | $\cdots$ |
+|:---------------|:-:|:-:|:-:|:-:|:-:|
+| Diagonal digit | **7** | **4** | **8** | **5** | $\cdots$ |
+| Digit of $d$   | 5 | 5 | 5 | 4 | $\cdots$ |
 
-<!-- no-figure: the list of decimal expansions is the display -->
+The number $d$ differs from each $r_n$ in the $n$th decimal place.
+
+:::
+
+Since $d$ has only one decimal expansion (@rem-unique-expansion),
+it is not on the list, however the list continues. <!-- check-term-links: allow: an infinite sequence of numbers, not the finite lists of the recursion chapter -->
 
 :::
