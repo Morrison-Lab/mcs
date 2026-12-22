@@ -2,7 +2,7 @@
 #### The running time of `pal` is $O(n)$
 
 By @exm-pal-running-time, `pal` takes $T(n) = \floor{n / 2} + 1$ steps on a string of $n$ symbols.
-For every natural number $n \ge 2$,
+For every [integer](#def-integers) $n \ge 2$,
 
 $$
 \ba
@@ -20,5 +20,6 @@ $$
 so $c = 1$ and $N = 2$ are witnesses (@def-witness) for $T(n) = O(n)$ (@def-big-o).
 At $n = 1$, also $T(1) = 1 \le 1$, so $c = 1$ and $N = 1$ are witnesses too.
 Witnesses are not unique: any larger $c$ or $N$ works as well.
+@fig-pal-big-o-witnesses plots $T(n)$ against $n$.
 
 :::
