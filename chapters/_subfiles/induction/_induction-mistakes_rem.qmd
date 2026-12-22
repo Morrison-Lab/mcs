@@ -1,9 +1,13 @@
 ::: {#rem-induction-mistakes}
 #### Common mistakes in proofs by induction
 
+These mistakes refer to the [template](#rem-induction-template),
+which proves that $P(n)$ holds for every [integer](#def-integers) $n \ge n_0$.
+
 - **$P(n)$ is a number.**
   "Let $P(n)$ be $1 + 2 + \dots + n$" names a number,
-  and a number cannot be true or false, so there is nothing to prove.
+  and a number cannot be true or false,
+  so there is nothing to prove.
   Instead write "Let $P(n)$ be the [statement](#def-proposition) that $1 + 2 + \dots + n = \frac{n (n + 1)}{2}$."
 - **The step runs backwards.**
   A step that starts from the equation in $P(k + 1)$
@@ -15,12 +19,14 @@
 - **The [base cases](#def-proof-by-induction) do not match the claim.**
   If the claim is about every $n \ge 0$,
   a base case at $n = 1$ leaves $P(0)$ unproved.
-  Ordinary [induction](#def-proof-by-induction) needs one base case, at the first $n$ the claim covers.
-  More base cases make the proof longer without proving anything more.
+  Ordinary [induction](#def-proof-by-induction) needs one base case, at $n_0$, the first $n$ the claim covers.
+  In ordinary induction, more base cases make the proof longer without proving anything more.
 - **The hypothesis assumes the whole claim.**
   "Assume that $P(n)$ holds for every $n$" assumes what the proof is meant to show.
-  Instead let $k \ge n_0$ be an [integer](#def-integers), and assume $P(k)$ for that $k$ only.
+  Instead let $k \ge n_0$ be an integer,
+  and assume $P(k)$ for that $k$ only.
   For the same reason, $P(n)$ should not say "for every $n$" inside it:
-  the $n$ in $P(n)$ is the one the induction fixes.
+  $n$ is the variable that the claim ranges over, <!-- check-term-links: allow: "ranges" is a verb here, not the range of a function -->
+  and the inductive step fixes one value $k$ of it.
 
 :::
