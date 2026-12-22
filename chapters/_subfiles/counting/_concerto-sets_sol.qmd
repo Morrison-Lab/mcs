@@ -1,0 +1,62 @@
+::: {#sol-concerto-sets}
+
+A choice is a [subset](#def-subset) with two [elements](#def-element),
+such as $\set{\text{Spring}, \text{Winter}}$.
+Each choice matches exactly two of the 12 programs.
+For this one, they are Spring then Winter, and Winter then Spring.
+So the student has $12 / 2 = 6$ choices.
+@fig-concerto-sets numbers them.
+
+The [formula for binomial coefficients](#thm-binomial-formula) uses the same idea:
+count the ordered programs,
+and then take the quotient by the number of orders of each choice.
+
+::: {#fig-concerto-sets}
+
+```{r}
+#| label: concerto-sets-alt
+#| include: false
+fig_alt <- paste(
+  "The grid of 12 programs, with first concertos as rows",
+  "and second concertos as columns.",
+  "Each filled cell holds a number from 1 to 6,",
+  "and each number appears twice, in mirror-image cells across the diagonal:",
+  "1 is Spring and Summer, 2 is Spring and Autumn, 3 is Spring and Winter,",
+  "4 is Summer and Autumn, 5 is Summer and Winter, 6 is Autumn and Winter."
+)
+```
+
+```{r}
+#| label: concerto-sets-plot
+#| fig-alt: !expr fig_alt
+#| fig-width: 5
+#| fig-height: 3.5
+seasons <- c("Spring", "Summer", "Autumn", "Winter")
+choices <- as.data.frame(t(combn(seasons, 2)))
+names(choices) <- c("first", "second")
+choices$choice <- seq_len(nrow(choices))
+swapped <- data.frame(
+  first = choices$second,
+  second = choices$first,
+  choice = choices$choice
+)
+programs <- rbind(choices, swapped)
+
+ggplot2::ggplot(programs) +
+  ggplot2::aes(x = second, y = first) +
+  ggplot2::geom_tile(fill = "#56B4E9", colour = "white", linewidth = 1) +
+  ggplot2::geom_text(ggplot2::aes(label = choice), size = 5) +
+  ggplot2::scale_x_discrete(limits = seasons, position = "top") +
+  ggplot2::scale_y_discrete(limits = rev(seasons)) +
+  ggplot2::labs(x = "Second concerto", y = "First concerto") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(panel.grid = ggplot2::element_blank())
+```
+
+The 12 programs, numbered by the choice that each one matches.
+Each number from 1 to 6 appears twice,
+once for each order of its two concertos.
+
+:::
+
+:::

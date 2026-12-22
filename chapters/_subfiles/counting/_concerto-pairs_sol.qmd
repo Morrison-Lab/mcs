@@ -1,0 +1,49 @@
+::: {#sol-concerto-pairs}
+
+A program is an [ordered pair](#def-ordered-pair) of two different concertos.
+There are 4 choices for the first concerto.
+For each of them, 3 concertos are left for the second,
+so there are $4 \cdot 3 = 12$ programs.
+@fig-concerto-pairs shows all of them.
+
+::: {#fig-concerto-pairs}
+
+```{r}
+#| label: concerto-pairs-alt
+#| include: false
+fig_alt <- paste(
+  "A grid with one row for each first concerto",
+  "and one column for each second concerto,",
+  "both in the order Spring, Summer, Autumn, Winter.",
+  "The 12 cells off the diagonal are filled,",
+  "and the 4 diagonal cells, where the two concertos are the same, are empty."
+)
+```
+
+```{r}
+#| label: concerto-pairs-plot
+#| fig-alt: !expr fig_alt
+#| fig-width: 5
+#| fig-height: 3.5
+seasons <- c("Spring", "Summer", "Autumn", "Winter")
+pairs <- expand.grid(first = seasons, second = seasons)
+different <- pairs$first != pairs$second
+programs <- pairs[different, ]
+
+ggplot2::ggplot(programs) +
+  ggplot2::aes(x = second, y = first) +
+  ggplot2::geom_tile(fill = "#56B4E9", colour = "white", linewidth = 1) +
+  ggplot2::scale_x_discrete(limits = seasons, position = "top") +
+  ggplot2::scale_y_discrete(limits = rev(seasons)) +
+  ggplot2::labs(x = "Second concerto", y = "First concerto") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(panel.grid = ggplot2::element_blank())
+```
+
+The 12 programs of @exr-concerto-pairs, one for each filled cell.
+Each row has 3 filled cells,
+because the second concerto differs from the first.
+
+:::
+
+:::

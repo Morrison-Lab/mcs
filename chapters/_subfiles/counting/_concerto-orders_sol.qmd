@@ -1,0 +1,19 @@
+::: {#sol-concerto-orders}
+<!-- no-figure: one product of four counts; nothing to plot -->
+
+By @sol-concerto-pairs, there are $4 \cdot 3 = 12$ ways to choose the first two concertos in order.
+For each of them, 2 concertos are left for the third place,
+so there are $12 \cdot 2 = 24$ ways to choose the first three.
+For each of those 24 ways, only 1 concerto is left for the last place,
+so there are $24 \cdot 1 = 24$ orders.
+
+Each new place multiplies the count by the number of concertos not yet used:
+
+$$
+4 \cdot 3 \cdot 2 \cdot 1 = \factorial{4} = 24.
+$$ {#eq-concerto-orders}
+
+The [count of permutations](#thm-permutations-count) extends this step-by-step count
+to a [set](#def-set) of any [finite size](#def-finite-set).
+
+:::
