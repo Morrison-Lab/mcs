@@ -1,8 +1,6 @@
 :::{#exm-set-equality}
 #### Comparing two sets element by element
 
-<!-- no-figure: two short lists of numbers; a picture would add nothing -->
-
 - $\set{1, 2} = \set{2, 1, 1}$:
   each [element](#def-element) of $\set{1, 2}$ is in $\set{2, 1, 1}$,
   and each element of $\set{2, 1, 1}$ is $1$ or $2$,
@@ -10,5 +8,66 @@
   Listing $1$ twice does not add an element.
 - $\set{1, 2} \ne \set{1, 3}$:
   $2$ is an element of $\set{1, 2}$ but not of $\set{1, 3}$.
+
+@fig-set-equality draws each set as an oval around its elements.
+
+::: {#fig-set-equality}
+
+```{r}
+#| label: set-equality-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 1.6
+#| fig-alt: >-
+#|   Three ovals side by side. The first, labeled {1, 2}, holds 1 and 2.
+#|   The second, labeled {2, 1, 1}, also holds only 1 and 2.
+#|   The third, labeled {1, 3}, holds 1 and 3.
+
+listed_sets <- data.frame(
+  listing = c("{1, 2}", "{2, 1, 1}", "{1, 3}"),
+  centre = c(1, 3.5, 6),
+  elements = c("1     2", "1     2", "1     3")
+)
+angles <- data.frame(angle = seq(0, 2 * pi, length.out = 100))
+outlines <- merge(listed_sets, angles)
+outlines$x <- outlines$centre + 0.9 * cos(outlines$angle)
+outlines$y <- 0.45 * sin(outlines$angle)
+
+set_equality_plot <- ggplot2::ggplot(outlines) +
+  ggplot2::aes(x = x, y = y, group = listing) +
+  ggplot2::geom_path() +
+  ggplot2::geom_text(
+    data = listed_sets,
+    ggplot2::aes(x = centre, y = 0, label = elements),
+    inherit.aes = FALSE,
+    size = 6
+  ) +
+  ggplot2::geom_text(
+    data = listed_sets,
+    ggplot2::aes(x = centre, y = 0.75, label = listing),
+    inherit.aes = FALSE,
+    size = 5
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_void()
+
+set_equality_plot
+```
+
+The [sets](#def-set) $\set{1, 2}$, $\set{2, 1, 1}$, and $\set{1, 3}$.
+The first two ovals hold the same [elements](#def-element).
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: set-equality-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
 
 :::
