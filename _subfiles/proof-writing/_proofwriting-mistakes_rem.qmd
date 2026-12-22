@@ -1,0 +1,28 @@
+::: {#rem-proofwriting-mistakes}
+#### Common mistakes in writing proofs
+
+These mistakes break the [golden rule](#sec-golden-rule):
+each one leaves the reader to guess what the writer meant.
+
+- **A variable appears before it is introduced.**
+  "Since $n$ is [even](#def-even-odd), $n = 2k$" never says what $k$ is.
+  Instead write "Since $n$ is even, there is an [integer](#def-integers) $k$ with $n = 2k$."
+- **One name stands for two things.**
+  If $m$ and $n$ are both even,
+  writing $m = 2k$ and $n = 2k$ says that $m = n$.
+  Instead give each its own letter:
+  $m = 2j$ and $n = 2k$ for some integers $j$ and $k$.
+- **A [definition](#def-definition) is restated, not used.**
+  "Since $n$ is even, and an [even integer](#def-even-odd) is twice some integer,
+  there is an integer $k$ with $n = 2k$" spends a clause on the definition itself.
+  The reader knows the definition.
+  The proof should show what the definition gives you here.
+  Instead write "Since $n$ is even, there is an integer $k$ with $n = 2k$,"
+  and then compute with $k$.
+  <!-- hybrid-ok: the math is inside a quoted sentence of an example proof -->
+- **A prose proof uses symbols for [logical connectives](#def-logical-connective).**
+  "$n$ is even $\land$ $m$ is [odd](#def-odd)" and "$n$ is even $\implies$ $n^2$ is even" mix symbols into sentences.
+  Instead write "and", "or", "not", "[implies](#def-implies)", and "for every" in words.
+  The symbols belong in [formal proofs](#def-formal-proof).
+
+:::
