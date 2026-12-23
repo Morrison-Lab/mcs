@@ -1,0 +1,81 @@
+::: {#exm-pal-big-o-plot}
+#### Plotting the running time of `pal`
+
+@fig-pal-big-o-witnesses plots $T(n) = \floor{n / 2} + 1$ against $n$,
+with the [witnesses](#def-witness) $c = 1$ and $N = 2$ from @exm-pal-big-o.
+In the shaded region $n \ge 2$, $T(n)$ never rises above $n$,
+as [big-O](#def-big-o) asks.
+
+::: {#fig-pal-big-o-witnesses}
+
+```{r}
+#| label: pal-big-o-witnesses-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two sets of joined points for n from 1 to 10: the running time
+#|   T(n) in blue and n in orange. They are equal at n = 1 and n = 2. From
+#|   n = 2 on, in a shaded region, the blue points climb by 1 at every
+#|   second n and fall behind the orange ones: at n = 10 they are 6 and 10.
+
+witness_n <- 2
+inputs <- 1:10
+curves <- rbind(
+  data.frame(
+    n = inputs, value = inputs %/% 2 + 1, curve = "T(n) = floor(n / 2) + 1"
+  ),
+  data.frame(n = inputs, value = inputs, curve = "c g(n) = n")
+)
+
+pal_big_o_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve) +
+  ggplot2::annotate(
+    "rect",
+    xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+    fill = "grey85", alpha = 0.5
+  ) +
+  ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+  ggplot2::annotate(
+    "text",
+    x = witness_n, y = Inf, label = "N = 2", hjust = -0.1, vjust = 1.5
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "T(n) = floor(n / 2) + 1" = "#0072B2", "c g(n) = n" = "#D55E00"
+    )
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = inputs # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    limits = c(0, NA),
+    breaks = seq(0, 10, by = 2) # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Steps", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+pal_big_o_plot
+```
+
+The [running time](#def-running-time) $T(n) = \floor{n / 2} + 1$ of `pal` and the bound $n$, with $n \ge 2$ shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: pal-big-o-witnesses-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
