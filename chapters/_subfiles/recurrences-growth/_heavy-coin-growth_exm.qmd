@@ -1,0 +1,53 @@
+::: {#exm-heavy-coin-growth}
+#### Weighings for up to 729 coins
+
+By @thm-heavy-coin-weighings, 729 coins take 6 weighings,
+since $729 = 3^6$.
+In @fig-heavy-coin-growth, tripling the number of coins adds only one weighing.
+The horizontal axis names only four of the seven numbers of coins,
+because the others would overlap.
+
+::: {#fig-heavy-coin-growth}
+
+```{r}
+#| label: heavy-coin-growth-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.8
+#| fig-alt: >-
+#|   Seven points, at 1, 3, 9, 27, 81, 243, and 729 coins, with 0, 1,
+#|   2, 3, 4, 5, and 6 weighings. The points climb steeply at first
+#|   and then spread far apart to the right.
+
+powers <- 0:6
+weighings <- data.frame(coins = 3^powers, weighings = powers)
+
+weighings_plot <- ggplot2::ggplot(weighings) +
+  ggplot2::aes(x = coins, y = weighings) +
+  ggplot2::geom_point(size = 3, colour = "#0072B2") +
+  ggplot2::scale_x_continuous(breaks = c(1, 81, 243, 729)) +
+  ggplot2::scale_y_continuous(breaks = powers) +
+  ggplot2::labs(x = "Coins, n", y = "Weighings, W(n)") +
+  ggplot2::theme_minimal()
+
+weighings_plot
+```
+
+The number $W(n)$ of weighings for $n = 1, 3, 9, 27, 81, 243, 729$ coins.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: heavy-coin-growth-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

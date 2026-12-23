@@ -21,8 +21,11 @@ format:
 The topics of this chapter follow the course calendar and Kameron Decker Harris's Fall 2026 lecture notes,
 which name recurrence relations and order of growth as the topics after recursive algorithms.
 Order of growth is on the [Asymptotic Notation](asymptotic-notation.qmd) page and the [Growth Rates](growth-rates.qmd) page.
-One idea comes from those notes:
-the running time of a recursive function is the running time of its recursive call plus the work outside it.
+These ideas come from those notes:
+
+- the [running time](#def-running-time) of a recursive [function](#def-function) is the running time of its recursive call plus the work outside it;
+- the definition of a [divide-and-conquer algorithm](#def-divide-and-conquer);
+- the recurrence of such an [algorithm](#def-algorithm) comes from the number of its recursive calls, their sizes, and the work outside them.
 
 Everything else is new:
 the exercises, the examples, the Racket functions, the [theorems](#def-theorem), and their [proofs](#def-proof).
@@ -188,6 +191,78 @@ The [algorithm](#def-algorithm) `pal` comes from an earlier chapter of these not
 {{< slidebreak >}}
 
 {{< include _subfiles/recurrences-growth/_twice-fix_rem.qmd >}}
+
+# Divide and conquer {#sec-divide-and-conquer}
+
+{{< include _subfiles/recurrences-growth/_nine-coins_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_nine-coins_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_decrease-and-conquer_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_heavy-coin_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_heavy-coin-piles_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_heavy-coin-recurrence_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_weigh-eighty-one_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_weigh-eighty-one_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_heavy-coin-weighings_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_heavy-coin-growth_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_divide-and-conquer_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_one-color_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_one-color-recurrence_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_one-color-runs_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_scan-recurrence_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_scan-recurrence_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd >}}
 
 {{< slidebreak >}}
 

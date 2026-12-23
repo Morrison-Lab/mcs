@@ -1,0 +1,19 @@
+::: {#rem-divide-and-conquer-recurrence}
+#### Writing a recurrence for an algorithm that splits its input
+
+Let $T(n)$ be the [running time](#def-running-time) of an [algorithm](#def-algorithm) on an [input](#def-argument) of size $n$,
+where $n$ is a power of an [integer](#def-integers) $b \ge 2$.
+Suppose that for $n \ge b$ the algorithm calls itself $a$ times,
+on inputs of size $n / b$,
+and takes $f(n)$ other steps.
+Then
+
+$$
+T(n) = a \, T(n / b) + f(n)
+\quad\text{for } n \ge b.
+$$ {#eq-divide-and-conquer}
+
+The number $T(1)$ is the number of steps on an input of size 1,
+which the algorithm solves without calling itself.
+
+:::

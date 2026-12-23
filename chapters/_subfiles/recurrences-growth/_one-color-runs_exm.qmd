@@ -1,0 +1,84 @@
+::: {#exm-one-color-runs}
+#### The runs on a photo of 4 by 4 pixels
+
+@eq-one-color gives $T(2) = 4 \cdot 1 + 1 = 5$ and $T(4) = 4 \cdot 5 + 1 = 21$.
+@fig-one-color shows the 21 runs: $1 + 4 + 16$.
+The run on the whole photo returns "mixed".
+
+::: {#fig-one-color}
+
+```{r}
+#| label: one-color-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.7
+#| fig-alt: >-
+#|   The same photo of 4 by 4 pixels three times. In the first copy
+#|   one outline goes around the whole picture, in the second an
+#|   outline goes around each of its 4 quarters, and in the third
+#|   around each of its 16 pixels. The pixels are white except for
+#|   three orange ones in the top right quarter.
+
+side <- 4
+run_labels <- c("1 run on the photo", "4 runs on quarters", "16 runs on pixels")
+pixels <- expand.grid(column = 1:side, line = 1:side)
+pixels$orange <- pixels$column >= 3 & pixels$line >= 3 &
+  !(pixels$column == 3 & pixels$line == 3)
+outlines <- do.call(rbind, lapply(0:2, function(depth) {
+  width <- side / 2^depth
+  corners <- seq(0, side - width, by = width)
+  corner_grid <- expand.grid(left = corners, bottom = corners)
+  data.frame(
+    corner_grid,
+    width = width,
+    runs = factor(run_labels[depth + 1], levels = run_labels)
+  )
+}))
+
+one_color_plot <- ggplot2::ggplot() +
+  ggplot2::geom_tile(
+    data = pixels,
+    mapping = ggplot2::aes(
+      x = column - 0.5, y = line - 0.5, fill = orange
+    ),
+    colour = "grey70"
+  ) +
+  ggplot2::geom_rect(
+    data = outlines,
+    mapping = ggplot2::aes(
+      xmin = left + 0.05, xmax = left + width - 0.05,
+      ymin = bottom + 0.05, ymax = bottom + width - 0.05
+    ),
+    fill = NA,
+    colour = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(runs)) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "grey95", "TRUE" = "#E69F00"),
+    guide = "none"
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_void(base_size = 13)
+
+one_color_plot
+```
+
+The runs of the [algorithm](#def-algorithm) on one photo, with a blue outline around the square that each run looks at.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: one-color-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
