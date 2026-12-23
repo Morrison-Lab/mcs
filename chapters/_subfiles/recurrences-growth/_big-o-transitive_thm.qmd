@@ -1,5 +1,5 @@
 ::: {#thm-big-o-transitive}
-#### If $f(n) = O(g(n))$ and $g(n) = O(h(n))$, then $f(n) = O(h(n))$
+#### If $f(n) = \bigO{g(n)}$ and $g(n) = \bigO{h(n)}$, then $f(n) = \bigO{h(n)}$
 
 Let $f$, $g$, and $h$ be [functions](#def-function)
 from the [positive integers](#def-positive-integer) to the [real numbers](#def-real-numbers).
@@ -7,9 +7,9 @@ If $f(n)$ is [big-O](#def-big-o) of $g(n)$,
 and $g(n)$ is big-O of $h(n)$,
 then $f(n)$ is big-O of $h(n)$:
 $$
-\paren{f(n) = O(g(n))} \land \paren{g(n) = O(h(n))}
+\paren{f(n) = \bigO{g(n)}} \land \paren{g(n) = \bigO{h(n)}}
 \Rightarrow
-\paren{f(n) = O(h(n))}.
+\paren{f(n) = \bigO{h(n)}}.
 $$ {#eq-big-o-transitive}
 
 :::
@@ -18,11 +18,12 @@ $$ {#eq-big-o-transitive}
 
 ::: proof
 
-Let $c_1$ and $N_1$ be [witnesses](#def-witness) for $f(n) = O(g(n))$,
-and let $c_2$ and $N_2$ be witnesses for $g(n) = O(h(n))$.
+Let $c_1$ and $N_1$ be [witnesses](#def-witness) for $f(n) = \bigO{g(n)}$,
+and let $c_2$ and $N_2$ be witnesses for $g(n) = \bigO{h(n)}$.
 Let $N$ be the larger of $N_1$ and $N_2$.
 For every [integer](#def-integers) $n \ge N$,
-both $n \ge N_1$ and $n \ge N_2$ hold, so
+both $n \ge N_1$ and $n \ge N_2$ hold,
+so
 $$
 \ba
 \abs{f(n)}
@@ -32,6 +33,6 @@ $$
 && \text{(} c_2, N_2 \text{ are witnesses)}
 \ea
 $$ {#eq-big-o-transitive-proof}
-So $c_1 c_2$ and $N$ are witnesses for $f(n) = O(h(n))$.
+So $c_1 c_2$ and $N$ are witnesses for $f(n) = \bigO{h(n)}$.
 
 :::

@@ -7,7 +7,7 @@ be a [polynomial](@mds:def-polynomial) of [degree](@mds:def-polynomial-degree) $
 with [real numbers](#def-real-numbers) $a_0, a_1, \ldots, a_d$ and a nonzero number $a_d$.
 Then $f(n)$ is [big-O](#def-big-o) of $n^d$:
 $$
-a_d n^d + \cdots + a_1 n + a_0 = O(n^d).
+a_d n^d + \cdots + a_1 n + a_0 = \bigO{n^d}.
 $$ {#eq-polynomial-big-o}
 
 :::
@@ -17,9 +17,11 @@ $$ {#eq-polynomial-big-o}
 ::: proof
 
 Let $c = \abs{a_d} + \cdots + \abs{a_1} + \abs{a_0}$ and $N = 1$.
-Then $c > 0$, because $a_d \ne 0$.
+Then $c > 0$,
+because $a_d \ne 0$.
 For every [integer](#def-integers) $n \ge 1$,
-each power $1, n, \ldots, n^d$ is at most $n^d$, so
+each power $1, n, \ldots, n^d$ is at most $n^d$,
+so
 $$
 \ba
 \abs{f(n)}
@@ -30,6 +32,6 @@ $$
 \\&= c \, n^d.
 \ea
 $$ {#eq-polynomial-big-o-proof}
-So $c$ and $N$ are [witnesses](#def-witness) for $f(n) = O(n^d)$.
+So $c$ and $N$ are [witnesses](#def-witness) for $f(n) = \bigO{n^d}$.
 
 :::
