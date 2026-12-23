@@ -28,7 +28,11 @@ ggplot2::ggplot(
   ggplot2::scale_y_continuous(
     expand = ggplot2::expansion(mult = c(0, 0.15))
   ) +
-  ggplot2::labs(x = "n", y = "n^2 + n", fill = NULL) +
+  ggplot2::labs(
+    x = "Integer, n",
+    y = "Product n(n + 1)",
+    fill = NULL
+  ) +
   ggplot2::theme_minimal(base_size = 10)
 ```
 
