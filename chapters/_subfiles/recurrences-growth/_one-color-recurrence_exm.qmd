@@ -1,8 +1,11 @@
 ::: {#exm-one-color-recurrence}
 #### A recurrence with four runs
 
-Count each run of the [algorithm](#def-algorithm) in @exm-one-color as one step.
-A run with $n \ge 2$ runs the algorithm 4 more times, on squares of side $n / 2$, and is 1 step itself.
+Take the size of a photo in @exm-one-color to be its side, $n$,
+and count each run of the [algorithm](#def-algorithm) as one step.
+Let $T(n)$ be the [running time](#def-running-time).
+A run with $n \ge 2$ is 1 step,
+and it runs the algorithm 4 more times, on squares of side $n / 2$.
 So @rem-divide-and-conquer-recurrence gives
 
 $$

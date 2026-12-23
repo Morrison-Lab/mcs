@@ -3,11 +3,13 @@
 
 A photo is a square of $n$ by $n$ pixels,
 where $n$ is a power of 2.
-This [divide-and-conquer algorithm](#def-divide-and-conquer) returns its color, or "mixed" if it has more than one:
+This [divide-and-conquer algorithm](#def-divide-and-conquer) returns the photo's color,
+or "mixed" if the photo has more than one color:
 
 - if $n = 1$, return the color of the only pixel;
 - otherwise, run the [algorithm](#def-algorithm) on each quarter of the photo;
-- if all four quarters return the same color, return that color, and otherwise return "mixed".
+- if all four quarters return the same color, return that color,
+  and otherwise return "mixed".
 
 <!-- no-figure: @exm-one-color-runs draws the runs on one photo -->
 

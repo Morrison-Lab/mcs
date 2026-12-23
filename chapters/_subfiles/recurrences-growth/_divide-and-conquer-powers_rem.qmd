@@ -1,17 +1,19 @@
 ::: {#rem-divide-and-conquer-powers}
-#### Look only at powers of $b$
+#### Counting splits instead of sizes
 
 @eq-divide-and-conquer gives $T(n)$ from $T(n / b)$, not from the term just before it.
-Looking only at powers of $b$ turns it into a [recurrence relation](#def-recurrence-relation).
+Writing $n$ as a power of $b$ turns the equation into a [recurrence relation](#def-recurrence-relation).
 Let $s_k = T(b^k)$.
 Dividing $b^k$ by $b$ gives $b^{k - 1}$,
 so
 
 $$
-s_k = a \, s_{k - 1} + f(b^k),
+s_k = a \, s_{k - 1} + f(b^k)
+\quad\text{for } k \ge 1.
 $$ {#eq-divide-and-conquer-powers}
 
-which [iteration](#def-iteration) can solve.
-The proof of @thm-heavy-coin-weighings uses this idea with powers of 3.
+The initial term is $s_0 = T(1)$.
+We can try to solve this recurrence relation by [iteration](#def-iteration).
+The proof of @thm-heavy-coin-weighings uses the same idea with powers of 3.
 
 :::

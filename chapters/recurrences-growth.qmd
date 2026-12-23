@@ -21,11 +21,11 @@ format:
 The topics of this chapter follow the course calendar and Kameron Decker Harris's Fall 2026 lecture notes,
 which name recurrence relations and order of growth as the topics after recursive algorithms.
 Order of growth is on the [Asymptotic Notation](asymptotic-notation.qmd) page and the [Growth Rates](growth-rates.qmd) page.
-Two ideas come from those notes:
+These ideas come from those notes:
 
 - the [running time](#def-running-time) of a recursive [function](#def-function) is the running time of its recursive call plus the work outside it;
-- the recurrence of a [divide-and-conquer algorithm](#def-divide-and-conquer) comes from the number of its recursive calls, their sizes, and the work outside them.
-
+- the definition of a [divide-and-conquer algorithm](#def-divide-and-conquer);
+- the recurrence of such an [algorithm](#def-algorithm) comes from the number of its recursive calls, their sizes, and the work outside them.
 
 Everything else is new:
 the exercises, the examples, the Racket functions, the [theorems](#def-theorem), and their [proofs](#def-proof).
@@ -202,7 +202,7 @@ The [algorithm](#def-algorithm) `pal` comes from an earlier chapter of these not
 
 {{< slidebreak >}}
 
-{{< include _subfiles/recurrences-growth/_divide-and-conquer_def.qmd >}}
+{{< include _subfiles/recurrences-growth/_decrease-and-conquer_def.qmd >}}
 
 {{< slidebreak >}}
 
@@ -214,7 +214,7 @@ The [algorithm](#def-algorithm) `pal` comes from an earlier chapter of these not
 
 {{< slidebreak >}}
 
-{{< include _subfiles/recurrences-growth/_decrease-and-conquer_rem.qmd >}}
+{{< include _subfiles/recurrences-growth/_heavy-coin-recurrence_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -234,15 +234,15 @@ The [algorithm](#def-algorithm) `pal` comes from an earlier chapter of these not
 
 {{< slidebreak >}}
 
-{{< include _subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd >}}
+{{< include _subfiles/recurrences-growth/_divide-and-conquer_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/recurrences-growth/_one-color_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -251,6 +251,18 @@ The [algorithm](#def-algorithm) `pal` comes from an earlier chapter of these not
 {{< slidebreak >}}
 
 {{< include _subfiles/recurrences-growth/_one-color-runs_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_scan-recurrence_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_scan-recurrence_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd >}}
 
 {{< slidebreak >}}
 

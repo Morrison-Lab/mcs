@@ -3,6 +3,7 @@
 
 @eq-one-color gives $T(2) = 4 \cdot 1 + 1 = 5$ and $T(4) = 4 \cdot 5 + 1 = 21$.
 @fig-one-color shows the 21 runs: $1 + 4 + 16$.
+The run on the whole photo returns "mixed".
 
 ::: {#fig-one-color}
 
@@ -41,7 +42,8 @@ one_color_plot <- ggplot2::ggplot() +
     data = pixels,
     mapping = ggplot2::aes(
       x = column - 0.5, y = line - 0.5, fill = orange
-    )
+    ),
+    colour = "grey70"
   ) +
   ggplot2::geom_rect(
     data = outlines,
