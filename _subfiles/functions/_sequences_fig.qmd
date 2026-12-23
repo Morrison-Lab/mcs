@@ -35,7 +35,7 @@ sequences_plot <- ggplot2::ggplot(sequences) +
 
 if (knitr::is_html_output()) {
   htmltools::div(
-    role = "img",
+    role = "group",
     `aria-label` = fig_alt,
     plotly::ggplotly(sequences_plot)
   )
