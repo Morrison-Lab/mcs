@@ -1,0 +1,50 @@
+::: {#exm-polynomial-big-o}
+#### Reading a bound from the highest power
+
+By @thm-polynomial-big-o, $n^3 - 4n^2 + 5 = O(n^3)$.
+The [proof](#def-proof) gives the [witnesses](#def-witness) $c = 1 + 4 + 5 = 10$ and $N = 1$.
+In @fig-polynomial-big-o, the bound $10 n^3$ stays above the [absolute value](@mds:def-absolute-value) of the polynomial from $n = 1$ on.
+
+::: {#fig-polynomial-big-o}
+
+```{r}
+#| label: polynomial-big-o-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two curves over n from 1 to 6. The bound 10 n^3, in orange, rises from
+#|   10 at n = 1 to 2160 at n = 6. The absolute value of n^3 - 4n^2 + 5, in
+#|   blue, stays at most 77 and looks flat beside it.
+
+inputs <- 1:6
+polynomial <- abs(inputs^3 - 4 * inputs^2 + 5)
+curves <- rbind(
+  data.frame(n = inputs, value = polynomial, curve = "|n^3 - 4n^2 + 5|"),
+  data.frame(n = inputs, value = 10 * inputs^3, curve = "10 n^3")
+)
+
+polynomial_big_o_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c("|n^3 - 4n^2 + 5|" = "#0072B2", "10 n^3" = "#D55E00")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = inputs # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+polynomial_big_o_plot
+```
+
+The [absolute value](@mds:def-absolute-value) of $n^3 - 4n^2 + 5$ and its bound $10 n^3$, for $n$ from $1$ to $6$.
+
+:::
+
+:::

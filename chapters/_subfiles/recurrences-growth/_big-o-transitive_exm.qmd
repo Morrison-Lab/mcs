@@ -1,0 +1,15 @@
+::: {#exm-big-o-transitive}
+#### $3n + 5$ is big-O of $n^2$
+
+<!-- no-figure: two known bounds are combined, and no new function is bounded -->
+
+By @exm-big-o, $3n + 5 = O(n)$.
+Also $n = O(n^2)$, with [witnesses](#def-witness) $c = 1$ and $N = 1$,
+because $n \le n \cd n$ for every [positive integer](#def-positive-integer) $n$.
+So $3n + 5 = O(n^2)$, by @thm-big-o-transitive.
+
+This bound is true but loose:
+$n^2$ grows faster than $3n + 5$ does.
+A [running time](#def-running-time) is usually described by the slowest-growing [function](#def-function) that bounds it.
+
+:::

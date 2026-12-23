@@ -1,0 +1,57 @@
+::: {#exm-incomparable-functions}
+#### Two functions with no big-O bound in either order
+
+Neither [function](#def-function) in @fig-incomparable-functions is [big-O](#def-big-o) of the other.
+
+- $f(n) = n$ when $n$ is [even](#def-even-odd),
+  and $f(n) = 1$ when $n$ is [odd](#def-odd).
+- $g(n) = 1$ when $n$ is even,
+  and $g(n) = n$ when $n$ is odd.
+
+At even $n$, no constant multiple of $g(n)$ stays above $f(n)$.
+At odd $n$, no constant multiple of $f(n)$ stays above $g(n)$.
+
+::: {#fig-incomparable-functions}
+
+```{r}
+#| label: incomparable-functions-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 1.75
+#| fig-alt: >-
+#|   Two zigzag lines over n from 1 to 10. One equals n at even inputs and
+#|   1 at odd inputs; the other equals 1 at even inputs and n at odd inputs.
+#|   They cross between every pair of neighboring inputs, and the peaks of
+#|   each keep rising.
+
+inputs <- 1:10
+is_even <- inputs %% 2 == 0
+curves <- rbind(
+  data.frame(n = inputs, value = ifelse(is_even, inputs, 1), curve = "f(n)"),
+  data.frame(n = inputs, value = ifelse(is_even, 1, inputs), curve = "g(n)")
+)
+
+incomparable_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve, linetype = curve) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c("f(n)" = "#0072B2", "g(n)" = "#D55E00")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = inputs # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL, linetype = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+incomparable_plot
+```
+
+Two [functions](#def-function) that take turns being the larger one, for $n$ from $1$ to $10$.
+
+:::
+
+:::
