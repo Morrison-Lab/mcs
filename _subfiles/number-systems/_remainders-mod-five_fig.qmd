@@ -1,0 +1,47 @@
+::: {#fig-remainders-mod-five}
+
+```{r}
+#| label: remainders-mod-five-plot
+#| fig-height: 2.2
+#| fig-width: 5
+#| fig-alt: >-
+#|   A grid of the integers from -10 to 19 in six rows and five columns.
+#|   Each row holds five consecutive integers,
+#|   from -10 to -6 in the bottom row up to 15 to 19 in the top row.
+#|   The column is the remainder modulo 5, from 0 on the left to 4 on the right,
+#|   and the row is the quotient, from -2 at the bottom to 3 at the top.
+#|   The integer 17 sits in the top row, in the column for remainder 2,
+#|   and -7 sits in the bottom row, in the column for remainder 3;
+#|   both are highlighted.
+n <- 5
+integers <- data.frame(value = -10:19)
+integers$remainder <- integers$value %% n
+integers$quotient <- (integers$value - integers$remainder) / n
+integers$highlighted <- integers$value %in% c(17, -7)
+
+ggplot2::ggplot(
+  integers,
+  ggplot2::aes(x = remainder, y = quotient, label = value)
+) +
+  ggplot2::geom_tile(
+    ggplot2::aes(fill = highlighted),
+    colour = "grey40",
+    width = 0.95,
+    height = 0.9
+  ) +
+  ggplot2::geom_text(size = 3.5) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "white", "TRUE" = "#56B4E9"),
+    guide = "none"
+  ) +
+  ggplot2::labs(x = "remainder modulo 5", y = "quotient") +
+  ggplot2::theme_minimal(base_size = 10) +
+  ggplot2::theme(panel.grid = ggplot2::element_blank())
+```
+
+Each of the [integers](#def-integers) from $-10$ to $19$ sits in the row of
+its quotient on division by $5$ and the column of its [remainder](#def-remainder).
+The two highlighted integers are the ones in @exm-remainder:
+$17$ has remainder $2$, and $-7$ has remainder $3$.
+
+:::
