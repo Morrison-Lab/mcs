@@ -1,0 +1,39 @@
+::: {#fig-consecutive-product}
+
+```{r}
+#| label: consecutive-product-plot
+#| fig-height: 2.4
+#| fig-width: 5
+#| fig-alt: >-
+#|   A bar chart of n squared plus n for each integer n from -4 to 4.
+#|   Bars for even n are blue and bars for odd n are orange.
+#|   The heights, labeled above the bars, are 12, 6, 2, 0, 0, 2, 6, 12 and 20,
+#|   and every one of them is even.
+values <- data.frame(n = -4:4)
+values$product <- values$n^2 + values$n
+values$case <- ifelse(values$n %% 2 == 0, "n even", "n odd")
+
+ggplot2::ggplot(
+  values,
+  ggplot2::aes(x = n, y = product, fill = case, label = product)
+) +
+  ggplot2::geom_col(width = 0.7) +
+  ggplot2::geom_text(vjust = -0.3, size = 3.5) +
+  ggplot2::scale_fill_manual(
+    values = c("n even" = "#56B4E9", "n odd" = "#E69F00")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = values$n # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    expand = ggplot2::expansion(mult = c(0, 0.15))
+  ) +
+  ggplot2::labs(x = "n", y = "n^2 + n", fill = NULL) +
+  ggplot2::theme_minimal(base_size = 10)
+```
+
+Each bar is $n^2 + n$ for one [integer](#def-integers) $n$,
+blue when $n$ is [even](#def-even-odd) and orange when $n$ is [odd](#def-odd).
+Every height is even.
+
+:::
