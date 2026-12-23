@@ -1,0 +1,65 @@
+::: {#fig-euclid-numbers}
+
+```{r}
+#| label: euclid-numbers-plot
+#| fig-height: 2.4
+#| fig-width: 5
+#| fig-alt: >-
+#|   A plot with one pair of points for the first k primes,
+#|   for k from 1 to 6, on a logarithmic vertical axis.
+#|   Blue points show the largest of those primes: 2, 3, 5, 7, 11 and 13.
+#|   Orange points show the smallest prime dividing N, the product of
+#|   those primes plus 1: 3, 7, 31, 211, 2311 and 59.
+#|   Every orange point is above the blue point for the same list.
+first_primes <- c(2, 3, 5, 7, 11, 13)
+k <- seq_along(first_primes)
+euclid_n <- cumprod(first_primes) + 1
+smallest_divisor <- vapply(
+  euclid_n,
+  function(n) {
+    d <- 2
+    while (n %% d != 0) d <- d + 1
+    d
+  },
+  numeric(1)
+)
+largest_label <- "Largest of the first k primes"
+divisor_label <- "Smallest prime dividing N"
+points_df <- rbind(
+  data.frame(k = k, value = first_primes, kind = largest_label),
+  data.frame(k = k, value = smallest_divisor, kind = divisor_label)
+)
+
+ggplot2::ggplot(
+  points_df,
+  ggplot2::aes(x = k, y = value, color = kind, label = value)
+) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::geom_text(vjust = -0.8, size = 3, show.legend = FALSE) +
+  ggplot2::scale_color_manual(
+    values = stats::setNames(
+      c("#56B4E9", "#E69F00"),
+      c(largest_label, divisor_label)
+    )
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = k # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_log10(
+    expand = ggplot2::expansion(mult = c(0.05, 0.25))
+  ) +
+  ggplot2::labs(
+    x = "Number of primes, k",
+    y = "Prime (log scale)",
+    color = NULL
+  ) +
+  ggplot2::theme_minimal(base_size = 10) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+For the first $k$ [primes](#def-prime),
+blue marks the largest of them,
+and orange marks the smallest prime that [divides](#def-divides) $N$.
+Each orange point lies above the blue one.
+
+:::
