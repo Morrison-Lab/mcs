@@ -1,14 +1,15 @@
 :::{#exm-induction-sum}
-#### Sum of the first $n$ positive integers
+#### A sum whose terms go up by 3
 
 For every [positive integer](#def-positive-integer) $n$,
 
 $$
-\sumin i = \frac{n(n+1)}{2}.
-$$
+\sumin (3i - 1) = \frac{n(3n + 1)}{2}.
+$$ {#eq-induction-sum}
 
 For example, with $n = 3$,
-$1 + 2 + 3 = 6$ and $\frac{3 \cdot 4}{2} = 6$.
+the left side is $2 + 5 + 8 = 15$,
+and the right side is $\frac{3 \cdot 10}{2} = 15$.
 To prove the equation for every $n$,
 let $P(n)$ be the equation and use @def-proof-by-induction with $n_0 = 1$.
 
@@ -17,27 +18,27 @@ The sum has one term:
 
 $$
 \ba
-\sumto{i}{1} i
-&= 1
+\sumto{i}{1} (3i - 1)
+&= 3 \cdot 1 - 1
 && \text{(definition of a sum)}
+\\
+&= 2
+&& \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-induction-sum-base-left}
 
 and the right side is
 
 $$
 \ba
-\frac{1\,(1+1)}{2}
-&= \frac{1 \cdot 2}{2}
-&& \text{(} 1 + 1 = 2 \text{)}
+\frac{1\,(3 \cdot 1 + 1)}{2}
+&= \frac{4}{2}
+&& \text{(} 3 \cdot 1 + 1 = 4 \text{)}
 \\
-&= \frac{2}{2}
-&& \text{(} 1 \cdot 2 = 2 \text{)}
-\\
-&= 1.
-&& \text{(} \tfrac{2}{2} = 1 \text{)}
+&= 2.
+&& \text{(} \tfrac{4}{2} = 2 \text{)}
 \ea
-$$
+$$ {#eq-induction-sum-base-right}
 
 So $P(1)$ holds.
 
@@ -45,45 +46,39 @@ So $P(1)$ holds.
 Let $n \ge 2$, and suppose $P(n - 1)$ holds:
 
 $$
-\sumto{i}{n-1} i = \frac{(n-1)\,\paren{(n-1)+1}}{2}.
-$$
+\sumto{i}{n-1} (3i - 1) = \frac{(n-1)\,\paren{3(n-1) + 1}}{2}.
+$$ {#eq-induction-sum-hypothesis}
 
 Then
 
 $$
 \ba
-\sumin i
-&= 1 + 2 + \cdots + (n-1) + n
-&& \text{(definition of a sum)}
+\sumin (3i - 1)
+&= \sumto{i}{n-1} (3i - 1) + (3n - 1)
+&& \text{(split off the last term)}
 \\
-&= \paren{1 + 2 + \cdots + (n-1)} + n
-&& \text{(associative law)}
-\\
-&= \sumto{i}{n-1} i + n
-&& \text{(definition of a sum)}
-\\
-&= \frac{(n-1)\,\paren{(n-1)+1}}{2} + n
+&= \frac{(n-1)\,\paren{3(n-1) + 1}}{2} + (3n - 1)
 && \text{(induction hypothesis)}
 \\
-&= \frac{(n-1)\,n}{2} + n
-&& \text{(} (n-1) + 1 = n \text{)}
+&= \frac{(n-1)(3n - 2)}{2} + (3n - 1)
+&& \text{(} 3(n-1) + 1 = 3n - 2 \text{)}
 \\
-&= \frac{(n-1)\,n}{2} + \frac{2n}{2}
-&& \text{(} n = \tfrac{2n}{2} \text{)}
-\\
-&= \frac{(n-1)\,n + 2n}{2}
+&= \frac{(n-1)(3n - 2)}{2} + \frac{2(3n - 1)}{2}
 && \text{(common denominator)}
 \\
-&= \frac{\paren{(n-1) + 2}\,n}{2}
+&= \frac{(n-1)(3n - 2) + 2(3n - 1)}{2}
+&& \text{(add the fractions)}
+\\
+&= \frac{(3n^2 - 5n + 2) + (6n - 2)}{2}
 && \text{(distributive law)}
 \\
-&= \frac{(n+1)\,n}{2}
-&& \text{(} (n-1) + 2 = n + 1 \text{)}
+&= \frac{3n^2 + n}{2}
+&& \text{(combine like terms)}
 \\
-&= \frac{n(n+1)}{2},
-&& \text{(commutative law)}
+&= \frac{n(3n + 1)}{2},
+&& \text{(factor out } n \text{)}
 \ea
-$$
+$$ {#eq-induction-sum-step}
 
 which is $P(n)$.
 By @def-proof-by-induction,

@@ -1,0 +1,21 @@
+::: {#exm-geometric-sum-chain}
+#### A sum of halves: the inductive step
+
+To prove the goal of @exm-geometric-sum-setup, start from its left side:
+
+$$
+\ba
+1 + \cdots + \frac{1}{2^k} + \frac{1}{2^{k + 1}}
+&= 2 - \frac{1}{2^k} + \frac{1}{2^{k + 1}}
+&& \text{(induction hypothesis)}
+\\&= 2 - \frac{2}{2^{k + 1}} + \frac{1}{2^{k + 1}}
+&& \text{(common denominator)}
+\\&= 2 - \frac{1}{2^{k + 1}}.
+&& \text{(combine the fractions)}
+\ea
+$$ {#eq-geometric-sum-step}
+
+So the goal $P(k + 1)$ holds, and [induction](#def-proof-by-induction) proves the claim.
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::

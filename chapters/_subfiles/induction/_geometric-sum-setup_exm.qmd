@@ -1,0 +1,25 @@
+::: {#exm-geometric-sum-setup}
+#### A sum of halves: the base case and the goal
+
+Let $P(n)$ be @eq-geometric-sum,
+and follow @rem-induction-template with $n_0 = 0$.
+
+**Base case.**
+For $n = 0$, both sides equal 1:
+$\frac{1}{2^0} = 1 = 2 - \frac{1}{2^0}$.
+
+**Inductive step.**
+Let $k \ge 0$ be an [integer](#def-integers),
+and suppose $P(k)$:
+
+$$
+\ba
+1 + \frac{1}{2} + \cdots + \frac{1}{2^k} &= 2 - \frac{1}{2^k}
+&& \text{(hypothesis } P(k) \text{)}
+\\ 1 + \frac{1}{2} + \cdots + \frac{1}{2^k} + \frac{1}{2^{k + 1}} &= 2 - \frac{1}{2^{k + 1}}
+&& \text{(goal } P(k + 1) \text{)}
+\ea
+$$ {#eq-geometric-sum-goal}
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::
