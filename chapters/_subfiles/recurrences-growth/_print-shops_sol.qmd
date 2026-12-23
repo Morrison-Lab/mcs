@@ -1,0 +1,104 @@
+::: {#sol-print-shops}
+
+In dollars, the costs are $40 + 0.05 n$ at Shop A, $10 + 0.2 n$ at Shop B, and $0.5 n$ at Shop C.
+
+@tbl-print-shops gives the costs at each $n$.
+
+```{r}
+#| label: tbl-print-shops
+#| echo: false
+#| tbl-cap: >-
+#|   The total cost in dollars at each shop, and the cheapest shop,
+#|   for each number of copies.
+
+copies <- c(10, 100, 1000, 10000)
+shop_a <- 40 + 0.05 * copies
+shop_b <- 10 + 0.2 * copies
+shop_c <- 0.5 * copies
+cost_matrix <- cbind(shop_a, shop_b, shop_c)
+cheapest <- c("A", "B", "C")[max.col(-cost_matrix)]
+dollars <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
+
+costs <- data.frame(
+  copies = formatC(copies, format = "d", big.mark = ","),
+  shop_a = dollars(shop_a),
+  shop_b = dollars(shop_b),
+  shop_c = dollars(shop_c),
+  cheapest = cheapest
+)
+
+knitr::kable(
+  costs,
+  col.names = c("Copies, n", "Shop A", "Shop B", "Shop C", "Cheapest"),
+  align = "rrrrc"
+)
+```
+
+The cheapest shop changes as $n$ grows.
+For a few copies, the setup fee decides the cost,
+so Shop C, with no fee, is cheapest.
+For many copies, the price per copy decides it,
+so Shop A, with the lowest price per copy, is cheapest.
+@fig-print-shops shows where the lines cross:
+Shop C costs the same as Shop B at $n = 33\tfrac{1}{3}$,
+and Shop B costs the same as Shop A at $n = 200$.
+
+::: {#fig-print-shops}
+
+```{r}
+#| label: print-shops-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Three straight lines of total cost in dollars against the number of
+#|   copies n from 0 to 300. Shop C starts at 0 and is steepest, Shop B starts
+#|   at 10, and Shop A starts at 40 and is flattest. Shop C is cheapest below
+#|   about 33 copies, Shop B between 33 and 200, and Shop A above 200.
+
+copies <- 0:300
+quotes <- data.frame(
+  n = rep(copies, 3),
+  shop = rep(c("Shop A", "Shop B", "Shop C"), each = length(copies)),
+  cost = c(40 + 0.05 * copies, 10 + 0.2 * copies, 0.5 * copies)
+)
+
+print_shops_plot <- ggplot2::ggplot(quotes) +
+  ggplot2::aes(x = n, y = cost, colour = shop, linetype = shop) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_vline(xintercept = c(100 / 3, 200), colour = "grey60") +
+  ggplot2::scale_colour_manual(
+    values = c("#0072B2", "#E69F00", "#009E73")
+  ) +
+  ggplot2::scale_linetype_manual(values = c("solid", "dashed", "dotted")) +
+  ggplot2::labs(
+    x = "Copies, n",
+    y = "Total cost (dollars)",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal()
+
+print_shops_plot
+```
+
+The total cost at each shop for up to 300 copies.
+Shop A is the solid blue line, Shop B the dashed orange line, and Shop C the dotted green line.
+The gray vertical lines mark $n = 33\tfrac{1}{3}$ and $n = 200$, where the cheapest shop changes.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: print-shops-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

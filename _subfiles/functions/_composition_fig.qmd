@@ -53,7 +53,7 @@ composition_plot <- ggplot2::ggplot() +
 
 if (knitr::is_html_output()) {
   htmltools::div(
-    role = "img",
+    role = "group",
     `aria-label` = fig_alt,
     plotly::ggplotly(composition_plot) |>
       plotly::layout(legend = list(orientation = "h", y = -0.2))

@@ -2,19 +2,26 @@
 #### An invertible function, and one that is not
 
 - Let $f : \reals \to \reals$ with $f(x) = 2x + 1$.
-  Its inverse function is $f^{-1}(y) = \frac{y - 1}{2}$.
+  Its [inverse function](#def-inverse-function) is $\invn{f}(y) = \frac{y - 1}{2}$.
   For example, $f(3) = 7$ and
 
   $$
   \begin{aligned}
-  f^{-1}(7) &= \frac{7 - 1}{2} \\
+  \invn{f}(7) &= \frac{7 - 1}{2} \\
   &= 3.
   \end{aligned}
-  $$
+  $$ {#eq-inverse-function-example}
 
 - Let $h : \reals \to \reals$ with $h(x) = x^2$.
   Then $h(-2) = 4$ and $h(2) = 4$,
-  so an inverse function would need $h^{-1}(4)$ to equal both $-2$ and $2$.
+  so an inverse function would need $\invn{h}(4)$ to equal both $-2$ and $2$. <!-- check-term-links: allow: equal numbers here, not the set equality the learned term links to -->
   So $h$ is not invertible.
+
+@fig-inverse-function shows the [graph](#def-graph) of $\invn{f}$ as the graph of $f$ reflected across the line $y = x$,
+and @fig-not-invertible shows the line $y = 4$ meeting the graph of $h$ twice.
+
+{{< include ../_subfiles/functions/_inverse-function_fig.qmd >}}
+
+{{< include ../_subfiles/functions/_not-invertible_fig.qmd >}}
 
 :::
