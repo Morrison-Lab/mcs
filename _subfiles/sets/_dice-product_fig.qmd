@@ -1,0 +1,39 @@
+::: {#fig-dice-product}
+
+```{r}
+#| label: dice-product-plot
+#| fig-height: 3.2
+#| fig-width: 3.6
+#| fig-alt: >-
+#|   A six by six grid of 36 points,
+#|   with the first roll from 1 to 6 on the horizontal axis
+#|   and the second roll from 1 to 6 on the vertical axis.
+#|   The point at first roll 3 and second roll 5 is larger
+#|   and drawn in a different color from the other 35.
+rolls <- expand.grid(first = 1:6, second = 1:6)
+rolls$marked <- rolls$first == 3 & rolls$second == 5
+
+ggplot2::ggplot(rolls) +
+  ggplot2::aes(x = first, y = second, colour = marked, size = marked) +
+  ggplot2::geom_point() +
+  ggplot2::scale_x_continuous(breaks = 1:6) + # check-unexplained-choices: allow
+  ggplot2::scale_y_continuous(breaks = 1:6) + # check-unexplained-choices: allow
+  ggplot2::scale_colour_manual(
+    values = c("FALSE" = "#0072B2", "TRUE" = "#D55E00"),
+    guide = "none"
+  ) +
+  ggplot2::scale_size_manual(
+    values = c("FALSE" = 2, "TRUE" = 4),
+    guide = "none"
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "First roll", y = "Second roll") +
+  ggplot2::theme_minimal()
+```
+
+The [Cartesian product](#def-cartesian-product) $\set{1, \ldots, 6} \times \set{1, \ldots, 6}$ of two die rolls,
+one point for each of its $36$ [ordered pairs](#def-ordered-pair).
+The larger point is $(3, 5)$:
+a 3 on the first roll and a 5 on the second.
+
+:::
