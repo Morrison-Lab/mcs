@@ -27,7 +27,11 @@ endpoints <- rbind(
 endpoints$fill <- ifelse(endpoints$contained, "black", "white")
 
 ggplot2::ggplot(intervals) +
-  ggplot2::geom_vline(xintercept = 1.5, linetype = "dashed", colour = "#D55E00") +
+  ggplot2::geom_vline(
+    xintercept = 1.5,
+    linetype = "dashed",
+    colour = "#D55E00"
+  ) +
   ggplot2::geom_segment(
     ggplot2::aes(x = 1, xend = 2, y = label, yend = label),
     linewidth = 1,
@@ -41,13 +45,12 @@ ggplot2::ggplot(intervals) +
     stroke = 1
   ) +
   ggplot2::scale_fill_identity() +
-  ggplot2::scale_x_continuous(breaks = c(1, 1.5, 2)) + # check-unexplained-choices: allow
   ggplot2::labs(x = NULL, y = NULL) +
   ggplot2::theme_minimal(base_size = 13)
 ```
 
 The four [intervals](#def-interval) from $1$ to $2$ in @exm-interval.
-A filled dot marks an endpoint the interval contains,
+A filled dot marks an [endpoint](#def-interval) the interval contains,
 and a hollow dot marks one it leaves out.
 The dashed line at $1.5$ crosses all four.
 
