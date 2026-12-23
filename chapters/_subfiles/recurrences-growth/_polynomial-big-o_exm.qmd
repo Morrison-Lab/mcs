@@ -15,9 +15,10 @@ In @fig-polynomial-big-o, the bound $10 n^3$ stays above the [absolute value](@m
 #| fig-width: 7
 #| fig-height: 2.6
 #| fig-alt: >-
-#|   Two curves over n from 1 to 6. The bound 10 n^3, in orange, rises from
-#|   10 at n = 1 to 2160 at n = 6. The absolute value of n^3 - 4n^2 + 5, in
-#|   blue, stays at most 77 and looks flat beside it.
+#|   Two curves over n from 1 to 6, on a logarithmic vertical axis. The
+#|   bound 10 n^3, in orange, rises from 10 at n = 1 to 2160 at n = 6. The
+#|   absolute value of n^3 - 4n^2 + 5, in blue, stays below it, rising from
+#|   2 at n = 1 to 77 at n = 6.
 
 inputs <- 1:6
 polynomial <- abs(inputs^3 - 4 * inputs^2 + 5)
@@ -36,14 +37,15 @@ polynomial_big_o_plot <- ggplot2::ggplot(curves) +
   ggplot2::scale_x_continuous(
     breaks = inputs # check-unexplained-choices: allow
   ) +
-  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(x = "Input, n", y = "Value (log scale)", colour = NULL) +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
 
 polynomial_big_o_plot
 ```
 
-The [absolute value](@mds:def-absolute-value) of $n^3 - 4n^2 + 5$ and its bound $10 n^3$, for $n$ from $1$ to $6$.
+The [absolute value](@mds:def-absolute-value) of $n^3 - 4n^2 + 5$ and its bound $10 n^3$, for $n$ from $1$ to $6$, on a log scale.
 
 :::
 
