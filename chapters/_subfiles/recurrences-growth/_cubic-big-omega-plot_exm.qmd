@@ -1,0 +1,71 @@
+::: {#exm-cubic-big-omega-plot}
+#### Plotting $2 n^3 + 40 = \Omega(n^3)$
+
+@fig-cubic-big-omega-witnesses plots $f(n) = 2 n^3 + 40$ against $2 n^3$,
+with the [witnesses](#def-witness) $c = 2$ and $N = 1$ from @exm-cubic-big-omega.
+In the shaded region $n \ge 1$, $2 n^3$ stays below $f(n)$,
+as [big-Omega](#def-big-omega) asks.
+
+::: {#fig-cubic-big-omega-witnesses}
+
+```{r}
+#| label: cubic-big-omega-witnesses-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: >-
+#|   Two curves over n from 0 to 8: f(n) = 2n^3 + 40 in blue and 2n^3 in
+#|   orange. The orange curve stays 40 below the blue one throughout, and
+#|   the region from n = 1 on is shaded.
+
+witness_n <- 1
+inputs <- 0:8
+curves <- rbind(
+  data.frame(
+    n = inputs, value = 2 * inputs^3 + 40, curve = "f(n) = 2n^3 + 40"
+  ),
+  data.frame(n = inputs, value = 2 * inputs^3, curve = "c g(n) = 2n^3")
+)
+
+cubic_big_omega_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve) +
+  ggplot2::annotate(
+    "rect",
+    xmin = witness_n, xmax = Inf, ymin = -Inf, ymax = Inf,
+    fill = "grey85", alpha = 0.5
+  ) +
+  ggplot2::geom_vline(xintercept = witness_n, linetype = "dashed") +
+  ggplot2::annotate(
+    "text",
+    x = witness_n, y = Inf, label = "N = 1", hjust = -0.1, vjust = 1.5
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c("f(n) = 2n^3 + 40" = "#0072B2", "c g(n) = 2n^3" = "#D55E00")
+  ) +
+  ggplot2::labs(x = "Input, n", y = "Value", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+cubic_big_omega_plot
+```
+
+The [function](#def-function) $f(n) = 2 n^3 + 40$ and the bound $2 n^3$, with $n \ge 1$ shaded.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: cubic-big-omega-witnesses-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
