@@ -1,0 +1,57 @@
+::: {#fig-modus-ponens-table}
+
+```{r}
+#| label: modus-ponens-table-plot
+#| fig-height: 2.4
+#| fig-width: 5
+#| fig-alt: >-
+#|   A grid with four rows, one for each choice of truth values of P and Q,
+#|   and three columns: P, P implies Q, and Q.
+#|   Each cell reads T for true or F for false.
+#|   Only the row where P and Q are both true has T in both premise columns,
+#|   P and P implies Q;
+#|   that row is shaded, and its Q cell reads T.
+rows <- expand.grid(Q = c(TRUE, FALSE), P = c(TRUE, FALSE))
+rows$implies <- !rows$P | rows$Q
+rows$row <- seq_len(nrow(rows))
+rows$premises_true <- rows$P & rows$implies
+
+columns <- c("P", "P => Q", "Q")
+cells <- data.frame(
+  row = rep(rows$row, times = 3),
+  column = factor(rep(columns, each = nrow(rows)), levels = columns),
+  value = c(rows$P, rows$implies, rows$Q),
+  premises_true = rep(rows$premises_true, times = 3)
+)
+cells$label <- ifelse(cells$value, "T", "F")
+
+ggplot2::ggplot(
+  cells,
+  ggplot2::aes(x = column, y = -row, label = label)
+) +
+  ggplot2::geom_tile(
+    ggplot2::aes(fill = premises_true),
+    colour = "grey40",
+    width = 0.95,
+    height = 0.9
+  ) +
+  ggplot2::geom_text(size = 4) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "white", "TRUE" = "#56B4E9"),
+    guide = "none"
+  ) +
+  ggplot2::scale_x_discrete(position = "top") +
+  ggplot2::labs(x = NULL, y = NULL) +
+  ggplot2::theme_minimal(base_size = 11) +
+  ggplot2::theme(
+    panel.grid = ggplot2::element_blank(),
+    axis.text.y = ggplot2::element_blank()
+  )
+```
+
+The four choices of truth values for $P$ and $Q$ in @thm-modus-ponens.
+The shaded row is the only one where both [premises](#def-premise),
+$P$ and $P \Rightarrow Q$, are true,
+and in that row the [conclusion](#def-conclusion) $Q$ is true too.
+
+:::
