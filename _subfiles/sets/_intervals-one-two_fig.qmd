@@ -1,0 +1,57 @@
+::: {#fig-intervals-one-two}
+
+```{r}
+#| label: intervals-one-two-plot
+#| fig-height: 2.6
+#| fig-width: 5
+#| fig-alt: >-
+#|   Four horizontal segments from 1 to 2, one per row,
+#|   labelled with the intervals from 1 to 2 that are closed,
+#|   open, closed on the left only, and closed on the right only.
+#|   Each endpoint is a filled dot when the interval contains it
+#|   and a hollow dot when it does not.
+#|   A dashed vertical line at 1.5 crosses all four segments.
+intervals <- tibble::tribble(
+  ~label,    ~has_left, ~has_right,
+  "[1, 2]",  TRUE,      TRUE,
+  "(1, 2)",  FALSE,     FALSE,
+  "[1, 2)",  TRUE,      FALSE,
+  "(1, 2]",  FALSE,     TRUE
+)
+intervals$label <- factor(intervals$label, levels = rev(intervals$label))
+
+endpoints <- rbind(
+  data.frame(label = intervals$label, x = 1, contained = intervals$has_left),
+  data.frame(label = intervals$label, x = 2, contained = intervals$has_right)
+)
+endpoints$fill <- ifelse(endpoints$contained, "black", "white")
+
+ggplot2::ggplot(intervals) +
+  ggplot2::geom_vline(
+    xintercept = 1.5,
+    linetype = "dashed",
+    colour = "#D55E00"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = 1, xend = 2, y = label, yend = label),
+    linewidth = 1,
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = endpoints,
+    ggplot2::aes(x = x, y = label, fill = fill),
+    shape = 21,
+    size = 3.5,
+    stroke = 1
+  ) +
+  ggplot2::scale_fill_identity() +
+  ggplot2::labs(x = NULL, y = NULL) +
+  ggplot2::theme_minimal(base_size = 13)
+```
+
+The four [intervals](#def-interval) from $1$ to $2$ in @exm-interval.
+A filled dot marks an [endpoint](#def-interval) the interval contains,
+and a hollow dot marks one it leaves out.
+The dashed line at $1.5$ crosses all four.
+
+:::
