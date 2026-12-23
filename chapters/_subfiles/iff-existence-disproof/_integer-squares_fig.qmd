@@ -1,0 +1,41 @@
+::: {#fig-integer-squares}
+
+```{r}
+#| label: integer-squares-plot
+#| fig-height: 2.4
+#| fig-width: 5
+#| fig-alt: >-
+#|   A bar chart of n squared for each integer n from -3 to 3:
+#|   9, 4, 1, 0, 1, 4 and 9.
+#|   A dashed horizontal line marks the value 2.
+#|   No bar ends on the line: the bars for -1, 0 and 1 end below it,
+#|   and the bars for -3, -2, 2 and 3 end at 4 or above.
+values <- data.frame(n = -3:3)
+values$square <- values$n^2
+values$side <- ifelse(values$square < 2, "Below 2", "Above 2")
+
+ggplot2::ggplot(
+  values,
+  ggplot2::aes(x = n, y = square, fill = side, label = square)
+) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_hline(yintercept = 2, linetype = "dashed") +
+  ggplot2::geom_text(vjust = -0.4, size = 3) +
+  ggplot2::scale_fill_manual(
+    values = c("Below 2" = "#56B4E9", "Above 2" = "#E69F00")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = values$n # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    expand = ggplot2::expansion(mult = c(0, 0.15))
+  ) +
+  ggplot2::labs(x = "Integer, n", y = "Square of n", fill = NULL) +
+  ggplot2::theme_minimal(base_size = 10)
+```
+
+The squares of the [integers](#def-integers) from $-3$ to $3$,
+with a dashed line at $2$.
+Every square is below $2$ or at least $4$.
+
+:::
