@@ -1,0 +1,16 @@
+::: {#rem-divide-and-conquer-powers}
+#### Look only at powers of $b$
+
+@eq-divide-and-conquer gives $T(n)$ from $T(n / b)$, not from the term just before it.
+Looking only at powers of $b$ turns it into a [recurrence relation](#def-recurrence-relation).
+Let $s_k = T(b^k)$.
+Dividing $b^k$ by $b$ gives $b^{k - 1}$, so
+
+$$
+s_k = a \, s_{k - 1} + f(b^k),
+$$ {#eq-divide-and-conquer-powers}
+
+which [iteration](#def-iteration) can solve.
+The proof of @thm-heavy-coin-weighings uses this idea with powers of 3.
+
+:::

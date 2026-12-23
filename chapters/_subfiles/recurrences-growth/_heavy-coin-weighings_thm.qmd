@@ -1,0 +1,39 @@
+::: {#thm-heavy-coin-weighings}
+#### The heavy coin among $3^k$ coins takes $k$ weighings
+
+The search of @exm-heavy-coin takes $k$ weighings to find the heavy coin among $3^k$ coins,
+for every [non-negative integer](#def-nonnegative-integers) $k$.
+If $W(n)$ is the number of weighings for $n$ coins, then
+
+$$
+W(3^k) = k.
+$$ {#eq-heavy-coin-weighings}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+We use [induction](#def-proof-by-induction) on $k$.
+
+**Base case.**
+$W(3^0) = W(1) = 0$.
+
+**Inductive step.**
+Let $k \ge 0$ be an [integer](#def-integers), and suppose that $3^k$ coins take $k$ weighings.
+A third of $3^{k + 1}$ is $3^k$, so
+
+$$
+\ba
+W(3^{k + 1})
+&= W(3^k) + 1
+&& \text{(@exm-heavy-coin)}
+\\&= k + 1.
+&& \text{(induction hypothesis)}
+\ea
+$$ {#eq-heavy-coin-step}
+
+By induction, @eq-heavy-coin-weighings holds for every [non-negative integer](#def-nonnegative-integers) $k$.
+
+:::

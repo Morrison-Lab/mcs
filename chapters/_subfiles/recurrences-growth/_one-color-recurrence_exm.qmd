@@ -1,0 +1,17 @@
+::: {#exm-one-color-recurrence}
+#### A recurrence with four runs
+
+Count each run of the [algorithm](#def-algorithm) in @exm-one-color as one step.
+A run with $n \ge 2$ runs the algorithm 4 more times, on squares of side $n / 2$, and is 1 step itself.
+So @rem-divide-and-conquer-recurrence gives
+
+$$
+T(1) = 1,
+\qquad
+T(n) = 4 \, T(n / 2) + 1
+\quad\text{for } n \ge 2.
+$$ {#eq-one-color}
+
+<!-- no-figure: @exm-one-color-runs, right after this example, draws the runs on one photo -->
+
+:::

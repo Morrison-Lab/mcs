@@ -1,0 +1,14 @@
+::: {#exm-heavy-coin}
+#### Counting the weighings of a heavy-coin search
+
+The search in @sol-nine-coins is a [divide-and-conquer algorithm](#def-divide-and-conquer).
+It splits the coins into three piles of the same size, and runs itself on the one pile that holds the heavy coin.
+So that every pile splits evenly, let the number $n$ of coins be a power of 3.
+Count each weighing as one step, and let $W(n)$ be the number of weighings.
+
+- When $n = 1$, the only coin is the heavy one, so $W(1) = 0$.
+- When $n \ge 3$, one weighing leaves $n / 3$ coins to search, so $W(n) = W(n / 3) + 1$.
+
+<!-- no-figure: @exm-heavy-coin-piles, right after this example, draws the search -->
+
+:::

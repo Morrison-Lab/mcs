@@ -1,0 +1,77 @@
+::: {#exm-heavy-coin-piles}
+#### The heavy-coin search on 27 coins
+
+@fig-heavy-coin follows the search of @exm-heavy-coin from 27 coins down to one.
+The search takes 3 weighings: one after each of the first three rows.
+
+::: {#fig-heavy-coin}
+
+```{r}
+#| label: heavy-coin-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   Four rows of dots. The first row has 27 dots in three groups of
+#|   nine, the second has 9 in three groups of three, the third has 3
+#|   dots, and the last has 1. In each row the group that holds the
+#|   heavy coin is orange, and the next row holds only that group.
+
+top_power <- 3
+heavy_third <- c(2, 3, 1)
+coins <- do.call(rbind, lapply(0:top_power, function(row) {
+  count <- 3^(top_power - row)
+  third <- if (count > 1) rep(1:3, each = count / 3) else 1
+  position <- seq_len(count) + 1.5 * (third - 1)
+  data.frame(
+    row = row,
+    x = position - mean(range(position)),
+    heavy = if (count > 1) third == heavy_third[row + 1] else TRUE
+  )
+}))
+row_labels <- data.frame(
+  row = 0:top_power,
+  label = c("27 coins", "9 coins", "3 coins", "1 coin")
+)
+
+heavy_coin_plot <- ggplot2::ggplot(coins) +
+  ggplot2::aes(x = x, y = -row) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(fill = heavy),
+    shape = 21,
+    size = 3
+  ) +
+  ggplot2::geom_text(
+    data = row_labels,
+    mapping = ggplot2::aes(x = -20, y = -row, label = label),
+    hjust = 0
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "white", "TRUE" = "#E69F00"),
+    guide = "none"
+  ) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.4)) +
+  ggplot2::theme_void()
+
+heavy_coin_plot
+```
+
+The coins left to search before each weighing, and after the last one.
+The pile that holds the heavy coin is orange.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: heavy-coin-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

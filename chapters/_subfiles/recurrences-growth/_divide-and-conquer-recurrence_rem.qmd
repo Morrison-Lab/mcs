@@ -1,0 +1,14 @@
+::: {#rem-divide-and-conquer-recurrence}
+#### Writing a divide-and-conquer recurrence
+
+How many times does a [divide-and-conquer algorithm](#def-divide-and-conquer) call itself on an [input](#def-argument) of size $n$?
+What size are the smaller inputs?
+How many other steps does it take?
+
+With $a$ calls, on inputs of size $n / b$, and $f(n)$ other steps, its [running time](#def-running-time) is
+
+$$
+T(n) = a \, T(n / b) + f(n).
+$$ {#eq-divide-and-conquer}
+
+:::
