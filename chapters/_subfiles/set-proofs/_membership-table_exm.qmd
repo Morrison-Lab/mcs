@@ -1,0 +1,36 @@
+::: {#exm-membership-table}
+#### A distributive law by membership table
+
+<!-- no-figure: the table lists every case of the argument, so it is the example's display, and a plot of 0s and 1s would repeat it -->
+
+To show $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ for [sets](#def-set) $A$, $B$, and $C$,
+fill in a [membership table](#def-membership-table) for $A$, $B$, and $C$.
+Each column after the first three follows from the columns it is built from,
+by the definitions of [union](#def-union) and [intersection](#def-intersection),
+as @tbl-membership-table-distributive shows.
+
+::: {#tbl-membership-table-distributive}
+
+| $A$ | $B$ | $C$ | $B \cap C$ | $A \cup (B \cap C)$ | $A \cup B$ | $A \cup C$ | $(A \cup B) \cap (A \cup C)$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+[Membership table](#def-membership-table) for $A \cup (B \cap C)$ and $(A \cup B) \cap (A \cup C)$.
+A 1 means the [element](#def-element) is in the [set](#def-set) of that column, and a 0 means it is not.
+
+:::
+
+The columns for $A \cup (B \cap C)$ and $(A \cup B) \cap (A \cup C)$ match in every row.
+So every [element](#def-element) is in both [sets](#def-set) or in neither,
+and the two sets are [equal](#def-set-equality).
+The table is the set version of the [truth table](#def-truth-table) for the second law of @thm-distributive,
+with 1 for true and 0 for false.
+
+:::
