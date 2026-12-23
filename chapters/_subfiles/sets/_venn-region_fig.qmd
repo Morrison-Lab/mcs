@@ -28,7 +28,7 @@ numbers <- data.frame(
 names_shown <- data.frame(
   x = c(-1.45, 1.45, -1.9),
   y = c(0.85, 0.85, 1.12),
-  label = c("E", "T", "Z")
+  label = c("italic(E)", "italic(T)", "bold(Z)")
 )
 
 venn_region_plot <- ggplot2::ggplot() +
@@ -60,7 +60,7 @@ venn_region_plot <- ggplot2::ggplot() +
   ggplot2::geom_text(
     data = names_shown,
     ggplot2::aes(x = x, y = y, label = label),
-    fontface = "italic"
+    parse = TRUE
   ) +
   ggplot2::coord_equal() +
   ggplot2::theme_void()
