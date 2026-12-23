@@ -1,6 +1,6 @@
 ---
 title: "Growth Rates"
-subtitle: "Common growth rates, and counting the steps of loops"
+subtitle: "Combining bounds, common growth rates, and counting the steps of loops"
 format:
   html: default
   revealjs:
@@ -21,8 +21,15 @@ Those notes name [recurrence relations](#def-recurrence-relation) and order of g
 Recurrence relations are on the [Recurrence Relations](recurrences-growth.qmd) page,
 and [big-O notation](#def-big-o) on the [Asymptotic Notation](asymptotic-notation.qmd) page.
 
-Everything on this page is new:
-the exercises, the examples, the [algorithms](#def-algorithm) `pal_loop`, `table`, and `pairs`, the [theorems](#def-theorem), and their [proofs](#def-proof).
+The [theorem on polynomials](#thm-polynomial-big-o) and its [proof](#def-proof),
+the [statement that big-O is transitive](#thm-big-o-transitive),
+and the [comparison of the notations with order symbols](#rem-order-analogy)
+come from Harris's "Asymptotics" notes.
+
+Everything else on this page is new:
+the exercises, the examples, the [algorithms](#def-algorithm) `pal_loop`, `table`, and `pairs`,
+the other [theorems](#def-theorem),
+and every other proof, including the one for transitivity.
 The algorithms `pal` and `root` come from earlier chapters of these notes.
 
 The idea of opening with a fixed-plus-per-item cost comparison comes from Caroline Hardin's CSCI 241 lessons at Western Washington University.
@@ -32,6 +39,46 @@ The print-shop scenario and its numbers are our own.
 {{< slidebreak >}}
 
 {{< include _subfiles/recurrences-growth/_growth-rates_objectives.qmd >}}
+
+# Chains of bounds, and polynomials {#sec-chains-polynomials}
+
+{{< include _subfiles/recurrences-growth/_combine-bounds_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_combine-bounds_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_big-o-transitive_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_big-o-transitive_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_order-analogy_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_incomparable-functions_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_quadratic-witness_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_quadratic-witness_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_polynomial-big-o_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrences-growth/_polynomial-big-o_exm.qmd >}}
 
 # Common growth rates {#sec-growth-rates}
 

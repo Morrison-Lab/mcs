@@ -1,0 +1,68 @@
+::: {#exm-incomparable-functions}
+#### Two functions with no big-O bound in either order
+
+Neither [function](#def-function) in @fig-incomparable-functions is [big-O](#def-big-o) of the other.
+
+- $f(n) = n$
+  when $n$ is [even](#def-even-odd),
+  and $f(n) = 1$
+  when $n$ is [odd](#def-odd).
+- $g(n) = 1$
+  when $n$ is even,
+  and $g(n) = n$
+  when $n$ is odd.
+
+For any $c > 0$ and $N$, an even $n$ larger than both has $f(n) > c \, g(n)$,
+and an odd one has $g(n) > c \, f(n)$,
+so neither bound has [witnesses](#def-witness).
+
+::: {#fig-incomparable-functions}
+
+```{r}
+#| label: incomparable-functions-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 1.3
+#| fig-alt: >-
+#|   Two zigzag lines over n from 1 to 10. One equals n at even inputs and
+#|   1 at odd inputs; the other equals 1 at even inputs and n at odd inputs.
+#|   Both start at 1 when n is 1. From n = 2 on they cross between every
+#|   pair of neighboring inputs, and the peaks of each keep rising.
+
+inputs <- 1:10
+is_even <- inputs %% 2 == 0
+curves <- rbind(
+  data.frame(n = inputs, value = ifelse(is_even, inputs, 1), curve = "f(n)"),
+  data.frame(n = inputs, value = ifelse(is_even, 1, inputs), curve = "g(n)")
+)
+
+incomparable_plot <- ggplot2::ggplot(curves) +
+  ggplot2::aes(x = n, y = value, colour = curve, linetype = curve) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 1.5) +
+  ggplot2::scale_colour_manual(
+    values = c("f(n)" = "#0072B2", "g(n)" = "#D55E00")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = inputs # check-unexplained-choices: allow
+  ) +
+  ggplot2::geom_text(
+    data = curves[curves$value == max(curves$value) | curves$value == 9, ],
+    ggplot2::aes(label = curve),
+    nudge_x = -0.35
+  ) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
+  ggplot2::labs(x = "Input, n", y = "Value") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "none")
+
+incomparable_plot
+```
+
+Two [functions](#def-function) that take turns being larger, from $n = 2$ on.
+
+:::
+
+:::

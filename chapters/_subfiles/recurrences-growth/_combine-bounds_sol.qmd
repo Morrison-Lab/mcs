@@ -1,0 +1,21 @@
+::: {#sol-combine-bounds}
+
+$c = 15$ and $N = 10$ work.
+When $n \ge 10$,
+both bounds hold,
+so
+$$
+\ba
+f(n)
+&\le 3 g(n)
+&& \text{(} n \ge 4 \text{)}
+\\&\le 3 \cd 5 h(n)
+&& \text{(} n \ge 10 \text{)}
+\\&= 15 h(n).
+\ea
+$$ {#eq-combine-bounds}
+
+$N = 4$ might not work,
+because the second bound says nothing about $n$ from $4$ to $9$.
+
+:::

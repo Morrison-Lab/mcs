@@ -1,0 +1,20 @@
+::: {#sol-quadratic-witness}
+
+$c = 4 + 9 + 6 = 19$ works.
+For every $n \ge 1$,
+$$
+\ba
+\abs{4n^2 - 9n + 6}
+&\le 4n^2 + 9n + 6
+&& \text{(triangle inequality)}
+\\&\le 4n^2 + 9n^2 + 6n^2
+&& \text{(} n \le n^2 \text{ and } 1 \le n^2 \text{)}
+\\&= 19 n^2.
+\ea
+$$ {#eq-quadratic-witness}
+
+So $19$ and $1$ are [witnesses](#def-witness) for $f(n) = \bigO{n^2}$.
+A smaller $c$ works too,
+but one pair of witnesses is enough.
+
+:::
