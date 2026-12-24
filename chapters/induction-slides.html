@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-contrib/qwx-a11y-0.2.0/a11y.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-a11y-0.2.0/a11y.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Mathematics for Computational Sciences – Mathematical Induction</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Mathematical Induction</h1>
+  <p class="subtitle">Ordinary and strong induction</p>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2026-12-24 12:24:47 (PST)</p>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Source</strong></p>
+</div>
+<div class="callout-content">
+<p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Induction” and “More Induction!”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. These come from those notes:</p>
+<ul>
+<li>the names of the parts of a proof by induction: base case, induction hypothesis and inductive step;</li>
+<li>the comparison of ordinary and strong induction;</li>
+<li>the chocolate bar example of strong induction, with its proof;</li>
+<li>the false claim that all horses are the same color, and where an induction proof of it fails.</li>
+</ul>
+<p>The sections follow the order of those notes, and the section on <a href="#/sec-induction-start">starting at another integer</a> is new. These are new:</p>
+<ul>
+<li>the exercises and the other examples;</li>
+<li>the fundamental theorem of arithmetic and its proof;</li>
+<li>the text of the false proof.</li>
+</ul>
+<p>The remark on common mistakes follows Stanford CS103’s <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_induction">Guide to Induction</a> and <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist">Induction Proofwriting Checklist</a>, with new examples and wording.</p>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="obj-induction" class="objectives">
+<p>After this chapter, you can:</p>
+<ul>
+<li>write a <a href="#/def-proof-by-induction">proof by induction</a>, with its <a href="#/def-proof-by-induction">base case</a>, <a href="#/def-proof-by-induction">induction hypothesis</a>, and inductive step;</li>
+<li>prove what a sum equals, such as a <a href="#/exm-geometric-sum">geometric sum</a>, by <a href="#/def-proof-by-induction">induction</a>;</li>
+<li>start an induction at any <a href="../chapters/divisibility.html#def-integers">integer</a>;</li>
+<li>write a <a href="#/def-strong-induction">proof by strong induction</a>;</li>
+<li>find the <a href="../chapters/functions.html#def-sequence-term">terms</a> of a <a href="#/def-recursive-sequence">recursively defined sequence</a>;</li>
+<li>find the step that fails in a <a href="#/sec-induction-fails">false proof by induction</a>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exr-flag-combinations" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Testing every combination of flags)</strong></span> A <a href="https://en.wikipedia.org/wiki/Command-line_interface">command-line</a> program has <span class="math inline">\(n\)</span> on-or-off <a href="https://en.wikipedia.org/wiki/Command-line_argument_parsing">options</a>. To test it on every combination of settings, you need one test for each way of turning each option on or off. How many tests do you need when <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(n = 2\)</span> and <span class="math inline">\(n = 3\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-flag-combinations" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>You need 2, 4 and 8 tests. With one option, it is on or off. Each combination of <span class="math inline">\(n + 1\)</span> options is a combination of the first <span class="math inline">\(n\)</span> options, together with the last option on or off. So adding an option doubles the count: <span class="math inline">\(2 \cdot 2 = 4\)</span>, then <span class="math inline">\(2 \cdot 4 = 8\)</span>.</p>
+<p>The same doubling step goes from any <span class="math inline">\(n\)</span> to <span class="math inline">\(n + 1\)</span>. That suggests that <span class="math inline">\(n\)</span> options have <span class="math inline">\(2^n\)</span> combinations for every positive integer <span class="math inline">\(n\)</span>. Checking more values of <span class="math inline">\(n\)</span> cannot show that for every <span class="math inline">\(n\)</span>. A program with 64 options has <span class="math inline">\(2^{64}\)</span> combinations, more than anyone could list. A <a href="#/def-proof-by-induction">proof by induction</a> turns the doubling step, together with the case <span class="math inline">\(n = 1\)</span>, into a proof for every <span class="math inline">\(n\)</span> (see the <a href="#/sec-induction">Proof by induction</a> section below).</p>
+</div>
+</section><section><section id="sec-induction" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Proof by induction</h1>
+
+</section><section class="slide level2"><div id="exr-unit-fractions" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Adding unit fractions of neighbors)</strong></span> Consider the claim that for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span id="eqn-44b82a2b" class="equation-anchor-auto"><span class="math display">\[
+\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{n(n + 1)} = \frac{n}{n + 1}.
+\]</span></span></p>
+<p>Check the claim for <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(n = 2\)</span> and <span class="math inline">\(n = 3\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-unit-fractions" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>For <span class="math inline">\(n = 1\)</span>, the left side is <span class="math inline">\(\frac{1}{2}\)</span> and the right side is <span class="math inline">\(\frac{1}{2}\)</span>. For <span class="math inline">\(n = 2\)</span>, the left side is <span class="math inline">\(\frac{1}{2} + \frac{1}{6} = \frac{2}{3}\)</span> and the right side is <span class="math inline">\(\frac{2}{3}\)</span>. For <span class="math inline">\(n = 3\)</span>, the left side is <span class="math inline">\(\frac{2}{3} + \frac{1}{12} = \frac{3}{4}\)</span> and the right side is <span class="math inline">\(\frac{3}{4}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-unit-fractions-step" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (From one positive integer to the next)</strong></span> Continuing from <a href="#/exr-unit-fractions" class="quarto-xref">Exercise&nbsp;2</a>, suppose the claim holds for some <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(k\)</span>. Add the next term, <span class="math inline">\(\frac{1}{(k + 1)(k + 2)}\)</span>, to both sides, and show that the claim then holds for <span class="math inline">\(k + 1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-unit-fractions-step" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>Suppose <span class="math inline">\(\frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} = \frac{k}{k + 1}\)</span>. Then</p>
+<p><span id="eqn-1dab667f" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+&amp; \frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} + \frac{1}{(k + 1)(k + 2)}
+\\&amp;= \frac{k}{k + 1} + \frac{1}{(k + 1)(k + 2)}
+&amp;&amp; \text{(the supposition)}
+\\&amp;= \frac{k(k + 2) + 1}{(k + 1)(k + 2)}
+&amp;&amp; \text{(common denominator)}
+\\&amp;= \frac{k^2 + 2k + 1}{(k + 1)(k + 2)}
+\\&amp;= \frac{(k + 1)^2}{(k + 1)(k + 2)}
+&amp;&amp; \text{(} k^2 + 2k + 1 = (k + 1)^2 \text{)}
+\\&amp;= \frac{k + 1}{k + 2},
+&amp;&amp; \text{(cancel } k + 1 \text{)}
+\end{aligned}
+\]</span></span></p>
+<p>which is the claim for <span class="math inline">\(k + 1\)</span>.</p>
+<p><a href="#/sol-unit-fractions" class="quarto-xref">Solution&nbsp;2</a> shows the claim for <span class="math inline">\(n = 1\)</span>, and this step carries it from each positive integer to the next, so it holds for <span class="math inline">\(n = 2, 3, 4, \ldots\)</span> in turn.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="def-proof-by-induction" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Proof by induction)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>, and let <span class="math inline">\(P(n)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the integers <span class="math inline">\(n \ge n_0\)</span>. A <strong><a href="https://en.wikipedia.org/wiki/Proof_by_induction">proof by induction</a></strong> <span class="citation" data-cites="wikipedia_mathematical_induction"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> on <span class="math inline">\(n\)</span> shows that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> by showing two things:</p>
+<ol type="1">
+<li>
+<strong>Base case:</strong> <span class="math inline">\(P(n_0)\)</span> holds.</li>
+<li>
+<strong>Inductive step:</strong> for every integer <span class="math inline">\(n &gt; n_0\)</span>, if <span class="math inline">\(P(n - 1)\)</span> holds, then <span class="math inline">\(P(n)\)</span> holds.</li>
+</ol>
+<p>In the inductive step, the assumption that <span class="math inline">\(P(n - 1)\)</span> holds is called the <strong>induction hypothesis</strong>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett introduces proof by induction in <a href="https://www.youtube.com/watch?v=GdM_iA1Zek4">Intro to Mathematical Induction</a> (12 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+<p>Luvreet Sangha proves a summation formula by induction in <a href="https://www.youtube.com/watch?v=vJP9rLjnF8Q">5.1.1 What is Induction + Summation Example</a> (21 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>MIT’s 6.042J teaches induction in <a href="https://www.youtube.com/watch?v=z8HKWUWS-lA">Lecture 2: Induction</a> (79 min) <span class="citation" data-cites="leighton2010mcs"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-induction-why" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Why the two steps suffice). </span>The base case gives <span class="math inline">\(P(n_0)\)</span>. The inductive step with <span class="math inline">\(n = n_0 + 1\)</span> then gives <span class="math inline">\(P(n_0 + 1)\)</span>, with <span class="math inline">\(n = n_0 + 2\)</span> it gives <span class="math inline">\(P(n_0 + 2)\)</span>, and so on: each integer <span class="math inline">\(n \ge n_0\)</span> is reached after <span class="math inline">\(n - n_0\)</span> uses of the inductive step.</p>
+<p>When <span class="math inline">\(P(n)\)</span> is needed only for <span class="math inline">\(n_0 \le n \le r\)</span>, it is enough to show the inductive step for <span class="math inline">\(n_0 &lt; n \le r\)</span>; the same chain then stops at <span class="math inline">\(P(r)\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-induction-sum" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A sum whose terms go up by 3)</strong></span> For every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span id="eq-induction-sum"><span class="math display">\[
+\sum_{i=1}^n(3i - 1) = \frac{n(3n + 1)}{2}.
+\tag{1}\]</span></span></p>
+<p>For example, with <span class="math inline">\(n = 3\)</span>, the left side is <span class="math inline">\(2 + 5 + 8 = 15\)</span>, and the right side is <span class="math inline">\(\frac{3 \cdot 10}{2} = 15\)</span>. To prove the equation for every <span class="math inline">\(n\)</span>, let <span class="math inline">\(P(n)\)</span> be the equation and use <a href="#/def-proof-by-induction" class="quarto-xref">Definition&nbsp;1</a> with <span class="math inline">\(n_0 = 1\)</span>.</p>
+<p><strong>Base case, <span class="math inline">\(n = 1\)</span>.</strong> The sum has one term:</p>
+<p><span id="eq-induction-sum-base-left"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{1} (3i - 1)
+&amp;= 3 \cdot 1 - 1
+&amp;&amp; \text{(definition of a sum)}
+\\
+&amp;= 2
+&amp;&amp; \text{(arithmetic)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>and the right side is</p>
+<p><span id="eq-induction-sum-base-right"><span class="math display">\[
+\begin{aligned}
+\frac{1\,(3 \cdot 1 + 1)}{2}
+&amp;= \frac{4}{2}
+&amp;&amp; \text{(} 3 \cdot 1 + 1 = 4 \text{)}
+\\
+&amp;= 2.
+&amp;&amp; \text{(} \tfrac{4}{2} = 2 \text{)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>So <span class="math inline">\(P(1)\)</span> holds.</p>
+<p><strong>Inductive step.</strong> Let <span class="math inline">\(n \ge 2\)</span>, and suppose <span class="math inline">\(P(n - 1)\)</span> holds:</p>
+<p><span id="eq-induction-sum-hypothesis"><span class="math display">\[
+\sum_{i=1}^{n-1} (3i - 1) = \frac{(n-1)\,\mathopen{}\left(3(n-1) + 1\right)\mathclose{}}{2}.
+\tag{4}\]</span></span></p>
+<p>Then</p>
+<p><span id="eq-induction-sum-step"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^n(3i - 1)
+&amp;= \sum_{i=1}^{n-1} (3i - 1) + (3n - 1)
+&amp;&amp; \text{(split off the last term)}
+\\
+&amp;= \frac{(n-1)\,\mathopen{}\left(3(n-1) + 1\right)\mathclose{}}{2} + (3n - 1)
+&amp;&amp; \text{(induction hypothesis)}
+\\
+&amp;= \frac{(n-1)(3n - 2)}{2} + (3n - 1)
+&amp;&amp; \text{(} 3(n-1) + 1 = 3n - 2 \text{)}
+\\
+&amp;= \frac{(n-1)(3n - 2)}{2} + \frac{2(3n - 1)}{2}
+&amp;&amp; \text{(common denominator)}
+\\
+&amp;= \frac{(n-1)(3n - 2) + 2(3n - 1)}{2}
+&amp;&amp; \text{(add the fractions)}
+\\
+&amp;= \frac{(3n^2 - 5n + 2) + (6n - 2)}{2}
+&amp;&amp; \text{(distributive law)}
+\\
+&amp;= \frac{3n^2 + n}{2}
+&amp;&amp; \text{(combine like terms)}
+\\
+&amp;= \frac{n(3n + 1)}{2},
+&amp;&amp; \text{(factor out } n \text{)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>which is <span class="math inline">\(P(n)\)</span>. By <a href="#/def-proof-by-induction" class="quarto-xref">Definition&nbsp;1</a>, the equation holds for every positive integer <span class="math inline">\(n\)</span>.</p>
+<!-- no-figure: an induction proof; the sums are the display -->
+</div>
+</section><section class="slide level2"><div id="rem-step-forms" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Stepping from <span class="math inline">\(k\)</span> to <span class="math inline">\(k + 1\)</span>). </span><a href="#/def-proof-by-induction" class="quarto-xref">Definition&nbsp;1</a> states the inductive step as “if <span class="math inline">\(P(n - 1)\)</span>, then <span class="math inline">\(P(n)\)</span>, for every <span class="math inline">\(n &gt; n_0\)</span>”. Many sources, and <a href="#/sol-unit-fractions-step" class="quarto-xref">Solution&nbsp;3</a>, state it as “if <span class="math inline">\(P(k)\)</span>, then <span class="math inline">\(P(k + 1)\)</span>, for every <span class="math inline">\(k \ge n_0\)</span>”. The two say the same thing, with <span class="math inline">\(k = n - 1\)</span>, and the rest of this chapter uses the second form.</p>
+<p>Writing the goal <span class="math inline">\(P(k + 1)\)</span> correctly is a common place to go wrong: replace <em>every</em> <span class="math inline">\(n\)</span> in <span class="math inline">\(P(n)\)</span> with <span class="math inline">\(k + 1\)</span>, including in the last term of a sum and on the other side of the equation.</p>
+</div>
+</section><section class="slide level2"><div id="rem-induction-template" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (The shape of a proof by induction). </span>A proof by induction that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> has two parts:</p>
+<blockquote>
+<div class="line-block">
+<strong>Base case.</strong> Show <span class="math inline">\(P(n_0)\)</span>.<br><br><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge n_0\)</span> be an integer, and suppose <span class="math inline">\(P(k)\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
+Therefore <span class="math inline">\(P(k + 1)\)</span>.<br><br>
+So <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span>, by induction.</div>
+</blockquote>
+<p>Write out the induction hypothesis <span class="math inline">\(P(k)\)</span> and the goal <span class="math inline">\(P(k + 1)\)</span> before starting the step, and mark the line where the step uses the hypothesis.</p>
+</div>
+</section><section class="slide level2"><div id="rem-induction-mistakes" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Common mistakes in proofs by induction). </span>These mistakes refer to the <a href="#/rem-induction-template">template</a>, which proves that <span class="math inline">\(P(n)\)</span> holds for every <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n \ge n_0\)</span>.</p>
+<ul>
+<li>
+<strong><span class="math inline">\(P(n)\)</span> is a number.</strong> “Let <span class="math inline">\(P(n)\)</span> be <span class="math inline">\(1 + 2 + \dots + n\)</span>” names a number, and a number cannot be true or false, so there is nothing to prove. Instead write “Let <span class="math inline">\(P(n)\)</span> be the <a href="../chapters/propositional-logic.html#def-proposition">statement</a> that <span class="math inline">\(1 + 2 + \dots + n = \frac{n (n + 1)}{2}\)</span>.”</li>
+<li>
+<strong>The step runs backwards.</strong> A step that starts from the equation in <span class="math inline">\(P(k + 1)\)</span> and simplifies it until it becomes <span class="math inline">\(P(k)\)</span> assumes the goal it was meant to prove. Instead start from one side of <span class="math inline">\(P(k + 1)\)</span>, use <span class="math inline">\(P(k)\)</span> along the way, and end at the other side.</li>
+<li>
+<strong>The <a href="#/def-proof-by-induction">base cases</a> do not match the claim.</strong> If the claim is about every <span class="math inline">\(n \ge 0\)</span>, a base case at <span class="math inline">\(n = 1\)</span> leaves <span class="math inline">\(P(0)\)</span> unproved. Ordinary <a href="#/def-proof-by-induction">induction</a> needs one base case, at <span class="math inline">\(n_0\)</span>, the first <span class="math inline">\(n\)</span> the claim covers. In ordinary induction, more base cases make the proof longer without proving anything more.</li>
+<li>
+<strong>The hypothesis assumes the whole claim.</strong> “Assume that <span class="math inline">\(P(n)\)</span> holds for every <span class="math inline">\(n\)</span>” assumes what the proof is meant to show. Instead let <span class="math inline">\(k \ge n_0\)</span> be an integer, and assume <span class="math inline">\(P(k)\)</span> for that <span class="math inline">\(k\)</span> only. For the same reason, <span class="math inline">\(P(n)\)</span> should not say “for every <span class="math inline">\(n\)</span>” inside it: <span class="math inline">\(n\)</span> is the variable that the claim ranges over, <!-- check-term-links: allow: "ranges" is a verb here, not the range of a function --> and the inductive step fixes one value <span class="math inline">\(k\)</span> of it.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-consecutive-products" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A sum of products of neighbors)</strong></span> Claim: for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span id="eqn-0a611e00" class="equation-anchor-auto"><span class="math display">\[
+1 \cdot 2 + 2 \cdot 3 + \cdots + n(n + 1) = \frac{n(n + 1)(n + 2)}{3}.
+\]</span></span></p>
+<p>Let <span class="math inline">\(P(n)\)</span> be this equation, and follow <a href="#/rem-induction-template" class="quarto-xref">Remark&nbsp;3</a> with <span class="math inline">\(n_0 = 1\)</span>.</p>
+<p><strong>Base case.</strong> For <span class="math inline">\(n = 1\)</span>, the left side is <span class="math inline">\(1 \cdot 2 = 2\)</span> and the right side is <span class="math inline">\(\frac{1 \cdot 2 \cdot 3}{3} = 2\)</span>.</p>
+<p><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge 1\)</span>, and suppose <span class="math inline">\(P(k)\)</span>:</p>
+<p><span id="eqn-829e9cdb" class="equation-anchor-auto"><span class="math display">\[
+1 \cdot 2 + \cdots + k(k + 1) = \frac{k(k + 1)(k + 2)}{3}.
+\]</span></span></p>
+<p>The goal <span class="math inline">\(P(k + 1)\)</span> is</p>
+<p><span id="eqn-3ef15563" class="equation-anchor-auto"><span class="math display">\[
+1 \cdot 2 + \cdots + k(k + 1) + (k + 1)(k + 2) = \frac{(k + 1)(k + 2)(k + 3)}{3}.
+\]</span></span></p>
+<p>Starting from its left side,</p>
+<p><span id="eqn-3f874d41" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+&amp; 1 \cdot 2 + \cdots + k(k + 1) + (k + 1)(k + 2)
+\\&amp;= \frac{k(k + 1)(k + 2)}{3} + (k + 1)(k + 2)
+&amp;&amp; \text{(induction hypothesis)}
+\\&amp;= \frac{k(k + 1)(k + 2) + 3(k + 1)(k + 2)}{3}
+&amp;&amp; \text{(common denominator)}
+\\&amp;= \frac{(k + 1)(k + 2)(k + 3)}{3}.
+&amp;&amp; \text{(factor out } (k + 1)(k + 2) \text{)}
+\end{aligned}
+\]</span></span></p>
+<p>So <span class="math inline">\(P(k + 1)\)</span> holds, and by induction <span class="math inline">\(P(n)\)</span> holds for every positive integer <span class="math inline">\(n\)</span>.</p>
+<!-- no-figure: an induction proof; the sums are the display -->
+</div>
+</section><section class="slide level2"><div id="exm-geometric-sum" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (A sum of halves)</strong></span> Claim: for every <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span id="eq-geometric-sum"><span class="math display">\[
+1 + \frac{1}{2} + \frac{1}{4} + \cdots + \frac{1}{2^n} = 2 - \frac{1}{2^n}.
+\tag{6}\]</span></span></p>
+<p>For example, with <span class="math inline">\(n = 3\)</span>, the left side is <span class="math inline">\(1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \frac{15}{8}\)</span>, and the right side is <span class="math inline">\(2 - \frac{1}{8} = \frac{15}{8}\)</span>. Each new term covers half of the distance that is left to <span class="math inline">\(2\)</span>, so the sum gets close to <span class="math inline">\(2\)</span> and never reaches it.</p>
+<!-- no-figure: an induction proof; the sums are the display -->
+</div>
+</section><section class="slide level2"><div id="exm-geometric-sum-setup" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (A sum of halves: the base case and the goal)</strong></span> Let <span class="math inline">\(P(n)\)</span> be <a href="#/eq-geometric-sum" class="quarto-xref">Equation&nbsp;6</a>, and follow <a href="#/rem-induction-template" class="quarto-xref">Remark&nbsp;3</a> with <span class="math inline">\(n_0 = 0\)</span>.</p>
+<p><strong>Base case.</strong> For <span class="math inline">\(n = 0\)</span>, both sides equal 1: <span class="math inline">\(\frac{1}{2^0} = 1 = 2 - \frac{1}{2^0}\)</span>.</p>
+<p><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge 0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>, and suppose <span class="math inline">\(P(k)\)</span>:</p>
+<p><span id="eq-geometric-sum-goal"><span class="math display">\[
+\begin{aligned}
+1 + \frac{1}{2} + \cdots + \frac{1}{2^k} &amp;= 2 - \frac{1}{2^k}
+&amp;&amp; \text{(hypothesis } P(k) \text{)}
+\\ 1 + \frac{1}{2} + \cdots + \frac{1}{2^k} + \frac{1}{2^{k + 1}} &amp;= 2 - \frac{1}{2^{k + 1}}
+&amp;&amp; \text{(goal } P(k + 1) \text{)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<!-- no-figure: an induction proof; the sums are the display -->
+</div>
+</section><section class="slide level2"><div id="exm-geometric-sum-chain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (A sum of halves: the inductive step)</strong></span> To prove the goal of <a href="#/exm-geometric-sum-setup" class="quarto-xref">Example&nbsp;4</a>, start from its left side:</p>
+<p><span id="eq-geometric-sum-step"><span class="math display">\[
+\begin{aligned}
+1 + \cdots + \frac{1}{2^k} + \frac{1}{2^{k + 1}}
+&amp;= 2 - \frac{1}{2^k} + \frac{1}{2^{k + 1}}
+&amp;&amp; \text{(induction hypothesis)}
+\\&amp;= 2 - \frac{2}{2^{k + 1}} + \frac{1}{2^{k + 1}}
+&amp;&amp; \text{(common denominator)}
+\\&amp;= 2 - \frac{1}{2^{k + 1}}.
+&amp;&amp; \text{(combine the fractions)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>So the goal <span class="math inline">\(P(k + 1)\)</span> holds, and <a href="#/def-proof-by-induction">induction</a> proves the claim.</p>
+<!-- no-figure: an induction proof; the sums are the display -->
+</div>
+</section><section class="slide level2"><div id="exr-squares-sum-faded" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (A sum of squares, with two steps left blank)</strong></span> Claim: for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span id="eq-squares-sum-faded"><span class="math display">\[
+1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}.
+\tag{9}\]</span></span></p>
+<p>Its proof follows the steps of <a href="#/exm-geometric-sum-chain" class="quarto-xref">Example&nbsp;5</a>, with <span class="math inline">\(n_0 = 1\)</span>.</p>
+<p><strong>Base case.</strong> With one term, both sides equal 1: <span class="math inline">\(1^2 = 1 = \frac{1 \cdot 2 \cdot 3}{6}\)</span>.</p>
+<p>Prove the claim by finding the two boxes in the inductive step, which the next two exercises lay out.</p>
+</div>
+</section><section class="slide level2"><div id="exr-squares-sum-faded-step" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (A sum of squares, continued: the inductive step)</strong></span> Let <span class="math inline">\(k \ge 1\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. The hypothesis and the goal are <span id="eq-squares-sum-faded-hyp-goal"><span class="math display">\[
+\begin{aligned}
+1^2 + 2^2 + \cdots + k^2 &amp;= \frac{k(k + 1)(2k + 1)}{6}
+&amp;&amp; \text{(hypothesis)}
+\\ 1^2 + 2^2 + \cdots + (k + 1)^2 &amp;= \frac{(k + 1)(k + 2)(2k + 3)}{6},
+&amp;&amp; \text{(goal)}
+\end{aligned}
+\tag{10}\]</span></span> since <span class="math inline">\((k + 1) + 1 = k + 2\)</span> and <span class="math inline">\(2(k + 1) + 1 = 2k + 3\)</span>.</p>
+<p>Prove the goal from the hypothesis with the chain of equalities in the next exercise.</p>
+</div>
+</section><section class="slide level2"><div id="exr-squares-sum-faded-chain" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (A sum of squares, continued: the chain)</strong></span> <span id="eq-squares-sum-faded-step"><span class="math display">\[
+\begin{aligned}
+&amp; 1^2 + 2^2 + \cdots + (k + 1)^2
+= \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2
+&amp;&amp; \text{(hypothesis)}
+\\&amp;= \frac{(k + 1) \mathopen{}\left(k(2k + 1) + 6(k + 1)\right)\mathclose{}}{6}
+&amp;&amp; \text{(factor out } \tfrac{k + 1}{6} \text{)}
+\\&amp;= \frac{(k + 1) \cdot \boxed{\phantom{xxxxxx}}}{6}
+&amp;&amp; \text{(multiply out)}
+\\&amp;= \boxed{\phantom{xxxxxx}}.
+&amp;&amp; \text{(factor)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>Find the <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> in each box.</p>
+</div>
+</section><section class="slide level2"><div id="sol-squares-sum-faded" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>Multiplying out and then factoring fills the two boxes:</p>
+<p><span id="eq-squares-sum-faded-boxes"><span class="math display">\[
+\begin{aligned}
+k(2k + 1) + 6(k + 1) &amp;= 2k^2 + 7k + 6
+&amp;&amp; \text{(first box)}
+\\ 2k^2 + 7k + 6 &amp;= (k + 2)(2k + 3)
+&amp;&amp; \text{(factor)}
+\\ \frac{(k + 1)(2k^2 + 7k + 6)}{6} &amp;= \frac{(k + 1)(k + 2)(2k + 3)}{6}
+&amp;&amp; \text{(second box)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>The second box is the goal’s right side. So the claim holds for <span class="math inline">\(k + 1\)</span>, and by <a href="#/def-proof-by-induction">induction</a> it holds for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a>. <!-- lemma-ok: induction conclusion restates the exercise's claim --> <!-- restated-ok: the claim is stated in the exercise; this is induction practice, not a new result --></p>
+</div>
+</section><section class="slide level2"><div id="exr-cubes-sum-faded" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (A sum of cubes, with the algebra left to you)</strong></span> Claim: for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>,</p>
+<p><span id="eq-cubes-sum-faded"><span class="math display">\[
+1^3 + 2^3 + \cdots + n^3 = \mathopen{}\left(\frac{n(n + 1)}{2}\right)\mathclose{}^2.
+\tag{13}\]</span></span></p>
+<p>This proof leaves more to you than <a href="#/exr-squares-sum-faded" class="quarto-xref">Exercise&nbsp;4</a> does.</p>
+<p><strong>Base case.</strong> With one term, both sides equal 1: <span class="math inline">\(1^3 = 1 = \mathopen{}\left(\frac{1 \cdot 2}{2}\right)\mathclose{}^2\)</span>.</p>
+<p>Prove the claim by proving the inductive step, which the next exercise lays out.</p>
+</div>
+</section><section class="slide level2"><div id="exr-cubes-sum-faded-step" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (A sum of cubes, continued: the inductive step)</strong></span> Let <span class="math inline">\(k \ge 1\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. The hypothesis and the goal are <span id="eq-cubes-sum-faded-hyp-goal"><span class="math display">\[
+\begin{aligned}
+1^3 + 2^3 + \cdots + k^3 &amp;= \mathopen{}\left(\frac{k(k + 1)}{2}\right)\mathclose{}^2
+&amp;&amp; \text{(hypothesis)}
+\\ 1^3 + 2^3 + \cdots + (k + 1)^3 &amp;= \mathopen{}\left(\frac{(k + 1)(k + 2)}{2}\right)\mathclose{}^2.
+&amp;&amp; \text{(goal)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>Prove the inductive step with a chain of equalities from the goal’s left side to its right side, giving a reason beside each step.</p>
+</div>
+</section><section class="slide level2"><div id="sol-cubes-sum-faded" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span><span id="eq-cubes-sum-faded-step"><span class="math display">\[
+\begin{aligned}
+&amp; 1^3 + 2^3 + \cdots + k^3 + (k + 1)^3
+\\&amp;= \frac{k^2 (k + 1)^2}{4} + (k + 1)^3
+&amp;&amp; \text{(induction hypothesis)}
+\\&amp;= \frac{(k + 1)^2 \mathopen{}\left[k^2 + 4(k + 1)\right]\mathclose{}}{4}
+&amp;&amp; \text{(factor out } \tfrac{(k + 1)^2}{4} \text{)}
+\\&amp;= \frac{(k + 1)^2 (k^2 + 4k + 4)}{4}
+&amp;&amp; \text{(multiply out)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="sol-cubes-sum-faded-end" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>Continuing from the last line of <a href="#/sol-cubes-sum-faded" class="quarto-xref">Solution&nbsp;5</a>:</p>
+<p><span id="eq-cubes-sum-faded-end"><span class="math display">\[
+\begin{aligned}
+&amp; \frac{(k + 1)^2 (k^2 + 4k + 4)}{4}
+\\&amp;= \frac{(k + 1)^2 (k + 2)^2}{4}
+&amp;&amp; \text{(} k^2 + 4k + 4 = (k + 2)^2 \text{)}
+\\&amp;= \mathopen{}\left(\frac{(k + 1)(k + 2)}{2}\right)\mathclose{}^2.
+&amp;&amp; \text{(square of a quotient)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+<p>So the claim holds for <span class="math inline">\(k + 1\)</span>, and by <a href="#/def-proof-by-induction">induction</a> it holds for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a>. <!-- lemma-ok: induction conclusion restates the exercise's claim --></p>
+</div>
+</section><section class="slide level2"><div id="thm-even-or-odd" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Every integer is even or odd, and none is both)</strong></span> Every <a href="../chapters/divisibility.html#def-integers">integer</a> is <a href="../chapters/divisibility.html#def-even-odd">even</a> or <a href="../chapters/divisibility.html#def-odd">odd</a>, and no integer is both. Let <span class="math inline">\(E(n)\)</span> denote “<span class="math inline">\(n\)</span> is even”, and let <span class="math inline">\(O(n)\)</span> denote “<span class="math inline">\(n\)</span> is odd”. Then</p>
+<p><span id="eq-even-or-odd"><span class="math display">\[
+\forall n \in \mathbb{Z},\ \mathopen{}\left(E(n) \lor O(n)\right)\mathclose{} \land \neg \mathopen{}\left(E(n) \land O(n)\right)\mathclose{}.
+\tag{17}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-even-or-odd" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Classifying <span class="math inline">\(10\)</span> and <span class="math inline">\(-7\)</span>)</strong></span> By <a href="#/thm-even-or-odd" class="quarto-xref">Theorem&nbsp;1</a>, each of <span class="math inline">\(10\)</span> and <span class="math inline">\(-7\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> or <a href="../chapters/divisibility.html#def-odd">odd</a>, and not both.</p>
+<ul>
+<li>
+<span class="math inline">\(10 = 2 \cdot 5\)</span>, so <span class="math inline">\(10\)</span> is even. It is not also odd: <span class="math inline">\(10 = 2 b + 1\)</span> would give <span class="math inline">\(2 b = 9\)</span>, and no integer <span class="math inline">\(b\)</span> satisfies that, since <span class="math inline">\(2 \cdot 4 = 8 &lt; 9 &lt; 10 = 2 \cdot 5\)</span>.</li>
+<li>
+<span class="math inline">\(-7 = 2 \cdot (-4) + 1\)</span>, so <span class="math inline">\(-7\)</span> is odd. It is not also even: <span class="math inline">\(-7 = 2 a\)</span> would need <span class="math inline">\(a\)</span> to be between <span class="math inline">\(-4 = -8 / 2\)</span> and <span class="math inline">\(-3 = -6 / 2\)</span>, and no integer is strictly between them.</li>
+</ul>
+<!-- no-figure: two integers classified by parity; there is no data to plot -->
+</div>
+</section><section class="slide level2"><div id="rem-natural-number-game" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Induction in the Natural Number Game). </span>The <a href="https://adam.math.hhu.de/g/leanprover-community/nng4">Natural Number Game</a> is a free browser game in which you prove facts about <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span> in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs. You play it without installing anything.</p>
+<ul>
+<li>Tutorial World teaches you to rewrite an equation with a definition or with an equation you already have.</li>
+<li>Addition World proves facts such as <span class="math inline">\(0 + n = n\)</span> by induction. Its <code>induction</code> tactic splits a goal into a base case and an inductive step, the two parts of a <a href="#/def-proof-by-induction">proof by induction</a>.</li>
+</ul>
+<p>Lean writes the set <span class="math inline">\({\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}}\)</span> as <code>ℕ</code>. These notes denote that set by <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span>, since some books leave 0 out of the natural numbers. The game’s <code>ℕ</code> includes 0, so it is exactly <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span>.</p>
+<p>The game saves your progress only in your browser, so clearing the browser’s site data erases it. Its menu can download your progress as a file and load it again.</p>
+</div>
+</section></section><section><section id="sec-induction-start" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Starting at another integer</h1>
+
+</section><section class="slide level2"><div id="exr-squares-powers" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (When does <span class="math inline">\(2^n\)</span> catch up with <span class="math inline">\(n^2\)</span>?)</strong></span> Compare <span class="math inline">\(n^2\)</span> with <span class="math inline">\(2^n\)</span> for <span class="math inline">\(n = 1, 2, \ldots, 6\)</span>. <!-- single-ask-ok: the comparison is the way to find n_0, so the part asks for one answer --> Find the smallest <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n_0\)</span> such that <span class="math inline">\(n^2 \le 2^n\)</span> holds for <span class="math inline">\(n_0\)</span> and for every <span class="math inline">\(n\)</span> you checked after it.</p>
+</div>
+</section><section class="slide level2"><div id="sol-squares-powers" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(n^2\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(2^n\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">64</td>
+</tr>
+</tbody>
+</table>
+<p>The inequality holds for <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(n = 2\)</span>, fails for <span class="math inline">\(n = 3\)</span>, and holds for <span class="math inline">\(n = 4, 5, 6\)</span>. So <span class="math inline">\(n_0 = 4\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-squares-powers" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (An induction that starts at 4)</strong></span> Claim: <span class="math inline">\(n^2 \le 2^n\)</span> for every integer (<a href="../chapters/divisibility.html#def-integers">Definition: Integers</a>) <span class="math inline">\(n \ge 4\)</span>.</p>
+<p>Let <span class="math inline">\(P(n)\)</span> be the inequality <span class="math inline">\(n^2 \le 2^n\)</span> (<a href="../chapters/divisibility.html#def-inequality">Definition: Inequality</a>), and follow <a href="#/rem-induction-template" class="quarto-xref">Remark&nbsp;3</a> with <span class="math inline">\(n_0 = 4\)</span>. <a href="#/sol-squares-powers" class="quarto-xref">Solution&nbsp;7</a> shows that <span class="math inline">\(n_0 = 1\)</span> would not work, since <span class="math inline">\(P(3)\)</span> is false.</p>
+<p><strong>Base case.</strong> <span class="math inline">\(4^2 = 16 \le 16 = 2^4\)</span>.</p>
+<p><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge 4\)</span>, and suppose <span class="math inline">\(k^2 \le 2^k\)</span>. The goal is <span class="math inline">\((k + 1)^2 \le 2^{k + 1}\)</span>. Since <span class="math inline">\(k \ge 4\)</span>, we have <span class="math inline">\(k^2 \ge 4k = 2k + 2k \ge 2k + 8 &gt; 2k + 1\)</span>. So</p>
+<p><span id="eqn-186f3bac" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+(k + 1)^2
+&amp;= k^2 + 2k + 1
+\\&amp;&lt; k^2 + k^2
+&amp;&amp; \text{(} 2k + 1 &lt; k^2 \text{)}
+\\&amp;= 2k^2
+\\&amp;\le 2 \cdot 2^k
+&amp;&amp; \text{(induction hypothesis)}
+\\&amp;= 2^{k + 1}.
+\end{aligned}
+\]</span></span></p>
+<p>So <span class="math inline">\(P(k + 1)\)</span> holds, and by induction <span class="math inline">\(n^2 \le 2^n\)</span> for every integer <span class="math inline">\(n \ge 4\)</span>. The inductive step works for every <span class="math inline">\(k \ge 3\)</span>, since <span class="math inline">\(2k + 1 &lt; k^2\)</span> already holds at <span class="math inline">\(k = 3\)</span>. The induction starts at 4 because of the base case: <span class="math inline">\(P(3)\)</span> is false.</p>
+</div>
+</section><section class="slide level2"><p><a href="#/fig-squares-powers" class="quarto-xref">Figure&nbsp;1</a> shows the <a href="#/def-proof-by-induction">base case</a> and the false <span class="math inline">\(P(3)\)</span> of <a href="#/exm-squares-powers" class="quarto-xref">Example&nbsp;7</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>, <span class="at">times =</span> <span class="dv">2</span>))</span>
+<span id="cb1-2"><a aria-label="2"></a>values<span class="sc">$</span>sequence <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"n^2"</span>, <span class="st">"2^n"</span>), <span class="at">each =</span> <span class="dv">7</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a>values<span class="sc">$</span>value <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(values<span class="sc">$</span>sequence <span class="sc">==</span> <span class="st">"n^2"</span>, values<span class="sc">$</span>n<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span><span class="sc">^</span>values<span class="sc">$</span>n)</span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
+<span id="cb1-6"><a aria-label="6"></a>  values,</span>
+<span id="cb1-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> value, <span class="at">colour =</span> sequence, <span class="at">shape =</span> sequence)</span>
+<span id="cb1-8"><a aria-label="8"></a>) <span class="sc">+</span></span>
+<span id="cb1-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb1-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">4</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"n^2"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>, <span class="st">"2^n"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span>)</span>
+<span id="cb1-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb1-16"><a aria-label="16"></a>    <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb1-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Integer, n"</span>, <span class="at">y =</span> <span class="st">"Value (log scale)"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-squares-powers" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-squares-powers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The values of <span class="math inline">\(n^2\)</span> and <span class="math inline">\(2^n\)</span> for <span class="math inline">\(n\)</span> from <span class="math inline">\(1\)</span> to <span class="math inline">\(7\)</span>, on a log scale, with a dashed line at <span class="math inline">\(n = 4\)</span>. From <span class="math inline">\(n = 4\)</span> on, <span class="math inline">\(2^n\)</span> is at least <span class="math inline">\(n^2\)</span>.
+</figcaption><div aria-describedby="fig-squares-powers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="induction_files/figure-html/squares-powers-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The values of n^2 and 2^n for n from 1 to 7, on a log scale, with a dashed line at n = 4. From n = 4 on, 2^n is at least n^2."><img data-src="induction_files/figure-html/squares-powers-plot-1.png" alt="Two sequences plotted for n from 1 to 7: n squared, which is 1, 4, 9, 16, 25, 36 and 49, and 2 to the n, which is 2, 4, 8, 16, 32, 64 and 128. A dashed vertical line marks n = 4. n squared is above 2 to the n only at n = 3; from n = 4 on, 2 to the n is at least n squared." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</section></section><section><section id="sec-strong-induction" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Strong induction</h1>
+
+</section><section class="slide level2"><div id="exr-chocolate-small" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (Breaking a chocolate bar)</strong></span> A chocolate bar is a row of <span class="math inline">\(n\)</span> squares. One break splits one piece into two pieces along a line between squares. How many breaks does it take to split a bar of 1, 2, 3 or 4 squares into single squares? Does the answer depend on where you break first?</p>
+</div>
+</section><section class="slide level2"><div id="sol-chocolate-small" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span>A bar of 1 square takes 0 breaks, 2 squares take 1, 3 squares take 2, and 4 squares take 3. For 4 squares, breaking first in the middle gives two pieces of 2 squares, which take 1 break each, for <span class="math inline">\(1 + 1 + 1 = 3\)</span> breaks; breaking first at one end gives pieces of 1 and 3 squares, which take 0 and 2 breaks, for <span class="math inline">\(1 + 0 + 2 = 3\)</span> breaks. For these bars, the answer does not depend on where you break first.</p>
+</div>
+</section><section class="slide level2"><div id="def-strong-induction" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Proof by strong induction)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>, and let <span class="math inline">\(P(n)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(n \ge n_0\)</span>. A <strong><a href="https://en.wiktionary.org/wiki/proof">proof</a> by <a href="https://en.wikipedia.org/wiki/Strong_induction">strong induction</a></strong> <span class="citation" data-cites="wikipedia_mathematical_induction"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> on <span class="math inline">\(n\)</span> shows that <span class="math inline">\(P(n)\)</span> holds for every integer <span class="math inline">\(n \ge n_0\)</span> by showing one thing: for every integer <span class="math inline">\(n \ge n_0\)</span>, if <span class="math inline">\(P(k)\)</span> holds for every integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n_0 \le k &lt; n\)</span>, then <span class="math inline">\(P(n)\)</span> holds.</p>
+<p>The assumption that <span class="math inline">\(P(k)\)</span> holds for every integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n_0 \le k &lt; n\)</span> is the <strong>strong induction hypothesis</strong>.</p>
+<p>For <span class="math inline">\(n = n_0\)</span> no integer <span class="math inline">\(k\)</span> satisfies <span class="math inline">\(n_0 \le k &lt; n\)</span>, so the strong induction hypothesis is <a href="../chapters/predicates-quantifiers.html#def-vacuous-truth">vacuously true</a>, and the proof for <span class="math inline">\(n = n_0\)</span> is a <a href="#/def-proof-by-induction">base case</a>. When the proof for <span class="math inline">\(n\)</span> needs particular earlier cases that do not exist for the first few <span class="math inline">\(n\)</span>, those few cases are shown separately as further <a href="#/def-proof-by-induction">base cases</a>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett introduces strong induction with a full example in <a href="https://www.youtube.com/watch?v=rfA0h9udl7E">Strong Induction</a> (10 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+<p>Luvreet Sangha proves that every integer greater than 1 is a product of primes in <a href="https://www.youtube.com/watch?v=tPiefB1yVgY">5.2.1 What is Strong Induction and Product of Primes Example</a> (26 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>MIT’s 6.042J teaches strong induction in <a href="https://www.youtube.com/watch?v=NuGDkmwEObM">Lecture 3: Strong Induction</a> (82 min) <span class="citation" data-cites="leighton2010mcs"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-chocolate" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Breaking a chocolate bar takes one break fewer than its squares)</strong></span> For every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, however a bar of chocolate, a row of <span class="math inline">\(n\)</span> squares, is split into single squares, the number <span class="math inline">\(m\)</span> of breaks it takes is</p>
+<p><span id="eq-chocolate-breaks"><span class="math display">\[
+m = n - 1.
+\tag{18}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="rem-chocolate-strong" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Why the proof needs strong induction). </span>The proof of <a href="#/thm-chocolate" class="quarto-xref">Theorem&nbsp;2</a> uses <span class="math inline">\(P(a)\)</span> and <span class="math inline">\(P(b)\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> can be any sizes smaller than <span class="math inline">\(n\)</span>, not only <span class="math inline">\(n - 1\)</span>. Ordinary induction gives only <span class="math inline">\(P(n - 1)\)</span> in the step. Strong induction gives <span class="math inline">\(P(k)\)</span> for every <span class="math inline">\(k &lt; n\)</span>, which is what the proof needs.</p>
+</div>
+</section><section class="slide level2"><div id="exr-factor-360" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 11 (Splitting 360 two ways)</strong></span> Start once from <span class="math inline">\(360 = 8 \cdot 45\)</span> and once from <span class="math inline">\(360 = 12 \cdot 30\)</span>. Each time, split every factor that is not <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> into a product of two smaller factors above <span class="math inline">\(1\)</span>, and repeat until every factor is prime. Compare the lists of primes that the two starts give.</p>
+</div>
+</section><section class="slide level2"><div id="sol-factor-360" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>From <span class="math inline">\(360 = 8 \cdot 45\)</span>: <span class="math inline">\(8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2\)</span> and <span class="math inline">\(45 = 5 \cdot 9 = 5 \cdot 3 \cdot 3\)</span>, so</p>
+<p><span id="eq-factor-360-first"><span class="math display">\[
+360 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 3 \cdot 3.
+\tag{19}\]</span></span></p>
+<p>From <span class="math inline">\(360 = 12 \cdot 30\)</span>: <span class="math inline">\(12 = 2 \cdot 6 = 2 \cdot 2 \cdot 3\)</span> and <span class="math inline">\(30 = 2 \cdot 15 = 2 \cdot 3 \cdot 5\)</span>, so</p>
+<p><span id="eq-factor-360-second"><span class="math display">\[
+360 = 2 \cdot 2 \cdot 3 \cdot 2 \cdot 3 \cdot 5.
+\tag{20}\]</span></span></p>
+<p>Sorted from smallest to largest, both lists are <span class="math inline">\(2, 2, 2, 3, 3, 5\)</span>: three <span class="math inline">\(2\)</span>s, two <span class="math inline">\(3\)</span>s and one <span class="math inline">\(5\)</span>. Each split gives factors smaller than the number split, so the splitting has to stop. Different starts gave the same primes, the same number of times each.</p>
+</div>
+</section><section class="slide level2"><div id="def-prime-factorization" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Prime factorization)</strong></span> Let <span class="math inline">\(n \ge 2\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. A <strong><a href="https://en.wiktionary.org/wiki/prime_factorization">prime factorization</a></strong> of <span class="math inline">\(n\)</span> is a list <span class="math inline">\(p_1, p_2, \ldots, p_k\)</span> of one or more <a href="../chapters/contrapositive-contradiction.html#def-prime">primes</a>, sorted so that <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span>, whose product is <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-prime-factorization"><span class="math display">\[
+n = p_1 p_2 \cdots p_k.
+\tag{21}\]</span></span></p>
+<p>A prime <span class="math inline">\(n\)</span> has the prime factorization <span class="math inline">\(n\)</span>, a list of one prime. In <a href="#/sol-factor-360" class="quarto-xref">Solution&nbsp;9</a>, both starts give the prime factorization <span class="math inline">\(2, 2, 2, 3, 3, 5\)</span> of <span class="math inline">\(360\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-fundamental-arithmetic" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)</strong></span> Every <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span> has a <a href="#/def-prime-factorization">prime factorization</a>, and only one <span class="citation" data-cites="wikipedia_fundamental_theorem_of_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>: there are <a href="../chapters/contrapositive-contradiction.html#def-prime">primes</a> <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span> with</p>
+<p><span id="eq-fundamental-arithmetic"><span class="math display">\[
+n = p_1 p_2 \cdots p_k,
+\tag{22}\]</span></span></p>
+<p>and if also <span class="math inline">\(n = q_1 q_2 \cdots q_l\)</span> for primes <span class="math inline">\(q_1 \le q_2 \le \cdots \le q_l\)</span>, then <span class="math inline">\(l = k\)</span> and <span class="math inline">\(q_i = p_i\)</span> for every <span class="math inline">\(i\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-fundamental-arithmetic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Using uniqueness of prime factorizations)</strong></span> Since <span class="math inline">\(84 = 4 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7\)</span>, the prime factorization of <span class="math inline">\(84\)</span> is <span class="math inline">\(2, 2, 3, 7\)</span>. By <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a>, that is its only prime factorization. So every way of writing <span class="math inline">\(84\)</span> as a product of primes uses two <span class="math inline">\(2\)</span>s, one <span class="math inline">\(3\)</span> and one <span class="math inline">\(7\)</span>. For example, <span class="math inline">\(84 = 12 \cdot 7 = 2 \cdot 6 \cdot 7 = 2 \cdot 2 \cdot 3 \cdot 7\)</span> ends at the same list, and no product of primes that includes <span class="math inline">\(5\)</span> equals <span class="math inline">\(84\)</span>.</p>
+<!-- no-figure: a few products of small numbers -->
+</div>
+</section><section class="slide level2"><div id="exr-one-not-prime" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 12 (Counting <span class="math inline">\(1\)</span> as a prime)</strong></span> The definition of <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> requires <span class="math inline">\(n \ge 2\)</span>, so <span class="math inline">\(1\)</span> is not prime. Suppose instead that <span class="math inline">\(1\)</span> counted as prime.</p>
+<p>Under that rule, which part of <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> would be false?</p>
+</div>
+</section><section class="slide level2"><div id="sol-one-not-prime" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span>The uniqueness half of <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> would be false. With <span class="math inline">\(1\)</span> counted as <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a>, each of the following would be a <a href="#/def-prime-factorization">prime factorization</a> of <span class="math inline">\(6\)</span>:</p>
+<ul>
+<li>
+<span class="math inline">\(2, 3\)</span>, since <span class="math inline">\(2 \cdot 3 = 6\)</span>;</li>
+<li>
+<span class="math inline">\(1, 2, 3\)</span>, since <span class="math inline">\(1 \cdot 2 \cdot 3 = 6\)</span>;</li>
+<li>
+<span class="math inline">\(1, 1, 2, 3\)</span>, since <span class="math inline">\(1 \cdot 1 \cdot 2 \cdot 3 = 6\)</span>.</li>
+</ul>
+<p>Adding another <span class="math inline">\(1\)</span> to the front never changes the product, so <span class="math inline">\(6\)</span>, and every <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span>, would have infinitely many prime factorizations. The existence half of <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> would still hold. Leaving <span class="math inline">\(1\)</span> out of the primes keeps <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> true as stated, without “apart from <span class="math inline">\(1\)</span>s” added to it.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="def-recursive-sequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Recursively defined sequence)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a> and <span class="math inline">\(m\)</span> a positive integer. A <a href="../chapters/functions.html#def-sequence">sequence</a> <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> is <strong>recursively defined</strong> <span class="citation" data-cites="wikipedia_recurrence_relation"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> by two things:</p>
+<ol type="1">
+<li>
+<strong>Initial <a href="../chapters/functions.html#def-sequence-term">terms</a>:</strong> specific <a href="../chapters/functions.html#def-value">values</a> for <span class="math inline">\(a_{n_0}, \ldots, a_{n_0 + m - 1}\)</span>.</li>
+<li>
+<strong>Recurrence:</strong> a rule that gives <span class="math inline">\(a_n\)</span> from the <span class="math inline">\(m\)</span> entries <span class="math inline">\(a_{n-1}, \ldots, a_{n-m}\)</span> just before it, for every integer <span class="math inline">\(n \ge n_0 + m\)</span>.</li>
+</ol>
+<p>The initial terms and the recurrence together fix every <a href="../chapters/functions.html#def-sequence-term">term</a>: the first <span class="math inline">\(m\)</span> entries are given, and each later entry follows from the <span class="math inline">\(m\)</span> entries before it.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett defines sequences by recursion in <a href="https://www.youtube.com/watch?v=0OcUAjOXmFc">Recursive Sequences</a> (8 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-recursive-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Powers of 3)</strong></span> The <a href="../chapters/functions.html#def-sequence">sequence</a> <span class="math inline">\(a_0, a_1, \ldots\)</span> with initial <a href="../chapters/functions.html#def-sequence-term">term</a> <span class="math inline">\(a_0 = 1\)</span> and recurrence <span class="math inline">\(a_n = 3 a_{n-1}\)</span> for <span class="math inline">\(n \ge 1\)</span> has <span class="math inline">\(m = 1\)</span>, and its <a href="../chapters/functions.html#def-sequence-term">terms</a> are <span class="math inline">\(1, 3, 9, 27, \ldots\)</span> A <a href="#/def-proof-by-induction">proof by induction</a> shows <span class="math inline">\(a_n = 3^n\)</span> for every <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n \ge 0\)</span>, using the recurrence in the inductive step: if <span class="math inline">\(a_{n-1} = 3^{n-1}\)</span>, then <span class="math inline">\(a_n = 3 \cdot 3^{n-1} = 3^n\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-fibonacci-sequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Fibonacci sequence)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/Fibonacci_sequence">Fibonacci sequence</a></strong> <span class="math inline">\(F_1, F_2, \ldots\)</span> <span class="citation" data-cites="wikipedia_fibonacci_sequence"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> is the <a href="#/def-recursive-sequence">recursively defined sequence</a> with <span class="math inline">\(m = 2\)</span>, initial <a href="../chapters/functions.html#def-sequence-term">terms</a> <span class="math inline">\(F_1 = 1\)</span> and <span class="math inline">\(F_2 = 1\)</span>, and recurrence <span class="math inline">\(F_n = F_{n-1} + F_{n-2}\)</span> for every <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n \ge 3\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett introduces the Fibonacci sequence in <a href="https://www.youtube.com/watch?v=qmm9GPhA1MY">The Miraculous Fibonacci Sequence</a> (6 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-fibonacci-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The first Fibonacci numbers)</strong></span> <span class="math inline">\(F_3 = F_2 + F_1 = 1 + 1 = 2\)</span>, <span class="math inline">\(F_4 = F_3 + F_2 = 2 + 1 = 3\)</span>, <span class="math inline">\(F_5 = F_4 + F_3 = 3 + 2 = 5\)</span>, and <span class="math inline">\(F_6 = F_5 + F_4 = 5 + 3 = 8\)</span>. So the <a href="../chapters/functions.html#def-sequence">sequence</a> begins <span class="math inline">\(1, 1, 2, 3, 5, 8, \ldots\)</span></p>
+</div>
+</section><section class="slide level2"><div id="exm-strong-induction" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Every term of the Fibonacci sequence is less than a power of 2)</strong></span> Let <span class="math inline">\(F_1, F_2, \ldots\)</span> be the <a href="#/def-fibonacci-sequence">Fibonacci sequence</a>. To prove <span class="math inline">\(F_n &lt; 2^n\)</span> for every <a href="../chapters/divisibility.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, let <span class="math inline">\(P(n)\)</span> be the <a href="../chapters/divisibility.html#def-inequality">inequality</a> <span class="math inline">\(F_n &lt; 2^n\)</span> and use <a href="#/def-strong-induction" class="quarto-xref">Definition&nbsp;2</a> with <span class="math inline">\(n_0 = 1\)</span>.</p>
+<p><strong><a href="#/def-proof-by-induction">Base cases</a>, <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(n = 2\)</span>.</strong> The step below uses the two entries <span class="math inline">\(F_{n-1}\)</span> and <span class="math inline">\(F_{n-2}\)</span> before <span class="math inline">\(F_n\)</span>, which do not exist for <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(n = 2\)</span>, so these two cases are shown directly:</p>
+<p><span id="eqn-197fcd53" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+F_1 &amp;= 1 &lt; 2 = 2^1
+&amp;&amp; \text{(} 1 &lt; 2 \text{)}
+\\
+F_2 &amp;= 1 &lt; 4 = 2^2.
+&amp;&amp; \text{(} 1 &lt; 4 \text{)}
+\end{aligned}
+\]</span></span></p>
+<p><strong>Step of the <a href="#/def-strong-induction">strong induction</a>, <span class="math inline">\(n \ge 3\)</span>.</strong> Let <span class="math inline">\(n \ge 3\)</span>, and suppose <span class="math inline">\(P(k)\)</span> holds for every <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(1 \le k &lt; n\)</span>. Then <span class="math inline">\(k = n - 1\)</span> and <span class="math inline">\(k = n - 2\)</span> both satisfy <span class="math inline">\(1 \le k &lt; n\)</span>, so <span class="math inline">\(F_{n-1} &lt; 2^{n-1}\)</span> and <span class="math inline">\(F_{n-2} &lt; 2^{n-2}\)</span>. Therefore</p>
+<p><span id="eqn-1fd98717" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+F_n
+&amp;= F_{n-1} + F_{n-2}
+&amp;&amp; \text{(definition of } F_n \text{, since } n \ge 3 \text{)}
+\\
+&amp;&lt; 2^{n-1} + 2^{n-2}
+&amp;&amp; \text{(strong induction hypothesis, twice)}
+\\
+&amp;&lt; 2^{n-1} + 2^{n-1}
+&amp;&amp; \text{(} 2^{n-2} &lt; 2^{n-1} \text{)}
+\\
+&amp;= 2 \cdot 2^{n-1}
+&amp;&amp; \text{(} a + a = 2a \text{)}
+\\
+&amp;= 2^n,
+&amp;&amp; \text{(} 2 \cdot 2^{n-1} = 2^n \text{)}
+\end{aligned}
+\]</span></span></p>
+<p>which is <span class="math inline">\(P(n)\)</span>. By <a href="#/def-strong-induction" class="quarto-xref">Definition&nbsp;2</a>, <span class="math inline">\(F_n &lt; 2^n\)</span> for every positive integer <span class="math inline">\(n\)</span>.</p>
+<!-- no-figure: an induction proof; the inequalities are the display -->
+</div>
+</section></section><section><section id="sec-induction-fails" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> A proof by induction that fails</h1>
+
+</section><section class="slide level2"><div id="exm-all-horses" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A proof by induction that fails)</strong></span> Claim (false): in every group of <span class="math inline">\(n \ge 1\)</span> horses, all the horses are the same color.</p>
+<p>“Proof”:</p>
+<ul>
+<li>
+<strong>Base case.</strong> A group of 1 horse has only one color.</li>
+<li>
+<strong>Inductive step.</strong> Suppose every group of <span class="math inline">\(k\)</span> horses is all one color, and take a group of <span class="math inline">\(k + 1\)</span> horses. Leaving out the first horse leaves <span class="math inline">\(k\)</span> horses, which are all one color, and leaving out the last horse leaves <span class="math inline">\(k\)</span> horses, which are all one color. The horses in the middle are in both groups, so the two colors are the same, and all <span class="math inline">\(k + 1\)</span> horses are one color.</li>
+</ul>
+<p>The inductive step fails for <span class="math inline">\(k = 1\)</span>: a group of 2 horses splits into two groups of 1 horse with no horse in both, so nothing links the two colors. So <span class="math inline">\(P(1)\)</span> does not imply <span class="math inline">\(P(2)\)</span>, and the chain of implications breaks at its first link. An inductive step has to work for <em>every</em> <span class="math inline">\(k \ge n_0\)</span>, including the smallest.</p>
+</div>
+</section><section class="slide level2"><div id="read-induction" class="reading" title="Another take">
+<ul>
+<li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers induction, including strong induction, in Chapter 10.</li>
+<li>Oscar Levin’s <a href="https://discrete.openmathbooks.org/dmoi4.html"><em>Discrete Mathematics: An Open Introduction</em></a> covers induction and strong induction in Chapter 4, beside sequences and recurrences.</li>
+<li>
+<span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> is a structured introduction to proof techniques, including <a href="#/def-proof-by-induction">proof by induction</a>.</li>
+<li>James Aspnes’s <a href="http://www.cs.yale.edu/homes/aspnes/classes/202/notes.pdf"><em>Notes on Discrete Mathematics</em></a>, for Yale’s CPSC 202, cover induction and recursion together in Chapter 5.</li>
+<li>MIT’s <a href="https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/">Mathematics for Computer Science</a> (6.1200J, spring 2024) on MIT OpenCourseWare posts its course materials free online and covers <a href="#/def-proof-by-induction">induction</a>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-induction-more" class="reading" title="Another take, continued">
+<ul>
+<li>Stanford’s CS 103 posts an <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist">induction proofwriting checklist</a> of what to check in a proof by induction.</li>
+<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) covers inductive definitions and induction in Chapter 16. The book is not free, so this reading is optional.</li>
+<li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a> covers <a href="https://icsatkcc.github.io/DM4CS/section5_2-induction.html">mathematical induction</a> in Section 5.2, and <a href="https://icsatkcc.github.io/DM4CS/Section14_1.html">revisits it</a> in Section 14.1, with ordinary and <a href="#/def-strong-induction">strong induction</a>.</li>
+</ul>
+</div>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-wikipedia_mathematical_induction" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Mathematical induction — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Mathematical_induction">https://en.wikipedia.org/wiki/Mathematical_induction</a>
+</div>
+</div>
+<div id="ref-bazettdiscrete" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">T. Bazett, <span>“Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).”</span> YouTube playlist. Available: <a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS">https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS</a>
+</div>
+</div>
+<div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">L. Sangha, <span>“Discrete math (full course), math 51, santa clara university.”</span> YouTube playlist, 2024. Available: <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>
+</div>
+</div>
+<div id="ref-leighton2010mcs" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">
+<span class="nocase">T. Leighton and M. van Dijk</span>, <span>“6.042J mathematics for computer science, fall 2010: Video lectures.”</span> MIT OpenCourseWare, 2010. Available: <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/</a>
+</div>
+</div>
+<div id="ref-wikipedia_fundamental_theorem_of_arithmetic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Fundamental theorem of arithmetic — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic">https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic</a>
+</div>
+</div>
+<div id="ref-wikipedia_recurrence_relation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Recurrence relation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Recurrence_relation">https://en.wikipedia.org/wiki/Recurrence_relation</a>
+</div>
+</div>
+<div id="ref-wikipedia_fibonacci_sequence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Fibonacci sequence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Fibonacci_sequence">https://en.wikipedia.org/wiki/Fibonacci_sequence</a>
+</div>
+</div>
+<div id="ref-velleman2019prove" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">D. J. Velleman, <em>How to prove it: A structured approach</em>, 3rd ed. Cambridge University Press, 2019. doi: <a href="https://doi.org/10.1017/9781108539890">10.1017/9781108539890</a>.</div>
+</div>
+</div>
+
+
+<script>
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
+
+function getDefaultAnchorTemplate() {
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  if (!defaultAnchor) {
+    return null;
+  }
+
+  return {
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
+    style: defaultAnchor.getAttribute("style")
+  };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
+}
+
+function alignEquationAnchorWithDefault(anchor, template) {
+  if (!anchor) {
+    return;
+  }
+
+  anchor.classList.remove("external");
+  anchor.classList.add("no-external");
+
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = "";
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
+  }
+
+  if (template && template.style) {
+    anchor.setAttribute("style", template.style);
+  } else {
+    anchor.removeAttribute("style");
+  }
+}
+
+function alignEquationAnchorsWithDefault() {
+  const template = getDefaultAnchorTemplate();
+  document.querySelectorAll("a.equation-anchor").forEach(function (anchor) {
+    alignEquationAnchorWithDefault(anchor, template);
+  });
+}
+
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
+      return;
+    }
+
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
+      return;
+    }
+
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
+    if (!id) {
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
+    }
+
+    target.classList.add("equation-anchor-target");
+
+    const anchor = document.createElement("a");
+    anchor.className = "equation-anchor anchorjs-link";
+    anchor.href = "#" + id;
+    anchor.setAttribute("aria-label", "Permalink to this equation");
+    target.appendChild(anchor);
+  });
+
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
+</script><script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script></section></section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || folds.length !== panes.length || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/mcs\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+</body></html>
