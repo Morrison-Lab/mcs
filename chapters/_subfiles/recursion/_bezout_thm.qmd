@@ -33,12 +33,12 @@ so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
 
 ::: {.proof name="continued"}
 
-Suppose $b \ge 1$,
-and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$:
-for every nonnegative integer $m$ with $m$ and $k$ not both 0,
-$\gcd(m, k)$ is an [integer linear combination](#def-integer-combination) of $m$ and $k$.
+Suppose $b \ge 1$.
+Suppose also that $P(0), P(1), \ldots, P(b - 1)$ are all true.
+Here $P(k)$ says that $\gcd(m, k)$ is an [integer linear combination](#def-integer-combination) of $m$ and $k$
+for every [nonnegative integer](#def-nonnegative-integers) $m$ with $m$ and $k$ not both 0.
 Let $a$ be a nonnegative integer.
-By @thm-quotient-remainder, $a = q b + r$ for some integers $q$ and $r$ with $r \in \set{0, 1, \ldots, b - 1}$.
+By @thm-quotient-remainder, $a = q b + r$ for some [integers](#def-integers) $q$ and $r$ with $r \in \set{0, 1, \ldots, b - 1}$.
 Since $b \ge 1$,
 the pair $b$ and $r$ is not both 0,
 so the [strong induction hypothesis](#def-strong-induction) $P(r)$, applied with $m = b$,
