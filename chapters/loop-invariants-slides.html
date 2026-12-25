@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 23:12:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 00:01:59 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -544,7 +544,7 @@
 </div>
 </section><section class="slide level2"><div id="exm-for-as-while" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (The guard of a <code>for</code> loop)</strong></span> The guard (<a href="#/def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) of <code>root</code> (<a href="#/exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>) is <span class="math inline">\((r + 1)^2 \le n\)</span>.</p>
-<p>A <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> loop is a <code>while</code> loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither <code>i</code> nor <code>b</code>:</p>
+<p>A <code>for</code> loop is a <code>while</code> loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither <code>i</code> nor <code>b</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a>for i := a to b              i := a</span>
 <span id="cb4-2"><a aria-label="2"></a>    body                     while i &lt;= b</span>
 <span id="cb4-3"><a aria-label="3"></a>                                 body</span>
@@ -656,7 +656,7 @@ n &lt; (r + 1)^2,
 <span class="header-section-number">4</span> Choosing a strong enough invariant</h1>
 
 </section><section class="slide level2"><div id="exr-reverse-sum" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (The two ends of a reversal)</strong></span> The algorithm <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29" class="racket-doc-link" title="reverse in the Racket documentation"><code>reverse</code></a> reverses an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 0\)</span>, by swapping its outermost entries and moving inward:</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The two ends of a reversal)</strong></span> The algorithm <code>reverse</code> reverses an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 0\)</span>, by swapping its outermost entries and moving inward:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a aria-label="1"></a>procedure reverse(A, n)  // A[1..n] is an array, n &gt;= 0</span>
 <span id="cb8-2"><a aria-label="2"></a>    i := 1</span>
 <span id="cb8-3"><a aria-label="3"></a>    j := n</span>
@@ -680,7 +680,7 @@ n &lt; (r + 1)^2,
 <p>So, by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(i + j = n + 1\)</span> is a loop invariant.</p>
 </div>
 </section><section class="slide level2"><div id="rem-weak-invariant" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (A true invariant can be too weak). </span>The postcondition (<a href="#/def-postcondition" class="quarto-xref">Definition&nbsp;3</a>) of <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29" class="racket-doc-link" title="reverse in the Racket documentation"><code>reverse</code></a> is about the entries of <code>A</code>: writing <code>B[1..n]</code> for the array as it was before the loop, it says that <span class="math inline">\(A[k] = B[n + 1 - k]\)</span> for every <span class="math inline">\(k\)</span> with <span class="math inline">\(1 \le k \le n\)</span>. The loop invariant <span class="math inline">\(i + j = n + 1\)</span> of <a href="#/sol-reverse-sum" class="quarto-xref">Solution&nbsp;5</a> is true, but it says nothing about <code>A</code>, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.</p>
+<p><span class="proof-title"><em>Remark 4</em> (A true invariant can be too weak). </span>The postcondition (<a href="#/def-postcondition" class="quarto-xref">Definition&nbsp;3</a>) of <code>reverse</code> is about the entries of <code>A</code>: writing <code>B[1..n]</code> for the array as it was before the loop, it says that <span class="math inline">\(A[k] = B[n + 1 - k]\)</span> for every <span class="math inline">\(k\)</span> with <span class="math inline">\(1 \le k \le n\)</span>. The loop invariant <span class="math inline">\(i + j = n + 1\)</span> of <a href="#/sol-reverse-sum" class="quarto-xref">Solution&nbsp;5</a> is true, but it says nothing about <code>A</code>, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.</p>
 <p>The invariant, together with the guard being false, has to imply the postcondition. Here the guard mentions only <code>i</code> and <code>j</code>, so the invariant itself has to say something about the entries of <code>A</code>. A good way to find one is to ask what the loop has finished so far, and what it has not touched yet, at a test partway through the loop.</p>
 </div>
 </section><section class="slide level2"><div id="exm-reverse-correct" class="theorem example">
@@ -786,7 +786,7 @@ A[j] = B[i] = B[n + 1 - j],
 <li>read off what the inner loop has done when it stops;</li>
 <li>use that in the maintenance step of the outer loop’s invariant.</li>
 </ol>
-<p>Each <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> loop is a <code>while</code> loop (<a href="#/exm-for-as-while" class="quarto-xref">Example&nbsp;4</a>), so each invariant is a statement about the tests of that loop’s guard.</p>
+<p>Each <code>for</code> loop is a <code>while</code> loop (<a href="#/exm-for-as-while" class="quarto-xref">Example&nbsp;4</a>), so each invariant is a statement about the tests of that loop’s guard.</p>
 </div>
 </section><section class="slide level2"><div id="exm-repeat-correct" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (<code>has_repeat</code> is correct)</strong></span> In <code>has_repeat</code> (<a href="#/exr-repeat-trace" class="quarto-xref">Exercise&nbsp;6</a>), call a pair of positions <span class="math inline">\((p, q)\)</span> a <em>match</em> if <span class="math inline">\(1 \le p &lt; q \le n\)</span> and <span class="math inline">\(A[p] = A[q]\)</span>. The postcondition is that <code>has_repeat</code> returns true if <code>A</code> has a match, and false if it has none. The algorithm never changes <code>A</code>. We follow <a href="#/rem-inner-first" class="quarto-xref">Remark&nbsp;5</a>.</p>

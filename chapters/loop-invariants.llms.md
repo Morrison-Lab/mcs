@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-24 23:12:41 (PST)
+Last modified: 2026-12-25 00:01:59 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -211,7 +211,7 @@ flowchart TB
 >
 > **Example 4 (The guard of a `for` loop)** The guard ([Definition 5](#def-loop-guard)) of `root` ([Exercise 2](#exr-root-trace)) is $(r + 1)^2 \le n$.
 >
-> A [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") loop is a `while` loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither `i` nor `b`:
+> A `for` loop is a `while` loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither `i` nor `b`:
 >
 > ``` text
 > for i := a to b              i := a
@@ -389,7 +389,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (The two ends of a reversal)** The algorithm [`reverse`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29 "reverse in the Racket documentation") reverses an array `A[1..n]`, where $n \ge 0$, by swapping its outermost entries and moving inward:
+> **Exercise 5 (The two ends of a reversal)** The algorithm `reverse` reverses an array `A[1..n]`, where $n \ge 0$, by swapping its outermost entries and moving inward:
 >
 > ``` text
 > procedure reverse(A, n)  // A[1..n] is an array, n >= 0
@@ -421,7 +421,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (A true invariant can be too weak). The postcondition ([Definition 3](#def-postcondition)) of [`reverse`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._reverse%29%29 "reverse in the Racket documentation") is about the entries of `A`: writing `B[1..n]` for the array as it was before the loop, it says that $A[k] = B[n + 1 - k]$ for every $k$ with $1 \le k \le n$. The loop invariant $i + j = n + 1$ of [Solution 5](#sol-reverse-sum) is true, but it says nothing about `A`, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.
+> *Remark 4* (A true invariant can be too weak). The postcondition ([Definition 3](#def-postcondition)) of `reverse` is about the entries of `A`: writing `B[1..n]` for the array as it was before the loop, it says that $A[k] = B[n + 1 - k]$ for every $k$ with $1 \le k \le n$. The loop invariant $i + j = n + 1$ of [Solution 5](#sol-reverse-sum) is true, but it says nothing about `A`, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.
 >
 > The invariant, together with the guard being false, has to imply the postcondition. Here the guard mentions only `i` and `j`, so the invariant itself has to say something about the entries of `A`. A good way to find one is to ask what the loop has finished so far, and what it has not touched yet, at a test partway through the loop.
 
@@ -497,7 +497,7 @@ flowchart TB
 > 2.  read off what the inner loop has done when it stops;
 > 3.  use that in the maintenance step of the outer loop’s invariant.
 >
-> Each [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") loop is a `while` loop ([Example 4](#exm-for-as-while)), so each invariant is a statement about the tests of that loop’s guard.
+> Each `for` loop is a `while` loop ([Example 4](#exm-for-as-while)), so each invariant is a statement about the tests of that loop’s guard.
 
 > **NOTE:**
 >

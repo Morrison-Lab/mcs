@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-24 23:12:41 (PST)
+Last modified: 2026-12-25 00:01:59 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -44,7 +44,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error [\[1\]](#ref-bloch2006binarysearch). The fix computes `mid = low + (high - low) / 2`. Here [`/`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](../chapters/divisibility.llms.md#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
+> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error [\[1\]](#ref-bloch2006binarysearch). The fix computes `mid = low + (high - low) / 2`. Here `/` divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](../chapters/divisibility.llms.md#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
 
 > **NOTE:**
 >
