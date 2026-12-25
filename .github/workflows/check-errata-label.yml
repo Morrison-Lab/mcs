@@ -19,10 +19,12 @@ jobs:
       pull-requests: read
     uses: Morrison-Lab/gha/.github/workflows/check-errata-label.yml@v3
     with:
-      # gha's default covers only chapters/. The home page and the notation
-      # page are published too, and chapters include subfiles from _subfiles/.
-      content-paths: 'index.qmd,notation.qmd,_notation.qmd,chapters/**/*.qmd,_subfiles/**/*.qmd'
+      # gha's default covers only chapters/. This is the render list of
+      # _quarto-website.yml (the root pages and chapters/) plus _subfiles/,
+      # which the chapters include.
+      content-paths: '*.qmd,chapters/**/*.qmd,_subfiles/**/*.qmd'
       # A hidden setup chunk that sync-site-scaffolding.yml copies from qwt:
       # no reader sees it, and the sync's description has no Errata line.
-      # No page includes a file in an outtakes/ folder.
-      paths-ignore: 'chapters/_subfiles/_racket-setup.qmd,**/outtakes/**'
+      # No page includes a file in an outtakes/ folder, and the website
+      # does not render the last two.
+      paths-ignore: 'chapters/_subfiles/_racket-setup.qmd,**/outtakes/**,references.qmd,appendix-document-metadata.qmd'
