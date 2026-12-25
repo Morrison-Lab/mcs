@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-24 23:17:53 (PST)
+Last modified: 2026-12-24 23:51:07 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -867,24 +867,20 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $q$, $r$, $s$, and $t$ with $a = q b + r$ and $\gcd(b, r) = s b + t r$. Then
+> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $q, r, s, t$ with $a = q b + r$ and $\gcd(b, r) = s b + t r$. By [Lemma 1](#lem-gcd-remainder), $\gcd(a, b)$ is also $s b + t r$. Then
 >
 > $$\begin{aligned}
-> \gcd(a, b)
-> &= \gcd(b, r)
-> && \text{(} a = q b + r \text{)}
-> \\&= s b + t r
-> && \text{(choice of } s \text{ and } t \text{)}
-> \\&= s b + t (a - q b)
+> s b + t r
+> &= s b + t (a - q b)
 > && \text{(} r = a - q b \text{)}
 > \\&= s b + t a - t q b
-> && \text{(distributive law)}
+> && \text{(expand)}
 > \\&= t a + (s - t q) b.
-> && \text{(collect the } b \text{ terms)}
+> && \text{(factor out } b \text{)}
 > \end{aligned}
 > \tag{12}$$
 >
-> The first step of [Equation 12](#eq-bezout-step) holds by [Lemma 1](#lem-gcd-remainder). So $P(b)$ holds, with $u = t$ and $v = s - t q$.
+> So $P(b)$ holds, with $u = t$ and $v = s - t q$.
 
 > **NOTE:**
 >
@@ -949,9 +945,11 @@ flowchart TB
 >
 > **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
 >
-> $$\mathopen{}\left(\exists x \in \mathbb{Z}: a x \equiv 1 \pmod{n}\right)\mathclose{}
-> \iff
+> $$\begin{aligned}
+> &\mathopen{}\left(\exists x \in \mathbb{Z}: a x \equiv 1 \pmod{n}\right)\mathclose{}
+> \\&\iff
 > \mathopen{}\left(\gcd(a, n) = 1\right)\mathclose{}.
+> \end{aligned}
 > \tag{15}$$
 
 > **NOTE:**
@@ -960,14 +958,18 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof* (continued). Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](../chapters/divisibility.llms.md#def-integers) $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $a x - k n = 1$. Let $d = \gcd(a, n)$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then
+> *Proof* (continued). Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](../chapters/divisibility.llms.md#def-integers) $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $a x - k n = 1$.
+
+> **NOTE:**
+>
+> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $x$ and $k$ with $a x - k n = 1$. Let $d = \gcd(a, n)$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then
 >
 > $$\begin{aligned}
 > a x - k n
 > &= d s x - k d t
-> && \text{(substitute for } a \text{ and } n \text{)}
+> && \text{(substitute)}
 > \\&= d (s x - k t).
-> && \text{(distributive law)}
+> && \text{(factor out } d \text{)}
 > \end{aligned}
 > \tag{16}$$
 >
