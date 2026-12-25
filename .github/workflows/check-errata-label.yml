@@ -1,0 +1,30 @@
+# Blocking check for the Corrections page of csci201 (gha#2801): a PR that
+# edits a published page either has the `errata` label and an
+# "Errata: [Page](https://...): what changed." line in its description,
+# or says "Errata: none: <reason>" there.
+# `edited`, `labeled` and `unlabeled` run it again when those change.
+# Needs contents: read and pull-requests: read.
+name: Check that corrections carry the errata label
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: Morrison-Lab/gha/.github/workflows/check-errata-label.yml@v3
+    with:
+      # gha's default covers only chapters/. This is the render list of
+      # _quarto-website.yml (the root pages and chapters/) plus _subfiles/,
+      # which the chapters include.
+      content-paths: '*.qmd,chapters/**/*.qmd,_subfiles/**/*.qmd'
+      # A hidden setup chunk that sync-site-scaffolding.yml copies from qwt:
+      # no reader sees it, and the sync's description has no Errata line.
+      # No page includes a file in an outtakes/ folder, and the website
+      # does not render the last two.
+      paths-ignore: 'chapters/_subfiles/_racket-setup.qmd,**/outtakes/**,references.qmd,appendix-document-metadata.qmd'

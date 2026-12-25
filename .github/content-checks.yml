@@ -11,6 +11,10 @@ checks:
   check-avoided-words: false
   check-ball-neighborhoods: false
   check-citation-authors: false
+  # The citation style is numeric, so a locator that Pandoc does not read
+  # whole prints outside the brackets (gha#2686).
+  check-citation-locators:
+    whole-locator: true
   check-def-commentary: false
   check-def-wiktionary: false
   check-definition-expectation: false
