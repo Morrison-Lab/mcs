@@ -1,9 +1,9 @@
 ::: {#thm-bezout}
-#### Bezout's identity: the greatest common divisor is an integer linear combination
+#### Bezout's identity: the greatest common divisor is an integer linear combination <!-- check-exercise-before-result: allow -->
 
 Let $a$ and $b$ each be a [nonnegative integer](#def-nonnegative-integers), not both 0.
 Then the [greatest common divisor](#def-gcd) of $a$ and $b$
-is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [@koltun2008cs103x, Theorem 4.4.1]:
+is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [@koltun2008cs103x, {Theorem 4.4.1}]:
 there are [integers](#def-integers) $u$ and $v$ with
 
 $$
@@ -11,8 +11,6 @@ $$
 $$ {#eq-bezout}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
@@ -28,6 +26,12 @@ so $a > 0$.
 Then $a$ [divides](#def-divides) both $a$ and 0,
 and no divisor of $a$ is larger than $a$,
 so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
 
 Suppose $b \ge 1$,
 and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$.
@@ -55,7 +59,5 @@ $$ {#eq-bezout-step}
 The first step of @eq-bezout-step holds by @lem-gcd-remainder.
 So $u = t$ and $v = s - t q$ are integers with $\gcd(a, b) = u a + v b$,
 and $P(b)$ holds.
-
-:::
 
 :::

@@ -1,18 +1,16 @@
 ::: {#lem-gcd-remainder}
-#### Replacing a number by its remainder keeps the greatest common divisor
+#### Replacing a number by its remainder keeps the greatest common divisor <!-- check-exercise-before-result: allow -->
 
 Let $b$ be a nonzero [integer](#def-integers),
 and let $a$, $q$, and $r$ be integers with $a = q b + r$.
 Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$,
-so replacing $a$ by $r$ keeps the [greatest common divisor](#def-gcd) [@koltun2008cs103x, Lemma 4.3.1]:
+and the same [greatest common divisor](#def-gcd) [@koltun2008cs103x, {Lemma 4.3.1}]:
 
 $$
 \gcd(a, b) = \gcd(b, r).
 $$ {#eq-gcd-remainder}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
@@ -31,6 +29,12 @@ Since $q s + t$ is an integer,
 $d \mid a$,
 and $d$ is a common divisor of $a$ and $b$.
 
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
 Now let $d$ be a common divisor of $a$ and $b$,
 so $a = d u$ and $b = d s$ for some integers $u$ and $s$.
 Then
@@ -47,7 +51,5 @@ Neither pair is $0, 0$,
 since $b \ne 0$,
 so both [greatest common divisors](#def-gcd) exist,
 and they are the largest element of the same [set](#def-set).
-
-:::
 
 :::
