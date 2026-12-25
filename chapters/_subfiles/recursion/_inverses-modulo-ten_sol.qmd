@@ -1,0 +1,25 @@
+::: {#sol-inverses-modulo-ten}
+
+| $a$ | $\gcd(a, 10)$ | Inverse modulo 10 | Check |
+|:---:|:-------------:|:-----------------:|:-----:|
+| 0 | 10 | none | |
+| 1 | 1 | 1 | $1 \cdot 1 = 1$ |
+| 2 | 2 | none | |
+| 3 | 1 | 7 | $3 \cdot 7 = 21 = 2 \cdot 10 + 1$ |
+| 4 | 2 | none | |
+| 5 | 5 | none | |
+| 6 | 2 | none | |
+| 7 | 1 | 3 | $7 \cdot 3 = 21 = 2 \cdot 10 + 1$ |
+| 8 | 2 | none | |
+| 9 | 1 | 9 | $9 \cdot 9 = 81 = 8 \cdot 10 + 1$ |
+
+If $a x \equiv 1 \pmod{10}$,
+then $a x = 10 k + 1$ for some [integer](#def-integers) $k$ (@thm-congruence-divides).
+Neither 2 nor 5 [divides](#def-divides) $10 k + 1$.
+But 2 divides $a x$ when $a$ is 0, 2, 4, 6 or 8,
+and 5 divides $a x$ when $a$ is 5,
+so these six numbers have no inverse.
+
+The guess is that $a$ has an [inverse modulo $n$](#def-modular-inverse) exactly when $\gcd(a, n) = 1$.
+
+:::

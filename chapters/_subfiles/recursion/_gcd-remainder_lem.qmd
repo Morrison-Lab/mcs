@@ -22,7 +22,14 @@ by the definition of [divides](#def-divides),
 so
 
 $$
-a = q b + r = q d s + d t = d (q s + t).
+\ba
+a
+&= q b + r
+\\&= q d s + d t
+&& \text{(substitute for } b \text{ and } r \text{)}
+\\&= d (q s + t).
+&& \text{(distributive law)}
+\ea
 $$ {#eq-gcd-remainder-a}
 
 Since $q s + t$ is an integer,
@@ -37,16 +44,24 @@ and $d$ is a common divisor of $a$ and $b$.
 
 Now let $d$ be a common divisor of $a$ and $b$,
 so $a = d u$ and $b = d s$ for some integers $u$ and $s$.
-Then
+Since $a = q b + r$,
 
 $$
-r = a - q b = d u - q d s = d (u - q s),
+\ba
+r
+&= a - q b
+\\&= d u - q d s
+&& \text{(substitute for } a \text{ and } b \text{)}
+\\&= d (u - q s),
+&& \text{(distributive law)}
+\ea
 $$ {#eq-gcd-remainder-r}
 
 so $d \mid r$,
 and $d$ is a common divisor of $b$ and $r$.
 
-The two pairs have the same common divisors.
+The first half of the proof showed that every common divisor of $b$ and $r$ is one of $a$ and $b$.
+So the pair $a, b$ and the pair $b, r$ have the same common divisors.
 Neither pair is $0, 0$,
 since $b \ne 0$,
 so both [greatest common divisors](#def-gcd) exist,
