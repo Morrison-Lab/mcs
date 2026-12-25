@@ -1,12 +1,13 @@
 ::: {#rem-quantifier-de-morgan}
 #### De Morgan's laws for quantifiers
 
-@thm-negate-quantifiers and @thm-negate-existential are often written
-$\neg \forall x, P(x) \equiv \exists x, \neg P(x)$
-and $\neg \exists x, P(x) \equiv \forall x, \neg P(x)$.
-These notes say "has the same truth value" instead,
-because $P(x)$ is a predicate, not a proposition,
-so @def-logically-equivalent, which compares truth tables, does not apply.
+In @thm-negate-quantifiers and @thm-negate-existential,
+$\equiv$ means "has the same truth value as",
+whatever the set $S$ and the predicate $P(x)$ are.
+@def-logically-equivalent, which compares truth tables, does not apply there:
+$P(x)$ is a predicate, not a proposition,
+and a proposition with a quantifier is not built from simpler propositions
+with logical connectives alone.
 
 On a finite set $S = \{a, b\}$,
 $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$,
