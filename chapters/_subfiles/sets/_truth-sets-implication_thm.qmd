@@ -1,15 +1,16 @@
 :::{#thm-truth-sets-implication}
 #### A predicate implies another exactly when its truth set is a subset of the other's
 
-Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$.
+Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$,
+and let $A = \setbuild{x \in S}{P(x)}$ and $B = \setbuild{x \in S}{Q(x)}$ be their [truth sets](#def-truth-set).
 Then $\forall x \in S, (P(x) \Rightarrow Q(x))$ is true
 [if and only if](#def-necessary-sufficient)
-the [truth set](#def-truth-set) of $P(x)$ is a [subset](#def-subset) of the truth set of $Q(x)$:
+$A$ is a [subset](#def-subset) of $B$:
 
 $$
 \paren{\forall x \in S, (P(x) \Rightarrow Q(x))}
 \iff
-\setbuild{x \in S}{P(x)} \subseteq \setbuild{x \in S}{Q(x)}
+A \subseteq B
 $$ {#eq-truth-sets-implication}
 
 :::
@@ -17,12 +18,12 @@ $$ {#eq-truth-sets-implication}
 ::: proof
 
 By the definition of a [subset](#def-subset),
-the right-hand side says that every [element](#def-element) of $S$ in the [truth set](#def-truth-set) of $P(x)$ is in the truth set of $Q(x)$:
+$A \subseteq B$ says that every [element](#def-element) of $S$ in $A$ is in $B$:
 
 $$
 \ba
-\setbuild{x \in S}{P(x)} \subseteq \setbuild{x \in S}{Q(x)}
-&\iff \forall x \in S, \paren{\paren{x \in \setbuild{x \in S}{P(x)}} \Rightarrow \paren{x \in \setbuild{x \in S}{Q(x)}}}
+A \subseteq B
+&\iff \forall x \in S, ((x \in A) \Rightarrow (x \in B))
 && \text{(subset)} \\
 &\iff \forall x \in S, (P(x) \Rightarrow Q(x))
 && \text{(set-builder notation)}

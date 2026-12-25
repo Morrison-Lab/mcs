@@ -1,16 +1,17 @@
 :::{#thm-truth-sets-connectives}
 #### The truth sets of and, or, and not are the intersection, union, and complement
 
-Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$.
-Then [and](#def-and) gives the [intersection](#def-intersection) of the [truth sets](#def-truth-set),
+Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$,
+and let $A = \setbuild{x \in S}{P(x)}$ and $B = \setbuild{x \in S}{Q(x)}$ be their [truth sets](#def-truth-set).
+Then [and](#def-and) gives the [intersection](#def-intersection) of the truth sets,
 [or](#def-or) gives their [union](#def-union),
 and [not](#def-not) gives the [complement](#def-complement) in $S$:
 
 $$
 \ba
-\setbuild{x \in S}{P(x) \land Q(x)} &= \setbuild{x \in S}{P(x)} \cap \setbuild{x \in S}{Q(x)} \\
-\setbuild{x \in S}{P(x) \lor Q(x)} &= \setbuild{x \in S}{P(x)} \cup \setbuild{x \in S}{Q(x)} \\
-\setbuild{x \in S}{\neg P(x)} &= S \setminus \setbuild{x \in S}{P(x)}
+\setbuild{x \in S}{P(x) \land Q(x)} &= A \cap B \\
+\setbuild{x \in S}{P(x) \lor Q(x)} &= A \cup B \\
+\setbuild{x \in S}{\neg P(x)} &= S \setminus A
 \ea
 $$ {#eq-truth-sets-connectives}
 
@@ -30,11 +31,9 @@ $$
 x \in \setbuild{x \in S}{P(x) \land Q(x)}
 &\iff P(x) \land Q(x)
 && \text{(set-builder notation)} \\
-&\iff P(x) \text{ and } Q(x)
-&& \text{(and)} \\
-&\iff x \in \setbuild{x \in S}{P(x)} \text{ and } x \in \setbuild{x \in S}{Q(x)}
-&& \text{(set-builder notation)} \\
-&\iff x \in \setbuild{x \in S}{P(x)} \cap \setbuild{x \in S}{Q(x)}
+&\iff x \in A \text{ and } x \in B
+&& \text{(and, set-builder notation)} \\
+&\iff x \in A \cap B
 && \text{(intersection)}
 \ea
 $$ {#eq-truth-sets-and-proof}
@@ -48,9 +47,9 @@ $$
 x \in \setbuild{x \in S}{\neg P(x)}
 &\iff \neg P(x)
 && \text{(set-builder notation)} \\
-&\iff x \notin \setbuild{x \in S}{P(x)}
+&\iff x \notin A
 && \text{(not, set-builder notation)} \\
-&\iff x \in S \setminus \setbuild{x \in S}{P(x)}
+&\iff x \in S \setminus A
 && \text{(set difference, since } x \in S\text{)}
 \ea
 $$ {#eq-truth-sets-not-proof}
