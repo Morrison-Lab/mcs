@@ -6,7 +6,7 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-24 12:24:47 (PST)
+Last modified: 2026-12-24 23:01:10 (PST)
 
 > **NOTE:**
 >
@@ -36,7 +36,7 @@ Last modified: 2026-12-24 12:24:47 (PST)
 >
 > The [expressions](#def-expression) $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ and $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ [denote](#def-denotes) the same [function](../chapters/functions.llms.md#def-function) of $x$ for any fixed $\beta_{2}$, $\beta_{1}$, and $\beta_{0}$, because they give the same value at every $x$.
 >
-> Precedence parses $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ as a sum of three terms: the power $x^2$ is applied first, then $\beta_{2}$ multiplies $x^2$ and $\beta_{1}$ multiplies $x$, and the three products are added. The parentheses in $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ force a different [parse tree](#def-parse-tree): $\beta_{2}$ multiplies $x$, $\beta_{1}$ is added, the sum multiplies $x$, and $\beta_{0}$ is added.
+> Precedence parses $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ as a sum of three terms: the power $x^2$ is applied first, then $\beta_{2}$ multiplies $x^2$ and $\beta_{1}$ multiplies $x$, and the three terms are added. The parentheses in $(\beta_{2} x + \beta_{1})\,x + \beta_{0}$ force a different [parse tree](#def-parse-tree): $\beta_{2}$ multiplies $x$, $\beta_{1}$ is added, the sum multiplies $x$, and $\beta_{0}$ is added.
 
 > **NOTE:**
 >
@@ -271,11 +271,11 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 >
 > **Exercise 2 (Is an expression an algorithm? (part 2))** Use the setup of [Exercise 1](#exr-expression-or-algorithm).
 >
-> Which of the three does $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ name: a [function](../chapters/functions.llms.md#def-function), an [expression](#def-expression), or an [algorithm](#def-algorithm)?
+> Which of the three is $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$: a [function](../chapters/functions.llms.md#def-function), an [expression](#def-expression), or an [algorithm](#def-algorithm)?
 
 > **NOTE:**
 >
-> *Solution 2*. It is an [expression](#def-expression): it names a [function](../chapters/functions.llms.md#def-function), and it is not an [algorithm](#def-algorithm).
+> *Solution 2*. $\beta_{2} x^2 + \beta_{1} x + \beta_{0}$ is an [expression](#def-expression): it [denotes](#def-denotes) a [function](../chapters/functions.llms.md#def-function), and it is not an [algorithm](#def-algorithm).
 
 > **NOTE:**
 >
@@ -285,7 +285,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 
 > **NOTE:**
 >
-> *Solution 3*. Not by itself. The [expression](#def-expression) says *what* to compute, not *how* to compute it. Once $a$, $b$, $c$ and $x$ are known, evaluating its [parse tree](#def-parse-tree) from the leaves up is an [algorithm](#def-algorithm).
+> *Solution 3*. Not by itself. The [expression](#def-expression) says *what* to compute, not *how* to compute it. Once $\beta_{2}$, $\beta_{1}$, $\beta_{0}$, and $x$ are known, evaluating its [parse tree](#def-parse-tree) from the leaves up is an [algorithm](#def-algorithm).
 
 > **NOTE:**
 >

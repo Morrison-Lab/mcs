@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-24 12:24:47 (PST)
+Last modified: 2026-12-24 23:01:10 (PST)
 
 > **NOTE:**
 >
@@ -512,11 +512,15 @@ Last modified: 2026-12-24 12:24:47 (PST)
 
 > **NOTE:**
 >
+> *Remark 4* (Reading $\equiv$ between quantified propositions). In [Theorem 8](#thm-negate-quantifiers), and in [Theorem 9](#thm-negate-existential), the symbol $\equiv$ means “has the same truth value as”, for every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ with [domain of discourse](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) $S$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as in [Definition 1](#def-logically-equivalent), cannot show that either law holds. It does not look inside a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier), so it treats $\forall x \in S, P(x)$ and $\exists x \in S, \neg P(x)$ as two separate [propositions](../chapters/propositional-logic.llms.md#def-proposition), and one of its rows makes both of them true. In that row, $\neg (\forall x \in S, P(x))$ is false and $\exists x \in S, \neg P(x)$ is true, so the first law fails there. In the same way, the second law fails in a row where $\exists x \in S, P(x)$ and $\forall x \in S, \neg P(x)$ are both true. The definitions of the two quantifiers show that neither row ever happens.
+
+> **NOTE:**
+>
 > **Example 16 (No non-negative integer is a square root of 2)** By [Theorem 9](#thm-negate-existential), $\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)$ has the same truth value as $\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2$.
 
 > **NOTE:**
 >
-> *Remark 4* (How the two quantifier laws relate). De Morgan’s laws for a [universal quantifier](#thm-negate-quantifiers) and an [existential quantifier](#thm-negate-existential) are one rule seen from each side: negating a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) swaps $\forall$ and $\exists$ and moves the [negation](../chapters/propositional-logic.llms.md#def-not) onto the [predicate](../chapters/propositional-logic.llms.md#def-predicate). De Morgan’s laws for a [conjunction](#thm-de-morgan-logic) and a [disjunction](#thm-de-morgan-disjunction) of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole [set](../chapters/sets.llms.md#def-set) of them.
+> *Remark 5* (How the two quantifier laws relate). De Morgan’s laws for a [universal quantifier](#thm-negate-quantifiers) and an [existential quantifier](#thm-negate-existential) are one rule seen from each side: negating a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) swaps $\forall$ and $\exists$ and moves the [negation](../chapters/propositional-logic.llms.md#def-not) onto the [predicate](../chapters/propositional-logic.llms.md#def-predicate). De Morgan’s laws for a [conjunction](#thm-de-morgan-logic) and a [disjunction](#thm-de-morgan-disjunction) of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole [set](../chapters/sets.llms.md#def-set) of them.
 
 > **NOTE:**
 >
@@ -526,15 +530,15 @@ Last modified: 2026-12-24 12:24:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (De Morgan’s laws for quantifiers). [Theorem 8](#thm-negate-quantifiers) and [Theorem 9](#thm-negate-existential) are often written $\neg \forall x, P(x) \equiv \exists x, \neg P(x)$ and $\neg \exists x, P(x) \equiv \forall x, \neg P(x)$. These notes say “has the same truth value” instead, because $P(x)$ is a predicate, not a proposition, so [Definition 1](#def-logically-equivalent), which compares truth tables, does not apply.
+> *Remark 6* (De Morgan’s laws for quantifiers).
 >
-> On a finite set $S = \{a, b\}$, $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$, and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$, so these two theorems are De Morgan’s laws for a conjunction and a disjunction ([Theorem 5](#thm-de-morgan-logic), [Theorem 6](#thm-de-morgan-disjunction)) applied to $P(a)$ and $P(b)$.
+> On a finite set $S = \{a, b\}$, $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$, and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$, so [Theorem 8](#thm-negate-quantifiers) and [Theorem 9](#thm-negate-existential) are De Morgan’s laws for a conjunction and a disjunction ([Theorem 5](#thm-de-morgan-logic), [Theorem 6](#thm-de-morgan-disjunction)) applied to $P(a)$ and $P(b)$.
 >
 > Racket shows the same pattern on a list: [`(not (andmap even? (list 2 4 5)))`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") and [`(ormap odd? (list 2 4 5))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29 "ormap in the Racket documentation") both return `#t`.
 
 > **NOTE:**
 >
-> *Remark 6* (Pushing a negation inward). To negate a proposition built with $\neg$, $\land$, $\lor$, $\Rightarrow$ and quantifiers, move the $\neg$ inward one step at a time:
+> *Remark 7* (Pushing a negation inward). To negate a proposition built with $\neg$, $\land$, $\lor$, $\Rightarrow$ and quantifiers, move the $\neg$ inward one step at a time:
 >
 > - across a quantifier, with [Theorem 8](#thm-negate-quantifiers) or [Theorem 9](#thm-negate-existential), which swap $\forall$ and $\exists$;
 > - across $\land$ or $\lor$, with De Morgan’s laws ([Theorem 5](#thm-de-morgan-logic), [Theorem 6](#thm-de-morgan-disjunction));

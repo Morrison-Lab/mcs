@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, operations, and seq
 
 Published
 
-Last modified: 2026-12-24 12:24:47 (PST)
+Last modified: 2026-12-24 23:01:10 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -907,7 +907,7 @@ flowchart TB
 > **Example 15 (Operations with one and two inputs)**  
 >
 > - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ [inputs](#def-argument): it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
-> - [Negation](../chapters/propositional-logic.llms.md#def-not) is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
+> - Changing the sign of a real number is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
 > - [Union](../chapters/set-operations.llms.md#def-union) is an operation with $2$ inputs on the [power set](../chapters/subsets.llms.md#def-power-set) ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ of a [set](../chapters/sets.llms.md#def-set) $A$: the union of two [subsets](../chapters/subsets.llms.md#def-subset) of $A$ is again a subset of $A$.
 
 > **NOTE:**

@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 12:24:47 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:01:10 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -377,7 +377,7 @@
 <p><span class="theorem-title"><strong>Example 1 (Two expressions for one function)</strong></span> &nbsp;</p>
 <!-- no-figure: the two parse trees this example describes are drawn in the parse-trees figure on the same page -->
 <p>The <a href="#/def-expression">expressions</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> and <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> <a href="#/def-denotes">denote</a> the same <a href="../chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> for any fixed <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, and <span class="math inline">\(\beta_{0}\)</span>, because they give the same value at every <span class="math inline">\(x\)</span>.</p>
-<p>Precedence parses <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(\beta_{1}\)</span> multiplies <span class="math inline">\(x\)</span>, and the three products are added. The parentheses in <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> force a different <a href="#/def-parse-tree">parse tree</a>: <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(\beta_{1}\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(\beta_{0}\)</span> is added.</p>
+<p>Precedence parses <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(\beta_{1}\)</span> multiplies <span class="math inline">\(x\)</span>, and the three terms are added. The parentheses in <span class="math inline">\((\beta_{2} x + \beta_{1})\,x + \beta_{0}\)</span> force a different <a href="#/def-parse-tree">parse tree</a>: <span class="math inline">\(\beta_{2}\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(\beta_{1}\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(\beta_{0}\)</span> is added.</p>
 </div>
 </section><section class="slide level2"><div id="def-parse-tree" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Parse tree)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/parse_tree">parse tree</a></strong> <span class="citation" data-cites="wikipedia_parse_tree"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of an <a href="#/def-expression">expression</a> is the tree that shows how its symbols group into operations. Its leaves are the constants and variables of the expression, and each internal node is an operation applied to the nodes below it.</p>
@@ -617,17 +617,17 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part2" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Is an expression an algorithm? (part 2))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
-<p>Which of the three does <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> name: a <a href="../chapters/functions.html#def-function">function</a>, an <a href="#/def-expression">expression</a>, or an <a href="#/def-algorithm">algorithm</a>?</p>
+<p>Which of the three is <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span>: a <a href="../chapters/functions.html#def-function">function</a>, an <a href="#/def-expression">expression</a>, or an <a href="#/def-algorithm">algorithm</a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-expression-or-algorithm-part2" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>It is an <a href="#/def-expression">expression</a>: it names a <a href="../chapters/functions.html#def-function">function</a>, and it is not an <a href="#/def-algorithm">algorithm</a>.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> is an <a href="#/def-expression">expression</a>: it <a href="#/def-denotes">denotes</a> a <a href="../chapters/functions.html#def-function">function</a>, and it is not an <a href="#/def-algorithm">algorithm</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part3" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Is an expression an algorithm? (part 3))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 <p>Does the <a href="#/def-expression">expression</a> <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}\)</span> tell you which arithmetic steps to carry out?</p>
 </div>
 </section><section class="slide level2"><div id="sol-expression-or-algorithm-part3" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>Not by itself. The <a href="#/def-expression">expression</a> says <em>what</em> to compute, not <em>how</em> to compute it. Once <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span> are known, evaluating its <a href="#/def-parse-tree">parse tree</a> from the leaves up is an <a href="#/def-algorithm">algorithm</a>.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Not by itself. The <a href="#/def-expression">expression</a> says <em>what</em> to compute, not <em>how</em> to compute it. Once <span class="math inline">\(\beta_{2}\)</span>, <span class="math inline">\(\beta_{1}\)</span>, <span class="math inline">\(\beta_{0}\)</span>, and <span class="math inline">\(x\)</span> are known, evaluating its <a href="#/def-parse-tree">parse tree</a> from the leaves up is an <a href="#/def-algorithm">algorithm</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-expression-or-algorithm-part4" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Is an expression an algorithm? (part 4))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;1</a>.</p>

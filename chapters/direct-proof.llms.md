@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-24 12:24:47 (PST)
+Last modified: 2026-12-24 23:01:10 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -458,14 +458,14 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 9* (Why “first order”). The variables of [first-order logic](#def-first-order-logic) stand for elements of a [set](../chapters/sets.llms.md#def-set), a collection of objects that a later chapter defines, so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables that stand for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” of a logic counts these levels: elements are the first level, and predicates about elements are the second.
+> *Remark 9* (Why “first order”). The variables of [first-order logic](#def-first-order-logic) stand for elements of a [set](../chapters/sets.llms.md#def-set), a collection of objects that a later chapter defines, so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
 >
 > - [Second-order logic](https://en.wikipedia.org/wiki/Second-order_logic) adds variables for predicates, and quantifiers over them.
 > - [Higher-order logic](https://plato.stanford.edu/entries/logic-higher-order/) adds variables for predicates about predicates, and so on up.
+
+> **NOTE:**
 >
-> For example, [proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a statement about every predicate $P$ about the [nonnegative integers](../chapters/divisibility.llms.md#def-integers): if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. First-order logic can only state it as a schema: one separate axiom for each predicate that a formula can write down.
->
-> Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean theorem can quantify over predicates directly.
+> *Remark 10* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$ (also defined in a later chapter): if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](#def-first-order-logic) can only state it as a schema: one separate axiom for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
 
 > **NOTE:**
 >
@@ -481,7 +481,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 10* (Other logics). [Propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic) are not the only logics. Each logic below adds to or changes one of them, and each has uses in computer science. This course does not teach them; the links lead to free introductions.
+> *Remark 11* (Other logics). [Propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic) are not the only logics. Each logic below adds to or changes one of them, and each has uses in computer science. This course does not teach them; the links lead to free introductions.
 >
 > - [Modal logic](https://plato.stanford.edu/entries/logic-modal/) adds two operators to propositional logic: $\Box p$, read “necessarily $p$”, and $\Diamond p$, read “possibly $p$”. The name comes from the *mode* in which a [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true: necessarily, or only possibly. Temporal, epistemic and dynamic logic are modal logics that read $\Box$ in other ways.
 > - [Temporal logic](https://plato.stanford.edu/entries/logic-temporal/) reads its operators as statements about time, such as “$p$ is true from now on” and “$p$ will be true at some point”. [Model checking](https://en.wikipedia.org/wiki/Model_checking) tools state what a program or circuit must do in [linear temporal logic](https://en.wikipedia.org/wiki/Linear_temporal_logic), such as “every request is answered at some point”, and check that statement in every state the system can reach.
@@ -593,7 +593,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 
 > **NOTE:**
 >
-> *Remark 11* (Without loss of generality). [Solution 7](#sol-max-min) is a proof by cases ([Definition 15](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
+> *Remark 12* (Without loss of generality). [Solution 7](#sol-max-min) is a proof by cases ([Definition 15](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
 
 > **NOTE:**
 >
