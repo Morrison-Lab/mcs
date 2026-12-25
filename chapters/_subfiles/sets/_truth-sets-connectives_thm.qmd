@@ -31,8 +31,10 @@ $$
 x \in \setbuild{x \in S}{P(x) \land Q(x)}
 &\iff P(x) \land Q(x)
 && \text{(set-builder notation)} \\
+&\iff P(x) \text{ and } Q(x)
+&& \text{(and)} \\
 &\iff x \in A \text{ and } x \in B
-&& \text{(and, set-builder notation)} \\
+&& \text{(set-builder notation)} \\
 &\iff x \in A \cap B
 && \text{(intersection)}
 \ea
@@ -47,8 +49,10 @@ $$
 x \in \setbuild{x \in S}{\neg P(x)}
 &\iff \neg P(x)
 && \text{(set-builder notation)} \\
+&\iff P(x) \text{ is false}
+&& \text{(not)} \\
 &\iff x \notin A
-&& \text{(not, set-builder notation)} \\
+&& \text{(set-builder notation)} \\
 &\iff x \in S \setminus A
 && \text{(set difference, since } x \in S\text{)}
 \ea
