@@ -6,7 +6,7 @@ Elements and set-builder notation
 
 Published
 
-Last modified: 2026-12-25 10:42:03 (PST)
+Last modified: 2026-12-25 10:55:57 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -216,7 +216,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> *Remark 3* (A working definition). [Definition 6](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin [\[10\]](#ref-rudin1976principles), Appendix to Chapter 1 constructs the real numbers rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
+> *Remark 3* (A working definition). [Definition 6](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin [\[10, Appendix to Chapter 1\]](#ref-rudin1976principles) constructs the [real numbers](#def-real-numbers) rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
 
 > **NOTE:**
 >
