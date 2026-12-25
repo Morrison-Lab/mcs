@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-24 20:14:59 (PST)
+Last modified: 2026-12-24 20:46:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -710,6 +710,13 @@ flowchart TB
 > **NOTE:**
 >
 > - The [Algorithmic Computability and Complexity](https://morrison-lab.github.io/acc/) notes use big-O notation to define [P and NP](https://morrison-lab.github.io/acc/p-and-np.html), the classes of problems that an algorithm can solve, or check a solution to, in polynomial time. Its [Reductions](https://morrison-lab.github.io/acc/reductions.html) page turns one problem into another, to show that the first is no harder than the second, and its [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html) page measures the information in a string by the length of the shortest program that prints it.
+
+> **NOTE:**
+>
+> - **Before this:** Calculus
+> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305), [CSCI 405](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=405), [CSCI 511](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=511)
+>
+> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 # Definitions on this page
 
