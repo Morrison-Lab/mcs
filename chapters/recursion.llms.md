@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-25 06:47:24 (PST)
+Last modified: 2026-12-25 10:42:03 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -50,7 +50,7 @@ flowchart TB
 >
 > The section on [greatest common divisors](#def-gcd) follows Section 4.3 of Vladlen Koltun’s CS 103X lecture notes [\[1\]](#ref-koltun2008cs103x): the definition of the greatest common divisor, the [lemma](../chapters/direct-proof.llms.md#def-lemma) that $\gcd(a, b) = \gcd(b, r)$ when $a = q b + r$, and [Euclid’s algorithm](#def-euclids-algorithm).
 >
-> The section on [Bezout’s identity](#thm-bezout) follows Sections 4.4 and 6.2 of the same notes: the definition of an [integer linear combination](#def-integer-combination), Bezout’s identity with its [proof by strong induction](../chapters/induction.llms.md#def-strong-induction), and the [theorem](../chapters/direct-proof.llms.md#def-theorem) that $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when $\gcd(a, n) = 1$.
+> The section on [Bezout’s identity](#thm-bezout) follows Sections 4.2, 4.4, and 6.2 of the same notes: the definition of an [integer linear combination](#def-integer-combination), Bezout’s identity with its [proof by strong induction](../chapters/induction.llms.md#def-strong-induction), and the [theorem](../chapters/direct-proof.llms.md#def-theorem) that $a$ has an [inverse modulo](#def-modular-inverse) $n$ when $\gcd(a, n) = 1$. The other direction of that theorem is proved here.
 >
 > Everything else is new: the exercises, the other examples, the Racket functions, the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), the other theorems and their [proofs](../chapters/direct-proof.llms.md#def-proof).
 
@@ -678,7 +678,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/divisibility.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ [\[1\]](#ref-koltun2008cs103x), Theorem 4.2.1(b), so $a$ and $b$ have [finitely many](../chapters/cardinality.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case [\[1, Sec. 4.3\]](#ref-koltun2008cs103x).
+> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/divisibility.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ [\[1, Theorem 4.2.1(b)\]](#ref-koltun2008cs103x), so $a$ and $b$ have [finitely many](../chapters/cardinality.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case [\[1, Sec. 4.3\]](#ref-koltun2008cs103x).
 
 > **NOTE:**
 >
@@ -690,7 +690,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Lemma 1 (Replacing a number by its remainder keeps the greatest common divisor)** Let $b$ be a nonzero [integer](../chapters/divisibility.llms.md#def-integers), and let $a$, $q$, and $r$ be integers with $a = q b + r$. Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$, so replacing $a$ by $r$ keeps the [greatest common divisor](#def-gcd) [\[1\]](#ref-koltun2008cs103x), Lemma 4.3.1:
+> **Lemma 1 (Replacing a number by its remainder keeps the greatest common divisor )** Let $b$ be a nonzero [integer](../chapters/divisibility.llms.md#def-integers), and let $a$, $q$, and $r$ be integers with $a = q b + r$. Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$, and the same [greatest common divisor](#def-gcd) [\[1, Lemma 4.3.1\]](#ref-koltun2008cs103x):
 >
 > $$\gcd(a, b) = \gcd(b, r).
 > \tag{5}$$
@@ -699,19 +699,38 @@ flowchart TB
 >
 > *Proof*. Let $d$ be a [common divisor](#def-common-divisor) of $b$ and $r$. Then $b = d s$ and $r = d t$ for some [integers](../chapters/divisibility.llms.md#def-integers) $s$ and $t$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides), so
 >
-> $$a = q b + r = q d s + d t = d (q s + t).
+> $$\begin{aligned}
+> a
+> &= q b + r
+> && \text{(given)}
+> \\&= q d s + d t
+> && \text{(substitute for } b \text{ and } r \text{)}
+> \\&= d (q s + t).
+> && \text{(distributive law)}
+> \end{aligned}
 > \tag{6}$$
 >
 > Since $q s + t$ is an integer, $d \mid a$, and $d$ is a common divisor of $a$ and $b$.
+
+> **NOTE:**
 >
-> Now let $d$ be a common divisor of $a$ and $b$, so $a = d u$ and $b = d s$ for some integers $u$ and $s$. Then
+> *Proof* (continued). Now let $d$ be a [common divisor](#def-common-divisor) of $a$ and $b$, so $a = d u$ and $b = d s$ for some [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $s$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides). Since $a = q b + r$,
 >
-> $$r = a - q b = d u - q d s = d (u - q s),
+> $$\begin{aligned}
+> r
+> &= a - q b
+> \\&= d u - q d s
+> && \text{(substitute for } a \text{ and } b \text{)}
+> \\&= d (u - q s).
+> && \text{(distributive law)}
+> \end{aligned}
 > \tag{7}$$
 >
-> so $d \mid r$, and $d$ is a common divisor of $b$ and $r$.
+> Since $u - q s$ is an integer, $d$ divides $r$, and $d$ is a common divisor of $b$ and $r$.
+
+> **NOTE:**
 >
-> The two pairs have the same common divisors. Neither pair is $0, 0$, since $b \ne 0$, so both [greatest common divisors](#def-gcd) exist, and they are the largest element of the same [set](../chapters/sets.llms.md#def-set).
+> *Proof* (continued). Every [common divisor](#def-common-divisor) of $b$ and $r$ is one of $a$ and $b$, and every common divisor of $a$ and $b$ is one of $b$ and $r$. So the pair $a, b$ and the pair $b, r$ have the same common divisors. Neither pair is $0, 0$, since $b \ne 0$, so both [greatest common divisors](#def-gcd) exist, and they are the largest element of the same [set](../chapters/sets.llms.md#def-set).
 
 > **NOTE:**
 >
@@ -833,7 +852,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (Bezout’s identity: the greatest common divisor is an integer linear combination)** Let $a$ and $b$ each be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), not both 0. Then the [greatest common divisor](#def-gcd) of $a$ and $b$ is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [\[1\]](#ref-koltun2008cs103x), Theorem 4.4.1: there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with
+> **Theorem 1 (Bezout’s identity: the greatest common divisor is an integer linear combination )** Let $a$ and $b$ each be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), not both 0. Then the [greatest common divisor](#def-gcd) of $a$ and $b$ is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [\[1, Theorem 4.4.1\]](#ref-koltun2008cs103x): there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with
 >
 > $$\gcd(a, b) = u a + v b.
 > \tag{11}$$
@@ -843,23 +862,27 @@ flowchart TB
 > *Proof*. The proof is by [strong induction](../chapters/induction.llms.md#def-strong-induction) on $b$, starting at $b = 0$. Let $P(b)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0, there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$”.
 >
 > Suppose $b = 0$, so $a > 0$. Then $a$ [divides](../chapters/divisibility.llms.md#def-divides) both $a$ and 0, and no divisor of $a$ is larger than $a$, so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
+
+> **NOTE:**
 >
-> Suppose $b \ge 1$, and that $P(k)$ holds for every integer $k \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. By [Theorem: Each integer is](../chapters/divisibility.llms.md#thm-quotient-remainder) $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$, $a = q b + r$ for some integers $q$ and $r$ with $r \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. Since $b \ge 1$, the pair $b$ and $r$ is not both 0, so the [strong induction hypothesis](../chapters/induction.llms.md#def-strong-induction) $P(r)$, applied with $b$ in place of $a$, gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$. Then
+> *Proof* (continued). Suppose $b \ge 1$. Suppose also that $P(0), P(1), \ldots, P(b - 1)$ are all true. Here $P(k)$ says that $\gcd(m, k)$ is an [integer linear combination](#def-integer-combination) of $m$ and $k$ for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $m$ with $m$ and $k$ not both 0. Let $a$ be a nonnegative integer. By [Theorem: Each integer is](../chapters/divisibility.llms.md#thm-quotient-remainder) $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$, $a = q b + r$ for some [integers](../chapters/divisibility.llms.md#def-integers) $q$ and $r$ with $r \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. Since $b \ge 1$, the pair $b$ and $r$ is not both 0, so the [strong induction hypothesis](../chapters/induction.llms.md#def-strong-induction) $P(r)$, applied with $m = b$, gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$.
+
+> **NOTE:**
+>
+> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $q, r, s, t$ with $a = q b + r$ and $\gcd(b, r) = s b + t r$. By [Lemma 1](#lem-gcd-remainder), $\gcd(a, b)$ is also $s b + t r$. Then
 >
 > $$\begin{aligned}
-> \gcd(a, b)
-> &= \gcd(b, r)
-> && \text{(} a = q b + r \text{)}
-> \\&= s b + t r
-> && \text{(strong induction hypothesis)}
-> \\&= s b + t (a - q b)
+> s b + t r
+> &= s b + t (a - q b)
 > && \text{(} r = a - q b \text{)}
+> \\&= s b + t a - t q b
+> && \text{(expand)}
 > \\&= t a + (s - t q) b.
-> && \text{(regroup)}
+> && \text{(factor out } b \text{)}
 > \end{aligned}
 > \tag{12}$$
 >
-> The first step of [Equation 12](#eq-bezout-step) holds by [Lemma 1](#lem-gcd-remainder). So $u = t$ and $v = s - t q$ are integers with $\gcd(a, b) = u a + v b$, and $P(b)$ holds.
+> So $P(b)$ holds, with $u = t$ and $v = s - t q$.
 
 > **NOTE:**
 >
@@ -904,18 +927,55 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1 [\[1\]](#ref-koltun2008cs103x), Theorem 6.2.1:
+> **Exercise 11 (Finding inverses modulo 10)** Find an [inverse modulo 10](#def-modular-inverse) of each of 1, 3, 7, and 9.
+
+> **NOTE:**
 >
-> $$\mathopen{}\left(\exists x \in \mathbb{Z}: a x \equiv 1 \pmod{n}\right)\mathclose{}
-> \iff
+> *Solution 11*. An [inverse modulo 10](#def-modular-inverse) of 1 is 1, of 3 is 7, of 7 is 3, and of 9 is 9. To check, $1 \cdot 1$, $3 \cdot 7$, and $9 \cdot 9$ are 1, 21, and 81, and each has [remainder](../chapters/divisibility.llms.md#def-remainder) 1 modulo 10.
+
+> **NOTE:**
+>
+> **Exercise 12 (Ruling out inverses modulo 10)** Show that none of 0, 2, 4, 5, 6, and 8 has an [inverse modulo 10](#def-modular-inverse).
+
+> **NOTE:**
+>
+> *Solution 12*. Let $a$ be 0, 2, 4, 5, 6, or 8, and let $x$ be an [integer](../chapters/divisibility.llms.md#def-integers). Then 2 or 5 [divides](../chapters/divisibility.llms.md#def-divides) $a$, so 2 or 5 divides $a x$. If $a x$ had [remainder](../chapters/divisibility.llms.md#def-remainder) 1 modulo 10, then $a x$ would be $10 k + 1$ for some integer $k$. But neither 2 nor 5 divides $10 k + 1$, since each divides $10 k$ but not 1. So $a$ has no [inverse modulo 10](#def-modular-inverse).
+>
+> These six integers share a divisor larger than 1 with 10. The other four integers from 0 to 9 are 1, 3, 7, and 9, and the [greatest common divisor](#def-gcd) of each with 10 is 1.
+
+> **NOTE:**
+>
+> **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
+>
+> $$\begin{aligned}
+> &\mathopen{}\left(\exists x \in \mathbb{Z}: a x \equiv 1 \pmod{n}\right)\mathclose{}
+> \\&\iff
 > \mathopen{}\left(\gcd(a, n) = 1\right)\mathclose{}.
+> \end{aligned}
 > \tag{15}$$
 
 > **NOTE:**
 >
-> *Proof*. Suppose first that $\gcd(a, n) = 1$. By [Theorem 1](#thm-bezout), $1 = u a + v n$ for some integers $u$ and $v$, so $a u - 1 = (-v) n$, with $-v$ an [integer](../chapters/divisibility.llms.md#def-integers), and $n$ [divides](../chapters/divisibility.llms.md#def-divides) $a u - 1$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $a u \equiv 1 \pmod{n}$, so $u$ is an [inverse of](#def-modular-inverse) $a$ modulo $n$.
+> *Proof*. Suppose first that $\gcd(a, n) = 1$, the case that Koltun proves [\[1, Theorem 6.2.1\]](#ref-koltun2008cs103x). By [Theorem 1](#thm-bezout), $1 = u a + v n$ for some [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$, so $a u - 1 = (-v) n$, with $-v$ an integer, and $n$ [divides](../chapters/divisibility.llms.md#def-divides) $a u - 1$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $a u \equiv 1 \pmod{n}$, so $u$ is an [inverse of](#def-modular-inverse) $a$ modulo $n$.
+
+> **NOTE:**
 >
-> Suppose instead that $a x \equiv 1 \pmod{n}$ for some integer $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $1 = a x - k n$. Let $d$ be a [common divisor](#def-common-divisor) of $a$ and $n$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then $1 = d (s x - k t)$, so $d$ divides 1, and $d \le 1$. Since 1 is itself a common divisor of $a$ and $n$, $\gcd(a, n) = 1$.
+> *Proof* (continued). Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](../chapters/divisibility.llms.md#def-integers) $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $a x - k n = 1$.
+
+> **NOTE:**
+>
+> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $x$ and $k$ with $a x - k n = 1$. Let $d = \gcd(a, n)$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then
+>
+> $$\begin{aligned}
+> a x - k n
+> &= d s x - k d t
+> && \text{(substitute)}
+> \\&= d (s x - k t).
+> && \text{(factor out } d \text{)}
+> \end{aligned}
+> \tag{16}$$
+>
+> So $d$ [divides](../chapters/divisibility.llms.md#def-divides) $a x - k n$, which is 1. Since $d \ge 1$, $d = 1$.
 
 > **NOTE:**
 >
@@ -962,11 +1022,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 11 (Guessing a formula)** Compare each term $a_0, a_1, \ldots, a_5$ of the sequence in [Solution 2](#sol-doubling-terms) with the power $2^n$, and guess a formula for $a_n$ that does not use the earlier terms.
+> **Exercise 13 (Guessing a formula)** Compare each term $a_0, a_1, \ldots, a_5$ of the sequence in [Solution 2](#sol-doubling-terms) with the power $2^n$, and guess a formula for $a_n$ that does not use the earlier terms.
 
 > **NOTE:**
 >
-> *Solution 11*.
+> *Solution 13*.
 >
 > |  $n$  |  0  |  1  |  2  |  3  |  4  |  5  |
 > |:-----:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1038,7 +1098,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 12 (Guessing the length of an append)** Here are three pairs of [lists](#def-list):
+> **Exercise 14 (Guessing the length of an append)** Here are three pairs of [lists](#def-list):
 >
 > |    $L$     |    $M$     |
 > |:----------:|:----------:|
@@ -1050,7 +1110,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 12*.
+> *Solution 14*.
 >
 > | $L$ | $M$ | ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ |
 > |:---|:---|:---|
@@ -1063,7 +1123,7 @@ flowchart TB
 > In each row, the last length is the sum of the two before it. So a good guess is
 >
 > $${\operatorname{len}\mathopen{}\left({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\right)\mathclose{}} = {\operatorname{len}\mathopen{}\left(L\right)\mathclose{}} + {\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}.
-> \tag{16}$$
+> \tag{17}$$
 >
 > Three pairs do not prove the guess for every pair of [lists](#def-list).
 
@@ -1072,11 +1132,11 @@ flowchart TB
 > **Theorem 4 (Appending adds lengths)** The [append](#def-append) of two [lists](#def-list) has the sum of their [lengths](#def-list-length) as its length. If $L$ and $M$ are lists, then
 >
 > $${\operatorname{len}\mathopen{}\left({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\right)\mathclose{}} = {\operatorname{len}\mathopen{}\left(L\right)\mathclose{}} + {\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}.
-> \tag{17}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $M$ be a list. We use [structural induction](#def-structural-induction) on $L$, with $P(L)$ the equation in [Equation 17](#eq-append-length).
+> *Proof*. Let $M$ be a list. We use [structural induction](#def-structural-induction) on $L$, with $P(L)$ the equation in [Equation 18](#eq-append-length).
 >
 > **Base case.** The base case of [Definition 6](#def-list) names only the empty list. For that list,
 >
@@ -1089,7 +1149,7 @@ flowchart TB
 > \\&= {\operatorname{len}\mathopen{}\left(\mathtt{empty}\right)\mathclose{}} + {\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}.
 > && \text{(definition of $\operatorname{len}$)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{19}$$
 >
 > **Inductive step.** The recursive rule builds ${\operatorname{cons}\mathopen{}\left(x, L\right)\mathclose{}}$ from an [element](../chapters/sets.llms.md#def-element) $x$ and a list $L$. Suppose $P(L)$. Then
 >
@@ -1104,7 +1164,7 @@ flowchart TB
 > \\&= {\operatorname{len}\mathopen{}\left({\operatorname{cons}\mathopen{}\left(x, L\right)\mathclose{}}\right)\mathclose{}} + {\operatorname{len}\mathopen{}\left(M\right)\mathclose{}},
 > && \text{(definition of $\operatorname{len}$)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > which is $P\mathopen{}\left({\operatorname{cons}\mathopen{}\left(x, L\right)\mathclose{}}\right)\mathclose{}$. By structural induction, $P(L)$ holds for every list $L$. Since $M$ was any list, the equation holds for all lists $L$ and $M$.
 
