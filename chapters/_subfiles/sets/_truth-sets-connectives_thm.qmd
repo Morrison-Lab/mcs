@@ -1,0 +1,58 @@
+:::{#thm-truth-sets-connectives}
+#### The truth sets of and, or, and not are the intersection, union, and complement
+
+Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$.
+Then [and](#def-and) gives the [intersection](#def-intersection) of the [truth sets](#def-truth-set),
+[or](#def-or) gives their [union](#def-union),
+and [not](#def-not) gives the [complement](#def-complement) in $S$:
+
+$$
+\ba
+\setbuild{x \in S}{P(x) \land Q(x)} &= \setbuild{x \in S}{P(x)} \cap \setbuild{x \in S}{Q(x)} \\
+\setbuild{x \in S}{P(x) \lor Q(x)} &= \setbuild{x \in S}{P(x)} \cup \setbuild{x \in S}{Q(x)} \\
+\setbuild{x \in S}{\neg P(x)} &= S \setminus \setbuild{x \in S}{P(x)}
+\ea
+$$ {#eq-truth-sets-connectives}
+
+:::
+
+::: proof
+
+Two [sets](#def-set) are [equal](#def-set-equality) when they have the same [elements](#def-element),
+so for each line it is enough to show that an element $x$ of $S$ is in the left-hand side
+[if and only if](#def-necessary-sufficient) ($\iff$)
+it is in the right-hand side.
+
+For the first line:
+
+$$
+\ba
+x \in \setbuild{x \in S}{P(x) \land Q(x)}
+&\iff P(x) \land Q(x)
+&& \text{(set-builder notation)} \\
+&\iff P(x) \text{ and } Q(x)
+&& \text{(and)} \\
+&\iff x \in \setbuild{x \in S}{P(x)} \text{ and } x \in \setbuild{x \in S}{Q(x)}
+&& \text{(set-builder notation)} \\
+&\iff x \in \setbuild{x \in S}{P(x)} \cap \setbuild{x \in S}{Q(x)}
+&& \text{(intersection)}
+\ea
+$$ {#eq-truth-sets-and-proof}
+
+The second line follows the same steps,
+with "or" in place of "and" and [union](#def-union) in place of [intersection](#def-intersection).
+For the third line:
+
+$$
+\ba
+x \in \setbuild{x \in S}{\neg P(x)}
+&\iff \neg P(x)
+&& \text{(set-builder notation)} \\
+&\iff x \notin \setbuild{x \in S}{P(x)}
+&& \text{(not, set-builder notation)} \\
+&\iff x \in S \setminus \setbuild{x \in S}{P(x)}
+&& \text{(set difference, since } x \in S\text{)}
+\ea
+$$ {#eq-truth-sets-not-proof}
+
+:::

@@ -1,0 +1,32 @@
+:::{#thm-truth-sets-implication}
+#### A predicate implies another exactly when its truth set is a subset of the other's
+
+Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$.
+Then $\forall x \in S, (P(x) \Rightarrow Q(x))$ is true
+[if and only if](#def-necessary-sufficient)
+the [truth set](#def-truth-set) of $P(x)$ is a [subset](#def-subset) of the truth set of $Q(x)$:
+
+$$
+\paren{\forall x \in S, (P(x) \Rightarrow Q(x))}
+\iff
+\setbuild{x \in S}{P(x)} \subseteq \setbuild{x \in S}{Q(x)}
+$$ {#eq-truth-sets-implication}
+
+:::
+
+::: proof
+
+By the definition of a [subset](#def-subset),
+the right-hand side says that every [element](#def-element) of $S$ in the [truth set](#def-truth-set) of $P(x)$ is in the truth set of $Q(x)$:
+
+$$
+\ba
+\setbuild{x \in S}{P(x)} \subseteq \setbuild{x \in S}{Q(x)}
+&\iff \forall x \in S, \paren{\paren{x \in \setbuild{x \in S}{P(x)}} \Rightarrow \paren{x \in \setbuild{x \in S}{Q(x)}}}
+&& \text{(subset)} \\
+&\iff \forall x \in S, (P(x) \Rightarrow Q(x))
+&& \text{(set-builder notation)}
+\ea
+$$ {#eq-truth-sets-implication-proof}
+
+:::
