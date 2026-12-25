@@ -44,7 +44,8 @@ and $d$ is a common divisor of $a$ and $b$.
 ::: {.proof name="continued"}
 
 Now let $d$ be a [common divisor](#def-common-divisor) of $a$ and $b$,
-so $a = d u$ and $b = d s$ for some [integers](#def-integers) $u$ and $s$.
+so $a = d u$ and $b = d s$ for some [integers](#def-integers) $u$ and $s$,
+by the definition of [divides](#def-divides).
 Since $a = q b + r$,
 
 $$
@@ -53,12 +54,13 @@ r
 &= a - q b
 \\&= d u - q d s
 && \text{(substitute for } a \text{ and } b \text{)}
-\\&= d (u - q s),
+\\&= d (u - q s).
 && \text{(distributive law)}
 \ea
 $$ {#eq-gcd-remainder-r}
 
-so $d \mid r$,
+Since $u - q s$ is an integer,
+$d \mid r$,
 and $d$ is a common divisor of $b$ and $r$.
 
 The first half of the proof showed that every common divisor of $b$ and $r$ is one of $a$ and $b$.
