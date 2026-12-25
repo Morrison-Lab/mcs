@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-25 13:15:44 (PST)
+Last modified: 2026-12-25 13:38:17 (PST)
 
 > **NOTE:**
 >
@@ -371,12 +371,12 @@ Last modified: 2026-12-25 13:15:44 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (The truth sets of and, or, and not are the intersection, union, and complement)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. Then [and](../chapters/propositional-logic.llms.md#def-and) gives the [intersection](#def-intersection) of the [truth sets](#def-truth-set), [or](../chapters/propositional-logic.llms.md#def-or) gives their [union](#def-union), and [not](../chapters/propositional-logic.llms.md#def-not) gives the [complement](#def-complement) in $S$:
+> **Theorem 1 (The truth sets of and, or, and not are the intersection, union, and complement)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$, and let $A = {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$ and $B = {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}$ be their [truth sets](#def-truth-set). Then [and](../chapters/propositional-logic.llms.md#def-and) gives the [intersection](#def-intersection) of the truth sets, [or](../chapters/propositional-logic.llms.md#def-or) gives their [union](#def-union), and [not](../chapters/propositional-logic.llms.md#def-not) gives the [complement](#def-complement) in $S$:
 >
 > $$\begin{aligned}
-> {{\mathopen{}\left\{x \in S : P(x) \land Q(x)\right\}\mathclose{}}} &= {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \cap {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}} \\
-> {{\mathopen{}\left\{x \in S : P(x) \lor Q(x)\right\}\mathclose{}}} &= {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \cup {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}} \\
-> {{\mathopen{}\left\{x \in S : \neg P(x)\right\}\mathclose{}}} &= S \setminus {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}
+> {{\mathopen{}\left\{x \in S : P(x) \land Q(x)\right\}\mathclose{}}} &= A \cap B \\
+> {{\mathopen{}\left\{x \in S : P(x) \lor Q(x)\right\}\mathclose{}}} &= A \cup B \\
+> {{\mathopen{}\left\{x \in S : \neg P(x)\right\}\mathclose{}}} &= S \setminus A
 > \end{aligned}
 > \tag{2}$$
 
@@ -392,9 +392,9 @@ Last modified: 2026-12-25 13:15:44 (PST)
 > && \text{(set-builder notation)} \\
 > &\iff P(x) \text{ and } Q(x)
 > && \text{(and)} \\
-> &\iff x \in {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \text{ and } x \in {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}
+> &\iff x \in A \text{ and } x \in B
 > && \text{(set-builder notation)} \\
-> &\iff x \in {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \cap {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}
+> &\iff x \in A \cap B
 > && \text{(intersection)}
 > \end{aligned}
 > \tag{3}$$
@@ -405,9 +405,11 @@ Last modified: 2026-12-25 13:15:44 (PST)
 > x \in {{\mathopen{}\left\{x \in S : \neg P(x)\right\}\mathclose{}}}
 > &\iff \neg P(x)
 > && \text{(set-builder notation)} \\
-> &\iff x \notin {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}
-> && \text{(not, set-builder notation)} \\
-> &\iff x \in S \setminus {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}
+> &\iff P(x) \text{ is false}
+> && \text{(not)} \\
+> &\iff x \notin A
+> && \text{(set-builder notation)} \\
+> &\iff x \in S \setminus A
 > && \text{(set difference, since } x \in S\text{)}
 > \end{aligned}
 > \tag{4}$$
@@ -428,20 +430,20 @@ Last modified: 2026-12-25 13:15:44 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (A predicate implies another exactly when its truth set is a subset of the other’s)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. Then $\forall x \in S, (P(x) \Rightarrow Q(x))$ is true [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) the [truth set](#def-truth-set) of $P(x)$ is a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of $Q(x)$:
+> **Theorem 2 (A predicate implies another exactly when its truth set is a subset of the other’s)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$, and let $A = {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$ and $B = {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}$ be their [truth sets](#def-truth-set). Then $\forall x \in S, (P(x) \Rightarrow Q(x))$ is true [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of $B$:
 >
 > $$\mathopen{}\left(\forall x \in S, (P(x) \Rightarrow Q(x))\right)\mathclose{}
 > \iff
-> {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \subseteq {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}
+> A \subseteq B
 > \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. By the definition of a [subset](../chapters/subsets.llms.md#def-subset), the right-hand side says that every [element](../chapters/sets.llms.md#def-element) of $S$ in the [truth set](#def-truth-set) of $P(x)$ is in the truth set of $Q(x)$:
+> *Proof*. By the definition of a [subset](../chapters/subsets.llms.md#def-subset), $A \subseteq B$ says that every [element](../chapters/sets.llms.md#def-element) of $S$ in $A$ is in $B$:
 >
 > $$\begin{aligned}
-> {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \subseteq {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}
-> &\iff \forall x \in S, \mathopen{}\left(\mathopen{}\left(x \in {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}\right)\mathclose{} \Rightarrow \mathopen{}\left(x \in {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}\right)\mathclose{}\right)\mathclose{}
+> A \subseteq B
+> &\iff \forall x \in S, ((x \in A) \Rightarrow (x \in B))
 > && \text{(subset)} \\
 > &\iff \forall x \in S, (P(x) \Rightarrow Q(x))
 > && \text{(set-builder notation)}
