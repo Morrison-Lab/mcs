@@ -4,7 +4,7 @@
 Let $n$ be a [positive integer](#def-positive-integer),
 and let $a$ be a [nonnegative integer](#def-nonnegative-integers).
 Then $a$ has an [inverse modulo $n$](#def-modular-inverse)
-exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1 [@koltun2008cs103x, {Theorem 6.2.1}]:
+exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
 
 $$
 \paren{\exists x \in \bbZ : a x \equiv 1 \pmod{n}}
@@ -18,7 +18,8 @@ $$ {#eq-modular-inverse-exists}
 
 ::: proof
 
-Suppose first that $\gcd(a, n) = 1$.
+Suppose first that $\gcd(a, n) = 1$,
+the case that Koltun proves [-@koltun2008cs103x, {Theorem 6.2.1}].
 By @thm-bezout, $1 = u a + v n$ for some integers $u$ and $v$,
 so $a u - 1 = (-v) n$,
 with $-v$ an [integer](#def-integers),
@@ -38,7 +39,19 @@ so $a x - 1 = k n$ for some integer $k$,
 and $1 = a x - k n$.
 Let $d$ be a [common divisor](#def-common-divisor) of $a$ and $n$,
 so $a = d s$ and $n = d t$ for some integers $s$ and $t$.
-Then $1 = d (s x - k t)$,
+Then
+
+$$
+\ba
+1
+&= a x - k n
+\\&= d s x - k d t
+&& \text{(substitute for } a \text{ and } n \text{)}
+\\&= d (s x - k t),
+&& \text{(distributive law)}
+\ea
+$$ {#eq-modular-inverse-divisor}
+
 so $d$ divides 1,
 and $d \le 1$.
 Since 1 is itself a common divisor of $a$ and $n$,

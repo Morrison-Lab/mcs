@@ -34,11 +34,14 @@ so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
 ::: {.proof name="continued"}
 
 Suppose $b \ge 1$,
-and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$.
+and that $P(k)$ holds for every integer $k \in \set{0, 1, \ldots, b - 1}$:
+for every nonnegative integer $m$ with $m$ and $k$ not both 0,
+$\gcd(m, k)$ is an [integer linear combination](#def-integer-combination) of $m$ and $k$.
+Let $a$ be a nonnegative integer.
 By @thm-quotient-remainder, $a = q b + r$ for some integers $q$ and $r$ with $r \in \set{0, 1, \ldots, b - 1}$.
 Since $b \ge 1$,
 the pair $b$ and $r$ is not both 0,
-so the [strong induction hypothesis](#def-strong-induction) $P(r)$, applied with $b$ in place of $a$,
+so the [strong induction hypothesis](#def-strong-induction) $P(r)$, applied with $m = b$,
 gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$.
 Then
 
@@ -51,8 +54,10 @@ $$
 && \text{(strong induction hypothesis)}
 \\&= s b + t (a - q b)
 && \text{(} r = a - q b \text{)}
+\\&= s b + t a - t q b
+&& \text{(distributive law)}
 \\&= t a + (s - t q) b.
-&& \text{(regroup)}
+&& \text{(collect the } b \text{ terms)}
 \ea
 $$ {#eq-bezout-step}
 
