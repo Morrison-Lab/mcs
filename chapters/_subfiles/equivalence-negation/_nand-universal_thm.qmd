@@ -16,7 +16,10 @@ $$ {#eq-nand-universal}
 
 ::: proof
 
-Each step gives its reason at its right.
+Each step gives its reason at its right:
+"substitution" is @thm-substitution-logic, replacing a part by an equivalent part,
+"De Morgan" is @thm-de-morgan-logic,
+and "not" is the first line of @eq-nand-universal.
 
 **Not.**
 $P \land P$ has the truth value of $P$ in each row of a [truth table](#def-truth-table), so
@@ -27,7 +30,7 @@ P \uparrow P
 &\equiv \neg (P \land P)
 && \text{(NAND)} \\
 &\equiv \neg P
-&& \text{(replacing a part by an equivalent part)}
+&& \text{(substitution)}
 \ea
 $$ {#eq-nand-not-proof}
 
@@ -38,7 +41,7 @@ $$
 \ba
 (P \uparrow Q) \uparrow (P \uparrow Q)
 &\equiv \neg (P \uparrow Q)
-&& \text{(the line for not)} \\
+&& \text{(not)} \\
 &\equiv \neg \neg (P \land Q)
 && \text{(NAND)} \\
 &\equiv (P \land Q)
@@ -52,11 +55,11 @@ $$
 \ba
 (P \uparrow P) \uparrow (Q \uparrow Q)
 &\equiv \neg P \uparrow \neg Q
-&& \text{(the line for not, twice)} \\
+&& \text{(not, twice)} \\
 &\equiv \neg (\neg P \land \neg Q)
 && \text{(NAND)} \\
 &\equiv ((\neg \neg P) \lor (\neg \neg Q))
-&& \text{(De Morgan's law for a conjunction)} \\
+&& \text{(De Morgan)} \\
 &\equiv (P \lor Q)
 && \text{(double negation, twice)}
 \ea
