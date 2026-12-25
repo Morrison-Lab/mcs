@@ -20,9 +20,9 @@ $$ {#eq-modular-inverse-exists}
 
 Suppose first that $\gcd(a, n) = 1$,
 the case that Koltun proves [-@koltun2008cs103x, {Theorem 6.2.1}].
-By @thm-bezout, $1 = u a + v n$ for some integers $u$ and $v$,
+By @thm-bezout, $1 = u a + v n$ for some [integers](#def-integers) $u$ and $v$,
 so $a u - 1 = (-v) n$,
-with $-v$ an [integer](#def-integers),
+with $-v$ an integer,
 and $n$ [divides](#def-divides) $a u - 1$.
 By @thm-congruence-divides, $a u \equiv 1 \pmod{n}$,
 so $u$ is an [inverse of $a$ modulo $n$](#def-modular-inverse).
@@ -33,7 +33,7 @@ so $u$ is an [inverse of $a$ modulo $n$](#def-modular-inverse).
 
 ::: {.proof name="continued"}
 
-Suppose instead that $a x \equiv 1 \pmod{n}$ for some integer $x$.
+Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](#def-integers) $x$.
 By @thm-congruence-divides, $n \mid (a x - 1)$,
 so $a x - 1 = k n$ for some integer $k$,
 and $1 = a x - k n$.
@@ -52,7 +52,7 @@ $$
 \ea
 $$ {#eq-modular-inverse-divisor}
 
-so $d$ divides 1,
+so $d$ [divides](#def-divides) 1,
 and $d \le 1$.
 Since 1 is itself a common divisor of $a$ and $n$,
 $\gcd(a, n) = 1$.
