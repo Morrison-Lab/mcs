@@ -1,17 +1,10 @@
 ::: {#rem-quantifier-de-morgan}
 #### De Morgan's laws for quantifiers
 
-In @thm-negate-quantifiers, and in @thm-negate-existential,
-the symbol $\equiv$ means "has the same truth value as",
-for every [set](#def-set) $S$ and every [predicate](#def-predicate) $P(x)$ on $S$.
-@def-logically-equivalent compares [truth tables](#def-truth-table).
-It covers only [propositions](#def-proposition) built with [logical connectives](#def-logical-connective),
-so it does not cover a proposition with a [quantifier](#def-quantifier).
-
 On a finite set $S = \{a, b\}$,
 $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$,
 and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$,
-so these two theorems are De Morgan's laws for a conjunction and a disjunction
+so @thm-negate-quantifiers and @thm-negate-existential are De Morgan's laws for a conjunction and a disjunction
 (@thm-de-morgan-logic, @thm-de-morgan-disjunction)
 applied to $P(a)$ and $P(b)$.
 
