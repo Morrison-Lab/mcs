@@ -1,17 +1,11 @@
 ::: {#rem-quantifier-de-morgan}
 #### De Morgan's laws for quantifiers
-
-@thm-negate-quantifiers and @thm-negate-existential are often written
-$\neg \forall x, P(x) \equiv \exists x, \neg P(x)$
-and $\neg \exists x, P(x) \equiv \forall x, \neg P(x)$.
-These notes say "has the same truth value" instead,
-because $P(x)$ is a predicate, not a proposition,
-so @def-logically-equivalent, which compares truth tables, does not apply.
+<!-- one-point-remark-ok: the Racket line is an instance of the same finite pattern -->
 
 On a finite set $S = \{a, b\}$,
 $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$,
 and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$,
-so these two theorems are De Morgan's laws for a conjunction and a disjunction
+so @thm-negate-quantifiers and @thm-negate-existential are De Morgan's laws for a conjunction and a disjunction
 (@thm-de-morgan-logic, @thm-de-morgan-disjunction)
 applied to $P(a)$ and $P(b)$.
 

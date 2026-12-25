@@ -209,6 +209,16 @@ This declaration came from the qwt template.
 
 - Keep PRs scoped --- bug fixes shouldn't smuggle in refactors.
 - Write commit messages and PR descriptions explaining the *why*, not just the *what*.
+- A PR that edits a published page says whether it corrects an error readers may have seen, which `check-errata-label.yml` checks.
+  A correction takes the `errata` label and one line in the PR description for each page,
+  `Errata: [Page title](https://morrison-lab.github.io/mcs/chapters/<page>.html): what changed.`,
+  from which csci201 builds its [Corrections page](https://morrison-lab.github.io/csci201/chapters/errata.html).
+  Start each line with `Errata:`, with no bullet or bold.
+  The check accepts a bulleted or bold line, but csci201's weekly update does not read one.
+  When a labeled PR has only such lines, [the update stops for all four sites (gha#2860)](https://github.com/Morrison-Lab/gha/issues/2860).
+  When it also has a plain line, the update leaves the others out without a message.
+  The home page's address is `https://morrison-lab.github.io/mcs/index.html`.
+  Any other edit takes `Errata: none: <reason>`.
 - Don't bypass CI failures (spell check, link check, lint, bibliography DOIs, non-standard chars) --- fix the underlying issue.
 - Don't commit `_site/` or `_freeze/` changes unless that is genuinely the intent of the PR.
 
