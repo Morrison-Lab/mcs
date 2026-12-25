@@ -22,7 +22,8 @@ and predicates about elements are the second.
 For example,
 [proof by induction](#def-proof-by-induction),
 which a later chapter teaches,
-rests on a [statement](#def-proposition) about every predicate $P$ about the nonnegative integers:
+rests on a [statement](#def-proposition) about every predicate $P$ about the [nonnegative integers](#def-nonnegative-integers), <!-- check-forward-crossrefs: allow: the text says that a later chapter defines them -->
+the numbers $0, 1, 2, \ldots$ (also defined in a later chapter):
 if $P(0)$ is true,
 and $P(n)$ [implies](#def-implies) $P(n + 1)$ for every $n \in \nonnegints$,
 then $P(n)$ is true for every $n \in \nonnegints$.
@@ -30,7 +31,6 @@ That statement quantifies over $P$,
 so it is a second-order statement.
 First-order logic can only state it as a schema:
 one separate axiom for each predicate that a formula can write down.
-(A later chapter also defines the [nonnegative integers](#def-nonnegative-integers), $0, 1, 2, \ldots$.) <!-- check-forward-crossrefs: allow: the text says that a later chapter defines them -->
 
 Proof assistants such as [Lean](https://lean-lang.org)
 are built on a higher-order logic,
