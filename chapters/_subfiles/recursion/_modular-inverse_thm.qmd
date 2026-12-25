@@ -35,9 +35,8 @@ so $u$ is an [inverse of $a$ modulo $n$](#def-modular-inverse).
 
 Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](#def-integers) $x$.
 By @thm-congruence-divides, $n \mid (a x - 1)$,
-so $a x - 1 = k n$ for some integer $k$,
-and $1 = a x - k n$.
-Let $d$ be a [common divisor](#def-common-divisor) of $a$ and $n$,
+so $a x - 1 = k n$ for some integer $k$.
+Let $d = \gcd(a, n)$,
 so $a = d s$ and $n = d t$ for some integers $s$ and $t$.
 Then
 
@@ -45,6 +44,7 @@ $$
 \ba
 1
 &= a x - k n
+&& \text{(} a x - 1 = k n \text{)}
 \\&= d s x - k d t
 && \text{(substitute for } a \text{ and } n \text{)}
 \\&= d (s x - k t).
@@ -53,9 +53,8 @@ $$
 $$ {#eq-modular-inverse-divisor}
 
 Since $s x - k t$ is an integer,
-$d$ [divides](#def-divides) 1,
-and $d \le 1$.
-Since 1 is itself a common divisor of $a$ and $n$,
-$\gcd(a, n) = 1$.
+$d$ [divides](#def-divides) 1.
+Since $d \ge 1$,
+$d = 1$.
 
 :::
