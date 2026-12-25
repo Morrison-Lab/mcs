@@ -1,12 +1,18 @@
 ::: {#sol-append-length-guess}
 
-| $L$ | $M$ | $\appf{L}{M}$ | $\lenf{L}$ | $\lenf{M}$ | $\lenf{\appf{L}{M}}$ |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| `'(1 2)` | `'(3)` | `'(1 2 3)` | 2 | 1 | 3 |
-| `'()` | `'(4 5 6)` | `'(4 5 6)` | 0 | 3 | 3 |
-| `'(7 2 9)` | `'(7 2)` | `'(7 2 9 7 2)` | 3 | 2 | 5 |
+::: {#tbl-append-length-guess}
 
-In each row, the last number is the sum of the two before it.
+| $L$ | $M$ | $\appf{L}{M}$ |
+|:---|:---|:---|
+| `'(1 2)`: 2 | `'(3)`: 1 | `'(1 2 3)`: 3 |
+| `'()`: 0 | `'(4 5 6)`: 3 | `'(4 5 6)`: 3 |
+| `'(7 2 9)`: 3 | `'(7 2)`: 2 | `'(7 2 9 7 2)`: 5 |
+
+The three pairs, with the [length](#def-list-length) of each [list](#def-list) after a colon.
+
+:::
+
+In each row, the last length is the sum of the two before it.
 So a good guess is
 
 $$
