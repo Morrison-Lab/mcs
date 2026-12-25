@@ -1,5 +1,9 @@
 ::: {#sol-inverses-modulo-ten}
 
+@tbl-inverses-modulo-ten lists the [inverse modulo 10](#def-modular-inverse) of each $a$ that has one.
+
+::: {#tbl-inverses-modulo-ten}
+
 | $a$ | $\gcd(a, 10)$ | Inverse modulo 10 | Check |
 |:---:|:-------------:|:-----------------:|:-----:|
 | 0 | 10 | none | |
@@ -13,10 +17,15 @@
 | 8 | 2 | none | |
 | 9 | 1 | 9 | $9 \cdot 9 = 81 = 8 \cdot 10 + 1$ |
 
+The greatest common divisor of $a$ and 10, and the inverse of $a$ modulo 10, for each $a$ from 0 to 9
+
+:::
+
 If $a x \equiv 1 \pmod{10}$,
-then $a x = 10 k + 1$ for some [integer](#def-integers) $k$ (@thm-congruence-divides).
+then by @thm-congruence-divides,
+$a x = 10 k + 1$ for some [integer](#def-integers) $k$.
 Neither 2 nor 5 [divides](#def-divides) $10 k + 1$.
-But 2 divides $a x$ when $a$ is 0, 2, 4, 6 or 8,
+But 2 divides $a x$ when $a$ is 0, 2, 4, 6, or 8,
 and 5 divides $a x$ when $a$ is 5,
 so these six numbers have no inverse.
 
