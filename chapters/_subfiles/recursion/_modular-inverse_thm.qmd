@@ -7,9 +7,11 @@ Then $a$ has an [inverse modulo $n$](#def-modular-inverse)
 exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
 
 $$
-\paren{\exists x \in \bbZ : a x \equiv 1 \pmod{n}}
-\iff
+\ba
+&\paren{\exists x \in \bbZ : a x \equiv 1 \pmod{n}}
+\\&\iff
 \paren{\gcd(a, n) = 1}.
+\ea
 $$ {#eq-modular-inverse-exists}
 
 :::
@@ -37,6 +39,14 @@ Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](#def-integers) $
 By @thm-congruence-divides, $n \mid (a x - 1)$,
 so $a x - 1 = k n$ for some integer $k$,
 and $a x - k n = 1$.
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
+So there are [integers](#def-integers) $x$ and $k$ with $a x - k n = 1$.
 Let $d = \gcd(a, n)$,
 so $a = d s$ and $n = d t$ for some integers $s$ and $t$.
 Then
@@ -45,9 +55,9 @@ $$
 \ba
 a x - k n
 &= d s x - k d t
-&& \text{(substitute for } a \text{ and } n \text{)}
+&& \text{(substitute)}
 \\&= d (s x - k t).
-&& \text{(distributive law)}
+&& \text{(factor out } d \text{)}
 \ea
 $$ {#eq-modular-inverse-divisor}
 
