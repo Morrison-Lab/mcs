@@ -1,18 +1,16 @@
 ::: {#lem-gcd-remainder}
-#### Replacing a number by its remainder keeps the greatest common divisor
+#### Replacing a number by its remainder keeps the greatest common divisor <!-- check-exercise-before-result: allow -->
 
 Let $b$ be a nonzero [integer](#def-integers),
 and let $a$, $q$, and $r$ be integers with $a = q b + r$.
 Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$,
-so replacing $a$ by $r$ keeps the [greatest common divisor](#def-gcd) [@koltun2008cs103x, Lemma 4.3.1]:
+and the same [greatest common divisor](#def-gcd) [@koltun2008cs103x, {Lemma 4.3.1}]:
 
 $$
 \gcd(a, b) = \gcd(b, r).
 $$ {#eq-gcd-remainder}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
@@ -24,30 +22,59 @@ by the definition of [divides](#def-divides),
 so
 
 $$
-a = q b + r = q d s + d t = d (q s + t).
+\ba
+a
+&= q b + r
+&& \text{(given)}
+\\&= q d s + d t
+&& \text{(substitute for } b \text{ and } r \text{)}
+\\&= d (q s + t).
+&& \text{(distributive law)}
+\ea
 $$ {#eq-gcd-remainder-a}
 
 Since $q s + t$ is an integer,
 $d \mid a$,
 and $d$ is a common divisor of $a$ and $b$.
 
-Now let $d$ be a common divisor of $a$ and $b$,
-so $a = d u$ and $b = d s$ for some integers $u$ and $s$.
-Then
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
+Now let $d$ be a [common divisor](#def-common-divisor) of $a$ and $b$,
+so $a = d u$ and $b = d s$ for some [integers](#def-integers) $u$ and $s$,
+by the definition of [divides](#def-divides).
+Since $a = q b + r$,
 
 $$
-r = a - q b = d u - q d s = d (u - q s),
+\ba
+r
+&= a - q b
+\\&= d u - q d s
+&& \text{(substitute for } a \text{ and } b \text{)}
+\\&= d (u - q s).
+&& \text{(distributive law)}
+\ea
 $$ {#eq-gcd-remainder-r}
 
-so $d \mid r$,
+Since $u - q s$ is an integer,
+$d$ divides $r$,
 and $d$ is a common divisor of $b$ and $r$.
 
-The two pairs have the same common divisors.
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
+Every [common divisor](#def-common-divisor) of $b$ and $r$ is one of $a$ and $b$,
+and every common divisor of $a$ and $b$ is one of $b$ and $r$.
+So the pair $a, b$ and the pair $b, r$ have the same common divisors.
 Neither pair is $0, 0$,
 since $b \ne 0$,
 so both [greatest common divisors](#def-gcd) exist,
 and they are the largest element of the same [set](#def-set).
-
-:::
 
 :::

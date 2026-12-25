@@ -4,42 +4,65 @@
 Let $n$ be a [positive integer](#def-positive-integer),
 and let $a$ be a [nonnegative integer](#def-nonnegative-integers).
 Then $a$ has an [inverse modulo $n$](#def-modular-inverse)
-exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1 [@koltun2008cs103x, Theorem 6.2.1]:
+exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
 
 $$
-\paren{\exists x \in \bbZ : a x \equiv 1 \pmod{n}}
-\iff
+\ba
+&\paren{\exists x \in \bbZ : a x \equiv 1 \pmod{n}}
+\\&\iff
 \paren{\gcd(a, n) = 1}.
+\ea
 $$ {#eq-modular-inverse-exists}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
 ::: proof
 
-Suppose first that $\gcd(a, n) = 1$.
-By @thm-bezout, $1 = u a + v n$ for some integers $u$ and $v$,
+Suppose first that $\gcd(a, n) = 1$,
+the case that Koltun proves [-@koltun2008cs103x, {Theorem 6.2.1}].
+By @thm-bezout, $1 = u a + v n$ for some [integers](#def-integers) $u$ and $v$,
 so $a u - 1 = (-v) n$,
-with $-v$ an [integer](#def-integers),
+with $-v$ an integer,
 and $n$ [divides](#def-divides) $a u - 1$.
 By @thm-congruence-divides, $a u \equiv 1 \pmod{n}$,
 so $u$ is an [inverse of $a$ modulo $n$](#def-modular-inverse).
 
-Suppose instead that $a x \equiv 1 \pmod{n}$ for some integer $x$.
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
+Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](#def-integers) $x$.
 By @thm-congruence-divides, $n \mid (a x - 1)$,
 so $a x - 1 = k n$ for some integer $k$,
-and $1 = a x - k n$.
-Let $d$ be a [common divisor](#def-common-divisor) of $a$ and $n$,
-so $a = d s$ and $n = d t$ for some integers $s$ and $t$.
-Then $1 = d (s x - k t)$,
-so $d$ divides 1,
-and $d \le 1$.
-Since 1 is itself a common divisor of $a$ and $n$,
-$\gcd(a, n) = 1$.
+and $a x - k n = 1$.
 
 :::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
+So there are [integers](#def-integers) $x$ and $k$ with $a x - k n = 1$.
+Let $d = \gcd(a, n)$,
+so $a = d s$ and $n = d t$ for some integers $s$ and $t$.
+Then
+
+$$
+\ba
+a x - k n
+&= d s x - k d t
+&& \text{(substitute)}
+\\&= d (s x - k t).
+&& \text{(factor out } d \text{)}
+\ea
+$$ {#eq-modular-inverse-divisor}
+
+So $d$ [divides](#def-divides) $a x - k n$, which is 1.
+Since $d \ge 1$,
+$d = 1$.
 
 :::
