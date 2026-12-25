@@ -19,11 +19,14 @@ and the [greatest common divisor](#def-gcd) of $a$ and 10
 The products $1 \cdot 1$, $3 \cdot 7$, and $9 \cdot 9$ are 1, 21, and 81,
 and each has [remainder](#def-remainder) 1 modulo 10.
 
-Now let $a$ be one of the other six integers.
+Now let $a$ be one of the other six integers,
+and let $x$ be an integer.
 Then 2 or 5 [divides](#def-divides) $a$,
-so 2 or 5 divides $a x$ for every integer $x$.
-So the last digit of $a x$ is even or 5,
-and $a x$ does not have remainder 1 modulo 10.
+so 2 or 5 divides $a x$.
+If $a x$ had remainder 1 modulo 10,
+then $a x$ would be $10 k + 1$ for some integer $k$.
+But neither 2 nor 5 divides $10 k + 1$,
+since each divides $10 k$ but not 1.
 
 The four integers with an inverse are the ones with $\gcd(a, 10) = 1$.
 
