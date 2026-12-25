@@ -16,7 +16,7 @@ Combining bounds, common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-25 00:01:59 (PST)
+Last modified: 2026-12-25 06:47:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -256,9 +256,11 @@ flowchart TB
 >
 > *Solution 4*.
 >
-> | $1$ | $\log_2 n$ | $n$ | $n \log_2 n$ | $n^2$ | $2^n$ |      $n!$      |
-> |:---:|:----------:|:---:|:------------:|:-----:|:-----:|:--------------:|
-> |  1  |     4      | 16  |      64      |  256  | 65536 | 20922789888000 |
+> | $1$ | $\log_2 n$ | $n$ | $n \log_2 n$ | $n^2$ | $2^n$ |            $n!$            |
+> |:---:|:----------:|:---:|:------------:|:-----:|:-----:|:--------------------------:|
+> |  1  |     4      | 16  |      64      |  256  | 65536 | $\approx 2 \times 10^{13}$ |
+>
+> Table 3: The seven [functions](../chapters/functions.llms.md#def-function) at $n = 16$.
 >
 > The values are already in increasing order. For $n!$, $1 \cdot 2 \cdots 16 = 20922789888000$, about $2 \times 10^{13}$.
 
@@ -584,7 +586,7 @@ flowchart TB
 > **Example 11 (A loop with the same recurrence as `pal`)** The algorithm `pal_loop` tests whether a string is a palindrome ([Definition: Palindrome](../chapters/recursion.llms.md#def-palindrome)) with a loop instead of recursion:
 >
 > ``` text
-> procedure pal_loop(s)    // s is a string s[1] s[2] ... s[n] of n symbols
+> procedure pal_loop(s)  // s is a string of n symbols s[1] ... s[n]
 >     i := 1
 >     j := n
 >     while i < j and s[i] = s[j]

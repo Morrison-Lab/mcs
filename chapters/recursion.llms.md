@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-25 00:01:59 (PST)
+Last modified: 2026-12-25 06:47:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -588,7 +588,7 @@ flowchart TB
 > **Exercise 6 (Is it a palindrome?)** The algorithm `pal`, in the pseudocode of [Remark: How to read the pseudocode in this chapter](../chapters/loop-invariants.llms.md#rem-pseudocode), tests whether a string is a palindrome ([Definition 5](#def-palindrome)):
 >
 > ``` text
-> procedure pal(s)        // s is a string s[1] s[2] ... s[n] of n symbols
+> procedure pal(s)  // s is a string of n symbols s[1] ... s[n]
 >     if n <= 1
 >         return true
 >     if s[1] != s[n]
@@ -596,7 +596,9 @@ flowchart TB
 >     return pal(s[2..n-1])   // s without its first and last symbols
 > ```
 >
-> Here `!=` means $\ne$, and `s[2..n-1]` is the string of the symbols `s[2]` through `s[n-1]`, which is the empty string when $n = 2$, since the range `2..1` is empty. Run `pal(level)` by hand: write down each call of `pal` that it makes, and what each call returns.
+> Here `!=` means $\ne$, and `s[2..n-1]` is the string of the symbols `s[2]` through `s[n-1]`, which is the empty string when $n = 2$, since the range `2..1` is empty.
+>
+> Find each call of `pal` that `pal(level)` makes, and what each call returns, by running it by hand.
 
 > **NOTE:**
 >
@@ -1050,13 +1052,15 @@ flowchart TB
 >
 > *Solution 12*.
 >
-> | $L$ | $M$ | ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ | ${\operatorname{len}\mathopen{}\left(L\right)\mathclose{}}$ | ${\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}$ | ${\operatorname{len}\mathopen{}\left({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\right)\mathclose{}}$ |
-> |:--:|:--:|:--:|:--:|:--:|:--:|
-> | `'(1 2)` | `'(3)` | `'(1 2 3)` | 2 | 1 | 3 |
-> | `'()` | `'(4 5 6)` | `'(4 5 6)` | 0 | 3 | 3 |
-> | `'(7 2 9)` | `'(7 2)` | `'(7 2 9 7 2)` | 3 | 2 | 5 |
+> | $L$ | $M$ | ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ |
+> |:---|:---|:---|
+> | `'(1 2)`: 2 | `'(3)`: 1 | `'(1 2 3)`: 3 |
+> | `'()`: 0 | `'(4 5 6)`: 3 | `'(4 5 6)`: 3 |
+> | `'(7 2 9)`: 3 | `'(7 2)`: 2 | `'(7 2 9 7 2)`: 5 |
 >
-> In each row, the last number is the sum of the two before it. So a good guess is
+> Table 1: The three pairs, with the [length](#def-list-length) of each [list](#def-list) after a colon.
+>
+> In each row, the last length is the sum of the two before it. So a good guess is
 >
 > $${\operatorname{len}\mathopen{}\left({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\right)\mathclose{}} = {\operatorname{len}\mathopen{}\left(L\right)\mathclose{}} + {\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}.
 > \tag{16}$$

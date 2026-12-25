@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 00:01:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 06:47:24 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -635,6 +635,10 @@ Figure&nbsp;3: The total cost at each shop for up to 300 copies. Shop A is the s
 </div>
 </section><section class="slide level2"><div id="sol-sixteen" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<div id="tbl-sixteen" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sixteen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: The seven <a href="../chapters/functions.html#def-function">functions</a> at <span class="math inline">\(n = 16\)</span>.
+</figcaption><div aria-describedby="tbl-sixteen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(1\)</span></th>
@@ -652,9 +656,12 @@ Figure&nbsp;3: The total cost at each shop for up to 300 copies. Shop A is the s
 <td style="text-align: center;">64</td>
 <td style="text-align: center;">256</td>
 <td style="text-align: center;">65536</td>
-<td style="text-align: center;">20922789888000</td>
+<td style="text-align: center;"><span class="math inline">\(\approx 2 \times 10^{13}\)</span></td>
 </tr></tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>The values are already in increasing order. For <span class="math inline">\(n!\)</span>, <span class="math inline">\(1 \cdot 2 \cdots 16 = 20922789888000\)</span>, about <span class="math inline">\(2 \times 10^{13}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-logarithm" class="theorem definition">
@@ -873,7 +880,7 @@ Figure&nbsp;7: The step count <span class="math inline">\(f(n) = n + n^2\)</span
 </div>
 </section><section class="slide level2"><div id="exm-pal-loop" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (A loop with the same recurrence as <code>pal</code>)</strong></span> The algorithm <code>pal_loop</code> tests whether a string is a palindrome (<a href="../chapters/recursion.html#def-palindrome">Definition: Palindrome</a>) with a loop instead of recursion:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>procedure pal_loop(s)    // s is a string s[1] s[2] ... s[n] of n symbols</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a aria-label="1"></a>procedure pal_loop(s)  // s is a string of n symbols s[1] ... s[n]</span>
 <span id="cb3-2"><a aria-label="2"></a>    i := 1</span>
 <span id="cb3-3"><a aria-label="3"></a>    j := n</span>
 <span id="cb3-4"><a aria-label="4"></a>    while i &lt; j and s[i] = s[j]</span>
@@ -882,6 +889,7 @@ Figure&nbsp;7: The step count <span class="math inline">\(f(n) = n + n^2\)</span
 <span id="cb3-7"><a aria-label="7"></a>    return i &gt;= j</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The test <code>s[i] = s[j]</code> is made only when <code>i &lt; j</code> is true. Let <span class="math inline">\(L(n)\)</span> be the largest number of passes through the body on a string of <span class="math inline">\(n\)</span> symbols. When <span class="math inline">\(n \le 1\)</span>, the guard is false at once, so <span class="math inline">\(L(0) = L(1) = 0\)</span>. When <span class="math inline">\(n \ge 2\)</span>, the most passes come when the first and last symbols match; after the first pass, the loop then runs exactly as it would on the string <span class="math inline">\(s[2..n-1]\)</span> of <span class="math inline">\(n - 2\)</span> symbols, with every index one larger. So <span class="math inline">\(L(n) = L(n - 2) + 1\)</span>, the same recurrence relation (<a href="../chapters/recurrences-growth.html#def-recurrence-relation">Definition: Recurrence relation</a>) as for <code>pal</code> in <a href="../chapters/recurrences-growth.html#exm-pal-running-time">Example: The running time of <code>pal</code></a>, with initial terms one smaller.</p>
 <p>So <span class="math inline">\(L(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), by strong induction (<a href="../chapters/induction.html#def-strong-induction">Definition: Proof by strong induction</a>) as in the proof of <a href="../chapters/recurrences-growth.html#thm-pal-running-time">Theorem: A closed form for the running time of <code>pal</code></a>: if <span class="math inline">\(n \le 1\)</span>, then <span class="math inline">\(L(n) = 0 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, and if <span class="math inline">\(n \ge 2\)</span> and the formula holds for <span class="math inline">\(n - 2\)</span>, then <span class="math inline">\(L(n) = \mathopen{}\left\lfloor(n - 2) / 2\right\rfloor\mathclose{} + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} - 1 + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>. The guard is tested once more than the body runs, <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> times, which is the number of calls of <code>pal</code> by <a href="../chapters/recurrences-growth.html#thm-pal-running-time">Theorem: A closed form for the running time of <code>pal</code></a>, and is <span class="math inline">\(O(n)\)</span> by <a href="../chapters/asymptotic-notation.html#exm-pal-big-o">Example: The running time of <code>pal</code> is <span class="math inline">\(O(n)\)</span></a>.</p>
+<!-- no-figure: an algorithm and its recurrence; there are no data to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-root-passes" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (<code>root</code> takes <span class="math inline">\(\Theta(\sqrt{n})\)</span> steps)</strong></span> The <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> <code>root</code> of <a href="../chapters/loop-invariants.html#exr-root-trace">Exercise: Tracing a square-root loop</a> returns <span class="math inline">\(r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span> (<a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">Definition&nbsp;9 in Equalities, Inequalities and Minimizers (Math for Data Science)</a>), the largest <a href="../chapters/divisibility.html#def-integers">integer</a> whose square is at most <span class="math inline">\(n\)</span>, and its body adds 1 to <code>r</code> on each pass, starting from 0. So on <a href="../chapters/functions.html#def-argument">input</a> <span class="math inline">\(n\)</span> the body runs exactly <span class="math inline">\(\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span> times. Let <span class="math inline">\(f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}\)</span>, for <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> <span class="math inline">\(n\)</span>.</p>

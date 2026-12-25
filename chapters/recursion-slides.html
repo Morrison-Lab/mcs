@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 00:01:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 06:47:24 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -805,13 +805,14 @@ Figure&nbsp;5: The cells of <code>L</code>, <code>M</code> and <code>(app L M)</
 
 </section><section class="slide level2"><div id="exr-palindrome-trace" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Is it a palindrome?)</strong></span> The algorithm <code>pal</code>, in the pseudocode of <a href="../chapters/loop-invariants.html#rem-pseudocode">Remark: How to read the pseudocode in this chapter</a>, tests whether a string is a palindrome (<a href="#/def-palindrome" class="quarto-xref">Definition&nbsp;5</a>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a aria-label="1"></a>procedure pal(s)        // s is a string s[1] s[2] ... s[n] of n symbols</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a aria-label="1"></a>procedure pal(s)  // s is a string of n symbols s[1] ... s[n]</span>
 <span id="cb16-2"><a aria-label="2"></a>    if n &lt;= 1</span>
 <span id="cb16-3"><a aria-label="3"></a>        return true</span>
 <span id="cb16-4"><a aria-label="4"></a>    if s[1] != s[n]</span>
 <span id="cb16-5"><a aria-label="5"></a>        return false</span>
 <span id="cb16-6"><a aria-label="6"></a>    return pal(s[2..n-1])   // s without its first and last symbols</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Here <code>!=</code> means <span class="math inline">\(\ne\)</span>, and <code>s[2..n-1]</code> is the string of the symbols <code>s[2]</code> through <code>s[n-1]</code>, which is the empty string when <span class="math inline">\(n = 2\)</span>, since the range <code>2..1</code> is empty. Run <code>pal(level)</code> by hand: write down each call of <code>pal</code> that it makes, and what each call returns.</p>
+<p>Here <code>!=</code> means <span class="math inline">\(\ne\)</span>, and <code>s[2..n-1]</code> is the string of the symbols <code>s[2]</code> through <code>s[n-1]</code>, which is the empty string when <span class="math inline">\(n = 2\)</span>, since the range <code>2..1</code> is empty.</p>
+<p>Find each call of <code>pal</code> that <code>pal(level)</code> makes, and what each call returns, by running it by hand.</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome-trace" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span></p>
@@ -1260,51 +1261,47 @@ x + 2 &amp;= 2(j + 1) + 1,
 </div>
 </section><section class="slide level2"><div id="sol-append-length-guess" class="proof solution">
 <p><span class="proof-title"><em>Solution 12</em>. </span></p>
-<table class="caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
+<div id="tbl-append-length-guess" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-append-length-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The three pairs, with the <a href="#/def-list-length">length</a> of each <a href="#/def-list">list</a> after a colon.
+</figcaption><div aria-describedby="tbl-append-length-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
 <thead><tr class="header">
-<th style="text-align: center;"><span class="math inline">\(L\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(M\)</span></th>
-<th style="text-align: center;"><span class="math inline">\({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\)</span></th>
-<th style="text-align: center;"><span class="math inline">\({\operatorname{len}\mathopen{}\left(L\right)\mathclose{}}\)</span></th>
-<th style="text-align: center;"><span class="math inline">\({\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}\)</span></th>
-<th style="text-align: center;"><span class="math inline">\({\operatorname{len}\mathopen{}\left({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\right)\mathclose{}}\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(L\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(M\)</span></th>
+<th style="text-align: left;"><span class="math inline">\({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;"><code>'(1 2)</code></td>
-<td style="text-align: center;"><code>'(3)</code></td>
-<td style="text-align: center;"><code>'(1 2 3)</code></td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">3</td>
+<td style="text-align: left;">
+<code>'(1 2)</code>: 2</td>
+<td style="text-align: left;">
+<code>'(3)</code>: 1</td>
+<td style="text-align: left;">
+<code>'(1 2 3)</code>: 3</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><code>'()</code></td>
-<td style="text-align: center;"><code>'(4 5 6)</code></td>
-<td style="text-align: center;"><code>'(4 5 6)</code></td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">3</td>
+<td style="text-align: left;">
+<code>'()</code>: 0</td>
+<td style="text-align: left;">
+<code>'(4 5 6)</code>: 3</td>
+<td style="text-align: left;">
+<code>'(4 5 6)</code>: 3</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;"><code>'(7 2 9)</code></td>
-<td style="text-align: center;"><code>'(7 2)</code></td>
-<td style="text-align: center;"><code>'(7 2 9 7 2)</code></td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">5</td>
+<td style="text-align: left;">
+<code>'(7 2 9)</code>: 3</td>
+<td style="text-align: left;">
+<code>'(7 2)</code>: 2</td>
+<td style="text-align: left;">
+<code>'(7 2 9 7 2)</code>: 5</td>
 </tr>
 </tbody>
 </table>
-<p>In each row, the last number is the sum of the two before it. So a good guess is</p>
+</div>
+</figure>
+</div>
+<p>In each row, the last length is the sum of the two before it. So a good guess is</p>
 <p><span id="eq-append-length-guess"><span class="math display">\[
 {\operatorname{len}\mathopen{}\left({\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}\right)\mathclose{}} = {\operatorname{len}\mathopen{}\left(L\right)\mathclose{}} + {\operatorname{len}\mathopen{}\left(M\right)\mathclose{}}.
 \tag{13}\]</span></span></p>
