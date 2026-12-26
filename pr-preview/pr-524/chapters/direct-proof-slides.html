@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-contrib/qwx-a11y-0.2.0/a11y.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-a11y-0.2.0/a11y.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Mathematics for Computational Sciences – Direct Proof</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Direct Proof</h1>
+  <p class="subtitle">How to write down what follows from what</p>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2026-12-25 18:51:53 (PST)</p>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Source</strong></p>
+</div>
+<div class="callout-content">
+<p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The template for a direct proof, and the ideas of <a href="#/def-proof-by-cases">proof by cases</a> and “without loss of generality”, come from those notes. The sections follow the order of those notes, from definitions to <a href="#/def-proof-by-cases">proof by cases</a>, and the sections on <a href="#/sec-proof-definitions">writing proofs</a> and on <a href="#/sec-formal-logic">formal logic</a> are new. The exercises are new.</p>
+<p>The remark on common mistakes in writing proofs follows Stanford CS103’s <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/proofwriting_checklist">Proofwriting Checklist</a> and <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs">Guide to Proofs</a>, with new examples and wording.</p>
+</div>
+</div>
+</div>
+<p>The <a href="#/def-proof">proofs</a> on this page use the <a href="../chapters/rules-of-inference.html#def-rule-of-inference">rules of inference</a> from the <a href="../chapters/rules-of-inference.html">Rules of Inference</a> page and the definitions of <a href="../chapters/divisibility.html#def-even-odd">even and odd</a> and <a href="../chapters/divisibility.html#def-divides">divides</a> from the <a href="../chapters/divisibility.html">Divisibility</a> page.</p>
+</section><section class="slide level2"><div id="obj-direct-proof" class="objectives">
+<p>After this chapter, you can:</p>
+<ul>
+<li>tell a <a href="#/def-definition">definition</a>, an <a href="#/def-axiom">axiom</a>, a <a href="#/def-theorem">theorem</a>, a <a href="#/def-lemma">lemma</a>, and a <a href="#/def-corollary">corollary</a> apart;</li>
+<li>write a <a href="#/def-direct-proof">direct proof</a> of a <a href="../chapters/propositional-logic.html#def-implies">conditional</a> about <a href="../chapters/divisibility.html#def-even-odd">even and odd</a> <a href="../chapters/divisibility.html#def-integers">integers</a> or <a href="../chapters/divisibility.html#def-divides">divisibility</a>;</li>
+<li>split a <a href="#/def-proof">proof</a> into cases with a <a href="#/def-proof-by-cases">proof by cases</a>;</li>
+<li>
+<a href="#/sec-annotate-each-step">annotate each step</a> of a proof with the definition, <a href="#/def-result">result</a>, or rule it uses.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exr-midpoint" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A safer middle index)</strong></span> The <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">binary search</a> in <a href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>’s standard library, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)"><code>Arrays.binarySearch</code></a>, used to compute the middle of a range with <code>mid = (low + high) / 2</code>. When <code>low</code> and <code>high</code> are both large, the sum <code>low + high</code> is larger than the largest <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"><code>int</code></a>, <span class="math inline">\(2^{31} - 1\)</span>. The sum then <a href="https://en.wikipedia.org/wiki/Integer_overflow">wraps around</a> to a negative number, and the search fails with an error <span class="citation" data-cites="bloch2006binarysearch"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The fix computes <code>mid = low + (high - low) / 2</code>. Here <code>/</code> divides and <a href="../chapters/loop-invariants.html#def-floor">rounds the result down</a> to an <a href="../chapters/divisibility.html#def-integers">integer</a>. Let <code>low</code> and <code>high</code> be <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> with <span class="math inline">\(\text{low} \le \text{high}\)</span>. Is <code>mid</code> always in the <a href="../chapters/subsets.html#def-closed-interval">interval</a> <span class="math inline">\([\text{low}, \text{high}]\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-midpoint" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Yes. Let <span class="math inline">\(d = \text{high} - \text{low}\)</span>, so <span class="math inline">\(d \ge 0\)</span>. Dividing <span class="math inline">\(d\)</span> by 2 and rounding down gives an integer <span class="math inline">\(h\)</span> with <span class="math inline">\(h \in [0, d]\)</span>. Adding <code>low</code> to <span class="math inline">\(h\)</span> and to each end of that interval gives <span class="math inline">\(\text{low} + h \in [\text{low}, \text{low} + d]\)</span>. Here <span class="math inline">\(\text{low} + h\)</span> is <code>mid</code>, and <span class="math inline">\(\text{low} + d\)</span> is <code>high</code>. So <span class="math inline">\(\text{mid} \in [\text{low}, \text{high}]\)</span>.</p>
+<p>No test could check every pair of integers, but the argument covers all of them at once. It starts from what is assumed: <code>low</code> and <code>high</code> are non-negative integers, and <span class="math inline">\(\text{low} \le \text{high}\)</span>. Each step follows from the one before it, until the argument reaches the claim. An argument of that shape is a <a href="#/def-direct-proof">direct proof</a>, defined in the <a href="#/sec-direct-proof">Direct proof</a> section below.</p>
+</div>
+</section><section><section id="sec-direct-proof" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Definitions, proofs, and results</h1>
+
+</section><section class="slide level2"><div id="exr-odd-linear" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (An odd input)</strong></span> Show that if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>What does <a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a> let you write in place of <span class="math inline">\(n\)</span>?</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="sol-odd-linear" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
+3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).
+\]</span></span> Since <span class="math inline">\(3 k + 4\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>.</p>
+</div>
+</section><section class="slide level2"><div id="def-definition" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Definition)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/definition">definition</a></strong> states what a term means, by giving a condition that an object satisfies exactly when the term applies to it.</p>
+</div>
+</section><section class="slide level2"><div id="rem-definition-if" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (“If” in a definition means “if and only if”). </span>A definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) is usually written with “if”, as in “an integer <span class="math inline">\(n\)</span> is even if <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>” (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>). In a definition, that “if” is read as “<a href="../chapters/propositional-logic.html#def-iff">if and only if</a>”: an integer that is not of the form <span class="math inline">\(2k\)</span> is not even.</p>
+</div>
+</section><section class="slide level2"><div id="def-axiom" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Axiom)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/axiom">axiom</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that is accepted without proof, as a starting point for proofs.</p>
+</div>
+</section><section class="slide level2"><div id="exm-axiom" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A fact about integers as an axiom)</strong></span> These notes treat the first fact in <a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>, that sums, differences and products of <a href="../chapters/divisibility.html#def-integers">integers</a> are integers, as an <a href="#/def-axiom">axiom</a>. For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove this fact from more basic axioms.</p>
+<!-- no-figure: the example names facts about integers; it has no data to plot -->
+</div>
+</section><section class="slide level2"><div id="def-proof" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Proof)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/proof">proof</a></strong> <span class="citation" data-cites="wikipedia_mathematical_proof"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) is a finite list of statements that ends with that proposition, in which each statement is</p>
+<ul>
+<li>an assumption,</li>
+<li>an axiom (<a href="#/def-axiom" class="quarto-xref">Definition&nbsp;2</a>),</li>
+<li>a definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>),</li>
+<li>a previously proved result, or</li>
+<li>a consequence of earlier statements in the list, by one rule of logic or algebra.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-proof-odd-linear" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>) of “<span class="math inline">\(3 n + 5\)</span> is even” in which “<span class="math inline">\(n\)</span> is an odd integer” is an assumption. Its statements are:</p>
+<ul>
+<li>the assumption: <span class="math inline">\(n\)</span> is an odd integer;</li>
+<li>a definition: <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, by <a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>;</li>
+<li>consequences by algebra: <span class="math inline">\(3 n + 5 = 6 k + 8 = 2 (3 k + 4)\)</span>;</li>
+<li>a definition: <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>, since <span class="math inline">\(3 k + 4\)</span> is an integer.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-proof" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The sum of two even integers is even)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be even integers (<a href="../chapters/divisibility.html#def-even-odd">definition</a>). Then <span class="math inline">\(a = 2j\)</span> and <span class="math inline">\(b = 2k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
+<p><span id="eqn-7f52a706" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+a + b
+&amp;= 2j + 2k
+&amp;&amp; \text{(substitute } a = 2j \text{ and } b = 2k \text{)}
+\\
+&amp;= 2(j + k)
+&amp;&amp; \text{(distributive law)}
+\end{aligned}
+\]</span></span></p>
+<p>The second line uses the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive" class="cross-site-xref">distributive law</a>. Since <span class="math inline">\(j + k\)</span> is an integer, <span class="math inline">\(a + b\)</span> is even (<a href="../chapters/divisibility.html#def-even-odd">definition</a>). For example,</p>
+<p><span id="eqn-db26b66a" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+4 + 10 &amp;= 2 \cdot 2 + 2 \cdot 5 \\
+&amp;= 2 \cdot 7 \\
+&amp;= 14.
+\end{aligned}
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="def-derivation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Derivation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/derivation">derivation</a></strong> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>), or a part of one, written as a chain of expressions, one per line, in which each line is joined to the line before it by <span class="math inline">\(=\)</span> or by an inequality sign (<a href="../chapters/divisibility.html#def-inequality">Definition: Inequality</a>), and carries an annotation that names the reason that step holds: an assumption, a definition, a previously proved result, or a rule of algebra.</p>
+</div>
+</section><section class="slide level2"><div id="exm-derivation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (A derivation with equalities and inequalities)</strong></span> For every real number <span class="math inline">\(x\)</span>:</p>
+<p><span id="eqn-162b5f91" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+(x + 1)^2
+&amp;= x^2 + 2x + 1
+&amp;&amp; \text{(square of a sum)}
+\\
+&amp;\ge 2x + 1
+&amp;&amp; \text{(} x^2 \ge 0 \text{)}
+\\
+&amp;&gt; 2x
+&amp;&amp; \text{(} 1 &gt; 0 \text{)}
+\end{aligned}
+\]</span></span></p>
+<p>The first step uses the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum" class="cross-site-xref">square of a sum</a>. The steps are <span class="math inline">\(=\)</span>, <span class="math inline">\(\ge\)</span>, and <span class="math inline">\(&gt;\)</span>, so the derivation shows <span class="math inline">\((x + 1)^2 &gt; 2x\)</span>. For example, with <span class="math inline">\(x = 3\)</span>: <span class="math inline">\((3 + 1)^2 = 16\)</span>, and <span class="math inline">\(16 &gt; 6 = 2 \cdot 3\)</span>.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="thm-derivation-chain" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (What a derivation shows)</strong></span> Consider a <a href="#/def-derivation">derivation</a> with <a href="../chapters/expressions-algorithms.html#def-expression">expressions</a> <span class="math inline">\(E_0, E_1, \ldots, E_n\)</span>, where each line <span class="math inline">\(E_j\)</span> is joined to the line <span class="math inline">\(E_{j-1}\)</span> before it by <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span> or <span class="math inline">\(&lt;\)</span>.</p>
+<ol type="1">
+<li>If every step is <span class="math inline">\(=\)</span>, then <span class="math inline">\(E_0 = E_n\)</span>.</li>
+<li>If every step is <span class="math inline">\(=\)</span> or <span class="math inline">\(\le\)</span>, then <span class="math inline">\(E_0 \le E_n\)</span>.</li>
+<li>If every step is <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span>, or <span class="math inline">\(&lt;\)</span>, and at least one step is <span class="math inline">\(&lt;\)</span>, then <span class="math inline">\(E_0 &lt; E_n\)</span>.</li>
+</ol>
+<p>The same holds with “at least” (<span class="math inline">\(\ge\)</span>) and “greater than” (<span class="math inline">\(&gt;\)</span>) in place of “at most” (<span class="math inline">\(\le\)</span>) and “less than” (<span class="math inline">\(&lt;\)</span>).</p>
+<!-- check-result-titles: allow-statement: the result is three cases, each already a formula, so no one display restates the title -->
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>First, a fact about two steps in a row. For numbers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, if <span class="math inline">\(a \mathrel{R} b\)</span> and <span class="math inline">\(b \mathrel{S} c\)</span>, where <span class="math inline">\(R\)</span> and <span class="math inline">\(S\)</span> are each one of <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span> and <span class="math inline">\(&lt;\)</span>, then <span class="math inline">\(a \mathrel{T} c\)</span>, where <span class="math inline">\(T\)</span> is</p>
+<ul>
+<li>
+<span class="math inline">\(&lt;\)</span> if <span class="math inline">\(R\)</span> or <span class="math inline">\(S\)</span> is <span class="math inline">\(&lt;\)</span>;</li>
+<li>otherwise <span class="math inline">\(\le\)</span> if <span class="math inline">\(R\)</span> or <span class="math inline">\(S\)</span> is <span class="math inline">\(\le\)</span>;</li>
+<li>otherwise <span class="math inline">\(=\)</span>.</li>
+</ul>
+<p>This holds in each case:</p>
+<ul>
+<li>If <span class="math inline">\(R\)</span> and <span class="math inline">\(S\)</span> are both <span class="math inline">\(=\)</span>, then <span class="math inline">\(a = c\)</span> (<a href="https://morrison-lab.github.io/mds/algebra-basics.html#thm-equal-trans" class="cross-site-xref">equalities are transitive</a>).</li>
+<li>If exactly one of <span class="math inline">\(R\)</span> and <span class="math inline">\(S\)</span> is <span class="math inline">\(=\)</span>, replace <span class="math inline">\(b\)</span> by the equal <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> in the other <a href="../chapters/functions.html#def-relation">relation</a> (<a href="https://morrison-lab.github.io/mds/algebra-basics.html#thm-substitution" class="cross-site-xref">substitution</a>). This gives the other relation between <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span>.</li>
+<li>If neither is <span class="math inline">\(=\)</span>, then each of <span class="math inline">\(a \mathrel{R} b\)</span> and <span class="math inline">\(b \mathrel{S} c\)</span> is <span class="math inline">\(\le\)</span> or <span class="math inline">\(&lt;\)</span>, and <span class="math inline">\(\le\)</span> means <span class="math inline">\(&lt;\)</span> or <span class="math inline">\(=\)</span> (<a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strict</a> and <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality" class="cross-site-xref">non-strict inequalities</a>). A case with an <span class="math inline">\(=\)</span> is covered by the previous bullet, and the remaining case is <span class="math inline">\(a &lt; b\)</span> and <span class="math inline">\(b &lt; c\)</span>, which gives <span class="math inline">\(a &lt; c\)</span> because <span class="math inline">\(&lt;\)</span> is transitive on the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. So two steps that are each <span class="math inline">\(\le\)</span> or <span class="math inline">\(&lt;\)</span> give <span class="math inline">\(&lt;\)</span> if either is <span class="math inline">\(&lt;\)</span>, and they give <span class="math inline">\(\le\)</span> otherwise.</li>
+</ul>
+<p>Now let <span class="math inline">\(T_j\)</span> be the relation named by the same rule applied to the first <span class="math inline">\(j\)</span> steps of the chain, with <span class="math inline">\(T_0\)</span> being <span class="math inline">\(=\)</span>. We show <span class="math inline">\(E_0 \mathrel{T_j} E_j\)</span> by <a href="../chapters/induction.html#def-proof-by-induction">induction</a> on <span class="math inline">\(j\)</span>. For <span class="math inline">\(j = 0\)</span>, <span class="math inline">\(E_0 = E_0\)</span>. If <span class="math inline">\(E_0 \mathrel{T_j} E_j\)</span>, then the step from <span class="math inline">\(E_j\)</span> to <span class="math inline">\(E_{j+1}\)</span> and the fact above give <span class="math inline">\(E_0 \mathrel{T_{j+1}} E_{j+1}\)</span>. At <span class="math inline">\(j = n\)</span>, <span class="math inline">\(T_n\)</span> is <span class="math inline">\(=\)</span> when every step is <span class="math inline">\(=\)</span>, which is part 1. It is <span class="math inline">\(\le\)</span> or <span class="math inline">\(=\)</span> when every step is <span class="math inline">\(=\)</span> or <span class="math inline">\(\le\)</span>, and <span class="math inline">\(=\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(\le\)</span>, which is part 2. It is <span class="math inline">\(&lt;\)</span> when some step is <span class="math inline">\(&lt;\)</span>, which is part 3.</p>
+<p>The argument for <span class="math inline">\(\ge\)</span> and <span class="math inline">\(&gt;\)</span> is the same with the inequalities reversed.</p>
+</div>
+</section><section class="slide level2"><div id="exm-derivation-chain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Checking a derivation line by line)</strong></span> The derivation in <a href="#/exm-derivation" class="quarto-xref">Example&nbsp;4</a> has the steps <span class="math inline">\(=\)</span>, <span class="math inline">\(\ge\)</span> and <span class="math inline">\(&gt;\)</span>, so by <a href="#/thm-derivation-chain" class="quarto-xref">Theorem&nbsp;1</a> it shows <span class="math inline">\((x + 1)^2 &gt; 2x\)</span>. The code evaluates the four lines of that derivation at several values of <span class="math inline">\(x\)</span>, and checks each step and the comparison of the first line with the last.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>lines <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="at">x =</span> x,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="at">line_0 =</span> (x <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="at">line_1 =</span> x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">1</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="at">line_2 =</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">1</span>,</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="at">line_3 =</span> <span class="dv">2</span> <span class="sc">*</span> x</span>
+<span id="cb1-8"><a aria-label="8"></a>)</span>
+<span id="cb1-9"><a aria-label="9"></a>steps <span class="ot">&lt;-</span> <span class="fu">with</span>(</span>
+<span id="cb1-10"><a aria-label="10"></a>  lines,</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="at">x =</span> x,</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="at">step_1_equal =</span> line_0 <span class="sc">==</span> line_1,</span>
+<span id="cb1-14"><a aria-label="14"></a>    <span class="at">step_2_geq =</span> line_1 <span class="sc">&gt;=</span> line_2,</span>
+<span id="cb1-15"><a aria-label="15"></a>    <span class="at">step_3_greater =</span> line_2 <span class="sc">&gt;</span> line_3,</span>
+<span id="cb1-16"><a aria-label="16"></a>    <span class="at">first_greater_than_last =</span> line_0 <span class="sc">&gt;</span> line_3</span>
+<span id="cb1-17"><a aria-label="17"></a>  )</span>
+<span id="cb1-18"><a aria-label="18"></a>)</span>
+<span id="cb1-19"><a aria-label="19"></a>lines</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["x"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["line_0"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["line_1"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["line_2"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["line_3"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"-3","2":"4","3":"4","4":"-5","5":"-6"},{"1":"-1","2":"0","3":"0","4":"-1","5":"-2"},{"1":"0","2":"1","3":"1","4":"1","5":"0"},{"1":"2","2":"9","3":"9","4":"5","5":"4"},{"1":"3","2":"16","3":"16","4":"7","5":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>steps</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["x"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["step_1_equal"],"name":[2],"type":["lgl"],"align":["right"]},{"label":["step_2_geq"],"name":[3],"type":["lgl"],"align":["right"]},{"label":["step_3_greater"],"name":[4],"type":["lgl"],"align":["right"]},{"label":["first_greater_than_last"],"name":[5],"type":["lgl"],"align":["right"]}],"data":[{"1":"-3","2":"TRUE","3":"TRUE","4":"TRUE","5":"TRUE"},{"1":"-1","2":"TRUE","3":"TRUE","4":"TRUE","5":"TRUE"},{"1":"0","2":"TRUE","3":"TRUE","4":"TRUE","5":"TRUE"},{"1":"2","2":"TRUE","3":"TRUE","4":"TRUE","5":"TRUE"},{"1":"3","2":"TRUE","3":"TRUE","4":"TRUE","5":"TRUE"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>At all 5 values of <span class="math inline">\(x\)</span>, the three steps hold in 5, 5 and 5 cases, and the first line exceeds the last in 5 cases, as <a href="#/thm-derivation-chain" class="quarto-xref">Theorem&nbsp;1</a> says. At <span class="math inline">\(x = 0\)</span>, for example, the first line is 1 and the last is 0.</p>
+</div>
+</section><section class="slide level2"><div id="def-result" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Result)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/result">result</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>). These notes label each result by its role: as a theorem, a lemma, or a corollary, each defined next. <!-- check-term-links: allow --></p>
+</div>
+</section><section class="slide level2"><div id="exm-result" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (A proposition that is a result, and one that is not)</strong></span> “<span class="math inline">\(2 + 3 = 5\)</span>” is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof, the computation of <span class="math inline">\(2 + 3\)</span>, so it is a result. “<span class="math inline">\(7\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>” is a proposition that is false, so it has no proof and is not a result.</p>
+</div>
+</section><section class="slide level2"><div id="rem-proposition-as-result" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (“Proposition” as a kind of result). </span>Some sources also call a result of moderate importance a “proposition”. In these notes, “proposition” always means a sentence that is true or false (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>), whether or not it has been proved.</p>
+</div>
+</section><section class="slide level2"><div id="def-theorem" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Theorem)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/theorem">theorem</a></strong> <span class="citation" data-cites="wikipedia_theorem"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) of interest in its own right.</p>
+</div>
+</section><section class="slide level2"><div id="exm-theorem-sum-evens" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A theorem)</strong></span> “The sum of two even integers is even” is a result: <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> proves it. It is of interest in its own right, since it applies whenever two even integers are added, as in <span class="math inline">\(2 + 4 = 6\)</span>, so it is a theorem.</p>
+</div>
+</section><section class="slide level2"><div id="def-lemma" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Lemma)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/lemma">lemma</a></strong> <span class="citation" data-cites="wikipedia_lemma_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) proved mainly as a step in the proof of another result.</p>
+</div>
+</section><section class="slide level2"><div id="exm-lemma" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (A lemma in the proof of a larger result)</strong></span> To show that the sum of four even integers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(d\)</span> is even, write <span class="math inline">\(a + b + c + d = (a + b) + (c + d)\)</span>. By the result of <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(a + b\)</span> and <span class="math inline">\(c + d\)</span> are even, and applying that result again to these two sums shows that their sum is even. Here that result is proved mainly as a step in the proof of another result, so it serves as a lemma. For example, <span class="math inline">\(2 + 4 + 6 + 8 = (2 + 4) + (6 + 8) = 6 + 14 = 20\)</span>, which is even.</p>
+</div>
+</section><section class="slide level2"><div id="def-corollary" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Corollary)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/corollary">corollary</a></strong> <span class="citation" data-cites="wikipedia_corollary"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) that follows from a theorem with little extra work.</p>
+</div>
+</section><section class="slide level2"><div id="exm-theorem" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (A corollary of a result)</strong></span> <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> proves the result “the sum of two even integers is even”. A corollary follows with little extra work: the sum of three even integers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> is even, because <span class="math inline">\(a + b + c = (a + b) + c\)</span>, <span class="math inline">\(a + b\)</span> is even by that result, and applying the result again to the even integers <span class="math inline">\(a + b\)</span> and <span class="math inline">\(c\)</span> shows that <span class="math inline">\((a + b) + c\)</span> is even. For example,</p>
+<p><span id="eqn-980fb804" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+2 + 4 + 6 &amp;= (2 + 4) + 6 \\
+&amp;= 6 + 6 \\
+&amp;= 12,
+\end{aligned}
+\]</span></span></p>
+<p>which is even.</p>
+</div>
+</section><section class="slide level2"><div id="exr-three-sentences" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/divisibility.html#def-integers">integers</a> has these three sentences on one page:</p>
+<ul>
+<li>The product of two square numbers is a square number.</li>
+<li>The product of three square numbers is a square number.</li>
+<li>An integer is a square number if it is <span class="math inline">\(k^2\)</span> for some integer <span class="math inline">\(k\)</span>.</li>
+</ul>
+<p>Classify each sentence as a <a href="#/def-definition">definition</a>, a <a href="#/def-theorem">theorem</a>, or a <a href="#/def-corollary">corollary</a> of that theorem.</p>
+</div>
+</section><section class="slide level2"><div id="sol-three-sentences" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<ul>
+<li>The third sentence is the <a href="#/def-definition">definition</a>: it says what “square number” means.</li>
+<li>The first is the <a href="#/def-theorem">theorem</a>, because it needs a proof from the definition. If <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> are <a href="../chapters/divisibility.html#def-integers">integers</a>, then the product of the square numbers <span class="math inline">\(j^2\)</span> and <span class="math inline">\(k^2\)</span> is <span class="math inline">\((j k)^2\)</span>, and <span class="math inline">\(j k\)</span> is an integer.</li>
+<li>The second is the <a href="#/def-corollary">corollary</a>, because the theorem proves it in two steps: the product of the first two square numbers is a square number, and so is the product of that number and the third.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-results-reuse" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Results as shortcuts in later proofs). </span>A proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>) can cite a result that is already proved as one of its steps, instead of repeating that result’s proof. So each result works as a shortcut for later reasoning: <a href="#/exm-lemma" class="quarto-xref">Example&nbsp;8</a> and <a href="#/exm-theorem" class="quarto-xref">Example&nbsp;9</a> each use the result proved in <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> twice, without proving it again. This reuse is why results get names and numbers. It is not what makes a proposition a result; having a proof is (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>).</p>
+</div>
+</section><section class="slide level2"><div id="rem-definition-chosen" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Definitions are chosen, not proved). </span>A definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) fixes what a term means; it does not claim anything about objects that already have that name. So a definition has no proof and cannot be false, and it can only be chosen well or badly. A result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) is a proposition about terms that are already defined, and it needs a proof.</p>
+</div>
+</section><section class="slide level2"><div id="def-equivalent-definitions" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Equivalent definitions)</strong></span> Two definitions (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) of the same term are <strong><a href="https://en.wiktionary.org/wiki/equivalent">equivalent</a> <a href="https://en.wiktionary.org/wiki/definition">definitions</a></strong> if a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) shows that they apply to exactly the same objects.</p>
+</div>
+</section><section class="slide level2"><div id="exm-equivalent-definitions" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Two definitions of “implies”)</strong></span> <a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a> defines <span class="math inline">\(P \Rightarrow Q\)</span> as false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, and true otherwise. <a href="../chapters/equivalence-negation.html#cor-conditional-as-or">A conditional without the arrow</a> proves <span class="math inline">\((P \Rightarrow Q) \equiv (\neg P \lor Q)\)</span>, so defining <span class="math inline">\(P \Rightarrow Q\)</span> as <span class="math inline">\(\neg P \lor Q\)</span> would give an equivalent definition (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;9</a>).</p>
+<!-- no-figure: the example compares two logical forms; it has no data to plot -->
+</div>
+</section><section class="slide level2"><div id="exm-equivalent-definitions-congruence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Two definitions of congruence)</strong></span> <a href="../chapters/divisibility.html#def-congruence">Definition: Congruence modulo <span class="math inline">\(n\)</span></a> defines <span class="math inline">\(a \equiv b \pmod{n}\)</span> by equal remainders: <span class="math inline">\({a \bmod n} = {b \bmod n}\)</span>. <a href="../chapters/divisibility.html#thm-congruence-divides">Theorem: Two integers are congruent modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n \mid (a - b)\)</span></a> proves that this holds exactly when <span class="math inline">\(n \mid (a - b)\)</span>, so defining congruence by “<span class="math inline">\(n\)</span> divides <span class="math inline">\(a - b\)</span>” would give an equivalent definition (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;9</a>). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.</p>
+<!-- no-figure: the example compares two definitions; it has no data to plot -->
+</div>
+</section><section class="slide level2"><div id="rem-equivalent-definitions-choice" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Which of several equivalent definitions these notes use). </span>When a term has equivalent definitions (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;9</a>), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In <a href="#/exm-equivalent-definitions" class="quarto-xref">Example&nbsp;10</a>, <a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a> follows the everyday “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”, which fails only when <span class="math inline">\(P\)</span> holds and <span class="math inline">\(Q\)</span> does not, so the form <span class="math inline">\(\neg P \lor Q\)</span> is stated as a corollary instead.</p>
+</div>
+</section><section class="slide level2"><div id="def-conjecture" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Conjecture)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/conjecture">conjecture</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has been stated as possibly true but has not been proved or disproved.</p>
+</div>
+</section><section class="slide level2"><div id="exm-conjecture" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (The Collatz conjecture)</strong></span> The Collatz conjecture of <a href="../chapters/propositional-logic.html#exm-collatz">Example: A proposition whose truth value nobody knows</a> is a conjecture (<a href="#/def-conjecture" class="quarto-xref">Definition&nbsp;10</a>): nobody has proved it or found a positive integer that never reaches 1. If someone proves it, it becomes a theorem (<a href="#/def-theorem" class="quarto-xref">Definition&nbsp;6</a>).</p>
+<!-- no-figure: the Collatz example it cites already plots the sequence -->
+</div>
+</section><section class="slide level2"><div id="def-direct-proof" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Direct proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Direct_proof">direct proof</a></strong> <span class="citation" data-cites="wikipedia_direct_proof"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> starts from the assumptions that <span class="math inline">\(Q\)</span> is stated under, if any, and reaches <span class="math inline">\(Q\)</span> through a chain of steps, each of which applies a definition, a previously proved <a href="#/def-result">result</a>, or one rule of logic or algebra to the assumptions or to earlier steps. A direct proof never assumes that <span class="math inline">\(Q\)</span> is false; compare <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, which does.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in <a href="https://www.youtube.com/watch?v=L74bnJWdHDo">How to Prove Math Theorems</a> (9 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Trefor Bazett proves that the product of two even numbers is even, one step at a time in <a href="https://www.youtube.com/watch?v=oqTg3D_jZWo">Step-By-Step Guide to Proofs</a> (19 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Luvreet Sangha writes a direct proof in <a href="https://www.youtube.com/watch?v=8rYJAhzssyI">1.7.2 Direct Proof</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>MIT’s 6.042J opens with propositions and proofs in <a href="https://www.youtube.com/watch?v=L3LMbpZIKhQ">Lecture 1: Introduction and Proofs</a> (44 min) <span class="citation" data-cites="leighton2010mcs"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-odd-linear-direct" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;11</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
+<!-- no-figure: a pointer to a written proof; nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="exm-direct-proof" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (The square of an odd integer is odd)</strong></span> Claim: if <span class="math inline">\(n\)</span> is an <a href="../chapters/divisibility.html#def-odd">odd</a> <a href="../chapters/divisibility.html#def-integers">integer</a>, then <span class="math inline">\(n^2\)</span> is odd.</p>
+<p>Since <span class="math inline">\(n\)</span> is odd, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k + 1\)</span>. Then</p>
+<p><span id="eqn-6f9e1e13" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+n^2
+&amp;= (2k + 1)^2
+&amp;&amp; \text{(substitute } n = 2k + 1 \text{)}
+\\&amp;= (2k)^2 + 2 \cdot 2k \cdot 1 + 1^2
+&amp;&amp; \text{(square of a sum)}
+\\&amp;= 4k^2 + 4k + 1
+&amp;&amp; \text{(arithmetic)}
+\\&amp;= 2(2k^2 + 2k) + 1
+&amp;&amp; \text{(distributive law, read from right to left)}
+\end{aligned}
+\]</span></span></p>
+<p>and <span class="math inline">\(2k^2 + 2k\)</span> is an integer, because adding or multiplying <a href="../chapters/divisibility.html#def-integers">integers</a> gives an integer. So <span class="math inline">\(n^2 = 2 \cdot(\text{an integer}) + 1\)</span>, which is the definition of odd. For example,</p>
+<p><span id="eqn-39b27747" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+n &amp;= 7 \\
+&amp;= 2 \cdot 3 + 1
+\end{aligned}
+\]</span></span></p>
+<p>gives</p>
+<p><span id="eqn-09cbc3df" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+n^2 &amp;= 49 \\
+&amp;= 2 \cdot 24 + 1,
+\end{aligned}
+\]</span></span></p>
+<p>and <span class="math inline">\(2 \cdot 3^2 + 2 \cdot 3 = 24\)</span>.</p>
+<p>The proof above that <a href="#/exm-proof">the sum of two even integers is even</a> is also a <a href="#/def-direct-proof">direct proof</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-direct-proof-template" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (The shape of a direct proof). </span>A direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;11</a>) of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” has this shape:</p>
+<blockquote>
+<div class="line-block">Suppose <span class="math inline">\(P\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
+Therefore <span class="math inline">\(Q\)</span>.</div>
+</blockquote>
+<p>Write the first and last lines first, then fill in the middle, usually by replacing each defined term with its definition (<a href="../chapters/divisibility.html#rem-definitions-iff">Remark: A definition’s “if” means “if and only if”</a>).</p>
+<p>A direct proof proves <span class="math inline">\(P \Rightarrow Q\)</span>: when <span class="math inline">\(P\)</span> is true, the proof shows that <span class="math inline">\(Q\)</span> is true, and when <span class="math inline">\(P\)</span> is false, <span class="math inline">\(P \Rightarrow Q\)</span> is true anyway (<a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a>).</p>
+<p>When the statement is about every element of a set, as in “for every odd integer <span class="math inline">\(n\)</span>” (<a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">Definition: Universal quantifier</a>), the proof starts from an arbitrary element: “Suppose <span class="math inline">\(n\)</span> is an odd integer.” Since the proof uses nothing about <span class="math inline">\(n\)</span> except that <span class="math inline">\(n\)</span> is odd, the same steps work for every odd integer.</p>
+</div>
+</section><section class="slide level2"><div id="exr-divides-transitive" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-divides-transitive" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
+c = b k = (a j) k = a (j k).
+\]</span></span> Since <span class="math inline">\(j k\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(a \mid c\)</span>, by <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>.</p>
+</div>
+</section></section><section><section id="sec-proof-definitions" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Writing proofs</h1>
+
+</section><section class="slide level2"><div id="rem-proof-goal" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (What a proof is for). </span>The goal of a <a href="#/def-proof">proof</a> is not just to convince yourself that a <a href="#/def-result">result</a> is true; it is to convince a <em>reader</em>, and to show them <em>why</em> it is true. Each principle in this section serves that goal.</p>
+</div>
+</section><section id="sec-dont-skip-steps" class="slide level2" data-number="2.1"><h2>
+<span class="header-section-number">2.1</span> Don’t skip steps</h2>
+<p>Show every step of the <a href="#/def-derivation">derivation</a>. Each line should follow from the previous line by a single, identifiable move:</p>
+<ul>
+<li>applying a definition,</li>
+<li>substituting a known <a href="#/def-result">result</a>, or</li>
+<li>performing one algebraic operation.</li>
+</ul>
+<p>When you skip steps, you force the reader to reconstruct your reasoning, which is exactly the work the proof was supposed to do <em>for</em> them. A step that feels “obvious” while you are writing it is often the step a reader gets stuck on. Phrases like “it can be shown that” or “clearly” usually mark a skipped step; show the step instead.</p>
+</section><section id="sec-annotate-each-step" class="slide level2" data-number="2.2"><h2>
+<span class="header-section-number">2.2</span> Annotate each step</h2>
+<p>For each step, note the definition, <a href="#/def-theorem">theorem</a>, or algebraic rule that justifies it. A brief annotation to the right of the line is usually enough. Annotations make the proof checkable, and they teach the reader which tool to reach for next time.</p>
+</section><section class="slide level2 scrollable"><div id="exr-missing-reasons" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/divisibility.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
+<ol type="1">
+<li>Suppose <span class="math inline">\(a \mid b\)</span>.</li>
+<li>Then <span class="math inline">\(b = a k\)</span> for some integer <span class="math inline">\(k\)</span>.</li>
+<li>So <span class="math inline">\(5 b = 5 (a k) = a (5 k)\)</span>.</li>
+<li>
+<span class="math inline">\(5 k\)</span> is an integer.</li>
+<li>So <span class="math inline">\(a \mid 5b\)</span>.</li>
+</ol>
+<!-- multipart-ok: the numbered list is the proof, not parts of the exercise --><p>Name the definition, the fact about integers, or the rule of algebra that justifies each step after the first.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="sol-missing-reasons" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<ol start="2" type="1">
+<li>The definition of <a href="../chapters/divisibility.html#def-divides">divides</a>, applied to <span class="math inline">\(a \mid b\)</span>.</li>
+<li>Algebra: the first equality substitutes <span class="math inline">\(a k\)</span> for <span class="math inline">\(b\)</span>, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.</li>
+<li>A fact about <a href="../chapters/divisibility.html#def-integers">integers</a>: a product of integers is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>).</li>
+<li>The definition of divides again, with <span class="math inline">\(5 k\)</span> as the integer that it asks for.</li>
+</ol>
+</div>
+</section><section id="sec-golden-rule" class="slide level2" data-number="2.3"><h2>
+<span class="header-section-number">2.3</span> Follow the golden rule</h2>
+<p>In general, follow the golden rule: treat your readers the way you want to be treated as a reader.</p>
+<p>When you read someone else’s proof, you want to be able to follow every step without guessing, to know which <a href="#/def-result">result</a> is being used at each line, and to never be left wondering where a quantity came from. Write your own <a href="#/def-proof">proofs</a> to meet that same standard.</p>
+</section><section id="sec-proofwriting-mistakes" class="slide level2" data-number="2.4"><h2>
+<span class="header-section-number">2.4</span> Avoid common mistakes</h2>
+<div id="rem-proofwriting-mistakes" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Common mistakes in writing proofs). </span>These mistakes break the <a href="#/sec-golden-rule">golden rule</a>: each one leaves the reader to guess what the writer meant.</p>
+<ul>
+<li>
+<strong>A variable appears before it is introduced.</strong> “Since <span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>, <span class="math inline">\(n = 2k\)</span>” never says what <span class="math inline">\(k\)</span> is. Instead write “Since <span class="math inline">\(n\)</span> is even, there is an <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>.”</li>
+<li>
+<strong>One name stands for two things.</strong> If <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> are both even, writing <span class="math inline">\(m = 2k\)</span> and <span class="math inline">\(n = 2k\)</span> says that <span class="math inline">\(m = n\)</span>. Instead give each its own letter: <span class="math inline">\(m = 2j\)</span> and <span class="math inline">\(n = 2k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>.</li>
+<li>
+<strong>A <a href="#/def-definition">definition</a> is restated, not used.</strong> “Since <span class="math inline">\(n\)</span> is even, and an <a href="../chapters/divisibility.html#def-even-odd">even integer</a> is twice some integer, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>” spends a clause on the definition itself. The reader knows the definition. The proof should show what the definition gives you here. Instead write “Since <span class="math inline">\(n\)</span> is even, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>,” and then compute with <span class="math inline">\(k\)</span>. <!-- hybrid-ok: the math is inside a quoted sentence of an example proof -->
+</li>
+<li>
+<strong>A prose proof uses symbols for <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>.</strong> “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\land\)</span> <span class="math inline">\(m\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>” and “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\implies\)</span> <span class="math inline">\(n^2\)</span> is even” mix symbols into sentences. Instead write “and”, “or”, “not”, “<a href="../chapters/propositional-logic.html#def-implies">implies</a>”, and “for every” in words. The symbols belong in <a href="#/def-formal-proof">formal proofs</a>.</li>
+</ul>
+</div>
+</section></section><section><section id="sec-formal-logic" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Formal logic</h1>
+
+</section><section class="slide level2"><div id="def-propositional-logic" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Propositional logic)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/propositional_logic">Propositional logic</a></strong> <span class="citation" data-cites="wikipedia_propositional_calculus"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built from basic propositions <span class="math inline">\(P, Q, R, \ldots\)</span> using only the <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>. Whether such propositions entail one another depends only on the truth values of the basic propositions, <!-- check-term-links: allow --> not on what the basic propositions say.</p>
+</div>
+</section><section class="slide level2"><div id="exm-propositional-logic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (<span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> entail <span class="math inline">\(Q\)</span>)</strong></span> Suppose <span class="math inline">\(P\)</span> is true and <span class="math inline">\(P \Rightarrow Q\)</span> is true. If <span class="math inline">\(Q\)</span> were false, then <span class="math inline">\(P \Rightarrow Q\)</span> would have a true <span class="math inline">\(P\)</span> and a false <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P \Rightarrow Q\)</span> would be false, which contradicts the assumption. So <span class="math inline">\(Q\)</span> is true. This holds whatever <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> say, so <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(Q\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-first-order-logic" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (First-order logic)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/first-order_logic">First-order logic</a></strong> <span class="citation" data-cites="wikipedia_first_order_logic"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> extends propositional logic (<a href="#/def-propositional-logic" class="quarto-xref">Definition&nbsp;12</a>) by also allowing:</p>
+<ul>
+<li>variables <span class="math inline">\(x, y, \ldots\)</span> that stand for elements of a <a href="../chapters/sets.html#def-set">set</a>;</li>
+<li>
+<a href="../chapters/propositional-logic.html#def-predicate">predicates</a> of one or more of those variables, such as <span class="math inline">\(P(x)\)</span> or <span class="math inline">\(x &lt; y\)</span>;</li>
+<li>
+<a href="../chapters/functions.html#def-function">functions</a> of them, such as <span class="math inline">\(x + y\)</span>;</li>
+<li>equality between them;</li>
+<li>
+<a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> <span class="math inline">\(\forall\)</span> and <span class="math inline">\(\exists\)</span> over them.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-first-order-logic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (From “for all” to one element)</strong></span> Let <span class="math inline">\(P(x)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the elements of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>, and let <span class="math inline">\(a \in S\)</span>. The <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(a \in S\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(P(a)\)</span>: if <span class="math inline">\(P(x)\)</span> is true for every element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span>, then it is true for the element <span class="math inline">\(a\)</span>. For example, <span class="math inline">\(\forall x \in \mathbb{Z}, x^2 \ge 0\)</span> entails <span class="math inline">\(3^2 \ge 0\)</span>. <a href="#/def-propositional-logic">Propositional logic</a> alone cannot express this entailment, because it has no way to refer to the elements of <span class="math inline">\(S\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-first-order-name" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Why “first order”). </span>The variables of <a href="#/def-first-order-logic">first-order logic</a> stand for elements of a <a href="../chapters/sets.html#def-set">set</a>, a collection of objects that a later chapter defines, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
+<ul>
+<li>
+<a href="https://en.wikipedia.org/wiki/Second-order_logic">Second-order logic</a> adds variables for predicates, and quantifiers over them.</li>
+<li>
+<a href="https://plato.stanford.edu/entries/logic-higher-order/">Higher-order logic</a> adds variables for predicates about predicates, and so on up.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-induction-second-order" class="proof remark">
+<p><span class="proof-title"><em>Remark 10</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter defines them --> the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span> (also defined in a later chapter): if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="#/def-first-order-logic">First-order logic</a> can only state it as a schema: one separate axiom for each predicate that a formula can write down. Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
+</div>
+</section><section class="slide level2"><div id="def-formal-proof" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14 (Formal proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Formal_proof">formal proof</a></strong> <span class="citation" data-cites="wikipedia_formal_proof"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> is a <a href="#/def-proof">proof</a> written in propositional logic (<a href="#/def-propositional-logic" class="quarto-xref">Definition&nbsp;12</a>) or first-order logic (<a href="#/def-first-order-logic" class="quarto-xref">Definition&nbsp;13</a>) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> say.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="exm-formal-proof" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (A three-step formal proof)</strong></span> Suppose the allowed rules include “from <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>, conclude <span class="math inline">\(Q\)</span>”. Then this is a <a href="#/def-formal-proof">formal proof</a> of <span class="math inline">\(Q\)</span> from the assumptions <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>:</p>
+<ol type="1">
+<li>
+<span class="math inline">\(P\)</span> (assumption)</li>
+<li>
+<span class="math inline">\(P \Rightarrow Q\)</span> (assumption)</li>
+<li>
+<span class="math inline">\(Q\)</span> (from steps 1 and 2, by the rule above)</li>
+</ol>
+</div>
+</section><section class="slide level2"><div id="rem-other-logics" class="proof remark">
+<p><span class="proof-title"><em>Remark 11</em> (Other logics). </span><a href="#/def-propositional-logic">Propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a> are not the only logics. Each logic below adds to or changes one of them, and each has uses in computer science. This course does not teach them; the links lead to free introductions.</p>
+<ul>
+<li>
+<a href="https://plato.stanford.edu/entries/logic-modal/">Modal logic</a> adds two operators to propositional logic: <span class="math inline">\(\Box p\)</span>, read “necessarily <span class="math inline">\(p\)</span>”, and <span class="math inline">\(\Diamond p\)</span>, read “possibly <span class="math inline">\(p\)</span>”. The name comes from the <em>mode</em> in which a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true: necessarily, or only possibly. Temporal, epistemic and dynamic logic are modal logics that read <span class="math inline">\(\Box\)</span> in other ways.</li>
+<li>
+<a href="https://plato.stanford.edu/entries/logic-temporal/">Temporal logic</a> reads its operators as statements about time, such as “<span class="math inline">\(p\)</span> is true from now on” and “<span class="math inline">\(p\)</span> will be true at some point”. <a href="https://en.wikipedia.org/wiki/Model_checking">Model checking</a> tools state what a program or circuit must do in <a href="https://en.wikipedia.org/wiki/Linear_temporal_logic">linear temporal logic</a>, such as “every request is answered at some point”, and check that statement in every state the system can reach.</li>
+<li>
+<a href="https://plato.stanford.edu/entries/logic-epistemic/">Epistemic logic</a> reads <span class="math inline">\(\Box p\)</span> as “the agent knows <span class="math inline">\(p\)</span>”. It is used to reason about what each computer in a network knows about the others.</li>
+<li>
+<a href="https://plato.stanford.edu/entries/logic-dynamic/">Dynamic logic</a> gives one operator to each program <span class="math inline">\(\alpha\)</span>: <span class="math inline">\([\alpha] p\)</span> says that <span class="math inline">\(p\)</span> is true after every run of <span class="math inline">\(\alpha\)</span> that halts. It is used to prove that programs meet their specifications.</li>
+<li>
+<a href="https://plato.stanford.edu/entries/logic-intuitionistic/">Intuitionistic logic</a> is not a modal logic. It drops the law of the excluded middle, the <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a> <span class="math inline">\(p \lor (\neg p)\)</span>, so a proof that some <span class="math inline">\(x\)</span> exists must name or build that <span class="math inline">\(x\)</span>. A later chapter calls such a proof a <a href="../chapters/iff-existence-disproof.html#def-constructive-proof">constructive proof</a>. The <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard correspondence</a> matches its proofs with programs and its propositions with the types of those programs, which ties it to the <a href="https://morrison-lab.github.io/ifp/">functional programming</a> part of this course.</li>
+</ul>
+</div>
+</section></section><section><section id="sec-proof-by-cases" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Proof by cases</h1>
+
+</section><section class="slide level2"><div id="exr-consecutive-product" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>). Handle the two kinds separately.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="sol-consecutive-product" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<!-- restated-ok: the page uses this solution only as an example of proof by cases; no later step cites its result -->
+<p>Let <span class="math inline">\(n\)</span> be an integer. Every integer is <a href="../chapters/divisibility.html#rem-integer-closure">even or odd</a>, so one of these cases holds.</p>
+<p><strong>Case 1: <span class="math inline">\(n\)</span> is even.</strong> By the <a href="../chapters/divisibility.html#def-even-odd">definition of even</a>, <span class="math inline">\(n = 2 k\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-56e085ef" class="equation-anchor-auto"><span class="math display">\[
+n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).
+\]</span></span></p>
+<p><strong>Case 2: <span class="math inline">\(n\)</span> is odd.</strong> By the <a href="../chapters/divisibility.html#def-odd">definition of odd</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-77c4361f" class="equation-anchor-auto"><span class="math display">\[
+n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k + 2 = 2 (2 k^2 + 3 k + 1).
+\]</span></span></p>
+<p>In each case, <span class="math inline">\(n^2 + n\)</span> is <span class="math inline">\(2\)</span> times <a href="../chapters/divisibility.html#rem-integer-closure">an integer</a>, so <span class="math inline">\(n^2 + n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>.</p>
+</div>
+</section><section class="slide level2"><p><a href="#/fig-consecutive-product" class="quarto-xref">Figure&nbsp;1</a> plots <span class="math inline">\(n^2 + n\)</span> for the <a href="../chapters/divisibility.html#def-integers">integers</a> from <span class="math inline">\(-4\)</span> to <span class="math inline">\(4\)</span>, with each bar colored by the case of that proof that covers it.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="sc">-</span><span class="dv">4</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>values<span class="sc">$</span>product <span class="ot">&lt;-</span> values<span class="sc">$</span>n<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> values<span class="sc">$</span>n</span>
+<span id="cb3-3"><a aria-label="3"></a>values<span class="sc">$</span>case <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(values<span class="sc">$</span>n <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"n even"</span>, <span class="st">"n odd"</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>  values,</span>
+<span id="cb3-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> product, <span class="at">fill =</span> case, <span class="at">label =</span> product)</span>
+<span id="cb3-8"><a aria-label="8"></a>) <span class="sc">+</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(<span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb3-12"><a aria-label="12"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"n even"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>, <span class="st">"n odd"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span>)</span>
+<span id="cb3-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb3-15"><a aria-label="15"></a>    <span class="at">breaks =</span> values<span class="sc">$</span>n <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">expand =</span> ggplot2<span class="sc">::</span><span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))</span>
+<span id="cb3-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb3-21"><a aria-label="21"></a>    <span class="at">x =</span> <span class="st">"Integer, n"</span>,</span>
+<span id="cb3-22"><a aria-label="22"></a>    <span class="at">y =</span> <span class="st">"Product n(n + 1)"</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">fill =</span> <span class="cn">NULL</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-consecutive-product" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-consecutive-product-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, blue when <span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> and orange when <span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>. Every height is even.
+</figcaption><div aria-describedby="fig-consecutive-product-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="direct-proof_files/figure-html/consecutive-product-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each bar is n^2 + n for one integer n, blue when n is even and orange when n is odd. Every height is even."><img data-src="direct-proof_files/figure-html/consecutive-product-plot-1.png" alt="A bar chart of n squared plus n for each integer n from -4 to 4. Bars for even n are blue and bars for odd n are orange. The heights, labeled above the bars, are 12, 6, 2, 0, 0, 2, 6, 12 and 20, and every one of them is even." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><div id="def-proof-by-cases" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Proof by cases, proof by exhaustion)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Proof_by_cases">proof by cases</a></strong> <span class="citation" data-cites="wikipedia_proof_by_exhaustion"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>, also called a <strong><a href="https://en.wiktionary.org/wiki/proof_by_exhaustion">proof by exhaustion</a></strong>, of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> lists <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(C_1, \ldots, C_k\)</span>, the <em>cases</em>, shows that at least one of them is true, and proves <span class="math inline">\(C_i \Rightarrow Q\)</span> for each <span class="math inline">\(i\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>Trefor Bazett splits a proof into cases in <a href="https://www.youtube.com/watch?v=2A-EaY78bwc">Proof by Division Into Cases</a> (6 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Luvreet Sangha writes proofs by cases in <a href="https://www.youtube.com/watch?v=2Xc6px4AsVU">1.8.1 Proof by Cases</a> (9 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-two-cases" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;6</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;15</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
+<!-- no-figure: a pointer to a written proof; nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="exm-proof-by-cases" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (The square of a real number is nonnegative)</strong></span> Claim: for every <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span>, <span class="math inline">\(x^2 \ge 0\)</span>.</p>
+<p>Every real number <span class="math inline">\(x\)</span> satisfies <span class="math inline">\(x \ge 0\)</span> or <span class="math inline">\(x &lt; 0\)</span>, so these two cases cover every <span class="math inline">\(x\)</span>.</p>
+<p><strong>Case 1: <span class="math inline">\(x \ge 0\)</span>.</strong> Then <span class="math inline">\(x^2 = x \cdot x\)</span> is a product of two nonnegative numbers, <!-- check-term-links: allow --> so <span class="math inline">\(x^2 \ge 0\)</span>.</p>
+<p><strong>Case 2: <span class="math inline">\(x &lt; 0\)</span>.</strong> Then <span class="math inline">\(-x &gt; 0\)</span>, and</p>
+<p><span id="eqn-8f4fa647" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+x^2
+&amp;= x \cdot x
+&amp;&amp; \text{(definition of } x^2 \text{)}
+\\&amp;= (-x) \cdot(-x)
+&amp;&amp; \text{(the two minus signs cancel)}
+\end{aligned}
+\]</span></span></p>
+<p>is a product of two positive numbers, so <span class="math inline">\(x^2 &gt; 0\)</span>, and in particular <span class="math inline">\(x^2 \ge 0\)</span>.</p>
+<p>The claim holds in both cases, so it holds for every real number <span class="math inline">\(x\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-max-min" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-max-min" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
+\max(x, y) + \min(x, y) = y + x = x + y.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="rem-wlog" class="proof remark">
+<p><span class="proof-title"><em>Remark 12</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;15</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
+</div>
+</section><section class="slide level2"><div id="read-direct-proof" class="reading" title="Another take">
+<ul>
+<li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.</li>
+<li>
+<span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is a structured introduction to proof techniques such as <a href="#/def-direct-proof">direct proof</a>, <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, and induction.</li>
+<li>Daniel Solow’s <a href="https://faculty.weatherhead.case.edu/dxs8/htradp.html"><em>How to Read and Do Proofs</em></a> (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-direct-proof-more" class="reading" title="Another take, continued">
+<ul>
+<li>Stanford’s <a href="https://web.stanford.edu/class/cs103/">CS 103</a> posts short guides to writing proofs, among them a guide to proofs and a <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/proofwriting_checklist">proofwriting checklist</a> of eight items to check in every proof.</li>
+<li>Barker-Plummer, Barwise and Etchemendy’s <a href="https://www.gradegrinder.net/Products/lpl-index.html"><em>Language, Proof and Logic</em></a> (2nd edition, CSLI Publications) teaches informal proof beside formal proof, with methods of proof for quantifiers in Chapter 12. The book is not free, so this reading is optional.</li>
+<li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a> closes its proof chapter with <a href="https://icsatkcc.github.io/DM4CS/section5_4-proof-review.html">a review of methods of proof</a> in Section 5.4.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-proofs" class="reading" title="Going further">
+<ul>
+<li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span> treats proofs as <a href="#/def-formal-proof">formal proofs</a> in <a href="#/def-propositional-logic">propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a>.</li>
+</ul>
+<p>Proof assistants, in which a computer checks every step of a <a href="#/def-formal-proof">formal proof</a>:</p>
+<ul>
+<li>
+<a href="https://lean-lang.org">Lean</a> is a programming language and proof assistant. Its official tutorial, <a href="https://lean-lang.org/theorem_proving_in_lean4/"><em>Theorem Proving in Lean 4</em></a>, teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, teaches Lean as a programming language, for readers who already program.</li>
+<li>
+<a href="https://leanprover-community.github.io/">Mathlib</a> is the Lean community’s library of formalized mathematics, from logic and sets to analysis and probability, with <a href="https://leanprover-community.github.io/mathlib4_docs">searchable documentation</a> and <a href="https://github.com/leanprover-community/mathlib4">source code</a>. The community’s textbook <a href="https://leanprover-community.github.io/mathematics_in_lean/"><em>Mathematics in Lean</em></a> teaches how to prove theorems with Mathlib.</li>
+<li>Daniel Velleman’s <a href="https://djvelleman.github.io/HTPIwL/"><em>How To Prove It with Lean</em></a>, free online, works the proofs of <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> in Lean, from logic and sets to relations, functions, induction and number theory.</li>
+<li>Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s <a href="https://leanprover-community.github.io/logic_and_proof/"><em>Logic and Proof</em></a>, free online, teaches <a href="#/def-propositional-logic">propositional logic</a>, <a href="#/def-first-order-logic">first-order logic</a>, sets, relations, functions and induction, first on paper and then in Lean.</li>
+<li>Heather Macbeth’s <a href="https://hrmacbeth.github.io/math2001/"><em>The Mechanics of Proof</em></a>, free online, teaches proof writing in Lean, from calculations through parity, divisibility, induction, functions, sets and relations.</li>
+<li>Prabhakar Ragde’s <a href="https://cs.uwaterloo.ca/~plragde/flaneries/LACI/"><em>Logic and Computation Intertwined</em></a>, free online, has the reader build a small proof assistant in <a href="https://racket-lang.org/">Racket</a>, the language of the course labs.</li>
+<li>Lean is not the only proof assistant. <a href="https://isabelle.in.tum.de">Isabelle</a> is another, with a simpler type system than Lean’s. In <a href="https://lawrencecpaulson.github.io/2026/04/23/Why_not_Lean.html">“Why not just use Lean?”</a> (2026), <!-- check-avoided-words: allow --> Lawrence Paulson, one of Isabelle’s authors, traces computer-checked mathematics back to the 1960s, decades before Lean, and argues for proofs written for people to read. It is one author’s opinion, written for researchers who choose a proof assistant. Read it for its history, and skip the parts on type theory.</li>
+</ul>
+<p>Optional free browser games in which you prove theorems in Lean, with nothing to install, on the same server as the <a href="https://adam.math.hhu.de/g/leanprover-community/nng4">Natural Number Game</a>:</p>
+<ul>
+<li>
+<a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> by the author of the book <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> covers the <a href="../chapters/set-operations.html#def-union">union</a>, <a href="../chapters/set-operations.html#def-intersection">intersection</a> and <a href="../chapters/set-operations.html#def-complement">complement</a> of <a href="../chapters/sets.html#def-set">sets</a>.</li>
+<li>
+<a href="https://adam.math.hhu.de/g/trequetrum/lean4game-logic">A Lean Intro to Logic</a> teaches constructive logic by introducing and eliminating each <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a>, first with terms and then with tactics.</li>
+<li>
+<a href="https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game">Knights And Knaves Game</a> poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean while you solve them.</li>
+<li>
+<a href="https://adam.math.hhu.de/g/emilyriehl/reintroductiontoproofs">Reintroduction to Proofs</a> by Emily Riehl is an introduction to proofs in dependent type theory. Its <a href="https://adam.math.hhu.de/g/emilyriehl/verbosereintroductiontoproofs">Verbose Lean edition</a> has the same levels, with the proofs written in controlled English.</li>
+<li>
+<a href="https://adam.math.hhu.de/g/k88-b/numbertheorygame">Number Theory Game</a> covers divisibility and modular arithmetic, which the notes treat under <a href="../chapters/divisibility.html#def-divides">divisibility</a> and <a href="../chapters/divisibility.html#def-congruence">congruence</a>.</li>
+</ul>
+<p>Free course materials on formal logic:</p>
+<ul>
+<li>Thomas Icard’s <a href="https://web.stanford.edu/~icard/phil150">Phil 150/250, Mathematical Logic course notes</a> (Stanford) review sets, relations and functions, then cover propositional, modal and first-order logic.</li>
+<li>John Wilcox’s <a href="http://web.archive.org/web/20260919135840/https://www.johnwilcox.org/logic.html">logic handouts (archived copy)</a> supplement the same Stanford course, with a handout per week on the syntax and semantics of propositional and first-order logic, natural deduction and metalogic.</li>
+<li>Eric Pacuit’s <a href="https://cs.stanford.edu/~epacuit/classes/phil151winter09.html">Phil 151: First Order Logic</a> (Stanford, Winter 2009) posts a syllabus, a modal logic study guide and problem sets.</li>
+</ul>
+<p>Courses at Western Washington University:</p>
+<ul>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=166946">PHIL 201, Logic I</a> builds a symbolic language and a <a href="#/def-formal-proof">formal proof</a> system, and uses them to assess arguments. <!-- check-term-links: allow: arguments in the logical sense, not the argument of a function -->
+</li>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164752">PHIL 202, Logic II</a> extends PHIL 201 to natural deduction with <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a>, <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, relations, and identity. <!-- check-term-links: allow: identity is the logical equality relation, not an identity function -->
+</li>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164348">MATH 302, Introduction to Proofs Via Number Theory</a> teaches proof writing through the properties of <a href="../chapters/divisibility.html#def-integers">integers</a>, <a href="../chapters/contrapositive-contradiction.html#def-prime">prime numbers</a>, the Euclidean <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>, and congruences. Amites Sarkar’s <a href="https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf">Winter 2025 syllabus</a> describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.</li>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165293">MATH 309, Introduction to Proof in Discrete Mathematics</a> teaches proof writing through logic, sets, functions, <a href="../chapters/functions.html#def-sequence">sequences</a>, counting, and graph theory. Its <a href="https://morrison-lab.github.io/swc/course/MATH-309.html">course explorer page</a> lists its past offerings, and Branko Ćurgus’s <a href="https://faculty.curgus.wwu.edu/Courses/309_201910/309.html">Winter 2019 course site</a> posts its daily topics and exercise lists.</li>
+</ul>
+</div>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-bloch2006binarysearch" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">J. Bloch, <span>“Extra, extra — read all about it: Nearly all binary searches and mergesorts are broken.”</span> Google Research Blog, Jun. 2006. Available: <a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/</a>
+</div>
+</div>
+<div id="ref-wikipedia_mathematical_proof" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Mathematical proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Mathematical_proof">https://en.wikipedia.org/wiki/Mathematical_proof</a>
+</div>
+</div>
+<div id="ref-wikipedia_theorem" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Theorem">https://en.wikipedia.org/wiki/Theorem</a>
+</div>
+</div>
+<div id="ref-wikipedia_lemma_mathematics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Lemma (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Lemma_(mathematics)">https://en.wikipedia.org/wiki/Lemma_(mathematics)</a>
+</div>
+</div>
+<div id="ref-wikipedia_corollary" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Corollary — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Corollary">https://en.wikipedia.org/wiki/Corollary</a>
+</div>
+</div>
+<div id="ref-wikipedia_direct_proof" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Direct proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Direct_proof">https://en.wikipedia.org/wiki/Direct_proof</a>
+</div>
+</div>
+<div id="ref-bazettdiscrete" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">T. Bazett, <span>“Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).”</span> YouTube playlist. Available: <a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS">https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS</a>
+</div>
+</div>
+<div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">L. Sangha, <span>“Discrete math (full course), math 51, santa clara university.”</span> YouTube playlist, 2024. Available: <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>
+</div>
+</div>
+<div id="ref-leighton2010mcs" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">
+<span class="nocase">T. Leighton and M. van Dijk</span>, <span>“6.042J mathematics for computer science, fall 2010: Video lectures.”</span> MIT OpenCourseWare, 2010. Available: <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/</a>
+</div>
+</div>
+<div id="ref-wikipedia_propositional_calculus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Propositional calculus — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Propositional_calculus">https://en.wikipedia.org/wiki/Propositional_calculus</a>
+</div>
+</div>
+<div id="ref-wikipedia_first_order_logic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“First-order logic — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/First-order_logic">https://en.wikipedia.org/wiki/First-order_logic</a>
+</div>
+</div>
+<div id="ref-wikipedia_formal_proof" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Formal proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Formal_proof">https://en.wikipedia.org/wiki/Formal_proof</a>
+</div>
+</div>
+<div id="ref-wikipedia_proof_by_exhaustion" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Proof by exhaustion — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Proof_by_exhaustion">https://en.wikipedia.org/wiki/Proof_by_exhaustion</a>
+</div>
+</div>
+<div id="ref-velleman2019prove" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">D. J. Velleman, <em>How to prove it: A structured approach</em>, 3rd ed. Cambridge University Press, 2019. doi: <a href="https://doi.org/10.1017/9781108539890">10.1017/9781108539890</a>.</div>
+</div>
+<div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div>
+<div class="csl-right-inline">D. Barker-Plummer, J. Barwise, and J. Etchemendy, <em>Language, proof and logic</em>, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>
+</div>
+</div>
+</div>
+
+
+<script>
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
+
+function getDefaultAnchorTemplate() {
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  if (!defaultAnchor) {
+    return null;
+  }
+
+  return {
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
+    style: defaultAnchor.getAttribute("style")
+  };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
+}
+
+function alignEquationAnchorWithDefault(anchor, template) {
+  if (!anchor) {
+    return;
+  }
+
+  anchor.classList.remove("external");
+  anchor.classList.add("no-external");
+
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = "";
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
+  }
+
+  if (template && template.style) {
+    anchor.setAttribute("style", template.style);
+  } else {
+    anchor.removeAttribute("style");
+  }
+}
+
+function alignEquationAnchorsWithDefault() {
+  const template = getDefaultAnchorTemplate();
+  document.querySelectorAll("a.equation-anchor").forEach(function (anchor) {
+    alignEquationAnchorWithDefault(anchor, template);
+  });
+}
+
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
+      return;
+    }
+
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
+      return;
+    }
+
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
+    if (!id) {
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
+    }
+
+    target.classList.add("equation-anchor-target");
+
+    const anchor = document.createElement("a");
+    anchor.className = "equation-anchor anchorjs-link";
+    anchor.href = "#" + id;
+    anchor.setAttribute("aria-label", "Permalink to this equation");
+    target.appendChild(anchor);
+  });
+
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
+</script><script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script></section></section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || folds.length !== panes.length || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/mcs\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+</body></html>

@@ -1,0 +1,5293 @@
+{
+ "site": "mcs",
+ "pages": "chapters/",
+ "base": "https://morrison-lab.github.io/mcs/chapters/",
+ "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "Logic",
+   "pages": [
+    {
+     "page": "propositional-logic",
+     "title": "Propositional Logic"
+    },
+    {
+     "page": "predicates-quantifiers",
+     "title": "Predicates and Quantifiers"
+    },
+    {
+     "page": "equivalence-negation",
+     "title": "Logical Equivalence and Negation"
+    }
+   ]
+  },
+  {
+   "title": "Proofs",
+   "pages": [
+    {
+     "page": "rules-of-inference",
+     "title": "Rules of Inference"
+    },
+    {
+     "page": "divisibility",
+     "title": "Divisibility"
+    },
+    {
+     "page": "direct-proof",
+     "title": "Direct Proof"
+    },
+    {
+     "page": "contrapositive-contradiction",
+     "title": "Contrapositive and Contradiction"
+    },
+    {
+     "page": "iff-existence-disproof",
+     "title": "Proving Non-Conditional Statements"
+    }
+   ]
+  },
+  {
+   "title": "Sets",
+   "pages": [
+    {
+     "page": "sets",
+     "title": "Sets"
+    },
+    {
+     "page": "subsets",
+     "title": "Subsets"
+    },
+    {
+     "page": "cartesian-products",
+     "title": "Cartesian Products"
+    },
+    {
+     "page": "set-operations",
+     "title": "Set Operations"
+    },
+    {
+     "page": "set-proofs",
+     "title": "Proofs with Sets"
+    }
+   ]
+  },
+  {
+   "title": "Functions",
+   "pages": [
+    {
+     "page": "functions",
+     "title": "Functions"
+    },
+    {
+     "page": "cardinality",
+     "title": "Cardinality"
+    },
+    {
+     "page": "expressions-algorithms",
+     "title": "Expressions and Algorithms"
+    }
+   ]
+  },
+  {
+   "title": "Induction and Recursion",
+   "pages": [
+    {
+     "page": "induction",
+     "title": "Mathematical Induction"
+    },
+    {
+     "page": "loop-invariants",
+     "title": "Loop Invariants"
+    },
+    {
+     "page": "recursion",
+     "title": "Recursion"
+    }
+   ]
+  },
+  {
+   "title": "Recurrences and Growth",
+   "pages": [
+    {
+     "page": "recurrences-growth",
+     "title": "Recurrence Relations"
+    },
+    {
+     "page": "asymptotic-notation",
+     "title": "Asymptotic Notation"
+    },
+    {
+     "page": "growth-rates",
+     "title": "Growth Rates"
+    }
+   ]
+  },
+  {
+   "title": "Counting",
+   "pages": [
+    {
+     "page": "counting",
+     "title": "Counting"
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "mcs/asymptotic-notation#def-big-o",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-o",
+   "kind": "def",
+   "title": "Big-O",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-big-omega",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-omega",
+   "kind": "def",
+   "title": "Big-Omega",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-big-theta",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-big-theta",
+   "kind": "def",
+   "title": "Big-Theta",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-little-o",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-little-o",
+   "kind": "def",
+   "title": "Little-o (dominates)",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/asymptotic-notation#def-witness",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-witness",
+   "kind": "def",
+   "title": "Witnesses",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/asymptotic-notation#thm-lhopital",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "thm-lhopital",
+   "kind": "thm",
+   "title": "L'H\u00f4pital's rule: if $F'(x) / G'(x) \\to L$, then $F(x) / G(x) \\to L$",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/asymptotic-notation#thm-limit-test",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "thm-limit-test",
+   "kind": "thm",
+   "title": "Limit test: a finite limit of $\\abs{f(n)} / \\abs{g(n)}$ makes $f(n) = O(g(n))$",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/asymptotic-notation#thm-sum-rule",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "thm-sum-rule",
+   "kind": "thm",
+   "title": "Sums of big-O functions",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/cardinality#def-cardinality",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-cardinality",
+   "kind": "def",
+   "title": "Cardinality",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/cardinality#def-countable-set",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-countable-set",
+   "kind": "def",
+   "title": "Countable set",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/cardinality#def-countably-infinite",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-countably-infinite",
+   "kind": "def",
+   "title": "Countably infinite set",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/cardinality#def-finite-set",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-finite-set",
+   "kind": "def",
+   "title": "Finite set",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/cardinality#def-infinite-set",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-infinite-set",
+   "kind": "def",
+   "title": "Infinite set",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/cardinality#thm-reals-uncountable",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "thm-reals-uncountable",
+   "kind": "thm",
+   "title": "The real numbers are not countable",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/cartesian-products#def-cartesian-product",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-cartesian-product",
+   "kind": "def",
+   "title": "Cartesian product",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/cartesian-products#def-cartesian-product-many",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-cartesian-product-many",
+   "kind": "def",
+   "title": "Cartesian product of several sets",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/cartesian-products#def-ordered-pair",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-ordered-pair",
+   "kind": "def",
+   "title": "Ordered pair",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/cartesian-products#def-tuple",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-tuple",
+   "kind": "def",
+   "title": "Tuple",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-contrapositive",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-contrapositive",
+   "kind": "def",
+   "title": "Contrapositive",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-irrational-numbers",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-irrational-numbers",
+   "kind": "def",
+   "title": "Irrational numbers",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-prime",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-prime",
+   "kind": "def",
+   "title": "Prime number",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-proof-by-contradiction",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-proof-by-contradiction",
+   "kind": "def",
+   "title": "Proof by contradiction",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-proof-by-contrapositive",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-proof-by-contrapositive",
+   "kind": "def",
+   "title": "Proof by contrapositive",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-rational-numbers",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-rational-numbers",
+   "kind": "def",
+   "title": "Rational numbers",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#thm-contradiction-works",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "thm-contradiction-works",
+   "kind": "thm",
+   "title": "Why a proof by contradiction works",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#thm-contrapositive",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "thm-contrapositive",
+   "kind": "thm",
+   "title": "A conditional is equivalent to its contrapositive",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#thm-infinitely-many-primes",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "thm-infinitely-many-primes",
+   "kind": "thm",
+   "title": "There are infinitely many primes",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#thm-prime-divisor",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "thm-prime-divisor",
+   "kind": "thm",
+   "title": "Every integer above one has a prime divisor",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#thm-proof-by-contradiction",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "thm-proof-by-contradiction",
+   "kind": "thm",
+   "title": "A proof by contradiction proves its proposition",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#thm-sqrt-two",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "thm-sqrt-two",
+   "kind": "thm",
+   "title": "$\\sqrt{2}$ is irrational",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/counting#def-derangement",
+   "site": "mcs",
+   "page": "counting",
+   "div": "def-derangement",
+   "kind": "def",
+   "title": "Derangement",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/counting#def-permutation",
+   "site": "mcs",
+   "page": "counting",
+   "div": "def-permutation",
+   "kind": "def",
+   "title": "Permutation, $k$-permutation",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/counting#thm-addition-principle",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-addition-principle",
+   "kind": "thm",
+   "title": "Addition principle: the size of a union of two disjoint finite sets is the sum of their sizes",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/counting#thm-binomial-formula",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-binomial-formula",
+   "kind": "thm",
+   "title": "The binomial coefficient $\\binomial{n}{k}$ equals $\\frac{\\factorial{n}}{\\factorial{k} \\, \\factorial{(n - k)}}$",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/counting#thm-derangements-count",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-derangements-count",
+   "kind": "thm",
+   "title": "The number of derangements of $n$ numbers is $\\factorial{n} \\sum_{k=0}^{n} \\frac{(-1)^k}{\\factorial{k}}$ <!-- check-exercise-before-result: allow -->",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/counting#thm-inclusion-exclusion",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-inclusion-exclusion",
+   "kind": "thm",
+   "title": "Inclusion-exclusion: the size of a union of two finite sets is the sum of their sizes minus the size of their intersection",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/counting#thm-permutations-count",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-permutations-count",
+   "kind": "thm",
+   "title": "A set of $n$ elements has $\\frac{\\factorial{n}}{\\factorial{(n - k)}}$ $k$-permutations",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/counting#thm-pigeonhole",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-pigeonhole",
+   "kind": "thm",
+   "title": "Pigeonhole principle: two different elements of a larger finite set have the same image under a function to a smaller set",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/counting#thm-product-principle",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-product-principle",
+   "kind": "thm",
+   "title": "Product principle: the size of a Cartesian product of two finite sets is the product of their sizes",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/counting#thm-tuples-count",
+   "site": "mcs",
+   "page": "counting",
+   "div": "thm-tuples-count",
+   "kind": "thm",
+   "title": "There are $n^k$ $k$-tuples of elements of a set of $n$ elements",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/direct-proof#def-axiom",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-axiom",
+   "kind": "def",
+   "title": "Axiom",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/direct-proof#def-conjecture",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-conjecture",
+   "kind": "def",
+   "title": "Conjecture",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/direct-proof#def-corollary",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-corollary",
+   "kind": "def",
+   "title": "Corollary",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/direct-proof#def-definition",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-definition",
+   "kind": "def",
+   "title": "Definition",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/direct-proof#def-derivation",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-derivation",
+   "kind": "def",
+   "title": "Derivation",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/direct-proof#def-direct-proof",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-direct-proof",
+   "kind": "def",
+   "title": "Direct proof",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/direct-proof#def-equivalent-definitions",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-equivalent-definitions",
+   "kind": "def",
+   "title": "Equivalent definitions",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/direct-proof#def-first-order-logic",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-first-order-logic",
+   "kind": "def",
+   "title": "First-order logic",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "mcs/direct-proof#def-formal-proof",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-formal-proof",
+   "kind": "def",
+   "title": "Formal proof",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "mcs/direct-proof#def-lemma",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-lemma",
+   "kind": "def",
+   "title": "Lemma",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/direct-proof#def-proof",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-proof",
+   "kind": "def",
+   "title": "Proof",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/direct-proof#def-proof-by-cases",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-proof-by-cases",
+   "kind": "def",
+   "title": "Proof by cases, proof by exhaustion",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "mcs/direct-proof#def-propositional-logic",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-propositional-logic",
+   "kind": "def",
+   "title": "Propositional logic",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/direct-proof#def-result",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-result",
+   "kind": "def",
+   "title": "Result",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/direct-proof#def-theorem",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-theorem",
+   "kind": "def",
+   "title": "Theorem",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/direct-proof#thm-derivation-chain",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "thm-derivation-chain",
+   "kind": "thm",
+   "title": "What a derivation shows",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/divisibility#def-congruence",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-congruence",
+   "kind": "def",
+   "title": "Congruence modulo $n$",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/divisibility#def-divides",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-divides",
+   "kind": "def",
+   "title": "Divides",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/divisibility#def-even-odd",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-even-odd",
+   "kind": "def",
+   "title": "Even integer",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/divisibility#def-inequality",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-inequality",
+   "kind": "def",
+   "title": "Inequality",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/divisibility#def-integers",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-integers",
+   "kind": "def",
+   "title": "Integers",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/divisibility#def-negative-integer",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-negative-integer",
+   "kind": "def",
+   "title": "Negative integers",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/divisibility#def-odd",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-odd",
+   "kind": "def",
+   "title": "Odd integer",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/divisibility#def-positive-integer",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-positive-integer",
+   "kind": "def",
+   "title": "Positive integers",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/divisibility#def-remainder",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-remainder",
+   "kind": "def",
+   "title": "Remainder, $\\remainderf{a}{n}$",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/divisibility#thm-congruence-divides",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "thm-congruence-divides",
+   "kind": "thm",
+   "title": "Two integers are congruent modulo $n$ exactly when $n \\mid (a - b)$",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/divisibility#thm-quotient-remainder",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "thm-quotient-remainder",
+   "kind": "thm",
+   "title": "Each integer is $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/equivalence-negation#cor-conditional-as-or",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "cor-conditional-as-or",
+   "kind": "cor",
+   "title": "A conditional without the arrow",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/equivalence-negation#def-contradiction",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "def-contradiction",
+   "kind": "def",
+   "title": "Contradiction",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/equivalence-negation#def-logically-equivalent",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "def-logically-equivalent",
+   "kind": "def",
+   "title": "Logically equivalent",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/equivalence-negation#def-nand",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "def-nand",
+   "kind": "def",
+   "title": "NAND",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/equivalence-negation#def-tautology",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "def-tautology",
+   "kind": "def",
+   "title": "Tautology",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-de-morgan-disjunction",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-de-morgan-disjunction",
+   "kind": "thm",
+   "title": "De Morgan's law for a disjunction",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-de-morgan-logic",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-de-morgan-logic",
+   "kind": "thm",
+   "title": "De Morgan's law for a conjunction",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-distributive",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-distributive",
+   "kind": "thm",
+   "title": "Distributive laws for propositions",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-double-negation",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-double-negation",
+   "kind": "thm",
+   "title": "Double negation",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-equivalence-iff",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-equivalence-iff",
+   "kind": "thm",
+   "title": "Equivalence is a tautological biconditional",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-nand-universal",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-nand-universal",
+   "kind": "thm",
+   "title": "Not, and, and or can each be written with NAND alone",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-negate-conditional",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-negate-conditional",
+   "kind": "thm",
+   "title": "Negating a conditional",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-negate-existential",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-negate-existential",
+   "kind": "thm",
+   "title": "De Morgan's law for an existential quantifier",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-negate-quantifiers",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-negate-quantifiers",
+   "kind": "thm",
+   "title": "De Morgan's law for a universal quantifier",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "mcs/equivalence-negation#thm-substitution-logic",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "thm-substitution-logic",
+   "kind": "thm",
+   "title": "Replacing a part by an equivalent part",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-algorithm",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-algorithm",
+   "kind": "def",
+   "title": "Algorithm",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-computes",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-computes",
+   "kind": "def",
+   "title": "Computes",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-denotes",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-denotes",
+   "kind": "def",
+   "title": "Denotes",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-expression",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-expression",
+   "kind": "def",
+   "title": "Expression",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-parse-tree",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-parse-tree",
+   "kind": "def",
+   "title": "Parse tree",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/functions#def-argument",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-argument",
+   "kind": "def",
+   "title": "Argument, input",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/functions#def-closed-under",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-closed-under",
+   "kind": "def",
+   "title": "Closed under an operation",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "mcs/functions#def-codomain",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-codomain",
+   "kind": "def",
+   "title": "Codomain",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/functions#def-composition",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-composition",
+   "kind": "def",
+   "title": "Composition",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "mcs/functions#def-constant",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-constant",
+   "kind": "def",
+   "title": "Constant of a function",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/functions#def-domain",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-domain",
+   "kind": "def",
+   "title": "Domain",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/functions#def-elementwise-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-elementwise-function",
+   "kind": "def",
+   "title": "Elementwise application of a function to a vector",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/functions#def-finite-sequence",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-finite-sequence",
+   "kind": "def",
+   "title": "Finite sequence",
+   "external": false,
+   "position": 24
+  },
+  {
+   "id": "mcs/functions#def-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-function",
+   "kind": "def",
+   "title": "Function, map, mapping, transformation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/functions#def-functional",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-functional",
+   "kind": "def",
+   "title": "Functional",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/functions#def-graph",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-graph",
+   "kind": "def",
+   "title": "Graph of a function",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/functions#def-image",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-image",
+   "kind": "def",
+   "title": "Image of an element",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/functions#def-image-of-subset",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-image-of-subset",
+   "kind": "def",
+   "title": "Image of a subset",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/functions#def-inner-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-inner-function",
+   "kind": "def",
+   "title": "Inner function",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "mcs/functions#def-inverse-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-inverse-function",
+   "kind": "def",
+   "title": "Inverse function",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "mcs/functions#def-logistic-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-logistic-function",
+   "kind": "def",
+   "title": "Logistic function, sigmoid, expit",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "mcs/functions#def-operation",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-operation",
+   "kind": "def",
+   "title": "Operation",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "mcs/functions#def-operator",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-operator",
+   "kind": "def",
+   "title": "Operator",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/functions#def-outer-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-outer-function",
+   "kind": "def",
+   "title": "Outer function",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "mcs/functions#def-preimage",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-preimage",
+   "kind": "def",
+   "title": "Preimage, inverse image",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "mcs/functions#def-range",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-range",
+   "kind": "def",
+   "title": "Range",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "mcs/functions#def-relation",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-relation",
+   "kind": "def",
+   "title": "Relation",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/functions#def-sequence",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-sequence",
+   "kind": "def",
+   "title": "Sequence",
+   "external": false,
+   "position": 22
+  },
+  {
+   "id": "mcs/functions#def-sequence-term",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-sequence-term",
+   "kind": "def",
+   "title": "Term of a sequence",
+   "external": false,
+   "position": 23
+  },
+  {
+   "id": "mcs/functions#def-value",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-value",
+   "kind": "def",
+   "title": "Value, output",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/growth-rates#def-factorial",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "def-factorial",
+   "kind": "def",
+   "title": "Factorial",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/growth-rates#def-logarithm",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "Logarithm",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/growth-rates#thm-big-o-transitive",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "thm-big-o-transitive",
+   "kind": "thm",
+   "title": "If $f(n) = \\bigO{g(n)}$ and $g(n) = \\bigO{h(n)}$, then $f(n) = \\bigO{h(n)}$",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/growth-rates#thm-growth-chain",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "thm-growth-chain",
+   "kind": "thm",
+   "title": "A chain of growth rates",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/growth-rates#thm-polynomial-big-o",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "thm-polynomial-big-o",
+   "kind": "thm",
+   "title": "A polynomial of degree $d$ is big-O of $n^d$",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/iff-existence-disproof#def-constructive-proof",
+   "site": "mcs",
+   "page": "iff-existence-disproof",
+   "div": "def-constructive-proof",
+   "kind": "def",
+   "title": "Constructive proof",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/iff-existence-disproof#def-disproof",
+   "site": "mcs",
+   "page": "iff-existence-disproof",
+   "div": "def-disproof",
+   "kind": "def",
+   "title": "Disproof",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/iff-existence-disproof#def-nonconstructive-proof",
+   "site": "mcs",
+   "page": "iff-existence-disproof",
+   "div": "def-nonconstructive-proof",
+   "kind": "def",
+   "title": "Non-constructive proof",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/iff-existence-disproof#thm-biconditional-split",
+   "site": "mcs",
+   "page": "iff-existence-disproof",
+   "div": "thm-biconditional-split",
+   "kind": "thm",
+   "title": "A biconditional is two conditionals",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/iff-existence-disproof#thm-equivalent-cycle",
+   "site": "mcs",
+   "page": "iff-existence-disproof",
+   "div": "thm-equivalent-cycle",
+   "kind": "thm",
+   "title": "A cycle of conditionals",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/induction#def-fibonacci-sequence",
+   "site": "mcs",
+   "page": "induction",
+   "div": "def-fibonacci-sequence",
+   "kind": "def",
+   "title": "Fibonacci sequence",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/induction#def-prime-factorization",
+   "site": "mcs",
+   "page": "induction",
+   "div": "def-prime-factorization",
+   "kind": "def",
+   "title": "Prime factorization",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/induction#def-proof-by-induction",
+   "site": "mcs",
+   "page": "induction",
+   "div": "def-proof-by-induction",
+   "kind": "def",
+   "title": "Proof by induction",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/induction#def-recursive-sequence",
+   "site": "mcs",
+   "page": "induction",
+   "div": "def-recursive-sequence",
+   "kind": "def",
+   "title": "Recursively defined sequence",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/induction#def-strong-induction",
+   "site": "mcs",
+   "page": "induction",
+   "div": "def-strong-induction",
+   "kind": "def",
+   "title": "Proof by strong induction",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/induction#thm-chocolate",
+   "site": "mcs",
+   "page": "induction",
+   "div": "thm-chocolate",
+   "kind": "thm",
+   "title": "Breaking a chocolate bar takes one break fewer than its squares",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/induction#thm-even-or-odd",
+   "site": "mcs",
+   "page": "induction",
+   "div": "thm-even-or-odd",
+   "kind": "thm",
+   "title": "Every integer is even or odd, and none is both",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/induction#thm-fundamental-arithmetic",
+   "site": "mcs",
+   "page": "induction",
+   "div": "thm-fundamental-arithmetic",
+   "kind": "thm",
+   "title": "Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/loop-invariants#def-correct-algorithm",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-correct-algorithm",
+   "kind": "def",
+   "title": "Correct algorithm",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/loop-invariants#def-floor",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-floor",
+   "kind": "def",
+   "title": "Floor",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/loop-invariants#def-loop-guard",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-loop-guard",
+   "kind": "def",
+   "title": "Guard of a loop",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/loop-invariants#def-loop-invariant",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-loop-invariant",
+   "kind": "def",
+   "title": "Loop invariant",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/loop-invariants#def-loop-variant",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-loop-variant",
+   "kind": "def",
+   "title": "Loop variant",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/loop-invariants#def-postcondition",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-postcondition",
+   "kind": "def",
+   "title": "Postcondition",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/loop-invariants#def-precondition",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "def-precondition",
+   "kind": "def",
+   "title": "Precondition",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/loop-invariants#thm-loop-invariant",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "thm-loop-invariant",
+   "kind": "thm",
+   "title": "The loop invariant theorem",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/loop-invariants#thm-variant-terminates",
+   "site": "mcs",
+   "page": "loop-invariants",
+   "div": "thm-variant-terminates",
+   "kind": "thm",
+   "title": "A loop with a variant stops",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-counterexample",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-counterexample",
+   "kind": "def",
+   "title": "Counterexample",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-domain-of-discourse",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-domain-of-discourse",
+   "kind": "def",
+   "title": "Domain of discourse, universe of discourse",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-existential-quantifier",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-existential-quantifier",
+   "kind": "def",
+   "title": "Existential quantifier",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-quantifier",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-quantifier",
+   "kind": "def",
+   "title": "Quantifier",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-universal-quantifier",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-universal-quantifier",
+   "kind": "def",
+   "title": "Universal quantifier",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-vacuous-truth",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-vacuous-truth",
+   "kind": "def",
+   "title": "Vacuous truth",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/propositional-logic#def-and",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-and",
+   "kind": "def",
+   "title": "And",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/propositional-logic#def-converse",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-converse",
+   "kind": "def",
+   "title": "Converse",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/propositional-logic#def-declarative-sentence",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-declarative-sentence",
+   "kind": "def",
+   "title": "Declarative sentence",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/propositional-logic#def-iff",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-iff",
+   "kind": "def",
+   "title": "If and only if",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/propositional-logic#def-implies",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-implies",
+   "kind": "def",
+   "title": "Implies",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/propositional-logic#def-logical-connective",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-logical-connective",
+   "kind": "def",
+   "title": "Logical connective",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/propositional-logic#def-necessary-condition",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-necessary-condition",
+   "kind": "def",
+   "title": "Necessary condition",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/propositional-logic#def-necessary-sufficient",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-necessary-sufficient",
+   "kind": "def",
+   "title": "Necessary and sufficient condition",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "mcs/propositional-logic#def-not",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-not",
+   "kind": "def",
+   "title": "Not",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/propositional-logic#def-or",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-or",
+   "kind": "def",
+   "title": "Or",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/propositional-logic#def-predicate",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-predicate",
+   "kind": "def",
+   "title": "Predicate",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/propositional-logic#def-proposition",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-proposition",
+   "kind": "def",
+   "title": "Proposition, statement",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/propositional-logic#def-sufficient-condition",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-sufficient-condition",
+   "kind": "def",
+   "title": "Sufficient condition",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/propositional-logic#def-truth-table",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-truth-table",
+   "kind": "def",
+   "title": "Truth table",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/recurrences-growth#def-closed-form",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-closed-form",
+   "kind": "def",
+   "title": "Closed form",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/recurrences-growth#def-closed-form-expression",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-closed-form-expression",
+   "kind": "def",
+   "title": "Closed-form expression (formula)",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/recurrences-growth#def-closed-form-solution",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-closed-form-solution",
+   "kind": "def",
+   "title": "Closed-form solution",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/recurrences-growth#def-decrease-and-conquer",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-decrease-and-conquer",
+   "kind": "def",
+   "title": "Decrease-and-conquer algorithm",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/recurrences-growth#def-divide-and-conquer",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-divide-and-conquer",
+   "kind": "def",
+   "title": "Divide-and-conquer algorithm",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/recurrences-growth#def-iteration",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-iteration",
+   "kind": "def",
+   "title": "Iteration (unrolling)",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/recurrences-growth#def-recurrence-relation",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-recurrence-relation",
+   "kind": "def",
+   "title": "Recurrence relation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/recurrences-growth#def-running-time",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-running-time",
+   "kind": "def",
+   "title": "Running time",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/recurrences-growth#thm-double-plus-power-closed",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "thm-double-plus-power-closed",
+   "kind": "thm",
+   "title": "A closed form for $b_n = 2 b_{n-1} + 2^n$",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/recurrences-growth#thm-heavy-coin-weighings",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "thm-heavy-coin-weighings",
+   "kind": "thm",
+   "title": "The heavy coin among $3^k$ coins takes $k$ weighings",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/recurrences-growth#thm-pal-running-time",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "thm-pal-running-time",
+   "kind": "thm",
+   "title": "A closed form for the running time of `pal`",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/recurrences-growth#thm-triple-plus-power-closed",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "thm-triple-plus-power-closed",
+   "kind": "thm",
+   "title": "A closed form for $e_n = 3 e_{n-1} + 2^n$",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/recurrences-growth#thm-twice-base-calls",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "thm-twice-base-calls",
+   "kind": "thm",
+   "title": "Two calls of size $n - 1$ give $2^n$ base cases",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/recursion#def-alphabet",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-alphabet",
+   "kind": "def",
+   "title": "Alphabet",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/recursion#def-append",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-append",
+   "kind": "def",
+   "title": "Appending two lists",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/recursion#def-common-divisor",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-common-divisor",
+   "kind": "def",
+   "title": "Common divisor",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/recursion#def-euclids-algorithm",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-euclids-algorithm",
+   "kind": "def",
+   "title": "Euclid's algorithm",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/recursion#def-gcd",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-gcd",
+   "kind": "def",
+   "title": "Greatest common divisor, $\\gcd(a, b)$",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/recursion#def-integer-combination",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-integer-combination",
+   "kind": "def",
+   "title": "Integer linear combination",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "mcs/recursion#def-list",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-list",
+   "kind": "def",
+   "title": "List",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/recursion#def-list-length",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-list-length",
+   "kind": "def",
+   "title": "Length of a list",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/recursion#def-modular-inverse",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-modular-inverse",
+   "kind": "def",
+   "title": "Inverse modulo $n$",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "mcs/recursion#def-palindrome",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-palindrome",
+   "kind": "def",
+   "title": "Palindrome",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/recursion#def-recursive-algorithm",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-recursive-algorithm",
+   "kind": "def",
+   "title": "Recursive algorithm",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/recursion#def-recursive-definition",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-recursive-definition",
+   "kind": "def",
+   "title": "Recursive definition",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/recursion#def-recursive-set",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-recursive-set",
+   "kind": "def",
+   "title": "Recursively defined set",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/recursion#def-string",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-string",
+   "kind": "def",
+   "title": "String",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/recursion#def-structural-induction",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "def-structural-induction",
+   "kind": "def",
+   "title": "Structural induction",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "mcs/recursion#lem-gcd-remainder",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "lem-gcd-remainder",
+   "kind": "lem",
+   "title": "Replacing a number by its remainder keeps the greatest common divisor <!-- check-exercise-before-result: allow -->",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/recursion#thm-append-length",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "thm-append-length",
+   "kind": "thm",
+   "title": "Appending adds lengths",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "mcs/recursion#thm-bezout",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "thm-bezout",
+   "kind": "thm",
+   "title": "Bezout's identity: the greatest common divisor is an integer linear combination <!-- check-exercise-before-result: allow -->",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "mcs/recursion#thm-digit-count",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "thm-digit-count",
+   "kind": "thm",
+   "title": "The function $d$ counts digits",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "mcs/recursion#thm-doubling-closed",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "thm-doubling-closed",
+   "kind": "thm",
+   "title": "A formula for the double-minus-one sequence",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "mcs/recursion#thm-modular-inverse",
+   "site": "mcs",
+   "page": "recursion",
+   "div": "thm-modular-inverse",
+   "kind": "thm",
+   "title": "A number has an inverse modulo $n$ exactly when its greatest common divisor with $n$ is 1",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "mcs/rules-of-inference#def-argument-form",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-argument-form",
+   "kind": "def",
+   "title": "Argument form",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/rules-of-inference#def-conclusion",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-conclusion",
+   "kind": "def",
+   "title": "Conclusion",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/rules-of-inference#def-logical-argument",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-logical-argument",
+   "kind": "def",
+   "title": "Logical argument",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/rules-of-inference#def-logical-entailment",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-logical-entailment",
+   "kind": "def",
+   "title": "Logical entailment, logical consequence, deductive consequence",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/rules-of-inference#def-premise",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-premise",
+   "kind": "def",
+   "title": "Premise",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/rules-of-inference#def-rule-of-inference",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-rule-of-inference",
+   "kind": "def",
+   "title": "Rule of inference",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/rules-of-inference#def-substitution-instance",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "def-substitution-instance",
+   "kind": "def",
+   "title": "Substitution instance",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-addition-rule",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-addition-rule",
+   "kind": "thm",
+   "title": "Addition",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-conjunction-rule",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-conjunction-rule",
+   "kind": "thm",
+   "title": "Conjunction",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-disjunctive-syllogism",
+   "kind": "thm",
+   "title": "Disjunctive syllogism",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-inference-rules",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-inference-rules",
+   "kind": "thm",
+   "title": "Common rules of inference",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-modus-ponens",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-modus-ponens",
+   "kind": "thm",
+   "title": "Modus ponens",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-modus-tollens",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-modus-tollens",
+   "kind": "thm",
+   "title": "Modus tollens",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/rules-of-inference#thm-simplification",
+   "site": "mcs",
+   "page": "rules-of-inference",
+   "div": "thm-simplification",
+   "kind": "thm",
+   "title": "Simplification",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/set-operations#def-complement",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-complement",
+   "kind": "def",
+   "title": "Complement",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/set-operations#def-disjoint-sets",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-disjoint-sets",
+   "kind": "def",
+   "title": "Disjoint sets",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/set-operations#def-euler-diagram",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-euler-diagram",
+   "kind": "def",
+   "title": "Euler diagram",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/set-operations#def-indexed-intersection",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-indexed-intersection",
+   "kind": "def",
+   "title": "Intersection of a family of sets",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/set-operations#def-indexed-union",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-indexed-union",
+   "kind": "def",
+   "title": "Union of a family of sets",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/set-operations#def-intersection",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-intersection",
+   "kind": "def",
+   "title": "Intersection",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/set-operations#def-pairwise-disjoint",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-pairwise-disjoint",
+   "kind": "def",
+   "title": "Pairwise disjoint sets, mutually disjoint sets",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/set-operations#def-set-difference",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-set-difference",
+   "kind": "def",
+   "title": "Set difference",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/set-operations#def-truth-set",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-truth-set",
+   "kind": "def",
+   "title": "Truth set",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/set-operations#def-union",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-union",
+   "kind": "def",
+   "title": "Union",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/set-operations#def-venn-diagram",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-venn-diagram",
+   "kind": "def",
+   "title": "Venn diagram",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/set-operations#thm-truth-sets-connectives",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "thm-truth-sets-connectives",
+   "kind": "thm",
+   "title": "The truth sets of and, or, and not are the intersection, union, and complement",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/set-operations#thm-truth-sets-implication",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "thm-truth-sets-implication",
+   "kind": "thm",
+   "title": "A predicate implies another exactly when its truth set is a subset of the other's",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/set-proofs#def-generative-description",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "def-generative-description",
+   "kind": "def",
+   "title": "Generative description, parametric description, explicit description",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/set-proofs#def-implicit-description",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "def-implicit-description",
+   "kind": "def",
+   "title": "Implicit description, constraint-based description",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/set-proofs#def-membership-table",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "def-membership-table",
+   "kind": "def",
+   "title": "Membership table",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/set-proofs#thm-cartesian-cancel",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-cartesian-cancel",
+   "kind": "thm",
+   "title": "Canceling a factor of a Cartesian product",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/set-proofs#thm-de-morgan",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-de-morgan",
+   "kind": "thm",
+   "title": "De Morgan's law for a union",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/set-proofs#thm-de-morgan-intersection",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-de-morgan-intersection",
+   "kind": "thm",
+   "title": "De Morgan's law for an intersection",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/set-proofs#thm-double-inclusion",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-double-inclusion",
+   "kind": "thm",
+   "title": "Equal sets are subsets of each other",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/set-proofs#thm-subset-intersection",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-subset-intersection",
+   "kind": "thm",
+   "title": "A subset is its own intersection",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/set-proofs#thm-subset-transitive",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-subset-transitive",
+   "kind": "thm",
+   "title": "Subsets of subsets",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/sets#def-element",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-element",
+   "kind": "def",
+   "title": "Element",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/sets#def-empty-set",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-empty-set",
+   "kind": "def",
+   "title": "Empty set",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/sets#def-nonnegative-integers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-nonnegative-integers",
+   "kind": "def",
+   "title": "Non-negative integers, natural numbers",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/sets#def-real-numbers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-real-numbers",
+   "kind": "def",
+   "title": "Real numbers",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/sets#def-reciprocal",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-reciprocal",
+   "kind": "def",
+   "title": "Reciprocal (multiplicative inverse)",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/sets#def-roster-notation",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-roster-notation",
+   "kind": "def",
+   "title": "Roster notation",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/sets#def-set",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-set",
+   "kind": "def",
+   "title": "Set",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/sets#def-set-builder",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-set-builder",
+   "kind": "def",
+   "title": "Set-builder notation",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/sets#def-set-builder-expression",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-set-builder-expression",
+   "kind": "def",
+   "title": "Set-builder notation with an expression",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/sets#def-set-equality",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-set-equality",
+   "kind": "def",
+   "title": "Set equality",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/sets#thm-empty-set-unique",
+   "site": "mcs",
+   "page": "sets",
+   "div": "thm-empty-set-unique",
+   "kind": "thm",
+   "title": "There is only one empty set",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/subsets#def-binomial-coefficient",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-binomial-coefficient",
+   "kind": "def",
+   "title": "Binomial coefficient",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "mcs/subsets#def-bound",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-bound",
+   "kind": "def",
+   "title": "Lower bound and upper bound",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/subsets#def-closed-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-closed-interval",
+   "kind": "def",
+   "title": "Closed interval",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mcs/subsets#def-collection",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-collection",
+   "kind": "def",
+   "title": "Collection of sets, family of sets",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "mcs/subsets#def-extended-nonneg-reals",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-extended-nonneg-reals",
+   "kind": "def",
+   "title": "Extended non-negative real numbers",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "mcs/subsets#def-half-open-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-half-open-interval",
+   "kind": "def",
+   "title": "Half-open intervals",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/subsets#def-index-set",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-index-set",
+   "kind": "def",
+   "title": "Index set",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "mcs/subsets#def-indexed-family",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-indexed-family",
+   "kind": "def",
+   "title": "Indexed family",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "mcs/subsets#def-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-interval",
+   "kind": "def",
+   "title": "Interval",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mcs/subsets#def-label",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-label",
+   "kind": "def",
+   "title": "Label",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "mcs/subsets#def-open-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-open-interval",
+   "kind": "def",
+   "title": "Open interval",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/subsets#def-power-set",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-power-set",
+   "kind": "def",
+   "title": "Power set",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "mcs/subsets#def-strict-subset",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-strict-subset",
+   "kind": "def",
+   "title": "Strict subset, proper subset",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mcs/subsets#def-strict-superset",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-strict-superset",
+   "kind": "def",
+   "title": "Strict superset",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mcs/subsets#def-subset",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-subset",
+   "kind": "def",
+   "title": "Subset",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mcs/subsets#def-superset",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-superset",
+   "kind": "def",
+   "title": "Superset",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mcs/subsets#def-unbounded-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-unbounded-interval",
+   "kind": "def",
+   "title": "Unbounded intervals",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "mcs/subsets#prp-empty-set-singleton",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "prp-empty-set-singleton",
+   "kind": "prp",
+   "title": "The collection containing the empty set is not the empty set",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "mcs/subsets#thm-binomial-two",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "thm-binomial-two",
+   "kind": "thm",
+   "title": "Choosing two elements",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "mcs/subsets#thm-empty-subset",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "thm-empty-subset",
+   "kind": "thm",
+   "title": "The empty set is a subset of every set",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "mcs/subsets#thm-interval-uncountable",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "thm-interval-uncountable",
+   "kind": "thm",
+   "title": "The unit interval is not countable",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mcs/subsets#thm-subset-reflexive",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "thm-subset-reflexive",
+   "kind": "thm",
+   "title": "Every set is a subset of itself",
+   "external": false,
+   "position": 13
+  }
+ ],
+ "edges": [
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/asymptotic-notation#def-witness"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-omega",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/asymptotic-notation#def-big-omega"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-theta",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-little-o",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-little-o",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#def-little-o",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#def-witness",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#def-witness",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#def-witness",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-lhopital",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/asymptotic-notation#def-big-omega"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/asymptotic-notation#def-big-theta"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-limit-test",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/asymptotic-notation#thm-sum-rule",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/cardinality#def-cardinality",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/cardinality#def-cardinality",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "mcs/cardinality#def-cardinality",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/cardinality#def-cardinality",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "mcs/cardinality#def-countable-set",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/cardinality#def-countable-set",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mcs/cardinality#def-countably-infinite",
+   "mcs/cardinality#def-countable-set"
+  ],
+  [
+   "mcs/cardinality#def-finite-set",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/cardinality#def-finite-set",
+   "mcs/functions#def-finite-sequence"
+  ],
+  [
+   "mcs/cardinality#def-infinite-set",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/cardinality#thm-reals-uncountable",
+   "mcs/cardinality#def-countable-set"
+  ],
+  [
+   "mcs/cardinality#thm-reals-uncountable",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/cartesian-products#def-cartesian-product",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/cartesian-products#def-cartesian-product",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/cartesian-products#def-cartesian-product-many",
+   "mcs/cartesian-products#def-tuple"
+  ],
+  [
+   "mcs/cartesian-products#def-cartesian-product-many",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/cartesian-products#def-cartesian-product-many",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/cartesian-products#def-tuple",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-contrapositive",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-irrational-numbers",
+   "mcs/contrapositive-contradiction#def-rational-numbers"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-irrational-numbers",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-prime",
+   "mcs/divisibility#def-divides"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-prime",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-prime",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-proof-by-contrapositive",
+   "mcs/contrapositive-contradiction#def-contrapositive"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-proof-by-contrapositive",
+   "mcs/contrapositive-contradiction#thm-contrapositive"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-proof-by-contrapositive",
+   "mcs/direct-proof#def-direct-proof"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-proof-by-contrapositive",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-rational-numbers",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-contradiction-works",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-contrapositive",
+   "mcs/contrapositive-contradiction#def-contrapositive"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-contrapositive",
+   "mcs/equivalence-negation#def-logically-equivalent"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-contrapositive",
+   "mcs/propositional-logic#def-implies"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-contrapositive",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-infinitely-many-primes",
+   "mcs/contrapositive-contradiction#def-prime"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-prime-divisor",
+   "mcs/contrapositive-contradiction#def-prime"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-prime-divisor",
+   "mcs/divisibility#def-divides"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-prime-divisor",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-proof-by-contradiction",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/contrapositive-contradiction#thm-sqrt-two",
+   "mcs/contrapositive-contradiction#def-irrational-numbers"
+  ],
+  [
+   "mcs/counting#def-derangement",
+   "mcs/counting#def-permutation"
+  ],
+  [
+   "mcs/counting#def-derangement",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/counting#def-derangement",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "mcs/counting#def-derangement",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/counting#def-permutation",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#def-permutation",
+   "mcs/cartesian-products#def-tuple"
+  ],
+  [
+   "mcs/counting#def-permutation",
+   "mcs/recursion#def-list"
+  ],
+  [
+   "mcs/counting#def-permutation",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/counting#thm-addition-principle",
+   "mcs/cardinality#def-cardinality"
+  ],
+  [
+   "mcs/counting#thm-addition-principle",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-addition-principle",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/counting#thm-addition-principle",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/counting#def-permutation"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/counting#thm-permutations-count"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/subsets#def-binomial-coefficient"
+  ],
+  [
+   "mcs/counting#thm-binomial-formula",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/counting#thm-derangements-count",
+   "mcs/counting#def-derangement"
+  ],
+  [
+   "mcs/counting#thm-derangements-count",
+   "mcs/counting#def-permutation"
+  ],
+  [
+   "mcs/counting#thm-derangements-count",
+   "mcs/counting#thm-binomial-formula"
+  ],
+  [
+   "mcs/counting#thm-derangements-count",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/counting#thm-derangements-count",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/cardinality#def-cardinality"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/counting#thm-addition-principle"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/counting#thm-inclusion-exclusion",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/cartesian-products#def-tuple"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/counting#def-permutation"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/growth-rates#def-factorial"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/counting#thm-permutations-count",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/counting#thm-pigeonhole",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-pigeonhole",
+   "mcs/functions#def-codomain"
+  ],
+  [
+   "mcs/counting#thm-pigeonhole",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/counting#thm-pigeonhole",
+   "mcs/functions#def-image"
+  ],
+  [
+   "mcs/counting#thm-pigeonhole",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "mcs/counting#thm-pigeonhole",
+   "mcs/predicates-quantifiers#def-vacuous-truth"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/cardinality#def-cardinality"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/cartesian-products#def-cartesian-product"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/counting#thm-addition-principle"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "mcs/counting#thm-product-principle",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/cartesian-products#def-cartesian-product-many"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/cartesian-products#def-tuple"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/counting#thm-product-principle"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "mcs/counting#thm-tuples-count",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/direct-proof#def-axiom",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-conjecture",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-corollary",
+   "mcs/direct-proof#def-result"
+  ],
+  [
+   "mcs/direct-proof#def-derivation",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/direct-proof#def-derivation",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "mcs/direct-proof#def-direct-proof",
+   "mcs/contrapositive-contradiction#def-proof-by-contradiction"
+  ],
+  [
+   "mcs/direct-proof#def-direct-proof",
+   "mcs/direct-proof#def-result"
+  ],
+  [
+   "mcs/direct-proof#def-direct-proof",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-equivalent-definitions",
+   "mcs/direct-proof#def-definition"
+  ],
+  [
+   "mcs/direct-proof#def-equivalent-definitions",
+   "mcs/direct-proof#def-result"
+  ],
+  [
+   "mcs/direct-proof#def-first-order-logic",
+   "mcs/direct-proof#def-propositional-logic"
+  ],
+  [
+   "mcs/direct-proof#def-first-order-logic",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/direct-proof#def-first-order-logic",
+   "mcs/predicates-quantifiers#def-quantifier"
+  ],
+  [
+   "mcs/direct-proof#def-first-order-logic",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/direct-proof#def-first-order-logic",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/direct-proof#def-formal-proof",
+   "mcs/direct-proof#def-first-order-logic"
+  ],
+  [
+   "mcs/direct-proof#def-formal-proof",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/direct-proof#def-formal-proof",
+   "mcs/direct-proof#def-propositional-logic"
+  ],
+  [
+   "mcs/direct-proof#def-formal-proof",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-lemma",
+   "mcs/direct-proof#def-result"
+  ],
+  [
+   "mcs/direct-proof#def-proof",
+   "mcs/direct-proof#def-axiom"
+  ],
+  [
+   "mcs/direct-proof#def-proof",
+   "mcs/direct-proof#def-definition"
+  ],
+  [
+   "mcs/direct-proof#def-proof",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-proof-by-cases",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-propositional-logic",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/direct-proof#def-propositional-logic",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-propositional-logic",
+   "mcs/rules-of-inference#def-logical-entailment"
+  ],
+  [
+   "mcs/direct-proof#def-result",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/direct-proof#def-result",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-theorem",
+   "mcs/direct-proof#def-result"
+  ],
+  [
+   "mcs/direct-proof#thm-derivation-chain",
+   "mcs/direct-proof#def-derivation"
+  ],
+  [
+   "mcs/direct-proof#thm-derivation-chain",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/divisibility#def-congruence",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-congruence",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/divisibility#def-congruence",
+   "mcs/divisibility#def-remainder"
+  ],
+  [
+   "mcs/divisibility#def-divides",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-even-odd",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-inequality",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/divisibility#def-inequality",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/divisibility#def-inequality",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/divisibility#def-negative-integer",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-odd",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-positive-integer",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-remainder",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-remainder",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/divisibility#def-remainder",
+   "mcs/divisibility#thm-quotient-remainder"
+  ],
+  [
+   "mcs/divisibility#thm-congruence-divides",
+   "mcs/divisibility#def-congruence"
+  ],
+  [
+   "mcs/divisibility#thm-congruence-divides",
+   "mcs/divisibility#def-divides"
+  ],
+  [
+   "mcs/divisibility#thm-congruence-divides",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#thm-congruence-divides",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/divisibility#thm-quotient-remainder",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/divisibility#thm-quotient-remainder",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/equivalence-negation#cor-conditional-as-or",
+   "mcs/equivalence-negation#thm-de-morgan-logic"
+  ],
+  [
+   "mcs/equivalence-negation#cor-conditional-as-or",
+   "mcs/equivalence-negation#thm-double-negation"
+  ],
+  [
+   "mcs/equivalence-negation#cor-conditional-as-or",
+   "mcs/equivalence-negation#thm-negate-conditional"
+  ],
+  [
+   "mcs/equivalence-negation#cor-conditional-as-or",
+   "mcs/equivalence-negation#thm-substitution-logic"
+  ],
+  [
+   "mcs/equivalence-negation#cor-conditional-as-or",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#def-contradiction",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#def-contradiction",
+   "mcs/propositional-logic#def-truth-table"
+  ],
+  [
+   "mcs/equivalence-negation#def-logically-equivalent",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/equivalence-negation#def-logically-equivalent",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#def-logically-equivalent",
+   "mcs/propositional-logic#def-truth-table"
+  ],
+  [
+   "mcs/equivalence-negation#def-nand",
+   "mcs/propositional-logic#def-and"
+  ],
+  [
+   "mcs/equivalence-negation#def-nand",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/equivalence-negation#def-nand",
+   "mcs/propositional-logic#def-not"
+  ],
+  [
+   "mcs/equivalence-negation#def-nand",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#def-tautology",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#def-tautology",
+   "mcs/propositional-logic#def-truth-table"
+  ],
+  [
+   "mcs/equivalence-negation#thm-de-morgan-disjunction",
+   "mcs/equivalence-negation#def-logically-equivalent"
+  ],
+  [
+   "mcs/equivalence-negation#thm-de-morgan-disjunction",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-de-morgan-disjunction",
+   "mcs/propositional-logic#def-truth-table"
+  ],
+  [
+   "mcs/equivalence-negation#thm-de-morgan-logic",
+   "mcs/equivalence-negation#def-logically-equivalent"
+  ],
+  [
+   "mcs/equivalence-negation#thm-de-morgan-logic",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-de-morgan-logic",
+   "mcs/propositional-logic#def-truth-table"
+  ],
+  [
+   "mcs/equivalence-negation#thm-distributive",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-double-negation",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-equivalence-iff",
+   "mcs/equivalence-negation#def-logically-equivalent"
+  ],
+  [
+   "mcs/equivalence-negation#thm-equivalence-iff",
+   "mcs/equivalence-negation#def-tautology"
+  ],
+  [
+   "mcs/equivalence-negation#thm-equivalence-iff",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/equivalence-negation#def-nand"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/equivalence-negation#thm-de-morgan-logic"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/equivalence-negation#thm-substitution-logic"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/propositional-logic#def-and"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/propositional-logic#def-not"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/propositional-logic#def-or"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-nand-universal",
+   "mcs/propositional-logic#def-truth-table"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-conditional",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-existential",
+   "mcs/predicates-quantifiers#def-domain-of-discourse"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-existential",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-existential",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-existential",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-existential",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-quantifiers",
+   "mcs/predicates-quantifiers#def-domain-of-discourse"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-quantifiers",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-quantifiers",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-quantifiers",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/equivalence-negation#thm-negate-quantifiers",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/equivalence-negation#thm-substitution-logic",
+   "mcs/equivalence-negation#def-logically-equivalent"
+  ],
+  [
+   "mcs/equivalence-negation#thm-substitution-logic",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/equivalence-negation#thm-substitution-logic",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/expressions-algorithms#def-computes",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/expressions-algorithms#def-computes",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/expressions-algorithms#def-computes",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/expressions-algorithms#def-computes",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/expressions-algorithms#def-denotes",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/expressions-algorithms#def-denotes",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/expressions-algorithms#def-denotes",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/expressions-algorithms#def-denotes",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/expressions-algorithms#def-parse-tree",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/functions#def-argument",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-codomain",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-composition",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-constant",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/functions#def-constant",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/functions#def-constant",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-domain",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-elementwise-function",
+   "mcs/cartesian-products#def-cartesian-product"
+  ],
+  [
+   "mcs/functions#def-elementwise-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-function",
+   "mcs/cartesian-products#def-cartesian-product"
+  ],
+  [
+   "mcs/functions#def-function",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/functions#def-function",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/functions#def-functional",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/functions#def-functional",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-functional",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/functions#def-graph",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/functions#def-graph",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-image",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-image",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/functions#def-image",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/functions#def-image-of-subset",
+   "mcs/functions#def-domain"
+  ],
+  [
+   "mcs/functions#def-image-of-subset",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-image-of-subset",
+   "mcs/functions#def-image"
+  ],
+  [
+   "mcs/functions#def-image-of-subset",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/functions#def-image-of-subset",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/functions#def-image-of-subset",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/functions#def-inner-function",
+   "mcs/functions#def-composition"
+  ],
+  [
+   "mcs/functions#def-inverse-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-logistic-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-operation",
+   "mcs/cartesian-products#def-cartesian-product-many"
+  ],
+  [
+   "mcs/functions#def-operation",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/functions#def-operation",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-operation",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/functions#def-operator",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/functions#def-operator",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-operator",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/functions#def-outer-function",
+   "mcs/functions#def-composition"
+  ],
+  [
+   "mcs/functions#def-preimage",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-preimage",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/functions#def-preimage",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/functions#def-preimage",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/functions#def-range",
+   "mcs/functions#def-codomain"
+  ],
+  [
+   "mcs/functions#def-range",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-range",
+   "mcs/functions#def-image-of-subset"
+  ],
+  [
+   "mcs/functions#def-relation",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/functions#def-sequence",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/functions#def-sequence",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-sequence-term",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mcs/functions#def-value",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/functions#def-value",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/growth-rates#def-factorial",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/growth-rates#def-factorial",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/growth-rates#def-logarithm",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/growth-rates#thm-big-o-transitive",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/growth-rates#thm-big-o-transitive",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/growth-rates#thm-big-o-transitive",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/growth-rates#thm-big-o-transitive",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/growth-rates#def-factorial"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/growth-rates#def-logarithm"
+  ],
+  [
+   "mcs/growth-rates#thm-polynomial-big-o",
+   "mcs/asymptotic-notation#def-big-o"
+  ],
+  [
+   "mcs/growth-rates#thm-polynomial-big-o",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/growth-rates#thm-polynomial-big-o",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-constructive-proof",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-constructive-proof",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-disproof",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-disproof",
+   "mcs/propositional-logic#def-not"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-disproof",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-nonconstructive-proof",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-nonconstructive-proof",
+   "mcs/iff-existence-disproof#def-constructive-proof"
+  ],
+  [
+   "mcs/iff-existence-disproof#def-nonconstructive-proof",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/iff-existence-disproof#thm-biconditional-split",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/iff-existence-disproof#thm-equivalent-cycle",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/induction#def-fibonacci-sequence",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#def-fibonacci-sequence",
+   "mcs/functions#def-sequence-term"
+  ],
+  [
+   "mcs/induction#def-fibonacci-sequence",
+   "mcs/induction#def-recursive-sequence"
+  ],
+  [
+   "mcs/induction#def-prime-factorization",
+   "mcs/contrapositive-contradiction#def-prime"
+  ],
+  [
+   "mcs/induction#def-prime-factorization",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#def-proof-by-induction",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#def-proof-by-induction",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/induction#def-recursive-sequence",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#def-recursive-sequence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mcs/induction#def-recursive-sequence",
+   "mcs/functions#def-sequence-term"
+  ],
+  [
+   "mcs/induction#def-recursive-sequence",
+   "mcs/functions#def-value"
+  ],
+  [
+   "mcs/induction#def-strong-induction",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#def-strong-induction",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "mcs/induction#def-strong-induction",
+   "mcs/predicates-quantifiers#def-vacuous-truth"
+  ],
+  [
+   "mcs/induction#def-strong-induction",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/induction#thm-chocolate",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/induction#thm-even-or-odd",
+   "mcs/divisibility#def-even-odd"
+  ],
+  [
+   "mcs/induction#thm-even-or-odd",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#thm-even-or-odd",
+   "mcs/divisibility#def-odd"
+  ],
+  [
+   "mcs/induction#thm-fundamental-arithmetic",
+   "mcs/contrapositive-contradiction#def-prime"
+  ],
+  [
+   "mcs/induction#thm-fundamental-arithmetic",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/induction#thm-fundamental-arithmetic",
+   "mcs/induction#def-prime-factorization"
+  ],
+  [
+   "mcs/loop-invariants#def-correct-algorithm",
+   "mcs/loop-invariants#def-postcondition"
+  ],
+  [
+   "mcs/loop-invariants#def-correct-algorithm",
+   "mcs/loop-invariants#def-precondition"
+  ],
+  [
+   "mcs/loop-invariants#def-floor",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/loop-invariants#def-floor",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/loop-invariants#def-loop-invariant",
+   "mcs/loop-invariants#def-loop-guard"
+  ],
+  [
+   "mcs/loop-invariants#def-loop-invariant",
+   "mcs/loop-invariants#def-precondition"
+  ],
+  [
+   "mcs/loop-invariants#def-loop-variant",
+   "mcs/loop-invariants#def-loop-guard"
+  ],
+  [
+   "mcs/loop-invariants#def-loop-variant",
+   "mcs/loop-invariants#def-precondition"
+  ],
+  [
+   "mcs/loop-invariants#def-postcondition",
+   "mcs/loop-invariants#def-precondition"
+  ],
+  [
+   "mcs/loop-invariants#def-precondition",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/loop-invariants#thm-loop-invariant",
+   "mcs/loop-invariants#def-loop-guard"
+  ],
+  [
+   "mcs/loop-invariants#thm-loop-invariant",
+   "mcs/loop-invariants#def-loop-invariant"
+  ],
+  [
+   "mcs/loop-invariants#thm-variant-terminates",
+   "mcs/loop-invariants#def-loop-variant"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-counterexample",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-domain-of-discourse",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-domain-of-discourse",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-existential-quantifier",
+   "mcs/predicates-quantifiers#def-quantifier"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-quantifier",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-quantifier",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-universal-quantifier",
+   "mcs/predicates-quantifiers#def-quantifier"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-vacuous-truth",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "mcs/propositional-logic#def-and",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-iff",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-implies",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-logical-connective",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/propositional-logic#def-necessary-sufficient",
+   "mcs/propositional-logic#def-converse"
+  ],
+  [
+   "mcs/propositional-logic#def-necessary-sufficient",
+   "mcs/propositional-logic#def-necessary-condition"
+  ],
+  [
+   "mcs/propositional-logic#def-necessary-sufficient",
+   "mcs/propositional-logic#def-sufficient-condition"
+  ],
+  [
+   "mcs/propositional-logic#def-not",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-or",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-predicate",
+   "mcs/propositional-logic#def-declarative-sentence"
+  ],
+  [
+   "mcs/propositional-logic#def-predicate",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/propositional-logic#def-proposition",
+   "mcs/propositional-logic#def-declarative-sentence"
+  ],
+  [
+   "mcs/propositional-logic#def-truth-table",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-truth-table",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form",
+   "mcs/loop-invariants#def-floor"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form-expression",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form-expression",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form-expression",
+   "mcs/growth-rates#def-logarithm"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form-solution",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/recurrences-growth#def-closed-form-solution",
+   "mcs/recurrences-growth#def-closed-form-expression"
+  ],
+  [
+   "mcs/recurrences-growth#def-decrease-and-conquer",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/recurrences-growth#def-decrease-and-conquer",
+   "mcs/recursion#def-recursive-algorithm"
+  ],
+  [
+   "mcs/recurrences-growth#def-divide-and-conquer",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/recurrences-growth#def-divide-and-conquer",
+   "mcs/recursion#def-recursive-algorithm"
+  ],
+  [
+   "mcs/recurrences-growth#def-iteration",
+   "mcs/recurrences-growth#def-closed-form"
+  ],
+  [
+   "mcs/recurrences-growth#def-iteration",
+   "mcs/recurrences-growth#def-recurrence-relation"
+  ],
+  [
+   "mcs/recurrences-growth#def-recurrence-relation",
+   "mcs/induction#def-recursive-sequence"
+  ],
+  [
+   "mcs/recurrences-growth#def-recurrence-relation",
+   "mcs/recursion#def-recursive-definition"
+  ],
+  [
+   "mcs/recurrences-growth#def-running-time",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/recurrences-growth#def-running-time",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/recurrences-growth#thm-double-plus-power-closed",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recurrences-growth#thm-heavy-coin-weighings",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recurrences-growth#thm-pal-running-time",
+   "mcs/loop-invariants#def-floor"
+  ],
+  [
+   "mcs/recurrences-growth#thm-pal-running-time",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recurrences-growth#thm-triple-plus-power-closed",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recurrences-growth#thm-twice-base-calls",
+   "mcs/recurrences-growth#def-running-time"
+  ],
+  [
+   "mcs/recurrences-growth#thm-twice-base-calls",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recursion#def-alphabet",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/recursion#def-append",
+   "mcs/recursion#def-list"
+  ],
+  [
+   "mcs/recursion#def-common-divisor",
+   "mcs/divisibility#def-divides"
+  ],
+  [
+   "mcs/recursion#def-common-divisor",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/divisibility#def-divides"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/divisibility#def-remainder"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/recursion#def-common-divisor"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/recursion#def-gcd"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/recursion#def-recursive-algorithm"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/recursion#lem-gcd-remainder"
+  ],
+  [
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recursion#def-gcd",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#def-gcd",
+   "mcs/recursion#def-common-divisor"
+  ],
+  [
+   "mcs/recursion#def-integer-combination",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#def-list",
+   "mcs/recursion#def-recursive-set"
+  ],
+  [
+   "mcs/recursion#def-list",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/recursion#def-list-length",
+   "mcs/recursion#def-list"
+  ],
+  [
+   "mcs/recursion#def-modular-inverse",
+   "mcs/divisibility#def-congruence"
+  ],
+  [
+   "mcs/recursion#def-modular-inverse",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#def-modular-inverse",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/recursion#def-palindrome",
+   "mcs/recursion#def-string"
+  ],
+  [
+   "mcs/recursion#def-recursive-algorithm",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/recursion#def-recursive-algorithm",
+   "mcs/recursion#def-recursive-definition"
+  ],
+  [
+   "mcs/recursion#def-recursive-definition",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#def-recursive-definition",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/recursion#def-recursive-set",
+   "mcs/recursion#def-recursive-definition"
+  ],
+  [
+   "mcs/recursion#def-recursive-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/recursion#def-string",
+   "mcs/recursion#def-alphabet"
+  ],
+  [
+   "mcs/recursion#def-string",
+   "mcs/recursion#def-recursive-set"
+  ],
+  [
+   "mcs/recursion#def-structural-induction",
+   "mcs/recursion#def-recursive-set"
+  ],
+  [
+   "mcs/recursion#lem-gcd-remainder",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#lem-gcd-remainder",
+   "mcs/recursion#def-common-divisor"
+  ],
+  [
+   "mcs/recursion#lem-gcd-remainder",
+   "mcs/recursion#def-gcd"
+  ],
+  [
+   "mcs/recursion#thm-append-length",
+   "mcs/recursion#def-append"
+  ],
+  [
+   "mcs/recursion#thm-append-length",
+   "mcs/recursion#def-list"
+  ],
+  [
+   "mcs/recursion#thm-append-length",
+   "mcs/recursion#def-list-length"
+  ],
+  [
+   "mcs/recursion#thm-bezout",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/recursion#thm-bezout",
+   "mcs/recursion#def-gcd"
+  ],
+  [
+   "mcs/recursion#thm-bezout",
+   "mcs/recursion#def-integer-combination"
+  ],
+  [
+   "mcs/recursion#thm-bezout",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recursion#thm-digit-count",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/recursion#thm-modular-inverse",
+   "mcs/divisibility#def-positive-integer"
+  ],
+  [
+   "mcs/recursion#thm-modular-inverse",
+   "mcs/recursion#def-gcd"
+  ],
+  [
+   "mcs/recursion#thm-modular-inverse",
+   "mcs/recursion#def-modular-inverse"
+  ],
+  [
+   "mcs/recursion#thm-modular-inverse",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/rules-of-inference#def-argument-form",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/rules-of-inference#def-argument-form",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/rules-of-inference#def-argument-form",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#def-argument-form",
+   "mcs/rules-of-inference#def-logical-argument"
+  ],
+  [
+   "mcs/rules-of-inference#def-argument-form",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#def-conclusion",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#def-conclusion",
+   "mcs/rules-of-inference#def-logical-argument"
+  ],
+  [
+   "mcs/rules-of-inference#def-logical-argument",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#def-logical-entailment",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/rules-of-inference#def-logical-entailment",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#def-premise",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#def-premise",
+   "mcs/rules-of-inference#def-logical-argument"
+  ],
+  [
+   "mcs/rules-of-inference#def-rule-of-inference",
+   "mcs/rules-of-inference#def-argument-form"
+  ],
+  [
+   "mcs/rules-of-inference#def-rule-of-inference",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#def-rule-of-inference",
+   "mcs/rules-of-inference#def-logical-entailment"
+  ],
+  [
+   "mcs/rules-of-inference#def-rule-of-inference",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#def-rule-of-inference",
+   "mcs/rules-of-inference#def-substitution-instance"
+  ],
+  [
+   "mcs/rules-of-inference#def-substitution-instance",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#def-substitution-instance",
+   "mcs/rules-of-inference#def-argument-form"
+  ],
+  [
+   "mcs/rules-of-inference#def-substitution-instance",
+   "mcs/rules-of-inference#def-logical-argument"
+  ],
+  [
+   "mcs/rules-of-inference#thm-addition-rule",
+   "mcs/propositional-logic#def-or"
+  ],
+  [
+   "mcs/rules-of-inference#thm-addition-rule",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#thm-addition-rule",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#thm-addition-rule",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#thm-addition-rule",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/rules-of-inference#thm-conjunction-rule",
+   "mcs/propositional-logic#def-and"
+  ],
+  [
+   "mcs/rules-of-inference#thm-conjunction-rule",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#thm-conjunction-rule",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#thm-conjunction-rule",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#thm-conjunction-rule",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "mcs/propositional-logic#def-not"
+  ],
+  [
+   "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "mcs/propositional-logic#def-or"
+  ],
+  [
+   "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#thm-disjunctive-syllogism",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/rules-of-inference#thm-inference-rules",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-ponens",
+   "mcs/propositional-logic#def-implies"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-ponens",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-ponens",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-ponens",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-ponens",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-tollens",
+   "mcs/propositional-logic#def-implies"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-tollens",
+   "mcs/propositional-logic#def-not"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-tollens",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-tollens",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-tollens",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#thm-modus-tollens",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/rules-of-inference#thm-simplification",
+   "mcs/propositional-logic#def-and"
+  ],
+  [
+   "mcs/rules-of-inference#thm-simplification",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/rules-of-inference#thm-simplification",
+   "mcs/rules-of-inference#def-conclusion"
+  ],
+  [
+   "mcs/rules-of-inference#thm-simplification",
+   "mcs/rules-of-inference#def-premise"
+  ],
+  [
+   "mcs/rules-of-inference#thm-simplification",
+   "mcs/rules-of-inference#def-rule-of-inference"
+  ],
+  [
+   "mcs/set-operations#def-complement",
+   "mcs/set-operations#def-set-difference"
+  ],
+  [
+   "mcs/set-operations#def-complement",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-operations#def-disjoint-sets",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/set-operations#def-disjoint-sets",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "mcs/set-operations#def-disjoint-sets",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-euler-diagram",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/set-operations#def-euler-diagram",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-euler-diagram",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-euler-diagram",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-operations#def-intersection",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-intersection",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-pairwise-disjoint",
+   "mcs/set-operations#def-disjoint-sets"
+  ],
+  [
+   "mcs/set-operations#def-pairwise-disjoint",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-set-difference",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-set-difference",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-truth-set",
+   "mcs/predicates-quantifiers#def-domain-of-discourse"
+  ],
+  [
+   "mcs/set-operations#def-truth-set",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/set-operations#def-truth-set",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-truth-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-truth-set",
+   "mcs/sets#def-set-builder"
+  ],
+  [
+   "mcs/set-operations#def-union",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-union",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-venn-diagram",
+   "mcs/set-operations#def-complement"
+  ],
+  [
+   "mcs/set-operations#def-venn-diagram",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-venn-diagram",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-venn-diagram",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/predicates-quantifiers#def-domain-of-discourse"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/propositional-logic#def-and"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/propositional-logic#def-necessary-sufficient"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/propositional-logic#def-not"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/propositional-logic#def-or"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/set-operations#def-complement"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/set-operations#def-truth-set"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-connectives",
+   "mcs/sets#def-set-equality"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/predicates-quantifiers#def-domain-of-discourse"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/propositional-logic#def-necessary-sufficient"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/set-operations#def-truth-set"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#thm-truth-sets-implication",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-proofs#def-generative-description",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#def-generative-description",
+   "mcs/sets#def-set-builder-expression"
+  ],
+  [
+   "mcs/set-proofs#def-implicit-description",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#def-implicit-description",
+   "mcs/sets#def-set-builder"
+  ],
+  [
+   "mcs/set-proofs#def-membership-table",
+   "mcs/set-operations#def-complement"
+  ],
+  [
+   "mcs/set-proofs#def-membership-table",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/set-proofs#def-membership-table",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/set-proofs#def-membership-table",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-proofs#def-membership-table",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#thm-cartesian-cancel",
+   "mcs/cartesian-products#def-cartesian-product"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/propositional-logic#def-necessary-sufficient"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/set-operations#def-complement"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/set-operations#def-set-difference"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/sets#def-set-equality"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/propositional-logic#def-necessary-sufficient"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/set-operations#def-complement"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/set-operations#def-set-difference"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/set-proofs#thm-de-morgan"
+  ],
+  [
+   "mcs/set-proofs#thm-de-morgan-intersection",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/sets#def-element",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/sets#def-element",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-nonnegative-integers",
+   "mcs/divisibility#def-integers"
+  ],
+  [
+   "mcs/sets#def-nonnegative-integers",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-reciprocal",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/sets#def-roster-notation",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-set-builder",
+   "mcs/predicates-quantifiers#def-domain-of-discourse"
+  ],
+  [
+   "mcs/sets#def-set-builder",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/sets#def-set-builder",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/sets#def-set-builder",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-set-builder-expression",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/sets#def-set-builder-expression",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/sets#def-set-builder-expression",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-set-equality",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/sets#def-set-equality",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#thm-empty-set-unique",
+   "mcs/predicates-quantifiers#def-vacuous-truth"
+  ],
+  [
+   "mcs/sets#thm-empty-set-unique",
+   "mcs/sets#def-set-equality"
+  ],
+  [
+   "mcs/subsets#def-binomial-coefficient",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/subsets#def-binomial-coefficient",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#def-bound",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/subsets#def-bound",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#def-closed-interval",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/subsets#def-closed-interval",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mcs/subsets#def-closed-interval",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mcs/subsets#def-collection",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/subsets#def-collection",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-half-open-interval",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/subsets#def-half-open-interval",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mcs/subsets#def-half-open-interval",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mcs/subsets#def-index-set",
+   "mcs/subsets#def-label"
+  ],
+  [
+   "mcs/subsets#def-indexed-family",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mcs/subsets#def-interval",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/subsets#def-interval",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mcs/subsets#def-interval",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#def-open-interval",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/subsets#def-open-interval",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mcs/subsets#def-open-interval",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mcs/subsets#def-power-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-power-set",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#def-strict-subset",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-strict-subset",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#def-strict-superset",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-strict-superset",
+   "mcs/subsets#def-superset"
+  ],
+  [
+   "mcs/subsets#def-subset",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/subsets#def-subset",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-superset",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/subsets#def-superset",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-unbounded-interval",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mcs/subsets#def-unbounded-interval",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mcs/subsets#def-unbounded-interval",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mcs/subsets#prp-empty-set-singleton",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "mcs/subsets#prp-empty-set-singleton",
+   "mcs/sets#def-roster-notation"
+  ],
+  [
+   "mcs/subsets#prp-empty-set-singleton",
+   "mcs/sets#def-set-equality"
+  ],
+  [
+   "mcs/subsets#prp-empty-set-singleton",
+   "mcs/subsets#def-collection"
+  ],
+  [
+   "mcs/subsets#thm-binomial-two",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mcs/subsets#thm-binomial-two",
+   "mcs/cartesian-products#def-ordered-pair"
+  ],
+  [
+   "mcs/subsets#thm-binomial-two",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#thm-binomial-two",
+   "mcs/subsets#def-binomial-coefficient"
+  ],
+  [
+   "mcs/subsets#thm-binomial-two",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#thm-empty-subset",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "mcs/subsets#thm-empty-subset",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/subsets#thm-interval-uncountable",
+   "mcs/cardinality#def-countable-set"
+  ],
+  [
+   "mcs/subsets#thm-subset-reflexive",
+   "mcs/subsets#def-subset"
+  ]
+ ],
+ "cycles": [],
+ "forwardReferences": []
+}
