@@ -45,6 +45,11 @@ filters:
   # turns @mds:def-foo into a link to that site; cross-page-refs.lua turns a
   # cited id on another page into a link before Quarto's cross-reference
   # filter marks it unresolved; a11y.lua fixes accessibility (csci201#203).
+  # Since 0.11.2 it also runs math-xrefs.lua (numbered, linked citations
+  # inside formulas), fit-equations.lua (keeps wide derivations on the
+  # page), apostrophes.lua (an apostrophe after a link or math),
+  # collapse-all.lua (a button that folds or opens every box), and
+  # zoom-equations.lua (a larger view of a selected display equation).
   # First, so later filters see links, not citations.
   - Morrison-Lab/qwx
   # Adds a "WWU courses" note from the CSCI 201 course-connections data.
