@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-25 16:08:22 (PST)
+Last modified: 2026-12-25 18:10:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 

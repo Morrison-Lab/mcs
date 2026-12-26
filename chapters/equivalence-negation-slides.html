@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 16:08:22 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 18:10:01 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -354,6 +354,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-content">
 <p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> for the distributive law of “and” over “or” comes from those notes. The sections follow the order of those notes: <a href="#/def-logically-equivalent">logical equivalence</a> comes before <a href="../chapters/propositional-logic.html#def-not">negation</a>. The <a href="#/sec-logical-equivalences-summary">summary of logical equivalences</a> and the exercises are new.</p>
+<p>The section on <a href="#/def-nand">NAND</a> is adapted from Subsection 4.3.4 of <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science: An open educational resource</em></a> by L.J. Miller (2019), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. This adaptation is shared under the same license. The definition and <a href="#/thm-nand-universal" class="quarto-xref">Theorem&nbsp;8</a> come from that subsection. Everything else in the section, the exercises included, is new.</p>
 </div>
 </div>
 </div>
@@ -365,6 +366,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>rewrite a proposition with <a href="#/thm-de-morgan-logic">De Morgan’s laws</a>, the <a href="#/thm-distributive">distributive laws</a>, and <a href="#/thm-double-negation">double negation</a>;</li>
 <li>
 <a href="#/thm-negate-conditional">negate a conditional</a>;</li>
+<li>rewrite a proposition with <a href="#/def-nand">NAND</a> alone; <!-- check-forward-crossrefs: allow: the objectives preview the terms this page defines -->
+</li>
 <li>
 <a href="#/thm-negate-quantifiers">negate a quantified proposition</a> by moving the negation past each <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a>.</li>
 </ul>
@@ -1014,19 +1017,187 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </section><section class="slide level2"><div id="exm-conditional-as-or" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (A rule as an “or”)</strong></span> By <a href="#/cor-conditional-as-or" class="quarto-xref">Corollary&nbsp;1</a>, “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.</p>
 </div>
-</section></section><section><section id="sec-negating-quantifiers" class="title-slide slide level1 center" data-number="3"><h1>
-<span class="header-section-number">3</span> Negating quantified propositions</h1>
+</section></section><section><section id="sec-nand" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> One connective that builds the others</h1>
+
+</section><section class="slide level2"><div id="def-nand" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (NAND)</strong></span> The <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a> <strong>NAND</strong>, for “not and”, is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of <a href="../chapters/propositional-logic.html#def-and">and</a>. For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, <span class="math inline">\(P \uparrow Q\)</span> (read “<span class="math inline">\(P\)</span> NAND <span class="math inline">\(Q\)</span>”) is</p>
+<p><span id="eq-nand"><span class="math display">\[
+P \uparrow Q \stackrel{\text{def}}{=}\neg (P \land Q)
+\tag{1}\]</span></span></p>
+<p>It is false when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are both true, and true otherwise <span class="citation" data-cites="wiktionary_nand wikipedia_sheffer_stroke"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-nand" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (The truth table of NAND)</strong></span> &nbsp;</p>
+<!-- no-figure: the truth table is the content -->
+<p>By <a href="#/eq-nand" class="quarto-xref">Equation&nbsp;1</a>, the column for <span class="math inline">\(P \uparrow Q\)</span> is the column for <span class="math inline">\(P \land Q\)</span> with each value flipped:</p>
+<div id="tbl-nand" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> of <a href="#/def-nand">NAND</a> for <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>. T is true and F is false.
+</figcaption><div aria-describedby="tbl-nand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: center;"><span class="math inline">\(P\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \land Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \uparrow Q\)</span></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For example, “the door is locked <a href="#/def-nand">NAND</a> the alarm is on” is false only when the door is locked and the alarm is on.</p>
+</div>
+</section><section class="slide level2"><div id="exr-nand-not" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Not from NAND alone)</strong></span> &nbsp;</p>
+<!-- no-figure: the truth table is the answer -->
+<p>Let <span class="math inline">\(P\)</span> be a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>. Recall from <a href="#/eq-nand" class="quarto-xref">Equation&nbsp;1</a> that <a href="#/def-nand">NAND</a> gives <span class="math inline">\(P \uparrow Q \stackrel{\text{def}}{=}\neg (P \land Q)\)</span>.</p>
+<p>Using a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> for <span class="math inline">\(P \uparrow P\)</span>, which <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a> that you already know gives the same column?</p>
+</div>
+</section><section class="slide level2"><div id="sol-nand-not" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span>By the <a href="#/def-nand">definition of NAND</a>, <span class="math inline">\(P \uparrow P\)</span> is <span class="math inline">\(\neg (P \land P)\)</span>:</p>
+<div id="tbl-nand-not" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nand-not-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: The <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> of <span class="math inline">\(P \uparrow P\)</span> beside that of <span class="math inline">\(\neg P\)</span>. T is true and F is false.
+</figcaption><div aria-describedby="tbl-nand-not-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: center;"><span class="math inline">\(P\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \land P\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \uparrow P\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\neg P\)</span></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The columns for <span class="math inline">\(P \uparrow P\)</span> and <span class="math inline">\(\neg P\)</span> agree in both rows, so <span class="math inline">\(P \uparrow P\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <a href="../chapters/propositional-logic.html#def-not">not</a> <span class="math inline">\(P\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-nand-universal" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Not, and, and or can each be written with NAND alone)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, <a href="../chapters/propositional-logic.html#def-not">not</a>, <a href="../chapters/propositional-logic.html#def-and">and</a>, and <a href="../chapters/propositional-logic.html#def-or">or</a> can each be written with <a href="#/def-nand">NAND</a> alone:</p>
+<p><span id="eq-nand-universal"><span class="math display">\[
+\begin{aligned}
+\neg P &amp;\equiv P \uparrow P \\
+(P \land Q) &amp;\equiv (P \uparrow Q) \uparrow (P \uparrow Q) \\
+(P \lor Q) &amp;\equiv (P \uparrow P) \uparrow (Q \uparrow Q)
+\end{aligned}
+\tag{2}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Each step gives its reason at its right: “substitution” is <a href="#/thm-substitution-logic" class="quarto-xref">Theorem&nbsp;4</a>, replacing a part by an equivalent part, “De Morgan” is <a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, and “not” is the first line of <a href="#/eq-nand-universal" class="quarto-xref">Equation&nbsp;2</a>.</p>
+<p><strong>Not.</strong> <span class="math inline">\(P \land P\)</span> has the truth value of <span class="math inline">\(P\)</span> in each row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, so</p>
+<p><span id="eq-nand-not-proof"><span class="math display">\[
+\begin{aligned}
+P \uparrow P
+&amp;\equiv \neg (P \land P)
+&amp;&amp; \text{(NAND)} \\
+&amp;\equiv \neg P
+&amp;&amp; \text{(substitution)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p><strong>And.</strong> By the line for not, with <span class="math inline">\(P \uparrow Q\)</span> in place of <span class="math inline">\(P\)</span>:</p>
+<p><span id="eq-nand-and-proof"><span class="math display">\[
+\begin{aligned}
+(P \uparrow Q) \uparrow (P \uparrow Q)
+&amp;\equiv \neg (P \uparrow Q)
+&amp;&amp; \text{(not)} \\
+&amp;\equiv \neg \neg (P \land Q)
+&amp;&amp; \text{(NAND)} \\
+&amp;\equiv (P \land Q)
+&amp;&amp; \text{(double negation)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p><strong>Or.</strong></p>
+<p><span id="eq-nand-or-proof"><span class="math display">\[
+\begin{aligned}
+(P \uparrow P) \uparrow (Q \uparrow Q)
+&amp;\equiv \neg P \uparrow \neg Q
+&amp;&amp; \text{(not, twice)} \\
+&amp;\equiv \neg (\neg P \land \neg Q)
+&amp;&amp; \text{(NAND)} \\
+&amp;\equiv ((\neg \neg P) \lor (\neg \neg Q))
+&amp;&amp; \text{(De Morgan)} \\
+&amp;\equiv (P \lor Q)
+&amp;&amp; \text{(double negation, twice)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-nand-implies" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (A conditional from NAND alone)</strong></span> &nbsp;</p>
+<!-- no-figure: the answer is a chain of equivalences -->
+<p>Let <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> be <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>.</p>
+<p>Find a proposition that is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(P \Rightarrow Q\)</span> and uses no <a href="../chapters/propositional-logic.html#def-logical-connective">connective</a> but <a href="#/def-nand">NAND</a>, with as few <span class="math inline">\(\uparrow\)</span> as you can.</p>
+</div>
+</section><section class="slide level2"><div id="sol-nand-implies" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span>Two <span class="math inline">\(\uparrow\)</span> are enough: <span class="math inline">\((P \Rightarrow Q) \equiv (P \uparrow (Q \uparrow Q))\)</span>. Each step gives its reason at its right:</p>
+<p><span id="eq-nand-implies"><span class="math display">\[
+\begin{aligned}
+P \Rightarrow Q
+&amp;\equiv \neg \neg (P \Rightarrow Q)
+&amp;&amp; \text{(double negation)} \\
+&amp;\equiv \neg (P \land \neg Q)
+&amp;&amp; \text{(negating a conditional)} \\
+&amp;\equiv P \uparrow \neg Q
+&amp;&amp; \text{(NAND)} \\
+&amp;\equiv P \uparrow (Q \uparrow Q)
+&amp;&amp; \text{(not)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>The last step is the line for not in <a href="#/thm-nand-universal" class="quarto-xref">Theorem&nbsp;8</a>, applied to <span class="math inline">\(Q\)</span>. Writing <span class="math inline">\(P \Rightarrow Q\)</span> as <span class="math inline">\(\neg P \lor Q\)</span> and applying <a href="#/thm-nand-universal" class="quarto-xref">Theorem&nbsp;8</a> line by line gives <span class="math inline">\(((P \uparrow P) \uparrow (P \uparrow P)) \uparrow (Q \uparrow Q)\)</span> instead, which is also correct but uses five <span class="math inline">\(\uparrow\)</span>.</p>
+</div>
+</section></section><section><section id="sec-negating-quantifiers" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Negating quantified propositions</h1>
 
 </section><section class="slide level2"><div id="exr-negate-forall" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Not every test passes)</strong></span> Let <span class="math inline">\(T\)</span> be the set of tests in a test suite, and let <span class="math inline">\(P(t)\)</span> be “test <span class="math inline">\(t\)</span> passes”. The report “every test passes” is <span class="math inline">\(\forall t \in T, P(t)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Not every test passes)</strong></span> Let <span class="math inline">\(T\)</span> be the set of tests in a test suite, and let <span class="math inline">\(P(t)\)</span> be “test <span class="math inline">\(t\)</span> passes”. The report “every test passes” is <span class="math inline">\(\forall t \in T, P(t)\)</span>.</p>
 <p>Write the negation of this report in English and in symbols, without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
 </div>
 </section><section class="slide level2"><div id="sol-negate-forall" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>“Some test fails”: <span class="math inline">\(\exists t \in T, \neg P(t)\)</span>. “Every test passes” is false exactly when at least one test does not pass.</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span>“Some test fails”: <span class="math inline">\(\exists t \in T, \neg P(t)\)</span>. “Every test passes” is false exactly when at least one test does not pass.</p>
 <p>“Every test fails”, <span class="math inline">\(\forall t \in T, \neg P(t)\)</span>, is not the negation: when some tests pass and some fail, both it and “every test passes” are false.</p>
 </div>
 </section><section class="slide level2"><div id="thm-negate-quantifiers" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (De Morgan’s law for a universal quantifier)</strong></span> For a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span> and a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> is <span class="math inline">\(S\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 9 (De Morgan’s law for a universal quantifier)</strong></span> For a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span> and a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> is <span class="math inline">\(S\)</span>:</p>
 <p><span id="eqn-0e61befd" class="equation-anchor-auto"><span class="math display">\[
 \neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)
 \]</span></span></p>
@@ -1040,7 +1211,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p>Luvreet Sangha states De Morgan’s laws for quantifiers in <a href="https://www.youtube.com/watch?v=y6uMq0wToVs">1.4.6 De Morgan’s Laws for Quantifiers</a> (5 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-negate-existential" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 9 (De Morgan’s law for an existential quantifier)</strong></span> For a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span> and a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> is <span class="math inline">\(S\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 10 (De Morgan’s law for an existential quantifier)</strong></span> For a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span> and a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> is <span class="math inline">\(S\)</span>:</p>
 <p><span id="eqn-2d06a109" class="equation-anchor-auto"><span class="math display">\[
 \neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)
 \]</span></span></p>
@@ -1049,30 +1220,30 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of the <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a>, <span class="math inline">\(\exists x \in S, P(x)\)</span> is false exactly when <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>. By the definition of the <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">universal quantifier</a>, that is exactly when <span class="math inline">\(\forall x \in S, \neg P(x)\)</span> is true.</p>
 </div>
 </section><section class="slide level2"><div id="rem-quantifier-equivalence" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Reading <span class="math inline">\(\equiv\)</span> between quantified propositions). </span>In <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a>, and in <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a>, the symbol <span class="math inline">\(\equiv\)</span> means “has the same truth value as”, for every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> with <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> <span class="math inline">\(S\)</span>. A <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, as in <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a>, cannot show that either law holds. It does not look inside a <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a>, so it treats <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> as two separate <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>, and one of its rows makes both of them true. In that row, <span class="math inline">\(\neg (\forall x \in S, P(x))\)</span> is false and <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> is true, so the first law fails there. In the same way, the second law fails in a row where <span class="math inline">\(\exists x \in S, P(x)\)</span> and <span class="math inline">\(\forall x \in S, \neg P(x)\)</span> are both true. The definitions of the two quantifiers show that neither row ever happens.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Reading <span class="math inline">\(\equiv\)</span> between quantified propositions). </span>In <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;9</a>, and in <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;10</a>, the symbol <span class="math inline">\(\equiv\)</span> means “has the same truth value as”, for every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P(x)\)</span> with <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain of discourse</a> <span class="math inline">\(S\)</span>. A <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, as in <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a>, cannot show that either law holds. It does not look inside a <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a>, so it treats <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> as two separate <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>, and one of its rows makes both of them true. In that row, <span class="math inline">\(\neg (\forall x \in S, P(x))\)</span> is false and <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> is true, so the first law fails there. In the same way, the second law fails in a row where <span class="math inline">\(\exists x \in S, P(x)\)</span> and <span class="math inline">\(\forall x \in S, \neg P(x)\)</span> are both true. The definitions of the two quantifiers show that neither row ever happens.</p>
 </div>
 </section><section class="slide level2"><div id="exm-no-natural-root-two" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (No non-negative integer is a square root of 2)</strong></span> By <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a>, <span class="math inline">\(\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)\)</span> has the same truth value as <span class="math inline">\(\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 17 (No non-negative integer is a square root of 2)</strong></span> By <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;10</a>, <span class="math inline">\(\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)\)</span> has the same truth value as <span class="math inline">\(\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2\)</span>.</p>
 <!-- no-figure: a one-line negation; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="rem-negate-quantifiers" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (How the two quantifier laws relate). </span>De Morgan’s laws for a <a href="#/thm-negate-quantifiers">universal quantifier</a> and an <a href="#/thm-negate-existential">existential quantifier</a> are one rule seen from each side: negating a <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a> swaps <span class="math inline">\(\forall\)</span> and <span class="math inline">\(\exists\)</span> and moves the <a href="../chapters/propositional-logic.html#def-not">negation</a> onto the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a>. De Morgan’s laws for a <a href="#/thm-de-morgan-logic">conjunction</a> and a <a href="#/thm-de-morgan-disjunction">disjunction</a> of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole <a href="../chapters/sets.html#def-set">set</a> of them.</p>
 </div>
 </section><section class="slide level2"><div id="exm-negate-quantifiers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Negating “every integer is even”)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 18 (Negating “every integer is even”)</strong></span> &nbsp;</p>
 <!-- no-figure: a rewording of one sentence; nothing to plot -->
 <p>Let <span class="math inline">\(S\)</span> be the <a href="../chapters/divisibility.html#def-integers">integers</a>, and let <span class="math inline">\(P(x)\)</span> be “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”. By <a href="#/thm-negate-quantifiers">De Morgan’s law for a universal quantifier</a>, <span class="math inline">\(\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)\)</span>: the <a href="../chapters/propositional-logic.html#def-not">negation</a> of “every <a href="../chapters/divisibility.html#def-integers">integer</a> is even” is “some integer is not even”. By <a href="#/thm-negate-existential">De Morgan’s law for an existential quantifier</a>, <span class="math inline">\(\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)\)</span>: the negation of “some integer is even” is “no integer is even”.</p>
 </div>
 </section><section class="slide level2"><div id="rem-quantifier-de-morgan" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (De Morgan’s laws for quantifiers). </span></p>
 <!-- one-point-remark-ok: the Racket line is an instance of the same finite pattern -->
-<p>On a finite set <span class="math inline">\(S = \{a, b\}\)</span>, <span class="math inline">\(\forall x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \land P(b)\)</span>, and <span class="math inline">\(\exists x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \lor P(b)\)</span>, so <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a> are De Morgan’s laws for a conjunction and a disjunction (<a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, <a href="#/thm-de-morgan-disjunction" class="quarto-xref">Theorem&nbsp;6</a>) applied to <span class="math inline">\(P(a)\)</span> and <span class="math inline">\(P(b)\)</span>.</p>
+<p>On a finite set <span class="math inline">\(S = \{a, b\}\)</span>, <span class="math inline">\(\forall x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \land P(b)\)</span>, and <span class="math inline">\(\exists x \in S, P(x)\)</span> has the same truth value as <span class="math inline">\(P(a) \lor P(b)\)</span>, so <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;9</a> and <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;10</a> are De Morgan’s laws for a conjunction and a disjunction (<a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, <a href="#/thm-de-morgan-disjunction" class="quarto-xref">Theorem&nbsp;6</a>) applied to <span class="math inline">\(P(a)\)</span> and <span class="math inline">\(P(b)\)</span>.</p>
 <p>Racket shows the same pattern on a list: <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>(not (andmap even? (list 2 4 5)))</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>(ormap odd? (list 2 4 5))</code></a> both return <code>#t</code>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-negation-procedure" class="proof remark">
 <p><span class="proof-title"><em>Remark 7</em> (Pushing a negation inward). </span>To negate a proposition built with <span class="math inline">\(\neg\)</span>, <span class="math inline">\(\land\)</span>, <span class="math inline">\(\lor\)</span>, <span class="math inline">\(\Rightarrow\)</span> and quantifiers, move the <span class="math inline">\(\neg\)</span> inward one step at a time:</p>
 <ul>
-<li>across a quantifier, with <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a> or <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a>, which swap <span class="math inline">\(\forall\)</span> and <span class="math inline">\(\exists\)</span>;</li>
+<li>across a quantifier, with <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;9</a> or <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;10</a>, which swap <span class="math inline">\(\forall\)</span> and <span class="math inline">\(\exists\)</span>;</li>
 <li>across <span class="math inline">\(\land\)</span> or <span class="math inline">\(\lor\)</span>, with De Morgan’s laws (<a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, <a href="#/thm-de-morgan-disjunction" class="quarto-xref">Theorem&nbsp;6</a>);</li>
 <li>across <span class="math inline">\(\Rightarrow\)</span>, with <a href="#/thm-negate-conditional" class="quarto-xref">Theorem&nbsp;7</a>;</li>
 <li>across another <span class="math inline">\(\neg\)</span>, with double negation (<a href="#/thm-double-negation" class="quarto-xref">Theorem&nbsp;3</a>).</li>
@@ -1080,23 +1251,23 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p>Stop when every <span class="math inline">\(\neg\)</span> sits in front of a proposition with no connective or quantifier inside it. The result is easier to read and to check than a <span class="math inline">\(\neg\)</span> in front of the whole proposition.</p>
 </div>
 </section><section class="slide level2"><div id="exr-palindrome" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
 <p>Write the negation of <span id="eqn-1b47b1ad" class="equation-anchor-auto"><span class="math display">\[
 \forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}
 \]</span></span> without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Push the negation inward, from the outside in. First, by <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;8</a>, the negation has the truth value of <span id="eqn-b4386a51" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 10</em>. </span>Push the negation inward, from the outside in. First, by <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;9</a>, the negation has the truth value of <span id="eqn-b4386a51" class="equation-anchor-auto"><span class="math display">\[
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
-\]</span></span> For each word <span class="math inline">\(s\)</span>, <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;9</a> says that <span class="math inline">\(\neg (\exists t \in W,\ s t \text{ is a palindrome})\)</span> has the truth value of <span class="math inline">\(\forall t \in W,\ s t \text{ is not a palindrome}\)</span>. These have the same truth value for every <span class="math inline">\(s\)</span>, so the <span class="math inline">\(\exists s\)</span> propositions built from them do too (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>), and the negation has the truth value of <span id="eqn-20ad8982" class="equation-anchor-auto"><span class="math display">\[
+\]</span></span> For each word <span class="math inline">\(s\)</span>, <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;10</a> says that <span class="math inline">\(\neg (\exists t \in W,\ s t \text{ is a palindrome})\)</span> has the truth value of <span class="math inline">\(\forall t \in W,\ s t \text{ is not a palindrome}\)</span>. These have the same truth value for every <span class="math inline">\(s\)</span>, so the <span class="math inline">\(\exists s\)</span> propositions built from them do too (<a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">Definition: Existential quantifier</a>), and the negation has the truth value of <span id="eqn-20ad8982" class="equation-anchor-auto"><span class="math display">\[
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
 \]</span></span> In English: some word cannot be made into a palindrome by adding letters at its end.</p>
 </div>
 </section><section class="slide level2"><div id="exr-palindrome-truth" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;8</a>, or its negation?</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;10</a>, or its negation?</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome-truth" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="read-equivalence-negation" class="reading" title="Another take">
 <ul>
@@ -1104,13 +1275,13 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers logical equivalence and negating quantified statements in Chapter 2.</li>
 </ul>
 </div>
-</section></section><section><section id="sec-logical-equivalences-summary" class="title-slide slide level1 center" data-number="4"><h1>
-<span class="header-section-number">4</span> Summary of logical equivalences</h1>
+</section></section><section><section id="sec-logical-equivalences-summary" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Summary of logical equivalences</h1>
 
-</section><section class="slide level2"><p><a href="#/tbl-logical-equivalences" class="quarto-xref">Table&nbsp;1</a> collects the <a href="#/def-logically-equivalent">logical equivalences</a> used most often in <a href="../chapters/direct-proof.html#def-proof">proofs</a>, with the names most sources give them <span class="citation" data-cites="wikipedia_logical_equivalence"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The last column names the <a href="../chapters/direct-proof.html#def-result">result</a> or exercise on these pages that shows each one. A row with no result there can be checked with a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, as <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a> describes and <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a> does for the first absorption law.</p>
+</section><section class="slide level2"><p><a href="#/tbl-logical-equivalences" class="quarto-xref">Table&nbsp;3</a> collects the <a href="#/def-logically-equivalent">logical equivalences</a> used most often in <a href="../chapters/direct-proof.html#def-proof">proofs</a>, with the names most sources give them <span class="citation" data-cites="wikipedia_logical_equivalence"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The last column names the <a href="../chapters/direct-proof.html#def-result">result</a> or exercise on these pages that shows each one. A row with no result there can be checked with a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, as <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a> describes and <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a> does for the first absorption law.</p>
 <div id="tbl-logical-equivalences" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logical-equivalences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Logical equivalences, where <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, and <span class="math inline">\(R\)</span> are <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>, <span class="math inline">\(T\)</span> is a <a href="#/def-tautology">tautology</a>, and <span class="math inline">\(F\)</span> is a <a href="#/def-contradiction">contradiction</a>
+Table&nbsp;3: Logical equivalences, where <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, and <span class="math inline">\(R\)</span> are <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>, <span class="math inline">\(T\)</span> is a <a href="#/def-tautology">tautology</a>, and <span class="math inline">\(F\)</span> is a <a href="#/def-contradiction">contradiction</a>
 </figcaption><div aria-describedby="tbl-logical-equivalences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
@@ -1239,6 +1410,16 @@ Table&nbsp;1: Logical equivalences, where <span class="math inline">\(P\)</span>
 <div id="ref-wikipedia_de_morgans_laws" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“De morgan’s laws — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/De_Morgan%27s_laws">https://en.wikipedia.org/wiki/De_Morgan%27s_laws</a>
+</div>
+</div>
+<div id="ref-wiktionary_nand" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“NAND — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/nand">https://en.wiktionary.org/wiki/nand</a>
+</div>
+</div>
+<div id="ref-wikipedia_sheffer_stroke" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Sheffer stroke — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Sheffer_stroke">https://en.wikipedia.org/wiki/Sheffer_stroke</a>
 </div>
 </div>
 </div>
