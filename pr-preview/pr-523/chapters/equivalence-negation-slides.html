@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 15:24:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 15:49:31 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -1137,7 +1137,7 @@ Table&nbsp;2: The <a href="../chapters/propositional-logic.html#def-truth-table"
 \tag{2}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Each step gives its reason at its right.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Each step gives its reason at its right: “substitution” is <a href="#/thm-substitution-logic" class="quarto-xref">Theorem&nbsp;4</a>, replacing a part by an equivalent part, “De Morgan” is <a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;5</a>, and “not” is the first line of <a href="#/eq-nand-universal" class="quarto-xref">Equation&nbsp;2</a>.</p>
 <p><strong>Not.</strong> <span class="math inline">\(P \land P\)</span> has the truth value of <span class="math inline">\(P\)</span> in each row of a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, so</p>
 <p><span id="eq-nand-not-proof"><span class="math display">\[
 \begin{aligned}
@@ -1145,7 +1145,7 @@ P \uparrow P
 &amp;\equiv \neg (P \land P)
 &amp;&amp; \text{(NAND)} \\
 &amp;\equiv \neg P
-&amp;&amp; \text{(replacing a part by an equivalent part)}
+&amp;&amp; \text{(substitution)}
 \end{aligned}
 \tag{3}\]</span></span></p>
 <p><strong>And.</strong> By the line for not, with <span class="math inline">\(P \uparrow Q\)</span> in place of <span class="math inline">\(P\)</span>:</p>
@@ -1153,7 +1153,7 @@ P \uparrow P
 \begin{aligned}
 (P \uparrow Q) \uparrow (P \uparrow Q)
 &amp;\equiv \neg (P \uparrow Q)
-&amp;&amp; \text{(the line for not)} \\
+&amp;&amp; \text{(not)} \\
 &amp;\equiv \neg \neg (P \land Q)
 &amp;&amp; \text{(NAND)} \\
 &amp;\equiv (P \land Q)
@@ -1165,11 +1165,11 @@ P \uparrow P
 \begin{aligned}
 (P \uparrow P) \uparrow (Q \uparrow Q)
 &amp;\equiv \neg P \uparrow \neg Q
-&amp;&amp; \text{(the line for not, twice)} \\
+&amp;&amp; \text{(not, twice)} \\
 &amp;\equiv \neg (\neg P \land \neg Q)
 &amp;&amp; \text{(NAND)} \\
 &amp;\equiv ((\neg \neg P) \lor (\neg \neg Q))
-&amp;&amp; \text{(De Morgan's law for a conjunction)} \\
+&amp;&amp; \text{(De Morgan)} \\
 &amp;\equiv (P \lor Q)
 &amp;&amp; \text{(double negation, twice)}
 \end{aligned}
@@ -1193,7 +1193,7 @@ P \Rightarrow Q
 &amp;\equiv P \uparrow \neg Q
 &amp;&amp; \text{(NAND)} \\
 &amp;\equiv P \uparrow (Q \uparrow Q)
-&amp;&amp; \text{(not from NAND)}
+&amp;&amp; \text{(not)}
 \end{aligned}
 \tag{6}\]</span></span></p>
 <p>The last step is the line for not in <a href="#/thm-nand-universal" class="quarto-xref">Theorem&nbsp;8</a>, applied to <span class="math inline">\(Q\)</span>. Writing <span class="math inline">\(P \Rightarrow Q\)</span> as <span class="math inline">\(\neg P \lor Q\)</span> and applying <a href="#/thm-nand-universal" class="quarto-xref">Theorem&nbsp;8</a> line by line gives <span class="math inline">\(((P \uparrow P) \uparrow (P \uparrow P)) \uparrow (Q \uparrow Q)\)</span> instead, which is also correct but uses five <span class="math inline">\(\uparrow\)</span>.</p>

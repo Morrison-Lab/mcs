@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-25 15:24:42 (PST)
+Last modified: 2026-12-25 15:49:31 (PST)
 
 > **NOTE:**
 >
@@ -533,7 +533,7 @@ Last modified: 2026-12-25 15:24:42 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Each step gives its reason at its right.
+> *Proof*. Each step gives its reason at its right: “substitution” is [Theorem 4](#thm-substitution-logic), replacing a part by an equivalent part, “De Morgan” is [Theorem 5](#thm-de-morgan-logic), and “not” is the first line of [Equation 2](#eq-nand-universal).
 >
 > **Not.** $P \land P$ has the truth value of $P$ in each row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), so
 >
@@ -542,7 +542,7 @@ Last modified: 2026-12-25 15:24:42 (PST)
 > &\equiv \neg (P \land P)
 > && \text{(NAND)} \\
 > &\equiv \neg P
-> && \text{(replacing a part by an equivalent part)}
+> && \text{(substitution)}
 > \end{aligned}
 > \tag{3}$$
 >
@@ -551,7 +551,7 @@ Last modified: 2026-12-25 15:24:42 (PST)
 > $$\begin{aligned}
 > (P \uparrow Q) \uparrow (P \uparrow Q)
 > &\equiv \neg (P \uparrow Q)
-> && \text{(the line for not)} \\
+> && \text{(not)} \\
 > &\equiv \neg \neg (P \land Q)
 > && \text{(NAND)} \\
 > &\equiv (P \land Q)
@@ -564,11 +564,11 @@ Last modified: 2026-12-25 15:24:42 (PST)
 > $$\begin{aligned}
 > (P \uparrow P) \uparrow (Q \uparrow Q)
 > &\equiv \neg P \uparrow \neg Q
-> && \text{(the line for not, twice)} \\
+> && \text{(not, twice)} \\
 > &\equiv \neg (\neg P \land \neg Q)
 > && \text{(NAND)} \\
 > &\equiv ((\neg \neg P) \lor (\neg \neg Q))
-> && \text{(De Morgan's law for a conjunction)} \\
+> && \text{(De Morgan)} \\
 > &\equiv (P \lor Q)
 > && \text{(double negation, twice)}
 > \end{aligned}
@@ -595,7 +595,7 @@ Last modified: 2026-12-25 15:24:42 (PST)
 > &\equiv P \uparrow \neg Q
 > && \text{(NAND)} \\
 > &\equiv P \uparrow (Q \uparrow Q)
-> && \text{(not from NAND)}
+> && \text{(not)}
 > \end{aligned}
 > \tag{6}$$
 >
