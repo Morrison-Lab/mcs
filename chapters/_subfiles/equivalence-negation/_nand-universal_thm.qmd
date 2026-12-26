@@ -1,0 +1,68 @@
+:::{#thm-nand-universal}
+#### Not, and, and or can each be written with NAND alone
+
+For [propositions](#def-proposition) $P$ and $Q$,
+[not](#def-not), [and](#def-and), and [or](#def-or) can each be written with [NAND](#def-nand) alone:
+
+$$
+\ba
+\neg P &\equiv P \uparrow P \\
+(P \land Q) &\equiv (P \uparrow Q) \uparrow (P \uparrow Q) \\
+(P \lor Q) &\equiv (P \uparrow P) \uparrow (Q \uparrow Q)
+\ea
+$$ {#eq-nand-universal}
+
+:::
+
+::: proof
+
+Each step gives its reason at its right:
+"substitution" is @thm-substitution-logic, replacing a part by an equivalent part,
+"De Morgan" is @thm-de-morgan-logic,
+and "not" is the first line of @eq-nand-universal.
+
+**Not.**
+$P \land P$ has the truth value of $P$ in each row of a [truth table](#def-truth-table), so
+
+$$
+\ba
+P \uparrow P
+&\equiv \neg (P \land P)
+&& \text{(NAND)} \\
+&\equiv \neg P
+&& \text{(substitution)}
+\ea
+$$ {#eq-nand-not-proof}
+
+**And.**
+By the line for not, with $P \uparrow Q$ in place of $P$:
+
+$$
+\ba
+(P \uparrow Q) \uparrow (P \uparrow Q)
+&\equiv \neg (P \uparrow Q)
+&& \text{(not)} \\
+&\equiv \neg \neg (P \land Q)
+&& \text{(NAND)} \\
+&\equiv (P \land Q)
+&& \text{(double negation)}
+\ea
+$$ {#eq-nand-and-proof}
+
+**Or.**
+
+$$
+\ba
+(P \uparrow P) \uparrow (Q \uparrow Q)
+&\equiv \neg P \uparrow \neg Q
+&& \text{(not, twice)} \\
+&\equiv \neg (\neg P \land \neg Q)
+&& \text{(NAND)} \\
+&\equiv ((\neg \neg P) \lor (\neg \neg Q))
+&& \text{(De Morgan)} \\
+&\equiv (P \lor Q)
+&& \text{(double negation, twice)}
+\ea
+$$ {#eq-nand-or-proof}
+
+:::

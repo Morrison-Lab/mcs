@@ -1,0 +1,24 @@
+::: {#sol-nand-implies}
+
+Two $\uparrow$ are enough: $(P \Rightarrow Q) \equiv (P \uparrow (Q \uparrow Q))$.
+Each step gives its reason at its right:
+
+$$
+\ba
+P \Rightarrow Q
+&\equiv \neg \neg (P \Rightarrow Q)
+&& \text{(double negation)} \\
+&\equiv \neg (P \land \neg Q)
+&& \text{(negating a conditional)} \\
+&\equiv P \uparrow \neg Q
+&& \text{(NAND)} \\
+&\equiv P \uparrow (Q \uparrow Q)
+&& \text{(not)}
+\ea
+$$ {#eq-nand-implies}
+
+The last step is the line for not in @thm-nand-universal, applied to $Q$.
+Writing $P \Rightarrow Q$ as $\neg P \lor Q$ and applying @thm-nand-universal line by line gives $((P \uparrow P) \uparrow (P \uparrow P)) \uparrow (Q \uparrow Q)$ instead,
+which is also correct but uses five $\uparrow$.
+
+:::
