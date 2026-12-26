@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-25 15:49:31 (PST)
+Last modified: 2026-12-25 16:12:09 (PST)
 
 > **NOTE:**
 >
@@ -26,6 +26,8 @@ Last modified: 2026-12-25 15:49:31 (PST)
 > - Venn diagrams.
 >
 > The sections follow the order of those notes: union, intersection, and difference come before [complements](#def-complement). The definition and example of an [Euler diagram](#def-euler-diagram) and the exercises are new.
+>
+> The section on [truth sets](#def-truth-set) is adapted from Section 4.5 of [*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/dm4cs.html) by L.J. Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This adaptation is shared under the same license. The definition, [Theorem 1](#thm-truth-sets-connectives), and [Theorem 2](#thm-truth-sets-implication) come from that section. The example, the exercises, and the [proofs](../chapters/direct-proof.llms.md#def-proof) are new.
 
 > **NOTE:**
 >
@@ -34,7 +36,8 @@ Last modified: 2026-12-25 15:49:31 (PST)
 > - find the [union](#def-union), [intersection](#def-intersection), [difference](#def-set-difference), and [complement](#def-complement) of [sets](../chapters/sets.llms.md#def-set);
 > - take unions and intersections over an [indexed family](#def-indexed-union) of sets;
 > - draw a [Venn diagram](#def-venn-diagram) or an [Euler diagram](#def-euler-diagram) of sets;
-> - check whether sets are [disjoint](#def-disjoint-sets) or [pairwise disjoint](#def-pairwise-disjoint).
+> - check whether sets are [disjoint](#def-disjoint-sets) or [pairwise disjoint](#def-pairwise-disjoint);
+> - find the [truth set](#def-truth-set) of a [predicate](../chapters/propositional-logic.llms.md#def-predicate), and use truth sets to check whether one predicate [implies](../chapters/propositional-logic.llms.md#def-implies) another.
 
 # 1 Union, intersection, and difference
 
@@ -326,12 +329,163 @@ Last modified: 2026-12-25 15:49:31 (PST)
 >
 > A diagram can be both kinds. In [Example 4](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 1](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 10](#def-euler-diagram) too.
 
+# 3 Truth sets of predicates
+
 > **NOTE:**
 >
-> - Devlin [\[11\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
-> - Halmos [\[12\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
-> - Enderton [\[13\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
-> - Barker-Plummer et al. [\[14\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
+> **Definition 11 (Truth set)**  
+>
+> Let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. The **truth set** of $P(x)$ is the set of [elements](../chapters/sets.llms.md#def-element) of $S$ that make $P(x)$ true [\[11\]](#ref-wikipedia_truth_set). In [set-builder notation](../chapters/sets.llms.md#def-set-builder), it is ${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$.
+
+> **NOTE:**
+>
+> **Example 8 (Truth sets of two predicates about die rolls)**  
+>
+> Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
+>
+> - For “$x$ is even”, the [truth set](#def-truth-set) is ${{\mathopen{}\left\{x \in S : x \text{ is even}\right\}\mathclose{}}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$.
+> - For “$x$ is at most $3$”, it is ${{\mathopen{}\left\{x \in S : x \le 3\right\}\mathclose{}}} = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$.
+> - No roll makes the [predicate](../chapters/propositional-logic.llms.md#def-predicate) $x > 6$ true, so its truth set is the [empty set](../chapters/sets.llms.md#def-empty-set) $\emptyset$.
+>
+> The truth set depends on the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse): with the domain ${\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$ in place of $S$, the truth set of “$x$ is at most $3$” is $\emptyset$.
+
+> **NOTE:**
+>
+> **Exercise 8 (Truth sets of compound predicates about die rolls)**  
+>
+> Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die, and let $E = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $L = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ be the [truth sets](#def-truth-set) of “$x$ is even” and “$x$ is at most $3$”, as in [Example 8](#exm-truth-set). Three compound [predicates](../chapters/propositional-logic.llms.md#def-predicate) about a roll $x$ are:
+>
+> - “$x$ is even [and](../chapters/propositional-logic.llms.md#def-and) at most $3$”;
+> - “$x$ is even [or](../chapters/propositional-logic.llms.md#def-or) at most $3$”;
+> - “$x$ is [not](../chapters/propositional-logic.llms.md#def-not) at most $3$”.
+>
+> Express the truth set of each one in terms of $E$, $L$, and $S$, using an [intersection](#def-intersection), a [union](#def-union), or a [complement](#def-complement).
+
+> **NOTE:**
+>
+> *Solution 8*. Checking each roll from $1$ to $6$ gives these [truth sets](#def-truth-set):
+>
+> - $2$ is the only roll that is even and at most $3$, so the truth set of “$x$ is even and at most $3$” is ${\mathopen{}\left\{2\right\}\mathclose{}}$, the [intersection](#def-intersection) $E \cap L$;
+> - every roll but $5$ is even or at most $3$, so the truth set of “$x$ is even or at most $3$” is ${\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}$, the [union](#def-union) $E \cup L$;
+> - the rolls that are not at most $3$ are $4$, $5$, and $6$, so the truth set of “$x$ is not at most $3$” is ${\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$, the [complement](#def-complement) $S \setminus L$ of $L$ in $S$.
+
+> **NOTE:**
+>
+> **Theorem 1 (The truth sets of and, or, and not are the intersection, union, and complement)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$, and let $A = {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$ and $B = {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}$ be their [truth sets](#def-truth-set). Then [and](../chapters/propositional-logic.llms.md#def-and) gives the [intersection](#def-intersection) of the truth sets, [or](../chapters/propositional-logic.llms.md#def-or) gives their [union](#def-union), and [not](../chapters/propositional-logic.llms.md#def-not) gives the [complement](#def-complement) in $S$:
+>
+> $$\begin{aligned}
+> {{\mathopen{}\left\{x \in S : P(x) \land Q(x)\right\}\mathclose{}}} &= A \cap B \\
+> {{\mathopen{}\left\{x \in S : P(x) \lor Q(x)\right\}\mathclose{}}} &= A \cup B \\
+> {{\mathopen{}\left\{x \in S : \neg P(x)\right\}\mathclose{}}} &= S \setminus A
+> \end{aligned}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. Two [sets](../chapters/sets.llms.md#def-set) are [equal](../chapters/sets.llms.md#def-set-equality) when they have the same [elements](../chapters/sets.llms.md#def-element), so for each line it is enough to show that an element $x$ of $S$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side.
+>
+> For the first line:
+>
+> $$\begin{aligned}
+> x \in {{\mathopen{}\left\{x \in S : P(x) \land Q(x)\right\}\mathclose{}}}
+> &\iff P(x) \land Q(x)
+> && \text{(set-builder notation)} \\
+> &\iff P(x) \text{ and } Q(x)
+> && \text{(and)} \\
+> &\iff x \in A \text{ and } x \in B
+> && \text{(set-builder notation)} \\
+> &\iff x \in A \cap B
+> && \text{(intersection)}
+> \end{aligned}
+> \tag{3}$$
+>
+> The second line follows the same steps, with “or” in place of “and” and [union](#def-union) in place of [intersection](#def-intersection). For the third line:
+>
+> $$\begin{aligned}
+> x \in {{\mathopen{}\left\{x \in S : \neg P(x)\right\}\mathclose{}}}
+> &\iff \neg P(x)
+> && \text{(set-builder notation)} \\
+> &\iff P(x) \text{ is false}
+> && \text{(not)} \\
+> &\iff x \notin A
+> && \text{(set-builder notation)} \\
+> &\iff x \in S \setminus A
+> && \text{(set difference, since } x \in S\text{)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Exercise 9 (Small rolls are at most four)**  
+>
+> Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
+>
+> Judging from the [truth sets](#def-truth-set) of $x \le 2$ and of $x \le 4$, is $\forall x \in S, ((x \le 2) \Rightarrow (x \le 4))$ true?
+
+> **NOTE:**
+>
+> *Solution 9*. The [truth sets](#def-truth-set) of $x \le 2$ and $x \le 4$ are ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$.
+>
+> Yes, $\forall x \in S, ((x \le 2) \Rightarrow (x \le 4))$ is true. For one roll, $(x \le 2) \Rightarrow (x \le 4)$ is false only if the roll makes $x \le 2$ true and $x \le 4$ false, that is, only if the roll is an [element](../chapters/sets.llms.md#def-element) of the first truth set that is not in the second. No roll is, since ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ is a [subset](../chapters/subsets.llms.md#def-subset) of ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Theorem 2 (A predicate implies another exactly when its truth set is a subset of the other’s)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$, and let $A = {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$ and $B = {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}$ be their [truth sets](#def-truth-set). Then $\forall x \in S, (P(x) \Rightarrow Q(x))$ is true [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of $B$:
+>
+> $$\mathopen{}\left(\forall x \in S, (P(x) \Rightarrow Q(x))\right)\mathclose{}
+> \iff
+> A \subseteq B
+> \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. By the definition of a [subset](../chapters/subsets.llms.md#def-subset), $A \subseteq B$ says that every [element](../chapters/sets.llms.md#def-element) of $S$ in $A$ is in $B$:
+>
+> $$\begin{aligned}
+> A \subseteq B
+> &\iff \forall x \in S, ((x \in A) \Rightarrow (x \in B))
+> && \text{(subset)} \\
+> &\iff \forall x \in S, (P(x) \Rightarrow Q(x))
+> && \text{(set-builder notation)}
+> \end{aligned}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Exercise 10 (Truth sets of three predicates on the positive integers)**  
+>
+> The [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) of these three [predicates](../chapters/propositional-logic.llms.md#def-predicate) is the [set](../chapters/sets.llms.md#def-set) ${\mathbb{Z}_{> 0}}$ of [positive integers](../chapters/divisibility.llms.md#def-positive-integer):
+>
+> - $P(n)$: $n$ is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) and $n < 20$;
+> - $Q(n)$: $n$ is a power of $2$;
+> - $R(n)$: $n$ [divides](../chapters/divisibility.llms.md#def-divides) $16$.
+>
+> Using [Theorem 2](#thm-truth-sets-implication), which of the three predicates [implies](../chapters/propositional-logic.llms.md#def-implies) one of the other two for every $n \in {\mathbb{Z}_{> 0}}$?
+
+> **NOTE:**
+>
+> *Solution 10*. The [truth sets](#def-truth-set) are:
+>
+> - for $P(n)$, the [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) below $20$: ${\mathopen{}\left\{2, 3, 5, 7, 11, 13, 17, 19\right\}\mathclose{}}$;
+> - for $Q(n)$, the powers of $2$: ${\mathopen{}\left\{1, 2, 4, 8, 16, 32, \ldots\right\}\mathclose{}}$;
+> - for $R(n)$, the positive divisors of $16 = 2^4$: ${\mathopen{}\left\{1, 2, 4, 8, 16\right\}\mathclose{}}$.
+>
+> Every positive divisor of $2^4$ is $2^k$ for some $k$ from $0$ to $4$, so the truth set of $R(n)$ is a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of $Q(n)$, and by [Theorem 2](#thm-truth-sets-implication), $R(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q(n)$ for every $n \in {\mathbb{Z}_{> 0}}$.
+>
+> No other truth set is a subset of another, so nothing else implies anything:
+>
+> - $3$ is in the truth set of $P(n)$ but not in those of $Q(n)$ or $R(n)$;
+> - $1$ is in the truth sets of $Q(n)$ and $R(n)$ but not in that of $P(n)$, since $1$ is not prime;
+> - $32$ is in the truth set of $Q(n)$ but not in that of $R(n)$.
+>
+> Each of these [elements](../chapters/sets.llms.md#def-element) is a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) showing that one [predicate](../chapters/propositional-logic.llms.md#def-predicate) does not imply another.
+
+> **NOTE:**
+>
+> - Devlin [\[12\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
+> - Halmos [\[13\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
+> - Enderton [\[14\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
+> - Barker-Plummer et al. [\[15\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
 >
 > For optional practice proving facts about subsets, unions, intersections and complements, the [Set Theory Game](../chapters/set-proofs.llms.md#rem-set-theory-game) checks each proof in Lean.
 >
@@ -351,6 +505,7 @@ Last modified: 2026-12-25 15:49:31 (PST)
 - [Definition 8 (Disjoint sets)](#def-disjoint-sets)
 - [Definition 9 (Pairwise disjoint sets, mutually disjoint sets)](#def-pairwise-disjoint)
 - [Definition 10 (Euler diagram)](#def-euler-diagram)
+- [Definition 11 (Truth set)](#def-truth-set)
 
 # References
 
@@ -396,17 +551,21 @@ Wiktionary contributors, “Euler diagram — Wiktionary, the free dictionary.�
 
 \[11\]
 
-K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
+Wikipedia contributors, “Solution set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_set>
 
 \[12\]
 
-P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
 
 \[13\]
 
-H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
 
 \[14\]
+
+H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+
+\[15\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 
