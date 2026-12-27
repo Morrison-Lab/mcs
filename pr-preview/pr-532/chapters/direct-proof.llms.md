@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-26 21:31:04 (PST)
+Last modified: 2026-12-27 11:53:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -641,12 +641,6 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 > - [PHIL 202, Logic II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164752) extends PHIL 201 to natural deduction with [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier), [predicates](../chapters/propositional-logic.llms.md#def-predicate), relations, and identity.
 > - [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](../chapters/divisibility.llms.md#def-integers), [prime numbers](../chapters/contrapositive-contradiction.llms.md#def-prime), the Euclidean [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), and congruences. Amites Sarkar’s [Winter 2025 syllabus](https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf) describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.
 > - [MATH 309, Introduction to Proof in Discrete Mathematics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165293) teaches proof writing through logic, sets, functions, [sequences](../chapters/functions.llms.md#def-sequence), counting, and graph theory. Its [course explorer page](https://morrison-lab.github.io/swc/course/MATH-309.html) lists its past offerings, and Branko Ćurgus’s [Winter 2019 course site](https://faculty.curgus.wwu.edu/Courses/309_201910/309.html) posts its daily topics and exercise lists.
-
-> **NOTE:**
->
-> - **After this:** [CSCI 405](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=405)
->
-> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 

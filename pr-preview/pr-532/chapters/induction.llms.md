@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-26 21:31:04 (PST)
+Last modified: 2026-12-27 11:53:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -767,12 +767,6 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 > - Stanford’s CS 103 posts an [induction proofwriting checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist) of what to check in a proof by induction.
 > - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) covers inductive definitions and induction in Chapter 16. The book is not free, so this reading is optional.
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [mathematical induction](https://icsatkcc.github.io/DM4CS/section5_2-induction.html) in Section 5.2, and [revisits it](https://icsatkcc.github.io/DM4CS/Section14_1.html) in Section 14.1, with ordinary and [strong induction](#def-strong-induction).
-
-> **NOTE:**
->
-> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305)
->
-> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 

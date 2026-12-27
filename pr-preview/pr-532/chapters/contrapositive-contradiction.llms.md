@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-26 21:31:04 (PST)
+Last modified: 2026-12-27 11:53:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -603,12 +603,6 @@ Figure 1: For the first $k$ [primes](#def-prime), blue marks the largest of the
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proof by contrapositive](#def-proof-by-contrapositive) in Chapter 5 and [proof by contradiction](#def-proof-by-contradiction) in Chapter 6.
 > - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/contradiction.html) covers proof by contradiction in Chapter 18, with the [proofs](../chapters/direct-proof.llms.md#def-proof) that $\sqrt{2}$ is [irrational](#def-irrational-numbers) (18.2) and that there are infinitely many [primes](#def-prime) (18.3).
-
-> **NOTE:**
->
-> - **After this:** [CSCI 405](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=405)
->
-> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 

@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-26 21:31:04 (PST)
+Last modified: 2026-12-27 11:53:46 (PST)
 
 > **NOTE:**
 >
@@ -475,7 +475,7 @@ Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (NAND)** The [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective) **NAND**, for “not and”, is the [negation](../chapters/propositional-logic.llms.md#def-not) of [and](../chapters/propositional-logic.llms.md#def-and). For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, $P \uparrow Q$ (read “$P$ NAND $Q$”) is
+> **Definition 4 (NAND)** **NAND**, for “not and”, is the [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective) that builds from [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$ the proposition $P \uparrow Q$ (read “$P$ NAND $Q$”). It is the [negation](../chapters/propositional-logic.llms.md#def-not) of $P \land Q$:
 >
 > $$P \uparrow Q \stackrel{\text{def}}{=}\neg (P \land Q)
 > \tag{1}$$

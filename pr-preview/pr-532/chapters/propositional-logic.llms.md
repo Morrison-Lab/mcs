@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-26 21:31:04 (PST)
+Last modified: 2026-12-27 11:53:46 (PST)
 
 > **NOTE:**
 >
@@ -203,7 +203,7 @@ Last modified: 2026-12-26 21:31:04 (PST)
 >
 > **Definition 5 (Not)**  
 >
-> The [logical connective](#def-logical-connective) **not** builds from a [proposition](#def-proposition) $P$ the proposition $\neg P$ (“not $P$”), which is true when $P$ is false, and false when $P$ is true [\[16\]](#ref-wiktionary_not), [\[17\]](#ref-wikipedia_negation). Some textbooks use $\sim P$ instead.
+> **Not** is the [logical connective](#def-logical-connective) that builds from a [proposition](#def-proposition) $P$ the proposition $\neg P$ (“not $P$”), which is true when $P$ is false, and false when $P$ is true [\[16\]](#ref-wiktionary_not), [\[17\]](#ref-wikipedia_negation). Some textbooks use $\sim P$ instead.
 
 > **NOTE:**
 >
@@ -214,7 +214,9 @@ Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (And)** The logical connective ([Definition 4](#def-logical-connective)) **and** is written [\[18\]](#ref-wikipedia_logical_conjunction) $P \land Q$ (“$P$ and $Q$”); it is true when $P$ and $Q$ are both true, and false otherwise.
+> **Definition 6 (And)**  
+>
+> **And** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \land Q$ (“$P$ and $Q$”), which is true when $P$ and $Q$ are both true, and false otherwise [\[18\]](#ref-wikipedia_logical_conjunction).
 
 > **NOTE:**
 >
@@ -225,7 +227,9 @@ Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Or)** The logical connective ([Definition 4](#def-logical-connective)) **or** is written [\[19\]](#ref-wikipedia_logical_disjunction) $P \lor Q$ (“$P$ or $Q$”); it is true when at least one of $P$ and $Q$ is true, and false when both are false.
+> **Definition 7 (Or)**  
+>
+> **Or** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \lor Q$ (“$P$ or $Q$”), which is true when at least one of $P$ and $Q$ is true, and false when both are false [\[19\]](#ref-wikipedia_logical_disjunction).
 
 > **NOTE:**
 >
@@ -370,7 +374,7 @@ Last modified: 2026-12-26 21:31:04 (PST)
 >
 > **Definition 9 (Implies)**  
 >
-> The [logical connective](#def-logical-connective) **implies** builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”), which is false when $P$ is true and $Q$ is false, and true otherwise [\[21\]](#ref-wiktionary_implies), [\[22\]](#ref-wikipedia_material_conditional). Many textbooks use $P \rightarrow Q$ instead.
+> **Implies** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”), which is false when $P$ is true and $Q$ is false, and true otherwise [\[21\]](#ref-wiktionary_implies), [\[22\]](#ref-wikipedia_material_conditional). Many textbooks use $P \rightarrow Q$ instead.
 
 > **NOTE:**
 >
@@ -535,7 +539,7 @@ Last modified: 2026-12-26 21:31:04 (PST)
 >
 > **Definition 16 (If and only if, iff)**  
 >
-> The [logical connective](#def-logical-connective) **if and only if** (also called **iff**) builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[33\]](#ref-wiktionary_if_and_only_if), [\[34\]](#ref-wiktionary_iff), [\[35\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
+> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[33\]](#ref-wiktionary_if_and_only_if), [\[34\]](#ref-wiktionary_iff), [\[35\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
 
 > **NOTE:**
 >

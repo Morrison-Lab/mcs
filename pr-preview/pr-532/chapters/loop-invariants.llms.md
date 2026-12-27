@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-26 21:31:04 (PST)
+Last modified: 2026-12-27 11:53:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -535,13 +535,6 @@ flowchart TB
 >
 > - Jessica Su’s [notes for Lecture 1](https://web.stanford.edu/class/archive/cs/cs161/cs161.1168/lecture1.pdf) of Stanford’s [algorithms](../chapters/expressions-algorithms.llms.md#def-algorithm) course CS 161 prove insertion sort correct with a [loop invariant](#def-loop-invariant), checked in three parts: initialization, maintenance, and termination. They then measure how long insertion sort takes to run.
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) proves a fast exponentiation [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) correct with a [loop invariant](#def-loop-invariant) in [Section 14.2](https://icsatkcc.github.io/DM4CS/Section14_2.html), which the book marks as under construction.
-
-> **NOTE:**
->
-> - **Before this:** [CSCI 141](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=141)
-> - **After this:** [CSCI 305](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=305)
->
-> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 # Definitions on this page
 
