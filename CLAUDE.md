@@ -79,6 +79,7 @@ Authoritative style guides:
   To cite another lab site's id, write `@mds:def-foo` or `[text](@mds:def-foo)`, which `cross-site-xrefs.lua` links from that site's published `anchor-index.json`.
   `a11y.lua`, with `a11y.css` and `a11y.js`, fixes [the accessibility problems the WCAG 2.1 AA audit found](https://github.com/Morrison-Lab/csci201/issues/203).
   Since 0.11.2 the extension also runs `math-xrefs.lua` (numbered, linked citations inside formulas), `fit-equations.lua` (keeps wide derivations on the page), `apostrophes.lua`, `collapse-all.lua` (a button that folds or opens every box), and `zoom-equations.lua` (a larger view of a selected display equation).
+  Version 0.12.0 adds `handout-numbers.lua` (PDF theorem numbers match the web page), and 0.14.0 adds `slide-room.lua` (room below a scrolling slide).
   [The old `.equation-anchor` rules block the larger view](https://github.com/Morrison-Lab/qwx/issues/33), so `styles.css` must not bring them back.
   `label-first.lua`, listed by path for PDF only, runs after Quarto's own filters: it moves the `\label` of each remark and solution from the end of its environment to just after its title,
   because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
