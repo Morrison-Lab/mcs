@@ -100,7 +100,7 @@ Authoritative style guides:
 - `tools/build_dependency_graph.py`, `dependency-graph.js`, `dependency-tree.qmd` --- the prerequisite graph of the definitions and results in the chapters.
   A `pre-render` step writes `dependency-graph.json` (git-ignored), and only `dependency-tree.qmd` loads the script.
   The builder and script are vendored copies of gha's [`build-dependency-graph`](https://github.com/Morrison-Lab/gha/tree/main/build-dependency-graph) action, which lds, mds, pds and sds vendor too:
-  change them in gha and copy them back, since a local `pre-render` step needs a copy here
+  change them in gha, and `.github/workflows/sync-site-scaffolding.yml` copies them here, since a local `pre-render` step needs a copy
   (ending the copies is [gha#1797](https://github.com/Morrison-Lab/gha/issues/1797)).
   The JSON's `pages` key tells the script where the pages sit relative to the JSON, since `dependency-tree.qmd` is at the root and the pages are in `chapters/`.
   Without it, every node link on the tree pointed at a missing page, as [mcs#390](https://github.com/Morrison-Lab/mcs/issues/390) reports.
