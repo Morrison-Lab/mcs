@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-26 20:59:23 (PST)
+Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
@@ -122,7 +122,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Two uses of “premise” and “conclusion”). The [premise](../chapters/propositional-logic.llms.md#def-implication-premise) and [conclusion](../chapters/propositional-logic.llms.md#def-implication-conclusion) of a [conditional](../chapters/propositional-logic.llms.md#def-implies) $P \Rightarrow Q$ are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 1](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
+> *Remark 2* (Two uses of “premise” and “conclusion”). The [premise](../chapters/propositional-logic.llms.md#def-implication-premise) and [conclusion](../chapters/propositional-logic.llms.md#def-implication-conclusion) of a [conditional](../chapters/propositional-logic.llms.md#def-implication) $P \Rightarrow Q$ are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 1](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
 
 > **NOTE:**
 >
@@ -251,7 +251,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 >
 > *Proof*. For each rule, suppose every premise is true, and show that the conclusion is true.
 >
-> 1.  $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false ([Definition: Implies, conditional, implication](../chapters/propositional-logic.llms.md#def-implies)). $P$ is true and $P \Rightarrow Q$ is true, so $Q$ is not false.
+> 1.  $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false ([Definition: Implies](../chapters/propositional-logic.llms.md#def-implies)). $P$ is true and $P \Rightarrow Q$ is true, so $Q$ is not false.
 > 2.  $\neg Q$ is true, so $Q$ is false ([Definition: Not](../chapters/propositional-logic.llms.md#def-not)). If $P$ were true, $P \Rightarrow Q$ would be false, so $P$ is false and $\neg P$ is true.
 > 3.  $\neg P$ is true, so $P$ is false. $P \lor Q$ is true only if $P$ or $Q$ is true ([Definition: Or](../chapters/propositional-logic.llms.md#def-or)), so $Q$ is true.
 > 4.  $P \land Q$ is true only if both $P$ and $Q$ are true ([Definition: And](../chapters/propositional-logic.llms.md#def-and)), so $P$ is true.

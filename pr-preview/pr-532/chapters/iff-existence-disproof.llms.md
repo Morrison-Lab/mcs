@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-26 20:59:23 (PST)
+Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
@@ -46,7 +46,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (A sum of squares equal to zero)** Let $x$ and $y$ be real numbers. Prove: $x^2 + y^2 = 0$ if and only if $x = 0$ and $y = 0$ ([Definition: If and only if, iff, biconditional](../chapters/propositional-logic.llms.md#def-iff)).
+> **Exercise 2 (A sum of squares equal to zero)** Let $x$ and $y$ be real numbers. Prove: $x^2 + y^2 = 0$ if and only if $x = 0$ and $y = 0$ ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)).
 >
 > Hint: prove the two directions one at a time.
 
@@ -246,7 +246,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. The proposition is false. Take $x = -2$. Then $x^2 = 4 > 1$, but $x > 1$ is false. So $x = -2$ makes “if $x^2 > 1$, then $x > 1$” false ([Definition: Implies, conditional, implication](../chapters/propositional-logic.llms.md#def-implies)), and so it is a counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) to the proposition.
+> *Solution 4*. The proposition is false. Take $x = -2$. Then $x^2 = 4 > 1$, but $x > 1$ is false. So $x = -2$ makes “if $x^2 > 1$, then $x > 1$” false ([Definition: Implies](../chapters/propositional-logic.llms.md#def-implies)), and so it is a counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) to the proposition.
 
 > **NOTE:**
 >

@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-26 20:59:23 (PST)
+Last modified: 2026-12-26 21:31:04 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -38,7 +38,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 > After this chapter, you can:
 >
 > - tell a [definition](#def-definition), an [axiom](#def-axiom), a [theorem](#def-theorem), a [lemma](#def-lemma), and a [corollary](#def-corollary) apart;
-> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implies) about [even and odd](../chapters/divisibility.llms.md#def-even-odd) [integers](../chapters/divisibility.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
+> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implication) about [even and odd](../chapters/divisibility.llms.md#def-even-odd) [integers](../chapters/divisibility.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
 > - split a [proof](#def-proof) into cases with a [proof by cases](#def-proof-by-cases);
 > - [annotate each step](#sec-annotate-each-step) of a proof with the definition, [result](#def-result), or rule it uses.
 
@@ -280,7 +280,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Example 10 (Two definitions of “implies”)** [Definition: Implies, conditional, implication](../chapters/propositional-logic.llms.md#def-implies) defines $P \Rightarrow Q$ as false when $P$ is true and $Q$ is false, and true otherwise. [A conditional without the arrow](../chapters/equivalence-negation.llms.md#cor-conditional-as-or) proves $(P \Rightarrow Q) \equiv (\neg P \lor Q)$, so defining $P \Rightarrow Q$ as $\neg P \lor Q$ would give an equivalent definition ([Definition 9](#def-equivalent-definitions)).
+> **Example 10 (Two definitions of “implies”)** [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies) defines $P \Rightarrow Q$ as false when $P$ is true and $Q$ is false, and true otherwise. [A conditional without the arrow](../chapters/equivalence-negation.llms.md#cor-conditional-as-or) proves $(P \Rightarrow Q) \equiv (\neg P \lor Q)$, so defining $P \Rightarrow Q$ as $\neg P \lor Q$ would give an equivalent definition ([Definition 9](#def-equivalent-definitions)).
 
 > **NOTE:**
 >
@@ -288,7 +288,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> *Remark 5* (Which of several equivalent definitions these notes use). When a term has equivalent definitions ([Definition 9](#def-equivalent-definitions)), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In [Example 10](#exm-equivalent-definitions), [Definition: Implies, conditional, implication](../chapters/propositional-logic.llms.md#def-implies) follows the everyday “if $P$, then $Q$”, which fails only when $P$ holds and $Q$ does not, so the form $\neg P \lor Q$ is stated as a corollary instead.
+> *Remark 5* (Which of several equivalent definitions these notes use). When a term has equivalent definitions ([Definition 9](#def-equivalent-definitions)), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In [Example 10](#exm-equivalent-definitions), [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies) follows the everyday “if $P$, then $Q$”, which fails only when $P$ holds and $Q$ does not, so the form $\neg P \lor Q$ is stated as a corollary instead.
 
 > **NOTE:**
 >
@@ -362,7 +362,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 >
 > Write the first and last lines first, then fill in the middle, usually by replacing each defined term with its definition ([Remark: A definition’s “if” means “if and only if”](../chapters/divisibility.llms.md#rem-definitions-iff)).
 >
-> A direct proof proves $P \Rightarrow Q$: when $P$ is true, the proof shows that $Q$ is true, and when $P$ is false, $P \Rightarrow Q$ is true anyway ([Definition: Implies, conditional, implication](../chapters/propositional-logic.llms.md#def-implies)).
+> A direct proof proves $P \Rightarrow Q$: when $P$ is true, the proof shows that $Q$ is true, and when $P$ is false, $P \Rightarrow Q$ is true anyway ([Definition: Implies](../chapters/propositional-logic.llms.md#def-implies)).
 >
 > When the statement is about every element of a set, as in “for every odd integer $n$” ([Definition: Universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier)), the proof starts from an arbitrary element: “Suppose $n$ is an odd integer.” Since the proof uses nothing about $n$ except that $n$ is odd, the same steps work for every odd integer.
 

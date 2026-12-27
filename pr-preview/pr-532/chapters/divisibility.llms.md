@@ -6,7 +6,7 @@ Even and odd integers, divisibility and congruence
 
 Published
 
-Last modified: 2026-12-26 20:59:23 (PST)
+Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
@@ -105,7 +105,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (A definition’s “if” means “if and only if”). [Definition 5](#def-even-odd) says that $n$ is even “if” $n = 2k$ for some integer $k$, but it means “if and only if” ([Definition: If and only if, iff, biconditional](../chapters/propositional-logic.llms.md#def-iff)): an integer is even exactly when it can be written as $2k$. So a proof can use a definition in both directions: to show that $n$ is even, write $n$ as $2k$; and from “$n$ is even”, conclude that $n = 2k$ for some integer $k$.
+> *Remark 2* (A definition’s “if” means “if and only if”). [Definition 5](#def-even-odd) says that $n$ is even “if” $n = 2k$ for some integer $k$, but it means “if and only if” ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)): an integer is even exactly when it can be written as $2k$. So a proof can use a definition in both directions: to show that $n$ is even, write $n$ as $2k$; and from “$n$ is even”, conclude that $n = 2k$ for some integer $k$.
 
 # 2 Divides
 

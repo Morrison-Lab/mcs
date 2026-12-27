@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-26 20:59:23 (PST)
+Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
@@ -103,7 +103,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Notation for logical equivalence). $A \equiv B$, read “$A$ is [logically equivalent](#def-logically-equivalent) to $B$”, is a claim about $A$ and $B$, not a new proposition built from them with a logical connective ([Definition: Logical connective](../chapters/propositional-logic.llms.md#def-logical-connective)). Some books write $A \Leftrightarrow B$ or $A \iff B$ for it instead, which is easy to confuse with the biconditional ([Definition: If and only if, iff, biconditional](../chapters/propositional-logic.llms.md#def-iff)); these notes use $\equiv$.
+> *Remark 1* (Notation for logical equivalence). $A \equiv B$, read “$A$ is [logically equivalent](#def-logically-equivalent) to $B$”, is a claim about $A$ and $B$, not a new proposition built from them with a logical connective ([Definition: Logical connective](../chapters/propositional-logic.llms.md#def-logical-connective)). Some books write $A \Leftrightarrow B$ or $A \iff B$ for it instead, which is easy to confuse with the biconditional ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)); these notes use $\equiv$.
 >
 > Logical equivalence can be chained: if $A \equiv B$ and $B \equiv C$, then $A \equiv C$, since in each row $A$ has the value of $B$, which has the value of $C$.
 
@@ -719,10 +719,10 @@ Last modified: 2026-12-26 20:59:23 (PST)
 | De Morgan’s laws | $\neg (P \land Q) \equiv (\neg P \lor \neg Q)$; $\neg (P \lor Q) \equiv (\neg P \land \neg Q)$ | [Theorem 5](#thm-de-morgan-logic), [Theorem 6](#thm-de-morgan-disjunction) |
 | Absorption laws | $(P \lor (P \land Q)) \equiv P$; $(P \land (P \lor Q)) \equiv P$ | [Exercise 2](#exr-absorption) (the first law) |
 | Negation laws | $(P \lor \neg P) \equiv T$; $(P \land \neg P) \equiv F$ | a truth table |
-| [Conditional](../chapters/propositional-logic.llms.md#def-implies) as a disjunction | $(P \Rightarrow Q) \equiv (\neg P \lor Q)$ | [Corollary 1](#cor-conditional-as-or) |
+| [Conditional](../chapters/propositional-logic.llms.md#def-implication) as a disjunction | $(P \Rightarrow Q) \equiv (\neg P \lor Q)$ | [Corollary 1](#cor-conditional-as-or) |
 | Negated conditional | $\neg (P \Rightarrow Q) \equiv (P \land \neg Q)$ | [Theorem 7](#thm-negate-conditional) |
 | [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [Theorem: A conditional is equivalent to its contrapositive](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
-| [Biconditional](../chapters/propositional-logic.llms.md#def-iff) as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [Theorem: A biconditional is two conditionals](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
+| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [Theorem: A biconditional is two conditionals](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
 
 Table 3: Logical equivalences, where $P$, $Q$, and $R$ are [propositions](../chapters/propositional-logic.llms.md#def-proposition), $T$ is a [tautology](#def-tautology), and $F$ is a [contradiction](#def-contradiction)
 

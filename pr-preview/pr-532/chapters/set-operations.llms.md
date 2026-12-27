@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-26 20:59:23 (PST)
+Last modified: 2026-12-26 21:31:04 (PST)
 
 > **NOTE:**
 >
@@ -110,7 +110,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 >
 > $$A \setminus B \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in A : x \notin B\right\}\mathclose{}}$$
 >
-> Some sources write $A - B$ instead.
+> Some sources use $A - B$ instead.
 
 > **NOTE:**
 >
@@ -171,7 +171,7 @@ Last modified: 2026-12-26 20:59:23 (PST)
 >
 > $$A^c \stackrel{\text{def}}{=}S \setminus A = {\mathopen{}\left\{x \in S : x \notin A\right\}\mathclose{}}$$
 >
-> Some sources write $\overline{A}$ instead.
+> Some sources use $\overline{A}$ instead.
 
 > **NOTE:**
 >
