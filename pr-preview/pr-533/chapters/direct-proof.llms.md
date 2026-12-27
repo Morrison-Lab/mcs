@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-26 21:18:13 (PST)
+Last modified: 2026-12-26 21:46:55 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -210,7 +210,9 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Example 6 (A result and a false proposition)** “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
+> **Example 6 (A result and a false proposition)**  
+>
+> “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
 
 > **NOTE:**
 >

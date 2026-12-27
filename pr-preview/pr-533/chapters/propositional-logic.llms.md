@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-26 21:18:13 (PST)
+Last modified: 2026-12-26 21:46:55 (PST)
 
 > **NOTE:**
 >
@@ -88,12 +88,12 @@ Last modified: 2026-12-26 21:18:13 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Declarative sentences, and sentences that are not)**  
+> **Example 1 (Declarative and nondeclarative sentences)**  
 >
 > - “$91 = 7 \cdot 13$” is a [declarative sentence](#def-declarative-sentence).
 > - “$2 + 2 = 5$” is a declarative sentence too, although what it asserts is false.
-> - “Does $7 \cdot 13$ equal $91$?” is not a declarative sentence: it asks a question.
-> - “Multiply $7$ by $13$.” is not a declarative sentence: it gives a command.
+> - “Does $7 \cdot 13$ equal $91$?” is a nondeclarative sentence: it asks a question.
+> - “Multiply $7$ by $13$.” is a nondeclarative sentence: it gives a command.
 
 > **NOTE:**
 >
