@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 21:00:21 (PST)
+Last modified: 2026-12-26 21:18:13 (PST)
 
 This chapter moved to [*Introduction to Functional Programming*](https://morrison-lab.github.io/ifp/) on 2026-12-08. Read it at [Functional Programming](https://morrison-lab.github.io/ifp/chapters/functional-programming.html).
 

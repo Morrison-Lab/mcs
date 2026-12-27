@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-26 21:00:21 (PST)
+Last modified: 2026-12-26 21:18:13 (PST)
 
 > **NOTE:**
 >
@@ -111,7 +111,7 @@ Last modified: 2026-12-26 21:00:21 (PST)
 >
 > - “$2 + 3 = 5$” is a proposition, and it is true.
 > - “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition, and it is false.
-> - “$x > 2$” is not a proposition on its own: it is true when $x = 3$ and false when $x = 1$, so it has no truth value until $x$ is given a value.
+> - “$x > 2$” is a [predicate](#def-predicate), not a proposition on its own: it is true when $x = 3$ and false when $x = 1$, so it has no truth value until $x$ is given a value.
 
 > **NOTE:**
 >
