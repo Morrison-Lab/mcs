@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 21:27:22 (PST)
+Last modified: 2026-12-26 23:25:43 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `relations.html#def-...`, opens the chapter that holds it, which is now on another site.
 
