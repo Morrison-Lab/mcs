@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-26 21:44:37 (PST)
+Last modified: 2026-12-26 22:06:53 (PST)
 
 > **NOTE:**
 >
@@ -122,7 +122,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Two uses of “premise” and “conclusion”). The premise and conclusion of a conditional $P \Rightarrow Q$ ([Remark: Names for the parts](../chapters/propositional-logic.llms.md#rem-implies-terms)) are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 1](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
+> *Remark 2* (Two uses of “premise” and “conclusion”). The premise and conclusion of a conditional $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)) are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 1](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
 
 > **NOTE:**
 >
@@ -411,12 +411,12 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> *Remark 4* (Affirming the consequent). The [argument form](#def-argument-form) of [Exercise 2](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the consequent $Q$ of $P \Rightarrow Q$ ([Remark: Names for the parts](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a rule of inference ([Definition 7](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false. It reads like [modus ponens](#thm-inference-rules), which is why it is a common mistake.
+> *Remark 4* (Affirming the consequent). The [argument form](#def-argument-form) of [Exercise 2](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the consequent $Q$ of $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a rule of inference ([Definition 7](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false. It reads like [modus ponens](#thm-inference-rules), which is why it is a common mistake.
 
 > **NOTE:**
 >
 > *Remark 5* (Denying the antecedent). The [argument form](#def-argument-form) $$\frac{P \Rightarrow Q, \quad \neg P}{\neg Q}
-> \tag{3}$$ is called denying the antecedent, since its second [premise](#def-premise) denies the antecedent $P$ of $P \Rightarrow Q$ ([Remark: Names for the parts](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a [rule of inference](#def-rule-of-inference) either: it fails for the same values of $P$ and $Q$ as [affirming the consequent](#rem-fallacies). It reads like [modus tollens](#thm-inference-rules), which is why it is a common mistake.
+> \tag{3}$$ is called denying the antecedent, since its second [premise](#def-premise) denies the antecedent $P$ of $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a [rule of inference](#def-rule-of-inference) either: it fails for the same values of $P$ and $Q$ as [affirming the consequent](#rem-fallacies). It reads like [modus tollens](#thm-inference-rules), which is why it is a common mistake.
 
 > **NOTE:**
 >

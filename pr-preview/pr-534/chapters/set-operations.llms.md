@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-26 21:44:37 (PST)
+Last modified: 2026-12-26 22:06:53 (PST)
 
 > **NOTE:**
 >
@@ -179,11 +179,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The universal set). The set $S$ in [Definition 6](#def-complement) is sometimes called the *universal set*. Which universal set to use depends on the context: for a set of even integers it might be $\mathbb{Z}$, and for a set of letters it might be the 26 letters of the alphabet.
-
-> **NOTE:**
->
-> *Remark 3* (Other notation for the complement). Some sources write $\overline{A}$ for $A^c$ [\[5\]](#ref-wikipedia_complement_set_theory).
+> *Remark 2* (The universal set, and other notation for the complement). The set $S$ in [Definition 6](#def-complement) is sometimes called the *universal set*. Which universal set to use depends on the context: for a set of even integers it might be $\mathbb{Z}$, and for a set of letters it might be the 26 letters of the alphabet. Some sources write $\overline{A}$ for $A^c$ [\[5\]](#ref-wikipedia_complement_set_theory).
 
 > **NOTE:**
 >
@@ -326,7 +322,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Reading the two diagrams of COG and LOGIC).
+> *Remark 3* (Reading the two diagrams of COG and LOGIC).
 >
 > - The [Venn diagram](#def-venn-diagram) in [Figure 3 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
 > - The [Euler diagram](#def-euler-diagram) in [Figure 3 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.

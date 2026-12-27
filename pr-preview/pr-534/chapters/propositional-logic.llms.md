@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-26 21:44:37 (PST)
+Last modified: 2026-12-26 22:06:53 (PST)
 
 > **NOTE:**
 >
@@ -236,11 +236,9 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Other notation for the connectives). Some textbooks write $\sim P$ for $\neg P$. Programming languages spell the same three connectives as words or symbols: Racket writes `(not p)`, `(and p q)` and `(or p q)`, and Java and C write `!p`, `p && q` and `p || q`.
-
-> **NOTE:**
+> *Remark 2* (Notation, and the inclusive “or”). Some textbooks write $\sim P$ for $\neg P$. Programming languages spell the same three connectives as words or symbols: Racket writes `(not p)`, `(and p q)` and `(or p q)`, and Java and C write `!p`, `p && q` and `p || q`.
 >
-> *Remark 3* (The inclusive “or”). In everyday English, “soup or salad” often means one but not both. The logical “or” always allows both, as the first row of the table for $P \lor Q$ in [Exercise 3](#exr-decode-connectives) shows.
+> In everyday English, “soup or salad” often means one but not both. The logical “or” always allows both, as the first row of the table for $P \lor Q$ in [Exercise 3](#exr-decode-connectives) shows.
 
 > **NOTE:**
 >
@@ -380,11 +378,9 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Names for the parts). In $P \Rightarrow Q$, $P$ is the *premise* (also called the *hypothesis* or *antecedent*) and $Q$ is the *conclusion* (also called the *consequent*). A proposition of this form is also called a *conditional* or an *implication*.
-
-> **NOTE:**
+> *Remark 3* (Names for the parts, and other notation). In $P \Rightarrow Q$, $P$ is the *premise* (also called the *hypothesis* or *antecedent*) and $Q$ is the *conclusion* (also called the *consequent*). A proposition of this form is also called a *conditional* or an *implication*.
 >
-> *Remark 5* (Other notation for implication). Many textbooks write $P \rightarrow Q$ for $P \Rightarrow Q$.
+> Many textbooks write $P \rightarrow Q$ for $P \Rightarrow Q$.
 
 > **NOTE:**
 >
@@ -416,7 +412,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (Reading an implication). An implication with a false premise, as in [Exercise 9](#exr-false-premise), is sometimes called *vacuously true*. Three habits help with implications that sound strange:
+> *Remark 4* (Reading an implication). An implication with a false premise, as in [Exercise 9](#exr-false-premise), is sometimes called *vacuously true*. Three habits help with implications that sound strange:
 >
 > - Apply the definition ([Definition 9](#def-implies)) rather than intuition about the sentence.
 > - Read $P \Rightarrow Q$ as a promise, as in [Exercise 8](#exr-broken-promise).
@@ -475,7 +471,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (English phrasings of $P \Rightarrow Q$). Each of these sentences means $P \Rightarrow Q$:
+> *Remark 5* (English phrasings of $P \Rightarrow Q$). Each of these sentences means $P \Rightarrow Q$:
 >
 > - If $P$, then $Q$.
 > - $Q$ if $P$.
@@ -514,7 +510,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 >
 > *Solution 13*.
 >
-> - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 7](#rem-conditional-phrasings)).
+> - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 5](#rem-conditional-phrasings)).
 > - “$P$ only if $Q$” is $P \Rightarrow Q$ ([Solution 12](#sol-only-if)).
 >
 > So “$P$ if and only if $Q$” says that $P \Rightarrow Q$ and $Q \Rightarrow P$ are both true.
@@ -536,7 +532,7 @@ Last modified: 2026-12-26 21:44:37 (PST)
 
 > **NOTE:**
 >
-> *Remark 8* (Other names and notation). “If and only if” is often shortened to “iff”. A proposition of the form $P \Leftrightarrow Q$ is also called a *biconditional*, and many textbooks write $P \leftrightarrow Q$.
+> *Remark 6* (Other names and notation). “If and only if” is often shortened to “iff”. A proposition of the form $P \Leftrightarrow Q$ is also called a *biconditional*, and many textbooks write $P \leftrightarrow Q$.
 
 > **NOTE:**
 >
