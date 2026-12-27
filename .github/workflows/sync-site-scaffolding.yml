@@ -1,8 +1,13 @@
-# Keep the site scaffolding files byte-identical to Morrison-Lab/qwt.
+# Keep the files this site shares with the lab's other sites the same as their
+# originals in Morrison-Lab/qwt and Morrison-Lab/gha.
 # The weekly run (or a manual dispatch) vendors each file at its pinned
 # upstream commit, records the commits and sha256 hashes in the manifest,
 # and opens a PR only when something changed (gha#1796).
-# Do not hand-edit these files here; edit them in qwt.
+# Do not hand-edit these files here; edit them in the repository that owns them.
+#
+# `bundles` names two lists kept in gha (vendor-shared-files/bundles/), so a file
+# added to a list arrives here with no edit to this workflow (gha#3009).
+# `dest-files` holds the qwt files that are on neither list.
 # The reader issue forms come from qwt so every course site shares one copy
 # (Morrison-Lab/csci201#112).
 name: Sync site scaffolding
@@ -19,15 +24,12 @@ jobs:
       pull-requests: write
     uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
     with:
+      bundles: |
+        notes-site
+        dependency-graph
       source-repo: Morrison-Lab/qwt
       dest-files: |
         .gitattributes=.gitattributes
-        offwhite.scss=offwhite.scss
-        theme-picker.html=theme-picker.html
-        anchor-landing.html=anchor-landing.html
-        anchor-index.py=anchor-index.py
-        revealjs-html-links.lua=revealjs-html-links.lua
-        qwt-reveal-toggle.html=qwt-reveal-toggle.html
         topic-neighborhoods.lua=topic-neighborhoods.lua
         div-edit-links.lua=div-edit-links.lua
         div-edit-links.html=div-edit-links.html
