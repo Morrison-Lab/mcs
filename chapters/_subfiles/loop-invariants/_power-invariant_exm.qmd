@@ -2,26 +2,48 @@
 #### A loop invariant for `power`
 <!-- no-figure: an algebraic check of an invariant; @tbl-power-trace already shows the values -->
 
-In @sol-power-trace, $b \cdot t^k$ stays equal to $a^m$.
-So let $I$ be the statement
-"`k` is a [nonnegative integer](#def-nonnegative-integers) and $b \cdot t^k = a^m$".
+In @sol-power-trace, the product $b \cdot t^k$ stays equal to $a^m$.
+So let $I$ be the [statement](#def-proposition) made of two parts:
+
+- **(a)** `k` is a [nonnegative integer](#def-nonnegative-integers);
+- **(b)** $b \cdot t^k = a^m$.
 
 **Initialization.**
-At the first test, $b = 1$, $t = a$ and $k = m$,
-so $b \cdot t^k = a^m$.
+At the first test, `b` is 1, `t` is $a$, and `k` is $m$.
+So (a) holds, and
+
+$$
+b \cdot t^k = 1 \cdot a^m = a^m.
+$$
 
 **Maintenance.**
-Suppose $I$ and the guard $k > 0$ hold at a test.
-Let $q = \floor{k / 2}$, the new value of `k`, a nonnegative integer.
+Suppose $I$ and the [guard](#def-loop-guard) $k > 0$ hold at a test.
+Let $q = \floor{k / 2}$.
+The new value of `k` is $q$, a nonnegative integer, so (a) holds at the next test.
+The new value of `t` is $t^2$.
 
-- If $k$ is [odd](#def-odd), then $k = 2q + 1$,
-  and the new values of `b` and `t` are $b t$ and $t^2$.
-  The new product is $b t \cdot \paren{t^2}^q = b \cdot t^{2q + 1} = b \cdot t^k$.
-- If $k$ is [even](#def-even-odd), then $k = 2q$,
-  and the new values of `b` and `t` are $b$ and $t^2$.
-  The new product is $b \cdot \paren{t^2}^q = b \cdot t^{2q} = b \cdot t^k$.
+- **$k$ is [odd](#def-odd).**
+  Then $k = 2q + 1$, and the new value of `b` is $b t$.
+  The new product is
+  $$
+  \begin{aligned}
+  b t \cdot \paren{t^2}^q
+  &= b \cdot t^{2q + 1} && \text{(laws of exponents)} \\
+  &= b \cdot t^k. && \text{($k = 2q + 1$)}
+  \end{aligned}
+  $$
+- **$k$ is [even](#def-even-odd).**
+  Then $k = 2q$, and `b` does not change.
+  The new product is
+  $$
+  \begin{aligned}
+  b \cdot \paren{t^2}^q
+  &= b \cdot t^{2q} && \text{(laws of exponents)} \\
+  &= b \cdot t^k. && \text{($k = 2q$)}
+  \end{aligned}
+  $$
 
-In both cases the new product equals the old one, which is $a^m$.
+In both cases the new product equals the old one, which is $a^m$ by (b).
 So by @thm-loop-invariant, $I$ is a [loop invariant](#def-loop-invariant) of `power`.
 
 :::
