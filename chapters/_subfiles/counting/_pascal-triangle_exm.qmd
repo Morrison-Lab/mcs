@@ -2,15 +2,14 @@
 #### Pascal's rule builds the binomial coefficients row by row
 <!-- no-figure: the table is the picture; a plot would repeat it -->
 
-Arrange the [binomial coefficients](#def-binomial-coefficient) $\binomial{n}{k}$ in a table,
-with one row for each $n$ and one column for each $k$ from $0$ to $n$.
+@tbl-pascal-triangle lists the [binomial coefficients](#def-binomial-coefficient) $\binomial{n}{k}$,
+one row for each $n$.
+Each row starts and ends with $1$,
+since the only [subset](#def-subset) with no elements is the [empty set](#def-empty-set),
+and the only subset with all $n$ elements is the whole [set](#def-set).
 By [Pascal's rule](#thm-pascal-rule),
-each row starts and ends with $1$,
-and each other entry is the sum of the entry directly above it
+each other entry is the sum of the entry directly above it
 and the entry above and one column to the left.
-So the rule is a [recursive definition](#def-recursive-definition) of the binomial coefficients:
-each row comes from the row before it.
-@tbl-pascal-triangle shows the rows for $n$ from $0$ to $6$.
 
 ::: {#tbl-pascal-triangle}
 
@@ -27,30 +26,5 @@ each row comes from the row before it.
 The [binomial coefficients](#def-binomial-coefficient) $\binomial{n}{k}$ for $n$ from $0$ to $6$, built with Pascal's rule.
 
 :::
-
-For example, the row for $n = 6$ gives
-
-$$
-\begin{aligned}
-\binomial{6}{3}
-&= \binomial{5}{2} + \binomial{5}{3} && \text{(Pascal's rule)} \\
-&= 10 + 10 && \text{(row $n = 5$ of the table)} \\
-&= 20. && \text{(addition)}
-\end{aligned}
-$$ {#eq-pascal-six-three}
-
-The [formula for binomial coefficients](#thm-binomial-formula) gives the same count:
-
-$$
-\begin{aligned}
-\binomial{6}{3}
-&= \frac{\factorial{6}}{\factorial{3} \, \factorial{3}} && \text{(formula for binomial coefficients)} \\
-&= \frac{720}{36} && \text{($\factorial{6} = 720$ and $\factorial{3} = 6$)} \\
-&= 20. && \text{(quotient)}
-\end{aligned}
-$$ {#eq-pascal-six-three-formula}
-
-The rule uses only additions,
-while the formula multiplies large numbers and then takes a quotient.
 
 :::

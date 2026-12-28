@@ -10,20 +10,15 @@ $$
 \binomial{n}{k} = \binomial{n - 1}{k - 1} + \binomial{n - 1}{k}.
 $$ {#eq-pascal-rule}
 
-Also, $\binomial{n}{0} = 1$ and $\binomial{n}{n} = 1$ for every [nonnegative integer](#def-nonnegative-integers) $n$.
-
 :::
+
+{{< slidebreak >}}
 
 ::: proof
 
-Let $A$ be a [finite set](#def-finite-set) with $n$ [elements](#def-element).
-The only [subset](#def-subset) of $A$ with no elements is the [empty set](#def-empty-set),
-and the only subset with all $n$ elements is $A$ itself,
-so $\binomial{n}{0} = 1$ and $\binomial{n}{n} = 1$.
-
-Now let $k$ be a [positive integer](#def-positive-integer) less than $n$.
-Pick one element $a$ of $A$.
-Sort the subsets of $A$ with $k$ elements into two kinds.
+Let $A$ be a [finite set](#def-finite-set) with $n$ [elements](#def-element),
+and pick one element $a$ of $A$.
+Sort the [subsets](#def-subset) of $A$ with $k$ elements into two kinds.
 
 A subset that contains $a$ is $a$ together with $k - 1$ elements of $\setdiff{A}{\set{a}}$,
 which has $n - 1$ elements.
