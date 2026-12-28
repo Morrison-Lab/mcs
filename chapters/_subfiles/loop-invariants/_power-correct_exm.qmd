@@ -9,21 +9,12 @@ So `k` is a [loop variant](#def-loop-variant),
 and by @thm-variant-terminates the loop stops.
 
 When it stops, the [guard](#def-loop-guard) is false, so $k = 0$.
-Part (b) of the invariant then gives
+Part (b) of the invariant with $k = 0$ gives
 
 $$
-\begin{aligned}
-b
-&= b \cdot t^0 && \text{($t^0 = 1$)} \\
-&= a^m, && \text{(part (b) with $k = 0$)}
-\end{aligned}
+b = b \cdot t^0 = a^m,
 $$ {#eq-power-result}
 
 so `power(a, m)` returns $a^m$.
-
-Each pass halves `k`, rounding down,
-so the body runs once for each binary digit of $m$.
-For $m = 1000$ that is 10 passes,
-where multiplying by $a$ once per step takes 1000.
 
 :::
