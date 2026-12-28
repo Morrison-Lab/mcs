@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-28 10:21:41 (PST)
+Last modified: 2026-12-28 10:59:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -237,7 +237,7 @@ flowchart TB
 >
 > **Example 6 (Three alphabets)** Each of these sets is an alphabet ([Definition 3](#def-alphabet)):
 >
-> - $\mathopen{}\left\{0, 1\right\}\mathclose{}$, the two binary digits;
+> - $\mathopen{}\left\{0, 1\right\}\mathclose{}$, the two [binary digits](../chapters/divisibility.llms.md#def-binary-digit);
 > - $\mathopen{}\left\{\mathtt{A}, \mathtt{C}, \mathtt{G}, \mathtt{T}\right\}\mathclose{}$, the four bases of DNA;
 > - $\mathopen{}\left\{\mathtt{a}, \mathtt{b}, \ldots, \mathtt{z}\right\}\mathclose{}$, the 26 lowercase letters of English.
 >
@@ -342,11 +342,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (Three questions for writing a recursive function). A Racket function that calls itself, such as `binary` in [Exercise 4](#exr-binary-trace), answers three questions:
+> *Remark 2* (Three questions for writing a recursive function).
+>
+> A Racket function that calls itself, such as `binary` in [Exercise 4](#exr-binary-trace), answers three questions:
 >
 > - **Base case.** Which inputs does it answer directly? For `binary`, the inputs 0 and 1, whose base-2 form is the single digit `"0"` or `"1"`.
 > - **Recursive call.** Which smaller input does it call itself on? For `binary`, the input $\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}$, which is less than $n$ when $n \ge 2$.
-> - **Combination.** How does it turn the result of the recursive call into its own answer? For `binary`, it puts the last base-2 digit of $n$, the remainder of $n$ divided by 2, after the result.
+> - **Combination.** How does it turn the result of the recursive call into its own answer? For `binary`, it puts the last [binary digit](../chapters/divisibility.llms.md#def-binary-digit) of $n$, the [remainder](../chapters/divisibility.llms.md#def-remainder) of $n$ divided by 2, after the result.
 >
 > The base case is the branch of the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") that does not call the function, and the recursive call and the combination make up the other branch.
 

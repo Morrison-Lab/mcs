@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 10:21:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 10:59:46 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -527,7 +527,7 @@ Figure&nbsp;2: The non-negative integers, built from the base case by the rule.
 <p><span class="theorem-title"><strong>Example 6 (Three alphabets)</strong></span> Each of these sets is an alphabet (<a href="#/def-alphabet" class="quarto-xref">Definition&nbsp;3</a>):</p>
 <ul>
 <li>
-<span class="math inline">\(\mathopen{}\left\{0, 1\right\}\mathclose{}\)</span>, the two binary digits;</li>
+<span class="math inline">\(\mathopen{}\left\{0, 1\right\}\mathclose{}\)</span>, the two <a href="../chapters/divisibility.html#def-binary-digit">binary digits</a>;</li>
 <li>
 <span class="math inline">\(\mathopen{}\left\{\mathtt{A}, \mathtt{C}, \mathtt{G}, \mathtt{T}\right\}\mathclose{}\)</span>, the four bases of DNA;</li>
 <li>
@@ -623,14 +623,16 @@ Figure&nbsp;3: The string GAT, built from the empty string by the rule.
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-racket-recursion" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Three questions for writing a recursive function). </span>A Racket function that calls itself, such as <code>binary</code> in <a href="#/exr-binary-trace" class="quarto-xref">Exercise&nbsp;4</a>, answers three questions:</p>
+<p><span class="proof-title"><em>Remark 2</em> (Three questions for writing a recursive function). </span></p>
+<!-- one-point-remark-ok: the last paragraph places the same three answers in the code -->
+<p>A Racket function that calls itself, such as <code>binary</code> in <a href="#/exr-binary-trace" class="quarto-xref">Exercise&nbsp;4</a>, answers three questions:</p>
 <ul>
 <li>
 <strong>Base case.</strong> Which inputs does it answer directly? For <code>binary</code>, the inputs 0 and 1, whose base-2 form is the single digit <code>"0"</code> or <code>"1"</code>.</li>
 <li>
 <strong>Recursive call.</strong> Which smaller input does it call itself on? For <code>binary</code>, the input <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, which is less than <span class="math inline">\(n\)</span> when <span class="math inline">\(n \ge 2\)</span>.</li>
 <li>
-<strong>Combination.</strong> How does it turn the result of the recursive call into its own answer? For <code>binary</code>, it puts the last base-2 digit of <span class="math inline">\(n\)</span>, the remainder of <span class="math inline">\(n\)</span> divided by 2, after the result.</li>
+<strong>Combination.</strong> How does it turn the result of the recursive call into its own answer? For <code>binary</code>, it puts the last <a href="../chapters/divisibility.html#def-binary-digit">binary digit</a> of <span class="math inline">\(n\)</span>, the <a href="../chapters/divisibility.html#def-remainder">remainder</a> of <span class="math inline">\(n\)</span> divided by 2, after the result.</li>
 </ul>
 <p>The base case is the branch of the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> that does not call the function, and the recursive call and the combination make up the other branch.</p>
 </div>
