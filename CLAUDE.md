@@ -83,6 +83,7 @@ Authoritative style guides:
   [The old `.equation-anchor` rules block the larger view](https://github.com/Morrison-Lab/qwx/issues/33), so `styles.css` must not bring them back.
   `label-first.lua`, listed by path for PDF only, runs after Quarto's own filters: it moves the `\label` of each remark and solution from the end of its environment to just after its title,
   because a callout box split at the foot of a page can drop a trailing label, and the handout then prints "Remark ??"
+  `breakable-code-figures.lua`, listed the same way, lets a figure that shows its code continue on the next page instead of running off the foot of this one
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
   HTML only: the filter, listed at `pre-ast`, gives each div living in its own subfile (`_*.qmd`) a pencil link that opens that subfile in GitHub's editor
   ([qwt#254](https://github.com/Morrison-Lab/qwt/issues/254)).
