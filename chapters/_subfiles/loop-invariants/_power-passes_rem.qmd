@@ -1,0 +1,9 @@
+::: {#rem-power-passes}
+#### `power` takes one pass per binary digit
+
+Each pass through the body of `power` (@exr-power-trace) halves `k`, rounding down,
+so the body runs once for each binary digit of $m$.
+For $m = 1000$ that is 10 passes,
+while multiplying by $a$ one factor at a time takes 1000 multiplications.
+
+:::

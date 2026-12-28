@@ -1,0 +1,25 @@
+::: {#exm-power-correct}
+#### `power` is correct
+<!-- no-figure: a proof that a loop stops; there is no data or function to plot -->
+
+The loop of `power` (@exr-power-trace) stops.
+At every test `k` is a [nonnegative integer](#def-nonnegative-integers),
+by part (a) of @exm-power-invariant.
+When $k > 0$,
+the new value $\floor{k / 2}$ is less than $k$.
+So `k` is a [loop variant](#def-loop-variant),
+and by @thm-variant-terminates the loop stops.
+
+When it stops,
+the [guard](#def-loop-guard) is false.
+Then $k = 0$,
+and part (b) gives
+
+$$
+b \cdot t^0 = a^m.
+$$ {#eq-power-result}
+
+Since $t^0 = 1$,
+`power(a, m)` returns $a^m$.
+
+:::
