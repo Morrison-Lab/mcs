@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:28:32 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 07:38:42 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -359,6 +359,7 @@
 <li>invariants for a loop inside another loop.</li>
 </ul>
 <p>Everything else is new: the algorithms, the exercises, the examples, the theorems and their proofs.</p>
+<p>The <a href="#/sec-fast-exponentiation">Fast exponentiation</a> section adapts Section 14.2 of <a href="https://icsatkcc.github.io/DM4CS/Section14_2.html"><em>Discrete Mathematics for Computer Science</em></a> by L.J. Miller (2019, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), under the same license. The book works modulo <span class="math inline">\(n\)</span>, and the trace and proofs here are new.</p>
 </div>
 </div>
 </div>
@@ -715,22 +716,123 @@ A[j] = B[i] = B[n + 1 - j],
 </ul>
 <p>So <span class="math inline">\(A[k] = B[n + 1 - k]\)</span> for every <span class="math inline">\(k\)</span>, which is the postcondition of <a href="#/rem-weak-invariant" class="quarto-xref">Remark&nbsp;4</a>. The middle entry of an array of odd length is the one that never moves.</p>
 </div>
-</section></section><section><section id="sec-nested-loops" class="title-slide slide level1 center" data-number="5"><h1>
-<span class="header-section-number">5</span> Nested loops</h1>
+</section></section><section><section id="sec-fast-exponentiation" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Fast exponentiation</h1>
+
+</section><section class="slide level2"><div id="exr-power-trace" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Tracing <code>power</code>)</strong></span> The <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> <code>power</code> takes an <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(a\)</span> and a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a> <span class="math inline">\(m\)</span>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a aria-label="1"></a>procedure power(a, m)    // a is an integer, m is a nonnegative integer</span>
+<span id="cb9-2"><a aria-label="2"></a>    b := 1</span>
+<span id="cb9-3"><a aria-label="3"></a>    t := a</span>
+<span id="cb9-4"><a aria-label="4"></a>    k := m</span>
+<span id="cb9-5"><a aria-label="5"></a>    while k &gt; 0</span>
+<span id="cb9-6"><a aria-label="6"></a>        if k is odd</span>
+<span id="cb9-7"><a aria-label="7"></a>            b := b * t</span>
+<span id="cb9-8"><a aria-label="8"></a>        t := t * t</span>
+<span id="cb9-9"><a aria-label="9"></a>        k := floor(k / 2)</span>
+<span id="cb9-10"><a aria-label="10"></a>    return b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Give the values of <code>b</code>, <code>t</code>, and <code>k</code>, and the product <span class="math inline">\(b \cdot t^k\)</span>, at each test of the <a href="#/def-loop-guard">guard</a> when <code>power(3, 5)</code> runs.</p>
+</div>
+</section><section class="slide level2"><div id="sol-power-trace" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span><a href="#/tbl-power-trace" class="quarto-xref">Table&nbsp;1</a> gives the values at each test. The <a href="#/def-loop-guard">guard</a> is tested four times, and the body runs three times.</p>
+<div id="tbl-power-trace" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-power-trace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The values of <code>b</code>, <code>t</code>, and <code>k</code> at each test of the <a href="#/def-loop-guard">guard</a> in <code>power(3, 5)</code>.
+</figcaption><div aria-describedby="tbl-power-trace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Test</th>
+<th style="text-align: right;"><code>b</code></th>
+<th style="text-align: right;"><code>t</code></th>
+<th style="text-align: right;"><code>k</code></th>
+<th style="text-align: right;"><span class="math inline">\(b \cdot t^k\)</span></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">6561</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">243</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The product <span class="math inline">\(b \cdot t^k\)</span> is <span class="math inline">\(243 = 3^5\)</span> at every test. At the last test <span class="math inline">\(k = 0\)</span>, so <code>power(3, 5)</code> returns <span class="math inline">\(b = 243\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-power-invariant" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (A loop invariant for <code>power</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: an algebraic proof of an invariant; there is no data or function to plot -->
+<p>Let <span class="math inline">\(I\)</span> be the <a href="../chapters/propositional-logic.html#def-proposition">statement</a> with two parts:</p>
+<ul>
+<li>
+<strong>(a)</strong> <code>k</code> is a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a>;</li>
+<li>
+<strong>(b)</strong> <span class="math inline">\(b \cdot t^k = a^m\)</span>.</li>
+</ul>
+<p><strong>Initialization.</strong> At the first test, <code>b</code> is 1, <code>t</code> is <span class="math inline">\(a\)</span>, and <code>k</code> is <span class="math inline">\(m\)</span>. Part (a) holds because <span class="math inline">\(m\)</span> is a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a>, and part (b) holds because <span class="math inline">\(b \cdot t^k\)</span> is <span class="math inline">\(1 \cdot a^m\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-power-maintenance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (<code>power</code> keeps its invariant)</strong></span> &nbsp;</p>
+<!-- no-figure: an algebraic proof of an invariant; there is no data or function to plot -->
+<p>Suppose <span class="math inline">\(I\)</span> (<a href="#/exm-power-invariant" class="quarto-xref">Example&nbsp;10</a>) and the <a href="#/def-loop-guard">guard</a> <span class="math inline">\(k &gt; 0\)</span> hold at a test. Let <span class="math inline">\(q = \mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> and <span class="math inline">\(r = k - 2q\)</span>. Then <span class="math inline">\(r\)</span> is 1 if <span class="math inline">\(k\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>, and 0 if <span class="math inline">\(k\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>. The body changes <code>b</code>, <code>t</code>, and <code>k</code> to <span class="math inline">\(b t^r\)</span>, <span class="math inline">\(t^2\)</span>, and <span class="math inline">\(q\)</span>, so the new product is</p>
+<p><span id="eq-power-step"><span class="math display">\[
+b t^r \cdot \mathopen{}\left(t^2\right)\mathclose{}^q = b \cdot t^{2q + r}.
+\tag{1}\]</span></span></p>
+<p>Since <span class="math inline">\(2q + r = k\)</span>, part (b) makes the new product <span class="math inline">\(a^m\)</span>. Since <span class="math inline">\(q\)</span> is a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a>, <span class="math inline">\(I\)</span> holds at the next test, and by <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a> it is a <a href="#/def-loop-invariant">loop invariant</a> of <code>power</code>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-power-correct" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (<code>power</code> is correct)</strong></span> &nbsp;</p>
+<!-- no-figure: a proof that a loop stops; there is no data or function to plot -->
+<p>The loop of <code>power</code> (<a href="#/exr-power-trace" class="quarto-xref">Exercise&nbsp;6</a>) stops. At every test <code>k</code> is a <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integer</a>, by part (a) of <a href="#/exm-power-invariant" class="quarto-xref">Example&nbsp;10</a>. When <span class="math inline">\(k &gt; 0\)</span>, the new value <span class="math inline">\(\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}\)</span> is less than <span class="math inline">\(k\)</span>. So <code>k</code> is a <a href="#/def-loop-variant">loop variant</a>, and by <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> the loop stops.</p>
+<p>When it stops, the <a href="#/def-loop-guard">guard</a> is false. Then <span class="math inline">\(k = 0\)</span>, and part (b) gives</p>
+<p><span id="eq-power-result"><span class="math display">\[
+b \cdot t^0 = a^m.
+\tag{2}\]</span></span></p>
+<p>Since <span class="math inline">\(t^0 = 1\)</span>, <code>power(a, m)</code> returns <span class="math inline">\(a^m\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-power-passes" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (<code>power</code> takes one pass per binary digit). </span>Each pass through the body of <code>power</code> (<a href="#/exr-power-trace" class="quarto-xref">Exercise&nbsp;6</a>) halves <code>k</code>, rounding down, so the body runs once for each binary digit of <span class="math inline">\(m\)</span>. For <span class="math inline">\(m = 1000\)</span> that is 10 passes, while multiplying by <span class="math inline">\(a\)</span> one factor at a time takes 1000 multiplications.</p>
+</div>
+</section></section><section><section id="sec-nested-loops" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Nested loops</h1>
 
 </section><section class="slide level2"><div id="exr-repeat-trace" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Looking for a repeated entry)</strong></span> The algorithm <code>has_repeat</code> decides whether some value appears twice in an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 1\)</span>, by comparing every pair of positions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a aria-label="1"></a>procedure has_repeat(A, n)   // A[1..n] is an array, n &gt;= 1</span>
-<span id="cb9-2"><a aria-label="2"></a>    found := false</span>
-<span id="cb9-3"><a aria-label="3"></a>    for i := 1 to n - 1</span>
-<span id="cb9-4"><a aria-label="4"></a>        for j := i + 1 to n</span>
-<span id="cb9-5"><a aria-label="5"></a>            if A[i] = A[j]</span>
-<span id="cb9-6"><a aria-label="6"></a>                found := true</span>
-<span id="cb9-7"><a aria-label="7"></a>    return found</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Exercise 7 (Looking for a repeated entry)</strong></span> The algorithm <code>has_repeat</code> decides whether some value appears twice in an array <code>A[1..n]</code>, where <span class="math inline">\(n \ge 1\)</span>, by comparing every pair of positions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a aria-label="1"></a>procedure has_repeat(A, n)   // A[1..n] is an array, n &gt;= 1</span>
+<span id="cb10-2"><a aria-label="2"></a>    found := false</span>
+<span id="cb10-3"><a aria-label="3"></a>    for i := 1 to n - 1</span>
+<span id="cb10-4"><a aria-label="4"></a>        for j := i + 1 to n</span>
+<span id="cb10-5"><a aria-label="5"></a>            if A[i] = A[j]</span>
+<span id="cb10-6"><a aria-label="6"></a>                found := true</span>
+<span id="cb10-7"><a aria-label="7"></a>    return found</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run <code>has_repeat</code> on the array <span class="math inline">\(A = (3, 1, 4, 1)\)</span>, with <span class="math inline">\(n = 4\)</span>. List the pairs <span class="math inline">\((i, j)\)</span> that the inner loop compares, in order, and give the first pair at which <code>found</code> becomes true.</p>
 </div>
 </section><section class="slide level2"><div id="sol-repeat-trace" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\((i, j)\)</span></th>
@@ -781,7 +883,7 @@ A[j] = B[i] = B[n + 1 - j],
 <p>The inner loop compares the six pairs in the table, in that order. <code>found</code> first becomes true at <span class="math inline">\((2, 4)\)</span>, since <span class="math inline">\(A[2] = A[4] = 1\)</span>, and it stays true, so <code>has_repeat</code> returns true.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="rem-inner-first" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Proving a nested loop correct). </span>A loop inside another loop gets its own loop invariant (<a href="#/def-loop-invariant" class="quarto-xref">Definition&nbsp;6</a>). The proof usually goes from the inside out:</p>
+<p><span class="proof-title"><em>Remark 6</em> (Proving a nested loop correct). </span>A loop inside another loop gets its own loop invariant (<a href="#/def-loop-invariant" class="quarto-xref">Definition&nbsp;6</a>). The proof usually goes from the inside out:</p>
 <ol type="1">
 <li>prove the inner loop’s invariant, using the outer loop’s invariant at the test where the inner loop starts;</li>
 <li>read off what the inner loop has done when it stops;</li>
@@ -790,7 +892,7 @@ A[j] = B[i] = B[n + 1 - j],
 <p>Each <code>for</code> loop is a <code>while</code> loop (<a href="#/exm-for-as-while" class="quarto-xref">Example&nbsp;4</a>), so each invariant is a statement about the tests of that loop’s guard.</p>
 </div>
 </section><section class="slide level2"><div id="exm-repeat-correct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (<code>has_repeat</code> is correct)</strong></span> In <code>has_repeat</code> (<a href="#/exr-repeat-trace" class="quarto-xref">Exercise&nbsp;6</a>), call a pair of positions <span class="math inline">\((p, q)\)</span> a <em>match</em> if <span class="math inline">\(1 \le p &lt; q \le n\)</span> and <span class="math inline">\(A[p] = A[q]\)</span>. The postcondition is that <code>has_repeat</code> returns true if <code>A</code> has a match, and false if it has none. The algorithm never changes <code>A</code>. We follow <a href="#/rem-inner-first" class="quarto-xref">Remark&nbsp;5</a>.</p>
+<p><span class="theorem-title"><strong>Example 13 (<code>has_repeat</code> is correct)</strong></span> In <code>has_repeat</code> (<a href="#/exr-repeat-trace" class="quarto-xref">Exercise&nbsp;7</a>), call a pair of positions <span class="math inline">\((p, q)\)</span> a <em>match</em> if <span class="math inline">\(1 \le p &lt; q \le n\)</span> and <span class="math inline">\(A[p] = A[q]\)</span>. The postcondition is that <code>has_repeat</code> returns true if <code>A</code> has a match, and false if it has none. The algorithm never changes <code>A</code>. We follow <a href="#/rem-inner-first" class="quarto-xref">Remark&nbsp;6</a>.</p>
 <p><strong>The inner loop.</strong> Fix a pass of the outer loop with index <span class="math inline">\(i\)</span>, where <span class="math inline">\(1 \le i \le n - 1\)</span>, and suppose that, when the inner loop starts,</p>
 <blockquote>
 <p><code>found</code> is true exactly when there is a match <span class="math inline">\((p, q)\)</span> with <span class="math inline">\(p &lt; i\)</span>,</p>
@@ -820,7 +922,7 @@ A[j] = B[i] = B[n + 1 - j],
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-program-verification-game" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Checking invariants with a computer). </span><a href="https://adam.math.hhu.de/g/githubavailable/programverificationgame">Introduction to Program Verification</a> is a free browser game in which you prove that programs meet their specifications in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The <a href="#/def-precondition">precondition</a>, <a href="#/def-postcondition">postcondition</a> and <a href="#/def-loop-invariant">loop invariant</a> of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.</p>
+<p><span class="proof-title"><em>Remark 7</em> (Checking invariants with a computer). </span><a href="https://adam.math.hhu.de/g/githubavailable/programverificationgame">Introduction to Program Verification</a> is a free browser game in which you prove that programs meet their specifications in <a href="https://lean-lang.org/">Lean</a>, a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The <a href="#/def-precondition">precondition</a>, <a href="#/def-postcondition">postcondition</a> and <a href="#/def-loop-invariant">loop invariant</a> of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.</p>
 </div>
 </section><section class="slide level2"><div id="read-loop-invariants-further" class="reading" title="Going further">
 <ul>

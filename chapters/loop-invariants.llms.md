@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-28 07:28:32 (PST)
+Last modified: 2026-12-28 07:38:42 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -42,6 +42,8 @@ flowchart TB
 > - invariants for a loop inside another loop.
 >
 > Everything else is new: the algorithms, the exercises, the examples, the theorems and their proofs.
+>
+> The [Fast exponentiation](#sec-fast-exponentiation) section adapts Section 14.2 of [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/Section14_2.html) by L.J. Miller (2019, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)), under the same license. The book works modulo $n$, and the trace and proofs here are new.
 
 > **NOTE:**
 >
@@ -456,11 +458,86 @@ flowchart TB
 >
 > So $A[k] = B[n + 1 - k]$ for every $k$, which is the postcondition of [Remark 4](#rem-weak-invariant). The middle entry of an array of odd length is the one that never moves.
 
-# 5 Nested loops
+# 5 Fast exponentiation
 
 > **NOTE:**
 >
-> **Exercise 6 (Looking for a repeated entry)** The algorithm `has_repeat` decides whether some value appears twice in an array `A[1..n]`, where $n \ge 1$, by comparing every pair of positions:
+> **Exercise 6 (Tracing `power`)** The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `power` takes an [integer](../chapters/divisibility.llms.md#def-integers) $a$ and a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $m$:
+>
+> ``` text
+> procedure power(a, m)    // a is an integer, m is a nonnegative integer
+>     b := 1
+>     t := a
+>     k := m
+>     while k > 0
+>         if k is odd
+>             b := b * t
+>         t := t * t
+>         k := floor(k / 2)
+>     return b
+> ```
+>
+> Give the values of `b`, `t`, and `k`, and the product $b \cdot t^k$, at each test of the [guard](#def-loop-guard) when `power(3, 5)` runs.
+
+> **NOTE:**
+>
+> *Solution 6*. [Table 1](#tbl-power-trace) gives the values at each test. The [guard](#def-loop-guard) is tested four times, and the body runs three times.
+>
+> | Test | `b` |  `t` | `k` | $b \cdot t^k$ |
+> |-----:|----:|-----:|----:|--------------:|
+> |    1 |   1 |    3 |   5 |           243 |
+> |    2 |   3 |    9 |   2 |           243 |
+> |    3 |   3 |   81 |   1 |           243 |
+> |    4 | 243 | 6561 |   0 |           243 |
+>
+> Table 1: The values of `b`, `t`, and `k` at each test of the [guard](#def-loop-guard) in `power(3, 5)`.
+>
+> The product $b \cdot t^k$ is $243 = 3^5$ at every test. At the last test $k = 0$, so `power(3, 5)` returns $b = 243$.
+
+> **NOTE:**
+>
+> **Example 10 (A loop invariant for `power`)**  
+>
+> Let $I$ be the [statement](../chapters/propositional-logic.llms.md#def-proposition) with two parts:
+>
+> - **(a)** `k` is a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers);
+> - **(b)** $b \cdot t^k = a^m$.
+>
+> **Initialization.** At the first test, `b` is 1, `t` is $a$, and `k` is $m$. Part (a) holds because $m$ is a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), and part (b) holds because $b \cdot t^k$ is $1 \cdot a^m$.
+
+> **NOTE:**
+>
+> **Example 11 (`power` keeps its invariant)**  
+>
+> Suppose $I$ ([Example 10](#exm-power-invariant)) and the [guard](#def-loop-guard) $k > 0$ hold at a test. Let $q = \mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ and $r = k - 2q$. Then $r$ is 1 if $k$ is [odd](../chapters/divisibility.llms.md#def-odd), and 0 if $k$ is [even](../chapters/divisibility.llms.md#def-even-odd). The body changes `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
+>
+> $$b t^r \cdot \mathopen{}\left(t^2\right)\mathclose{}^q = b \cdot t^{2q + r}.
+> \tag{1}$$
+>
+> Since $2q + r = k$, part (b) makes the new product $a^m$. Since $q$ is a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), $I$ holds at the next test, and by [Theorem 1](#thm-loop-invariant) it is a [loop invariant](#def-loop-invariant) of `power`.
+
+> **NOTE:**
+>
+> **Example 12 (`power` is correct)**  
+>
+> The loop of `power` ([Exercise 6](#exr-power-trace)) stops. At every test `k` is a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), by part (a) of [Example 10](#exm-power-invariant). When $k > 0$, the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is less than $k$. So `k` is a [loop variant](#def-loop-variant), and by [Theorem 2](#thm-variant-terminates) the loop stops.
+>
+> When it stops, the [guard](#def-loop-guard) is false. Then $k = 0$, and part (b) gives
+>
+> $$b \cdot t^0 = a^m.
+> \tag{2}$$
+>
+> Since $t^0 = 1$, `power(a, m)` returns $a^m$.
+
+> **NOTE:**
+>
+> *Remark 5* (`power` takes one pass per binary digit). Each pass through the body of `power` ([Exercise 6](#exr-power-trace)) halves `k`, rounding down, so the body runs once for each binary digit of $m$. For $m = 1000$ that is 10 passes, while multiplying by $a$ one factor at a time takes 1000 multiplications.
+
+# 6 Nested loops
+
+> **NOTE:**
+>
+> **Exercise 7 (Looking for a repeated entry)** The algorithm `has_repeat` decides whether some value appears twice in an array `A[1..n]`, where $n \ge 1$, by comparing every pair of positions:
 >
 > ``` text
 > procedure has_repeat(A, n)   // A[1..n] is an array, n >= 1
@@ -476,7 +553,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 7*.
 >
 > | $(i, j)$ | $A[i]$ | $A[j]$ | `found` after the comparison |
 > |:--------:|:------:|:------:|:----------------------------:|
@@ -491,7 +568,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (Proving a nested loop correct). A loop inside another loop gets its own loop invariant ([Definition 6](#def-loop-invariant)). The proof usually goes from the inside out:
+> *Remark 6* (Proving a nested loop correct). A loop inside another loop gets its own loop invariant ([Definition 6](#def-loop-invariant)). The proof usually goes from the inside out:
 >
 > 1.  prove the inner loop’s invariant, using the outer loop’s invariant at the test where the inner loop starts;
 > 2.  read off what the inner loop has done when it stops;
@@ -501,7 +578,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (`has_repeat` is correct)** In `has_repeat` ([Exercise 6](#exr-repeat-trace)), call a pair of positions $(p, q)$ a *match* if $1 \le p < q \le n$ and $A[p] = A[q]$. The postcondition is that `has_repeat` returns true if `A` has a match, and false if it has none. The algorithm never changes `A`. We follow [Remark 5](#rem-inner-first).
+> **Example 13 (`has_repeat` is correct)** In `has_repeat` ([Exercise 7](#exr-repeat-trace)), call a pair of positions $(p, q)$ a *match* if $1 \le p < q \le n$ and $A[p] = A[q]$. The postcondition is that `has_repeat` returns true if `A` has a match, and false if it has none. The algorithm never changes `A`. We follow [Remark 6](#rem-inner-first).
 >
 > **The inner loop.** Fix a pass of the outer loop with index $i$, where $1 \le i \le n - 1$, and suppose that, when the inner loop starts,
 >
@@ -529,7 +606,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (Checking invariants with a computer). [Introduction to Program Verification](https://adam.math.hhu.de/g/githubavailable/programverificationgame) is a free browser game in which you prove that programs meet their specifications in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The [precondition](#def-precondition), [postcondition](#def-postcondition) and [loop invariant](#def-loop-invariant) of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.
+> *Remark 7* (Checking invariants with a computer). [Introduction to Program Verification](https://adam.math.hhu.de/g/githubavailable/programverificationgame) is a free browser game in which you prove that programs meet their specifications in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. Its five worlds cover specifications and invariants, and its core path ends with a verified sort. The [precondition](#def-precondition), [postcondition](#def-postcondition) and [loop invariant](#def-loop-invariant) of this chapter are the ideas the game’s levels check, with Lean confirming each step instead of a reader. The game is optional.
 
 > **NOTE:**
 >
