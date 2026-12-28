@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-28 07:15:02 (PST)
+Last modified: 2026-12-28 07:28:32 (PST)
 
 > **NOTE:**
 >
@@ -687,6 +687,10 @@ Last modified: 2026-12-28 07:15:02 (PST)
 >
 > - Mitchel Keller and William Trotter’s [*Applied Combinatorics*](https://www.appliedcombinatorics.org/), free online under a [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license, covers counting with [strings](../chapters/recursion.llms.md#def-string), [sets](../chapters/sets.llms.md#def-set), and [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient), then inclusion-exclusion and [recurrence relations](../chapters/recurrences-growth.llms.md#def-recurrence-relation).
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [the rule of products](https://icsatkcc.github.io/DM4CS/section2_1-the-rule-of-products.html), [permutations](#def-permutation), the law of addition, combinations, [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient), and counting with repetition in Chapter 2.
+
+> **NOTE:**
+>
+> - [MATH 465, Enumerative Combinatorics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166133) at Western Washington University covers [inclusion-exclusion](#thm-inclusion-exclusion), identities for [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient), generating functions, and [proofs](../chapters/direct-proof.llms.md#def-proof) that count a [set](../chapters/sets.llms.md#def-set) by pairing it off with another set.
 
 # Definitions on this page
 
