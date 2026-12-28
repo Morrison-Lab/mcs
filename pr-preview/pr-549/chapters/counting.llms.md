@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-27 21:41:25 (PST)
+Last modified: 2026-12-27 22:09:36 (PST)
 
 > **NOTE:**
 >
@@ -20,7 +20,7 @@ Last modified: 2026-12-27 21:41:25 (PST)
 >
 > Everything else is new: the exercises, the examples, the theorems’ wording and their proofs.
 >
-> [Pascal’s rule](#thm-pascal-rule) is adapted from Definition 8.4.1 of [*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/section8_4-recursion.html) by L.J. Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This adaptation is shared under the same license. The book gives the rule as a [recursive definition](../chapters/recursion.llms.md#def-recursive-definition), and here it is a theorem. Its proof, [Exercise 7](#exr-concerto-sets-winter), and [Example 7](#exm-pascal-triangle) are new.
+> [Pascal’s rule](#thm-pascal-rule) is adapted from Definition 8.4.1 of [*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/section8_4-recursion.html) by L.J. Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This adaptation is shared under the same license. Its proof, exercise, examples, and remark are new.
 
 > **NOTE:**
 >
@@ -372,15 +372,15 @@ Last modified: 2026-12-27 21:41:25 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Concerto choices with and without Winter)** [Solution 6](#sol-concerto-sets) counts 6 choices of two concertos out of four. Sort those choices by whether they include Winter.
+> **Exercise 7 (Concerto choices with Winter)** [Solution 6](#sol-concerto-sets) counts 6 choices of two concertos out of four. Some of those choices include Winter, and each of them also includes one of the other three concertos.
 >
-> How many choices include Winter, and how many do not? Count each kind using only the other three concertos.
+> How many of the 6 choices include Winter?
 
 > **NOTE:**
 >
-> *Solution 7*. A choice that includes Winter needs one more concerto from the other three, so there are ${\binom{3}{1}} = 3$ such choices. A choice without Winter takes both of its concertos from the other three, so there are ${\binom{3}{2}} = 3$ such choices. No choice is of both kinds, so the two counts add up to the 6 choices of [Solution 6](#sol-concerto-sets).
+> *Solution 7*. A choice that includes Winter needs one more concerto from the other three, so there are ${\binom{3}{1}} = 3$ such choices.
 >
-> So the [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient) satisfy ${\binom{4}{2}} = {\binom{3}{1}} + {\binom{3}{2}}$.
+> The other choices do not include Winter. They take both of their concertos from the other three, so there are ${\binom{3}{2}} = 3$ of them. No choice is of both kinds, so the two counts add up to the 6 choices of [Solution 6](#sol-concerto-sets). So the [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient) satisfy ${\binom{4}{2}} = {\binom{3}{1}} + {\binom{3}{2}}$.
 
 > **NOTE:**
 >
@@ -388,14 +388,10 @@ Last modified: 2026-12-27 21:41:25 (PST)
 >
 > $${\binom{n}{k}} = {\binom{n - 1}{k - 1}} + {\binom{n - 1}{k}}.
 > \tag{12}$$
->
-> Also, ${\binom{n}{0}} = 1$ and ${\binom{n}{n}} = 1$ for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$.
 
 > **NOTE:**
 >
-> *Proof*. Let $A$ be a [finite set](../chapters/cardinality.llms.md#def-finite-set) with $n$ [elements](../chapters/sets.llms.md#def-element). The only [subset](../chapters/subsets.llms.md#def-subset) of $A$ with no elements is the [empty set](../chapters/sets.llms.md#def-empty-set), and the only subset with all $n$ elements is $A$ itself, so ${\binom{n}{0}} = 1$ and ${\binom{n}{n}} = 1$.
->
-> Now let $k$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) less than $n$. Pick one element $a$ of $A$. Sort the subsets of $A$ with $k$ elements into two kinds.
+> *Proof*. Let $A$ be a [finite set](../chapters/cardinality.llms.md#def-finite-set) with $n$ [elements](../chapters/sets.llms.md#def-element), and pick one element $a$ of $A$. Sort the [subsets](../chapters/subsets.llms.md#def-subset) of $A$ with $k$ elements into two kinds.
 >
 > A subset that contains $a$ is $a$ together with $k - 1$ elements of ${A \setminus {\mathopen{}\left\{a\right\}\mathclose{}}}$, which has $n - 1$ elements. So there are ${\binom{n - 1}{k - 1}}$ subsets of this kind.
 >
@@ -405,33 +401,39 @@ Last modified: 2026-12-27 21:41:25 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Pascal’s rule builds the binomial coefficients row by row)**  
+> **Example 7 (Pascal’s triangle)**  
 >
-> Arrange the [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ in a table, with one row for each $n$ and one column for each $k$ from $0$ to $n$. By [Pascal’s rule](#thm-pascal-rule), each row starts and ends with $1$, and each other entry is the sum of the entry directly above it and the entry above and one column to the left. So the rule is a [recursive definition](../chapters/recursion.llms.md#def-recursive-definition) of the binomial coefficients: each row comes from the row before it. [Table 1](#tbl-pascal-triangle) shows the rows for $n$ from $0$ to $6$.
+> [Table 1](#tbl-pascal-triangle) builds the [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient) with [Pascal’s rule](#thm-pascal-rule).
 >
-> | $n$ | $k = 0$ | $k = 1$ | $k = 2$ | $k = 3$ | $k = 4$ | $k = 5$ | $k = 6$ |
-> |----:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|
-> |   0 |       1 |         |         |         |         |         |         |
-> |   1 |       1 |       1 |         |         |         |         |         |
-> |   2 |       1 |       2 |       1 |         |         |         |         |
-> |   3 |       1 |       3 |       3 |       1 |         |         |         |
-> |   4 |       1 |       4 |       6 |       4 |       1 |         |         |
-> |   5 |       1 |       5 |      10 |      10 |       5 |       1 |         |
-> |   6 |       1 |       6 |      15 |      20 |      15 |       6 |       1 |
+> | $n$ | $k = 0$ | $k = 1$ | $k = 2$ | $k = 3$ | $k = 4$ | $k = 5$ |
+> |----:|--------:|--------:|--------:|--------:|--------:|--------:|
+> |   1 |       1 |       1 |         |         |         |         |
+> |   2 |       1 |       2 |       1 |         |         |         |
+> |   3 |       1 |       3 |       3 |       1 |         |         |
+> |   4 |       1 |       4 |       6 |       4 |       1 |         |
+> |   5 |       1 |       5 |      10 |      10 |       5 |       1 |
 >
-> Table 1: The [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ for $n$ from $0$ to $6$, built with Pascal’s rule.
+> Table 1: The [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ for $n$ from $1$ to $5$.
+
+> **NOTE:**
 >
-> For example, the row for $n = 6$ gives
+> *Remark 2* (The 1s at the ends of each row). In [Table 1](#tbl-pascal-triangle), each entry inside a row is the sum of the entry above it and the entry above and to the left. Each row starts and ends with $1$, since the only [subset](../chapters/subsets.llms.md#def-subset) with no [elements](../chapters/sets.llms.md#def-element) is the [empty set](../chapters/sets.llms.md#def-empty-set), and the only subset with all $n$ elements is the whole [set](../chapters/sets.llms.md#def-set). With these 1s, [Pascal’s rule](#thm-pascal-rule) is a [recursive definition](../chapters/recursion.llms.md#def-recursive-definition) of the [binomial coefficients](../chapters/subsets.llms.md#def-binomial-coefficient): each row comes from the row before it.
+
+> **NOTE:**
 >
-> $${\binom{6}{3}} = {\binom{5}{2}} + {\binom{5}{3}} = 10 + 10 = 20.
+> **Example 8 (Pascal’s rule gives** ${\binom{6}{3}} = 20$)  
+>
+> [Pascal’s rule](#thm-pascal-rule) and the row for $n = 5$ in [Table 1](#tbl-pascal-triangle) give
+>
+> $$\begin{aligned}
+> {\binom{6}{3}}
+> &= {\binom{5}{2}} + {\binom{5}{3}} && \text{(Pascal's rule)} \\
+> &= 10 + 10 && \text{(row $n = 5$ of the table)} \\
+> &= 20. && \text{(addition)}
+> \end{aligned}
 > \tag{13}$$
 >
-> The [formula for binomial coefficients](#thm-binomial-formula) gives the same count:
->
-> $${\binom{6}{3}} = \frac{{{6}!}}{{{3}!} \, {{3}!}} = \frac{720}{36} = 20.
-> \tag{14}$$
->
-> The rule uses only additions, while the formula multiplies large numbers and then takes a quotient.
+> The [formula for binomial coefficients](#thm-binomial-formula) gives the same count, with products in place of sums.
 
 # 5 Inclusion-exclusion
 
@@ -454,7 +456,7 @@ Last modified: 2026-12-27 21:41:25 (PST)
 > $${\mathopen{}\left|A \cup B\right|\mathclose{}}
 > = \underbrace{{\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|B\right|\mathclose{}}}_{\text{inclusion}}
 > \underbrace{- {\mathopen{}\left|A \cap B\right|\mathclose{}}}_{\text{exclusion}}.
-> \tag{15}$$
+> \tag{14}$$
 >
 > The inclusion terms count each [element](../chapters/sets.llms.md#def-element) of $A \cap B$ twice, and the exclusion term subtracts one of those counts.
 
@@ -463,14 +465,14 @@ Last modified: 2026-12-27 21:41:25 (PST)
 > *Proof*. The [sets](../chapters/sets.llms.md#def-set) $A$ and ${B \setminus A}$ are [disjoint](../chapters/set-operations.llms.md#def-disjoint-sets), and their [union](../chapters/set-operations.llms.md#def-union) is $A \cup B$. The sets ${B \setminus A}$ and $A \cap B$ are also disjoint, and their union is $B$. Applying the [addition principle](#thm-addition-principle) to each pair gives
 >
 > $${\mathopen{}\left|A \cup B\right|\mathclose{}} = {\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|{B \setminus A}\right|\mathclose{}}
-> \tag{16}$$
+> \tag{15}$$
 >
 > and
 >
 > $${\mathopen{}\left|B\right|\mathclose{}} = {\mathopen{}\left|{B \setminus A}\right|\mathclose{}} + {\mathopen{}\left|A \cap B\right|\mathclose{}}.
-> \tag{17}$$
+> \tag{16}$$
 >
-> Solving [Equation 17](#eq-inclusion-exclusion-b) for ${\mathopen{}\left|{B \setminus A}\right|\mathclose{}}$ and substituting into [Equation 16](#eq-inclusion-exclusion-union) gives the claim.
+> Solving [Equation 16](#eq-inclusion-exclusion-b) for ${\mathopen{}\left|{B \setminus A}\right|\mathclose{}}$ and substituting into [Equation 15](#eq-inclusion-exclusion-union) gives the claim.
 
 > **NOTE:**
 >
@@ -480,19 +482,19 @@ Last modified: 2026-12-27 21:41:25 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Multiples of 2 or 3)**  
+> **Example 9 (Multiples of 2 or 3)**  
 >
 > How many of the [integers](../chapters/divisibility.llms.md#def-integers) from 1 to 100 are multiples of 2 or of 3? Let $A$ be the [set](../chapters/sets.llms.md#def-set) of multiples of 2 in that range and $B$ the set of multiples of 3. Then ${\mathopen{}\left|A\right|\mathclose{}} = 50$ and ${\mathopen{}\left|B\right|\mathclose{}} = 33$. A number is a multiple of both 2 and 3 exactly when it is a multiple of 6, so ${\mathopen{}\left|A \cap B\right|\mathclose{}} = 16$. By [inclusion-exclusion](#thm-inclusion-exclusion), ${\mathopen{}\left|A \cup B\right|\mathclose{}} = 50 + 33 - 16 = 67$. Adding $50 + 33$ alone would count each of the 16 multiples of 6 twice.
 
 > **NOTE:**
 >
-> *Remark 2* (Three sets). For three [finite sets](../chapters/cardinality.llms.md#def-finite-set), the same reasoning gives
+> *Remark 3* (Three sets). For three [finite sets](../chapters/cardinality.llms.md#def-finite-set), the same reasoning gives
 >
 > $${\mathopen{}\left|A \cup B \cup C\right|\mathclose{}}
 > = \underbrace{{\mathopen{}\left|A\right|\mathclose{}} + {\mathopen{}\left|B\right|\mathclose{}} + {\mathopen{}\left|C\right|\mathclose{}}}_{\text{inclusion}}
 > \underbrace{- {\mathopen{}\left|A \cap B\right|\mathclose{}} - {\mathopen{}\left|A \cap C\right|\mathclose{}} - {\mathopen{}\left|B \cap C\right|\mathclose{}}}_{\text{exclusion}}
 > \underbrace{+ {\mathopen{}\left|A \cap B \cap C\right|\mathclose{}}}_{\text{inclusion}}.
-> \tag{18}$$
+> \tag{17}$$
 >
 > The sum of the three sizes counts an element in exactly two of the [sets](../chapters/sets.llms.md#def-set) twice, and the three pairwise terms subtract it once. An element in all three sets is counted three times, then subtracted three times, and the last term adds it back once. The general principle alternates in the same way for any number of sets [\[6\]](#ref-wikipedia_inclusion_exclusion_principle).
 
@@ -502,17 +504,17 @@ Last modified: 2026-12-27 21:41:25 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The derangements of three numbers)**  
+> **Example 10 (The derangements of three numbers)**  
 >
 > Let $S$ be the [set](../chapters/sets.llms.md#def-set) of the ${{3}!} = 6$ [permutations](#def-permutation) of ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$. For $i = 1, 2, 3$, let $A_i$ be the set of permutations $(a_1, a_2, a_3)$ in $S$ with $a_i = i$. A permutation is a [derangement](#def-derangement) exactly when it is in none of the sets $A_i$. Each permutation in $S$ is either in $A_1 \cup A_2 \cup A_3$ or a derangement, and not both, so by the [addition principle](#thm-addition-principle)
 >
 > $$D_3 = {\mathopen{}\left|S\right|\mathclose{}} - {\mathopen{}\left|A_1 \cup A_2 \cup A_3\right|\mathclose{}}.
-> \tag{19}$$
+> \tag{18}$$
 >
-> Fixing $a_1 = 1$ leaves the permutations of the other two numbers, so ${\mathopen{}\left|A_1\right|\mathclose{}} = {{2}!} = 2$, and in the same way ${\mathopen{}\left|A_2\right|\mathclose{}} = {\mathopen{}\left|A_3\right|\mathclose{}} = 2$. Fixing two positions fixes the third one too, so each [intersection](../chapters/set-operations.llms.md#def-intersection) of two of the sets holds only $(1, 2, 3)$, and so does $A_1 \cap A_2 \cap A_3$. By inclusion-exclusion for three sets, [Equation 18](#eq-inclusion-exclusion-three),
+> Fixing $a_1 = 1$ leaves the permutations of the other two numbers, so ${\mathopen{}\left|A_1\right|\mathclose{}} = {{2}!} = 2$, and in the same way ${\mathopen{}\left|A_2\right|\mathclose{}} = {\mathopen{}\left|A_3\right|\mathclose{}} = 2$. Fixing two positions fixes the third one too, so each [intersection](../chapters/set-operations.llms.md#def-intersection) of two of the sets holds only $(1, 2, 3)$, and so does $A_1 \cap A_2 \cap A_3$. By inclusion-exclusion for three sets, [Equation 17](#eq-inclusion-exclusion-three),
 >
 > $${\mathopen{}\left|A_1 \cup A_2 \cup A_3\right|\mathclose{}} = 2 + 2 + 2 - 1 - 1 - 1 + 1 = 4.
-> \tag{20}$$
+> \tag{19}$$
 >
 > So $D_3 = 6 - 4 = 2$. The table shows all six permutations and their fixed positions. The two derangements are $(2, 3, 1)$ and $(3, 1, 2)$.
 >
@@ -530,22 +532,22 @@ Last modified: 2026-12-27 21:41:25 (PST)
 > **Theorem 8 (The number of derangements of** $n$ numbers is ${{n}!} \sum_{k=0}^{n} \frac{(-1)^k}{{{k}!}}$ ) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer). Then the number $D_n$ of [derangements](#def-derangement) of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$ is
 >
 > $$D_n = \sum_{k=0}^{n} (-1)^k {\binom{n}{k}} {{(n - k)}!}
-> \tag{21}$$
+> \tag{20}$$
 >
 > and
 >
 > $$D_n = {{n}!} \sum_{k=0}^{n} \frac{(-1)^k}{{{k}!}}.
-> \tag{22}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
-> *Proof*. The method of [Example 9](#exm-derangements-three) works for every $n$, with the inclusion-exclusion principle for $n$ [sets](../chapters/sets.llms.md#def-set), which these notes do not state [\[6\]](#ref-wikipedia_inclusion_exclusion_principle). Fixing $k$ chosen positions leaves the ${{(n - k)}!}$ [permutations](#def-permutation) of the other numbers, and there are ${\binom{n}{k}}$ ways to choose the $k$ positions. The term with $k = 0$ is ${{n}!}$, all the permutations, and the other terms subtract the permutations that keep some number in its own position. These terms give [Equation 21](#eq-derangements-count).
+> *Proof*. The method of [Example 10](#exm-derangements-three) works for every $n$, with the inclusion-exclusion principle for $n$ [sets](../chapters/sets.llms.md#def-set), which these notes do not state [\[6\]](#ref-wikipedia_inclusion_exclusion_principle). Fixing $k$ chosen positions leaves the ${{(n - k)}!}$ [permutations](#def-permutation) of the other numbers, and there are ${\binom{n}{k}}$ ways to choose the $k$ positions. The term with $k = 0$ is ${{n}!}$, all the permutations, and the other terms subtract the permutations that keep some number in its own position. These terms give [Equation 20](#eq-derangements-count).
 >
-> By the [binomial formula](#thm-binomial-formula), ${\binom{n}{k}} {{(n - k)}!} = \frac{{{n}!}}{{{k}!}}$. Substituting this identity into each term of [Equation 21](#eq-derangements-count) gives [Equation 22](#eq-derangements-count-factorials). Koltun [\[1, Sec. 11.2\]](#ref-koltun2008cs103x) derives both formulas.
+> By the [binomial formula](#thm-binomial-formula), ${\binom{n}{k}} {{(n - k)}!} = \frac{{{n}!}}{{{k}!}}$. Substituting this identity into each term of [Equation 20](#eq-derangements-count) gives [Equation 21](#eq-derangements-count-factorials). Koltun [\[1, Sec. 11.2\]](#ref-koltun2008cs103x) derives both formulas.
 
 > **NOTE:**
 >
-> *Remark 3* (About 37% of the permutations of a large set are derangements). As $n$ grows, the sum in [Equation 22](#eq-derangements-count-factorials) approaches $1/\text{e}$, where $\text{e}\approx 2.718$, so about 37% of the [permutations](#def-permutation) of a large [set](../chapters/sets.llms.md#def-set) are [derangements](#def-derangement) [\[1, Sec. 11.2\]](#ref-koltun2008cs103x).
+> *Remark 4* (About 37% of the permutations of a large set are derangements). As $n$ grows, the sum in [Equation 21](#eq-derangements-count-factorials) approaches $1/\text{e}$, where $\text{e}\approx 2.718$, so about 37% of the [permutations](#def-permutation) of a large [set](../chapters/sets.llms.md#def-set) are [derangements](#def-derangement) [\[1, Sec. 11.2\]](#ref-koltun2008cs103x).
 
 > **NOTE:**
 >
@@ -555,7 +557,7 @@ Last modified: 2026-12-27 21:41:25 (PST)
 
 > **NOTE:**
 >
-> *Solution 9*. Number the students and their quizzes 1 to 4. A way to hand the quizzes back is a [permutation](#def-permutation) $(a_1, a_2, a_3, a_4)$ of ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$, where student $i$ gets quiz $a_i$. No student gets their own quiz exactly when that permutation is a [derangement](#def-derangement), so the answer is $D_4$. By [Equation 21](#eq-derangements-count) with $n = 4$,
+> *Solution 9*. Number the students and their quizzes 1 to 4. A way to hand the quizzes back is a [permutation](#def-permutation) $(a_1, a_2, a_3, a_4)$ of ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$, where student $i$ gets quiz $a_i$. No student gets their own quiz exactly when that permutation is a [derangement](#def-derangement), so the answer is $D_4$. By [Equation 20](#eq-derangements-count) with $n = 4$,
 >
 > $$D_4
 > = {{4}!}
@@ -563,12 +565,12 @@ Last modified: 2026-12-27 21:41:25 (PST)
 > + {\binom{4}{2}} {{2}!}
 > - {\binom{4}{3}} {{1}!}
 > + {\binom{4}{4}} {{0}!}.
-> \tag{23}$$
+> \tag{22}$$
 >
 > The five terms are 24, 24, $6 \cdot 2 = 12$, $4 \cdot 1 = 4$, and 1, so
 >
 > $$D_4 = 24 - 24 + 12 - 4 + 1 = 9.
-> \tag{24}$$
+> \tag{23}$$
 >
 > So in 9 of the 24 ways, no student gets their own quiz. The fraction $9 / 24 = 0.375$ is already close to $1/\text{e}\approx 0.368$.
 
@@ -643,7 +645,7 @@ Last modified: 2026-12-27 21:41:25 (PST)
 > **Theorem 9 (Pigeonhole principle: two different elements of a larger finite set have the same image under a function to a smaller set)** Let $A$ and $B$ be [finite sets](../chapters/cardinality.llms.md#def-finite-set), where $A$ has more elements than $B$ (${\mathopen{}\left|A\right|\mathclose{}} > {\mathopen{}\left|B\right|\mathclose{}}$), and let $f : A \to B$ be a [function](../chapters/functions.llms.md#def-function). Then some two different elements of $A$ have the same [image](../chapters/functions.llms.md#def-image):
 >
 > $$\exists a, a' \in A : (a \neq a') \land (f(a) = f(a')).
-> \tag{25}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -662,19 +664,19 @@ Last modified: 2026-12-27 21:41:25 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Birth months)**  
+> **Example 11 (Birth months)**  
 >
 > Among any 13 people, two were born in the same month. Let $A$ be the [set](../chapters/sets.llms.md#def-set) of the 13 people, $B$ the set of the 12 months, and $f : A \to B$ the [function](../chapters/functions.llms.md#def-function) that gives each person’s birth month. Since ${\mathopen{}\left|A\right|\mathclose{}} = 13 > 12 = {\mathopen{}\left|B\right|\mathclose{}}$, the [pigeonhole principle](#thm-pigeonhole) gives two different people with the same birth month. It does not say which two, or which month.
 
 > **NOTE:**
 >
-> **Example 11 (Two numbers that add to 9)**  
+> **Example 12 (Two numbers that add to 9)**  
 >
 > Choose any 5 different numbers from ${\mathopen{}\left\{1, 2, \ldots, 8\right\}\mathclose{}}$. Then two of the chosen numbers add up to 9. To see why, split the eight numbers into the four pairs ${\mathopen{}\left\{1, 8\right\}\mathclose{}}$, ${\mathopen{}\left\{2, 7\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{4, 5\right\}\mathclose{}}$, each of which adds up to 9. Send each chosen number to the pair that contains it. This is a [function](../chapters/functions.llms.md#def-function) from a [set](../chapters/sets.llms.md#def-set) of 5 numbers to a set of 4 pairs, so by the [pigeonhole principle](#thm-pigeonhole) two different chosen numbers go to the same pair, and those two numbers add up to 9. With only 4 numbers the claim can fail. No two of $1, 2, 3, 4$ add up to 9.
 
 > **NOTE:**
 >
-> *Remark 4* (Pigeons and holes). The name comes from the picture of $n + 1$ pigeons flying into $n$ holes: some hole must get at least two pigeons [\[9\]](#ref-wikipedia_pigeonhole_principle). In the language of [functions](../chapters/functions.llms.md#def-function), the [pigeonhole principle](#thm-pigeonhole) says that a function from a larger [finite set](../chapters/cardinality.llms.md#def-finite-set) to a smaller one is never [injective](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-injective).
+> *Remark 5* (Pigeons and holes). The name comes from the picture of $n + 1$ pigeons flying into $n$ holes: some hole must get at least two pigeons [\[9\]](#ref-wikipedia_pigeonhole_principle). In the language of [functions](../chapters/functions.llms.md#def-function), the [pigeonhole principle](#thm-pigeonhole) says that a function from a larger [finite set](../chapters/cardinality.llms.md#def-finite-set) to a smaller one is never [injective](https://morrison-lab.github.io/dsc/chapters/functions-as-relations.html#def-injective).
 
 > **NOTE:**
 >
