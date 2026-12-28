@@ -1,6 +1,6 @@
 ::: {#exm-pascal-six-three}
-#### $\binomial{6}{3}$ two ways
-<!-- no-figure: two short computations; nothing to plot -->
+#### Pascal's rule gives $\binomial{6}{3} = 20$
+<!-- no-figure: a short computation; nothing to plot -->
 
 [Pascal's rule](#thm-pascal-rule) and the row for $n = 5$ in @tbl-pascal-triangle give
 
@@ -13,20 +13,7 @@ $$
 \end{aligned}
 $$ {#eq-pascal-six-three}
 
-The [formula for binomial coefficients](#thm-binomial-formula) gives the same count:
-
-$$
-\begin{aligned}
-\binomial{6}{3}
-&= \frac{\factorial{6}}{\factorial{3} \, \factorial{3}} && \text{(formula for binomial coefficients)} \\
-&= \frac{720}{36} && \text{($\factorial{6} = 720$ and $\factorial{3} = 6$)} \\
-&= 20. && \text{(quotient)}
-\end{aligned}
-$$ {#eq-pascal-six-three-formula}
-
-The rule needs only additions, and the formula needs large products.
-With the 1s at the ends of each row,
-the rule is a [recursive definition](#def-recursive-definition) of the [binomial coefficients](#def-binomial-coefficient):
-each row comes from the row before it.
+The [formula for binomial coefficients](#thm-binomial-formula) gives the same count,
+with products in place of sums.
 
 :::
