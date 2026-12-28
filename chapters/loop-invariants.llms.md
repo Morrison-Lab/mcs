@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-28 07:38:42 (PST)
+Last modified: 2026-12-28 08:27:59 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -531,7 +531,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (`power` takes one pass per binary digit). Each pass through the body of `power` ([Exercise 6](#exr-power-trace)) halves `k`, rounding down, so the body runs once for each binary digit of $m$. For $m = 1000$ that is 10 passes, while multiplying by $a$ one factor at a time takes 1000 multiplications.
+> *Remark 5* (`power` takes one pass per binary digit). Each pass through the body of `power` ([Exercise 6](#exr-power-trace)) halves `k`, rounding down, so the body runs once for each [binary digit](../chapters/divisibility.llms.md#def-binary-digit) of $m$. For $m = 1000$ that is 10 passes, while multiplying by $a$ one factor at a time takes 1000 multiplications.
 
 # 6 Nested loops
 

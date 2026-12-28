@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:38:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 08:27:59 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -611,7 +611,7 @@ Figure&nbsp;3: The string GAT, built from the empty string by the rule.
 <span id="cb3-4"><a aria-label="4"></a>= (string-append (string-append "1" "1") "0")</span>
 <span id="cb3-5"><a aria-label="5"></a>= (string-append "11" "0")</span>
 <span id="cb3-6"><a aria-label="6"></a>= "110"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>So <code>(binary 1)</code> returns <code>"1"</code>, <code>(binary 3)</code> returns <code>"11"</code>, and <code>(binary 6)</code> returns <code>"110"</code>. That is 6 written in base 2, since <span class="math inline">\(1 \cdot 4 + 1 \cdot 2 + 0 \cdot 1 = 6\)</span>.</p>
+<p>So <code>(binary 1)</code> returns <code>"1"</code>, <code>(binary 3)</code> returns <code>"11"</code>, and <code>(binary 6)</code> returns <code>"110"</code>. That is 6 written in base 2, since <span class="math inline">\(1 \cdot 4 + 1 \cdot 2 + 0 \cdot 1 = 6\)</span>. So 110 is the <a href="../chapters/divisibility.html#def-binary-representation">binary representation</a> of 6.</p>
 <p>Racket returns the same values:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span>binary <span class="dv">1</span><span class="op">)</span></span>

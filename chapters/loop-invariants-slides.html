@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:38:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 08:27:59 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -815,7 +815,7 @@ b \cdot t^0 = a^m.
 <p>Since <span class="math inline">\(t^0 = 1\)</span>, <code>power(a, m)</code> returns <span class="math inline">\(a^m\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-power-passes" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (<code>power</code> takes one pass per binary digit). </span>Each pass through the body of <code>power</code> (<a href="#/exr-power-trace" class="quarto-xref">Exercise&nbsp;6</a>) halves <code>k</code>, rounding down, so the body runs once for each binary digit of <span class="math inline">\(m\)</span>. For <span class="math inline">\(m = 1000\)</span> that is 10 passes, while multiplying by <span class="math inline">\(a\)</span> one factor at a time takes 1000 multiplications.</p>
+<p><span class="proof-title"><em>Remark 5</em> (<code>power</code> takes one pass per binary digit). </span>Each pass through the body of <code>power</code> (<a href="#/exr-power-trace" class="quarto-xref">Exercise&nbsp;6</a>) halves <code>k</code>, rounding down, so the body runs once for each <a href="../chapters/divisibility.html#def-binary-digit">binary digit</a> of <span class="math inline">\(m\)</span>. For <span class="math inline">\(m = 1000\)</span> that is 10 passes, while multiplying by <span class="math inline">\(a\)</span> one factor at a time takes 1000 multiplications.</p>
 </div>
 </section></section><section><section id="sec-nested-loops" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Nested loops</h1>

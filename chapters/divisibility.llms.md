@@ -6,7 +6,7 @@ Even and odd integers, divisibility and congruence
 
 Published
 
-Last modified: 2026-12-28 07:38:42 (PST)
+Last modified: 2026-12-28 08:27:59 (PST)
 
 > **NOTE:**
 >
@@ -318,6 +318,60 @@ Figure 1: Each of the [integers](#def-integers) from $-10$ to $19$ sits in the 
 >
 > *Remark 5* (Congruence is not the mod operator). [Congruence](#def-congruence) compares two [remainders](#def-remainder), and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, [`(modulo 23 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29 "modulo in the Racket documentation") is the number $3$, which is ${23 \bmod 5}$, while $23 \equiv 8 \pmod{5}$ is a [proposition](../chapters/propositional-logic.llms.md#def-proposition), which is true or false.
 
+# 4 Binary representation
+
+> **NOTE:**
+>
+> **Exercise 7 (Weighing with powers of two)** A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.
+>
+> Which of the weights together weigh exactly 13 grams?
+
+> **NOTE:**
+>
+> *Solution 7*. Three weights work: 8, 4, and 1 grams, since $8 + 4 + 1 = 13$. Giving each weight a factor,
+>
+> $$13 = 1 \cdot 8 + 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1.
+> \tag{7}$$
+>
+> Each factor 1 marks a weight on the pan, and the factor 0 marks the weight left off.
+
+> **NOTE:**
+>
+> **Definition 10 (Binary representation)**  
+>
+> A **binary representation** of a [positive integer](#def-positive-integer) $n$ is a choice of digits from $d_k$ down to $d_0$ such that each digit is 1 or 0, the first digit $d_k$ is 1, and [Equation 8](#eq-binary-representation) holds [\[5\]](#ref-wikipedia_binary_number):
+>
+> $$n = d_k 2^k + \cdots + d_1 2 + d_0.
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 8 (The binary representation of 6)**  
+>
+> The [binary representation](#def-binary-representation) of 6 is 110, because
+>
+> $$6 = 1 \cdot 2^2 + 1 \cdot 2 + 0.
+> \tag{9}$$
+
+> **NOTE:**
+>
+> **Definition 11 (Binary digit)**  
+>
+> A **binary digit** is one of the digits 0 and 1 of a [binary representation](#def-binary-representation), whose digits are placed side by side: $d_k d_{k - 1} \cdots d_1 d_0$ [\[6\]](#ref-wiktionary_binary_digit).
+
+> **NOTE:**
+>
+> **Example 9 (Finding the binary digits of 6 by division)**  
+>
+> The [binary digits](#def-binary-digit) of 6 in [Example 8](#exm-binary-six) are the [remainders](#def-remainder) of repeated division by 2, read from the last division to the first:
+>
+> $$\begin{aligned}
+> 6 &= 2 \cdot 3 + 0 && \text{(last digit 0)}
+> \\ 3 &= 2 \cdot 1 + 1 && \text{(next digit 1)}
+> \\ 1 &= 2 \cdot 0 + 1 && \text{(first digit 1)}
+> \end{aligned}
+> \tag{10}$$
+
 # Definitions on this page
 
 - [Definition 1 (Integers)](#def-integers)
@@ -329,6 +383,8 @@ Figure 1: Each of the [integers](#def-integers) from $-10$ to $19$ sits in the 
 - [Definition 7 (Divides)](#def-divides)
 - [Definition 8 (Remainder,](#def-remainder) ${a \bmod n}$)
 - [Definition 9 (Congruence modulo](#def-congruence) $n$)
+- [Definition 10 (Binary representation)](#def-binary-representation)
+- [Definition 11 (Binary digit)](#def-binary-digit)
 
 # References
 
@@ -347,5 +403,13 @@ Wikipedia contributors, “Euclidean division — Wikipedia, the free encycloped
 \[4\]
 
 Wikipedia contributors, “Modular arithmetic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Modular_arithmetic>
+
+\[5\]
+
+Wikipedia contributors, “Binary number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_number>
+
+\[6\]
+
+Wiktionary contributors, “Binary digit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/binary_digit>
 
 Back to top
