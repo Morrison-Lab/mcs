@@ -1,0 +1,27 @@
+::: {#exm-power-invariant}
+#### A loop invariant for `power`
+<!-- no-figure: an algebraic check of an invariant; @tbl-power-trace already shows the values -->
+
+In @sol-power-trace, $b \cdot t^k$ stays equal to $a^m$.
+So let $I$ be the statement
+"`k` is a [nonnegative integer](#def-nonnegative-integers) and $b \cdot t^k = a^m$".
+
+**Initialization.**
+At the first test, $b = 1$, $t = a$ and $k = m$,
+so $b \cdot t^k = a^m$.
+
+**Maintenance.**
+Suppose $I$ and the guard $k > 0$ hold at a test.
+Let $q = \floor{k / 2}$, the new value of `k`, a nonnegative integer.
+
+- If $k$ is [odd](#def-odd), then $k = 2q + 1$,
+  and the new values of `b` and `t` are $b t$ and $t^2$.
+  The new product is $b t \cdot \paren{t^2}^q = b \cdot t^{2q + 1} = b \cdot t^k$.
+- If $k$ is [even](#def-even-odd), then $k = 2q$,
+  and the new values of `b` and `t` are $b$ and $t^2$.
+  The new product is $b \cdot \paren{t^2}^q = b \cdot t^{2q} = b \cdot t^k$.
+
+In both cases the new product equals the old one, which is $a^m$.
+So by @thm-loop-invariant, $I$ is a [loop invariant](#def-loop-invariant) of `power`.
+
+:::

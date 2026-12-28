@@ -26,6 +26,15 @@ The topics of this chapter follow Kameron Decker Harris's Fall 2026 worksheet on
 
 Everything else is new:
 the algorithms, the exercises, the examples, the theorems and their proofs.
+
+The section on [fast exponentiation](#sec-fast-exponentiation) is adapted from Section 14.2 of
+[*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/Section14_2.html)
+by L.J.
+Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+This adaptation is shared under the same license.
+The book proves a fast algorithm for powers modulo $n$ correct with a loop invariant.
+Here the algorithm computes plain integer powers,
+and its trace, invariant proof and termination proof are new.
 :::
 
 {{< slidebreak >}}
@@ -161,6 +170,22 @@ the algorithms, the exercises, the examples, the theorems and their proofs.
 {{< slidebreak >}}
 
 {{< include _subfiles/loop-invariants/_reverse-correct_exm.qmd >}}
+
+# Fast exponentiation {#sec-fast-exponentiation}
+
+{{< include _subfiles/loop-invariants/_power-trace_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/loop-invariants/_power-trace_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/loop-invariants/_power-invariant_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/loop-invariants/_power-correct_exm.qmd >}}
 
 # Nested loops {#sec-nested-loops}
 

@@ -1,0 +1,23 @@
+::: {#sol-power-trace}
+
+@tbl-power-trace lists the values at each test.
+The guard is tested four times,
+and the body runs three times.
+
+::: {#tbl-power-trace}
+
+| Test | `b` | `t`  | `k` | $b \cdot t^k$ |
+|-----:|----:|-----:|----:|--------------:|
+| 1    | 1   | 3    | 5   | 243           |
+| 2    | 3   | 9    | 2   | 243           |
+| 3    | 3   | 81   | 1   | 243           |
+| 4    | 243 | 6561 | 0   | 243           |
+
+The values of `b`, `t` and `k` at each test of the guard in `power(3, 5)`.
+
+:::
+
+The product $b \cdot t^k$ is $243 = 3^5$ at every test.
+At the last test $k = 0$, so `power(3, 5)` returns $b = 243$.
+
+:::

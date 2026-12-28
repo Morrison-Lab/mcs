@@ -1,0 +1,23 @@
+::: {#exr-power-trace}
+#### Tracing `power`
+
+The [algorithm](#def-algorithm) `power` takes an integer $a$ and a [nonnegative integer](#def-nonnegative-integers) $m$:
+
+```text
+procedure power(a, m)    // a is an integer, m is a nonnegative integer
+    b := 1
+    t := a
+    k := m
+    while k > 0
+        if k is odd
+            b := b * t
+        t := t * t
+        k := floor(k / 2)
+    return b
+```
+
+Trace `power(3, 5)`:
+list the values of `b`, `t` and `k` at each test of the guard,
+and compute $b \cdot t^k$ at each test.
+
+:::
