@@ -6,7 +6,7 @@ Even and odd integers, divisibility and congruence
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 > **NOTE:**
 >
@@ -62,7 +62,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Inequality)** An **[inequality](https://en.wiktionary.org/wiki/inequality)** is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) or a predicate ([Definition: Predicate](../chapters/propositional-logic.llms.md#def-predicate)) that compares two expressions $a$ and $b$ whose values are [real numbers](../chapters/sets.llms.md#def-real-numbers), in one of the forms:
+> **Definition 4 (Inequality)** An **[inequality](https://en.wiktionary.org/wiki/inequality)** is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) or a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)) that compares two expressions $a$ and $b$ whose values are [real numbers](../chapters/sets.llms.md#def-real-numbers), in one of the forms:
 >
 > - $a < b$ (“$a$ is less than $b$”);
 > - $a \le b$ (“$a$ is less than or equal to $b$”);
@@ -105,7 +105,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (A definition’s “if” means “if and only if”). [Definition 5](#def-even-odd) says that $n$ is even “if” $n = 2k$ for some integer $k$, but it means “if and only if” ([Definition: If and only if](../chapters/propositional-logic.llms.md#def-iff)): an integer is even exactly when it can be written as $2k$. So a proof can use a definition in both directions: to show that $n$ is even, write $n$ as $2k$; and from “$n$ is even”, conclude that $n = 2k$ for some integer $k$.
+> *Remark 2* (A definition’s “if” means “if and only if”). [Definition 5](#def-even-odd) says that $n$ is even “if” $n = 2k$ for some integer $k$, but it means “if and only if” ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)): an integer is even exactly when it can be written as $2k$. So a proof can use a definition in both directions: to show that $n$ is even, write $n$ as $2k$; and from “$n$ is even”, conclude that $n = 2k$ for some integer $k$.
 
 # 2 Divides
 
@@ -167,7 +167,12 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](#def-integers), and let $n$ be a [positive integer](#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ [\[3\]](#ref-wikipedia_euclidean_division), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 1](#thm-quotient-remainder). That integer $q$ is called the quotient of $a$ divided by $n$.
+> **Definition 8 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](#def-integers), and let $n$ be a [positive integer](#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ [\[3\]](#ref-wikipedia_euclidean_division), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 1](#thm-quotient-remainder):
+>
+> $${a \bmod n} \stackrel{\text{def}}{=}r
+> \tag{3}$$
+>
+> That integer $q$ is called the quotient of $a$ divided by $n$.
 
 > **NOTE:**
 >
@@ -251,7 +256,7 @@ Figure 1: Each of the [integers](#def-integers) from $-10$ to $19$ sits in the 
 > $$\mathopen{}\left(a \equiv b \pmod{n}\right)\mathclose{}
 > \iff
 > \mathopen{}\left(n \mid (a - b)\right)\mathclose{}.
-> \tag{3}$$
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -268,7 +273,7 @@ Figure 1: Each of the [integers](#def-integers) from $-10$ to $19$ sits in the 
 > \\&= (q - q') n.
 > && \text{(} r = r' \text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > Since $q - q'$ is an integer ([Remark 1](#rem-integer-closure)), $n \mid (a - b)$ ([Definition 7](#def-divides)).
 >
@@ -283,7 +288,7 @@ Figure 1: Each of the [integers](#def-integers) from $-10$ to $19$ sits in the 
 > \\&= (q - k) n + r.
 > && \text{(regroup)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > Since $q - k$ is an integer and $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$, the pair $q - k$ and $r$ satisfies [Equation 2](#eq-quotient-remainder) for $b$. That pair is unique by [Theorem 1](#thm-quotient-remainder), so $r' = r$, and $a \equiv b \pmod{n}$.
 
@@ -307,9 +312,11 @@ Figure 1: Each of the [integers](#def-integers) from $-10$ to $19$ sits in the 
 
 > **NOTE:**
 >
-> *Remark 4* (Two meanings of $\equiv$, and the mod operator). The symbol $\equiv$ also means [logical equivalence](../chapters/equivalence-negation.llms.md#def-logically-equivalent). The “$(\operatorname{mod} n)$” after it says which meaning is in use: $23 \equiv 8 \pmod{5}$ is a statement about two integers, and $P \equiv Q$ is a statement about two propositions.
+> *Remark 4* (Two meanings of $\equiv$). The symbol $\equiv$ also means [logical equivalence](../chapters/equivalence-negation.llms.md#def-logically-equivalent). The “$(\operatorname{mod} n)$” after it says which meaning is in use: $23 \equiv 8 \pmod{5}$ is a statement about two integers, and $P \equiv Q$ is a statement about two propositions.
+
+> **NOTE:**
 >
-> [Congruence](#def-congruence) compares two [remainders](#def-remainder), and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, [`(modulo 23 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29 "modulo in the Racket documentation") is the number $3$, which is ${23 \bmod 5}$, while $23 \equiv 8 \pmod{5}$ is a [proposition](../chapters/propositional-logic.llms.md#def-proposition), which is true or false.
+> *Remark 5* (Congruence is not the mod operator). [Congruence](#def-congruence) compares two [remainders](#def-remainder), and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, [`(modulo 23 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29 "modulo in the Racket documentation") is the number $3$, which is ${23 \bmod 5}$, while $23 \equiv 8 \pmod{5}$ is a [proposition](../chapters/propositional-logic.llms.md#def-proposition), which is true or false.
 
 # Definitions on this page
 

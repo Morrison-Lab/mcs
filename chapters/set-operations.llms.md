@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 > **NOTE:**
 >
@@ -106,13 +106,11 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Set difference)** The **[set difference](https://en.wiktionary.org/wiki/set_difference)** [\[5\]](#ref-wikipedia_complement_set_theory) of [sets](../chapters/sets.llms.md#def-set) $A$ and $B$, written $A \setminus B$, is the set of [elements](../chapters/sets.llms.md#def-element) of $A$ that are not in $B$:
+> **Definition 5 (Set difference)** The **set difference** of [sets](../chapters/sets.llms.md#def-set) $A$ and $B$, written $A \setminus B$, is the set of [elements](../chapters/sets.llms.md#def-element) of $A$ that are not in $B$ [\[5\]](#ref-wiktionary_set_difference), [\[6\]](#ref-wikipedia_complement_set_theory):
 >
 > $$A \setminus B \stackrel{\text{def}}{=}{\mathopen{}\left\{x \in A : x \notin B\right\}\mathclose{}}$$
-
-> **NOTE:**
 >
-> *Remark 1* (Other notation for the set difference). Some sources write $A - B$ for $A \setminus B$ [\[5\]](#ref-wikipedia_complement_set_theory).
+> Some sources use $A - B$ instead.
 
 > **NOTE:**
 >
@@ -167,9 +165,13 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Complement)** Let $A$ be a [subset](../chapters/subsets.llms.md#def-subset) of a set $S$. The **[complement](https://en.wiktionary.org/wiki/complement)** [\[5\]](#ref-wikipedia_complement_set_theory) of $A$ in $S$ is the set difference ([Definition 5](#def-set-difference)) $S \setminus A$: the elements of $S$ that are not in $A$. When the set $S$ is clear from context, the complement of $A$ is written $A^c$:
+> **Definition 6 (Complement)**  
+>
+> Let $A$ be a [subset](../chapters/subsets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$. The **complement** of $A$ in $S$ is the [set difference](#def-set-difference) $S \setminus A$: the [elements](../chapters/sets.llms.md#def-element) of $S$ that are not in $A$ [\[6\]](#ref-wikipedia_complement_set_theory), [\[7\]](#ref-wiktionary_complement). When the set $S$ is clear from context, the complement of $A$ is written $A^c$:
 >
 > $$A^c \stackrel{\text{def}}{=}S \setminus A = {\mathopen{}\left\{x \in S : x \notin A\right\}\mathclose{}}$$
+>
+> Some sources use $\overline{A}$ instead.
 
 > **NOTE:**
 >
@@ -179,7 +181,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The universal set, and other notation for the complement). The set $S$ in [Definition 6](#def-complement) is sometimes called the *universal set*. Which universal set to use depends on the context: for a set of even integers it might be $\mathbb{Z}$, and for a set of letters it might be the 26 letters of the alphabet. Some sources write $\overline{A}$ for $A^c$ [\[5\]](#ref-wikipedia_complement_set_theory).
+> *Remark 1* (The universal set). The set $S$ in [Definition 6](#def-complement) is sometimes called the *universal set*. Which universal set to use depends on the context: for a set of even integers it might be $\mathbb{Z}$, and for a set of letters it might be the 26 letters of the alphabet.
 
 > **NOTE:**
 >
@@ -194,7 +196,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > **Definition 7 (Venn diagram)**  
 >
-> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in [\[6\]](#ref-wikipedia_venn_diagram), [\[7\]](#ref-wiktionary_venn_diagram). Each region stands for the elements that are in exactly the sets whose curves surround it.
+> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in [\[8\]](#ref-wikipedia_venn_diagram), [\[9\]](#ref-wiktionary_venn_diagram). Each region stands for the elements that are in exactly the sets whose curves surround it.
 
 > **NOTE:**
 >
@@ -260,7 +262,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Pairwise disjoint sets, mutually disjoint sets)** Some [sets](../chapters/sets.llms.md#def-set) $A_1, A_2, \ldots$ (a list that may end or go on without end) are **pairwise disjoint** [\[8\]](#ref-wikipedia_disjoint_sets) (also called **mutually disjoint**) when every two of them are [disjoint](#def-disjoint-sets):
+> **Definition 9 (Pairwise disjoint sets, mutually disjoint sets)** Some [sets](../chapters/sets.llms.md#def-set) $A_1, A_2, \ldots$ (a list that may end or go on without end) are **pairwise disjoint** [\[10\]](#ref-wikipedia_disjoint_sets) (also called **mutually disjoint**) when every two of them are [disjoint](#def-disjoint-sets):
 >
 > $$A_i \cap A_j = \emptyset \quad \text{for all } i \neq j$$
 
@@ -272,7 +274,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > **Definition 10 (Euler diagram)**  
 >
-> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of [\[9\]](#ref-wikipedia_euler_diagram), [\[10\]](#ref-wiktionary_euler_diagram). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
+> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of [\[11\]](#ref-wikipedia_euler_diagram), [\[12\]](#ref-wiktionary_euler_diagram). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
 
 > **NOTE:**
 >
@@ -322,7 +324,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Reading the two diagrams of COG and LOGIC).
+> *Remark 2* (Reading the two diagrams of COG and LOGIC).
 >
 > - The [Venn diagram](#def-venn-diagram) in [Figure 3 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
 > - The [Euler diagram](#def-euler-diagram) in [Figure 3 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
@@ -335,7 +337,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > **Definition 11 (Truth set)**  
 >
-> Let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. The **truth set** of $P(x)$ is the set of [elements](../chapters/sets.llms.md#def-element) of $S$ that make $P(x)$ true [\[11\]](#ref-wikipedia_truth_set). In [set-builder notation](../chapters/sets.llms.md#def-set-builder), it is ${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$.
+> Let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. The **truth set** of $P(x)$ is the set of [elements](../chapters/sets.llms.md#def-element) of $S$ that make $P(x)$ true [\[13\]](#ref-wikipedia_truth_set). In [set-builder notation](../chapters/sets.llms.md#def-set-builder), it is ${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$.
 
 > **NOTE:**
 >
@@ -482,10 +484,10 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> - Devlin [\[12\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
-> - Halmos [\[13\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
-> - Enderton [\[14\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
-> - Barker-Plummer et al. [\[15\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
+> - Devlin [\[14\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
+> - Halmos [\[15\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
+> - Enderton [\[16\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
+> - Barker-Plummer et al. [\[17\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
 >
 > For optional practice proving facts about subsets, unions, intersections and complements, the [Set Theory Game](../chapters/set-proofs.llms.md#rem-set-theory-game) checks each proof in Lean.
 >
@@ -527,45 +529,53 @@ L. Sangha, “Discrete math (full course), math 51, santa clara university.” Y
 
 \[5\]
 
-Wikipedia contributors, “Complement (set theory) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Complement_(set_theory)>
+Wiktionary contributors, “Set difference — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set_difference>
 
 \[6\]
 
-Wikipedia contributors, “Venn diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Venn_diagram>
+Wikipedia contributors, “Complement (set theory) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Complement_(set_theory)>
 
 \[7\]
 
-Wiktionary contributors, “Venn diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Venn_diagram>
+Wiktionary contributors, “Complement — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/complement>
 
 \[8\]
 
-Wikipedia contributors, “Disjoint sets — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Disjoint_sets>
+Wikipedia contributors, “Venn diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Venn_diagram>
 
 \[9\]
 
-Wikipedia contributors, “Euler diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euler_diagram>
+Wiktionary contributors, “Venn diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Venn_diagram>
 
 \[10\]
 
-Wiktionary contributors, “Euler diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Euler_diagram>
+Wikipedia contributors, “Disjoint sets — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Disjoint_sets>
 
 \[11\]
 
-Wikipedia contributors, “Solution set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_set>
+Wikipedia contributors, “Euler diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euler_diagram>
 
 \[12\]
 
-K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
+Wiktionary contributors, “Euler diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Euler_diagram>
 
 \[13\]
 
-P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+Wikipedia contributors, “Solution set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_set>
 
 \[14\]
 
-H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
 
 \[15\]
+
+P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+
+\[16\]
+
+H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+
+\[17\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 

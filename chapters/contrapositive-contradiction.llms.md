@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -49,7 +49,7 @@ flowchart TB
 >
 > After this chapter, you can:
 >
-> - write the [contrapositive](#def-contrapositive) of a [conditional](../chapters/propositional-logic.llms.md#def-implies), and explain [why the two are equivalent](#thm-contrapositive);
+> - write the [contrapositive](#def-contrapositive) of a [conditional](../chapters/propositional-logic.llms.md#def-implication), and explain [why the two are equivalent](#thm-contrapositive);
 > - prove a conditional with a [proof by contrapositive](#def-proof-by-contrapositive);
 > - prove a [statement](../chapters/propositional-logic.llms.md#def-proposition) with a [proof by contradiction](#def-proof-by-contradiction);
 > - follow the [proofs](../chapters/direct-proof.llms.md#def-proof) that the [square root of 2 is irrational](#thm-sqrt-two) and that [there are infinitely many primes](#thm-infinitely-many-primes);
@@ -63,7 +63,7 @@ flowchart TB
 >
 > *Solution 1*. Your file is not the file Ubuntu published. At least one of its bytes differs, because the download was cut short, corrupted or tampered with.
 >
-> The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the [contrapositive](#def-contrapositive) of the [conditional](../chapters/propositional-logic.llms.md#def-implies), “if the hashes differ, then the bytes differ”, which is true whenever the conditional is. The [Proof by contrapositive](#sec-proof-by-contrapositive) section below builds on that fact.
+> The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the [contrapositive](#def-contrapositive) of the [conditional](../chapters/propositional-logic.llms.md#def-implication), “if the hashes differ, then the bytes differ”, which is true whenever the conditional is. The [Proof by contrapositive](#sec-proof-by-contrapositive) section below builds on that fact.
 >
 > Matching hashes would not prove that the files are the same in the same way. “Same hash, so same bytes” is the [converse](../chapters/propositional-logic.llms.md#def-converse) of the conditional, not its contrapositive. Checking a download relies on a separate fact about SHA-256: no practical method is known for finding two different files with the same hash (SHA-256 is [collision resistant](https://en.wikipedia.org/wiki/Collision_resistance)).
 
@@ -103,7 +103,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (A conditional is equivalent to its contrapositive)** For any [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, the [conditional](../chapters/propositional-logic.llms.md#def-implies) proposition $P \Rightarrow Q$ and its [contrapositive](#def-contrapositive) $\neg Q \Rightarrow \neg P$ are [logically equivalent](../chapters/equivalence-negation.llms.md#def-logically-equivalent):
+> **Theorem 1 (A conditional is equivalent to its contrapositive)** For any [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, the [conditional](../chapters/propositional-logic.llms.md#def-implication) proposition $P \Rightarrow Q$ and its [contrapositive](#def-contrapositive) $\neg Q \Rightarrow \neg P$ are [logically equivalent](../chapters/equivalence-negation.llms.md#def-logically-equivalent):
 >
 > $$(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P).$$
 

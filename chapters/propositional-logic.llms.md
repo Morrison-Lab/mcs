@@ -16,11 +16,11 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 > **NOTE:**
 >
-> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 1” and “Logic 2”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The examples of propositions, the truth tables to decode, the list of English phrasings of a conditional, and the “only if” example come from those notes. The sections follow the order of those notes, from the connectives to [conditionals](#def-implies), and then [biconditionals](#def-iff). The other exercises are new.
+> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 1” and “Logic 2”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The examples of propositions, the truth tables to decode, the list of English phrasings of a conditional, and the “only if” example come from those notes. The sections follow the order of those notes, from the connectives to [conditionals](#def-implication), and then [biconditionals](#def-biconditional). The other exercises are new.
 
 > **NOTE:**
 >
@@ -29,9 +29,9 @@ Last modified: 2026-12-27 16:26:42 (PST)
 > - decide whether a sentence is a [proposition](#def-proposition);
 > - find the truth value of a compound proposition built with [not](#def-not), [and](#def-and), and [or](#def-or);
 > - build a [truth table](#def-truth-table) for a compound proposition;
-> - state when a [conditional](#def-implies) is true, and form its [converse](#def-converse);
+> - state when a [conditional](#def-implication) is true, and form its [converse](#def-converse);
 > - rewrite “only if”, “[sufficient](#def-sufficient-condition)”, and “[necessary](#def-necessary-condition)” phrasings as conditionals;
-> - find the truth value of a [biconditional](#def-iff).
+> - find the truth value of a [biconditional](#def-biconditional).
 
 > **NOTE:**
 >
@@ -107,15 +107,17 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Propositions, and a sentence that is not one)**  
+> **Example 2 (Propositions and a predicate)**  
 >
 > - “$2 + 3 = 5$” is a proposition, and it is true.
 > - “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition, and it is false.
-> - “$x > 2$” is not a proposition on its own: it is true when $x = 3$ and false when $x = 1$, so it has no truth value until $x$ is given a value.
+> - “$x > 2$” is a [predicate](#def-predicate), not a proposition on its own: it is true when $x = 3$ and false when $x = 1$, so it has no truth value until $x$ is given a value.
 
 > **NOTE:**
 >
-> **Definition 3 (Predicate)** A **[predicate](https://en.wiktionary.org/wiki/predicate)** [\[8\]](#ref-wikipedia_predicate_mathematical_logic) $P(x)$ is a [declarative sentence](#def-declarative-sentence) about a variable $x$ that becomes a proposition ([Definition 2](#def-proposition)) whenever a value is substituted for $x$.
+> **Definition 3 (Predicate, open sentence, propositional function)**  
+>
+> A **predicate**, also called an **open sentence** or a **propositional function**, is a [declarative sentence](#def-declarative-sentence) $P(x)$ about a variable $x$ that becomes a [proposition](#def-proposition) whenever a value is substituted for $x$ [\[8\]](#ref-wiktionary_predicate), [\[9\]](#ref-wikipedia_predicate_mathematical_logic), [\[10\]](#ref-wikipedia_open_formula), [\[11\]](#ref-wiktionary_propositional_function), [\[12\]](#ref-wikipedia_propositional_function), [\[13, Sec. 2.1\]](#ref-hammack2018book).
 
 > **NOTE:**
 >
@@ -123,10 +125,6 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > - $P(3)$ is the proposition “$3 > 2$”, which is true.
 > - $P(1)$ is the proposition “$1 > 2$”, which is false.
-
-> **NOTE:**
->
-> *Remark 1* (Other names). Many textbooks call a proposition a *statement*, and call a predicate an *open sentence* or a *propositional function*. These notes say proposition and predicate.
 
 > **NOTE:**
 >
@@ -162,7 +160,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > [![The Collatz sequence starting at 6, plotted as points joined by line segments. The value is 6 at step 0, falls to 3, jumps to 10 and then to 5, rises to a peak of 16 at step 4, and then falls through 8, 4 and 2 to reach 1 at step 8.](propositional-logic_files/figure-html/unnamed-chunk-1-1.png)](propositional-logic_files/figure-html/unnamed-chunk-1-1.png)
 >
-> The *Collatz conjecture* [\[9\]](#ref-wikipedia_collatz_conjecture) is the sentence “starting from any positive integer, the process reaches 1 after finitely many steps”. It is a proposition, because it is either true or false, but nobody has yet proved which. A proposition needs a definite truth value, not a known one.
+> The *Collatz conjecture* [\[14\]](#ref-wikipedia_collatz_conjecture) is the sentence “starting from any positive integer, the process reaches 1 after finitely many steps”. It is a proposition, because it is either true or false, but nobody has yet proved which. A proposition needs a definite truth value, not a known one.
 
 # 2 Logical connectives
 
@@ -199,11 +197,13 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Logical connective)** A **[logical connective](https://en.wiktionary.org/wiki/logical_connective)** [\[10\]](#ref-wikipedia_logical_connective) builds a new proposition ([Definition 2](#def-proposition)) from one or two propositions $P$ and $Q$, with a truth value that depends only on the truth values of $P$ and $Q$. These notes use five, each defined next: not, and, or, implies, and if and only if.
+> **Definition 4 (Logical connective)** A **[logical connective](https://en.wiktionary.org/wiki/logical_connective)** [\[15\]](#ref-wikipedia_logical_connective) builds a new proposition ([Definition 2](#def-proposition)) from one or two propositions $P$ and $Q$, with a truth value that depends only on the truth values of $P$ and $Q$. These notes use five, each defined next: not, and, or, implies, and if and only if.
 
 > **NOTE:**
 >
-> **Definition 5 (Not)** The logical connective ([Definition 4](#def-logical-connective)) **[not](https://en.wiktionary.org/wiki/not)** [\[11\]](#ref-wikipedia_negation) is written $\neg P$ (“not $P$”); it is true when $P$ is false, and false when $P$ is true.
+> **Definition 5 (Not)**  
+>
+> **Not** is the [logical connective](#def-logical-connective) that builds from a [proposition](#def-proposition) $P$ the proposition $\neg P$ (“not $P$”), which is true when $P$ is false, and false when $P$ is true [\[16\]](#ref-wiktionary_not), [\[17\]](#ref-wikipedia_negation). Some textbooks use $\sim P$ instead.
 
 > **NOTE:**
 >
@@ -214,7 +214,9 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (And)** The logical connective ([Definition 4](#def-logical-connective)) **and** is written [\[12\]](#ref-wikipedia_logical_conjunction) $P \land Q$ (“$P$ and $Q$”); it is true when $P$ and $Q$ are both true, and false otherwise.
+> **Definition 6 (And)**  
+>
+> **And** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \land Q$ (“$P$ and $Q$”), which is true when $P$ and $Q$ are both true, and false otherwise [\[18\]](#ref-wikipedia_logical_conjunction).
 
 > **NOTE:**
 >
@@ -225,7 +227,9 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Or)** The logical connective ([Definition 4](#def-logical-connective)) **or** is written [\[13\]](#ref-wikipedia_logical_disjunction) $P \lor Q$ (“$P$ or $Q$”); it is true when at least one of $P$ and $Q$ is true, and false when both are false.
+> **Definition 7 (Or)**  
+>
+> **Or** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \lor Q$ (“$P$ or $Q$”), which is true when at least one of $P$ and $Q$ is true, and false when both are false [\[19\]](#ref-wikipedia_logical_disjunction).
 
 > **NOTE:**
 >
@@ -236,9 +240,11 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Notation, and the inclusive “or”). Some textbooks write $\sim P$ for $\neg P$. Programming languages spell the same three connectives as words or symbols: Racket writes `(not p)`, `(and p q)` and `(or p q)`, and Java and C write `!p`, `p && q` and `p || q`.
+> *Remark 1* (Connectives in programming languages). Programming languages spell the [connectives](#def-logical-connective) “not”, “and”, and “or” as words or symbols: Racket writes `(not p)`, `(and p q)`, and `(or p q)`, and Java and C write `!p`, `p && q`, and `p || q`.
+
+> **NOTE:**
 >
-> In everyday English, “soup or salad” often means one but not both. The logical “or” always allows both, as the first row of the table for $P \lor Q$ in [Exercise 3](#exr-decode-connectives) shows.
+> *Remark 2* (The inclusive “or”). In everyday English, “soup or salad” often means one but not both. The logical [“or”](#def-or) always allows both, as the first row of the table for $P \lor Q$ in [Exercise 3](#exr-decode-connectives) shows.
 
 > **NOTE:**
 >
@@ -305,7 +311,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Truth table)** A **[truth table](https://en.wiktionary.org/wiki/truth_table)** [\[14\]](#ref-wikipedia_truth_table) for a [proposition](#def-proposition) built from [propositions](#def-proposition) $P_1, \ldots, P_n$ with [logical connectives](#def-logical-connective) has one row for each of the $2^n$ combinations of truth values of $P_1, \ldots, P_n$, and gives the truth value of the proposition in each row.
+> **Definition 8 (Truth table)** A **[truth table](https://en.wiktionary.org/wiki/truth_table)** [\[20\]](#ref-wikipedia_truth_table) for a [proposition](#def-proposition) built from [propositions](#def-proposition) $P_1, \ldots, P_n$ with [logical connectives](#def-logical-connective) has one row for each of the $2^n$ combinations of truth values of $P_1, \ldots, P_n$, and gives the truth value of the proposition in each row.
 
 > **NOTE:**
 >
@@ -366,7 +372,15 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Implies)** The logical connective ([Definition 4](#def-logical-connective)) **[implies](https://en.wiktionary.org/wiki/implies)** is written [\[15\]](#ref-wikipedia_material_conditional) $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”); it is false when $P$ is true and $Q$ is false, and true otherwise.
+> **Definition 9 (Implies)**  
+>
+> **Implies** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”), which is false when $P$ is true and $Q$ is false, and true otherwise [\[21\]](#ref-wiktionary_implies), [\[22\]](#ref-wikipedia_material_conditional). Many textbooks use $P \rightarrow Q$ instead.
+
+> **NOTE:**
+>
+> **Definition 10 (Implication, conditional)**  
+>
+> An **implication**, also called a **conditional**, is a [proposition](#def-proposition) of the form $P \Rightarrow Q$, where $P$ and $Q$ are propositions [\[23\]](#ref-wiktionary_implication), [\[24\]](#ref-wiktionary_conditional). The [logical connective](#def-logical-connective) [“implies”](#def-implies) builds it from them.
 
 > **NOTE:**
 >
@@ -378,9 +392,15 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Names for the parts, and other notation). In $P \Rightarrow Q$, $P$ is the *premise* (also called the *hypothesis* or *antecedent*) and $Q$ is the *conclusion* (also called the *consequent*). A proposition of this form is also called a *conditional* or an *implication*.
+> **Definition 11 (Premise of an implication, hypothesis, antecedent)**  
 >
-> Many textbooks write $P \rightarrow Q$ for $P \Rightarrow Q$.
+> The **premise** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **hypothesis** or the **antecedent**, is the [proposition](#def-proposition) $P$ [\[25\]](#ref-wiktionary_hypothesis), [\[26\]](#ref-wiktionary_antecedent), [\[27\]](#ref-wikipedia_antecedent_logic), [\[28\]](#ref-wikipedia_hypothesis).
+
+> **NOTE:**
+>
+> **Definition 12 (Conclusion of an implication, consequent)**  
+>
+> The **conclusion** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **consequent**, is the [proposition](#def-proposition) $Q$ [\[29\]](#ref-wiktionary_consequent), [\[30\]](#ref-wikipedia_consequent).
 
 > **NOTE:**
 >
@@ -398,7 +418,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Solution 9*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implies) is true whatever its conclusion says. Here the conclusion, “$7$ is divisible by $4$”, is false too, and that does not matter.
+> *Solution 9*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is divisible by $4$”, is false too, and that does not matter.
 
 > **NOTE:**
 >
@@ -408,11 +428,11 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Solution 10*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implies) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 9](#exr-false-premise), whose conclusion is false.
+> *Solution 10*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 9](#exr-false-premise), whose conclusion is false.
 
 > **NOTE:**
 >
-> *Remark 4* (Reading an implication). An implication with a false premise, as in [Exercise 9](#exr-false-premise), is sometimes called *vacuously true*. Three habits help with implications that sound strange:
+> *Remark 3* (Reading an implication). An implication with a false premise, as in [Exercise 9](#exr-false-premise), is sometimes called *vacuously true*. Three habits help with implications that sound strange:
 >
 > - Apply the definition ([Definition 9](#def-implies)) rather than intuition about the sentence.
 > - Read $P \Rightarrow Q$ as a promise, as in [Exercise 8](#exr-broken-promise).
@@ -432,7 +452,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[16\]](#ref-wikipedia_converse_logic) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
+> **Definition 13 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[31\]](#ref-wikipedia_converse_logic) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
 
 > **NOTE:**
 >
@@ -465,13 +485,13 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > *Solution 12*. “If I go to class, then I am healthy.”
 >
-> The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse ([Definition 10](#def-converse)), and a healthy person may still skip class.
+> The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse ([Definition 13](#def-converse)), and a healthy person may still skip class.
 >
 > In general, “$P$ only if $Q$” means $P \Rightarrow Q$.
 
 > **NOTE:**
 >
-> *Remark 5* (English phrasings of $P \Rightarrow Q$). Each of these sentences means $P \Rightarrow Q$:
+> *Remark 4* (English phrasings of $P \Rightarrow Q$). Each of these sentences means $P \Rightarrow Q$:
 >
 > - If $P$, then $Q$.
 > - $Q$ if $P$.
@@ -486,7 +506,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[17\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+> **Definition 14 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[32\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
 
 > **NOTE:**
 >
@@ -494,7 +514,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 12 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[17\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+> **Definition 15 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[32\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
 
 > **NOTE:**
 >
@@ -510,14 +530,22 @@ Last modified: 2026-12-27 16:26:42 (PST)
 >
 > *Solution 13*.
 >
-> - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 5](#rem-conditional-phrasings)).
+> - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 4](#rem-conditional-phrasings)).
 > - “$P$ only if $Q$” is $P \Rightarrow Q$ ([Solution 12](#sol-only-if)).
 >
 > So “$P$ if and only if $Q$” says that $P \Rightarrow Q$ and $Q \Rightarrow P$ are both true.
 
 > **NOTE:**
 >
-> **Definition 13 (If and only if)** The logical connective ([Definition 4](#def-logical-connective)) **[if and only if](https://en.wiktionary.org/wiki/if_and_only_if)** is written [\[18\]](#ref-wikipedia_logical_biconditional) $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”); it is true when $P$ and $Q$ have the same truth value, and false otherwise.
+> **Definition 16 (If and only if, iff)**  
+>
+> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[33\]](#ref-wiktionary_if_and_only_if), [\[34\]](#ref-wiktionary_iff), [\[35\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
+
+> **NOTE:**
+>
+> **Definition 17 (Biconditional)**  
+>
+> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[36\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
 
 > **NOTE:**
 >
@@ -532,11 +560,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (Other names and notation). “If and only if” is often shortened to “iff”. A proposition of the form $P \Leftrightarrow Q$ is also called a *biconditional*, and many textbooks write $P \leftrightarrow Q$.
-
-> **NOTE:**
->
-> **Definition 14 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 10](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[17\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 11](#def-sufficient-condition), [Definition 12](#def-necessary-condition)), written “$P$ if and only if $Q$”.
+> **Definition 18 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 13](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[32\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 14](#def-sufficient-condition), [Definition 15](#def-necessary-condition)), written “$P$ if and only if $Q$”.
 
 > **NOTE:**
 >
@@ -565,7 +589,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 > | $4$ |      T      |            F            |       F       |
 > | $5$ |      F      |            F            |       T       |
 >
-> By [Definition 13](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
+> By [Definition 16](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
 
 > **NOTE:**
 >
@@ -626,18 +650,22 @@ flowchart TB
 
 - [Definition 1 (Declarative sentence)](#def-declarative-sentence)
 - [Definition 2 (Proposition, statement)](#def-proposition)
-- [Definition 3 (Predicate)](#def-predicate)
+- [Definition 3 (Predicate, open sentence, propositional function)](#def-predicate)
 - [Definition 4 (Logical connective)](#def-logical-connective)
 - [Definition 5 (Not)](#def-not)
 - [Definition 6 (And)](#def-and)
 - [Definition 7 (Or)](#def-or)
 - [Definition 8 (Truth table)](#def-truth-table)
 - [Definition 9 (Implies)](#def-implies)
-- [Definition 10 (Converse)](#def-converse)
-- [Definition 11 (Sufficient condition)](#def-sufficient-condition)
-- [Definition 12 (Necessary condition)](#def-necessary-condition)
-- [Definition 13 (If and only if)](#def-iff)
-- [Definition 14 (Necessary and sufficient condition)](#def-necessary-sufficient)
+- [Definition 10 (Implication, conditional)](#def-implication)
+- [Definition 11 (Premise of an implication, hypothesis, antecedent)](#def-implication-premise)
+- [Definition 12 (Conclusion of an implication, consequent)](#def-implication-conclusion)
+- [Definition 13 (Converse)](#def-converse)
+- [Definition 14 (Sufficient condition)](#def-sufficient-condition)
+- [Definition 15 (Necessary condition)](#def-necessary-condition)
+- [Definition 16 (If and only if, iff)](#def-iff)
+- [Definition 17 (Biconditional)](#def-biconditional)
+- [Definition 18 (Necessary and sufficient condition)](#def-necessary-sufficient)
 
 # References
 
@@ -671,46 +699,118 @@ L. Sangha, “Discrete math (full course), math 51, santa clara university.” Y
 
 \[8\]
 
-Wikipedia contributors, “Predicate (mathematical logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Predicate_(mathematical_logic)>
+Wiktionary contributors, “Predicate — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/predicate>
 
 \[9\]
 
-Wikipedia contributors, “Collatz conjecture — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Collatz_conjecture>
+Wikipedia contributors, “Predicate (mathematical logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Predicate_(mathematical_logic)>
 
 \[10\]
 
-Wikipedia contributors, “Logical connective — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_connective>
+Wikipedia contributors, “Open formula — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Open_formula>
 
 \[11\]
 
-Wikipedia contributors, “Negation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negation>
+Wiktionary contributors, “Propositional function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/propositional_function>
 
 \[12\]
 
-Wikipedia contributors, “Logical conjunction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_conjunction>
+Wikipedia contributors, “Propositional function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propositional_function>
 
 \[13\]
 
-Wikipedia contributors, “Logical disjunction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_disjunction>
+R. Hammack, *Book of proof*, 3rd ed. Richmond, Virginia: Richard Hammack, 2018. Available: <https://richardhammack.github.io/BookOfProof/>
 
 \[14\]
 
-Wikipedia contributors, “Truth table — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_table>
+Wikipedia contributors, “Collatz conjecture — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Collatz_conjecture>
 
 \[15\]
 
-Wikipedia contributors, “Material conditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Material_conditional>
+Wikipedia contributors, “Logical connective — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_connective>
 
 \[16\]
 
-Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Converse_(logic)>
+Wiktionary contributors, “Not — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/not>
 
 \[17\]
 
-Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
+Wikipedia contributors, “Negation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negation>
 
 \[18\]
 
+Wikipedia contributors, “Logical conjunction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_conjunction>
+
+\[19\]
+
+Wikipedia contributors, “Logical disjunction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_disjunction>
+
+\[20\]
+
+Wikipedia contributors, “Truth table — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_table>
+
+\[21\]
+
+Wiktionary contributors, “Implies — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implies>
+
+\[22\]
+
+Wikipedia contributors, “Material conditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Material_conditional>
+
+\[23\]
+
+Wiktionary contributors, “Implication — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implication>
+
+\[24\]
+
+Wiktionary contributors, “Conditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/conditional>
+
+\[25\]
+
+Wiktionary contributors, “Hypothesis — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hypothesis>
+
+\[26\]
+
+Wiktionary contributors, “Antecedent — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/antecedent>
+
+\[27\]
+
+Wikipedia contributors, “Antecedent (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Antecedent_(logic)>
+
+\[28\]
+
+Wikipedia contributors, “Hypothesis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hypothesis>
+
+\[29\]
+
+Wiktionary contributors, “Consequent — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/consequent>
+
+\[30\]
+
+Wikipedia contributors, “Consequent — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Consequent>
+
+\[31\]
+
+Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Converse_(logic)>
+
+\[32\]
+
+Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
+
+\[33\]
+
+Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
+
+\[34\]
+
+Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
+
+\[35\]
+
 Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+
+\[36\]
+
+Wiktionary contributors, “Biconditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/biconditional>
 
 Back to top

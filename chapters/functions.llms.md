@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, operations, and seq
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -58,19 +58,21 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Function, map, mapping, transformation)** A **function** $f$ from a set $A$ to a set $B$, written $f : A \to B$, is a [subset](../chapters/subsets.llms.md#def-subset) of the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product) $A \times B$ that contains, for each $a \in A$, exactly one [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) with $a$ first [\[1\]](#ref-wiktionary_function), [\[2\]](#ref-wikipedia_function_mathematics). For that pair $(a, b)$, $f(a)$ is notation for $b$.
+> **Definition 1 (Function, map, mapping, transformation)**  
+>
+> A **function** $f$ from a set $A$ to a set $B$, written $f : A \to B$, is a [subset](../chapters/subsets.llms.md#def-subset) of the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product) $A \times B$ that contains, for each $a \in A$, exactly one [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) with $a$ first [\[1\]](#ref-wiktionary_function), [\[2\]](#ref-wikipedia_function_mathematics). For that pair $(a, b)$, $f(a)$ is notation for $b$.
+>
+> A function is also called a **map**, a **mapping**, or a **transformation**, although some authors reserve “transformation” for a function from a set to itself [\[3\]](#ref-wiktionary_map), [\[4\]](#ref-wiktionary_mapping), [\[5\]](#ref-wiktionary_transformation), [\[6\]](#ref-wikipedia_map_mathematics).
 
 > **NOTE:**
 >
 > *Remark 1* (A function assigns each input exactly one value). The definition of a [function](#def-function) says what it is. What a function does follows from it: $f$ assigns to each $a \in A$ exactly one value $f(a) \in B$. We also say that $f$ **maps** each $a \in A$ to $f(a)$.
->
-> A function is also called a [map](https://en.wiktionary.org/wiki/map) (or [mapping](https://en.wiktionary.org/wiki/mapping)) or a [transformation](https://en.wiktionary.org/wiki/transformation). On this site the three words are synonyms, although some authors reserve “transformation” for a function from a set to itself.
 
 > **NOTE:**
 >
-> Trefor Bazett explains the idea of a function in [The intuitive idea of a function](https://www.youtube.com/watch?v=G8qvOZ9DE3c) (6 min) [\[3\]](#ref-bazettdiscrete).
+> Trefor Bazett explains the idea of a function in [The intuitive idea of a function](https://www.youtube.com/watch?v=G8qvOZ9DE3c) (6 min) [\[7\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha defines functions, their domain, codomain and range in [2.3.1 Functions, Domain, Codomain, and Range](https://www.youtube.com/watch?v=eJlkAJ6HnM4) (11 min) [\[4\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines functions, their domain, codomain and range in [2.3.1 Functions, Domain, Codomain, and Range](https://www.youtube.com/watch?v=eJlkAJ6HnM4) (11 min) [\[8\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -120,11 +122,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (Functions in programs). Programming languages use the word “function” too, for a named piece of code that runs when it is applied to [arguments](#def-argument). Such a function need not be a [function](#def-function) in the sense above: it can change something outside itself, such as a variable or the screen, return different [values](#def-value) for the same arguments, or never return a value at all. [*Multilingual Functional Programming*](https://morrison-lab.github.io/ifp/chapters/writing-functions.html) defines a function in a program, and says when one computes a function in the sense above.
+> *Remark 2* (Program functions). Programming languages use the word “function” too, for a named piece of code that runs when it is applied to [arguments](#def-argument). Such a function need not be a [function](#def-function) in the sense above: it can change something outside itself, such as a variable or the screen, return different [values](#def-value) for the same arguments, or never return a value at all. [*Multilingual Functional Programming*](https://morrison-lab.github.io/ifp/chapters/writing-functions.html) defines a program function, and says when one computes a function in the sense above.
 
 > **NOTE:**
 >
-> **Definition 5 (Operator)** An **[operator](https://en.wiktionary.org/wiki/operator)** [\[5\]](#ref-wikipedia_operator_mathematics) is a [function](#def-function) whose [arguments](#def-argument) and [values](#def-value) are both functions or both vectors.
+> **Definition 5 (Operator)** An **[operator](https://en.wiktionary.org/wiki/operator)** [\[9\]](#ref-wikipedia_operator_mathematics) is a [function](#def-function) whose [arguments](#def-argument) and [values](#def-value) are both functions or both vectors.
 
 > **NOTE:**
 >
@@ -172,7 +174,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Functional)** A **[functional](https://en.wiktionary.org/wiki/functional)** [\[6\]](#ref-wikipedia_functional_mathematics) is a [function](#def-function) whose [arguments](#def-argument) are functions or vectors and whose [values](#def-value) are real numbers.
+> **Definition 6 (Functional)** A **[functional](https://en.wiktionary.org/wiki/functional)** [\[10\]](#ref-wikipedia_functional_mathematics) is a [function](#def-function) whose [arguments](#def-argument) are functions or vectors and whose [values](#def-value) are real numbers.
 
 > **NOTE:**
 >
@@ -298,7 +300,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 8 (Relation)** A **[relation](https://en.wiktionary.org/wiki/relation)** $\sim$ on a set $S$ [\[7\]](#ref-wikipedia_binary_relation) is a rule that, for each [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of elements $a, b \in S$, says whether $a \sim b$ holds (“$a$ is related to $b$”).
+> **Definition 8 (Relation)** A **[relation](https://en.wiktionary.org/wiki/relation)** $\sim$ on a set $S$ [\[11\]](#ref-wikipedia_binary_relation) is a rule that, for each [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of elements $a, b \in S$, says whether $a \sim b$ holds (“$a$ is related to $b$”).
 
 > **NOTE:**
 >
@@ -306,23 +308,23 @@ flowchart TB
 
 > **NOTE:**
 >
-> Trefor Bazett defines a relation between two sets in [Relations between two sets](https://www.youtube.com/watch?v=0dzNlrNJYdc) (7 min) [\[3\]](#ref-bazettdiscrete).
+> Trefor Bazett defines a relation between two sets in [Relations between two sets](https://www.youtube.com/watch?v=0dzNlrNJYdc) (7 min) [\[7\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett defines a function as a relation in [Formal Definition of a Function using the Cartesian Product](https://www.youtube.com/watch?v=-a5FaFp87N4) (6 min) [\[3\]](#ref-bazettdiscrete).
+> Trefor Bazett defines a function as a relation in [Formal Definition of a Function using the Cartesian Product](https://www.youtube.com/watch?v=-a5FaFp87N4) (6 min) [\[7\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett checks whether a relation is a function in [Example: Is this relation a function?](https://www.youtube.com/watch?v=b_sxTCjruJE) (5 min) [\[3\]](#ref-bazettdiscrete).
+> Trefor Bazett checks whether a relation is a function in [Example: Is this relation a function?](https://www.youtube.com/watch?v=b_sxTCjruJE) (5 min) [\[7\]](#ref-bazettdiscrete).
 
 > **NOTE:**
 >
-> **Definition 9 (Domain)** The **[domain](https://en.wiktionary.org/wiki/domain)** [\[8\]](#ref-wikipedia_domain_of_a_function) of a [function](#def-function) $f : A \to B$ is the set $A$ of elements that $f$ assigns values to.
+> **Definition 9 (Domain)** The **[domain](https://en.wiktionary.org/wiki/domain)** [\[12\]](#ref-wikipedia_domain_of_a_function) of a [function](#def-function) $f : A \to B$ is the set $A$ of elements that $f$ assigns values to.
 
 > **NOTE:**
 >
-> **Definition 10 (Codomain)** The **[codomain](https://en.wiktionary.org/wiki/codomain)** [\[9\]](#ref-wikipedia_codomain) of a [function](#def-function) $f : A \to B$ is the set $B$ that its values are required to lie in.
+> **Definition 10 (Codomain)** The **[codomain](https://en.wiktionary.org/wiki/codomain)** [\[13\]](#ref-wikipedia_codomain) of a [function](#def-function) $f : A \to B$ is the set $B$ that its values are required to lie in.
 
 > **NOTE:**
 >
-> **Definition 11 (Graph of a function)** The **graph** [\[10\]](#ref-wikipedia_graph_of_a_function) of a [function](#def-function) $f : A \to B$ is the set of [ordered pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) $(a, f(a))$, one for each element $a$ of its domain:
+> **Definition 11 (Graph of a function)** The **graph** [\[14\]](#ref-wikipedia_graph_of_a_function) of a [function](#def-function) $f : A \to B$ is the set of [ordered pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) $(a, f(a))$, one for each element $a$ of its domain:
 >
 > $${\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}}$$
 
@@ -436,7 +438,7 @@ flowchart TB
 >
 > *Remark 6* (What a function is fundamentally). [Definition 1](#def-function) takes the [graph](#def-graph) view: a [function](#def-function) is its graph, the [subset](../chapters/subsets.llms.md#def-subset) $G = {\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}}$ of $A \times B$. Authors define a function formally in one of two ways:
 >
-> 1.  **As its graph**, as [Definition 1](#def-function) does [\[11, Sec. 8\]](#ref-halmos1974naive), p. 30. Under this convention, the [statement](../chapters/propositional-logic.llms.md#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$, and the [codomain](#def-codomain) $B$ is specified alongside the graph in the declaration $f : A \to B$.
+> 1.  **As its graph**, as [Definition 1](#def-function) does [\[15, Sec. 8\]](#ref-halmos1974naive), p. 30. Under this convention, the [statement](../chapters/propositional-logic.llms.md#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$, and the [codomain](#def-codomain) $B$ is specified alongside the graph in the declaration $f : A \to B$.
 > 2.  **As a triple** $(A, B, G)$: the function consists of the domain $A$, the codomain $B$, and the graph $G \subseteq A \times B$. This explicit packaging retains the codomain $B$ as part of the function itself, distinguishing functions that have the same graph but different codomains (such as a function mapping into $\mathbb{R}$ versus into integers).
 >
 > For example, the die-doubling function in [Example 1](#exm-function) has the graph of six ordered pairs ${\mathopen{}\left\{(1, 2), (2, 4), (3, 6), (4, 8), (5, 10), (6, 12)\right\}\mathclose{}}$.
@@ -451,11 +453,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 12 (Image of an element)** Let $f : A \to B$ be a [function](#def-function). The **image** of an [element](../chapters/sets.llms.md#def-element) $a$ of $A$ under $f$ is its [value](#def-value) $f(a)$ [\[12\]](#ref-wikipedia_image_mathematics), [\[13\]](#ref-wiktionary_image).
+> **Definition 12 (Image of an element)** Let $f : A \to B$ be a [function](#def-function). The **image** of an [element](../chapters/sets.llms.md#def-element) $a$ of $A$ under $f$ is its [value](#def-value) $f(a)$ [\[16\]](#ref-wikipedia_image_mathematics), [\[17\]](#ref-wiktionary_image).
 
 > **NOTE:**
 >
-> **Definition 13 (Image of a subset)** Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. The **image of a subset** $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of the [images](#def-image) of its [elements](../chapters/sets.llms.md#def-element) [\[12\]](#ref-wikipedia_image_mathematics), [\[13\]](#ref-wiktionary_image), [\[14\]](#ref-wiktionary_subset):
+> **Definition 13 (Image of a subset)** Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. The **image of a subset** $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of the [images](#def-image) of its [elements](../chapters/sets.llms.md#def-element) [\[16\]](#ref-wikipedia_image_mathematics), [\[17\]](#ref-wiktionary_image), [\[18\]](#ref-wiktionary_subset):
 >
 > $$f(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{f(a) : a \in S\right\}\mathclose{}} \tag{3}$$
 >
@@ -535,7 +537,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 14 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/subsets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** [\[12\]](#ref-wikipedia_image_mathematics) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
+> **Definition 14 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/subsets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** [\[16\]](#ref-wikipedia_image_mathematics) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
 >
 > $$f^{-1}(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{a \in A : f(a) \in S\right\}\mathclose{}}$$
 
@@ -605,7 +607,7 @@ flowchart TB
 > - the [image](#def-image-of-subset) of $f$, the set $f(A)$ of values to which $f$ actually [maps](#rem-function-assigns) the elements of $A$;
 > - the [codomain](#def-codomain) of $f$, the set $B$ that its values are required to lie in.
 >
-> To avoid the ambiguity, these notes write “image” or “codomain” instead, and recommend that you do too [\[15\]](#ref-wikipedia_range_of_a_function).
+> To avoid the ambiguity, these notes write “image” or “codomain” instead, and recommend that you do too [\[19\]](#ref-wikipedia_range_of_a_function).
 
 > **NOTE:**
 >
@@ -631,7 +633,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 16 (Inverse function)** Let $f : A \to B$ be a [function](#def-function). A function $g : B \to A$ is the **[inverse function](https://en.wiktionary.org/wiki/inverse_function)** [\[16\]](#ref-wikipedia_inverse_function) of $f$, written $f^{-1}$, if both
+> **Definition 16 (Inverse function)** Let $f : A \to B$ be a [function](#def-function). A function $g : B \to A$ is the **[inverse function](https://en.wiktionary.org/wiki/inverse_function)** [\[20\]](#ref-wikipedia_inverse_function) of $f$, written $f^{-1}$, if both
 >
 > - $g(f(a)) = a$ for every $a \in A$, and
 > - $f(g(b)) = b$ for every $b \in B$.
@@ -644,7 +646,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 13 (An invertible function, and one that is not)**  
+> **Example 13 (An invertible function and a noninvertible function)**  
 >
 > - Let $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = 2x + 1$. Its [inverse function](#def-inverse-function) is ${f^{-1}}(y) = \frac{y - 1}{2}$. For example, $f(3) = 7$ and
 >
@@ -774,7 +776,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 17 (Composition)** Let $g : A \to B$ and $f : B \to C$ be [functions](#def-function). The **[composition](https://en.wiktionary.org/wiki/composition)** [\[17\]](#ref-wikipedia_function_composition) of $f$ and $g$ is the function $f \circ g : A \to C$ defined by
+> **Definition 17 (Composition)** Let $g : A \to B$ and $f : B \to C$ be [functions](#def-function). The **[composition](https://en.wiktionary.org/wiki/composition)** [\[21\]](#ref-wikipedia_function_composition) of $f$ and $g$ is the function $f \circ g : A \to C$ defined by
 >
 > $$(f \circ g)(a) \stackrel{\text{def}}{=}f(g(a)) \quad \text{for each } a \in A.$$
 
@@ -896,7 +898,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 20 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ [\[18\]](#ref-wikipedia_operation_mathematics):
+> **Definition 20 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ [\[22\]](#ref-wikipedia_operation_mathematics):
 >
 > $$g: \underbrace{S \times \cdots \times S}_{k \text{ copies}} \to S \tag{8}$$
 >
@@ -928,7 +930,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 21 (Closed under an operation)** A set $A$ is **closed under** [\[19\]](#ref-wikipedia_closure_mathematics) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
+> **Definition 21 (Closed under an operation)** A set $A$ is **closed under** [\[23\]](#ref-wikipedia_closure_mathematics) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
 
 > **NOTE:**
 >
@@ -940,7 +942,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 22 (Logistic function, sigmoid, expit)** The **[logistic function](https://en.wiktionary.org/wiki/logistic_function)**, also called the **[sigmoid](https://en.wiktionary.org/wiki/sigmoid)** or **[expit](https://en.wikipedia.org/wiki/Expit)**, is the [function](#def-function) $\operatorname{expit}: \mathbb{R}\to (0, 1)$ with [\[20\]](#ref-wikipedia_logistic_function)
+> **Definition 22 (Logistic function, sigmoid, expit)** The **[logistic function](https://en.wiktionary.org/wiki/logistic_function)**, also called the **[sigmoid](https://en.wiktionary.org/wiki/sigmoid)** or **[expit](https://en.wikipedia.org/wiki/Expit)**, is the [function](#def-function) $\operatorname{expit}: \mathbb{R}\to (0, 1)$ with [\[24\]](#ref-wikipedia_logistic_function)
 >
 > $${\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{1 + \text{e}^{-\eta}}.$$
 
@@ -1041,13 +1043,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 23 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ [\[21\]](#ref-wikipedia_sequence) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
+> **Definition 23 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ [\[25\]](#ref-wikipedia_sequence) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
 
 > **NOTE:**
 >
-> Trefor Bazett introduces sequences in [Introduction to sequences](https://www.youtube.com/watch?v=VG9ft4_dK24) (6 min) [\[3\]](#ref-bazettdiscrete).
+> Trefor Bazett introduces sequences in [Introduction to sequences](https://www.youtube.com/watch?v=VG9ft4_dK24) (6 min) [\[7\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha defines a sequence in [2.4.1 What is a Sequence?](https://www.youtube.com/watch?v=XOGGKkkKRvo) (4 min) [\[4\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines a sequence in [2.4.1 What is a Sequence?](https://www.youtube.com/watch?v=XOGGKkkKRvo) (4 min) [\[8\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -1182,77 +1184,93 @@ Wikipedia contributors, “Function (mathematics) — Wikipedia, the free encycl
 
 \[3\]
 
-T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
+Wiktionary contributors, “Map — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/map>
 
 \[4\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+Wiktionary contributors, “Mapping — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/mapping>
 
 \[5\]
 
-Wikipedia contributors, “Operator (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Operator_(mathematics)>
+Wiktionary contributors, “Transformation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/transformation>
 
 \[6\]
 
-Wikipedia contributors, “Functional (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_(mathematics)>
+Wikipedia contributors, “Map (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Map_(mathematics)>
 
 \[7\]
 
-Wikipedia contributors, “Binary relation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_relation>
+T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 
 \[8\]
 
-Wikipedia contributors, “Domain of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Domain_of_a_function>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[9\]
 
-Wikipedia contributors, “Codomain — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Codomain>
+Wikipedia contributors, “Operator (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Operator_(mathematics)>
 
 \[10\]
 
-Wikipedia contributors, “Graph of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Graph_of_a_function>
+Wikipedia contributors, “Functional (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_(mathematics)>
 
 \[11\]
 
-P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+Wikipedia contributors, “Binary relation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_relation>
 
 \[12\]
 
-Wikipedia contributors, “Image (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Image_(mathematics)>
+Wikipedia contributors, “Domain of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Domain_of_a_function>
 
 \[13\]
 
-Wiktionary contributors, “Image — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/image>
+Wikipedia contributors, “Codomain — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Codomain>
 
 \[14\]
 
-Wiktionary contributors, “Subset — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/subset>
+Wikipedia contributors, “Graph of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Graph_of_a_function>
 
 \[15\]
 
-Wikipedia contributors, “Range of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Range_of_a_function>
+P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
 
 \[16\]
 
-Wikipedia contributors, “Inverse function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Inverse_function>
+Wikipedia contributors, “Image (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Image_(mathematics)>
 
 \[17\]
 
-Wikipedia contributors, “Function composition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_composition>
+Wiktionary contributors, “Image — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/image>
 
 \[18\]
 
-Wikipedia contributors, “Operation (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Operation_(mathematics)>
+Wiktionary contributors, “Subset — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/subset>
 
 \[19\]
 
-Wikipedia contributors, “Closure (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Closure_(mathematics)>
+Wikipedia contributors, “Range of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Range_of_a_function>
 
 \[20\]
 
-Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logistic_function>
+Wikipedia contributors, “Inverse function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Inverse_function>
 
 \[21\]
+
+Wikipedia contributors, “Function composition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_composition>
+
+\[22\]
+
+Wikipedia contributors, “Operation (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Operation_(mathematics)>
+
+\[23\]
+
+Wikipedia contributors, “Closure (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Closure_(mathematics)>
+
+\[24\]
+
+Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logistic_function>
+
+\[25\]
 
 Wikipedia contributors, “Sequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sequence>
 

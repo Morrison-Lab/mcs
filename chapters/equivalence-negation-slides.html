@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:26:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 17:10:52 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -483,7 +483,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="theorem-title"><strong>Example 2 (An equivalence)</strong></span> By <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a>, <span class="math inline">\(P \lor (P \land Q)\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(P\)</span>: the truth table of <span class="math inline">\(P \lor (P \land Q)\)</span> has the same column as <span class="math inline">\(P\)</span>, in a table with columns for both <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-equivalence-notation" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Notation for logical equivalence). </span><span class="math inline">\(A \equiv B\)</span>, read “<span class="math inline">\(A\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(B\)</span>”, is a claim about <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, not a new proposition built from them with a logical connective (<a href="../chapters/propositional-logic.html#def-logical-connective">Definition: Logical connective</a>). Some books write <span class="math inline">\(A \Leftrightarrow B\)</span> or <span class="math inline">\(A \iff B\)</span> for it instead, which is easy to confuse with the biconditional (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if</a>); these notes use <span class="math inline">\(\equiv\)</span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Notation for logical equivalence). </span><span class="math inline">\(A \equiv B\)</span>, read “<span class="math inline">\(A\)</span> is <a href="#/def-logically-equivalent">logically equivalent</a> to <span class="math inline">\(B\)</span>”, is a claim about <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, not a new proposition built from them with a logical connective (<a href="../chapters/propositional-logic.html#def-logical-connective">Definition: Logical connective</a>). Some books write <span class="math inline">\(A \Leftrightarrow B\)</span> or <span class="math inline">\(A \iff B\)</span> for it instead, which is easy to confuse with the biconditional (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if, iff</a>); these notes use <span class="math inline">\(\equiv\)</span>.</p>
 <p>Logical equivalence can be chained: if <span class="math inline">\(A \equiv B\)</span> and <span class="math inline">\(B \equiv C\)</span>, then <span class="math inline">\(A \equiv C\)</span>, since in each row <span class="math inline">\(A\)</span> has the value of <span class="math inline">\(B\)</span>, which has the value of <span class="math inline">\(C\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-not-and" class="theorem exercise">
@@ -1022,7 +1022,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <span class="header-section-number">3</span> One connective that builds the others</h1>
 
 </section><section class="slide level2"><div id="def-nand" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (NAND)</strong></span> The <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a> <strong>NAND</strong>, for “not and”, is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of <a href="../chapters/propositional-logic.html#def-and">and</a>. For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, <span class="math inline">\(P \uparrow Q\)</span> (read “<span class="math inline">\(P\)</span> NAND <span class="math inline">\(Q\)</span>”) is</p>
+<p><span class="theorem-title"><strong>Definition 4 (NAND)</strong></span> <strong>NAND</strong>, for “not and”, is the <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a> that builds from <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \uparrow Q\)</span> (read “<span class="math inline">\(P\)</span> NAND <span class="math inline">\(Q\)</span>”). It is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of <a href="../chapters/propositional-logic.html#def-and"><span class="math inline">\(P \land Q\)</span></a>:</p>
 <p><span id="eq-nand"><span class="math display">\[
 P \uparrow Q \stackrel{\text{def}}{=}\neg (P \land Q)
 \tag{1}\]</span></span></p>
@@ -1365,7 +1365,7 @@ Table&nbsp;3: Logical equivalences, where <span class="math inline">\(P\)</span>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">
-<a href="../chapters/propositional-logic.html#def-implies">Conditional</a> as a disjunction</td>
+<a href="../chapters/propositional-logic.html#def-implication">Conditional</a> as a disjunction</td>
 <td style="text-align: left;"><span class="math inline">\((P \Rightarrow Q) \equiv (\neg P \lor Q)\)</span></td>
 <td style="text-align: left;"><a href="#/cor-conditional-as-or" class="quarto-xref">Corollary&nbsp;1</a></td>
 </tr>
@@ -1381,9 +1381,11 @@ Table&nbsp;3: Logical equivalences, where <span class="math inline">\(P\)</span>
 </tr>
 <tr class="even">
 <td style="text-align: left;">
-<a href="../chapters/propositional-logic.html#def-iff">Biconditional</a> as two conditionals</td>
+<a href="../chapters/propositional-logic.html#def-biconditional">Biconditional</a> as two conditionals</td>
 <td style="text-align: left;"><span class="math inline">\((P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))\)</span></td>
-<td style="text-align: left;"><a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">Theorem: A biconditional is two conditionals</a></td>
+<td style="text-align: left;">
+<a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">Theorem: A biconditional is two conditionals</a> <!-- check-forward-crossrefs: allow: this summary table points to where each law is shown -->
+</td>
 </tr>
 </tbody>
 </table>

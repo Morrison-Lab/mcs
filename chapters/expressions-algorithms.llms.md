@@ -6,7 +6,7 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 > **NOTE:**
 >
@@ -169,9 +169,11 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 
 > **NOTE:**
 >
-> *Remark 1* (Expressions, precedence and parse trees). An [expression](#def-expression) does not say how to compute the [output](../chapters/functions.llms.md#def-value) it fixes, and many [expressions](#def-expression) [denote](#def-denotes) the same [function](../chapters/functions.llms.md#def-function). A function is the input-output relationship itself; an expression is one way of writing it down.
+> *Remark 1* (An expression is one way to write a function). An [expression](#def-expression) does not say how to compute the [output](../chapters/functions.llms.md#def-value) it fixes, and many [expressions](#def-expression) [denote](#def-denotes) the same [function](../chapters/functions.llms.md#def-function). A function is the input-output relationship itself; an expression is one way of writing it down.
+
+> **NOTE:**
 >
-> The rules of operator precedence (PEMDAS: parentheses, exponents, multiplication and division, addition and subtraction) decide how the symbols group. They turn the string into its parse tree ([Definition 3](#def-parse-tree)).
+> *Remark 2* (Precedence decides the parse tree). The rules of operator precedence (PEMDAS: parentheses, exponents, multiplication and division, addition and subtraction) decide how the symbols group. They turn the string into its parse tree ([Definition 3](#def-parse-tree)).
 
 # 2 Algorithms
 
@@ -181,7 +183,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 
 > **NOTE:**
 >
-> *Remark 2* (Every algorithm halts). Every [algorithm](#def-algorithm) halts on every valid [input](../chapters/functions.llms.md#def-argument), because the definition requires it. Knuth [\[4, Sec. 1.1\]](#ref-knuth1997art) calls this requirement *finiteness*. He calls a procedure that has every other property of an algorithm, but may run forever on some input, a *computational method*. So a program that loops forever on some valid input is not an algorithm, and if it has every other property of one, it is a computational method.
+> *Remark 3* (Every algorithm halts). Every [algorithm](#def-algorithm) halts on every valid [input](../chapters/functions.llms.md#def-argument), because the definition requires it. Knuth [\[4, Sec. 1.1\]](#ref-knuth1997art) calls this requirement *finiteness*. He calls a procedure that has every other property of an algorithm, but may run forever on some input, a *computational method*. So a program that loops forever on some valid input is not an algorithm, and if it has every other property of one, it is a computational method.
 >
 > No algorithm can tell, for every program and every input, whether the program halts on that input. That question is the [halting problem](https://morrison-lab.github.io/acc/computability.html#def-halting-problem), and it is [undecidable](https://morrison-lab.github.io/acc/computability.html#thm-halting-undecidable). So no general test decides whether a given procedure is an algorithm in the sense of the definition.
 
@@ -239,11 +241,11 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 
 > **NOTE:**
 >
-> *Remark 3* (Procedures that are not algorithms here). By the definition of an [algorithm](#def-algorithm), every algorithm [computes](#def-computes) some [function](../chapters/functions.llms.md#def-function). That holds because an algorithm has unambiguous steps and halts on every valid [input](../chapters/functions.llms.md#def-argument). A procedure that makes random choices can return different [values](../chapters/functions.llms.md#def-value) for the same input. A procedure that never halts returns no [value](../chapters/functions.llms.md#def-value) for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them [algorithms](#def-algorithm).
+> *Remark 4* (Procedures that are not algorithms here). By the definition of an [algorithm](#def-algorithm), every algorithm [computes](#def-computes) some [function](../chapters/functions.llms.md#def-function). That holds because an algorithm has unambiguous steps and halts on every valid [input](../chapters/functions.llms.md#def-argument). A procedure that makes random choices can return different [values](../chapters/functions.llms.md#def-value) for the same input. A procedure that never halts returns no [value](../chapters/functions.llms.md#def-value) for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them [algorithms](#def-algorithm).
 
 > **NOTE:**
 >
-> *Remark 4* (How functions, expressions and algorithms relate). The three ideas fit together this way:
+> *Remark 5* (How functions, expressions and algorithms relate). The three ideas fit together this way:
 >
 > - A [function](../chapters/functions.llms.md#def-function) is the input-output relationship.
 > - An [expression](#def-expression) [denotes](#def-denotes) a function, and many expressions denote the same one.
@@ -253,7 +255,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 
 > **NOTE:**
 >
-> *Remark 5* (Values with no known algorithm). Some functions have no known finite algorithm for their exact values, and [expressions](#def-expression) that [denote](#def-denotes) them, such as a limit, a supremum, an integral with no closed form, or an $\arg \min$ over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.
+> *Remark 6* (Values with no known algorithm). Some functions have no known finite algorithm for their exact values, and [expressions](#def-expression) that [denote](#def-denotes) them, such as a limit, a supremum, an integral with no closed form, or an $\arg \min$ over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.
 
 > **NOTE:**
 >

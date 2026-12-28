@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -39,7 +39,7 @@ flowchart TB
 >
 > After this chapter, you can also:
 >
-> - find the truth value of a quantified [conditional](../chapters/propositional-logic.llms.md#def-implies), including a [vacuously true](#def-vacuous-truth) one;
+> - find the truth value of a quantified [conditional](../chapters/propositional-logic.llms.md#def-implication), including a [vacuously true](#def-vacuous-truth) one;
 > - translate a [proposition](../chapters/propositional-logic.llms.md#def-proposition) with nested [quantifiers](#def-quantifier) into English, and explain why their order matters.
 
 > **NOTE:**
@@ -148,7 +148,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Quantifier)** A **[quantifier](https://en.wiktionary.org/wiki/quantifier)** [\[2\]](#ref-wikipedia_quantifier_logic) turns a predicate $P(x)$ ([Definition: Predicate](../chapters/propositional-logic.llms.md#def-predicate)) about the elements $x$ of a set $S$ into a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)). There are two, each defined next: the universal quantifier and the existential quantifier.
+> **Definition 2 (Quantifier)** A **[quantifier](https://en.wiktionary.org/wiki/quantifier)** [\[2\]](#ref-wikipedia_quantifier_logic) turns a predicate $P(x)$ ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)) about the elements $x$ of a set $S$ into a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)). There are two, each defined next: the universal quantifier and the existential quantifier.
 
 > **NOTE:**
 >
@@ -260,7 +260,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[8\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
+> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[8\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
 
 > **NOTE:**
 >
@@ -321,7 +321,7 @@ flowchart TB
 >
 > *Solution 14*. The [statement](../chapters/propositional-logic.llms.md#def-proposition) “for every [string](../chapters/recursion.llms.md#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so under that rule “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a [counterexample](#def-counterexample).
 >
-> The same would happen to every statement of the form $\forall x, (P(x) \Rightarrow Q(x))$ whose [domain](#def-domain-of-discourse) has an element where $P(x)$ is false: the statement would be false no matter how $Q$ relates to $P$. By [Remark 6](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implies) about a variable means such a universal statement, which is true only if the conditional is true for every $x$, including each $x$ where $P(x)$ is false. Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
+> The same would happen to every statement of the form $\forall x, (P(x) \Rightarrow Q(x))$ whose [domain](#def-domain-of-discourse) has an element where $P(x)$ is false: the statement would be false no matter how $Q$ relates to $P$. By [Remark 6](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implication) about a variable means such a universal statement, which is true only if the conditional is true for every $x$, including each $x$ where $P(x)$ is false. Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
 
 > **NOTE:**
 >
@@ -393,7 +393,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 8* (“Every” goes with an implication, and “some” goes with a conjunction). “Every $P$ is a $Q$” translates to $\forall x, (P(x) \Rightarrow Q(x))$. The [implication](../chapters/propositional-logic.llms.md#def-implies) limits the claim to the values of $x$ that make $P(x)$ true. “Some $P$ is a $Q$” translates to $\exists x, (P(x) \land Q(x))$. It asks for one value of $x$ that has both properties.
+> *Remark 8* (“Every” goes with an implication, and “some” goes with a conjunction). “Every $P$ is a $Q$” translates to $\forall x, (P(x) \Rightarrow Q(x))$. The [implication](../chapters/propositional-logic.llms.md#def-implication) limits the claim to the values of $x$ that make $P(x)$ true. “Some $P$ is a $Q$” translates to $\exists x, (P(x) \land Q(x))$. It asks for one value of $x$ that has both properties.
 >
 > Swapping the connectives gives a different [statement](../chapters/propositional-logic.llms.md#def-proposition). $\forall x, (P(x) \land Q(x))$ says that every $x$ has both properties, so it is false as soon as one $x$ makes $P(x)$ false. $\exists x, (P(x) \Rightarrow Q(x))$ is true as soon as one $x$ makes $P(x)$ false, because an implication with a false hypothesis is true. So a $\forall$ whose body is a conjunction, or an $\exists$ whose body is an implication, is almost always a translation mistake.
 
@@ -531,7 +531,7 @@ flowchart TB
 >
 > No token is a circle, so no token is a red circle. So $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
 >
-> Pick any token $x$. $\text{Circle}(x)$ is false, so the [implication](../chapters/propositional-logic.llms.md#def-implies) $\text{Circle}(x) \Rightarrow \text{Red}(x)$ is true. So $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
+> Pick any token $x$. $\text{Circle}(x)$ is false, so the [implication](../chapters/propositional-logic.llms.md#def-implication) $\text{Circle}(x) \Rightarrow \text{Red}(x)$ is true. So $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
 >
 > The second formula is true on a shelf with no circles at all, so it does not say “some circle is red”. The first formula says it, as [Remark 8](#rem-quantifier-translation-patterns) states.
 

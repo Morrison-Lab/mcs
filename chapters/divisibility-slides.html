@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:26:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 17:10:52 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -405,7 +405,7 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="def-inequality" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Inequality)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/inequality">inequality</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) or a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate</a>) that compares two expressions <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> whose values are <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, in one of the forms:</p>
+<p><span class="theorem-title"><strong>Definition 4 (Inequality)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/inequality">inequality</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) or a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate, open sentence, propositional function</a>) that compares two expressions <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> whose values are <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, in one of the forms:</p>
 <ul>
 <li>
 <span class="math inline">\(a &lt; b\)</span> (“<span class="math inline">\(a\)</span> is less than <span class="math inline">\(b\)</span>”);</li>
@@ -455,7 +455,7 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-definitions-iff" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (A definition’s “if” means “if and only if”). </span><a href="#/def-even-odd" class="quarto-xref">Definition&nbsp;5</a> says that <span class="math inline">\(n\)</span> is even “if” <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>, but it means “if and only if” (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if</a>): an integer is even exactly when it can be written as <span class="math inline">\(2k\)</span>. So a proof can use a definition in both directions: to show that <span class="math inline">\(n\)</span> is even, write <span class="math inline">\(n\)</span> as <span class="math inline">\(2k\)</span>; and from “<span class="math inline">\(n\)</span> is even”, conclude that <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
+<p><span class="proof-title"><em>Remark 2</em> (A definition’s “if” means “if and only if”). </span><a href="#/def-even-odd" class="quarto-xref">Definition&nbsp;5</a> says that <span class="math inline">\(n\)</span> is even “if” <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>, but it means “if and only if” (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if, iff</a>): an integer is even exactly when it can be written as <span class="math inline">\(2k\)</span>. So a proof can use a definition in both directions: to show that <span class="math inline">\(n\)</span> is even, write <span class="math inline">\(n\)</span> as <span class="math inline">\(2k\)</span>; and from “<span class="math inline">\(n\)</span> is even”, conclude that <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
 </div>
 </section></section><section><section id="sec-divides" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Divides</h1>
@@ -518,7 +518,11 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 <p><span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-remainder" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Remainder, <span class="math inline">\({a \bmod n}\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> be an <a href="#/def-integers">integer</a>, and let <span class="math inline">\(n\)</span> be a <a href="#/def-positive-integer">positive integer</a>. The <strong>remainder of <span class="math inline">\(a\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\({a \bmod n}\)</span> <span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, is the one integer <span class="math inline">\(r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}\)</span> with <span class="math inline">\(a = q n + r\)</span> for some integer <span class="math inline">\(q\)</span>, which exists and is unique by <a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a>. That integer <span class="math inline">\(q\)</span> is called the quotient of <span class="math inline">\(a\)</span> divided by <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Remainder, <span class="math inline">\({a \bmod n}\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> be an <a href="#/def-integers">integer</a>, and let <span class="math inline">\(n\)</span> be a <a href="#/def-positive-integer">positive integer</a>. The <strong>remainder of <span class="math inline">\(a\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\({a \bmod n}\)</span> <span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, is the one integer <span class="math inline">\(r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}\)</span> with <span class="math inline">\(a = q n + r\)</span> for some integer <span class="math inline">\(q\)</span>, which exists and is unique by <a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a>:</p>
+<p><span id="eq-remainder"><span class="math display">\[
+{a \bmod n} \stackrel{\text{def}}{=}r
+\tag{3}\]</span></span></p>
+<p>That integer <span class="math inline">\(q\)</span> is called the quotient of <span class="math inline">\(a\)</span> divided by <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-negative-remainder" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (The remainder of a negative integer)</strong></span> Find <span class="math inline">\({-17 \bmod 6}\)</span>, the <a href="#/def-remainder">remainder of <span class="math inline">\(-17\)</span> modulo <span class="math inline">\(6\)</span></a>.</p>
@@ -604,7 +608,7 @@ Figure&nbsp;1: Each of the <a href="#/def-integers">integers</a> from <span clas
 \mathopen{}\left(a \equiv b \pmod{n}\right)\mathclose{}
 \iff
 \mathopen{}\left(n \mid (a - b)\right)\mathclose{}.
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-minus-eight-congruences" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;2</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
@@ -626,8 +630,10 @@ Figure&nbsp;1: Each of the <a href="#/def-integers">integers</a> from <span clas
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-congruence-notation" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Two meanings of <span class="math inline">\(\equiv\)</span>, and the mod operator). </span>The symbol <span class="math inline">\(\equiv\)</span> also means <a href="../chapters/equivalence-negation.html#def-logically-equivalent">logical equivalence</a>. The “<span class="math inline">\((\operatorname{mod} n)\)</span>” after it says which meaning is in use: <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a statement about two integers, and <span class="math inline">\(P \equiv Q\)</span> is a statement about two propositions.</p>
-<p><a href="#/def-congruence">Congruence</a> compares two <a href="#/def-remainder">remainders</a>, and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29" class="racket-doc-link" title="modulo in the Racket documentation"><code>(modulo 23 5)</code></a> is the number <span class="math inline">\(3\)</span>, which is <span class="math inline">\({23 \bmod 5}\)</span>, while <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>, which is true or false.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Two meanings of <span class="math inline">\(\equiv\)</span>). </span>The symbol <span class="math inline">\(\equiv\)</span> also means <a href="../chapters/equivalence-negation.html#def-logically-equivalent">logical equivalence</a>. The “<span class="math inline">\((\operatorname{mod} n)\)</span>” after it says which meaning is in use: <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a statement about two integers, and <span class="math inline">\(P \equiv Q\)</span> is a statement about two propositions.</p>
+</div>
+</section><section class="slide level2"><div id="rem-congruence-mod-operator" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Congruence is not the mod operator). </span><a href="#/def-congruence">Congruence</a> compares two <a href="#/def-remainder">remainders</a>, and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29" class="racket-doc-link" title="modulo in the Racket documentation"><code>(modulo 23 5)</code></a> is the number <span class="math inline">\(3\)</span>, which is <span class="math inline">\({23 \bmod 5}\)</span>, while <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>, which is true or false.</p>
 </div>
 </section><section class="slide level2"></section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

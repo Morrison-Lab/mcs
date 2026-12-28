@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 > **NOTE:**
 >
@@ -46,7 +46,7 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (A sum of squares equal to zero)** Let $x$ and $y$ be real numbers. Prove: $x^2 + y^2 = 0$ if and only if $x = 0$ and $y = 0$ ([Definition: If and only if](../chapters/propositional-logic.llms.md#def-iff)).
+> **Exercise 2 (A sum of squares equal to zero)** Let $x$ and $y$ be real numbers. Prove: $x^2 + y^2 = 0$ if and only if $x = 0$ and $y = 0$ ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)).
 >
 > Hint: prove the two directions one at a time.
 

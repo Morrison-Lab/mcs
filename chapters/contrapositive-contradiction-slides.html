@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:26:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 17:10:52 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -368,7 +368,7 @@
 </section><section class="slide level2"><div id="obj-contrapositive-contradiction" class="objectives">
 <p>After this chapter, you can:</p>
 <ul>
-<li>write the <a href="#/def-contrapositive">contrapositive</a> of a <a href="../chapters/propositional-logic.html#def-implies">conditional</a>, and explain <a href="#/thm-contrapositive">why the two are equivalent</a>;</li>
+<li>write the <a href="#/def-contrapositive">contrapositive</a> of a <a href="../chapters/propositional-logic.html#def-implication">conditional</a>, and explain <a href="#/thm-contrapositive">why the two are equivalent</a>;</li>
 <li>prove a conditional with a <a href="#/def-proof-by-contrapositive">proof by contrapositive</a>;</li>
 <li>prove a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> with a <a href="#/def-proof-by-contradiction">proof by contradiction</a>;</li>
 <li>follow the <a href="../chapters/direct-proof.html#def-proof">proofs</a> that the <a href="#/thm-sqrt-two">square root of 2 is irrational</a> and that <a href="#/thm-infinitely-many-primes">there are infinitely many primes</a>;</li>
@@ -381,7 +381,7 @@
 </div>
 </section><section class="slide level2"><div id="sol-download-hash" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Your file is not the file Ubuntu published. At least one of its bytes differs, because the download was cut short, corrupted or tampered with.</p>
-<p>The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the <a href="#/def-contrapositive">contrapositive</a> of the <a href="../chapters/propositional-logic.html#def-implies">conditional</a>, “if the hashes differ, then the bytes differ”, which is true whenever the conditional is. The <a href="#/sec-proof-by-contrapositive">Proof by contrapositive</a> section below builds on that fact.</p>
+<p>The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the <a href="#/def-contrapositive">contrapositive</a> of the <a href="../chapters/propositional-logic.html#def-implication">conditional</a>, <!-- check-forward-crossrefs: allow: a warm-up that motivates the section defining the term --> “if the hashes differ, then the bytes differ”, which is true whenever the conditional is. The <a href="#/sec-proof-by-contrapositive">Proof by contrapositive</a> section below builds on that fact.</p>
 <p>Matching hashes would not prove that the files are the same in the same way. “Same hash, so same bytes” is the <a href="../chapters/propositional-logic.html#def-converse">converse</a> of the conditional, not its contrapositive. Checking a download relies on a separate fact about SHA-256: no practical method is known for finding two different files with the same hash (SHA-256 is <a href="https://en.wikipedia.org/wiki/Collision_resistance">collision resistant</a>).</p>
 </div>
 </section><section><section id="sec-proof-by-contrapositive" class="title-slide slide level1 center" data-number="1"><h1>
@@ -415,7 +415,7 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="thm-contrapositive" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A conditional is equivalent to its contrapositive)</strong></span> For any <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, the <a href="../chapters/propositional-logic.html#def-implies">conditional</a> proposition <span class="math inline">\(P \Rightarrow Q\)</span> and its <a href="#/def-contrapositive">contrapositive</a> <span class="math inline">\(\neg Q \Rightarrow \neg P\)</span> are <a href="../chapters/equivalence-negation.html#def-logically-equivalent">logically equivalent</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (A conditional is equivalent to its contrapositive)</strong></span> For any <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, the <a href="../chapters/propositional-logic.html#def-implication">conditional</a> proposition <span class="math inline">\(P \Rightarrow Q\)</span> and its <a href="#/def-contrapositive">contrapositive</a> <span class="math inline">\(\neg Q \Rightarrow \neg P\)</span> are <a href="../chapters/equivalence-negation.html#def-logically-equivalent">logically equivalent</a>:</p>
 <p><span id="eqn-8d5ddc1f" class="equation-anchor-auto"><span class="math display">\[
 (P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P).
 \]</span></span></p>

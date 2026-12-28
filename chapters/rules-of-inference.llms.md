@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 > **NOTE:**
 >
@@ -122,11 +122,11 @@ Last modified: 2026-12-27 16:26:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Two uses of “premise” and “conclusion”). The premise and conclusion of a conditional $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)) are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 1](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
+> *Remark 2* (Two uses of “premise” and “conclusion”). The [premise](../chapters/propositional-logic.llms.md#def-implication-premise) and [conclusion](../chapters/propositional-logic.llms.md#def-implication-conclusion) of a [conditional](../chapters/propositional-logic.llms.md#def-implication) $P \Rightarrow Q$ are its parts $P$ and $Q$. The premises and conclusion of an [argument](#def-logical-argument) are whole propositions: in the argument of [Exercise 1](#exr-valid-arguments), the premises are $P \Rightarrow Q$ and $P$, and the conclusion is $Q$.
 
 > **NOTE:**
 >
-> **Definition 4 (Logical entailment, logical consequence, deductive consequence)** Propositions or predicates $P_1, \ldots, P_n$ ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition), [Definition: Predicate](../chapters/propositional-logic.llms.md#def-predicate)) **logically entail** [\[1\]](#ref-wikipedia_logical_consequence) a proposition or predicate $Q$ when every choice of values for their variables that makes all of $P_1, \ldots, P_n$ true also makes $Q$ true. Then $Q$ is a **[logical consequence](https://en.wikipedia.org/wiki/Logical_consequence)**, or **[deductive](https://en.wiktionary.org/wiki/deductive) [consequence](https://en.wiktionary.org/wiki/consequence)**, of $P_1, \ldots, P_n$.
+> **Definition 4 (Logical entailment, logical consequence, deductive consequence)** Propositions or predicates $P_1, \ldots, P_n$ ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition), [Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)) **logically entail** [\[1\]](#ref-wikipedia_logical_consequence) a proposition or predicate $Q$ when every choice of values for their variables that makes all of $P_1, \ldots, P_n$ true also makes $Q$ true. Then $Q$ is a **[logical consequence](https://en.wikipedia.org/wiki/Logical_consequence)**, or **[deductive](https://en.wiktionary.org/wiki/deductive) [consequence](https://en.wiktionary.org/wiki/consequence)**, of $P_1, \ldots, P_n$.
 
 > **NOTE:**
 >
@@ -411,12 +411,12 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> *Remark 4* (Affirming the consequent). The [argument form](#def-argument-form) of [Exercise 2](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the consequent $Q$ of $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a rule of inference ([Definition 7](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false. It reads like [modus ponens](#thm-inference-rules), which is why it is a common mistake.
+> *Remark 4* (Affirming the consequent). The [argument form](#def-argument-form) of [Exercise 2](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the [consequent](../chapters/propositional-logic.llms.md#def-implication-conclusion) $Q$ of $P \Rightarrow Q$. It is not a rule of inference ([Definition 7](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false. It reads like [modus ponens](#thm-inference-rules), which is why it is a common mistake.
 
 > **NOTE:**
 >
 > *Remark 5* (Denying the antecedent). The [argument form](#def-argument-form) $$\frac{P \Rightarrow Q, \quad \neg P}{\neg Q}
-> \tag{3}$$ is called denying the antecedent, since its second [premise](#def-premise) denies the antecedent $P$ of $P \Rightarrow Q$ ([Remark: Names for the parts, and other notation](../chapters/propositional-logic.llms.md#rem-implies-terms)). It is not a [rule of inference](#def-rule-of-inference) either: it fails for the same values of $P$ and $Q$ as [affirming the consequent](#rem-fallacies). It reads like [modus tollens](#thm-inference-rules), which is why it is a common mistake.
+> \tag{3}$$ is called denying the antecedent, since its second [premise](#def-premise) denies the [antecedent](../chapters/propositional-logic.llms.md#def-implication-premise) $P$ of $P \Rightarrow Q$. It is not a [rule of inference](#def-rule-of-inference) either: it fails for the same values of $P$ and $Q$ as [affirming the consequent](#rem-fallacies). It reads like [modus tollens](#thm-inference-rules), which is why it is a common mistake.
 
 > **NOTE:**
 >

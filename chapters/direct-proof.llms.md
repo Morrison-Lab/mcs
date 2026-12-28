@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-27 16:26:42 (PST)
+Last modified: 2026-12-27 17:10:52 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -38,7 +38,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 > After this chapter, you can:
 >
 > - tell a [definition](#def-definition), an [axiom](#def-axiom), a [theorem](#def-theorem), a [lemma](#def-lemma), and a [corollary](#def-corollary) apart;
-> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implies) about [even and odd](../chapters/divisibility.llms.md#def-even-odd) [integers](../chapters/divisibility.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
+> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implication) about [even and odd](../chapters/divisibility.llms.md#def-even-odd) [integers](../chapters/divisibility.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
 > - split a [proof](#def-proof) into cases with a [proof by cases](#def-proof-by-cases);
 > - [annotate each step](#sec-annotate-each-step) of a proof with the definition, [result](#def-result), or rule it uses.
 
@@ -210,7 +210,9 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Example 6 (A proposition that is a result, and one that is not)** “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
+> **Example 6 (A result and a false proposition)**  
+>
+> “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
 
 > **NOTE:**
 >
