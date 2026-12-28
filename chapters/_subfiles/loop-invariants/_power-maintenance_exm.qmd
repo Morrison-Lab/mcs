@@ -4,14 +4,14 @@
 
 Suppose $I$ (@exm-power-invariant) and the [guard](#def-loop-guard) $k > 0$ hold at a test.
 Let $q = \floor{k / 2}$ and $r = k - 2q$, so $r$ is 1 if $k$ is [odd](#def-odd) and 0 if [even](#def-even-odd).
-The body sets `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
+The body changes `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
 
 $$
 b t^r \cdot \paren{t^2}^q = b \cdot t^{2q + r}.
 $$ {#eq-power-step}
 
-The exponent $2q + r$ is $k$, so by part (b) the new product is still $a^m$.
-Since $q$ is a nonnegative integer, $I$ holds at the next test,
+Since $2q + r = k$, part (b) makes the new product $a^m$.
+Since $q$ is a [nonnegative integer](#def-nonnegative-integers), $I$ holds at the next test,
 and by @thm-loop-invariant it is a [loop invariant](#def-loop-invariant) of `power`.
 
 :::
