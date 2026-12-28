@@ -1,0 +1,34 @@
+::: {#thm-pascal-rule}
+#### Pascal's rule: $\binomial{n}{k}$ equals $\binomial{n - 1}{k - 1} + \binomial{n - 1}{k}$
+
+Let $n$ be an [integer](#def-integers),
+and let $k$ be a [positive integer](#def-positive-integer) less than $n$.
+Then the [binomial coefficient](#def-binomial-coefficient) $\binomial{n}{k}$ equals
+the sum of the binomial coefficients $\binomial{n - 1}{k - 1}$ and $\binomial{n - 1}{k}$:
+
+$$
+\binomial{n}{k} = \binomial{n - 1}{k - 1} + \binomial{n - 1}{k}.
+$$ {#eq-pascal-rule}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $A$ be a [finite set](#def-finite-set) with $n$ [elements](#def-element),
+and pick one element $a$ of $A$.
+Sort the [subsets](#def-subset) of $A$ with $k$ elements into two kinds.
+
+A subset that contains $a$ is $a$ together with $k - 1$ elements of $\setdiff{A}{\set{a}}$,
+which has $n - 1$ elements.
+So there are $\binomial{n - 1}{k - 1}$ subsets of this kind.
+
+A subset that does not contain $a$ is a subset of $\setdiff{A}{\set{a}}$ with $k$ elements.
+So there are $\binomial{n - 1}{k}$ subsets of this kind.
+
+No subset is of both kinds,
+so by the [addition principle](#thm-addition-principle)
+$A$ has $\binomial{n - 1}{k - 1} + \binomial{n - 1}{k}$ subsets with $k$ elements in all.
+
+:::
