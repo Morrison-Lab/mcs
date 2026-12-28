@@ -8,19 +8,18 @@ $$
 \binomial{n}{k} = \binomial{n - 1}{k - 1} + \binomial{n - 1}{k}.
 $$ {#eq-pascal-rule}
 
-The edges of the range are $\binomial{n}{0} = 1$ and $\binomial{n}{n} = 1$,
-since the only [subset](#def-subset) with no elements is the [empty set](#def-empty-set),
-and the only subset with all $n$ elements is the whole [set](#def-set).
-With these two edges,
-@eq-pascal-rule gives every [binomial coefficient](#def-binomial-coefficient)
-from the ones with a smaller $n$,
-so it is a [recursive](#def-recursive-definition) way to compute them.
+Also, $\binomial{n}{0} = 1$ and $\binomial{n}{n} = 1$ for every [nonnegative integer](#def-nonnegative-integers) $n$.
 
 :::
 
 ::: proof
 
-Let $A$ be a [finite set](#def-finite-set) with $n$ elements,
+Let $A$ be a [finite set](#def-finite-set) with $n$ [elements](#def-element).
+The only [subset](#def-subset) of $A$ with no elements is the [empty set](#def-empty-set),
+and the only subset with all $n$ elements is $A$ itself,
+so $\binomial{n}{0} = 1$ and $\binomial{n}{n} = 1$.
+
+Now let $0 < k < n$,
 and pick one element $a$ of $A$.
 Sort the subsets of $A$ with $k$ elements into two kinds.
 
