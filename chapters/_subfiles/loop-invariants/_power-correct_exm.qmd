@@ -1,6 +1,6 @@
 ::: {#exm-power-correct}
 #### `power` is correct
-<!-- no-figure: a termination argument; @tbl-power-trace already shows the values -->
+<!-- no-figure: a proof that a loop stops; there is no data or function to plot -->
 
 The loop of `power` (@exr-power-trace) stops.
 At every test `k` is a [nonnegative integer](#def-nonnegative-integers), by part (a) of @exm-power-invariant.
@@ -17,7 +17,7 @@ b
 &= b \cdot t^0 && \text{($t^0 = 1$)} \\
 &= a^m, && \text{(part (b) with $k = 0$)}
 \end{aligned}
-$$
+$$ {#eq-power-result}
 
 so `power(a, m)` returns $a^m$.
 

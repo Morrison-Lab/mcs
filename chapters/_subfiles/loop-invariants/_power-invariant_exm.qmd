@@ -1,6 +1,6 @@
 ::: {#exm-power-invariant}
 #### A loop invariant for `power`
-<!-- no-figure: an algebraic check of an invariant; @tbl-power-trace already shows the values -->
+<!-- no-figure: an algebraic proof of an invariant; there is no data or function to plot -->
 
 In @sol-power-trace, the product $b \cdot t^k$ stays equal to $a^m$.
 So let $I$ be the [statement](#def-proposition) made of two parts:
@@ -19,7 +19,7 @@ b \cdot t^k
 &= 1 \cdot a^m && \text{(the first values)} \\
 &= a^m.
 \end{aligned}
-$$
+$$ {#eq-power-init}
 
 **Maintenance.**
 Suppose $I$ and the [guard](#def-loop-guard) $k > 0$ hold at a test.
@@ -38,7 +38,7 @@ b t \cdot \paren{t^2}^q
 &= b \cdot t^{2q + 1} && \text{(laws of exponents)} \\
 &= b \cdot t^k. && \text{($k = 2q + 1$)}
 \end{aligned}
-$$
+$$ {#eq-power-odd}
 
 **When $k$ is [even](#def-even-odd).**
 Then $k = 2q$.
@@ -51,7 +51,7 @@ b \cdot \paren{t^2}^q
 &= b \cdot t^{2q} && \text{(laws of exponents)} \\
 &= b \cdot t^k. && \text{($k = 2q$)}
 \end{aligned}
-$$
+$$ {#eq-power-even}
 
 In both cases the new product equals the old one, which is $a^m$ by (b).
 So by @thm-loop-invariant, $I$ is a [loop invariant](#def-loop-invariant) of `power`.
