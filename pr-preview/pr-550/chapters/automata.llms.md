@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 23:06:56 (PST)
+Last modified: 2026-12-27 23:33:56 (PST)
 
 This chapter moved to [*Discrete Structures for Computing*](https://morrison-lab.github.io/dsc/) on 2026-12-08. Read it at [State Machines and Finite Automata](https://morrison-lab.github.io/dsc/chapters/automata.html).
 

@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-27 23:06:56 (PST)
+Last modified: 2026-12-27 23:33:56 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -43,7 +43,7 @@ flowchart TB
 >
 > Everything else is new: the algorithms, the exercises, the examples, the theorems and their proofs.
 >
-> The section on [fast exponentiation](#sec-fast-exponentiation) is adapted from Section 14.2 of [*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/Section14_2.html) by L.J. Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This adaptation is shared under the same license. The book proves correct a fast algorithm for $a^m$ modulo $n$. Here the algorithm computes $a^m$ itself. The trace, the invariant proof, and the termination proof are new.
+> The [Fast exponentiation](#sec-fast-exponentiation) section adapts Section 14.2 of [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/Section14_2.html) by L.J. Miller (2019, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)), under the same license. The book works modulo $n$, and the trace and proofs here are new.
 
 > **NOTE:**
 >
