@@ -1,0 +1,44 @@
+::: {#exm-pascal-triangle}
+#### Pascal's rule builds the binomial coefficients row by row
+<!-- no-figure: the table is the picture; a plot would repeat it -->
+
+Write the [binomial coefficients](#def-binomial-coefficient) $\binomial{n}{k}$ in a table,
+with one row for each $n$ and one column for each $k$ from $0$ to $n$.
+Each row starts and ends with $1$.
+By [Pascal's rule](#thm-pascal-rule),
+each other entry is the sum of the entry just above it
+and the entry above and one column to the left.
+@tbl-pascal-triangle shows the rows for $n$ from $0$ to $6$.
+
+::: {#tbl-pascal-triangle}
+
+| $n$ | $k = 0$ | $k = 1$ | $k = 2$ | $k = 3$ | $k = 4$ | $k = 5$ | $k = 6$ |
+|----:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|
+| 0   | 1       |         |         |         |         |         |         |
+| 1   | 1       | 1       |         |         |         |         |         |
+| 2   | 1       | 2       | 1       |         |         |         |         |
+| 3   | 1       | 3       | 3       | 1       |         |         |         |
+| 4   | 1       | 4       | 6       | 4       | 1       |         |         |
+| 5   | 1       | 5       | 10      | 10      | 5       | 1       |         |
+| 6   | 1       | 6       | 15      | 20      | 15      | 6       | 1       |
+
+The binomial coefficients $\binomial{n}{k}$ for $n$ from $0$ to $6$, built with Pascal's rule.
+
+:::
+
+For example, the row for $n = 6$ gives
+
+$$
+\binomial{6}{3} = \binomial{5}{2} + \binomial{5}{3} = 10 + 10 = 20.
+$$ {#eq-pascal-six-three}
+
+The [formula for binomial coefficients](#thm-binomial-formula) gives the same count:
+
+$$
+\binomial{6}{3} = \frac{\factorial{6}}{\factorial{3} \, \factorial{3}} = \frac{720}{36} = 20.
+$$ {#eq-pascal-six-three-formula}
+
+The rule uses only additions,
+while the formula multiplies large numbers and then divides.
+
+:::
