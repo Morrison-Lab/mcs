@@ -53,4 +53,8 @@ checks:
   check-submodule-includes: false
   check-swallowed-citations: false
   check-tautological-equations: false
+  # Editing any line of a div checks the whole div, so an old div gets its
+  # term links when someone next edits it.
+  check-term-links:
+    touched-divs: true
   check-title-references: false
