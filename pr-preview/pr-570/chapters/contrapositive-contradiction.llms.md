@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-29 04:44:51 (PST)
+Last modified: 2026-12-29 05:06:02 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -111,7 +111,7 @@ flowchart TB
 > The [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: A true proposition with a false converse](../chapters/propositional-logic.llms.md#exm-converse) has:
 >
 > - converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)): “if $n$ is even, then $n$ is a multiple of $4$”, which is false;
-> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because the original proposition is true: at each [integer](../chapters/divisibility.llms.md#def-integers) $n$, [Theorem 1](#thm-contrapositive) gives the two propositions the same truth value, so a value of $n$ that made the contrapositive false would make the original false too.
+> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/divisibility.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-29 04:44:51 (PST)
+Last modified: 2026-12-29 05:06:02 (PST)
 
 > **NOTE:**
 >
@@ -632,7 +632,9 @@ Last modified: 2026-12-29 04:44:51 (PST)
 
 > **NOTE:**
 >
-> **Exercise 14 (Check a biconditional)** Is “$n$ is even if and only if $n$ is divisible by $3$” true or false when $n = 6$? When $n = 4$? When $n = 5$?
+> **Exercise 14 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/divisibility.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
+>
+> Which of the three biconditionals are true?
 
 > **NOTE:**
 >
