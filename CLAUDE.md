@@ -67,7 +67,8 @@ Authoritative style guides:
   They began as verbatim copies of the `mds` files, which are named `_<type>-<stem>.qmd`;
   the rename changed no content, so every `#id` survives
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here;
+  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
+  each gha list it names also updates the lab extensions that this site has;
   the same files serve mcs, ifp, dsc, and csci201).
   `watch-callouts.lua` folds and anchors each Watch (`.videos`) and Read (`.reading`) callout.
   The site lists it by path, before custom-callout.
