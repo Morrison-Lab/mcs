@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 05:27:22 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 05:52:47 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -837,7 +837,18 @@
 </section></section><section><section id="sec-conditionals" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Conditionals</h1>
 
-</section><section class="slide level2"><div id="exr-broken-promise" class="theorem exercise">
+</section><section class="slide level2"><aside class="notes"><p>Many claims in math begin with “if”. Before we define that form, we ask when an everyday “if” sentence turns out to be false.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="exr-broken-promise" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (When is a promise broken?)</strong></span> A parent tells a child, “If you clean your room, then you get dessert.” In which of these four situations did the parent break the promise?</p>
 <table class="caption-top">
 <thead><tr class="header">
@@ -869,12 +880,34 @@
 <p>When the room was not cleaned, the promise says nothing about dessert, so the parent kept it whether or not dessert came.</p>
 <p>Writing <span class="math inline">\(P\)</span> for “you clean your room” and <span class="math inline">\(Q\)</span> for “you get dessert”, the promise “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is false only when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false.</p>
 </div>
-</section><section class="slide level2"><div id="def-implies" class="theorem definition">
+</section><section class="slide level2"><aside class="notes"><p>Only one of the four situations breaks the promise. We now make that the rule for every “if, then” sentence.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="def-implies" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Implies)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a connective is defined by its truth values, which the sentence gives -->
 <p><strong>Implies</strong> is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Rightarrow Q\)</span> (“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”, or “<span class="math inline">\(P\)</span> implies <span class="math inline">\(Q\)</span>”), which is false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, and true otherwise <span class="citation" data-cites="wiktionary_implies wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[21]</a>, <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. Many textbooks use <span class="math inline">\(P \rightarrow Q\)</span> instead.</p>
 </div>
-</section><section class="slide level2"><div id="def-implication" class="theorem definition">
+</section><section class="slide level2"><aside class="notes"><p><a href="#/def-implies">“Implies”</a> names the <a href="#/def-logical-connective">connective</a>. We also need a name for the whole sentence that it builds.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="def-implication" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Implication, conditional)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: names a kind of proposition by its form, which has no symbol of its own -->
 <p>An <strong>implication</strong>, also called a <strong>conditional</strong>, is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Rightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions or <a href="#/def-predicate">predicates</a> <span class="citation" data-cites="wiktionary_implication wiktionary_conditional"><a href="#/references" role="doc-biblioref" onclick="">[23]</a>, <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-implies">“implies”</a> builds it from them.</p>
@@ -884,7 +917,18 @@
 <p>Trefor Bazett explains why a conditional with a false hypothesis is true in <a href="https://www.youtube.com/watch?v=AQ0f4rsbsrQ">Vacuously True Statements</a> (2 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 <p>Luvreet Sangha defines the conditional and the biconditional in <a href="https://www.youtube.com/watch?v=1NeFXnIHBC4">1.1.3 Conditional and Biconditional</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-implication-premise" class="theorem definition">
+</section><section class="slide level2"><aside class="notes"><p>An <a href="#/def-implication">implication</a> has two parts. They play different roles, so each one gets a name.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="def-implication-premise" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Premise of an implication, hypothesis, antecedent)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: this is a part of one implication; #def-premise is a part of a logical argument -->
 <!-- def-prose-ok: names a part of a formula, which has no symbol of its own -->
@@ -897,7 +941,18 @@
 <!-- def-prose-ok: names a part of a formula, which has no symbol of its own -->
 <p>The <strong>conclusion</strong> of an <a href="#/def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span>, also called the <strong>consequent</strong>, is the <a href="#/def-proposition">proposition</a> or <a href="#/def-predicate">predicate</a> <span class="math inline">\(Q\)</span> <span class="citation" data-cites="wiktionary_consequent wikipedia_consequent"><a href="#/references" role="doc-biblioref" onclick="">[29]</a>, <a href="#/references" role="doc-biblioref" onclick="">[30]</a></span>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-implies" class="theorem example">
+</section><section class="slide level2"><aside class="notes"><p>With both parts named, we can find the truth value of an “if, then” sentence by checking one part at a time.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="exm-implies" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Implications with a true and a false premise)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the truth values of three propositions, which a picture would not show -->
 <p>By the definition of <a href="#/def-implies">implies</a>, the truth value of each <a href="#/def-implication">implication</a> depends only on whether its <a href="#/def-implication-premise">premise</a> and its <a href="#/def-implication-conclusion">conclusion</a> are true:</p>
@@ -910,7 +965,18 @@
 <span class="math inline">\((3 &gt; 4) \Rightarrow (3 &gt; 5)\)</span> is true: the premise <span class="math inline">\(3 &gt; 4\)</span> is false, so the implication is true whatever the conclusion.</li>
 </ul>
 </div>
-</section><section class="slide level2"><div id="exr-false-premise" class="theorem exercise">
+</section><section class="slide level2"><aside class="notes"><p>What does the definition of <a href="#/def-implies">implies</a> say when the <a href="#/def-implication-premise">premise</a> is false? <a href="#/exr-false-premise" class="quarto-xref">Exercise&nbsp;9</a> and <a href="#/exr-false-premise-true-conclusion" class="quarto-xref">Exercise&nbsp;10</a> practice that case.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="exr-false-premise" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (A false premise)</strong></span> Is this proposition true or false?</p>
 <blockquote>
 <p>If <span class="math inline">\(7\)</span> is even, then <span class="math inline">\(7\)</span> is divisible by <span class="math inline">\(4\)</span>.</p>
@@ -928,7 +994,18 @@
 </section><section class="slide level2"><div id="sol-false-premise-true-conclusion" class="proof solution">
 <p><span class="proof-title"><em>Solution 10</em>. </span>The proposition is true. The premise “<span class="math inline">\(7\)</span> is even” is false, so the <a href="#/def-implication">implication</a> is true whatever its conclusion says. Here the conclusion, “<span class="math inline">\(7\)</span> is odd”, is true, and that does not matter either: the answer is the same as in <a href="#/exr-false-premise" class="quarto-xref">Exercise&nbsp;9</a>, whose conclusion is false.</p>
 </div>
-</section><section class="slide level2"><div id="def-vacuously-true-implication" class="theorem definition">
+</section><section class="slide level2"><aside class="notes"><p><a href="#/exr-false-premise" class="quarto-xref">Exercise&nbsp;9</a> and <a href="#/exr-false-premise-true-conclusion" class="quarto-xref">Exercise&nbsp;10</a> have the same false <a href="#/def-implication-premise">premise</a>, and that settles both answers. This case comes up often enough to have a name.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="def-vacuously-true-implication" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Vacuously true implication)</strong></span> &nbsp;</p>
 <!-- no-figure: names implications by the truth value of one part, which a picture would not show -->
 <!-- local-definition-ok: this is about one implication with a false premise; #def-vacuous-truth is about "every element of A" for an empty A -->
@@ -948,7 +1025,18 @@
 <li>Look at the cases where <span class="math inline">\(P\)</span> is true; they are the only cases where <span class="math inline">\(P \Rightarrow Q\)</span> can be false.</li>
 </ul>
 </div>
-</section><section class="slide level2"><div id="def-implication-predicates" class="theorem definition">
+</section><section class="slide level2"><aside class="notes"><p>So far, both parts of each <a href="#/def-implication">implication</a> were <a href="#/def-proposition">propositions</a>. In math, the parts often contain a variable, so we need to say when such an implication is true.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div id="def-implication-predicates" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Implication between predicates)</strong></span> &nbsp;</p>
 <!-- no-figure: gives the truth value of a sentence, which a picture would not show -->
 <!-- def-prose-ok: defined by its truth values, which the sentence gives -->

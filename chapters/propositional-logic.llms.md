@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-29 05:27:22 (PST)
+Last modified: 2026-12-29 05:52:47 (PST)
 
 > **NOTE:**
 >
@@ -351,6 +351,8 @@ Last modified: 2026-12-29 05:27:22 (PST)
 
 # 3 Conditionals
 
+Many claims in math begin with “if”. Before we define that form, we ask when an everyday “if” sentence turns out to be false.
+
 > **NOTE:**
 >
 > **Exercise 8 (When is a promise broken?)** A parent tells a child, “If you clean your room, then you get dessert.” In which of these four situations did the parent break the promise?
@@ -370,11 +372,15 @@ Last modified: 2026-12-29 05:27:22 (PST)
 >
 > Writing $P$ for “you clean your room” and $Q$ for “you get dessert”, the promise “if $P$, then $Q$” is false only when $P$ is true and $Q$ is false.
 
+Only one of the four situations breaks the promise. We now make that the rule for every “if, then” sentence.
+
 > **NOTE:**
 >
 > **Definition 9 (Implies)**  
 >
 > **Implies** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”), which is false when $P$ is true and $Q$ is false, and true otherwise [\[21\]](#ref-wiktionary_implies), [\[22\]](#ref-wikipedia_material_conditional). Many textbooks use $P \rightarrow Q$ instead.
+
+[“Implies”](#def-implies) names the [connective](#def-logical-connective). We also need a name for the whole sentence that it builds.
 
 > **NOTE:**
 >
@@ -390,6 +396,8 @@ Last modified: 2026-12-29 05:27:22 (PST)
 >
 > Luvreet Sangha defines the conditional and the biconditional in [1.1.3 Conditional and Biconditional](https://www.youtube.com/watch?v=1NeFXnIHBC4) (11 min) [\[7\]](#ref-sangha2024discrete).
 
+An [implication](#def-implication) has two parts. They play different roles, so each one gets a name.
+
 > **NOTE:**
 >
 > **Definition 11 (Premise of an implication, hypothesis, antecedent)**  
@@ -402,6 +410,8 @@ Last modified: 2026-12-29 05:27:22 (PST)
 >
 > The **conclusion** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **consequent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $Q$ [\[29\]](#ref-wiktionary_consequent), [\[30\]](#ref-wikipedia_consequent).
 
+With both parts named, we can find the truth value of an “if, then” sentence by checking one part at a time.
+
 > **NOTE:**
 >
 > **Example 10 (Implications with a true and a false premise)**  
@@ -411,6 +421,8 @@ Last modified: 2026-12-29 05:27:22 (PST)
 > - $(3 > 2) \Rightarrow (3 > 1)$ is true: the premise $3 > 2$ is true and the conclusion $3 > 1$ is true.
 > - $(3 > 2) \Rightarrow (3 > 4)$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
 > - $(3 > 4) \Rightarrow (3 > 5)$ is true: the premise $3 > 4$ is false, so the implication is true whatever the conclusion.
+
+What does the definition of [implies](#def-implies) say when the [premise](#def-implication-premise) is false? [Exercise 9](#exr-false-premise) and [Exercise 10](#exr-false-premise-true-conclusion) practice that case.
 
 > **NOTE:**
 >
@@ -432,6 +444,8 @@ Last modified: 2026-12-29 05:27:22 (PST)
 >
 > *Solution 10*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 9](#exr-false-premise), whose conclusion is false.
 
+[Exercise 9](#exr-false-premise) and [Exercise 10](#exr-false-premise-true-conclusion) have the same false [premise](#def-implication-premise), and that settles both answers. This case comes up often enough to have a name.
+
 > **NOTE:**
 >
 > **Definition 13 (Vacuously true implication)**  
@@ -451,6 +465,8 @@ Last modified: 2026-12-29 05:27:22 (PST)
 > - Apply the definition ([Definition 9](#def-implies)) rather than intuition about the sentence.
 > - Read $P \Rightarrow Q$ as a promise, as in [Exercise 8](#exr-broken-promise).
 > - Look at the cases where $P$ is true; they are the only cases where $P \Rightarrow Q$ can be false.
+
+So far, both parts of each [implication](#def-implication) were [propositions](#def-proposition). In math, the parts often contain a variable, so we need to say when such an implication is true.
 
 > **NOTE:**
 >
