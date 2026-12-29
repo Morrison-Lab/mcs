@@ -16,13 +16,13 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-29 03:43:12 (PST)
+Last modified: 2026-12-29 04:05:31 (PST)
 
 > **NOTE:**
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Sets 0” to “Sets 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. These come from those notes:
 >
-> - union, intersection, difference, complement and the universal set (with its example of the even integers), with their other notations;
+> - union, intersection, difference, complement and the [universal set](#def-universal-set) (with its example of the even integers), with their other notations;
 > - Venn diagrams.
 >
 > The sections follow the order of those notes: union, intersection, and difference come before [complements](#def-complement). The definition and example of an [Euler diagram](#def-euler-diagram) and the exercises are new.
@@ -181,11 +181,27 @@ Last modified: 2026-12-29 03:43:12 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The universal set). The set $S$ in [Definition 6](#def-complement) is sometimes called the *universal set*. Which universal set to use depends on the context: for a set of even integers it might be $\mathbb{Z}$, and for a set of letters it might be the 26 letters of the alphabet.
+> **Definition 7 (Universal set, universe)**  
+>
+> A **universal set** (also called a **universe**) for a group of [sets](../chapters/sets.llms.md#def-set) is a set $S$ that has every one of them as a [subset](../chapters/subsets.llms.md#def-subset) [\[6\]](#ref-wikipedia_complement_set_theory), [\[8\]](#ref-wiktionary_universal_set), [\[9\]](#ref-wiktionary_universe). The [complement](#def-complement) of each of them is taken in $S$.
 
 > **NOTE:**
 >
-> **Example 3 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
+> **Example 3 (A universal set for the even integers)** For the [set](../chapters/sets.llms.md#def-set) of [even integers](../chapters/divisibility.llms.md#def-even-odd), the [universal set](#def-universal-set) might be the set of all [integers](../chapters/divisibility.llms.md#def-integers). Then the [complement](#def-complement) is the set of [odd integers](../chapters/divisibility.llms.md#def-odd) ([Figure 1](#fig-universal-set)).
+>
+> [![A shaded rectangle labeled with the set of all integers holds an unshaded circle labeled E. The even numbers -2, 0, 4 and 6 are inside the circle. The odd numbers -3, 1, 5 and 9 are outside it, in the shaded part, which is labeled as the complement of E.](set-operations_files/figure-html/universal-set-plot-1.png)](set-operations_files/figure-html/universal-set-plot-1.png "Figure 1: The even integers, E, in the universal set of all integers, with a few numbers written in. The shaded region is the complement, E^c.")
+>
+> Figure 1: The [even integers](../chapters/divisibility.llms.md#def-even-odd), $E$, in the [universal set](#def-universal-set) of all [integers](../chapters/divisibility.llms.md#def-integers), with a few numbers written in. The shaded region is the [complement](#def-complement), $E^c$.
+
+> **NOTE:**
+>
+> **Example 4 (A universal set for the vowels)**  
+>
+> For the [set](../chapters/sets.llms.md#def-set) of vowels, the [universal set](#def-universal-set) might be the set of the 26 letters from A to Z. Then the [complement](#def-complement) is the set of consonants.
+
+> **NOTE:**
+>
+> **Example 5 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
 >
 > - The complement of the even rolls $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, the odd rolls.
 > - The complement of $S$ itself is $S^c = \emptyset$, and the complement of $\emptyset$ is $\emptyset^c = S$.
@@ -194,17 +210,17 @@ Last modified: 2026-12-29 03:43:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Venn diagram)**  
+> **Definition 8 (Venn diagram)**  
 >
-> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in [\[8\]](#ref-wikipedia_venn_diagram), [\[9\]](#ref-wiktionary_venn_diagram). Each region stands for the elements that are in exactly the sets whose curves surround it.
+> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in [\[10\]](#ref-wikipedia_venn_diagram), [\[11\]](#ref-wiktionary_venn_diagram). Each region stands for the elements that are in exactly the sets whose curves surround it.
 
 > **NOTE:**
 >
-> **Example 4 (Letters of two words)** Let $L$ be the set of letters in the word LOGIC, and $M$ the set of letters in the word MAGIC, inside the set $S$ of the 26 letters of the alphabet. [Figure 1](#fig-venn-letters) draws them.
+> **Example 6 (Letters of two words)** Let $L$ be the set of letters in the word LOGIC, and $M$ the set of letters in the word MAGIC, inside the set $S$ of the 26 letters of the alphabet. [Figure 2](#fig-venn-letters) draws them.
 >
-> [![A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C.](../images/venn-letters.png)](../images/venn-letters.png "Figure 1: The letters of LOGIC (L) and of MAGIC (M), with L \cap M shaded.")
+> [![A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C.](../images/venn-letters.png)](../images/venn-letters.png "Figure 2: The letters of LOGIC (L) and of MAGIC (M), with L \cap M shaded.")
 >
-> Figure 1: The letters of LOGIC ($L$) and of MAGIC ($M$), with $L \cap M$ shaded.
+> Figure 2: The letters of LOGIC ($L$) and of MAGIC ($M$), with $L \cap M$ shaded.
 >
 > - The shaded region, inside both circles, is $L \cap M = {\mathopen{}\left\{\text{G}, \text{I}, \text{C}\right\}\mathclose{}}$.
 > - The part of circle $L$ outside circle $M$ is $L \setminus M = {\mathopen{}\left\{\text{L}, \text{O}\right\}\mathclose{}}$.
@@ -223,16 +239,16 @@ Last modified: 2026-12-29 03:43:12 (PST)
 >
 > *Solution 6*.
 >
-> $9$ is in circle $T$ and outside circle $E$, as [Figure 2](#fig-venn-region) shows:
+> $9$ is in circle $T$ and outside circle $E$, as [Figure 3](#fig-venn-region) shows:
 >
 > - $9 = 3 \cdot 3$ is a multiple of $3$, so $9 \in T$;
 > - $9$ is not [even](../chapters/divisibility.llms.md#def-even-odd), so $9 \notin E$.
 >
 > That region is the [set difference](#def-set-difference) $T \setminus E$.
 >
-> [![A Venn diagram inside a rectangle labeled Z. Two circles overlap: E on the left and T on the right. The number 4 is in E only, 6 is in the overlap, 9 is in T only, in the shaded part, and 5 is outside both circles.](set-operations_files/figure-html/venn-region-plot-1.png)](set-operations_files/figure-html/venn-region-plot-1.png "Figure 2: A Venn diagram of the even integers, E, and the multiples of 3, T, with one number written in each region. The shaded region, T \setminus E, holds 9.")
+> [![A Venn diagram inside a rectangle labeled Z. Two circles overlap: E on the left and T on the right. The number 4 is in E only, 6 is in the overlap, 9 is in T only, in the shaded part, and 5 is outside both circles.](set-operations_files/figure-html/venn-region-plot-1.png)](set-operations_files/figure-html/venn-region-plot-1.png "Figure 3: A Venn diagram of the even integers, E, and the multiples of 3, T, with one number written in each region. The shaded region, T \setminus E, holds 9.")
 >
-> Figure 2: A [Venn diagram](#def-venn-diagram) of the [even integers](../chapters/divisibility.llms.md#def-even-odd), $E$, and the multiples of $3$, $T$, with one number written in each region. The shaded region, $T \setminus E$, holds $9$.
+> Figure 3: A [Venn diagram](#def-venn-diagram) of the [even integers](../chapters/divisibility.llms.md#def-even-odd), $E$, and the multiples of $3$, $T$, with one number written in each region. The shaded region, $T \setminus E$, holds $9$.
 
 > **NOTE:**
 >
@@ -252,43 +268,43 @@ Last modified: 2026-12-29 03:43:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Disjoint sets)** Two [sets](../chapters/sets.llms.md#def-set) $A$ and $B$ are **disjoint** if their [intersection](#def-intersection) is the [empty set](../chapters/sets.llms.md#def-empty-set):
+> **Definition 9 (Disjoint sets)** Two [sets](../chapters/sets.llms.md#def-set) $A$ and $B$ are **disjoint** if their [intersection](#def-intersection) is the [empty set](../chapters/sets.llms.md#def-empty-set):
 >
 > $$A \cap B = \emptyset$$
 
 > **NOTE:**
 >
-> **Example 5 (Two disjoint sets of die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are disjoint: no roll is in both. The sets ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are not, because $2$ is in both.
+> **Example 7 (Two disjoint sets of die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are disjoint: no roll is in both. The sets ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are not, because $2$ is in both.
 
 > **NOTE:**
 >
-> **Definition 9 (Pairwise disjoint sets, mutually disjoint sets)** Some [sets](../chapters/sets.llms.md#def-set) $A_1, A_2, \ldots$ (a list that may end or go on without end) are **pairwise disjoint** [\[10\]](#ref-wikipedia_disjoint_sets) (also called **mutually disjoint**) when every two of them are [disjoint](#def-disjoint-sets):
+> **Definition 10 (Pairwise disjoint sets, mutually disjoint sets)** Some [sets](../chapters/sets.llms.md#def-set) $A_1, A_2, \ldots$ (a list that may end or go on without end) are **pairwise disjoint** [\[12\]](#ref-wikipedia_disjoint_sets) (also called **mutually disjoint**) when every two of them are [disjoint](#def-disjoint-sets):
 >
 > $$A_i \cap A_j = \emptyset \quad \text{for all } i \neq j$$
 
 > **NOTE:**
 >
-> **Example 6 (Low, middle and high die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are [pairwise disjoint](#def-pairwise-disjoint): no roll is in more than one of them. The sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$ are not, because $2$ is in both the first and the third.
+> **Example 8 (Low, middle and high die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are [pairwise disjoint](#def-pairwise-disjoint): no roll is in more than one of them. The sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$ are not, because $2$ is in both the first and the third.
 
 > **NOTE:**
 >
-> **Definition 10 (Euler diagram)**  
+> **Definition 11 (Euler diagram)**  
 >
-> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of [\[11\]](#ref-wikipedia_euler_diagram), [\[12\]](#ref-wiktionary_euler_diagram). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
+> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of [\[13\]](#ref-wikipedia_euler_diagram), [\[14\]](#ref-wiktionary_euler_diagram). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
 
 > **NOTE:**
 >
-> **Example 7 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 4](#exm-venn-diagram), and let $C$ be the set of letters in the word COG. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 3](#fig-euler-letters) draws $C$ and $L$ both ways.
+> **Example 9 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 6](#exm-venn-diagram), and let $C$ be the set of letters in the word COG. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 4](#fig-euler-letters) draws $C$ and $L$ both ways.
 >
-> [![A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.](set-operations_files/figure-html/fig-euler-letters-1.png)](set-operations_files/figure-html/fig-euler-letters-1.png "Figure 3 (a): Venn diagram, with C \setminus L shaded")
+> [![A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.](set-operations_files/figure-html/fig-euler-letters-1.png)](set-operations_files/figure-html/fig-euler-letters-1.png "Figure 4 (a): Venn diagram, with C \setminus L shaded")
 >
 > \(a\) Venn diagram, with $C \setminus L$ shaded
 >
-> [![An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I.](set-operations_files/figure-html/fig-euler-letters-2.png)](set-operations_files/figure-html/fig-euler-letters-2.png "Figure 3 (b): Euler diagram")
+> [![An Euler diagram in a rectangle S: circle C lies inside circle L. Circle C holds C, O and G, and circle L outside C holds L and I.](set-operations_files/figure-html/fig-euler-letters-2.png)](set-operations_files/figure-html/fig-euler-letters-2.png "Figure 4 (b): Euler diagram")
 >
 > \(b\) Euler diagram
 >
-> Figure 3: The letters of LOGIC ($L$) and of COG ($C$), in a Venn diagram and in an Euler diagram.
+> Figure 4: The letters of LOGIC ($L$) and of COG ($C$), in a Venn diagram and in an Euler diagram.
 >
 > Show code
 >
@@ -324,24 +340,24 @@ Last modified: 2026-12-29 03:43:12 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Reading the two diagrams of COG and LOGIC).
+> *Remark 1* (Reading the two diagrams of COG and LOGIC).
 >
-> - The [Venn diagram](#def-venn-diagram) in [Figure 3 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
-> - The [Euler diagram](#def-euler-diagram) in [Figure 3 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
+> - The [Venn diagram](#def-venn-diagram) in [Figure 4 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
+> - The [Euler diagram](#def-euler-diagram) in [Figure 4 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
 >
-> A diagram can be both kinds. In [Example 4](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 1](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 10](#def-euler-diagram) too.
+> A diagram can be both kinds. In [Example 6](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 2](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 11](#def-euler-diagram) too.
 
 # 3 Truth sets of predicates
 
 > **NOTE:**
 >
-> **Definition 11 (Truth set)**  
+> **Definition 12 (Truth set)**  
 >
-> Let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. The **truth set** of $P(x)$ is the set of [elements](../chapters/sets.llms.md#def-element) of $S$ that make $P(x)$ true [\[13\]](#ref-wikipedia_truth_set). In [set-builder notation](../chapters/sets.llms.md#def-set-builder), it is ${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$.
+> Let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. The **truth set** of $P(x)$ is the set of [elements](../chapters/sets.llms.md#def-element) of $S$ that make $P(x)$ true [\[15\]](#ref-wikipedia_truth_set). In [set-builder notation](../chapters/sets.llms.md#def-set-builder), it is ${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$.
 
 > **NOTE:**
 >
-> **Example 8 (Truth sets of two predicates about die rolls)**  
+> **Example 10 (Truth sets of two predicates about die rolls)**  
 >
 > Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
 >
@@ -355,7 +371,7 @@ Last modified: 2026-12-29 03:43:12 (PST)
 >
 > **Exercise 8 (Truth sets of compound predicates about die rolls)**  
 >
-> Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die, and let $E = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $L = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ be the [truth sets](#def-truth-set) of “$x$ is even” and “$x$ is at most $3$”, as in [Example 8](#exm-truth-set). Three compound [predicates](../chapters/propositional-logic.llms.md#def-predicate) about a roll $x$ are:
+> Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die, and let $E = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $L = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ be the [truth sets](#def-truth-set) of “$x$ is even” and “$x$ is at most $3$”, as in [Example 10](#exm-truth-set). Three compound [predicates](../chapters/propositional-logic.llms.md#def-predicate) about a roll $x$ are:
 >
 > - “$x$ is even [and](../chapters/propositional-logic.llms.md#def-and) at most $3$”;
 > - “$x$ is even [or](../chapters/propositional-logic.llms.md#def-or) at most $3$”;
@@ -496,23 +512,23 @@ Last modified: 2026-12-29 03:43:12 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Entailment is a subset relation between truth sets)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$, and let $A = {{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}}$ and $B = {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}$ be their [truth sets](#def-truth-set). Then $P(x)$ [logically entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q(x)$ [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of $B$ [\[14\]](#ref-wikipedia_logical_consequence):
+> **Corollary 1 (Entailment is a subset relation between truth sets)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. Then $P(x)$ [logically entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q(x)$ [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) the [truth set](#def-truth-set) of $P(x)$ is a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of $Q(x)$ [\[16\]](#ref-wikipedia_logical_consequence):
 >
 > $${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \subseteq {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}.
 > \tag{7}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem: Entailment is implication with no exception](../chapters/rules-of-inference.llms.md#thm-entailment-implication), $P(x)$ [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q(x)$ exactly when $\forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}$ is true. By [Theorem 2](#thm-truth-sets-implication), that is true exactly when $A \subseteq B$.
+> *Proof*. By [Theorem: Entailment is implication with no exception](../chapters/rules-of-inference.llms.md#thm-entailment-implication), $P(x)$ [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q(x)$ exactly when $\forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}$ is true. By [Theorem 2](#thm-truth-sets-implication), that is true exactly when [Equation 7](#eq-entailment-subset) holds.
 
 > **NOTE:**
 >
-> **Example 9 (Entailment between inequalities)** Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [real numbers](../chapters/sets.llms.md#def-real-numbers). The [truth set](#def-truth-set) of “$x < 0$” is the [unbounded interval](../chapters/subsets.llms.md#def-unbounded-interval) $(-\infty, 0)$, and the truth set of “$x < 3$” is $(-\infty, 3)$. So [Corollary 1](#cor-entailment-subset) turns each question about [entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) into a question about two [intervals](../chapters/subsets.llms.md#def-interval):
+> **Example 11 (Entailment between inequalities)** Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [real numbers](../chapters/sets.llms.md#def-real-numbers). The [truth set](#def-truth-set) of “$x < 0$” is the [unbounded interval](../chapters/subsets.llms.md#def-unbounded-interval) $(-\infty, 0)$, and the truth set of “$x < 3$” is $(-\infty, 3)$. So [Corollary 1](#cor-entailment-subset) turns each question about [entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) into a question about two [intervals](../chapters/subsets.llms.md#def-interval):
 >
 > - “$x < 0$” [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x < 3$”, because $(-\infty, 0) \subseteq (-\infty, 3)$.
 > - “$x < 3$” does not entail “$x < 0$”, because $(-\infty, 3) \not\subseteq (-\infty, 0)$: the number $1$ is in $(-\infty, 3)$ but not in $(-\infty, 0)$.
 >
-> [Figure 4](#fig-entailment-subset) draws both intervals.
+> [Figure 5](#fig-entailment-subset) draws both intervals.
 >
 > Show code
 >
@@ -552,16 +568,16 @@ Last modified: 2026-12-29 03:43:12 (PST)
 >   ggplot2::theme_minimal(base_size = 13)
 > ```
 >
-> [![Two horizontal rays above one number line, each starting at a hollow dot and pointing left. The top ray starts at 0 and the bottom ray starts at 3. All of the top ray lies directly above the bottom ray. A dashed vertical line at 1 crosses the bottom ray and passes to the right of the top ray.](set-operations_files/figure-html/entailment-subset-plot-1.png)](set-operations_files/figure-html/entailment-subset-plot-1.png "Figure 4: The truth set of each inequality in Example 9. A hollow dot marks an endpoint the interval leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at 1 crosses the bottom ray and misses the top one.")
+> [![Two horizontal rays above one number line, each starting at a hollow dot and pointing left. The top ray starts at 0 and the bottom ray starts at 3. All of the top ray lies directly above the bottom ray. A dashed vertical line at 1 crosses the bottom ray and passes to the right of the top ray.](set-operations_files/figure-html/entailment-subset-plot-1.png)](set-operations_files/figure-html/entailment-subset-plot-1.png "Figure 5: The truth set of each inequality in Example 11. A hollow dot marks an endpoint the interval leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at 1 crosses the bottom ray and misses the top one.")
 >
-> Figure 4: The [truth set](#def-truth-set) of each [inequality](../chapters/divisibility.llms.md#def-inequality) in [Example 9](#exm-entailment-subset). A hollow dot marks an [endpoint](../chapters/subsets.llms.md#def-interval) the [interval](../chapters/subsets.llms.md#def-interval) leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at $1$ crosses the bottom ray and misses the top one.
+> Figure 5: The [truth set](#def-truth-set) of each [inequality](../chapters/divisibility.llms.md#def-inequality) in [Example 11](#exm-entailment-subset). A hollow dot marks an [endpoint](../chapters/subsets.llms.md#def-interval) the [interval](../chapters/subsets.llms.md#def-interval) leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at $1$ crosses the bottom ray and misses the top one.
 
 > **NOTE:**
 >
-> - Devlin [\[15\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
-> - Halmos [\[16\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
-> - Enderton [\[17\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
-> - Barker-Plummer et al. [\[18\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
+> - Devlin [\[17\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
+> - Halmos [\[18\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
+> - Enderton [\[19\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
+> - Barker-Plummer et al. [\[20\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
 >
 > For optional practice proving facts about subsets, unions, intersections and complements, the [Set Theory Game](../chapters/set-proofs.llms.md#rem-set-theory-game) checks each proof in Lean.
 >
@@ -577,11 +593,12 @@ Last modified: 2026-12-29 03:43:12 (PST)
 - [Definition 4 (Intersection of a family of sets)](#def-indexed-intersection)
 - [Definition 5 (Set difference)](#def-set-difference)
 - [Definition 6 (Complement)](#def-complement)
-- [Definition 7 (Venn diagram)](#def-venn-diagram)
-- [Definition 8 (Disjoint sets)](#def-disjoint-sets)
-- [Definition 9 (Pairwise disjoint sets, mutually disjoint sets)](#def-pairwise-disjoint)
-- [Definition 10 (Euler diagram)](#def-euler-diagram)
-- [Definition 11 (Truth set)](#def-truth-set)
+- [Definition 7 (Universal set, universe)](#def-universal-set)
+- [Definition 8 (Venn diagram)](#def-venn-diagram)
+- [Definition 9 (Disjoint sets)](#def-disjoint-sets)
+- [Definition 10 (Pairwise disjoint sets, mutually disjoint sets)](#def-pairwise-disjoint)
+- [Definition 11 (Euler diagram)](#def-euler-diagram)
+- [Definition 12 (Truth set)](#def-truth-set)
 
 # References
 
@@ -615,45 +632,53 @@ Wiktionary contributors, “Complement — Wiktionary, the free dictionary.” 2
 
 \[8\]
 
-Wikipedia contributors, “Venn diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Venn_diagram>
+Wiktionary contributors, “Universal set — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/universal_set>
 
 \[9\]
 
-Wiktionary contributors, “Venn diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Venn_diagram>
+Wiktionary contributors, “Universe — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/universe>
 
 \[10\]
 
-Wikipedia contributors, “Disjoint sets — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Disjoint_sets>
+Wikipedia contributors, “Venn diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Venn_diagram>
 
 \[11\]
 
-Wikipedia contributors, “Euler diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euler_diagram>
+Wiktionary contributors, “Venn diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Venn_diagram>
 
 \[12\]
 
-Wiktionary contributors, “Euler diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Euler_diagram>
+Wikipedia contributors, “Disjoint sets — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Disjoint_sets>
 
 \[13\]
 
-Wikipedia contributors, “Solution set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_set>
+Wikipedia contributors, “Euler diagram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euler_diagram>
 
 \[14\]
 
-Wikipedia contributors, “Logical consequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_consequence>
+Wiktionary contributors, “Euler diagram — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Euler_diagram>
 
 \[15\]
 
-K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
+Wikipedia contributors, “Solution set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Truth_set>
 
 \[16\]
 
-P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+Wikipedia contributors, “Logical consequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_consequence>
 
 \[17\]
 
-H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
 
 \[18\]
+
+P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+
+\[19\]
+
+H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+
+\[20\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 

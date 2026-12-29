@@ -210,6 +210,16 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","=":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","expt":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._expt%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","map":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29","range":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._range%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -219,6 +229,104 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-objectives.callout {
+  border-left-color: #5D4037;
+}
+div.callout-objectives.callout-style-default .callout-header {
+  background-color: rgba(93, 64, 55, 0.13);
+}
+div.callout-objectives .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-objectives.callout-style-default .callout-icon::before, div.callout-objectives.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f140' !important;
+  background-image: none;
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -243,114 +351,6 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-objectives.callout {
-  border-left-color: #5D4037;
-}
-div.callout-objectives.callout-style-default .callout-header {
-  background-color: rgba(93, 64, 55, 0.13);
-}
-div.callout-objectives .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-objectives.callout-style-default .callout-icon::before, div.callout-objectives.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f140' !important;
-  background-image: none;
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1013,12 +1013,13 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#sec-recurrence-relations" id="toc-sec-recurrence-relations" class="nav-link active" data-scroll-target="#sec-recurrence-relations"><span class="header-section-number">1</span> Recurrence relations</a></li>
-  <li><a href="#sec-iteration" id="toc-sec-iteration" class="nav-link" data-scroll-target="#sec-iteration"><span class="header-section-number">2</span> Solving recurrence relations by iteration</a></li>
-  <li><a href="#sec-closed-form-induction" id="toc-sec-closed-form-induction" class="nav-link" data-scroll-target="#sec-closed-form-induction"><span class="header-section-number">3</span> Checking a closed form by induction</a></li>
-  <li><a href="#sec-recursive-running-time" id="toc-sec-recursive-running-time" class="nav-link" data-scroll-target="#sec-recursive-running-time"><span class="header-section-number">4</span> Running times of recursive algorithms</a></li>
-  <li><a href="#sec-two-calls" id="toc-sec-two-calls" class="nav-link" data-scroll-target="#sec-two-calls"><span class="header-section-number">5</span> Two recursive calls</a></li>
-  <li><a href="#sec-divide-and-conquer" id="toc-sec-divide-and-conquer" class="nav-link" data-scroll-target="#sec-divide-and-conquer"><span class="header-section-number">6</span> Divide and conquer</a></li>
+<li><a href="#sec-compare-running-times" id="toc-sec-compare-running-times" class="nav-link active" data-scroll-target="#sec-compare-running-times"><span class="header-section-number">1</span> Two running times to compare</a></li>
+  <li><a href="#sec-recurrence-relations" id="toc-sec-recurrence-relations" class="nav-link" data-scroll-target="#sec-recurrence-relations"><span class="header-section-number">2</span> Recurrence relations</a></li>
+  <li><a href="#sec-iteration" id="toc-sec-iteration" class="nav-link" data-scroll-target="#sec-iteration"><span class="header-section-number">3</span> Solving recurrence relations by iteration</a></li>
+  <li><a href="#sec-closed-form-induction" id="toc-sec-closed-form-induction" class="nav-link" data-scroll-target="#sec-closed-form-induction"><span class="header-section-number">4</span> Checking a closed form by induction</a></li>
+  <li><a href="#sec-recursive-running-time" id="toc-sec-recursive-running-time" class="nav-link" data-scroll-target="#sec-recursive-running-time"><span class="header-section-number">5</span> Running times of recursive algorithms</a></li>
+  <li><a href="#sec-two-calls" id="toc-sec-two-calls" class="nav-link" data-scroll-target="#sec-two-calls"><span class="header-section-number">6</span> Two recursive calls</a></li>
+  <li><a href="#sec-divide-and-conquer" id="toc-sec-divide-and-conquer" class="nav-link" data-scroll-target="#sec-divide-and-conquer"><span class="header-section-number">7</span> Divide and conquer</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mcs/edit/main/chapters/recurrences-growth.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mcs/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mcs/blob/main/chapters/recurrences-growth.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="recurrences-growth-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="recurrences-growth-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="recurrences-growth.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
@@ -1052,7 +1053,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-29 03:43:12 (PST)</p>
+      <p class="date">Last modified: 2026-12-29 04:05:31 (PST)</p>
     </div>
   </div>
   
@@ -1126,6 +1127,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </ul>
 </div>
 </div>
+<section id="sec-compare-running-times" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Two running times to compare</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1158,8 +1161,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 </div>
 </div>
-<section id="sec-recurrence-relations" class="level1" data-number="1"><h1 data-number="1">
-<span class="header-section-number">1</span> Recurrence relations</h1>
+</section><section id="sec-recurrence-relations" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Recurrence relations</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1291,7 +1294,36 @@ b_n = 2 b_{n-1} + 2^n
 </div>
 <div class="callout-body-container">
 <div id="exm-closed-form" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Closed forms and recurrence relations)</strong></span> The double-minus-one sequence of <a href="../chapters/recursion.html#exm-doubling-sequence">Example: The double-minus-one sequence, defined recursively</a> has the recurrence relation (<a href="#def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span>, which is not a closed form (<a href="#def-closed-form" class="quarto-xref">Definition&nbsp;2</a>), since it uses the term <span class="math inline">\(a_{n-1}\)</span>. By <a href="../chapters/recursion.html#thm-doubling-closed">Theorem: A formula for the double-minus-one sequence</a>, <span class="math inline">\(a_n = 2^n + 1\)</span> is a closed form for the same sequence: it gives <span class="math inline">\(a_{50} = 2^{50} + 1\)</span> without finding <span class="math inline">\(a_1\)</span> through <span class="math inline">\(a_{49}\)</span> first. Finding a closed form for a sequence from its recurrence relation is called <em>solving</em> the recurrence relation.</p>
+<p><span class="theorem-title"><strong>Example 2 (Closed forms and recurrence relations)</strong></span> The double-minus-one sequence of <a href="../chapters/recursion.html#exm-doubling-sequence">Example: The double-minus-one sequence, defined recursively</a> has the recurrence relation (<a href="#def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span>, which is not a closed form (<a href="#def-closed-form" class="quarto-xref">Definition&nbsp;2</a>), since it uses the term <span class="math inline">\(a_{n-1}\)</span>. By <a href="../chapters/recursion.html#thm-doubling-closed">Theorem: A formula for the double-minus-one sequence</a>, <span class="math inline">\(a_n = 2^n + 1\)</span> is a closed form for the same sequence: it gives <span class="math inline">\(a_{50} = 2^{50} + 1\)</span> without finding <span class="math inline">\(a_1\)</span> through <span class="math inline">\(a_{49}\)</span> first.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-solve-recurrence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Solving a recurrence relation)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: solving is an action, which has no symbol in these notes -->
+<!-- no-figure: an action on a formula; its example finds one formula from another, with nothing to plot -->
+<p>To <strong>solve</strong> a <a href="#def-recurrence-relation">recurrence relation</a>, given the first terms of the <a href="../chapters/functions.html#def-sequence">sequence</a>, is to find a <a href="#def-closed-form">closed form</a> for that sequence <span class="citation" data-cites="wikipedia_recurrence_relation"><a href="#ref-wikipedia_recurrence_relation" role="doc-biblioref">[1]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-solve-recurrence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Solving the double-minus-one recurrence relation)</strong></span> &nbsp;</p>
+<!-- no-figure: one formula found from another; nothing to plot -->
+<p>The double-minus-one <a href="../chapters/functions.html#def-sequence">sequence</a> of <a href="../chapters/recursion.html#exm-doubling-sequence">Example: The double-minus-one sequence, defined recursively</a> has the first term <span class="math inline">\(a_0 = 2\)</span> and the <a href="#def-recurrence-relation">recurrence relation</a> <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span>. <a href="../chapters/recursion.html#thm-doubling-closed">Theorem: A formula for the double-minus-one sequence</a> <a href="#def-solve-recurrence">solves</a> this recurrence relation: it gives the <a href="#def-closed-form">closed form</a> <span class="math inline">\(a_n = 2^n + 1\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1303,7 +1335,7 @@ b_n = 2 b_{n-1} + 2^n
 </div>
 <div class="callout-body-container">
 <div id="def-closed-form-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Closed-form expression (formula))</strong></span> A <strong>closed-form expression</strong> (or <strong>formula</strong>) <span class="citation" data-cites="wikipedia_closed_form_expression"><a href="#ref-wikipedia_closed_form_expression" role="doc-biblioref">[6]</a></span> is an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> built from constants and variables <!-- check-term-links: allow --> using a finite number of operations from a list of accepted <a href="../chapters/functions.html#def-function">functions</a>, <!-- check-term-links: allow --> such as <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a>, roots, exponentials, <a href="../chapters/growth-rates.html#def-logarithm">logarithms</a>, and trigonometric functions. <!-- check-forward-crossrefs: allow: a familiar function named in a list, defined on the Growth Rates page --> Which functions are accepted is a convention, and a source states it when the boundary matters.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Closed-form expression (formula))</strong></span> A <strong>closed-form expression</strong> (or <strong>formula</strong>) <span class="citation" data-cites="wikipedia_closed_form_expression"><a href="#ref-wikipedia_closed_form_expression" role="doc-biblioref">[6]</a></span> is an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> built from constants and variables <!-- check-term-links: allow --> using a finite number of operations from a list of accepted <a href="../chapters/functions.html#def-function">functions</a>, <!-- check-term-links: allow --> such as <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a>, roots, exponentials, <a href="../chapters/growth-rates.html#def-logarithm">logarithms</a>, and trigonometric functions. <!-- check-forward-crossrefs: allow: a familiar function named in a list, defined on the Growth Rates page --> Which functions are accepted is a convention, and a source states it when the boundary matters.</p>
 </div>
 </div>
 </div>
@@ -1315,7 +1347,7 @@ b_n = 2 b_{n-1} + 2^n
 </div>
 <div class="callout-body-container">
 <div id="exm-closed-form-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The quadratic formula)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (The quadratic formula)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about the form of an expression, not a quantity to plot -->
 <p>For <span class="math inline">\(\beta_{2} \neq 0\)</span> with <span class="math inline">\(\beta_{1}^2 - 4 \beta_{2} \beta_{0}\ge 0\)</span>, the roots of <span class="math inline">\(\beta_{2} x^2 + \beta_{1} x + \beta_{0}= 0\)</span> are</p>
 <p><span id="eq-quadratic-formula"><span class="math display">\[
@@ -1333,7 +1365,7 @@ x = \frac{-\beta_{1} \pm \sqrt{\beta_{1}^2 - 4 \beta_{2} \beta_{0}}}{2 \beta_{2}
 </div>
 <div class="callout-body-container">
 <div id="def-closed-form-solution" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Closed-form solution)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Closed-form_solution">closed-form solution</a></strong> of a problem, such as solving an equation or minimizing a <a href="../chapters/functions.html#def-function">function</a>, is a <a href="#def-closed-form-expression">closed-form expression</a> for the answer.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Closed-form solution)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Closed-form_solution">closed-form solution</a></strong> of a problem, such as solving an equation or minimizing a <a href="../chapters/functions.html#def-function">function</a>, is a <a href="#def-closed-form-expression">closed-form expression</a> for the answer.</p>
 </div>
 </div>
 </div>
@@ -1345,7 +1377,7 @@ x = \frac{-\beta_{1} \pm \sqrt{\beta_{1}^2 - 4 \beta_{2} \beta_{0}}}{2 \beta_{2}
 </div>
 <div class="callout-body-container">
 <div id="exm-closed-form-solution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Least squares versus logistic regression)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Least squares versus logistic regression)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about whether a formula for the minimizer exists; there is no data or function here to plot -->
 <p>Minimizing the <a href="https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error" class="cross-site-xref">squared-error</a> cost of a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear</a> model over <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> gives the <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations" class="cross-site-xref">normal equations</a> <span class="math inline">\({\mathbf{D}}^{\top} \mathbf{D} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. When <span class="math inline">\({\mathbf{D}}^{\top} \mathbf{D}\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">invertible</a>, the unique minimizer is</p>
 <p><span id="eqn-9801d381" class="equation-anchor-auto"><span class="math display">\[
@@ -1357,8 +1389,8 @@ x = \frac{-\beta_{1} \pm \sqrt{\beta_{1}^2 - 4 \beta_{2} \beta_{0}}}{2 \beta_{2}
 </div>
 </div>
 </div>
-</section><section id="sec-iteration" class="level1" data-number="2"><h1 data-number="2">
-<span class="header-section-number">2</span> Solving recurrence relations by iteration</h1>
+</section><section id="sec-iteration" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Solving recurrence relations by iteration</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1413,7 +1445,7 @@ b_n
 </div>
 <div class="callout-body-container">
 <div id="def-iteration" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Iteration (unrolling))</strong></span> Solving a recurrence relation (<a href="#def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) by <strong>iteration</strong>, also called <strong>unrolling</strong>, finds a closed form (<a href="#def-closed-form" class="quarto-xref">Definition&nbsp;2</a>) for its sequence in three steps:</p>
+<p><span class="theorem-title"><strong>Definition 6 (Iteration (unrolling))</strong></span> Solving a recurrence relation (<a href="#def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) by <strong>iteration</strong>, also called <strong>unrolling</strong>, finds a closed form (<a href="#def-closed-form" class="quarto-xref">Definition&nbsp;2</a>) for its sequence in three steps:</p>
 <ol type="1">
 <li>use the recurrence relation again and again to write <span class="math inline">\(a_n\)</span> in terms of <span class="math inline">\(a_{n-1}\)</span>, then <span class="math inline">\(a_{n-2}\)</span>, then <span class="math inline">\(a_{n-3}\)</span>, and so on;</li>
 <li>guess, from the pattern, a formula for <span class="math inline">\(a_n\)</span> in terms of <span class="math inline">\(a_{n-k}\)</span> for every number <span class="math inline">\(k\)</span> of steps;</li>
@@ -1430,7 +1462,7 @@ b_n
 </div>
 <div class="callout-body-container">
 <div id="exm-double-plus-power-iteration" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Unrolling <span class="math inline">\(b_n = 2 b_{n-1} + 2^n\)</span>)</strong></span> The recurrence relation and <a href="#sol-substitute-once" class="quarto-xref">Solution&nbsp;3</a> give the first steps of iteration (<a href="#def-iteration" class="quarto-xref">Definition&nbsp;5</a>) for the sequence of <a href="#exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a>:</p>
+<p><span class="theorem-title"><strong>Example 6 (Unrolling <span class="math inline">\(b_n = 2 b_{n-1} + 2^n\)</span>)</strong></span> The recurrence relation and <a href="#sol-substitute-once" class="quarto-xref">Solution&nbsp;3</a> give the first steps of iteration (<a href="#def-iteration" class="quarto-xref">Definition&nbsp;6</a>) for the sequence of <a href="#exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a>:</p>
 <p><span id="eqn-78f5982e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 b_n &amp;= 2 b_{n-1} + 1 \cdot 2^n,
@@ -1463,7 +1495,7 @@ b_n
 </div>
 <div class="callout-body-container">
 <div id="exm-double-plus-power-unrolling-plot" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Picturing the unrolling of <span class="math inline">\(b_5\)</span>)</strong></span> <a href="#fig-double-plus-power-unrolling" class="quarto-xref">Figure&nbsp;1</a> draws the lines of <a href="#exm-double-plus-power-iteration" class="quarto-xref">Example&nbsp;5</a> for <span class="math inline">\(n = 5\)</span> and <span class="math inline">\(k = 0, 1, \ldots, 5\)</span>. Each bar has length <span class="math inline">\(b_5 = 160\)</span>. Its blue part is <span class="math inline">\(2^k b_{5-k}\)</span>. Its orange part is <span class="math inline">\(k \cdot 2^5\)</span>. Each step moves <span class="math inline">\(2^5 = 32\)</span> from the first part to the second, until at <span class="math inline">\(k = 5\)</span> the first part is <span class="math inline">\(2^5 b_0 = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Picturing the unrolling of <span class="math inline">\(b_5\)</span>)</strong></span> <a href="#fig-double-plus-power-unrolling" class="quarto-xref">Figure&nbsp;1</a> draws the lines of <a href="#exm-double-plus-power-iteration" class="quarto-xref">Example&nbsp;6</a> for <span class="math inline">\(n = 5\)</span> and <span class="math inline">\(k = 0, 1, \ldots, 5\)</span>. Each bar has length <span class="math inline">\(b_5 = 160\)</span>. Its blue part is <span class="math inline">\(2^k b_{5-k}\)</span>. Its orange part is <span class="math inline">\(k \cdot 2^5\)</span>. Each step moves <span class="math inline">\(2^5 = 32\)</span> from the first part to the second, until at <span class="math inline">\(k = 5\)</span> the first part is <span class="math inline">\(2^5 b_0 = 0\)</span>.</p>
 <div id="fig-double-plus-power-unrolling" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-double-plus-power-unrolling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The two parts of <span class="math inline">\(b_5 = 2^k b_{5-k} + k \cdot 2^5\)</span>, for <span class="math inline">\(k = 0, 1, \ldots, 5\)</span>.
@@ -1522,13 +1554,13 @@ Figure&nbsp;1: The two parts of <span class="math inline">\(b_5 = 2^k b_{5-k} + 
 </div>
 <div class="callout-body-container">
 <div id="rem-iteration-guess" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Iteration gives a guess). </span>In <a href="#exm-double-plus-power-iteration" class="quarto-xref">Example&nbsp;5</a>, the formula for general <span class="math inline">\(k\)</span> came from the three cases <span class="math inline">\(k = 1, 2, 3\)</span>. Nothing proved that the pattern continues, so the closed form <span class="math inline">\(b_n = n \cdot 2^n\)</span> is still a guess. Induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>) turns such a guess into a theorem, with the recurrence relation in the inductive step.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Iteration gives a guess). </span>In <a href="#exm-double-plus-power-iteration" class="quarto-xref">Example&nbsp;6</a>, the formula for general <span class="math inline">\(k\)</span> came from the three cases <span class="math inline">\(k = 1, 2, 3\)</span>. Nothing proved that the pattern continues, so the closed form <span class="math inline">\(b_n = n \cdot 2^n\)</span> is still a guess. Induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>) turns such a guess into a theorem, with the recurrence relation in the inductive step.</p>
 </div>
 </div>
 </div>
 </div>
-</section><section id="sec-closed-form-induction" class="level1" data-number="3"><h1 data-number="3">
-<span class="header-section-number">3</span> Checking a closed form by induction</h1>
+</section><section id="sec-closed-form-induction" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Checking a closed form by induction</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1655,7 +1687,7 @@ b_{k + 1}
 </div>
 <div class="callout-body-container">
 <div id="exm-double-plus-power-closed-plot" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Plotting <span class="math inline">\(b_n\)</span> against <span class="math inline">\(n \cdot 2^n\)</span>)</strong></span> <a href="#fig-double-plus-power-closed" class="quarto-xref">Figure&nbsp;2</a> plots the terms <span class="math inline">\(b_0, b_1, \ldots, b_8\)</span> that the <a href="#def-recurrence-relation">recurrence relation</a> of <a href="#exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a> gives, as points, against the <a href="#def-closed-form">closed form</a> <span class="math inline">\(n \cdot 2^n\)</span> of <a href="#thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a>, as a curve. Every point lies on the curve.</p>
+<p><span class="theorem-title"><strong>Example 8 (Plotting <span class="math inline">\(b_n\)</span> against <span class="math inline">\(n \cdot 2^n\)</span>)</strong></span> <a href="#fig-double-plus-power-closed" class="quarto-xref">Figure&nbsp;2</a> plots the terms <span class="math inline">\(b_0, b_1, \ldots, b_8\)</span> that the <a href="#def-recurrence-relation">recurrence relation</a> of <a href="#exm-double-plus-power-sequence" class="quarto-xref">Example&nbsp;1</a> gives, as points, against the <a href="#def-closed-form">closed form</a> <span class="math inline">\(n \cdot 2^n\)</span> of <a href="#thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a>, as a curve. Every point lies on the curve.</p>
 <div id="fig-double-plus-power-closed" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-double-plus-power-closed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The terms <span class="math inline">\(b_n\)</span> from the <a href="#def-recurrence-relation">recurrence relation</a> (points) and the <a href="#def-closed-form">closed form</a> <span class="math inline">\(n \cdot 2^n\)</span> (curve).
@@ -1761,7 +1793,7 @@ e_{k + 1}
 </div>
 <div class="callout-body-container">
 <div id="exm-wrong-guess" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A guess that fails)</strong></span> The sequence of <a href="#exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a> starts <span class="math inline">\(e_0 = 1\)</span>, <span class="math inline">\(e_1 = 5\)</span>, which are <span class="math inline">\(5^0\)</span> and <span class="math inline">\(5^1\)</span>. So one might guess <span class="math inline">\(e_n = 5^n\)</span>. The guess fails at <span class="math inline">\(n = 2\)</span>, since <span class="math inline">\(e_2 = 19\)</span> and <span class="math inline">\(5^2 = 25\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 9 (A guess that fails)</strong></span> The sequence of <a href="#exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a> starts <span class="math inline">\(e_0 = 1\)</span>, <span class="math inline">\(e_1 = 5\)</span>, which are <span class="math inline">\(5^0\)</span> and <span class="math inline">\(5^1\)</span>. So one might guess <span class="math inline">\(e_n = 5^n\)</span>. The guess fails at <span class="math inline">\(n = 2\)</span>, since <span class="math inline">\(e_2 = 19\)</span> and <span class="math inline">\(5^2 = 25\)</span>.</p>
 <p>An attempt to prove the guess by induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>) shows where it goes wrong. Supposing <span class="math inline">\(e_k = 5^k\)</span>, the recurrence relation gives</p>
 <p><span id="eqn-164ed5b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1782,7 +1814,7 @@ e_{k + 1}
 </div>
 <div class="callout-body-container">
 <div id="exm-wrong-guess-plot" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Plotting the wrong guess)</strong></span> <a href="#fig-wrong-guess" class="quarto-xref">Figure&nbsp;3</a> plots the terms <span class="math inline">\(e_0, e_1, \ldots, e_5\)</span> of <a href="#exm-wrong-guess" class="quarto-xref">Example&nbsp;8</a> against the guess <span class="math inline">\(5^n\)</span>. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:</p>
+<p><span class="theorem-title"><strong>Example 10 (Plotting the wrong guess)</strong></span> <a href="#fig-wrong-guess" class="quarto-xref">Figure&nbsp;3</a> plots the terms <span class="math inline">\(e_0, e_1, \ldots, e_5\)</span> of <a href="#exm-wrong-guess" class="quarto-xref">Example&nbsp;9</a> against the guess <span class="math inline">\(5^n\)</span>. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:</p>
 <p><span id="eq-wrong-guess-gap"><span class="math display">\[
 5^5 = 3125 &gt; 2660 = 4 e_5.
 \tag{2}\]</span></span></p>
@@ -1848,13 +1880,13 @@ Figure&nbsp;3: The terms <span class="math inline">\(e_n\)</span> and the wrong 
 </div>
 <div class="callout-body-container">
 <div id="rem-iteration-induction" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Finding a closed form, then proving it). </span>Iteration (<a href="#def-iteration" class="quarto-xref">Definition&nbsp;5</a>) and checking small cases, as in <a href="#exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a>, find a closed form (<a href="#def-closed-form" class="quarto-xref">Definition&nbsp;2</a>) to try. Induction proves it, as in <a href="#thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#thm-triple-plus-power-closed" class="quarto-xref">Theorem&nbsp;2</a>, or shows that it is wrong, as in <a href="#exm-wrong-guess" class="quarto-xref">Example&nbsp;8</a>. A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Finding a closed form, then proving it). </span>Iteration (<a href="#def-iteration" class="quarto-xref">Definition&nbsp;6</a>) and checking small cases, as in <a href="#exr-triple-plus-power-check" class="quarto-xref">Exercise&nbsp;4</a>, find a closed form (<a href="#def-closed-form" class="quarto-xref">Definition&nbsp;2</a>) to try. Induction proves it, as in <a href="#thm-double-plus-power-closed" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#thm-triple-plus-power-closed" class="quarto-xref">Theorem&nbsp;2</a>, or shows that it is wrong, as in <a href="#exm-wrong-guess" class="quarto-xref">Example&nbsp;9</a>. A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.</p>
 </div>
 </div>
 </div>
 </div>
-</section><section id="sec-recursive-running-time" class="level1" data-number="4"><h1 data-number="4">
-<span class="header-section-number">4</span> Running times of recursive algorithms</h1>
+</section><section id="sec-recursive-running-time" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> Running times of recursive algorithms</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1908,7 +1940,7 @@ Figure&nbsp;3: The terms <span class="math inline">\(e_n\)</span> and the wrong 
 </div>
 <div class="callout-body-container">
 <div id="def-running-time" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Running time)</strong></span> Fix, for an algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>), the size of an input and what one step is (<a href="#rem-size-step" class="quarto-xref">Remark&nbsp;4</a>). The <strong><a href="https://en.wiktionary.org/wiki/running_time">running time</a></strong> <span class="citation" data-cites="wikipedia_time_complexity"><a href="#ref-wikipedia_time_complexity" role="doc-biblioref">[7]</a></span> of the algorithm is the function <span class="math inline">\(T\)</span> (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) whose value <span class="math inline">\(T(n)\)</span> is the largest number of steps that the algorithm takes on any input of size <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Running time)</strong></span> Fix, for an algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>), the size of an input and what one step is (<a href="#rem-size-step" class="quarto-xref">Remark&nbsp;4</a>). The <strong><a href="https://en.wiktionary.org/wiki/running_time">running time</a></strong> <span class="citation" data-cites="wikipedia_time_complexity"><a href="#ref-wikipedia_time_complexity" role="doc-biblioref">[7]</a></span> of the algorithm is the function <span class="math inline">\(T\)</span> (<a href="../chapters/functions.html#def-function">Definition: Function, map, mapping, transformation</a>) whose value <span class="math inline">\(T(n)\)</span> is the largest number of steps that the algorithm takes on any input of size <span class="math inline">\(n\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1920,12 +1952,12 @@ Figure&nbsp;3: The terms <span class="math inline">\(e_n\)</span> and the wrong 
 </div>
 <div class="callout-body-container">
 <div id="exm-pal-running-time" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The running time of <code>pal</code>)</strong></span> Take the size (<a href="#rem-size-step" class="quarto-xref">Remark&nbsp;4</a>) of the input of <code>pal</code> (<a href="../chapters/recursion.html#exr-palindrome-trace">Exercise: Is it a palindrome?</a>) to be the number <span class="math inline">\(n\)</span> of symbols in the string, and count each call of <code>pal</code> as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on <code>s[2..n-1]</code> passes the shorter string as a pair of positions in <code>s</code>, which takes a fixed number of operations; copying its <span class="math inline">\(n - 2\)</span> symbols into a new string would add about <span class="math inline">\(n\)</span> steps to every call. Let <span class="math inline">\(T(n)\)</span> be the running time (<a href="#def-running-time" class="quarto-xref">Definition&nbsp;6</a>). The running time of a call is the running time of its recursive call plus the work outside it.</p>
+<p><span class="theorem-title"><strong>Example 11 (The running time of <code>pal</code>)</strong></span> Take the size (<a href="#rem-size-step" class="quarto-xref">Remark&nbsp;4</a>) of the input of <code>pal</code> (<a href="../chapters/recursion.html#exr-palindrome-trace">Exercise: Is it a palindrome?</a>) to be the number <span class="math inline">\(n\)</span> of symbols in the string, and count each call of <code>pal</code> as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on <code>s[2..n-1]</code> passes the shorter string as a pair of positions in <code>s</code>, which takes a fixed number of operations; copying its <span class="math inline">\(n - 2\)</span> symbols into a new string would add about <span class="math inline">\(n\)</span> steps to every call. Let <span class="math inline">\(T(n)\)</span> be the running time (<a href="#def-running-time" class="quarto-xref">Definition&nbsp;7</a>). The running time of a call is the running time of its recursive call plus the work outside it.</p>
 <ul>
 <li>When <span class="math inline">\(n \le 1\)</span>, <code>pal</code> returns without calling itself, so <span class="math inline">\(T(0) = T(1) = 1\)</span>.</li>
 <li>When <span class="math inline">\(n \ge 2\)</span>, the call that takes longest is one whose first and last symbols match, since otherwise <code>pal</code> returns at once. It calls <code>pal</code> on a string of <span class="math inline">\(n - 2\)</span> symbols, which can be any such string, so <span class="math inline">\(T(n) = T(n - 2) + 1\)</span>.</li>
 </ul>
-<p>Iteration (<a href="#def-iteration" class="quarto-xref">Definition&nbsp;5</a>) gives</p>
+<p>Iteration (<a href="#def-iteration" class="quarto-xref">Definition&nbsp;6</a>) gives</p>
 <p><span id="eqn-d96c89e4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 T(n)
@@ -1950,7 +1982,7 @@ T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 </div>
 <div class="callout-body-container">
 <div id="thm-pal-running-time" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (A closed form for the running time of <code>pal</code>)</strong></span> Let <span class="math inline">\(T(0) = T(1) = 1\)</span> and <span class="math inline">\(T(n) = T(n - 2) + 1\)</span> for every integer <span class="math inline">\(n \ge 2\)</span>, as in <a href="#exm-pal-running-time" class="quarto-xref">Example&nbsp;10</a>. Then <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers, natural numbers</a>) <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3 (A closed form for the running time of <code>pal</code>)</strong></span> Let <span class="math inline">\(T(0) = T(1) = 1\)</span> and <span class="math inline">\(T(n) = T(n - 2) + 1\)</span> for every integer <span class="math inline">\(n \ge 2\)</span>, as in <a href="#exm-pal-running-time" class="quarto-xref">Example&nbsp;11</a>. Then <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers, natural numbers</a>) <span class="math inline">\(n\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1987,8 +2019,8 @@ T(n)
 </div>
 </div>
 </div>
-</section><section id="sec-two-calls" class="level1" data-number="5"><h1 data-number="5">
-<span class="header-section-number">5</span> Two recursive calls</h1>
+</section><section id="sec-two-calls" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> Two recursive calls</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2049,7 +2081,7 @@ returns 3 + 3 - 1 = 5</code></pre>
 </div>
 <div class="callout-body-container">
 <div id="thm-twice-base-calls" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Two calls of size <span class="math inline">\(n - 1\)</span> give <span class="math inline">\(2^n\)</span> base cases)</strong></span> For every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers, natural numbers</a>) <span class="math inline">\(n\)</span>, the calls that <code>(dm n)</code> of <a href="#exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> makes include exactly <span class="math inline">\(2^n\)</span> calls of <code>(dm 0)</code>, counting <code>(dm 0)</code> itself when <span class="math inline">\(n = 0\)</span>. So, counting each call as one step, the running time (<a href="#def-running-time" class="quarto-xref">Definition&nbsp;6</a>) of <code>dm</code> satisfies <span class="math inline">\(T(n) \ge 2^n\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 4 (Two calls of size <span class="math inline">\(n - 1\)</span> give <span class="math inline">\(2^n\)</span> base cases)</strong></span> For every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers, natural numbers</a>) <span class="math inline">\(n\)</span>, the calls that <code>(dm n)</code> of <a href="#exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> makes include exactly <span class="math inline">\(2^n\)</span> calls of <code>(dm 0)</code>, counting <code>(dm 0)</code> itself when <span class="math inline">\(n = 0\)</span>. So, counting each call as one step, the running time (<a href="#def-running-time" class="quarto-xref">Definition&nbsp;7</a>) of <code>dm</code> satisfies <span class="math inline">\(T(n) \ge 2^n\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2089,7 +2121,7 @@ B(n) = 2 B(n - 1)
 </div>
 <div class="callout-body-container">
 <div id="exm-dm-call-tree" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (The calls that <code>(dm 3)</code> makes)</strong></span> <a href="#fig-dm-call-tree" class="quarto-xref">Figure&nbsp;4</a> draws the calls that <code>(dm 3)</code> of <a href="#exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> makes as a <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a>, with each call joined to the two calls it makes. The calls of <code>(dm 0)</code> are the leaves. Each level has twice as many calls as the level above it, so the tree has <span class="math inline">\(2^3 = 8\)</span> leaves, as <a href="#thm-twice-base-calls" class="quarto-xref">Theorem&nbsp;4</a> says.</p>
+<p><span class="theorem-title"><strong>Example 12 (The calls that <code>(dm 3)</code> makes)</strong></span> <a href="#fig-dm-call-tree" class="quarto-xref">Figure&nbsp;4</a> draws the calls that <code>(dm 3)</code> of <a href="#exr-twice-calls" class="quarto-xref">Exercise&nbsp;6</a> makes as a <a href="https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree" class="cross-site-xref">tree</a>, with each call joined to the two calls it makes. The calls of <code>(dm 0)</code> are the leaves. Each level has twice as many calls as the level above it, so the tree has <span class="math inline">\(2^3 = 8\)</span> leaves, as <a href="#thm-twice-base-calls" class="quarto-xref">Theorem&nbsp;4</a> says.</p>
 <div id="fig-dm-call-tree" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dm-call-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: The calls that <code>(dm 3)</code> makes, with the <span class="math inline">\(2^3 = 8\)</span> calls of <code>(dm 0)</code> shaded.
@@ -2180,8 +2212,8 @@ Figure&nbsp;4: The calls that <code>(dm 3)</code> makes, with the <span class="m
 </div>
 </div>
 </div>
-</section><section id="sec-divide-and-conquer" class="level1" data-number="6"><h1 data-number="6">
-<span class="header-section-number">6</span> Divide and conquer</h1>
+</section><section id="sec-divide-and-conquer" class="level1" data-number="7"><h1 data-number="7">
+<span class="header-section-number">7</span> Divide and conquer</h1>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2225,7 +2257,7 @@ Figure&nbsp;4: The calls that <code>(dm 3)</code> makes, with the <span class="m
 </div>
 <div class="callout-body-container">
 <div id="def-decrease-and-conquer" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Decrease-and-conquer algorithm)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/decrease">decrease-and-conquer</a></strong> <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> is a <a href="../chapters/recursion.html#def-recursive-algorithm">recursive algorithm</a> that reduces a problem to one smaller problem of the same kind, and runs itself on that smaller problem <span class="citation" data-cites="wikipedia_divide_and_conquer"><a href="#ref-wikipedia_divide_and_conquer" role="doc-biblioref">[8]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Decrease-and-conquer algorithm)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/decrease">decrease-and-conquer</a></strong> <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> is a <a href="../chapters/recursion.html#def-recursive-algorithm">recursive algorithm</a> that reduces a problem to one smaller problem of the same kind, and runs itself on that smaller problem <span class="citation" data-cites="wikipedia_divide_and_conquer"><a href="#ref-wikipedia_divide_and_conquer" role="doc-biblioref">[8]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -2237,7 +2269,7 @@ Figure&nbsp;4: The calls that <code>(dm 3)</code> makes, with the <span class="m
 </div>
 <div class="callout-body-container">
 <div id="exm-heavy-coin" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Searching for a heavy coin)</strong></span> The search in <a href="#sol-nine-coins" class="quarto-xref">Solution&nbsp;7</a> is a <a href="#def-decrease-and-conquer">decrease-and-conquer algorithm</a>. Suppose that exactly one of <span class="math inline">\(n\)</span> coins is heavier, and that the others all weigh the same. So that every pile splits evenly, let <span class="math inline">\(n\)</span> be a power of 3.</p>
+<p><span class="theorem-title"><strong>Example 13 (Searching for a heavy coin)</strong></span> The search in <a href="#sol-nine-coins" class="quarto-xref">Solution&nbsp;7</a> is a <a href="#def-decrease-and-conquer">decrease-and-conquer algorithm</a>. Suppose that exactly one of <span class="math inline">\(n\)</span> coins is heavier, and that the others all weigh the same. So that every pile splits evenly, let <span class="math inline">\(n\)</span> be a power of 3.</p>
 <ul>
 <li>With one coin, the search is over.</li>
 <li>With more coins, the search splits them into three piles of the same size, weighs two of the piles to find which pile holds the heavy coin, and runs itself on that pile.</li>
@@ -2254,7 +2286,7 @@ Figure&nbsp;4: The calls that <code>(dm 3)</code> makes, with the <span class="m
 </div>
 <div class="callout-body-container">
 <div id="exm-heavy-coin-piles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (The heavy-coin search on 27 coins)</strong></span> <a href="#fig-heavy-coin" class="quarto-xref">Figure&nbsp;5</a> follows the search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;12</a> from 27 coins down to one. The search takes 3 weighings: one after each of the first three rows.</p>
+<p><span class="theorem-title"><strong>Example 14 (The heavy-coin search on 27 coins)</strong></span> <a href="#fig-heavy-coin" class="quarto-xref">Figure&nbsp;5</a> follows the search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;13</a> from 27 coins down to one. The search takes 3 weighings: one after each of the first three rows.</p>
 <div id="fig-heavy-coin" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-heavy-coin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: The coins left to search before each weighing, and after the last one. The pile that holds the heavy coin is orange.
@@ -2321,7 +2353,7 @@ Figure&nbsp;5: The coins left to search before each weighing, and after the last
 </div>
 <div class="callout-body-container">
 <div id="exm-heavy-coin-recurrence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Counting the weighings of a heavy-coin search)</strong></span> Count each weighing as one step, and let <span class="math inline">\(W(n)\)</span> be the number of weighings that the search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;12</a> makes. Then</p>
+<p><span class="theorem-title"><strong>Example 15 (Counting the weighings of a heavy-coin search)</strong></span> Count each weighing as one step, and let <span class="math inline">\(W(n)\)</span> be the number of weighings that the search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;13</a> makes. Then</p>
 <p><span id="eq-heavy-coin"><span class="math display">\[
 W(1) = 0,
 \qquad
@@ -2340,7 +2372,7 @@ W(n) = W(n / 3) + 1
 </div>
 <div class="callout-body-container">
 <div id="exr-weigh-eighty-one" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Weighings for 81 coins)</strong></span> Use the search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;12</a> on 81 coins.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Weighings for 81 coins)</strong></span> Use the search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;13</a> on 81 coins.</p>
 <p>How many weighings does it take?</p>
 </div>
 </div>
@@ -2359,7 +2391,7 @@ W(n) = W(n / 3) + 1
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-weigh-eighty-one" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>The search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;12</a> takes 4 weighings on 81 coins. The weighings leave <span class="math inline">\(27\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(3\)</span>, and finally <span class="math inline">\(1\)</span> coin to search.</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>The search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;13</a> takes 4 weighings on 81 coins. The weighings leave <span class="math inline">\(27\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(3\)</span>, and finally <span class="math inline">\(1\)</span> coin to search.</p>
 </div>
 </div>
 </div>
@@ -2371,7 +2403,7 @@ W(n) = W(n / 3) + 1
 </div>
 <div class="callout-body-container">
 <div id="thm-heavy-coin-weighings" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The heavy coin among <span class="math inline">\(3^k\)</span> coins takes <span class="math inline">\(k\)</span> weighings)</strong></span> The search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;12</a> takes <span class="math inline">\(k\)</span> weighings to find the heavy coin among <span class="math inline">\(3^k\)</span> coins when the other coins all weigh the same, for every <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(k\)</span>. If <span class="math inline">\(W(n)\)</span> is the number of weighings for <span class="math inline">\(n\)</span> coins, then</p>
+<p><span class="theorem-title"><strong>Theorem 5 (The heavy coin among <span class="math inline">\(3^k\)</span> coins takes <span class="math inline">\(k\)</span> weighings)</strong></span> The search of <a href="#exm-heavy-coin" class="quarto-xref">Example&nbsp;13</a> takes <span class="math inline">\(k\)</span> weighings to find the heavy coin among <span class="math inline">\(3^k\)</span> coins when the other coins all weigh the same, for every <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(k\)</span>. If <span class="math inline">\(W(n)\)</span> is the number of weighings for <span class="math inline">\(n\)</span> coins, then</p>
 <p><span id="eq-heavy-coin-weighings"><span class="math display">\[
 W(3^k) = k.
 \tag{4}\]</span></span></p>
@@ -2416,7 +2448,7 @@ W(3^{k + 1})
 </div>
 <div class="callout-body-container">
 <div id="exm-heavy-coin-growth" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Weighings for up to 729 coins)</strong></span> By <a href="#thm-heavy-coin-weighings" class="quarto-xref">Theorem&nbsp;5</a>, 729 coins take 6 weighings, since <span class="math inline">\(729 = 3^6\)</span>. In <a href="#fig-heavy-coin-growth" class="quarto-xref">Figure&nbsp;6</a>, tripling the number of coins adds only one weighing. The horizontal axis names only four of the seven numbers of coins, because the others would overlap.</p>
+<p><span class="theorem-title"><strong>Example 16 (Weighings for up to 729 coins)</strong></span> By <a href="#thm-heavy-coin-weighings" class="quarto-xref">Theorem&nbsp;5</a>, 729 coins take 6 weighings, since <span class="math inline">\(729 = 3^6\)</span>. In <a href="#fig-heavy-coin-growth" class="quarto-xref">Figure&nbsp;6</a>, tripling the number of coins adds only one weighing. The horizontal axis names only four of the seven numbers of coins, because the others would overlap.</p>
 <div id="fig-heavy-coin-growth" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-heavy-coin-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: The number <span class="math inline">\(W(n)\)</span> of weighings for <span class="math inline">\(n = 1, 3, 9, 27, 81, 243, 729\)</span> coins.
@@ -2458,7 +2490,7 @@ Figure&nbsp;6: The number <span class="math inline">\(W(n)\)</span> of weighings
 </div>
 <div class="callout-body-container">
 <div id="def-divide-and-conquer" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Divide-and-conquer algorithm)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/divide_and_conquer">divide-and-conquer</a></strong> <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> is a <a href="../chapters/recursion.html#def-recursive-algorithm">recursive algorithm</a> that solves a problem in three steps <span class="citation" data-cites="wikipedia_divide_and_conquer"><a href="#ref-wikipedia_divide_and_conquer" role="doc-biblioref">[8]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 9 (Divide-and-conquer algorithm)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/divide_and_conquer">divide-and-conquer</a></strong> <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> is a <a href="../chapters/recursion.html#def-recursive-algorithm">recursive algorithm</a> that solves a problem in three steps <span class="citation" data-cites="wikipedia_divide_and_conquer"><a href="#ref-wikipedia_divide_and_conquer" role="doc-biblioref">[8]</a></span>:</p>
 <ol type="1">
 <li>it splits the problem into two or more smaller problems of the same kind;</li>
 <li>it runs itself on each of the smaller problems;</li>
@@ -2475,7 +2507,7 @@ Figure&nbsp;6: The number <span class="math inline">\(W(n)\)</span> of weighings
 </div>
 <div class="callout-body-container">
 <div id="exm-one-color" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Checking whether a photo has only one color)</strong></span> A photo is a square of <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> pixels, where <span class="math inline">\(n\)</span> is a power of 2. This <a href="#def-divide-and-conquer">divide-and-conquer algorithm</a> returns the photo’s color, or “mixed” if the photo has more than one color:</p>
+<p><span class="theorem-title"><strong>Example 17 (Checking whether a photo has only one color)</strong></span> A photo is a square of <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> pixels, where <span class="math inline">\(n\)</span> is a power of 2. This <a href="#def-divide-and-conquer">divide-and-conquer algorithm</a> returns the photo’s color, or “mixed” if the photo has more than one color:</p>
 <ul>
 <li>if <span class="math inline">\(n = 1\)</span>, return the color of the only pixel;</li>
 <li>otherwise, run the <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> on each quarter of the photo;</li>
@@ -2510,7 +2542,7 @@ T(n) = a \, T(n / b) + f(n)
 </div>
 <div class="callout-body-container">
 <div id="exm-one-color-recurrence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (A recurrence with four runs)</strong></span> Take the size of a photo in <a href="#exm-one-color" class="quarto-xref">Example&nbsp;16</a> to be its side, <span class="math inline">\(n\)</span>, and count each run of the <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> as one step. Let <span class="math inline">\(T(n)\)</span> be the <a href="#def-running-time">running time</a>. A run with <span class="math inline">\(n \ge 2\)</span> is 1 step, and it runs the algorithm 4 more times, on squares of side <span class="math inline">\(n / 2\)</span>. So <a href="#rem-divide-and-conquer-recurrence" class="quarto-xref">Remark&nbsp;6</a> gives</p>
+<p><span class="theorem-title"><strong>Example 18 (A recurrence with four runs)</strong></span> Take the size of a photo in <a href="#exm-one-color" class="quarto-xref">Example&nbsp;17</a> to be its side, <span class="math inline">\(n\)</span>, and count each run of the <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> as one step. Let <span class="math inline">\(T(n)\)</span> be the <a href="#def-running-time">running time</a>. A run with <span class="math inline">\(n \ge 2\)</span> is 1 step, and it runs the algorithm 4 more times, on squares of side <span class="math inline">\(n / 2\)</span>. So <a href="#rem-divide-and-conquer-recurrence" class="quarto-xref">Remark&nbsp;6</a> gives</p>
 <p><span id="eq-one-color"><span class="math display">\[
 T(1) = 1,
 \qquad
@@ -2529,7 +2561,7 @@ T(n) = 4 \, T(n / 2) + 1
 </div>
 <div class="callout-body-container">
 <div id="exm-one-color-runs" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The runs on a photo of 4 by 4 pixels)</strong></span> <a href="#eq-one-color" class="quarto-xref">Equation&nbsp;7</a> gives <span class="math inline">\(T(2) = 4 \cdot 1 + 1 = 5\)</span> and <span class="math inline">\(T(4) = 4 \cdot 5 + 1 = 21\)</span>. <a href="#fig-one-color" class="quarto-xref">Figure&nbsp;7</a> shows the 21 runs: <span class="math inline">\(1 + 4 + 16\)</span>. The run on the whole photo returns “mixed”.</p>
+<p><span class="theorem-title"><strong>Example 19 (The runs on a photo of 4 by 4 pixels)</strong></span> <a href="#eq-one-color" class="quarto-xref">Equation&nbsp;7</a> gives <span class="math inline">\(T(2) = 4 \cdot 1 + 1 = 5\)</span> and <span class="math inline">\(T(4) = 4 \cdot 5 + 1 = 21\)</span>. <a href="#fig-one-color" class="quarto-xref">Figure&nbsp;7</a> shows the 21 runs: <span class="math inline">\(1 + 4 + 16\)</span>. The run on the whole photo returns “mixed”.</p>
 <div id="fig-one-color" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-one-color-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: The runs of the <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> on one photo, with a blue outline around the square that each run looks at.
@@ -2602,7 +2634,7 @@ Figure&nbsp;7: The runs of the <a href="../chapters/expressions-algorithms.html#
 </div>
 <div class="callout-body-container">
 <div id="exr-scan-recurrence" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (The same check on a cube)</strong></span> A medical scan is a cube of <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> small cubes, where <span class="math inline">\(n\)</span> is a power of 2. An <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> checks whether a scan has only one color. It works as in <a href="#exm-one-color" class="quarto-xref">Example&nbsp;16</a>, but it cuts each side of the cube in half.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (The same check on a cube)</strong></span> A medical scan is a cube of <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> by <span class="math inline">\(n\)</span> small cubes, where <span class="math inline">\(n\)</span> is a power of 2. An <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> checks whether a scan has only one color. It works as in <a href="#exm-one-color" class="quarto-xref">Example&nbsp;17</a>, but it cuts each side of the cube in half.</p>
 <p>Count each run as one step, and let <span class="math inline">\(S(n)\)</span> be the <a href="#def-running-time">running time</a>.</p>
 <p>What recurrence gives <span class="math inline">\(S(n)\)</span> from <span class="math inline">\(S(n / 2)\)</span>?</p>
 </div>
@@ -2709,12 +2741,13 @@ flowchart TB
 <ul>
 <li><a href="#def-recurrence-relation"><span class="quarto-xref">Definition&nbsp;1</span> (Recurrence relation)</a></li>
 <li><a href="#def-closed-form"><span class="quarto-xref">Definition&nbsp;2</span> (Closed form)</a></li>
-<li><a href="#def-closed-form-expression"><span class="quarto-xref">Definition&nbsp;3</span> (Closed-form expression (formula))</a></li>
-<li><a href="#def-closed-form-solution"><span class="quarto-xref">Definition&nbsp;4</span> (Closed-form solution)</a></li>
-<li><a href="#def-iteration"><span class="quarto-xref">Definition&nbsp;5</span> (Iteration (unrolling))</a></li>
-<li><a href="#def-running-time"><span class="quarto-xref">Definition&nbsp;6</span> (Running time)</a></li>
-<li><a href="#def-decrease-and-conquer"><span class="quarto-xref">Definition&nbsp;7</span> (Decrease-and-conquer algorithm)</a></li>
-<li><a href="#def-divide-and-conquer"><span class="quarto-xref">Definition&nbsp;8</span> (Divide-and-conquer algorithm)</a></li>
+<li><a href="#def-solve-recurrence"><span class="quarto-xref">Definition&nbsp;3</span> (Solving a recurrence relation)</a></li>
+<li><a href="#def-closed-form-expression"><span class="quarto-xref">Definition&nbsp;4</span> (Closed-form expression (formula))</a></li>
+<li><a href="#def-closed-form-solution"><span class="quarto-xref">Definition&nbsp;5</span> (Closed-form solution)</a></li>
+<li><a href="#def-iteration"><span class="quarto-xref">Definition&nbsp;6</span> (Iteration (unrolling))</a></li>
+<li><a href="#def-running-time"><span class="quarto-xref">Definition&nbsp;7</span> (Running time)</a></li>
+<li><a href="#def-decrease-and-conquer"><span class="quarto-xref">Definition&nbsp;8</span> (Decrease-and-conquer algorithm)</a></li>
+<li><a href="#def-divide-and-conquer"><span class="quarto-xref">Definition&nbsp;9</span> (Divide-and-conquer algorithm)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_recurrence_relation" class="csl-entry" role="listitem">
@@ -2763,7 +2796,7 @@ flowchart TB
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-closed-form":"chapters/_subfiles/recurrences-growth/_closed-form_def.qmd","def-closed-form-expression":"_subfiles/expressions-algorithms/_closed-form-expression_def.qmd","def-closed-form-solution":"_subfiles/expressions-algorithms/_closed-form-solution_def.qmd","def-decrease-and-conquer":"chapters/_subfiles/recurrences-growth/_decrease-and-conquer_def.qmd","def-divide-and-conquer":"chapters/_subfiles/recurrences-growth/_divide-and-conquer_def.qmd","def-iteration":"chapters/_subfiles/recurrences-growth/_iteration_def.qmd","def-recurrence-relation":"chapters/_subfiles/recurrences-growth/_recurrence-relation_def.qmd","def-running-time":"chapters/_subfiles/recurrences-growth/_running-time_def.qmd","exm-closed-form":"chapters/_subfiles/recurrences-growth/_closed-form_exm.qmd","exm-closed-form-expression":"_subfiles/expressions-algorithms/_closed-form-expression_exm.qmd","exm-closed-form-solution":"_subfiles/expressions-algorithms/_closed-form-solution_exm.qmd","exm-dm-call-tree":"chapters/_subfiles/recurrences-growth/_dm-call-tree_exm.qmd","exm-double-plus-power-closed-plot":"chapters/_subfiles/recurrences-growth/_double-plus-power-closed-plot_exm.qmd","exm-double-plus-power-iteration":"chapters/_subfiles/recurrences-growth/_double-plus-power-iteration_exm.qmd","exm-double-plus-power-sequence":"chapters/_subfiles/recurrences-growth/_double-plus-power-sequence_exm.qmd","exm-double-plus-power-unrolling-plot":"chapters/_subfiles/recurrences-growth/_double-plus-power-unrolling-plot_exm.qmd","exm-heavy-coin":"chapters/_subfiles/recurrences-growth/_heavy-coin_exm.qmd","exm-heavy-coin-growth":"chapters/_subfiles/recurrences-growth/_heavy-coin-growth_exm.qmd","exm-heavy-coin-piles":"chapters/_subfiles/recurrences-growth/_heavy-coin-piles_exm.qmd","exm-heavy-coin-recurrence":"chapters/_subfiles/recurrences-growth/_heavy-coin-recurrence_exm.qmd","exm-one-color":"chapters/_subfiles/recurrences-growth/_one-color_exm.qmd","exm-one-color-recurrence":"chapters/_subfiles/recurrences-growth/_one-color-recurrence_exm.qmd","exm-one-color-runs":"chapters/_subfiles/recurrences-growth/_one-color-runs_exm.qmd","exm-pal-running-time":"chapters/_subfiles/recurrences-growth/_pal-running-time_exm.qmd","exm-wrong-guess":"chapters/_subfiles/recurrences-growth/_wrong-guess_exm.qmd","exm-wrong-guess-plot":"chapters/_subfiles/recurrences-growth/_wrong-guess-plot_exm.qmd","exr-double-plus-power-terms":"chapters/_subfiles/recurrences-growth/_double-plus-power-terms_exr.qmd","exr-nine-coins":"chapters/_subfiles/recurrences-growth/_nine-coins_exr.qmd","exr-pal-calls":"chapters/_subfiles/recurrences-growth/_pal-calls_exr.qmd","exr-scan-recurrence":"chapters/_subfiles/recurrences-growth/_scan-recurrence_exr.qmd","exr-sort-a-million":"chapters/_subfiles/recurrences-growth/_sort-a-million_exr.qmd","exr-substitute-once":"chapters/_subfiles/recurrences-growth/_substitute-once_exr.qmd","exr-triple-plus-power-check":"chapters/_subfiles/recurrences-growth/_triple-plus-power-check_exr.qmd","exr-twice-calls":"chapters/_subfiles/recurrences-growth/_twice-calls_exr.qmd","exr-weigh-eighty-one":"chapters/_subfiles/recurrences-growth/_weigh-eighty-one_exr.qmd","obj-recurrences-growth":"chapters/_subfiles/recurrences-growth/_recurrences-growth_objectives.qmd","read-recurrences-growth":"chapters/_subfiles/recurrences-growth/_recurrences-growth_reading.qmd","rem-divide-and-conquer-powers":"chapters/_subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd","rem-divide-and-conquer-recurrence":"chapters/_subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd","rem-iteration-guess":"chapters/_subfiles/recurrences-growth/_iteration-guess_rem.qmd","rem-iteration-induction":"chapters/_subfiles/recurrences-growth/_iteration-induction_rem.qmd","rem-recurrence-relation-name":"chapters/_subfiles/recurrences-growth/_recurrence-relation-name_rem.qmd","rem-size-step":"chapters/_subfiles/recurrences-growth/_size-step_rem.qmd","rem-twice-fix":"chapters/_subfiles/recurrences-growth/_twice-fix_rem.qmd","sol-double-plus-power-terms":"chapters/_subfiles/recurrences-growth/_double-plus-power-terms_sol.qmd","sol-nine-coins":"chapters/_subfiles/recurrences-growth/_nine-coins_sol.qmd","sol-pal-calls":"chapters/_subfiles/recurrences-growth/_pal-calls_sol.qmd","sol-scan-recurrence":"chapters/_subfiles/recurrences-growth/_scan-recurrence_sol.qmd","sol-sort-a-million":"chapters/_subfiles/recurrences-growth/_sort-a-million_sol.qmd","sol-substitute-once":"chapters/_subfiles/recurrences-growth/_substitute-once_sol.qmd","sol-triple-plus-power-check":"chapters/_subfiles/recurrences-growth/_triple-plus-power-check_sol.qmd","sol-twice-calls":"chapters/_subfiles/recurrences-growth/_twice-calls_sol.qmd","sol-weigh-eighty-one":"chapters/_subfiles/recurrences-growth/_weigh-eighty-one_sol.qmd","thm-double-plus-power-closed":"chapters/_subfiles/recurrences-growth/_double-plus-power-closed_thm.qmd","thm-heavy-coin-weighings":"chapters/_subfiles/recurrences-growth/_heavy-coin-weighings_thm.qmd","thm-pal-running-time":"chapters/_subfiles/recurrences-growth/_pal-running-time_thm.qmd","thm-triple-plus-power-closed":"chapters/_subfiles/recurrences-growth/_triple-plus-power-closed_thm.qmd","thm-twice-base-calls":"chapters/_subfiles/recurrences-growth/_twice-base-calls_thm.qmd"},"page":"chapters/recurrences-growth.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-closed-form":"chapters/_subfiles/recurrences-growth/_closed-form_def.qmd","def-closed-form-expression":"_subfiles/expressions-algorithms/_closed-form-expression_def.qmd","def-closed-form-solution":"_subfiles/expressions-algorithms/_closed-form-solution_def.qmd","def-decrease-and-conquer":"chapters/_subfiles/recurrences-growth/_decrease-and-conquer_def.qmd","def-divide-and-conquer":"chapters/_subfiles/recurrences-growth/_divide-and-conquer_def.qmd","def-iteration":"chapters/_subfiles/recurrences-growth/_iteration_def.qmd","def-recurrence-relation":"chapters/_subfiles/recurrences-growth/_recurrence-relation_def.qmd","def-running-time":"chapters/_subfiles/recurrences-growth/_running-time_def.qmd","def-solve-recurrence":"chapters/_subfiles/recurrences-growth/_solve-recurrence_def.qmd","exm-closed-form":"chapters/_subfiles/recurrences-growth/_closed-form_exm.qmd","exm-closed-form-expression":"_subfiles/expressions-algorithms/_closed-form-expression_exm.qmd","exm-closed-form-solution":"_subfiles/expressions-algorithms/_closed-form-solution_exm.qmd","exm-dm-call-tree":"chapters/_subfiles/recurrences-growth/_dm-call-tree_exm.qmd","exm-double-plus-power-closed-plot":"chapters/_subfiles/recurrences-growth/_double-plus-power-closed-plot_exm.qmd","exm-double-plus-power-iteration":"chapters/_subfiles/recurrences-growth/_double-plus-power-iteration_exm.qmd","exm-double-plus-power-sequence":"chapters/_subfiles/recurrences-growth/_double-plus-power-sequence_exm.qmd","exm-double-plus-power-unrolling-plot":"chapters/_subfiles/recurrences-growth/_double-plus-power-unrolling-plot_exm.qmd","exm-heavy-coin":"chapters/_subfiles/recurrences-growth/_heavy-coin_exm.qmd","exm-heavy-coin-growth":"chapters/_subfiles/recurrences-growth/_heavy-coin-growth_exm.qmd","exm-heavy-coin-piles":"chapters/_subfiles/recurrences-growth/_heavy-coin-piles_exm.qmd","exm-heavy-coin-recurrence":"chapters/_subfiles/recurrences-growth/_heavy-coin-recurrence_exm.qmd","exm-one-color":"chapters/_subfiles/recurrences-growth/_one-color_exm.qmd","exm-one-color-recurrence":"chapters/_subfiles/recurrences-growth/_one-color-recurrence_exm.qmd","exm-one-color-runs":"chapters/_subfiles/recurrences-growth/_one-color-runs_exm.qmd","exm-pal-running-time":"chapters/_subfiles/recurrences-growth/_pal-running-time_exm.qmd","exm-solve-recurrence":"chapters/_subfiles/recurrences-growth/_solve-recurrence_exm.qmd","exm-wrong-guess":"chapters/_subfiles/recurrences-growth/_wrong-guess_exm.qmd","exm-wrong-guess-plot":"chapters/_subfiles/recurrences-growth/_wrong-guess-plot_exm.qmd","exr-double-plus-power-terms":"chapters/_subfiles/recurrences-growth/_double-plus-power-terms_exr.qmd","exr-nine-coins":"chapters/_subfiles/recurrences-growth/_nine-coins_exr.qmd","exr-pal-calls":"chapters/_subfiles/recurrences-growth/_pal-calls_exr.qmd","exr-scan-recurrence":"chapters/_subfiles/recurrences-growth/_scan-recurrence_exr.qmd","exr-sort-a-million":"chapters/_subfiles/recurrences-growth/_sort-a-million_exr.qmd","exr-substitute-once":"chapters/_subfiles/recurrences-growth/_substitute-once_exr.qmd","exr-triple-plus-power-check":"chapters/_subfiles/recurrences-growth/_triple-plus-power-check_exr.qmd","exr-twice-calls":"chapters/_subfiles/recurrences-growth/_twice-calls_exr.qmd","exr-weigh-eighty-one":"chapters/_subfiles/recurrences-growth/_weigh-eighty-one_exr.qmd","obj-recurrences-growth":"chapters/_subfiles/recurrences-growth/_recurrences-growth_objectives.qmd","read-recurrences-growth":"chapters/_subfiles/recurrences-growth/_recurrences-growth_reading.qmd","rem-divide-and-conquer-powers":"chapters/_subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd","rem-divide-and-conquer-recurrence":"chapters/_subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd","rem-iteration-guess":"chapters/_subfiles/recurrences-growth/_iteration-guess_rem.qmd","rem-iteration-induction":"chapters/_subfiles/recurrences-growth/_iteration-induction_rem.qmd","rem-recurrence-relation-name":"chapters/_subfiles/recurrences-growth/_recurrence-relation-name_rem.qmd","rem-size-step":"chapters/_subfiles/recurrences-growth/_size-step_rem.qmd","rem-twice-fix":"chapters/_subfiles/recurrences-growth/_twice-fix_rem.qmd","sol-double-plus-power-terms":"chapters/_subfiles/recurrences-growth/_double-plus-power-terms_sol.qmd","sol-nine-coins":"chapters/_subfiles/recurrences-growth/_nine-coins_sol.qmd","sol-pal-calls":"chapters/_subfiles/recurrences-growth/_pal-calls_sol.qmd","sol-scan-recurrence":"chapters/_subfiles/recurrences-growth/_scan-recurrence_sol.qmd","sol-sort-a-million":"chapters/_subfiles/recurrences-growth/_sort-a-million_sol.qmd","sol-substitute-once":"chapters/_subfiles/recurrences-growth/_substitute-once_sol.qmd","sol-triple-plus-power-check":"chapters/_subfiles/recurrences-growth/_triple-plus-power-check_sol.qmd","sol-twice-calls":"chapters/_subfiles/recurrences-growth/_twice-calls_sol.qmd","sol-weigh-eighty-one":"chapters/_subfiles/recurrences-growth/_weigh-eighty-one_sol.qmd","thm-double-plus-power-closed":"chapters/_subfiles/recurrences-growth/_double-plus-power-closed_thm.qmd","thm-heavy-coin-weighings":"chapters/_subfiles/recurrences-growth/_heavy-coin-weighings_thm.qmd","thm-pal-running-time":"chapters/_subfiles/recurrences-growth/_pal-running-time_thm.qmd","thm-triple-plus-power-closed":"chapters/_subfiles/recurrences-growth/_triple-plus-power-closed_thm.qmd","thm-twice-base-calls":"chapters/_subfiles/recurrences-growth/_twice-base-calls_thm.qmd"},"page":"chapters/recurrences-growth.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -4312,7 +4345,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_recurrences-growth_objectives.qmd &gt;}}</span>
 <span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># Two running times to compare {#sec-compare-running-times}</span></span>
 <span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_sort-a-million_exr.qmd &gt;}}</span>
 <span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a></span>
@@ -4354,200 +4387,208 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-expression_def.qmd &gt;}}</span>
+<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_solve-recurrence_def.qmd &gt;}}</span>
 <span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-expression_exm.qmd &gt;}}</span>
+<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_solve-recurrence_exm.qmd &gt;}}</span>
 <span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-solution_def.qmd &gt;}}</span>
+<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-expression_def.qmd &gt;}}</span>
 <span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-solution_exm.qmd &gt;}}</span>
+<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-expression_exm.qmd &gt;}}</span>
 <span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a><span class="fu"># Solving recurrence relations by iteration {#sec-iteration}</span></span>
+<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_substitute-once_exr.qmd &gt;}}</span>
+<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-solution_def.qmd &gt;}}</span>
 <span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_substitute-once_sol.qmd &gt;}}</span>
+<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/expressions-algorithms/_closed-form-solution_exm.qmd &gt;}}</span>
 <span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a><span class="fu"># Solving recurrence relations by iteration {#sec-iteration}</span></span>
 <span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_iteration_def.qmd &gt;}}</span>
+<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_substitute-once_exr.qmd &gt;}}</span>
 <span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-iteration_exm.qmd &gt;}}</span>
+<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_substitute-once_sol.qmd &gt;}}</span>
 <span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-unrolling-plot_exm.qmd &gt;}}</span>
+<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_iteration_def.qmd &gt;}}</span>
 <span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_iteration-guess_rem.qmd &gt;}}</span>
+<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-iteration_exm.qmd &gt;}}</span>
 <span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a><span class="fu"># Checking a closed form by induction {#sec-closed-form-induction}</span></span>
+<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_triple-plus-power-check_exr.qmd &gt;}}</span>
+<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-unrolling-plot_exm.qmd &gt;}}</span>
 <span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_triple-plus-power-check_sol.qmd &gt;}}</span>
+<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_iteration-guess_rem.qmd &gt;}}</span>
 <span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a><span class="fu"># Checking a closed form by induction {#sec-closed-form-induction}</span></span>
 <span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-closed_thm.qmd &gt;}}</span>
+<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_triple-plus-power-check_exr.qmd &gt;}}</span>
 <span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-closed-plot_exm.qmd &gt;}}</span>
+<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_triple-plus-power-check_sol.qmd &gt;}}</span>
 <span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_triple-plus-power-closed_thm.qmd &gt;}}</span>
+<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-closed_thm.qmd &gt;}}</span>
 <span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_wrong-guess_exm.qmd &gt;}}</span>
+<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_double-plus-power-closed-plot_exm.qmd &gt;}}</span>
 <span id="cb15-142"><a href="#cb15-142" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-143"><a href="#cb15-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-144"><a href="#cb15-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_wrong-guess-plot_exm.qmd &gt;}}</span>
+<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_triple-plus-power-closed_thm.qmd &gt;}}</span>
 <span id="cb15-146"><a href="#cb15-146" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-147"><a href="#cb15-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-148"><a href="#cb15-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_iteration-induction_rem.qmd &gt;}}</span>
+<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_wrong-guess_exm.qmd &gt;}}</span>
 <span id="cb15-150"><a href="#cb15-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a><span class="fu"># Running times of recursive algorithms {#sec-recursive-running-time}</span></span>
+<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-152"><a href="#cb15-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-calls_exr.qmd &gt;}}</span>
+<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_wrong-guess-plot_exm.qmd &gt;}}</span>
 <span id="cb15-154"><a href="#cb15-154" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-155"><a href="#cb15-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-156"><a href="#cb15-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-calls_sol.qmd &gt;}}</span>
+<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_iteration-induction_rem.qmd &gt;}}</span>
 <span id="cb15-158"><a href="#cb15-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a><span class="fu"># Running times of recursive algorithms {#sec-recursive-running-time}</span></span>
 <span id="cb15-160"><a href="#cb15-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_size-step_rem.qmd &gt;}}</span>
+<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-calls_exr.qmd &gt;}}</span>
 <span id="cb15-162"><a href="#cb15-162" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-163"><a href="#cb15-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-164"><a href="#cb15-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_running-time_def.qmd &gt;}}</span>
+<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-calls_sol.qmd &gt;}}</span>
 <span id="cb15-166"><a href="#cb15-166" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-167"><a href="#cb15-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-168"><a href="#cb15-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-running-time_exm.qmd &gt;}}</span>
+<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_size-step_rem.qmd &gt;}}</span>
 <span id="cb15-170"><a href="#cb15-170" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-171"><a href="#cb15-171" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-172"><a href="#cb15-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-running-time_thm.qmd &gt;}}</span>
+<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_running-time_def.qmd &gt;}}</span>
 <span id="cb15-174"><a href="#cb15-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a><span class="fu"># Two recursive calls {#sec-two-calls}</span></span>
+<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-176"><a href="#cb15-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-calls_exr.qmd &gt;}}</span>
+<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-running-time_exm.qmd &gt;}}</span>
 <span id="cb15-178"><a href="#cb15-178" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-179"><a href="#cb15-179" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-180"><a href="#cb15-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-calls_sol.qmd &gt;}}</span>
+<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_pal-running-time_thm.qmd &gt;}}</span>
 <span id="cb15-182"><a href="#cb15-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a><span class="fu"># Two recursive calls {#sec-two-calls}</span></span>
 <span id="cb15-184"><a href="#cb15-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-base-calls_thm.qmd &gt;}}</span>
+<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-calls_exr.qmd &gt;}}</span>
 <span id="cb15-186"><a href="#cb15-186" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-187"><a href="#cb15-187" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-188"><a href="#cb15-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_dm-call-tree_exm.qmd &gt;}}</span>
+<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-calls_sol.qmd &gt;}}</span>
 <span id="cb15-190"><a href="#cb15-190" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-191"><a href="#cb15-191" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-192"><a href="#cb15-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-fix_rem.qmd &gt;}}</span>
+<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-base-calls_thm.qmd &gt;}}</span>
 <span id="cb15-194"><a href="#cb15-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a><span class="fu"># Divide and conquer {#sec-divide-and-conquer}</span></span>
+<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-196"><a href="#cb15-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_nine-coins_exr.qmd &gt;}}</span>
+<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_dm-call-tree_exm.qmd &gt;}}</span>
 <span id="cb15-198"><a href="#cb15-198" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-199"><a href="#cb15-199" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-200"><a href="#cb15-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_nine-coins_sol.qmd &gt;}}</span>
+<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_twice-fix_rem.qmd &gt;}}</span>
 <span id="cb15-202"><a href="#cb15-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a><span class="fu"># Divide and conquer {#sec-divide-and-conquer}</span></span>
 <span id="cb15-204"><a href="#cb15-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_decrease-and-conquer_def.qmd &gt;}}</span>
+<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_nine-coins_exr.qmd &gt;}}</span>
 <span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin_exm.qmd &gt;}}</span>
+<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_nine-coins_sol.qmd &gt;}}</span>
 <span id="cb15-210"><a href="#cb15-210" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-211"><a href="#cb15-211" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-212"><a href="#cb15-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-213"><a href="#cb15-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-piles_exm.qmd &gt;}}</span>
+<span id="cb15-213"><a href="#cb15-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_decrease-and-conquer_def.qmd &gt;}}</span>
 <span id="cb15-214"><a href="#cb15-214" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-215"><a href="#cb15-215" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-216"><a href="#cb15-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-217"><a href="#cb15-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-recurrence_exm.qmd &gt;}}</span>
+<span id="cb15-217"><a href="#cb15-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin_exm.qmd &gt;}}</span>
 <span id="cb15-218"><a href="#cb15-218" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-219"><a href="#cb15-219" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-220"><a href="#cb15-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-221"><a href="#cb15-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_weigh-eighty-one_exr.qmd &gt;}}</span>
+<span id="cb15-221"><a href="#cb15-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-piles_exm.qmd &gt;}}</span>
 <span id="cb15-222"><a href="#cb15-222" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-223"><a href="#cb15-223" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-224"><a href="#cb15-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_weigh-eighty-one_sol.qmd &gt;}}</span>
+<span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-recurrence_exm.qmd &gt;}}</span>
 <span id="cb15-226"><a href="#cb15-226" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-227"><a href="#cb15-227" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-228"><a href="#cb15-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-229"><a href="#cb15-229" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-weighings_thm.qmd &gt;}}</span>
+<span id="cb15-229"><a href="#cb15-229" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_weigh-eighty-one_exr.qmd &gt;}}</span>
 <span id="cb15-230"><a href="#cb15-230" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-231"><a href="#cb15-231" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-232"><a href="#cb15-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-233"><a href="#cb15-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-growth_exm.qmd &gt;}}</span>
+<span id="cb15-233"><a href="#cb15-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_weigh-eighty-one_sol.qmd &gt;}}</span>
 <span id="cb15-234"><a href="#cb15-234" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-235"><a href="#cb15-235" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-236"><a href="#cb15-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-237"><a href="#cb15-237" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_divide-and-conquer_def.qmd &gt;}}</span>
+<span id="cb15-237"><a href="#cb15-237" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-weighings_thm.qmd &gt;}}</span>
 <span id="cb15-238"><a href="#cb15-238" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-239"><a href="#cb15-239" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-240"><a href="#cb15-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-241"><a href="#cb15-241" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_one-color_exm.qmd &gt;}}</span>
+<span id="cb15-241"><a href="#cb15-241" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_heavy-coin-growth_exm.qmd &gt;}}</span>
 <span id="cb15-242"><a href="#cb15-242" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-243"><a href="#cb15-243" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-244"><a href="#cb15-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-245"><a href="#cb15-245" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd &gt;}}</span>
+<span id="cb15-245"><a href="#cb15-245" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_divide-and-conquer_def.qmd &gt;}}</span>
 <span id="cb15-246"><a href="#cb15-246" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-247"><a href="#cb15-247" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-248"><a href="#cb15-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-249"><a href="#cb15-249" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_one-color-recurrence_exm.qmd &gt;}}</span>
+<span id="cb15-249"><a href="#cb15-249" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_one-color_exm.qmd &gt;}}</span>
 <span id="cb15-250"><a href="#cb15-250" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-251"><a href="#cb15-251" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-252"><a href="#cb15-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-253"><a href="#cb15-253" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_one-color-runs_exm.qmd &gt;}}</span>
+<span id="cb15-253"><a href="#cb15-253" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_divide-and-conquer-recurrence_rem.qmd &gt;}}</span>
 <span id="cb15-254"><a href="#cb15-254" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-255"><a href="#cb15-255" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-256"><a href="#cb15-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-257"><a href="#cb15-257" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_scan-recurrence_exr.qmd &gt;}}</span>
+<span id="cb15-257"><a href="#cb15-257" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_one-color-recurrence_exm.qmd &gt;}}</span>
 <span id="cb15-258"><a href="#cb15-258" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-259"><a href="#cb15-259" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-260"><a href="#cb15-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-261"><a href="#cb15-261" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_scan-recurrence_sol.qmd &gt;}}</span>
+<span id="cb15-261"><a href="#cb15-261" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_one-color-runs_exm.qmd &gt;}}</span>
 <span id="cb15-262"><a href="#cb15-262" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-263"><a href="#cb15-263" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-264"><a href="#cb15-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-265"><a href="#cb15-265" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd &gt;}}</span>
+<span id="cb15-265"><a href="#cb15-265" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_scan-recurrence_exr.qmd &gt;}}</span>
 <span id="cb15-266"><a href="#cb15-266" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-267"><a href="#cb15-267" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-268"><a href="#cb15-268" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-269"><a href="#cb15-269" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_recurrences-growth_reading.qmd &gt;}}</span>
+<span id="cb15-269"><a href="#cb15-269" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_scan-recurrence_sol.qmd &gt;}}</span>
 <span id="cb15-270"><a href="#cb15-270" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-271"><a href="#cb15-271" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb15-271"><a href="#cb15-271" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-272"><a href="#cb15-272" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-273"><a href="#cb15-273" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb15-274"><a href="#cb15-274" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb15-273"><a href="#cb15-273" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_divide-and-conquer-powers_rem.qmd &gt;}}</span>
+<span id="cb15-274"><a href="#cb15-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-275"><a href="#cb15-275" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-276"><a href="#cb15-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-277"><a href="#cb15-277" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/recurrences-growth/_recurrences-growth_reading.qmd &gt;}}</span>
+<span id="cb15-278"><a href="#cb15-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-279"><a href="#cb15-279" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb15-280"><a href="#cb15-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-281"><a href="#cb15-281" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb15-282"><a href="#cb15-282" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
