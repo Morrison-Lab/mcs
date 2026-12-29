@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-28 20:18:30 (PST)
+Last modified: 2026-12-29 03:12:03 (PST)
 
 > **NOTE:**
 >
@@ -404,11 +404,13 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Implications with a true and a false premise)** Take $x = 3$.
+> **Example 10 (Implications with a true and a false premise)**  
 >
-> - $x > 2 \Rightarrow x > 1$ is true: the premise $3 > 2$ is true and the conclusion $3 > 1$ is true.
-> - $x > 2 \Rightarrow x > 4$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
-> - $x > 5 \Rightarrow x > 4$ is true: the premise $3 > 5$ is false, so the implication is true whatever the conclusion.
+> By the definition of [implies](#def-implies), the truth value of each [implication](#def-implication) depends only on whether its [premise](#def-implication-premise) and its [conclusion](#def-implication-conclusion) are true:
+>
+> - $(3 > 2) \Rightarrow (3 > 1)$ is true: the premise $3 > 2$ is true and the conclusion $3 > 1$ is true.
+> - $(3 > 2) \Rightarrow (3 > 4)$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
+> - $(3 > 4) \Rightarrow (3 > 5)$ is true: the premise $3 > 4$ is false, so the implication is true whatever the conclusion.
 
 > **NOTE:**
 >
@@ -432,11 +434,38 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Reading an implication). An implication with a false premise, as in [Exercise 9](#exr-false-premise), is sometimes called *vacuously true*. Three habits help with implications that sound strange:
+> **Definition 13 (Vacuously true implication)**  
+>
+> An [implication](#def-implication) is **vacuously true** when its [premise](#def-implication-premise) is false [\[31\]](#ref-wiktionary_vacuous_truth), [\[32\]](#ref-wikipedia_vacuous_truth).
+
+> **NOTE:**
+>
+> **Example 11 (Two vacuously true implications about 7)**  
+>
+> The [implications](#def-implication) in [Exercise 9](#exr-false-premise) and [Exercise 10](#exr-false-premise-true-conclusion) are both [vacuously true](#def-vacuously-true-implication), because their shared [premise](#def-implication-premise), “$7$ is even”, is false. “If $7$ is less than $8$, then $7$ is less than $9$” is true but not vacuously true, because its premise is true.
+
+> **NOTE:**
+>
+> *Remark 3* (Reading an implication). A [vacuously true implication](#def-vacuously-true-implication) can sound strange. Three habits help:
 >
 > - Apply the definition ([Definition 9](#def-implies)) rather than intuition about the sentence.
 > - Read $P \Rightarrow Q$ as a promise, as in [Exercise 8](#exr-broken-promise).
 > - Look at the cases where $P$ is true; they are the only cases where $P \Rightarrow Q$ can be false.
+
+> **NOTE:**
+>
+> **Definition 14 (Implication between predicates)**  
+>
+> For [predicates](#def-predicate) $P(x)$ and $Q(x)$ about a variable $x$, the **implication between predicates** $P(x) \Rightarrow Q(x)$ is the [proposition](#def-proposition) that is false when at least one value of $x$ makes $P(x)$ true and $Q(x)$ false, and true otherwise [\[13, Sec. 2.8\]](#ref-hammack2018book).
+
+> **NOTE:**
+>
+> **Example 12 (Implications about a variable)**  
+>
+> Let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers). Each item is an [implication between predicates](#def-implication-predicates) about $x$:
+>
+> - $(x > 2) \Rightarrow (x > 1)$ is true: every number greater than $2$ is also greater than $1$, so no value of $x$ makes the [premise](#def-implication-premise) true and the [conclusion](#def-implication-conclusion) false.
+> - $(x > 4) \Rightarrow (x > 5)$ is false: at $x = 4.5$, the premise $4.5 > 4$ is true, but the conclusion $4.5 > 5$ is false.
 
 ## 3.1 The converse
 
@@ -452,7 +481,7 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[31\]](#ref-wikipedia_converse_logic) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
+> **Definition 15 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[33\]](#ref-wikipedia_converse_logic) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
 
 > **NOTE:**
 >
@@ -460,7 +489,7 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (A true proposition with a false converse)** For an integer $n$, call $n$ a multiple of $4$ if $n = 4k$ for some integer $k$.
+> **Example 13 (A true proposition with a false converse)** For an integer $n$, call $n$ a multiple of $4$ if $n = 4k$ for some integer $k$.
 >
 > - “If $n$ is a multiple of $4$, then $n$ is even” is true:
 >
@@ -485,7 +514,7 @@ Last modified: 2026-12-28 20:18:30 (PST)
 >
 > *Solution 12*. “If I go to class, then I am healthy.”
 >
-> The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse ([Definition 13](#def-converse)), and a healthy person may still skip class.
+> The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse ([Definition 15](#def-converse)), and a healthy person may still skip class.
 >
 > In general, “$P$ only if $Q$” means $P \Rightarrow Q$.
 
@@ -506,19 +535,19 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[32\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+> **Definition 16 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[34\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
 
 > **NOTE:**
 >
-> **Example 12 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
+> **Example 14 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
 
 > **NOTE:**
 >
-> **Definition 15 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[32\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+> **Definition 17 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[34\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
 
 > **NOTE:**
 >
-> **Example 13 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
+> **Example 15 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
 
 # 4 Biconditionals
 
@@ -537,15 +566,15 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Definition 16 (If and only if, iff)**  
+> **Definition 18 (If and only if, iff)**  
 >
-> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[33\]](#ref-wiktionary_if_and_only_if), [\[34\]](#ref-wiktionary_iff), [\[35\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
+> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[35\]](#ref-wiktionary_if_and_only_if), [\[36\]](#ref-wiktionary_iff), [\[37\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
 
 > **NOTE:**
 >
-> **Definition 17 (Biconditional)**  
+> **Definition 19 (Biconditional)**  
 >
-> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[36\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
+> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[38\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
 
 > **NOTE:**
 >
@@ -553,14 +582,14 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (“If and only if” with equal and different truth values)** Take $x = 4$.
+> **Example 16 (“If and only if” with equal and different truth values)** Take $x = 4$.
 >
 > - “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
 > - “$x > 3 \Leftrightarrow x > 5$” is false: $4 > 3$ is true, but $4 > 5$ is false.
 
 > **NOTE:**
 >
-> **Definition 18 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 13](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[32\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 14](#def-sufficient-condition), [Definition 15](#def-necessary-condition)), written “$P$ if and only if $Q$”.
+> **Definition 20 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 15](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[34\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 16](#def-sufficient-condition), [Definition 17](#def-necessary-condition)), written “$P$ if and only if $Q$”.
 
 > **NOTE:**
 >
@@ -568,7 +597,7 @@ Last modified: 2026-12-28 20:18:30 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Necessary but not sufficient)** In [Example 11](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
+> **Example 17 (Necessary but not sufficient)** In [Example 13](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
 >
 > - being a multiple of $4$ is a sufficient condition for $n$ to be even;
 > - being even is a necessary condition for $n$ to be a multiple of $4$.
@@ -589,7 +618,7 @@ Last modified: 2026-12-28 20:18:30 (PST)
 > | $4$ |      T      |            F            |       F       |
 > | $5$ |      F      |            F            |       T       |
 >
-> By [Definition 16](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
+> By [Definition 18](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
 
 > **NOTE:**
 >
@@ -660,12 +689,14 @@ flowchart TB
 - [Definition 10 (Implication, conditional)](#def-implication)
 - [Definition 11 (Premise of an implication, hypothesis, antecedent)](#def-implication-premise)
 - [Definition 12 (Conclusion of an implication, consequent)](#def-implication-conclusion)
-- [Definition 13 (Converse)](#def-converse)
-- [Definition 14 (Sufficient condition)](#def-sufficient-condition)
-- [Definition 15 (Necessary condition)](#def-necessary-condition)
-- [Definition 16 (If and only if, iff)](#def-iff)
-- [Definition 17 (Biconditional)](#def-biconditional)
-- [Definition 18 (Necessary and sufficient condition)](#def-necessary-sufficient)
+- [Definition 13 (Vacuously true implication)](#def-vacuously-true-implication)
+- [Definition 14 (Implication between predicates)](#def-implication-predicates)
+- [Definition 15 (Converse)](#def-converse)
+- [Definition 16 (Sufficient condition)](#def-sufficient-condition)
+- [Definition 17 (Necessary condition)](#def-necessary-condition)
+- [Definition 18 (If and only if, iff)](#def-iff)
+- [Definition 19 (Biconditional)](#def-biconditional)
+- [Definition 20 (Necessary and sufficient condition)](#def-necessary-sufficient)
 
 # References
 
@@ -791,25 +822,33 @@ Wikipedia contributors, “Consequent — Wikipedia, the free encyclopedia.” 2
 
 \[31\]
 
-Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Converse_(logic)>
+Wiktionary contributors, “Vacuous truth — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/vacuous_truth>
 
 \[32\]
 
-Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
+Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
 
 \[33\]
 
-Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
+Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Converse_(logic)>
 
 \[34\]
 
-Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
+Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
 
 \[35\]
 
-Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
 
 \[36\]
+
+Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
+
+\[37\]
+
+Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+
+\[38\]
 
 Wiktionary contributors, “Biconditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/biconditional>
 
