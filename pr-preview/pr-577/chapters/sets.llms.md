@@ -6,7 +6,7 @@ Elements and set-builder notation
 
 Published
 
-Last modified: 2026-12-29 13:07:40 (PST)
+Last modified: 2026-12-29 13:34:42 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -216,7 +216,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 >
 > **Definition 6 (Rational numbers)**  
 >
-> A **rational number** [\[9\]](#ref-wikipedia_rational_number) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are [integers](../chapters/divisibility.llms.md#def-integers) and the denominator $b$ is not zero. The [set](#def-set) of rational numbers is written $\mathbb{Q}$.
+> A **rational number** [\[9\]](#ref-wikipedia_rational_number) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are [integers](../chapters/divisibility.llms.md#def-integers) and the denominator $b$ is not zero. We denote the [set](#def-set) of rational numbers by $\mathbb{Q}$.
 
 > **NOTE:**
 >
