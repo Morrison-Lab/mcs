@@ -1,0 +1,18 @@
+::: {#exm-entailment-subset}
+#### Entailment between inequalities
+
+The [real numbers](#def-real-numbers) $x$ that make "$x < 0$" true form the [unbounded interval](#def-unbounded-interval) $(-\infty, 0)$,
+and those that make "$x < 3$" true form $(-\infty, 3)$.
+So @thm-entailment-subset turns each question about [entailment](#def-logical-entailment) into a question about two [intervals](#def-interval):
+
+- "$x < 0$" [entails](#def-logical-entailment) "$x < 3$",
+  because $(-\infty, 0) \subseteq (-\infty, 3)$.
+- "$x < 3$" does not entail "$x < 0$",
+  because $(-\infty, 3) \not\subseteq (-\infty, 0)$:
+  the number $1$ is in $(-\infty, 3)$ but not in $(-\infty, 0)$.
+
+@fig-entailment-subset draws both intervals.
+
+{{< include ../_subfiles/sets/_entailment-subset_fig.qmd >}}
+
+:::
