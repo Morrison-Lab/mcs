@@ -1,0 +1,26 @@
+::: {#thm-implied-for-all}
+#### An implication between predicates is a "for all" statement
+
+Let $P(x)$ and $Q(x)$ be [predicates](#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](#def-set) $S$. <!-- check-forward-crossrefs: allow: a familiar term, defined formally on a later page -->
+The [implication between predicates](#def-implication-predicates) $P(x) \Rightarrow Q(x)$ is true
+exactly when this [universally quantified](#def-universal-quantifier) [proposition](#def-proposition) is true:
+
+$$
+\forall x \in S, \paren{P(x) \Rightarrow Q(x)}.
+$$ {#eq-implied-for-all}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+By the definition of an [implication between predicates](#def-implication-predicates),
+$P(x) \Rightarrow Q(x)$ is true
+exactly when no $x$ in $S$ makes $P(x)$ true and $Q(x)$ false.
+By the definition of ["implies"](#def-implies),
+that happens exactly when $P(x) \Rightarrow Q(x)$ has the value true at every $x$ in $S$.
+By the definition of the [universal quantifier](#def-universal-quantifier),
+that is what @eq-implied-for-all says.
+
+:::
