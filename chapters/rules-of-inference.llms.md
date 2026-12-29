@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-29 03:49:20 (PST)
+Last modified: 2026-12-29 04:37:39 (PST)
 
 > **NOTE:**
 >
@@ -144,25 +144,65 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Symbols for entailment). We can use any of:
+> **Exercise 6 (Exceptions to an implication)** “$x > 2$” [logically entails](#def-logical-entailment) “$x > 1$” for a [real number](../chapters/sets.llms.md#def-real-numbers) $x$.
+>
+> Which real numbers, substituted for $x$, make the [implication](../chapters/propositional-logic.llms.md#def-implication) $(x > 2) \Rightarrow (x > 1)$ false?
+
+> **NOTE:**
+>
+> *Solution 6*. No number makes the [implication](../chapters/propositional-logic.llms.md#def-implication) false. A number does so only when it makes “$x > 2$” true and “$x > 1$” false, and the [entailment](#def-logical-entailment) says that no number does both.
+
+> **NOTE:**
+>
+> **Theorem 1 (Entailment is implication with no exception)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) or [predicates](../chapters/propositional-logic.llms.md#def-predicate) $P$ and $Q$, $P$ [logically entails](#def-logical-entailment) $Q$ exactly when no choice of values for their variables makes the [implication](../chapters/propositional-logic.llms.md#def-implication) $P \Rightarrow Q$ false. In particular, $P(x)$ [entails](#def-logical-entailment) $Q(x)$ exactly when the [implication between predicates](../chapters/propositional-logic.llms.md#def-implication-predicates) $P(x) \Rightarrow Q(x)$ is true. For an [element](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$, the condition in symbols is
+>
+> $$\forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}. \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. By the definition of [logical entailment](#def-logical-entailment), $P$ [entails](#def-logical-entailment) $Q$ exactly when every choice of values that makes $P$ true also makes $Q$ true. That is, no choice of values makes $P$ true and $Q$ false. By the definition of [“implies”](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is false exactly when $P$ is true and $Q$ is false. So $P$ entails $Q$ exactly when no choice of values makes $P \Rightarrow Q$ false.
+
+> **NOTE:**
+>
+> **Example 6 (Entailment with and without a tautology)**  
+>
+> By [Theorem 1](#thm-entailment-implication), both of these [entailments](#def-logical-entailment) hold because an [implication](../chapters/propositional-logic.llms.md#def-implication) has no exception:
+>
+> - **The form rules out an exception.** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, $P \land Q$ [entails](#def-logical-entailment) $P$. $(P \land Q) \Rightarrow P$ is true in every row of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table), so it is a [tautology](../chapters/equivalence-negation.llms.md#def-tautology).
+> - **The meaning of the symbols rules out an exception.** “$x > 2$” entails “$x > 1$” ([Example: Implications about a variable](../chapters/propositional-logic.llms.md#exm-implies-variable)). The form $P \Rightarrow Q$ alone does not guarantee this entailment, because its truth table has a false row, where $P$ is true and $Q$ is false. Every number greater than $2$ is greater than $1$, so no value of $x$ reaches that row.
+>
+> So the second entailment holds although $P \Rightarrow Q$ is not a tautology.
+
+> **NOTE:**
+>
+> *Remark 3* (Symbols for entailment).
+>
+> We can use any of:
 >
 > - $\therefore$ (`\therefore` in LaTeX),
 > - $\Rightarrow$ (`\Rightarrow`),
 > - $\models$ (`\models`)
 >
-> to [denote](../chapters/expressions-algorithms.llms.md#def-denotes) [logical entailment](#def-logical-entailment). $\Rightarrow$ also writes the connective [“implies”](../chapters/propositional-logic.llms.md#def-implies); $P$ entails $Q$ exactly when $P \Rightarrow Q$ is true for every choice of values for the variables in $P$ and $Q$.
+> to [denote](../chapters/expressions-algorithms.llms.md#def-denotes) [logical entailment](#def-logical-entailment). $\Rightarrow$ also denotes the [connective](../chapters/propositional-logic.llms.md#def-logical-connective) [“implies”](../chapters/propositional-logic.llms.md#def-implies). The two uses agree, by [Theorem 1](#thm-entailment-implication): “$P$ [entails](#def-logical-entailment) $Q$” says that no choice of values makes $P \Rightarrow Q$ false.
 >
 > Let’s save $\rightarrow$ (`\rightarrow`) for [convergence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) [results](../chapters/direct-proof.llms.md#def-result).
 
 > **NOTE:**
 >
-> **Exercise 6 (Entailment from an “or” and an “if”)** Let $P$ and $Q$ be [propositions](../chapters/propositional-logic.llms.md#def-proposition).
+> *Remark 4* (Many logic texts separate “implies” from “entails”). In these notes, “$P(x)$ [entails](#def-logical-entailment) $Q(x)$” and “$P(x) \Rightarrow Q(x)$ is true” are one claim ([Theorem 1](#thm-entailment-implication)). Logicians often keep the two words apart, for two reasons:
+>
+> - **What kind of claim each one is.** The [implication](../chapters/propositional-logic.llms.md#def-implication) $P \Rightarrow Q$ is one [proposition](../chapters/propositional-logic.llms.md#def-proposition), built with a [connective](../chapters/propositional-logic.llms.md#def-logical-connective). “$P$ entails $Q$” is a claim about two propositions, usually stated in a separate language that talks about them [\[2\]](#ref-wikipedia_material_conditional).
+> - **What may vary.** In logic, [entailment](#def-logical-entailment) often means that the [conclusion](#def-conclusion) holds in every interpretation of the symbols that makes the [premises](#def-premise) true [\[1\]](#ref-wikipedia_logical_consequence). If an interpretation may also change the meaning of “$>$”, then “$x > 2$” entails “$x > 1$” only after the facts about “$>$” are added as premises. These notes keep the usual meaning of “$>$” and vary only $x$.
+
+> **NOTE:**
+>
+> **Exercise 7 (Entailment from an “or” and an “if”)** Let $P$ and $Q$ be [propositions](../chapters/propositional-logic.llms.md#def-proposition).
 >
 > Decide with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) whether $P \lor Q$ and $P \Rightarrow Q$ together [logically entail](#def-logical-entailment) $Q$.
 
 > **NOTE:**
 >
-> *Solution 6*. Yes, they entail $Q$. [Table 1](#tbl-entailment-or-implies) has one row for each choice of values. Both [premises](#def-premise) are true only in rows 1 and 3, and $Q$ is true in both of those rows.
+> *Solution 7*. Yes, they entail $Q$. [Table 1](#tbl-entailment-or-implies) has one row for each choice of values. Both [premises](#def-premise) are true only in rows 1 and 3, and $Q$ is true in both of those rows.
 >
 > | Row | $P$ | $Q$ | $P \lor Q$ | $P \Rightarrow Q$ |
 > |:---:|:---:|:---:|:----------:|:-----------------:|
@@ -175,7 +215,7 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Soup or salad)** Suppose that both of these [premises](#def-premise) are true, with “or” as [mathematics defines it](../chapters/propositional-logic.llms.md#def-or):
+> **Exercise 8 (Soup or salad)** Suppose that both of these [premises](#def-premise) are true, with “or” as [mathematics defines it](../chapters/propositional-logic.llms.md#def-or):
 >
 > - “Ana ordered soup or salad”;
 > - “Ana ordered soup”.
@@ -184,7 +224,7 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*. No, she may have ordered salad too. Let $P$ be “Ana ordered soup” and $Q$ be “Ana ordered salad”. The [premises](#def-premise) are $P \lor Q$ and $P$, and the proposed [conclusion](#def-conclusion) is $\neg Q$. If she ordered both, then $P$ and $Q$ are true, so both premises are true and $\neg Q$ is false.
+> *Solution 8*. No, she may have ordered salad too. Let $P$ be “Ana ordered soup” and $Q$ be “Ana ordered salad”. The [premises](#def-premise) are $P \lor Q$ and $P$, and the proposed [conclusion](#def-conclusion) is $\neg Q$. If she ordered both, then $P$ and $Q$ are true, so both premises are true and $\neg Q$ is false.
 >
 > The mathematical [or](../chapters/propositional-logic.llms.md#def-or) allows both.
 
@@ -194,25 +234,25 @@ Last modified: 2026-12-29 03:49:20 (PST)
 >
 > **Definition 5 (Argument form)**  
 >
-> An **argument form** consists of [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $F_1, \ldots, F_n$ together with one more expression $G$, each built from letters, such as $P$ and $Q$, and [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective) [\[2\]](#ref-wiktionary_argument_form). Like a [logical argument](#def-logical-argument), an argument form has [premises](#def-premise), here $F_1, \ldots, F_n$, and a [conclusion](#def-conclusion), here $G$. We display it with its premises above a line and its conclusion below:
+> An **argument form** consists of [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $F_1, \ldots, F_n$ together with one more expression $G$, each built from letters, such as $P$ and $Q$, and [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective) [\[3\]](#ref-wiktionary_argument_form). Like a [logical argument](#def-logical-argument), an argument form has [premises](#def-premise), here $F_1, \ldots, F_n$, and a [conclusion](#def-conclusion), here $G$. We display it with its premises above a line and its conclusion below:
 >
 > $$\frac{F_1, \ldots, F_n}{G}.
-> \tag{1}$$
+> \tag{2}$$
 
 > **NOTE:**
 >
 > **Definition 6 (Substitution instance)**  
 >
-> A **substitution instance** of an [argument form](#def-argument-form) is a [logical argument](#def-logical-argument) made by putting a [proposition](../chapters/propositional-logic.llms.md#def-proposition) in place of each letter, the same proposition everywhere that letter appears [\[3\]](#ref-wikipedia_substitution_logic). We also say that the logical argument has that form.
+> A **substitution instance** of an [argument form](#def-argument-form) is a [logical argument](#def-logical-argument) made by putting a [proposition](../chapters/propositional-logic.llms.md#def-proposition) in place of each letter, the same proposition everywhere that letter appears [\[4\]](#ref-wikipedia_substitution_logic). We also say that the logical argument has that form.
 
 > **NOTE:**
 >
-> **Example 6 (The form of an argument)**  
+> **Example 7 (The form of an argument)**  
 >
 > The [logical argument](#def-logical-argument) of [Example 1](#exm-logical-argument) is a [substitution instance](#def-substitution-instance) of the [argument form](#def-argument-form)
 >
 > $$\frac{P \Rightarrow Q, \quad P}{Q},
-> \tag{2}$$
+> \tag{3}$$
 >
 > with “$n$ is even” in place of $P$ and “$n^2$ is even” in place of $Q$.
 
@@ -220,15 +260,15 @@ Last modified: 2026-12-29 03:49:20 (PST)
 >
 > **Definition 7 (Rule of inference)**  
 >
-> A **rule of inference** is an [argument form](#def-argument-form) for which, in every [substitution instance](#def-substitution-instance), the [premises](#def-premise) [logically entail](#def-logical-entailment) the [conclusion](#def-conclusion) [\[4\]](#ref-wikipedia_rule_of_inference).
+> A **rule of inference** is an [argument form](#def-argument-form) for which, in every [substitution instance](#def-substitution-instance), the [premises](#def-premise) [logically entail](#def-logical-entailment) the [conclusion](#def-conclusion) [\[5\]](#ref-wikipedia_rule_of_inference).
 
 > **NOTE:**
 >
-> **Example 7 (Modus ponens)** The [argument](#def-logical-argument) of [Exercise 1](#exr-valid-arguments) has the [argument form](#def-argument-form) $$\frac{P \Rightarrow Q, \quad P}{Q},$$ called modus ponens. It is a rule of inference ([Definition 7](#def-rule-of-inference)): by [Solution 1](#sol-valid-arguments), its premises entail its conclusion for any propositions $P$ and $Q$, not only for tests and builds.
+> **Example 8 (Modus ponens)** The [argument](#def-logical-argument) of [Exercise 1](#exr-valid-arguments) has the [argument form](#def-argument-form) $$\frac{P \Rightarrow Q, \quad P}{Q},$$ called modus ponens. It is a rule of inference ([Definition 7](#def-rule-of-inference)): by [Solution 1](#sol-valid-arguments), its premises entail its conclusion for any propositions $P$ and $Q$, not only for tests and builds.
 
 > **NOTE:**
 >
-> **Example 8 (A form that is not a rule of inference)**  
+> **Example 9 (A form that is not a rule of inference)**  
 >
 > The [argument form](#def-argument-form)
 >
@@ -238,7 +278,7 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Common rules of inference)** For propositions $P$ and $Q$, each of the following is a rule of inference ([Definition 7](#def-rule-of-inference)):
+> **Theorem 2 (Common rules of inference)** For propositions $P$ and $Q$, each of the following is a rule of inference ([Definition 7](#def-rule-of-inference)):
 >
 > 1.  modus ponens: $$\frac{P \Rightarrow Q, \quad P}{Q}$$
 > 2.  modus tollens: $$\frac{P \Rightarrow Q, \quad \neg Q}{\neg P}$$
@@ -260,11 +300,11 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Modus tollens on a slow page)** “If the cache is warm, then the page loads in under a second” and “the page did not load in under a second” together give “the cache is not warm”, by modus tollens ([Theorem 1](#thm-inference-rules)).
+> **Example 10 (Modus tollens on a slow page)** “If the cache is warm, then the page loads in under a second” and “the page did not load in under a second” together give “the cache is not warm”, by modus tollens ([Theorem 2](#thm-inference-rules)).
 
 > **NOTE:**
 >
-> **Theorem 2 (Modus ponens)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
+> **Theorem 3 (Modus ponens)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P \Rightarrow Q, \quad P}{Q}$$
 
@@ -315,13 +355,13 @@ ggplot2::ggplot(
   )
 ```
 
-[![A grid with four rows, one for each choice of truth values of P and Q, and three columns: P, P implies Q, and Q. Each cell reads T for true or F for false. Only the row where P and Q are both true has T in both premise columns, P and P implies Q; that row is shaded, and its Q cell reads T.](rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png)](rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png "Figure 1: Each row is one choice of truth values for the propositions of Theorem 2. Only the shaded row makes both premises of modus ponens true. In that row the conclusion Q is true too.")
+[![A grid with four rows, one for each choice of truth values of P and Q, and three columns: P, P implies Q, and Q. Each cell reads T for true or F for false. Only the row where P and Q are both true has T in both premise columns, P and P implies Q; that row is shaded, and its Q cell reads T.](rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png)](rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png "Figure 1: Each row is one choice of truth values for the propositions of Theorem 3. Only the shaded row makes both premises of modus ponens true. In that row the conclusion Q is true too.")
 
-Figure 1: Each row is one choice of truth values for the [propositions](../chapters/propositional-logic.llms.md#def-proposition) of [Theorem 2](#thm-modus-ponens). Only the shaded row makes both [premises](#def-premise) of modus ponens true. In that row the [conclusion](#def-conclusion) $Q$ is true too.
+Figure 1: Each row is one choice of truth values for the [propositions](../chapters/propositional-logic.llms.md#def-proposition) of [Theorem 3](#thm-modus-ponens). Only the shaded row makes both [premises](#def-premise) of modus ponens true. In that row the [conclusion](#def-conclusion) $Q$ is true too.
 
 > **NOTE:**
 >
-> **Theorem 3 (Modus tollens)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
+> **Theorem 4 (Modus tollens)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P \Rightarrow Q, \quad \neg Q}{\neg P}$$
 
@@ -331,13 +371,13 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> Trefor Bazett explains modus ponens and modus tollens in [Logical Arguments - Modus Ponens & Modus Tollens](https://www.youtube.com/watch?v=NTSZMdGlo4g) (9 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett explains modus ponens and modus tollens in [Logical Arguments - Modus Ponens & Modus Tollens](https://www.youtube.com/watch?v=NTSZMdGlo4g) (9 min) [\[6\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett checks an argument for validity in [Analyzing an argument for validity](https://www.youtube.com/watch?v=ON7yAw6W9VY) (2 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett checks an argument for validity in [Analyzing an argument for validity](https://www.youtube.com/watch?v=ON7yAw6W9VY) (2 min) [\[6\]](#ref-bazettdiscrete).
 
 > **NOTE:**
 >
-> **Theorem 4 (Disjunctive syllogism)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
+> **Theorem 5 (Disjunctive syllogism)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P \lor Q, \quad \neg P}{Q}$$
 
@@ -347,7 +387,7 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> **Theorem 5 (Addition)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
+> **Theorem 6 (Addition)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P}{P \lor Q}$$
 
@@ -357,7 +397,7 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> **Theorem 6 (Simplification)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
+> **Theorem 7 (Simplification)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P \land Q}{P}$$
 
@@ -367,7 +407,7 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> **Theorem 7 (Conjunction)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
+> **Theorem 8 (Conjunction)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P, \quad Q}{P \land Q}$$
 
@@ -377,7 +417,7 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> **Example 10 (Chaining rules of inference)**  
+> **Example 11 (Chaining rules of inference)**  
 >
 > Suppose these three [premises](#def-premise) are true:
 >
@@ -389,7 +429,7 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> **Exercise 8 (Finding Sam)** Suppose these three [premises](#def-premise) are true:
+> **Exercise 9 (Finding Sam)** Suppose these three [premises](#def-premise) are true:
 >
 > - “the car is gone”;
 > - “if the car is gone, then Sam is at the gym or at work”;
@@ -404,23 +444,23 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> *Solution 8*.
+> *Solution 9*.
 >
 > 1.  [Modus ponens](#thm-modus-ponens), from the first two [premises](#def-premise).
 > 2.  [Disjunctive syllogism](#thm-disjunctive-syllogism), from step 1 and the third premise.
 
 > **NOTE:**
 >
-> *Remark 4* (Affirming the consequent). The [argument form](#def-argument-form) of [Exercise 2](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the [consequent](../chapters/propositional-logic.llms.md#def-implication-conclusion) $Q$ of $P \Rightarrow Q$. It is not a rule of inference ([Definition 7](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false. It reads like [modus ponens](#thm-inference-rules), which is why it is a common mistake.
+> *Remark 5* (Affirming the consequent). The [argument form](#def-argument-form) of [Exercise 2](#exr-valid-arguments-converse), $$\frac{P \Rightarrow Q, \quad Q}{P},$$ is called affirming the consequent, since it concludes $P$ from the [consequent](../chapters/propositional-logic.llms.md#def-implication-conclusion) $Q$ of $P \Rightarrow Q$. It is not a rule of inference ([Definition 7](#def-rule-of-inference)): $P$ false and $Q$ true make its premises true and its conclusion false. It reads like [modus ponens](#thm-inference-rules), which is why it is a common mistake.
 
 > **NOTE:**
 >
-> *Remark 5* (Denying the antecedent). The [argument form](#def-argument-form) $$\frac{P \Rightarrow Q, \quad \neg P}{\neg Q}
-> \tag{3}$$ is called denying the antecedent, since its second [premise](#def-premise) denies the [antecedent](../chapters/propositional-logic.llms.md#def-implication-premise) $P$ of $P \Rightarrow Q$. It is not a [rule of inference](#def-rule-of-inference) either: it fails for the same values of $P$ and $Q$ as [affirming the consequent](#rem-fallacies). It reads like [modus tollens](#thm-inference-rules), which is why it is a common mistake.
+> *Remark 6* (Denying the antecedent). The [argument form](#def-argument-form) $$\frac{P \Rightarrow Q, \quad \neg P}{\neg Q}
+> \tag{4}$$ is called denying the antecedent, since its second [premise](#def-premise) denies the [antecedent](../chapters/propositional-logic.llms.md#def-implication-premise) $P$ of $P \Rightarrow Q$. It is not a [rule of inference](#def-rule-of-inference) either: it fails for the same values of $P$ and $Q$ as [affirming the consequent](#rem-fallacies). It reads like [modus tollens](#thm-inference-rules), which is why it is a common mistake.
 
 > **NOTE:**
 >
-> **Exercise 9 (A tennis court is a rectangle)**  
+> **Exercise 10 (A tennis court is a rectangle)**  
 >
 > > If a shape is a square, then it is a rectangle. A tennis court is a rectangle. So a tennis court is a square.
 >
@@ -430,11 +470,11 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> *Solution 9*. The [argument](#def-logical-argument) [affirms the consequent](#rem-fallacies). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $Q$ to $P$.
+> *Solution 10*. The [argument](#def-logical-argument) [affirms the consequent](#rem-fallacies). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $Q$ to $P$.
 
 > **NOTE:**
 >
-> **Exercise 10 (A tennis court is not a square)**  
+> **Exercise 11 (A tennis court is not a square)**  
 >
 > > If a shape is a square, then it is a rectangle. A tennis court is not a square. So a tennis court is not a rectangle.
 >
@@ -444,7 +484,7 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
-> *Solution 10*. The [argument](#def-logical-argument) [denies the antecedent](#rem-denying-the-antecedent). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $\neg P$ to $\neg Q$.
+> *Solution 11*. The [argument](#def-logical-argument) [denies the antecedent](#rem-denying-the-antecedent). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $\neg P$ to $\neg Q$.
 
 # Definitions on this page
 
@@ -464,17 +504,21 @@ Wikipedia contributors, “Logical consequence — Wikipedia, the free encyclope
 
 \[2\]
 
-Wiktionary contributors, “Argument form — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/argument_form>
+Wikipedia contributors, “Material conditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Material_conditional>
 
 \[3\]
 
-Wikipedia contributors, “Substitution (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Substitution_(logic)>
+Wiktionary contributors, “Argument form — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/argument_form>
 
 \[4\]
 
-Wikipedia contributors, “Rule of inference — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rule_of_inference>
+Wikipedia contributors, “Substitution (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Substitution_(logic)>
 
 \[5\]
+
+Wikipedia contributors, “Rule of inference — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rule_of_inference>
+
+\[6\]
 
 T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 

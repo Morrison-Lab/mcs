@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-29 03:49:20 (PST)
+Last modified: 2026-12-29 04:37:39 (PST)
 
 > **NOTE:**
 >
@@ -535,19 +535,42 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 16 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[34\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+> *Remark 5* (“If” says more in English than $\Rightarrow$ says). In everyday English, “if $P$, then $Q$” suggests that $P$ is a reason for $Q$ [\[34, Sec. 2.4\]](#ref-fleck2013building). The [connective](#def-logical-connective) [“implies”](#def-implies) makes no such claim: only the truth values of $P$ and $Q$ matter. So an [implication](#def-implication) can be true, because its [premise](#def-implication-premise) is false or its [conclusion](#def-implication-conclusion) is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use $\Rightarrow$ to explain the English “if” [\[22\]](#ref-wikipedia_material_conditional). In these notes, “if $P$, then $Q$” always means $P \Rightarrow Q$.
 
 > **NOTE:**
 >
-> **Example 14 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
+> **Definition 16 (Paradox of material implication)**  
+>
+> A **paradox of material implication** is a true [implication](#def-implication) that seems false when it is translated into English with “if” [\[35\]](#ref-wikipedia_paradoxes_material_implication).
 
 > **NOTE:**
 >
-> **Definition 17 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[34\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+> **Example 14 (True implications that sound false in English)**  
+>
+> Both of these sentences are [paradoxes of material implication](#def-paradox-material-implication). English speakers usually reject them [\[22\]](#ref-wikipedia_material_conditional), but each is true as an [implication](#def-implication):
+>
+> - “If 8 is [odd](../chapters/divisibility.llms.md#def-odd), then 3 is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime)” is [vacuously true](#def-vacuously-true-implication) because its [premise](#def-implication-premise) is false.
+> - “If I have a penny in my pocket, then Paris is in France” is true because its [conclusion](#def-implication-conclusion) is true, whether or not I have a penny.
 
 > **NOTE:**
 >
-> **Example 15 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
+> *Remark 6* (A rule is not broken while its premise is false). The definition of [“implies”](#def-implies) suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the [implication](#def-implication) should count as true when its [premise](#def-implication-premise) is false [\[36, Sec. 3.1.2\]](#ref-lehman2015mathematics).
+
+> **NOTE:**
+>
+> **Definition 17 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[37\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+
+> **NOTE:**
+>
+> **Example 15 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
+
+> **NOTE:**
+>
+> **Definition 18 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[37\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+
+> **NOTE:**
+>
+> **Example 16 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
 
 # 4 Biconditionals
 
@@ -566,15 +589,15 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 18 (If and only if, iff)**  
+> **Definition 19 (If and only if, iff)**  
 >
-> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[35\]](#ref-wiktionary_if_and_only_if), [\[36\]](#ref-wiktionary_iff), [\[37\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
+> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[38\]](#ref-wiktionary_if_and_only_if), [\[39\]](#ref-wiktionary_iff), [\[40\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
 
 > **NOTE:**
 >
-> **Definition 19 (Biconditional)**  
+> **Definition 20 (Biconditional)**  
 >
-> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[38\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
+> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[41\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
 
 > **NOTE:**
 >
@@ -582,14 +605,14 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (“If and only if” with equal and different truth values)** Take $x = 4$.
+> **Example 17 (“If and only if” with equal and different truth values)** Take $x = 4$.
 >
 > - “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
 > - “$x > 3 \Leftrightarrow x > 5$” is false: $4 > 3$ is true, but $4 > 5$ is false.
 
 > **NOTE:**
 >
-> **Definition 20 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 15](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[34\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 16](#def-sufficient-condition), [Definition 17](#def-necessary-condition)), written “$P$ if and only if $Q$”.
+> **Definition 21 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 15](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[37\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 17](#def-sufficient-condition), [Definition 18](#def-necessary-condition)), written “$P$ if and only if $Q$”.
 
 > **NOTE:**
 >
@@ -597,7 +620,7 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Necessary but not sufficient)** In [Example 13](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
+> **Example 18 (Necessary but not sufficient)** In [Example 13](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
 >
 > - being a multiple of $4$ is a sufficient condition for $n$ to be even;
 > - being even is a necessary condition for $n$ to be a multiple of $4$.
@@ -618,7 +641,7 @@ Last modified: 2026-12-29 03:49:20 (PST)
 > | $4$ |      T      |            F            |       F       |
 > | $5$ |      F      |            F            |       T       |
 >
-> By [Definition 18](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
+> By [Definition 19](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
 
 > **NOTE:**
 >
@@ -692,11 +715,12 @@ flowchart TB
 - [Definition 13 (Vacuously true implication)](#def-vacuously-true-implication)
 - [Definition 14 (Implication between predicates)](#def-implication-predicates)
 - [Definition 15 (Converse)](#def-converse)
-- [Definition 16 (Sufficient condition)](#def-sufficient-condition)
-- [Definition 17 (Necessary condition)](#def-necessary-condition)
-- [Definition 18 (If and only if, iff)](#def-iff)
-- [Definition 19 (Biconditional)](#def-biconditional)
-- [Definition 20 (Necessary and sufficient condition)](#def-necessary-sufficient)
+- [Definition 16 (Paradox of material implication)](#def-paradox-material-implication)
+- [Definition 17 (Sufficient condition)](#def-sufficient-condition)
+- [Definition 18 (Necessary condition)](#def-necessary-condition)
+- [Definition 19 (If and only if, iff)](#def-iff)
+- [Definition 20 (Biconditional)](#def-biconditional)
+- [Definition 21 (Necessary and sufficient condition)](#def-necessary-sufficient)
 
 # References
 
@@ -834,21 +858,33 @@ Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia
 
 \[34\]
 
-Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
+M. M. Fleck, “Building blocks for theoretical computer science.” 2013. Available: <https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html>
 
 \[35\]
 
-Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
+Wikipedia contributors, “Paradoxes of material implication — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Paradoxes_of_material_implication>
 
 \[36\]
 
-Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
+E. Lehman, F. T. Leighton, and A. R. Meyer, “Mathematics for computer science.” 2015. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/>
 
 \[37\]
 
-Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
 
 \[38\]
+
+Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
+
+\[39\]
+
+Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
+
+\[40\]
+
+Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+
+\[41\]
 
 Wiktionary contributors, “Biconditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/biconditional>
 

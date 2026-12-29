@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-29 03:49:20 (PST)
+Last modified: 2026-12-29 04:37:39 (PST)
 
 > **NOTE:**
 >
@@ -500,10 +500,84 @@ Last modified: 2026-12-29 03:49:20 (PST)
 
 > **NOTE:**
 >
-> - Devlin [\[16\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
-> - Halmos [\[17\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
-> - Enderton [\[18\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
-> - Barker-Plummer et al. [\[19\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
+> **Exercise 11 (An entailment question about two truth sets)**  
+>
+> Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [integers](../chapters/divisibility.llms.md#def-integers). The [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, because $4$ is in the first truth set but not in the second.
+>
+> What does the number $4$ show about whether “$x$ is a multiple of $2$” [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x$ is a multiple of $6$”?
+
+> **NOTE:**
+>
+> *Solution 11*. The number $4$ shows that “$x$ is a multiple of $2$” does not [entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x$ is a multiple of $6$”, because $x = 4$ makes the first [predicate](../chapters/propositional-logic.llms.md#def-predicate) true and the second one false. So the same number shows two things: the [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, and the first predicate does not entail the second.
+
+> **NOTE:**
+>
+> **Corollary 1 (Entailment is a subset relation between truth sets)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. Then $P(x)$ [logically entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q(x)$ [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) the [truth set](#def-truth-set) of $P(x)$ is a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of $Q(x)$ [\[16\]](#ref-wikipedia_logical_consequence):
+>
+> $${{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \subseteq {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}.
+> \tag{7}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem: Entailment is implication with no exception](../chapters/rules-of-inference.llms.md#thm-entailment-implication), $P(x)$ [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q(x)$ exactly when $\forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}$ is true. By [Theorem 2](#thm-truth-sets-implication), that is true exactly when [Equation 7](#eq-entailment-subset) holds.
+
+> **NOTE:**
+>
+> **Example 11 (Entailment between inequalities)** Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [real numbers](../chapters/sets.llms.md#def-real-numbers). The [truth set](#def-truth-set) of “$x < 0$” is the [unbounded interval](../chapters/subsets.llms.md#def-unbounded-interval) $(-\infty, 0)$, and the truth set of “$x < 3$” is $(-\infty, 3)$. So [Corollary 1](#cor-entailment-subset) turns each question about [entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) into a question about two [intervals](../chapters/subsets.llms.md#def-interval):
+>
+> - “$x < 0$” [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x < 3$”, because $(-\infty, 0) \subseteq (-\infty, 3)$.
+> - “$x < 3$” does not entail “$x < 0$”, because $(-\infty, 3) \not\subseteq (-\infty, 0)$: the number $1$ is in $(-\infty, 3)$ but not in $(-\infty, 0)$.
+>
+> [Figure 5](#fig-entailment-subset) draws both intervals.
+>
+> Show code
+>
+> ``` downlit
+> ray_labels <- c("x < 0", "x < 3")
+> rays <- tibble::tibble(
+>   label = factor(ray_labels, levels = rev(ray_labels)),
+>   start = c(0, 3)
+> )
+> arrow_size <- grid::unit(0.1, "inches")
+> ray_arrow <- grid::arrow(length = arrow_size)
+>
+> ggplot2::ggplot(rays) +
+>   ggplot2::geom_vline(
+>     xintercept = 1,
+>     linetype = "dashed",
+>     colour = "#D55E00"
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(x = start, xend = -3, y = label, yend = label),
+>     linewidth = 1,
+>     colour = "#0072B2",
+>     arrow = ray_arrow
+>   ) +
+>   ggplot2::geom_point(
+>     ggplot2::aes(x = start, y = label),
+>     shape = 21,
+>     size = 3.5,
+>     stroke = 1,
+>     fill = "white"
+>   ) +
+>   ggplot2::scale_x_continuous(
+>     breaks = -3:4, # check-unexplained-choices: allow
+>     limits = c(-3, 4)
+>   ) +
+>   ggplot2::labs(x = "Value of x", y = NULL) +
+>   ggplot2::theme_minimal(base_size = 13)
+> ```
+>
+> [![Two horizontal rays above one number line, each starting at a hollow dot and pointing left. The top ray starts at 0 and the bottom ray starts at 3. All of the top ray lies directly above the bottom ray. A dashed vertical line at 1 crosses the bottom ray and passes to the right of the top ray.](set-operations_files/figure-html/entailment-subset-plot-1.png)](set-operations_files/figure-html/entailment-subset-plot-1.png "Figure 5: The truth set of each inequality in Example 11. A hollow dot marks an endpoint the interval leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at 1 crosses the bottom ray and misses the top one.")
+>
+> Figure 5: The [truth set](#def-truth-set) of each [inequality](../chapters/divisibility.llms.md#def-inequality) in [Example 11](#exm-entailment-subset). A hollow dot marks an [endpoint](../chapters/subsets.llms.md#def-interval) the [interval](../chapters/subsets.llms.md#def-interval) leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at $1$ crosses the bottom ray and misses the top one.
+
+> **NOTE:**
+>
+> - Devlin [\[17\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
+> - Halmos [\[18\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
+> - Enderton [\[19\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
+> - Barker-Plummer et al. [\[20\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
 >
 > For optional practice proving facts about subsets, unions, intersections and complements, the [Set Theory Game](../chapters/set-proofs.llms.md#rem-set-theory-game) checks each proof in Lean.
 >
@@ -590,17 +664,21 @@ Wikipedia contributors, “Solution set — Wikipedia, the free encyclopedia.”
 
 \[16\]
 
-K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
+Wikipedia contributors, “Logical consequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_consequence>
 
 \[17\]
 
-P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
 
 \[18\]
 
-H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
 
 \[19\]
+
+H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+
+\[20\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 

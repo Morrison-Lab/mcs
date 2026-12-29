@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 03:49:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 04:37:39 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -801,16 +801,90 @@ A \subseteq B
 </ul>
 <p>Each of these <a href="../chapters/sets.html#def-element">elements</a> is a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a> showing that one <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> does not imply another.</p>
 </div>
+</section><section class="slide level2"><div id="exr-entailment-subset" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 11 (An entailment question about two truth sets)</strong></span> &nbsp;</p>
+<!-- no-figure: the question is about one number, which the text names -->
+<p>Let the <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain</a> be the <a href="../chapters/divisibility.html#def-integers">integers</a>. The <a href="#/def-truth-set">truth set</a> of “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(2\)</span>” is not a <a href="../chapters/subsets.html#def-subset">subset</a> of the truth set of “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(6\)</span>”, because <span class="math inline">\(4\)</span> is in the first truth set but not in the second.</p>
+<p>What does the number <span class="math inline">\(4\)</span> show about whether “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(2\)</span>” <a href="../chapters/rules-of-inference.html#def-logical-entailment">entails</a> “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(6\)</span>”?</p>
+</div>
+</section><section class="slide level2"><div id="sol-entailment-subset" class="proof solution">
+<p><span class="proof-title"><em>Solution 11</em>. </span>The number <span class="math inline">\(4\)</span> shows that “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(2\)</span>” does not <a href="../chapters/rules-of-inference.html#def-logical-entailment">entail</a> “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(6\)</span>”, because <span class="math inline">\(x = 4\)</span> makes the first <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> true and the second one false. So the same number shows two things: the <a href="#/def-truth-set">truth set</a> of “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(2\)</span>” is not a <a href="../chapters/subsets.html#def-subset">subset</a> of the truth set of “<span class="math inline">\(x\)</span> is a multiple of <span class="math inline">\(6\)</span>”, and the first predicate does not entail the second.</p>
+</div>
+</section><section class="slide level2"><div id="cor-entailment-subset" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (Entailment is a subset relation between truth sets)</strong></span> Let <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> be <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain</a> is a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>. Then <span class="math inline">\(P(x)\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entails</a> <span class="math inline">\(Q(x)\)</span> <a href="../chapters/propositional-logic.html#def-necessary-sufficient">if and only if</a> the <a href="#/def-truth-set">truth set</a> of <span class="math inline">\(P(x)\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of the truth set of <span class="math inline">\(Q(x)\)</span> <span class="citation" data-cites="wikipedia_logical_consequence"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>:</p>
+<p><span id="eq-entailment-subset"><span class="math display">\[
+{{\mathopen{}\left\{x \in S : P(x)\right\}\mathclose{}}} \subseteq {{\mathopen{}\left\{x \in S : Q(x)\right\}\mathclose{}}}.
+\tag{7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="../chapters/rules-of-inference.html#thm-entailment-implication">Theorem: Entailment is implication with no exception</a>, <span class="math inline">\(P(x)\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">entails</a> <span class="math inline">\(Q(x)\)</span> exactly when <span class="math inline">\(\forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}\)</span> is true. By <a href="#/thm-truth-sets-implication" class="quarto-xref">Theorem&nbsp;2</a>, that is true exactly when <a href="#/eq-entailment-subset" class="quarto-xref">Equation&nbsp;7</a> holds.</p>
+</div>
+</section><section class="slide level2"><div id="exm-entailment-subset" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Entailment between inequalities)</strong></span> Let the <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain</a> be the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>. The <a href="#/def-truth-set">truth set</a> of “<span class="math inline">\(x &lt; 0\)</span>” is the <a href="../chapters/subsets.html#def-unbounded-interval">unbounded interval</a> <span class="math inline">\((-\infty, 0)\)</span>, and the truth set of “<span class="math inline">\(x &lt; 3\)</span>” is <span class="math inline">\((-\infty, 3)\)</span>. So <a href="#/cor-entailment-subset" class="quarto-xref">Corollary&nbsp;1</a> turns each question about <a href="../chapters/rules-of-inference.html#def-logical-entailment">entailment</a> into a question about two <a href="../chapters/subsets.html#def-interval">intervals</a>:</p>
+<ul>
+<li>“<span class="math inline">\(x &lt; 0\)</span>” <a href="../chapters/rules-of-inference.html#def-logical-entailment">entails</a> “<span class="math inline">\(x &lt; 3\)</span>”, because <span class="math inline">\((-\infty, 0) \subseteq (-\infty, 3)\)</span>.</li>
+<li>“<span class="math inline">\(x &lt; 3\)</span>” does not entail “<span class="math inline">\(x &lt; 0\)</span>”, because <span class="math inline">\((-\infty, 3) \not\subseteq (-\infty, 0)\)</span>: the number <span class="math inline">\(1\)</span> is in <span class="math inline">\((-\infty, 3)\)</span> but not in <span class="math inline">\((-\infty, 0)\)</span>.</li>
+</ul>
+<p><a href="#/fig-entailment-subset" class="quarto-xref">Figure&nbsp;5</a> draws both intervals.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>ray_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x &lt; 0"</span>, <span class="st">"x &lt; 3"</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>rays <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="at">label =</span> <span class="fu">factor</span>(ray_labels, <span class="at">levels =</span> <span class="fu">rev</span>(ray_labels)),</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>)</span>
+<span id="cb1-5"><a aria-label="5"></a>)</span>
+<span id="cb1-6"><a aria-label="6"></a>arrow_size <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a>ray_arrow <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> arrow_size)</span>
+<span id="cb1-8"><a aria-label="8"></a></span>
+<span id="cb1-9"><a aria-label="9"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(rays) <span class="sc">+</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">xintercept =</span> <span class="dv">1</span>,</span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb1-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-16"><a aria-label="16"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> start, <span class="at">xend =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">y =</span> label, <span class="at">yend =</span> label),</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="at">linewidth =</span> <span class="dv">1</span>,</span>
+<span id="cb1-18"><a aria-label="18"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="at">arrow =</span> ray_arrow</span>
+<span id="cb1-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-22"><a aria-label="22"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> start, <span class="at">y =</span> label),</span>
+<span id="cb1-23"><a aria-label="23"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb1-24"><a aria-label="24"></a>    <span class="at">size =</span> <span class="fl">3.5</span>,</span>
+<span id="cb1-25"><a aria-label="25"></a>    <span class="at">stroke =</span> <span class="dv">1</span>,</span>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb1-29"><a aria-label="29"></a>    <span class="at">breaks =</span> <span class="sc">-</span><span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>, <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb1-30"><a aria-label="30"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb1-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Value of x"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-entailment-subset" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-entailment-subset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The <a href="#/def-truth-set">truth set</a> of each <a href="../chapters/divisibility.html#def-inequality">inequality</a> in <a href="#/exm-entailment-subset" class="quarto-xref">Example&nbsp;11</a>. A hollow dot marks an <a href="../chapters/subsets.html#def-interval">endpoint</a> the <a href="../chapters/subsets.html#def-interval">interval</a> leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at <span class="math inline">\(1\)</span> crosses the bottom ray and misses the top one.
+</figcaption><div aria-describedby="fig-entailment-subset-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="set-operations_files/figure-html/entailment-subset-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: The truth set of each inequality in Example&nbsp;11. A hollow dot marks an endpoint the interval leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at 1 crosses the bottom ray and misses the top one."><img data-src="set-operations_files/figure-html/entailment-subset-plot-1.png" alt="Two horizontal rays above one number line, each starting at a hollow dot and pointing left. The top ray starts at 0 and the bottom ray starts at 3. All of the top ray lies directly above the bottom ray. A dashed vertical line at 1 crosses the bottom ray and passes to the right of the top ray." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="read-sets" class="reading" title="Going further">
 <ul>
 <li>
-<span class="citation" data-cites="devlin1993joy">Devlin <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
+<span class="citation" data-cites="devlin1993joy">Devlin <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
 <li>
-<span class="citation" data-cites="halmos1974naive">Halmos <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
+<span class="citation" data-cites="halmos1974naive">Halmos <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
 <li>
-<span class="citation" data-cites="enderton2001logic">Enderton <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
+<span class="citation" data-cites="enderton2001logic">Enderton <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
 <li>
-<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
 </ul>
 <p>For optional practice proving facts about subsets, unions, intersections and complements, the <a href="../chapters/set-proofs.html#rem-set-theory-game">Set Theory Game</a> checks each proof in Lean.</p>
 <p>Courses at Western Washington University:</p>
@@ -898,20 +972,25 @@ A \subseteq B
 <div class="csl-right-inline">Wikipedia contributors, <span>“Solution set — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Truth_set">https://en.wikipedia.org/wiki/Truth_set</a>
 </div>
 </div>
-<div id="ref-devlin1993joy" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_logical_consequence" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[16] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Logical consequence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logical_consequence">https://en.wikipedia.org/wiki/Logical_consequence</a>
+</div>
+</div>
+<div id="ref-devlin1993joy" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">K. Devlin, <em>The joy of sets: Fundamentals of contemporary set theory</em>, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: <a href="https://doi.org/10.1007/978-1-4612-0903-4">10.1007/978-1-4612-0903-4</a>.</div>
 </div>
 <div id="ref-halmos1974naive" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">P. R. Halmos, <em>Naive set theory</em>. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: <a href="https://doi.org/10.1007/978-1-4757-1645-0">10.1007/978-1-4757-1645-0</a>.</div>
 </div>
 <div id="ref-enderton2001logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">H. B. Enderton, <em>A mathematical introduction to logic</em>, 2nd ed. San Diego, CA: Academic Press, 2001. doi: <a href="https://doi.org/10.1016/C2009-0-22107-6">10.1016/C2009-0-22107-6</a>.</div>
 </div>
 <div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">D. Barker-Plummer, J. Barwise, and J. Etchemendy, <em>Language, proof and logic</em>, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>
 </div>
 </div>

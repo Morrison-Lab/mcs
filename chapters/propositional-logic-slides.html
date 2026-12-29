@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 03:49:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 04:37:39 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -1028,17 +1028,38 @@ n &amp;= 4k \\
 <span class="math inline">\(P\)</span> only if <span class="math inline">\(Q\)</span>.</li>
 </ul>
 </div>
+</section><section class="slide level2"><div id="rem-english-if" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (“If” says more in English than <span class="math inline">\(\Rightarrow\)</span> says). </span>In everyday English, “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” suggests that <span class="math inline">\(P\)</span> is a reason for <span class="math inline">\(Q\)</span> <span class="citation" data-cites="fleck2013building"><a href="#/references" role="doc-biblioref" onclick="">[34, Sec. 2.4]</a></span>. The <a href="#/def-logical-connective">connective</a> <a href="#/def-implies">“implies”</a> makes no such claim: only the truth values of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> matter. So an <a href="#/def-implication">implication</a> can be true, because its <a href="#/def-implication-premise">premise</a> is false or its <a href="#/def-implication-conclusion">conclusion</a> is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use <span class="math inline">\(\Rightarrow\)</span> to explain the English “if” <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. In these notes, “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” always means <span class="math inline">\(P \Rightarrow Q\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-paradox-material-implication" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Paradox of material implication)</strong></span> &nbsp;</p>
+<!-- no-figure: names implications by how their English translations sound, which a picture would not show -->
+<!-- def-prose-ok: depends on how an English sentence sounds, which has no symbolic form -->
+<p>A <strong>paradox of material implication</strong> is a true <a href="#/def-implication">implication</a> that seems false when it is translated into English with “if” <span class="citation" data-cites="wikipedia_paradoxes_material_implication"><a href="#/references" role="doc-biblioref" onclick="">[35]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-english-if" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (True implications that sound false in English)</strong></span> &nbsp;</p>
+<!-- no-figure: the example gives the reasons for two truth values, which a picture would not show -->
+<p>Both of these sentences are <a href="#/def-paradox-material-implication">paradoxes of material implication</a>. English speakers usually reject them <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>, but each is true as an <a href="#/def-implication">implication</a>:</p>
+<ul>
+<li>“If 8 is <a href="../chapters/divisibility.html#def-odd">odd</a>, then 3 is <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a>” is <a href="#/def-vacuously-true-implication">vacuously true</a> <!-- check-forward-crossrefs: allow: familiar terms, defined formally on a later page --> because its <a href="#/def-implication-premise">premise</a> is false.</li>
+<li>“If I have a penny in my pocket, then Paris is in France” is true because its <a href="#/def-implication-conclusion">conclusion</a> is true, whether or not I have a penny.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-if-as-rule" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (A rule is not broken while its premise is false). </span>The definition of <a href="#/def-implies">“implies”</a> suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the <a href="#/def-implication">implication</a> should count as true when its <a href="#/def-implication-premise">premise</a> is false <span class="citation" data-cites="lehman2015mathematics"><a href="#/references" role="doc-biblioref" onclick="">[36, Sec. 3.1.2]</a></span>.</p>
+</div>
 </section><section class="slide level2"><div id="def-sufficient-condition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Sufficient condition)</strong></span> When the proposition “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/sufficient_condition">sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[34]</a></span> for <span class="math inline">\(Q\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 17 (Sufficient condition)</strong></span> When the proposition “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/sufficient_condition">sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[37]</a></span> for <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-sufficient-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (A sufficient condition)</strong></span> For a real number <span class="math inline">\(x\)</span>, “if <span class="math inline">\(x &gt; 5\)</span>, then <span class="math inline">\(x &gt; 2\)</span>” is true, because a number greater than <span class="math inline">\(5\)</span> is greater than <span class="math inline">\(2\)</span>. So <span class="math inline">\(x &gt; 5\)</span> is a sufficient condition for <span class="math inline">\(x &gt; 2\)</span>: knowing that <span class="math inline">\(x = 6\)</span> satisfies <span class="math inline">\(x &gt; 5\)</span> is enough to conclude that <span class="math inline">\(6 &gt; 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 15 (A sufficient condition)</strong></span> For a real number <span class="math inline">\(x\)</span>, “if <span class="math inline">\(x &gt; 5\)</span>, then <span class="math inline">\(x &gt; 2\)</span>” is true, because a number greater than <span class="math inline">\(5\)</span> is greater than <span class="math inline">\(2\)</span>. So <span class="math inline">\(x &gt; 5\)</span> is a sufficient condition for <span class="math inline">\(x &gt; 2\)</span>: knowing that <span class="math inline">\(x = 6\)</span> satisfies <span class="math inline">\(x &gt; 5\)</span> is enough to conclude that <span class="math inline">\(6 &gt; 2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-necessary-condition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Necessary condition)</strong></span> When the proposition “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is true, <span class="math inline">\(Q\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/necessary_condition">necessary condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[34]</a></span> for <span class="math inline">\(P\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 18 (Necessary condition)</strong></span> When the proposition “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is true, <span class="math inline">\(Q\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/necessary_condition">necessary condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[37]</a></span> for <span class="math inline">\(P\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-necessary-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (A necessary condition)</strong></span> For an integer <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(6\)</span>, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(3\)</span>” is true, because <span class="math inline">\(6k = 3 \cdot(2k)\)</span> for every integer <span class="math inline">\(k\)</span>. So being a multiple of <span class="math inline">\(3\)</span> is a necessary condition for being a multiple of <span class="math inline">\(6\)</span>: <span class="math inline">\(12 = 6 \cdot 2\)</span> is a multiple of <span class="math inline">\(6\)</span>, and it is also a multiple of <span class="math inline">\(3\)</span>, since <span class="math inline">\(12 = 3 \cdot 4\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 16 (A necessary condition)</strong></span> For an integer <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(6\)</span>, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(3\)</span>” is true, because <span class="math inline">\(6k = 3 \cdot(2k)\)</span> for every integer <span class="math inline">\(k\)</span>. So being a multiple of <span class="math inline">\(3\)</span> is a necessary condition for being a multiple of <span class="math inline">\(6\)</span>: <span class="math inline">\(12 = 6 \cdot 2\)</span> is a multiple of <span class="math inline">\(6\)</span>, and it is also a multiple of <span class="math inline">\(3\)</span>, since <span class="math inline">\(12 = 3 \cdot 4\)</span>.</p>
 </div>
 </section></section><section><section id="sec-biconditionals" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Biconditionals</h1>
@@ -1055,34 +1076,34 @@ n &amp;= 4k \\
 <p>So “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>” says that <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q \Rightarrow P\)</span> are both true.</p>
 </div>
 </section><section class="slide level2"><div id="def-iff" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (If and only if, iff)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 19 (If and only if, iff)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a connective is defined by its truth values, which the sentence gives -->
-<p><strong>If and only if</strong>, also called <strong>iff</strong>, is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Leftrightarrow Q\)</span> (“<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”), which is true when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> have the same truth value, and false otherwise <span class="citation" data-cites="wiktionary_if_and_only_if wiktionary_iff wikipedia_logical_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[35]</a>, <a href="#/references" role="doc-biblioref" onclick="">[36]</a>, <a href="#/references" role="doc-biblioref" onclick="">[37]</a></span>. Many textbooks use <span class="math inline">\(P \leftrightarrow Q\)</span> instead.</p>
+<p><strong>If and only if</strong>, also called <strong>iff</strong>, is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Leftrightarrow Q\)</span> (“<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”), which is true when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> have the same truth value, and false otherwise <span class="citation" data-cites="wiktionary_if_and_only_if wiktionary_iff wikipedia_logical_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[38]</a>, <a href="#/references" role="doc-biblioref" onclick="">[39]</a>, <a href="#/references" role="doc-biblioref" onclick="">[40]</a></span>. Many textbooks use <span class="math inline">\(P \leftrightarrow Q\)</span> instead.</p>
 </div>
 </section><section class="slide level2"><div id="def-biconditional" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Biconditional)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 20 (Biconditional)</strong></span> &nbsp;</p>
 <!-- no-figure: names a kind of proposition by its written form, which a picture cannot show -->
 <!-- def-prose-ok: names a kind of proposition by its form, which has no symbol of its own -->
-<p>A <strong>biconditional</strong> is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Leftrightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions <span class="citation" data-cites="wiktionary_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[38]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-iff">“if and only if”</a> builds it from them.</p>
+<p>A <strong>biconditional</strong> is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Leftrightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions <span class="citation" data-cites="wiktionary_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-iff">“if and only if”</a> builds it from them.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett explains if and only if in <a href="https://www.youtube.com/watch?v=oHijygNdx_8">Biconditional Statements</a> (3 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-iff" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (“If and only if” with equal and different truth values)</strong></span> Take <span class="math inline">\(x = 4\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 17 (“If and only if” with equal and different truth values)</strong></span> Take <span class="math inline">\(x = 4\)</span>.</p>
 <ul>
 <li>“<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> <span class="math inline">\(\Leftrightarrow x &gt; 3\)</span>” is true: <span class="math inline">\(4\)</span> is even and <span class="math inline">\(4 &gt; 3\)</span>, so both sides are true.</li>
 <li>“<span class="math inline">\(x &gt; 3 \Leftrightarrow x &gt; 5\)</span>” is false: <span class="math inline">\(4 &gt; 3\)</span> is true, but <span class="math inline">\(4 &gt; 5\)</span> is false.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="def-necessary-sufficient" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 20 (Necessary and sufficient condition)</strong></span> When both “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” and its converse (<a href="#/def-converse" class="quarto-xref">Definition&nbsp;15</a>) are true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition">necessary and sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[34]</a></span> for <span class="math inline">\(Q\)</span> (<a href="#/def-sufficient-condition" class="quarto-xref">Definition&nbsp;16</a>, <a href="#/def-necessary-condition" class="quarto-xref">Definition&nbsp;17</a>), written “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”.</p>
+<p><span class="theorem-title"><strong>Definition 21 (Necessary and sufficient condition)</strong></span> When both “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” and its converse (<a href="#/def-converse" class="quarto-xref">Definition&nbsp;15</a>) are true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition">necessary and sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[37]</a></span> for <span class="math inline">\(Q\)</span> (<a href="#/def-sufficient-condition" class="quarto-xref">Definition&nbsp;17</a>, <a href="#/def-necessary-condition" class="quarto-xref">Definition&nbsp;18</a>), written “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett translates necessary and sufficient into conditionals in <a href="https://www.youtube.com/watch?v=KCMGWRoPuMY">Necessary and Sufficient Conditions</a> (8 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-necessary-sufficient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Necessary but not sufficient)</strong></span> In <a href="#/exm-converse" class="quarto-xref">Example&nbsp;13</a>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, so:</p>
+<p><span class="theorem-title"><strong>Example 18 (Necessary but not sufficient)</strong></span> In <a href="#/exm-converse" class="quarto-xref">Example&nbsp;13</a>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, so:</p>
 <ul>
 <li>being a multiple of <span class="math inline">\(4\)</span> is a sufficient condition for <span class="math inline">\(n\)</span> to be even;</li>
 <li>being even is a necessary condition for <span class="math inline">\(n\)</span> to be a multiple of <span class="math inline">\(4\)</span>.</li>
@@ -1125,7 +1146,7 @@ n &amp;= 4k \\
 </tr>
 </tbody>
 </table>
-<p>By <a href="#/def-iff" class="quarto-xref">Definition&nbsp;18</a>, the biconditional is true exactly when its two sides have the same truth value. When <span class="math inline">\(n = 5\)</span>, both sides are false, so the biconditional is true.</p>
+<p>By <a href="#/def-iff" class="quarto-xref">Definition&nbsp;19</a>, the biconditional is true exactly when its two sides have the same truth value. When <span class="math inline">\(n = 5\)</span>, both sides are false, so the biconditional is true.</p>
 </div>
 </section><section class="slide level2"><div id="read-propositional-logic" class="reading" title="Another take">
 <ul>
@@ -1316,28 +1337,43 @@ n &amp;= 4k \\
 <div class="csl-right-inline">Wikipedia contributors, <span>“Converse (logic) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Converse_(logic)">https://en.wikipedia.org/wiki/Converse_(logic)</a>
 </div>
 </div>
-<div id="ref-wikipedia_necessity_and_sufficiency" class="csl-entry" role="listitem">
+<div id="ref-fleck2013building" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[34] </div>
+<div class="csl-right-inline">M. M. Fleck, <span>“Building blocks for theoretical computer science.”</span> 2013. Available: <a href="https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html">https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html</a>
+</div>
+</div>
+<div id="ref-wikipedia_paradoxes_material_implication" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[35] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Paradoxes of material implication — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Paradoxes_of_material_implication">https://en.wikipedia.org/wiki/Paradoxes_of_material_implication</a>
+</div>
+</div>
+<div id="ref-lehman2015mathematics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[36] </div>
+<div class="csl-right-inline">E. Lehman, F. T. Leighton, and A. R. Meyer, <span>“Mathematics for computer science.”</span> 2015. Available: <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/</a>
+</div>
+</div>
+<div id="ref-wikipedia_necessity_and_sufficiency" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[37] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Necessity and sufficiency — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Necessity_and_sufficiency">https://en.wikipedia.org/wiki/Necessity_and_sufficiency</a>
 </div>
 </div>
 <div id="ref-wiktionary_if_and_only_if" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[35] </div>
+<div class="csl-left-margin">[38] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“If and only if — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/if_and_only_if">https://en.wiktionary.org/wiki/if_and_only_if</a>
 </div>
 </div>
 <div id="ref-wiktionary_iff" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[36] </div>
+<div class="csl-left-margin">[39] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Iff — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/iff">https://en.wiktionary.org/wiki/iff</a>
 </div>
 </div>
 <div id="ref-wikipedia_logical_biconditional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[37] </div>
+<div class="csl-left-margin">[40] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Logical biconditional — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logical_biconditional">https://en.wikipedia.org/wiki/Logical_biconditional</a>
 </div>
 </div>
 <div id="ref-wiktionary_biconditional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[38] </div>
+<div class="csl-left-margin">[41] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Biconditional — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/biconditional">https://en.wiktionary.org/wiki/biconditional</a>
 </div>
 </div>
