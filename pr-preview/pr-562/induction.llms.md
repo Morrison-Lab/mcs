@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 21:10:55 (PST)
+Last modified: 2026-12-28 21:50:45 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `induction.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
