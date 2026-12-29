@@ -31,7 +31,7 @@ project:
 website:
   title: "Mathematics for Computational Sciences"
   site-url: https://morrison-lab.github.io/mcs/
-  description: "Lecture notes for CSCI 201, Math for Computer Science: logic, proofs, sets, functions, induction, recursion, recurrences, growth rates, and counting, as taught by Douglas Ezra Morrison at Western Washington University, Winter 2027"
+  description: "Lecture notes for CSCI 201, Math for Computer Science: divisibility, sets, logic, proofs, functions, induction, recursion, recurrences, growth rates, and counting, as taught by Douglas Ezra Morrison at Western Washington University, Winter 2027"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
   page-footer:
@@ -69,6 +69,18 @@ website:
             href: https://morrison-lab.github.io/csci201/chapters/syllabus.html
           - text: "Prerequisite Self-Test (on the csci201 site)"
             href: https://morrison-lab.github.io/csci201/chapters/prerequisite-self-test.html
+      - text: "Divisibility"
+        href: chapters/divisibility.qmd
+      - text: "Sets"
+        menu:
+          - text: "Sets"
+            href: chapters/sets.qmd
+          - text: "Subsets"
+            href: chapters/subsets.qmd
+          - text: "Cartesian Products"
+            href: chapters/cartesian-products.qmd
+          - text: "Set Operations"
+            href: chapters/set-operations.qmd
       - text: "Logic"
         menu:
           - text: "Propositional Logic"
@@ -81,24 +93,14 @@ website:
         menu:
           - text: "Rules of Inference"
             href: chapters/rules-of-inference.qmd
-          - text: "Divisibility"
-            href: chapters/divisibility.qmd
           - text: "Direct Proof"
             href: chapters/direct-proof.qmd
           - text: "Contrapositive and Contradiction"
             href: chapters/contrapositive-contradiction.qmd
           - text: "Proving Non-Conditional Statements"
             href: chapters/iff-existence-disproof.qmd
-      - text: "Sets"
-        menu:
-          - text: "Sets"
-            href: chapters/sets.qmd
-          - text: "Subsets"
-            href: chapters/subsets.qmd
-          - text: "Cartesian Products"
-            href: chapters/cartesian-products.qmd
-          - text: "Set Operations"
-            href: chapters/set-operations.qmd
+          - text: "Truth Sets"
+            href: chapters/truth-sets.qmd
           - text: "Proofs with Sets"
             href: chapters/set-proofs.qmd
       - text: "Functions"
@@ -168,6 +170,13 @@ website:
             href: https://morrison-lab.github.io/csci201/chapters/syllabus.html
           - text: "Prerequisite Self-Test (on the csci201 site)"
             href: https://morrison-lab.github.io/csci201/chapters/prerequisite-self-test.html
+      - chapters/divisibility.qmd
+      - section: "Sets"
+        contents:
+          - chapters/sets.qmd
+          - chapters/subsets.qmd
+          - chapters/cartesian-products.qmd
+          - chapters/set-operations.qmd
       - section: "Logic"
         contents:
           - chapters/propositional-logic.qmd
@@ -176,16 +185,10 @@ website:
       - section: "Proofs"
         contents:
           - chapters/rules-of-inference.qmd
-          - chapters/divisibility.qmd
           - chapters/direct-proof.qmd
           - chapters/contrapositive-contradiction.qmd
           - chapters/iff-existence-disproof.qmd
-      - section: "Sets"
-        contents:
-          - chapters/sets.qmd
-          - chapters/subsets.qmd
-          - chapters/cartesian-products.qmd
-          - chapters/set-operations.qmd
+          - chapters/truth-sets.qmd
           - chapters/set-proofs.qmd
       - section: "Functions"
         contents:
