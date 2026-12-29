@@ -1,0 +1,12 @@
+::: {#exm-memoization}
+#### Counting a word in *Hamlet* once
+
+<!-- no-figure: a stored list of pairs that grows by one; nothing to plot -->
+
+Let $f$ be the [function](#def-function) that gives, for each word $w$, the number of times that $w$ appears in *Hamlet*.
+Computing $f(\text{crown})$ means reading the whole play.
+With [memoization](#def-memoization), the program then stores the [pair](#def-ordered-pair) $(\text{crown}, f(\text{crown}))$.
+The next time it needs $f(\text{crown})$, it looks up that pair and does not read the play again.
+At every moment, the stored pairs are a [subset](#def-subset) of the [graph](#def-graph) of $f$.
+
+:::
