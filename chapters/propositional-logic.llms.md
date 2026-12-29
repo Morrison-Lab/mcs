@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-29 04:37:39 (PST)
+Last modified: 2026-12-29 05:27:22 (PST)
 
 > **NOTE:**
 >
@@ -380,7 +380,7 @@ Last modified: 2026-12-29 04:37:39 (PST)
 >
 > **Definition 10 (Implication, conditional)**  
 >
-> An **implication**, also called a **conditional**, is a [proposition](#def-proposition) of the form $P \Rightarrow Q$, where $P$ and $Q$ are propositions [\[23\]](#ref-wiktionary_implication), [\[24\]](#ref-wiktionary_conditional). The [logical connective](#def-logical-connective) [“implies”](#def-implies) builds it from them.
+> An **implication**, also called a **conditional**, is a [proposition](#def-proposition) of the form $P \Rightarrow Q$, where $P$ and $Q$ are propositions or [predicates](#def-predicate) [\[23\]](#ref-wiktionary_implication), [\[24\]](#ref-wiktionary_conditional). The [logical connective](#def-logical-connective) [“implies”](#def-implies) builds it from them.
 
 > **NOTE:**
 >
@@ -394,13 +394,13 @@ Last modified: 2026-12-29 04:37:39 (PST)
 >
 > **Definition 11 (Premise of an implication, hypothesis, antecedent)**  
 >
-> The **premise** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **hypothesis** or the **antecedent**, is the [proposition](#def-proposition) $P$ [\[25\]](#ref-wiktionary_hypothesis), [\[26\]](#ref-wiktionary_antecedent), [\[27\]](#ref-wikipedia_antecedent_logic), [\[28\]](#ref-wikipedia_hypothesis).
+> The **premise** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **hypothesis** or the **antecedent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $P$ [\[25\]](#ref-wiktionary_hypothesis), [\[26\]](#ref-wiktionary_antecedent), [\[27\]](#ref-wikipedia_antecedent_logic), [\[28\]](#ref-wikipedia_hypothesis).
 
 > **NOTE:**
 >
 > **Definition 12 (Conclusion of an implication, consequent)**  
 >
-> The **conclusion** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **consequent**, is the [proposition](#def-proposition) $Q$ [\[29\]](#ref-wiktionary_consequent), [\[30\]](#ref-wikipedia_consequent).
+> The **conclusion** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **consequent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $Q$ [\[29\]](#ref-wiktionary_consequent), [\[30\]](#ref-wikipedia_consequent).
 
 > **NOTE:**
 >
@@ -456,7 +456,7 @@ Last modified: 2026-12-29 04:37:39 (PST)
 >
 > **Definition 14 (Implication between predicates)**  
 >
-> For [predicates](#def-predicate) $P(x)$ and $Q(x)$ about a variable $x$, the **implication between predicates** $P(x) \Rightarrow Q(x)$ is the [proposition](#def-proposition) that is false when at least one value of $x$ makes $P(x)$ true and $Q(x)$ false, and true otherwise [\[13, Sec. 2.8\]](#ref-hammack2018book).
+> For [predicates](#def-predicate) $P(x)$ and $Q(x)$ about a variable $x$, the **implication between predicates** $P(x) \Rightarrow Q(x)$ is the [proposition](#def-proposition) that is false when at least one value of $x$ makes $P(x)$ true and $Q(x)$ false, and true otherwise [\[13, Sec. 2.8\]](#ref-hammack2018book). When a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) is written in front, as in $\exists x, (P(x) \Rightarrow Q(x))$, the quantifier says which values of $x$ count, and $P(x) \Rightarrow Q(x)$ has the truth value that [“implies”](#def-implies) gives it at each one.
 
 > **NOTE:**
 >
@@ -605,10 +605,13 @@ Last modified: 2026-12-29 04:37:39 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (“If and only if” with equal and different truth values)** Take $x = 4$.
+> **Example 17 (“If and only if” with equal and different truth values)**  
 >
-> - “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
-> - “$x > 3 \Leftrightarrow x > 5$” is false: $4 > 3$ is true, but $4 > 5$ is false.
+> By the definition of [if and only if](#def-iff), the truth value of each [biconditional](#def-biconditional) depends only on whether its two sides have the same truth value:
+>
+> - $(4 > 2) \Leftrightarrow (4 > 3)$ is true: both sides are true.
+> - $(4 > 3) \Leftrightarrow (4 > 5)$ is false: $4 > 3$ is true, but $4 > 5$ is false.
+> - $(4 > 5) \Leftrightarrow (4 > 6)$ is true: both sides are false.
 
 > **NOTE:**
 >
@@ -629,7 +632,9 @@ Last modified: 2026-12-29 04:37:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 14 (Check a biconditional)** Is “$n$ is even if and only if $n$ is divisible by $3$” true or false when $n = 6$? When $n = 4$? When $n = 5$?
+> **Exercise 14 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/divisibility.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
+>
+> Which of the three biconditionals are true?
 
 > **NOTE:**
 >
@@ -642,6 +647,21 @@ Last modified: 2026-12-29 04:37:39 (PST)
 > | $5$ |      F      |            F            |       T       |
 >
 > By [Definition 19](#def-iff), the biconditional is true exactly when its two sides have the same truth value. When $n = 5$, both sides are false, so the biconditional is true.
+
+> **NOTE:**
+>
+> **Definition 22 (Biconditional between predicates)**  
+>
+> For [predicates](#def-predicate) $P(x)$ and $Q(x)$ about a variable $x$, the **biconditional between predicates** $P(x) \Leftrightarrow Q(x)$ is the [proposition](#def-proposition) that is false when at least one value of $x$ gives $P(x)$ and $Q(x)$ different truth values, and true otherwise [\[13, Secs. 2.4, 2.8\]](#ref-hammack2018book).
+
+> **NOTE:**
+>
+> **Example 19 (Biconditionals about a variable)**  
+>
+> Let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers). Each item is a [biconditional between predicates](#def-biconditional-predicates) about $x$:
+>
+> - $(x > 2) \Leftrightarrow (x - 2 > 0)$ is true: subtracting $2$ from both sides turns the left side into the right side, and adding $2$ turns it back, so no value of $x$ gives the two sides different truth values.
+> - $(x > 1) \Leftrightarrow (x > 2)$ is false: at $x = 1.5$, the left side $1.5 > 1$ is true, but the right side $1.5 > 2$ is false. The two sides agree at $x = 4$, but one exception is enough.
 
 > **NOTE:**
 >
@@ -721,6 +741,7 @@ flowchart TB
 - [Definition 19 (If and only if, iff)](#def-iff)
 - [Definition 20 (Biconditional)](#def-biconditional)
 - [Definition 21 (Necessary and sufficient condition)](#def-necessary-sufficient)
+- [Definition 22 (Biconditional between predicates)](#def-biconditional-predicates)
 
 # References
 

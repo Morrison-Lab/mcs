@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-29 04:37:39 (PST)
+Last modified: 2026-12-29 05:27:22 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -309,7 +309,18 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (A conditional about a variable means “for all”). By convention, a conditional whose parts are predicates, such as “if $x > 3$, then $x > 1$”, means the universal statement $\forall x, (x > 3 \Rightarrow x > 1)$, even though no quantifier is written. Mathematical statements leave out “for all” in this way all the time, so put it back before deciding whether the statement is true.
+> **Theorem 1 (An implication between predicates is a “for all” statement)** Let $P(x)$ and $Q(x)$ be [predicates](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](#def-domain-of-discourse) is a [set](../chapters/sets.llms.md#def-set) $S$. The [implication between predicates](../chapters/propositional-logic.llms.md#def-implication-predicates) $P(x) \Rightarrow Q(x)$ is true exactly when this [universally quantified](#def-universal-quantifier) [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true:
+>
+> $$\forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}.
+> \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. By the definition of an [implication between predicates](../chapters/propositional-logic.llms.md#def-implication-predicates), $P(x) \Rightarrow Q(x)$ is true exactly when no $x$ in $S$ makes $P(x)$ true and $Q(x)$ false. By the definition of [“implies”](../chapters/propositional-logic.llms.md#def-implies), that happens exactly when $P(x) \Rightarrow Q(x)$ has the value true at every $x$ in $S$. By the definition of the [universal quantifier](#def-universal-quantifier), that is what [Equation 1](#eq-implied-for-all) says.
+
+> **NOTE:**
+>
+> *Remark 6* (Put the hidden “for all” back). A sentence such as “if $x > 3$, then $x > 1$” [means the same as](#thm-implied-for-all) $\forall x, ((x > 3) \Rightarrow (x > 1))$, even though no [quantifier](#def-quantifier) is written. Mathematical [statements](../chapters/propositional-logic.llms.md#def-proposition) leave out [“for all”](#def-universal-quantifier) in this way all the time, so put it back before deciding whether the statement is true.
 
 > **NOTE:**
 >
@@ -341,7 +352,7 @@ flowchart TB
 >
 > Let $E(s, c)$ be “student $s$ takes course $c$”, where $s$ ranges over the students and $c$ over the courses 201, 241 and 247. Is this sentence true?
 >
-> $$\forall s, \exists c, E(s, c) \tag{1}$$
+> $$\forall s, \exists c, E(s, c) \tag{2}$$
 
 > **NOTE:**
 >
@@ -351,7 +362,7 @@ flowchart TB
 >
 > **Exercise 16 (A course everyone takes)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
 >
-> $$\exists c, \forall s, E(s, c) \tag{2}$$
+> $$\exists c, \forall s, E(s, c) \tag{3}$$
 
 > **NOTE:**
 >
@@ -363,7 +374,7 @@ flowchart TB
 >
 > **Exercise 17 (Every course has a student)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
 >
-> $$\forall c, \exists s, E(s, c) \tag{3}$$
+> $$\forall c, \exists s, E(s, c) \tag{4}$$
 
 > **NOTE:**
 >
@@ -373,7 +384,7 @@ flowchart TB
 >
 > **Exercise 18 (A student who takes everything)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
 >
-> $$\exists s, \forall c, E(s, c) \tag{4}$$
+> $$\exists s, \forall c, E(s, c) \tag{5}$$
 
 > **NOTE:**
 >
@@ -431,7 +442,7 @@ flowchart TB
 > \exists m \in \ell,\
 > \forall x \in \ell,\
 > x \le m.
-> \tag{5}$$
+> \tag{6}$$
 >
 > Here “$m \in \ell$” means “$m$ is an element of the list $\ell$”. False: the empty list has no elements, so it has no largest element. The sentence is true for every nonempty list.
 

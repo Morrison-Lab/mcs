@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-29 04:37:39 (PST)
+Last modified: 2026-12-29 05:27:22 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -96,13 +96,6 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (The contrapositive versus the converse)** The [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: A true proposition with a false converse](../chapters/propositional-logic.llms.md#exm-converse) has:
->
-> - converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)): “if $n$ is even, then $n$ is a multiple of $4$”, which is false;
-> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, by [Theorem 1](#thm-contrapositive), because the original proposition is true.
-
-> **NOTE:**
->
 > **Theorem 1 (A conditional is equivalent to its contrapositive)** For any [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, the [conditional](../chapters/propositional-logic.llms.md#def-implication) proposition $P \Rightarrow Q$ and its [contrapositive](#def-contrapositive) $\neg Q \Rightarrow \neg P$ are [logically equivalent](../chapters/equivalence-negation.llms.md#def-logically-equivalent):
 >
 > $$(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P).$$
@@ -110,6 +103,15 @@ flowchart TB
 > **NOTE:**
 >
 > *Proof*. By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is false exactly when $P$ is true and $Q$ is false. By the same definition, $\neg Q \Rightarrow \neg P$ is false exactly when $\neg Q$ is true and $\neg P$ is false, that is, exactly when $Q$ is false and $P$ is true. So the two [propositions](../chapters/propositional-logic.llms.md#def-proposition) are false in the same row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) and true in the other three, which is [Definition: Logically equivalent](../chapters/equivalence-negation.llms.md#def-logically-equivalent).
+
+> **NOTE:**
+>
+> **Example 2 (The contrapositive versus the converse)**  
+>
+> The [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: A true proposition with a false converse](../chapters/propositional-logic.llms.md#exm-converse) has:
+>
+> - converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)): “if $n$ is even, then $n$ is a multiple of $4$”, which is false;
+> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/divisibility.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
 
 > **NOTE:**
 >
