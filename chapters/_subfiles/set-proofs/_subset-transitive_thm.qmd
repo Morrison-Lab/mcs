@@ -1,12 +1,13 @@
 ::: {#thm-subset-transitive}
-#### Subsets of subsets
+#### A subset of a subset is a subset <!-- check-exercise-before-result: allow -->
 
-Let $A$, $B$ and $C$ be sets.
-If $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$.
+If a [set](#def-set) $A$ is a [subset](#def-subset) of a set $B$,
+and $B$ is a subset of a set $C$,
+then $A$ is a subset of $C$:
+
+$$\paren{(A \subseteq B) \land (B \subseteq C)} \Rightarrow (A \subseteq C)$$ {#eq-subset-transitive}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
@@ -16,7 +17,5 @@ Suppose $A \subseteq B$ and $B \subseteq C$, and let $a \in A$.
 Since $A \subseteq B$, $a \in B$ (@def-subset).
 Since $B \subseteq C$, $a \in C$.
 So every element of $A$ is in $C$, and $A \subseteq C$.
-
-:::
 
 :::
