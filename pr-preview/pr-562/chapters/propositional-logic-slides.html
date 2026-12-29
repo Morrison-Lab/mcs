@@ -7,12 +7,12 @@
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/quarto-contrib/qwx-a11y-0.17.0/a11y.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-a11y-0.17.0/a11y.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-slide-room-0.17.0/slide-room.js"></script>
+<script src="../site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-slide-room-0.17.1/slide-room.js"></script>
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.js"></script>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -328,7 +328,7 @@
     }
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 19:35:36 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 21:10:55 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -899,17 +899,16 @@
 </div>
 </section><section class="slide level2"><div id="exm-implies" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Implications with a true and a false premise)</strong></span> &nbsp;</p>
-<!-- no-figure: the example compares the truth values of four formulas, which a picture would not show -->
-<p>Suppose <span class="math inline">\(x = 3\)</span>. By the definition of <a href="#/def-implies">implies</a>, the truth value of each <a href="#/def-implication">implication</a> depends only on whether its <a href="#/def-implication-premise">premise</a> and its <a href="#/def-implication-conclusion">conclusion</a> are true at <span class="math inline">\(x = 3\)</span>:</p>
+<!-- no-figure: the example compares the truth values of three propositions, which a picture would not show -->
+<p>By the definition of <a href="#/def-implies">implies</a>, the truth value of each <a href="#/def-implication">implication</a> depends only on whether its <a href="#/def-implication-premise">premise</a> and its <a href="#/def-implication-conclusion">conclusion</a> are true:</p>
 <ul>
 <li>
-<span class="math inline">\((x &gt; 2) \Rightarrow (x &gt; 1)\)</span> is true: the premise <span class="math inline">\(3 &gt; 2\)</span> is true and the conclusion <span class="math inline">\(3 &gt; 1\)</span> is true.</li>
+<span class="math inline">\((3 &gt; 2) \Rightarrow (3 &gt; 1)\)</span> is true: the premise <span class="math inline">\(3 &gt; 2\)</span> is true and the conclusion <span class="math inline">\(3 &gt; 1\)</span> is true.</li>
 <li>
-<span class="math inline">\((x &gt; 2) \Rightarrow (x &gt; 4)\)</span> is false: the premise <span class="math inline">\(3 &gt; 2\)</span> is true, but the conclusion <span class="math inline">\(3 &gt; 4\)</span> is false.</li>
+<span class="math inline">\((3 &gt; 2) \Rightarrow (3 &gt; 4)\)</span> is false: the premise <span class="math inline">\(3 &gt; 2\)</span> is true, but the conclusion <span class="math inline">\(3 &gt; 4\)</span> is false.</li>
 <li>
-<span class="math inline">\((x &gt; 4) \Rightarrow (x &gt; 5)\)</span> is true: the premise <span class="math inline">\(3 &gt; 4\)</span> is false, so the implication is true whatever the conclusion.</li>
+<span class="math inline">\((3 &gt; 4) \Rightarrow (3 &gt; 5)\)</span> is true: the premise <span class="math inline">\(3 &gt; 4\)</span> is false, so the implication is true whatever the conclusion.</li>
 </ul>
-<p>Now suppose <span class="math inline">\(x = 4.5\)</span>. Then <span class="math inline">\((x &gt; 4) \Rightarrow (x &gt; 5)\)</span> is false: the premise <span class="math inline">\(4.5 &gt; 4\)</span> is true, but the conclusion <span class="math inline">\(4.5 &gt; 5\)</span> is false. So an implication can be true for one value of <span class="math inline">\(x\)</span> even though its conclusion does not follow from its premise for every <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-false-premise" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (A false premise)</strong></span> Is this proposition true or false?</p>
@@ -937,6 +936,17 @@
 <li>Look at the cases where <span class="math inline">\(P\)</span> is true; they are the only cases where <span class="math inline">\(P \Rightarrow Q\)</span> can be false.</li>
 </ul>
 </div>
+</section><section class="slide level2"><div id="exm-implies-variable" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Implications about a variable)</strong></span> &nbsp;</p>
+<!-- no-figure: the example gives the reason for two truth values, which a picture would not show -->
+<p>Let <span class="math inline">\(x\)</span> be a <a href="../chapters/sets.html#def-real-numbers">real number</a>. <!-- check-forward-crossrefs: allow: a familiar term, defined formally on a later page --> An <a href="#/def-implication">implication</a> about <span class="math inline">\(x\)</span> is false when at least one value of <span class="math inline">\(x\)</span> makes its <a href="#/def-implication-premise">premise</a> true and its <a href="#/def-implication-conclusion">conclusion</a> false, and true otherwise <span class="citation" data-cites="hammack2018book"><a href="#/references" role="doc-biblioref" onclick="">[13, Sec. 2.8]</a></span>:</p>
+<ul>
+<li>
+<span class="math inline">\((x &gt; 2) \Rightarrow (x &gt; 1)\)</span> is true: every number greater than <span class="math inline">\(2\)</span> is also greater than <span class="math inline">\(1\)</span>, so no value of <span class="math inline">\(x\)</span> makes the premise true and the conclusion false.</li>
+<li>
+<span class="math inline">\((x &gt; 4) \Rightarrow (x &gt; 5)\)</span> is false: at <span class="math inline">\(x = 4.5\)</span>, the premise <span class="math inline">\(4.5 &gt; 4\)</span> is true, but the conclusion <span class="math inline">\(4.5 &gt; 5\)</span> is false.</li>
+</ul>
+</div>
 </section><section id="sec-converse" class="slide level2" data-number="3.1"><h2>
 <span class="header-section-number">3.1</span> The converse</h2>
 <div id="exr-converse" class="theorem exercise">
@@ -953,7 +963,7 @@
 <p>Trefor Bazett forms the converse and the inverse of a conditional in <a href="https://www.youtube.com/watch?v=BNhp6LXncI0">The converse and inverse of a conditional statement</a> (5 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-converse" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (A true proposition with a false converse)</strong></span> For an integer <span class="math inline">\(n\)</span>, call <span class="math inline">\(n\)</span> a multiple of <span class="math inline">\(4\)</span> if <span class="math inline">\(n = 4k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 12 (A true proposition with a false converse)</strong></span> For an integer <span class="math inline">\(n\)</span>, call <span class="math inline">\(n\)</span> a multiple of <span class="math inline">\(4\)</span> if <span class="math inline">\(n = 4k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
 <ul>
 <li>
 <p>“If <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true:</p>
@@ -1004,13 +1014,13 @@ n &amp;= 4k \\
 <p><span class="theorem-title"><strong>Definition 14 (Sufficient condition)</strong></span> When the proposition “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/sufficient_condition">sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[32]</a></span> for <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-sufficient-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A sufficient condition)</strong></span> For a real number <span class="math inline">\(x\)</span>, “if <span class="math inline">\(x &gt; 5\)</span>, then <span class="math inline">\(x &gt; 2\)</span>” is true, because a number greater than <span class="math inline">\(5\)</span> is greater than <span class="math inline">\(2\)</span>. So <span class="math inline">\(x &gt; 5\)</span> is a sufficient condition for <span class="math inline">\(x &gt; 2\)</span>: knowing that <span class="math inline">\(x = 6\)</span> satisfies <span class="math inline">\(x &gt; 5\)</span> is enough to conclude that <span class="math inline">\(6 &gt; 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 13 (A sufficient condition)</strong></span> For a real number <span class="math inline">\(x\)</span>, “if <span class="math inline">\(x &gt; 5\)</span>, then <span class="math inline">\(x &gt; 2\)</span>” is true, because a number greater than <span class="math inline">\(5\)</span> is greater than <span class="math inline">\(2\)</span>. So <span class="math inline">\(x &gt; 5\)</span> is a sufficient condition for <span class="math inline">\(x &gt; 2\)</span>: knowing that <span class="math inline">\(x = 6\)</span> satisfies <span class="math inline">\(x &gt; 5\)</span> is enough to conclude that <span class="math inline">\(6 &gt; 2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-necessary-condition" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Necessary condition)</strong></span> When the proposition “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” is true, <span class="math inline">\(Q\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/necessary_condition">necessary condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[32]</a></span> for <span class="math inline">\(P\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-necessary-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (A necessary condition)</strong></span> For an integer <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(6\)</span>, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(3\)</span>” is true, because <span class="math inline">\(6k = 3 \cdot(2k)\)</span> for every integer <span class="math inline">\(k\)</span>. So being a multiple of <span class="math inline">\(3\)</span> is a necessary condition for being a multiple of <span class="math inline">\(6\)</span>: <span class="math inline">\(12 = 6 \cdot 2\)</span> is a multiple of <span class="math inline">\(6\)</span>, and it is also a multiple of <span class="math inline">\(3\)</span>, since <span class="math inline">\(12 = 3 \cdot 4\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 14 (A necessary condition)</strong></span> For an integer <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(6\)</span>, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(3\)</span>” is true, because <span class="math inline">\(6k = 3 \cdot(2k)\)</span> for every integer <span class="math inline">\(k\)</span>. So being a multiple of <span class="math inline">\(3\)</span> is a necessary condition for being a multiple of <span class="math inline">\(6\)</span>: <span class="math inline">\(12 = 6 \cdot 2\)</span> is a multiple of <span class="math inline">\(6\)</span>, and it is also a multiple of <span class="math inline">\(3\)</span>, since <span class="math inline">\(12 = 3 \cdot 4\)</span>.</p>
 </div>
 </section></section><section><section id="sec-biconditionals" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Biconditionals</h1>
@@ -1041,7 +1051,7 @@ n &amp;= 4k \\
 <p>Trefor Bazett explains if and only if in <a href="https://www.youtube.com/watch?v=oHijygNdx_8">Biconditional Statements</a> (3 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-iff" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (“If and only if” with equal and different truth values)</strong></span> Take <span class="math inline">\(x = 4\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 15 (“If and only if” with equal and different truth values)</strong></span> Take <span class="math inline">\(x = 4\)</span>.</p>
 <ul>
 <li>“<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> <span class="math inline">\(\Leftrightarrow x &gt; 3\)</span>” is true: <span class="math inline">\(4\)</span> is even and <span class="math inline">\(4 &gt; 3\)</span>, so both sides are true.</li>
 <li>“<span class="math inline">\(x &gt; 3 \Leftrightarrow x &gt; 5\)</span>” is false: <span class="math inline">\(4 &gt; 3\)</span> is true, but <span class="math inline">\(4 &gt; 5\)</span> is false.</li>
@@ -1054,7 +1064,7 @@ n &amp;= 4k \\
 <p>Trefor Bazett translates necessary and sufficient into conditionals in <a href="https://www.youtube.com/watch?v=KCMGWRoPuMY">Necessary and Sufficient Conditions</a> (8 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-necessary-sufficient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Necessary but not sufficient)</strong></span> In <a href="#/exm-converse" class="quarto-xref">Example&nbsp;11</a>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, so:</p>
+<p><span class="theorem-title"><strong>Example 16 (Necessary but not sufficient)</strong></span> In <a href="#/exm-converse" class="quarto-xref">Example&nbsp;12</a>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, so:</p>
 <ul>
 <li>being a multiple of <span class="math inline">\(4\)</span> is a sufficient condition for <span class="math inline">\(n\)</span> to be even;</li>
 <li>being even is a necessary condition for <span class="math inline">\(n\)</span> to be a multiple of <span class="math inline">\(4\)</span>.</li>

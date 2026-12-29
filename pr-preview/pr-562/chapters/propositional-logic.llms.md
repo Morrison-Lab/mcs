@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-28 19:35:36 (PST)
+Last modified: 2026-12-28 21:10:55 (PST)
 
 > **NOTE:**
 >
@@ -406,13 +406,11 @@ Last modified: 2026-12-28 19:35:36 (PST)
 >
 > **Example 10 (Implications with a true and a false premise)**  
 >
-> Suppose $x = 3$. By the definition of [implies](#def-implies), the truth value of each [implication](#def-implication) depends only on whether its [premise](#def-implication-premise) and its [conclusion](#def-implication-conclusion) are true at $x = 3$:
+> By the definition of [implies](#def-implies), the truth value of each [implication](#def-implication) depends only on whether its [premise](#def-implication-premise) and its [conclusion](#def-implication-conclusion) are true:
 >
-> - $(x > 2) \Rightarrow (x > 1)$ is true: the premise $3 > 2$ is true and the conclusion $3 > 1$ is true.
-> - $(x > 2) \Rightarrow (x > 4)$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
-> - $(x > 4) \Rightarrow (x > 5)$ is true: the premise $3 > 4$ is false, so the implication is true whatever the conclusion.
->
-> Now suppose $x = 4.5$. Then $(x > 4) \Rightarrow (x > 5)$ is false: the premise $4.5 > 4$ is true, but the conclusion $4.5 > 5$ is false. So an implication can be true for one value of $x$ even though its conclusion does not follow from its premise for every $x$.
+> - $(3 > 2) \Rightarrow (3 > 1)$ is true: the premise $3 > 2$ is true and the conclusion $3 > 1$ is true.
+> - $(3 > 2) \Rightarrow (3 > 4)$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
+> - $(3 > 4) \Rightarrow (3 > 5)$ is true: the premise $3 > 4$ is false, so the implication is true whatever the conclusion.
 
 > **NOTE:**
 >
@@ -442,6 +440,15 @@ Last modified: 2026-12-28 19:35:36 (PST)
 > - Read $P \Rightarrow Q$ as a promise, as in [Exercise 8](#exr-broken-promise).
 > - Look at the cases where $P$ is true; they are the only cases where $P \Rightarrow Q$ can be false.
 
+> **NOTE:**
+>
+> **Example 11 (Implications about a variable)**  
+>
+> Let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers). An [implication](#def-implication) about $x$ is false when at least one value of $x$ makes its [premise](#def-implication-premise) true and its [conclusion](#def-implication-conclusion) false, and true otherwise [\[13, Sec. 2.8\]](#ref-hammack2018book):
+>
+> - $(x > 2) \Rightarrow (x > 1)$ is true: every number greater than $2$ is also greater than $1$, so no value of $x$ makes the premise true and the conclusion false.
+> - $(x > 4) \Rightarrow (x > 5)$ is false: at $x = 4.5$, the premise $4.5 > 4$ is true, but the conclusion $4.5 > 5$ is false.
+
 ## 3.1 The converse
 
 > **NOTE:**
@@ -464,7 +471,7 @@ Last modified: 2026-12-28 19:35:36 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (A true proposition with a false converse)** For an integer $n$, call $n$ a multiple of $4$ if $n = 4k$ for some integer $k$.
+> **Example 12 (A true proposition with a false converse)** For an integer $n$, call $n$ a multiple of $4$ if $n = 4k$ for some integer $k$.
 >
 > - “If $n$ is a multiple of $4$, then $n$ is even” is true:
 >
@@ -514,7 +521,7 @@ Last modified: 2026-12-28 19:35:36 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
+> **Example 13 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
 
 > **NOTE:**
 >
@@ -522,7 +529,7 @@ Last modified: 2026-12-28 19:35:36 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
+> **Example 14 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
 
 # 4 Biconditionals
 
@@ -557,7 +564,7 @@ Last modified: 2026-12-28 19:35:36 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (“If and only if” with equal and different truth values)** Take $x = 4$.
+> **Example 15 (“If and only if” with equal and different truth values)** Take $x = 4$.
 >
 > - “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd) $\Leftrightarrow x > 3$” is true: $4$ is even and $4 > 3$, so both sides are true.
 > - “$x > 3 \Leftrightarrow x > 5$” is false: $4 > 3$ is true, but $4 > 5$ is false.
@@ -572,7 +579,7 @@ Last modified: 2026-12-28 19:35:36 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Necessary but not sufficient)** In [Example 11](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
+> **Example 16 (Necessary but not sufficient)** In [Example 12](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
 >
 > - being a multiple of $4$ is a sufficient condition for $n$ to be even;
 > - being even is a necessary condition for $n$ to be a multiple of $4$.
