@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, operations, and seq
 
 Published
 
-Last modified: 2026-12-29 03:12:03 (PST)
+Last modified: 2026-12-29 03:49:20 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -449,15 +449,27 @@ flowchart TB
 > - **Not a curve:** A curve or plot is a geometric visualization of a function whose domain and codomain are subsets of $\mathbb{R}$, but functions can map between arbitrary sets (such as sets of words, matrices, or probability distributions).
 > - **Sets of pairs with unique first entries:** Any subset of $A \times B$ in which no two distinct pairs share the same first element defines a function from the set of those first elements to $B$.
 >
-> In computer science, viewing a function as a set of key-value pairs corresponds directly to a **dictionary**, **lookup table**, or **hash map**. Evaluating an expression computes outputs on demand; caching computed outputs $(a, f(a))$ on demand to return on future calls without recomputing is known as **memoization**.
+> In computer science, viewing a function as a set of key-value pairs corresponds directly to a **dictionary**, **lookup table**, or **hash map**.
 
 > **NOTE:**
 >
-> **Definition 12 (Image of an element)** Let $f : A \to B$ be a [function](#def-function). The **image** of an [element](../chapters/sets.llms.md#def-element) $a$ of $A$ under $f$ is its [value](#def-value) $f(a)$ [\[16\]](#ref-wikipedia_image_mathematics), [\[17\]](#ref-wiktionary_image).
+> **Definition 12 (Memoization)**  
+>
+> **Memoization** of a [function](#def-function) $f$ is a way to compute $f$ that stores the [pair](../chapters/cartesian-products.llms.md#def-ordered-pair) $(a, f(a))$ the first time $f(a)$ is computed, and returns the stored [output](#def-value) each later time $f(a)$ is needed [\[16\]](#ref-wiktionary_memoization), [\[17\]](#ref-wikipedia_memoization).
 
 > **NOTE:**
 >
-> **Definition 13 (Image of a subset)** Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. The **image of a subset** $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of the [images](#def-image) of its [elements](../chapters/sets.llms.md#def-element) [\[16\]](#ref-wikipedia_image_mathematics), [\[17\]](#ref-wiktionary_image), [\[18\]](#ref-wiktionary_subset):
+> **Example 10 (Counting a word in *Hamlet* once)**  
+>
+> Let $f$ be the [function](#def-function) that gives, for each word $w$, the number of times that $w$ appears in *Hamlet*. Computing $f(\text{crown})$ means reading the whole play. With [memoization](#def-memoization), the program then stores the [pair](../chapters/cartesian-products.llms.md#def-ordered-pair) $(\text{crown}, f(\text{crown}))$. The next time it needs $f(\text{crown})$, it looks up that pair and does not read the play again. At every moment, the stored pairs are a [subset](../chapters/subsets.llms.md#def-subset) of the [graph](#def-graph) of $f$, the [set](../chapters/sets.llms.md#def-set) of pairs in [Remark 6](#rem-function-as-set-of-pairs).
+
+> **NOTE:**
+>
+> **Definition 13 (Image of an element)** Let $f : A \to B$ be a [function](#def-function). The **image** of an [element](../chapters/sets.llms.md#def-element) $a$ of $A$ under $f$ is its [value](#def-value) $f(a)$ [\[18\]](#ref-wikipedia_image_mathematics), [\[19\]](#ref-wiktionary_image).
+
+> **NOTE:**
+>
+> **Definition 14 (Image of a subset)** Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. The **image of a subset** $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of the [images](#def-image) of its [elements](../chapters/sets.llms.md#def-element) [\[18\]](#ref-wikipedia_image_mathematics), [\[19\]](#ref-wiktionary_image), [\[20\]](#ref-wiktionary_subset):
 >
 > $$f(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{f(a) : a \in S\right\}\mathclose{}} \tag{3}$$
 >
@@ -469,7 +481,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (Domain, codomain, and image of the doubled die roll)** For the function $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function):
+> **Example 11 (Domain, codomain, and image of the doubled die roll)** For the function $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function):
 >
 > - the domain is ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$;
 > - the codomain is $\mathbb{R}$;
@@ -537,13 +549,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 14 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/subsets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** [\[16\]](#ref-wikipedia_image_mathematics) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
+> **Definition 15 (Preimage, inverse image)** Let $f : A \to B$ be a [function](#def-function), and let $S$ be a [subset](../chapters/subsets.llms.md#def-subset) of $B$. The **[preimage](https://en.wiktionary.org/wiki/preimage)** [\[18\]](#ref-wikipedia_image_mathematics) (also called the **[inverse image](https://en.wiktionary.org/wiki/inverse_image)**) of $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of elements of $A$ whose [values](#def-value) are in $S$:
 >
 > $$f^{-1}(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{a \in A : f(a) \in S\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Example 11 (The preimage of a set of doubled die rolls)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function), the [preimage](#def-preimage) of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, because $f(2) = 4$ and $f(3) = 6$. The preimage of ${\mathopen{}\left\{3\right\}\mathclose{}}$ is the [empty set](../chapters/sets.llms.md#def-empty-set), because $2a = 3$ has no solution among the die rolls. [Figure 7](#fig-preimage) shows both preimages on the [graph](#def-graph) of $f$.
+> **Example 12 (The preimage of a set of doubled die rolls)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function), the [preimage](#def-preimage) of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, because $f(2) = 4$ and $f(3) = 6$. The preimage of ${\mathopen{}\left\{3\right\}\mathclose{}}$ is the [empty set](../chapters/sets.llms.md#def-empty-set), because $2a = 3$ has no solution among the die rolls. [Figure 7](#fig-preimage) shows both preimages on the [graph](#def-graph) of $f$.
 >
 > Show code
 >
@@ -602,20 +614,20 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 15 (Range)** The word **[range](https://en.wiktionary.org/wiki/range)** of a [function](#def-function) $f : A \to B$ has two conflicting meanings, and sources use one or the other:
+> **Definition 16 (Range)** The word **[range](https://en.wiktionary.org/wiki/range)** of a [function](#def-function) $f : A \to B$ has two conflicting meanings, and sources use one or the other:
 >
 > - the [image](#def-image-of-subset) of $f$, the set $f(A)$ of values to which $f$ actually [maps](#rem-function-assigns) the elements of $A$;
 > - the [codomain](#def-codomain) of $f$, the set $B$ that its values are required to lie in.
 >
-> To avoid the ambiguity, these notes write “image” or “codomain” instead, and recommend that you do too [\[19\]](#ref-wikipedia_range_of_a_function).
+> To avoid the ambiguity, these notes write “image” or “codomain” instead, and recommend that you do too [\[21\]](#ref-wikipedia_range_of_a_function).
 
 > **NOTE:**
 >
-> **Example 12 (Two ranges of a squaring function)** For $f : \mathbb{R}\to \mathbb{R}$ with $f(a) = a^2$, “the range of $f$” could mean the image $[0, \infty)$ or the codomain $\mathbb{R}$. The image is always a subset of the codomain, because every value $f(a)$ lies in the codomain.
+> **Example 13 (Two ranges of a squaring function)** For $f : \mathbb{R}\to \mathbb{R}$ with $f(a) = a^2$, “the range of $f$” could mean the image $[0, \infty)$ or the codomain $\mathbb{R}$. The image is always a subset of the codomain, because every value $f(a)$ lies in the codomain.
 
 > **NOTE:**
 >
-> *Remark 8* (Image and range). Many sources call the [image](#def-image-of-subset) the “range”, but others use “range” for the [codomain](#def-codomain). [Definition 15](#def-range) gives the two meanings and the terms these notes use instead.
+> *Remark 8* (Image and range). Many sources call the [image](#def-image-of-subset) the “range”, but others use “range” for the [codomain](#def-codomain). [Definition 16](#def-range) gives the two meanings and the terms these notes use instead.
 
 # 3 Inverses and composition
 
@@ -633,7 +645,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 16 (Inverse function)** Let $f : A \to B$ be a [function](#def-function). A function $g : B \to A$ is the **[inverse function](https://en.wiktionary.org/wiki/inverse_function)** [\[20\]](#ref-wikipedia_inverse_function) of $f$, written $f^{-1}$, if both
+> **Definition 17 (Inverse function)** Let $f : A \to B$ be a [function](#def-function). A function $g : B \to A$ is the **[inverse function](https://en.wiktionary.org/wiki/inverse_function)** [\[22\]](#ref-wikipedia_inverse_function) of $f$, written $f^{-1}$, if both
 >
 > - $g(f(a)) = a$ for every $a \in A$, and
 > - $f(g(b)) = b$ for every $b \in B$.
@@ -646,7 +658,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 13 (An invertible function and a noninvertible function)**  
+> **Example 14 (An invertible function and a noninvertible function)**  
 >
 > - Let $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = 2x + 1$. Its [inverse function](#def-inverse-function) is ${f^{-1}}(y) = \frac{y - 1}{2}$. For example, $f(3) = 7$ and
 >
@@ -776,25 +788,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 17 (Composition)** Let $g : A \to B$ and $f : B \to C$ be [functions](#def-function). The **[composition](https://en.wiktionary.org/wiki/composition)** [\[21\]](#ref-wikipedia_function_composition) of $f$ and $g$ is the function $f \circ g : A \to C$ defined by
+> **Definition 18 (Composition)** Let $g : A \to B$ and $f : B \to C$ be [functions](#def-function). The **[composition](https://en.wiktionary.org/wiki/composition)** [\[23\]](#ref-wikipedia_function_composition) of $f$ and $g$ is the function $f \circ g : A \to C$ defined by
 >
 > $$(f \circ g)(a) \stackrel{\text{def}}{=}f(g(a)) \quad \text{for each } a \in A.$$
 
 > **NOTE:**
 >
-> **Definition 18 (Inner function)**  
+> **Definition 19 (Inner function)**  
 >
-> In a composition $f \circ g$ ([Definition 17](#def-composition)), $g$ is the **[inner](https://en.wiktionary.org/wiki/inner) [function](https://en.wiktionary.org/wiki/function)**, applied first.
+> In a composition $f \circ g$ ([Definition 18](#def-composition)), $g$ is the **[inner](https://en.wiktionary.org/wiki/inner) [function](https://en.wiktionary.org/wiki/function)**, applied first.
 
 > **NOTE:**
 >
-> **Definition 19 (Outer function)**  
+> **Definition 20 (Outer function)**  
 >
-> In a composition $f \circ g$ ([Definition 17](#def-composition)), $f$ is the **[outer](https://en.wiktionary.org/wiki/outer) [function](https://en.wiktionary.org/wiki/function)**, applied to the result.
+> In a composition $f \circ g$ ([Definition 18](#def-composition)), $f$ is the **[outer](https://en.wiktionary.org/wiki/outer) [function](https://en.wiktionary.org/wiki/function)**, applied to the result.
 
 > **NOTE:**
 >
-> **Example 14 (The order of composition matters)** Let $g : \mathbb{R}\to \mathbb{R}$ with $g(x) = x + 1$, and $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = x^2$.
+> **Example 15 (The order of composition matters)** Let $g : \mathbb{R}\to \mathbb{R}$ with $g(x) = x + 1$, and $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = x^2$.
 >
 > - $$\begin{aligned}
 >   (f \circ g)(2) &= f(g(2)) \\
@@ -864,7 +876,7 @@ flowchart TB
 > }
 > ```
 >
-> Figure 10: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [Example 14](#exm-composition) are different [functions](#def-function). At $x = 2$ they take the [values](#def-value) $9$ and $5$.
+> Figure 10: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [Example 15](#exm-composition) are different [functions](#def-function). At $x = 2$ they take the [values](#def-value) $9$ and $5$.
 
 > **NOTE:**
 >
@@ -872,7 +884,7 @@ flowchart TB
 >
 > $$h = f \circ g \tag{6}$$
 >
-> with the functions $f$ and $g$ of [Example 14](#exm-composition): the [inner function](#def-inner-function) $g$ adds one, and the [outer function](#def-outer-function) $f$ squares the number that $g$ returns.
+> with the functions $f$ and $g$ of [Example 15](#exm-composition): the [inner function](#def-inner-function) $g$ adds one, and the [outer function](#def-outer-function) $f$ squares the number that $g$ returns.
 >
 > Breaking a program into helper functions, each doing one step that the next one uses, is the same idea.
 
@@ -898,7 +910,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 20 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ [\[22\]](#ref-wikipedia_operation_mathematics):
+> **Definition 21 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ [\[24\]](#ref-wikipedia_operation_mathematics):
 >
 > $$g: \underbrace{S \times \cdots \times S}_{k \text{ copies}} \to S \tag{8}$$
 >
@@ -906,7 +918,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 15 (Operations with one and two inputs)**  
+> **Example 16 (Operations with one and two inputs)**  
 >
 > - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ [inputs](#def-argument): it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
 > - Changing the sign of a real number is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
@@ -930,11 +942,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 21 (Closed under an operation)** A set $A$ is **closed under** [\[23\]](#ref-wikipedia_closure_mathematics) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
+> **Definition 22 (Closed under an operation)** A set $A$ is **closed under** [\[25\]](#ref-wikipedia_closure_mathematics) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
 
 > **NOTE:**
 >
-> **Example 16 (Closed and not closed)**  
+> **Example 17 (Closed and not closed)**  
 >
 > - The [even](../chapters/divisibility.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
 > - The odd integers are not closed under addition: $1$ and $3$ are odd, but $1 + 3 = 4$ is even.
@@ -942,13 +954,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 22 (Logistic function, sigmoid, expit)** The **[logistic function](https://en.wiktionary.org/wiki/logistic_function)**, also called the **[sigmoid](https://en.wiktionary.org/wiki/sigmoid)** or **[expit](https://en.wikipedia.org/wiki/Expit)**, is the [function](#def-function) $\operatorname{expit}: \mathbb{R}\to (0, 1)$ with [\[24\]](#ref-wikipedia_logistic_function)
+> **Definition 23 (Logistic function, sigmoid, expit)** The **[logistic function](https://en.wiktionary.org/wiki/logistic_function)**, also called the **[sigmoid](https://en.wiktionary.org/wiki/sigmoid)** or **[expit](https://en.wikipedia.org/wiki/Expit)**, is the [function](#def-function) $\operatorname{expit}: \mathbb{R}\to (0, 1)$ with [\[26\]](#ref-wikipedia_logistic_function)
 >
 > $${\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{1 + \text{e}^{-\eta}}.$$
 
 > **NOTE:**
 >
-> **Example 17 (Values of the logistic function)** The [logistic function](#def-logistic-function) at $\eta= -2$, $\eta= 0$ or $\eta= 2$ has these [values](#def-value):
+> **Example 18 (Values of the logistic function)** The [logistic function](#def-logistic-function) at $\eta= -2$, $\eta= 0$ or $\eta= 2$ has these [values](#def-value):
 >
 > ``` downlit
 > eta <- c(-2, 0, 2)
@@ -1020,7 +1032,7 @@ flowchart TB
 > }
 > ```
 >
-> Figure 11: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 17](#exm-logistic-function).
+> Figure 11: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 18](#exm-logistic-function).
 
 > **NOTE:**
 >
@@ -1043,7 +1055,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 23 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ [\[25\]](#ref-wikipedia_sequence) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
+> **Definition 24 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ [\[27\]](#ref-wikipedia_sequence) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
 
 > **NOTE:**
 >
@@ -1053,11 +1065,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 24 (Term of a sequence)** The value $a_n$ of a sequence $(a_n)$ ([Definition 23](#def-sequence)) is called its $n$th **term**.
+> **Definition 25 (Term of a sequence)** The value $a_n$ of a sequence $(a_n)$ ([Definition 24](#def-sequence)) is called its $n$th **term**.
 
 > **NOTE:**
 >
-> **Example 18 (Sequences)**  
+> **Example 19 (Sequences)**  
 >
 > - $a_n = \frac{1}{n}$ is the sequence $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \ldots$; its third term is $a_3 = \frac{1}{3}$.
 > - $b_n = (-1)^n$ is the sequence $-1, 1, -1, 1, \ldots$: a sequence can repeat values.
@@ -1098,11 +1110,11 @@ flowchart TB
 > }
 > ```
 >
-> Figure 12: The first ten [terms](#def-sequence-term) of the [sequences](#def-sequence) $a_n = 1/n$ and $b_n = (-1)^n$ of [Example 18](#exm-sequence), plotted against $n$. The terms of $b_n$ take only two [values](#def-value).
+> Figure 12: The first ten [terms](#def-sequence-term) of the [sequences](#def-sequence) $a_n = 1/n$ and $b_n = (-1)^n$ of [Example 19](#exm-sequence), plotted against $n$. The terms of $b_n$ take only two [values](#def-value).
 
 > **NOTE:**
 >
-> **Definition 25 (Finite sequence)** Let $S$ be a set. A **[finite sequence](https://en.wikipedia.org/wiki/Finite_sequence)** of length $n$ is a function from ${\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ to $S$, written $a_1, \ldots, a_n$.
+> **Definition 26 (Finite sequence)** Let $S$ be a set. A **[finite sequence](https://en.wikipedia.org/wiki/Finite_sequence)** of length $n$ is a function from ${\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ to $S$, written $a_1, \ldots, a_n$.
 
 > **NOTE:**
 >
@@ -1157,20 +1169,21 @@ flowchart TB
 - [Definition 9 (Domain)](#def-domain)
 - [Definition 10 (Codomain)](#def-codomain)
 - [Definition 11 (Graph of a function)](#def-graph)
-- [Definition 12 (Image of an element)](#def-image)
-- [Definition 13 (Image of a subset)](#def-image-of-subset)
-- [Definition 14 (Preimage, inverse image)](#def-preimage)
-- [Definition 15 (Range)](#def-range)
-- [Definition 16 (Inverse function)](#def-inverse-function)
-- [Definition 17 (Composition)](#def-composition)
-- [Definition 18 (Inner function)](#def-inner-function)
-- [Definition 19 (Outer function)](#def-outer-function)
-- [Definition 20 (Operation)](#def-operation)
-- [Definition 21 (Closed under an operation)](#def-closed-under)
-- [Definition 22 (Logistic function, sigmoid, expit)](#def-logistic-function)
-- [Definition 23 (Sequence)](#def-sequence)
-- [Definition 24 (Term of a sequence)](#def-sequence-term)
-- [Definition 25 (Finite sequence)](#def-finite-sequence)
+- [Definition 12 (Memoization)](#def-memoization)
+- [Definition 13 (Image of an element)](#def-image)
+- [Definition 14 (Image of a subset)](#def-image-of-subset)
+- [Definition 15 (Preimage, inverse image)](#def-preimage)
+- [Definition 16 (Range)](#def-range)
+- [Definition 17 (Inverse function)](#def-inverse-function)
+- [Definition 18 (Composition)](#def-composition)
+- [Definition 19 (Inner function)](#def-inner-function)
+- [Definition 20 (Outer function)](#def-outer-function)
+- [Definition 21 (Operation)](#def-operation)
+- [Definition 22 (Closed under an operation)](#def-closed-under)
+- [Definition 23 (Logistic function, sigmoid, expit)](#def-logistic-function)
+- [Definition 24 (Sequence)](#def-sequence)
+- [Definition 25 (Term of a sequence)](#def-sequence-term)
+- [Definition 26 (Finite sequence)](#def-finite-sequence)
 
 # References
 
@@ -1236,41 +1249,49 @@ P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New Yor
 
 \[16\]
 
-Wikipedia contributors, “Image (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Image_(mathematics)>
+Wiktionary contributors, “Memoization — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/memoization>
 
 \[17\]
 
-Wiktionary contributors, “Image — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/image>
+Wikipedia contributors, “Memoization — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Memoization>
 
 \[18\]
 
-Wiktionary contributors, “Subset — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/subset>
+Wikipedia contributors, “Image (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Image_(mathematics)>
 
 \[19\]
 
-Wikipedia contributors, “Range of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Range_of_a_function>
+Wiktionary contributors, “Image — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/image>
 
 \[20\]
 
-Wikipedia contributors, “Inverse function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Inverse_function>
+Wiktionary contributors, “Subset — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/subset>
 
 \[21\]
 
-Wikipedia contributors, “Function composition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_composition>
+Wikipedia contributors, “Range of a function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Range_of_a_function>
 
 \[22\]
 
-Wikipedia contributors, “Operation (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Operation_(mathematics)>
+Wikipedia contributors, “Inverse function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Inverse_function>
 
 \[23\]
 
-Wikipedia contributors, “Closure (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Closure_(mathematics)>
+Wikipedia contributors, “Function composition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_composition>
 
 \[24\]
 
-Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logistic_function>
+Wikipedia contributors, “Operation (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Operation_(mathematics)>
 
 \[25\]
+
+Wikipedia contributors, “Closure (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Closure_(mathematics)>
+
+\[26\]
+
+Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logistic_function>
+
+\[27\]
 
 Wikipedia contributors, “Sequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sequence>
 

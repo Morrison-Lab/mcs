@@ -16,7 +16,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-29 03:12:03 (PST)
+Last modified: 2026-12-29 03:49:20 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -59,6 +59,8 @@ flowchart TB
 > - write a recurrence for the [running time](#def-running-time) of a recursive [function](../chapters/functions.llms.md#def-function);
 > - write a recurrence for a [divide-and-conquer algorithm](#def-divide-and-conquer).
 
+# 1 Two running times to compare
+
 > **NOTE:**
 >
 > **Exercise 1 (Sorting a million numbers)** [Insertion sort](https://en.wikipedia.org/wiki/Insertion_sort) makes at most $n(n - 1)/2$ comparisons to sort a list of $n$ numbers, and [merge sort](https://en.wikipedia.org/wiki/Merge_sort) makes at most $n {\mathopen{}\left\lceil\log_2 n\right\rceil\mathclose{}}$, where ${\mathopen{}\left\lceil x\right\rceil\mathclose{}}$ is the [ceiling](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions) of $x$. Suppose a computer makes $10^9$ comparisons per second. For a list of $n = 10^6$ numbers, about how long does each sort take in the worst case?
@@ -71,7 +73,7 @@ flowchart TB
 >
 > A faster computer divides both times by the same factor. It leaves merge sort about 25000 times faster on this list. How the number of steps grows with $n$ decides the comparison, not the speed of the machine. A [recurrence relation](#def-recurrence-relation) often counts the steps of an [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) (see the [Recurrence relations](#sec-recurrence-relations) section below). [Big-O notation](../chapters/asymptotic-notation.llms.md#def-big-o) compares how fast those counts grow (see the next page, the [Asymptotic Notation](../chapters/asymptotic-notation.llms.md) page).
 
-# 1 Recurrence relations
+# 2 Recurrence relations
 
 > **NOTE:**
 >
@@ -136,15 +138,27 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (Closed forms and recurrence relations)** The double-minus-one sequence of [Example: The double-minus-one sequence, defined recursively](../chapters/recursion.llms.md#exm-doubling-sequence) has the recurrence relation ([Definition 1](#def-recurrence-relation)) $a_n = 2 a_{n-1} - 1$, which is not a closed form ([Definition 2](#def-closed-form)), since it uses the term $a_{n-1}$. By [Theorem: A formula for the double-minus-one sequence](../chapters/recursion.llms.md#thm-doubling-closed), $a_n = 2^n + 1$ is a closed form for the same sequence: it gives $a_{50} = 2^{50} + 1$ without finding $a_1$ through $a_{49}$ first. Finding a closed form for a sequence from its recurrence relation is called *solving* the recurrence relation.
+> **Example 2 (Closed forms and recurrence relations)** The double-minus-one sequence of [Example: The double-minus-one sequence, defined recursively](../chapters/recursion.llms.md#exm-doubling-sequence) has the recurrence relation ([Definition 1](#def-recurrence-relation)) $a_n = 2 a_{n-1} - 1$, which is not a closed form ([Definition 2](#def-closed-form)), since it uses the term $a_{n-1}$. By [Theorem: A formula for the double-minus-one sequence](../chapters/recursion.llms.md#thm-doubling-closed), $a_n = 2^n + 1$ is a closed form for the same sequence: it gives $a_{50} = 2^{50} + 1$ without finding $a_1$ through $a_{49}$ first.
 
 > **NOTE:**
 >
-> **Definition 3 (Closed-form expression (formula))** A **closed-form expression** (or **formula**) [\[6\]](#ref-wikipedia_closed_form_expression) is an [expression](../chapters/expressions-algorithms.llms.md#def-expression) built from constants and variables using a finite number of operations from a list of accepted [functions](../chapters/functions.llms.md#def-function), such as [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power), roots, exponentials, [logarithms](../chapters/growth-rates.llms.md#def-logarithm), and trigonometric functions. Which functions are accepted is a convention, and a source states it when the boundary matters.
+> **Definition 3 (Solving a recurrence relation)**  
+>
+> To **solve** a [recurrence relation](#def-recurrence-relation), given the first terms of the [sequence](../chapters/functions.llms.md#def-sequence), is to find a [closed form](#def-closed-form) for that sequence [\[1\]](#ref-wikipedia_recurrence_relation).
 
 > **NOTE:**
 >
-> **Example 3 (The quadratic formula)**  
+> **Example 3 (Solving the double-minus-one recurrence relation)**  
+>
+> The double-minus-one [sequence](../chapters/functions.llms.md#def-sequence) of [Example: The double-minus-one sequence, defined recursively](../chapters/recursion.llms.md#exm-doubling-sequence) has the first term $a_0 = 2$ and the [recurrence relation](#def-recurrence-relation) $a_n = 2 a_{n-1} - 1$. [Theorem: A formula for the double-minus-one sequence](../chapters/recursion.llms.md#thm-doubling-closed) [solves](#def-solve-recurrence) this recurrence relation: it gives the [closed form](#def-closed-form) $a_n = 2^n + 1$.
+
+> **NOTE:**
+>
+> **Definition 4 (Closed-form expression (formula))** A **closed-form expression** (or **formula**) [\[6\]](#ref-wikipedia_closed_form_expression) is an [expression](../chapters/expressions-algorithms.llms.md#def-expression) built from constants and variables using a finite number of operations from a list of accepted [functions](../chapters/functions.llms.md#def-function), such as [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power), roots, exponentials, [logarithms](../chapters/growth-rates.llms.md#def-logarithm), and trigonometric functions. Which functions are accepted is a convention, and a source states it when the boundary matters.
+
+> **NOTE:**
+>
+> **Example 4 (The quadratic formula)**  
 >
 > For $\beta_{2} \neq 0$ with $\beta_{1}^2 - 4 \beta_{2} \beta_{0}\ge 0$, the roots of $\beta_{2} x^2 + \beta_{1} x + \beta_{0}= 0$ are
 >
@@ -155,11 +169,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (Closed-form solution)** A **[closed-form solution](https://en.wikipedia.org/wiki/Closed-form_solution)** of a problem, such as solving an equation or minimizing a [function](../chapters/functions.llms.md#def-function), is a [closed-form expression](#def-closed-form-expression) for the answer.
+> **Definition 5 (Closed-form solution)** A **[closed-form solution](https://en.wikipedia.org/wiki/Closed-form_solution)** of a problem, such as solving an equation or minimizing a [function](../chapters/functions.llms.md#def-function), is a [closed-form expression](#def-closed-form-expression) for the answer.
 
 > **NOTE:**
 >
-> **Example 4 (Least squares versus logistic regression)**  
+> **Example 5 (Least squares versus logistic regression)**  
 >
 > Minimizing the [squared-error](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error) cost of a [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) model over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ gives the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) ${\mathbf{D}}^{\top} \mathbf{D} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. When ${\mathbf{D}}^{\top} \mathbf{D}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), the unique minimizer is
 >
@@ -169,7 +183,7 @@ flowchart TB
 >
 > For logistic regression, no closed-form expression is known for a minimizer of the negative log-likelihood over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so that problem has no known closed-form solution. When a minimizer exists, an [iterative method](https://morrison-lab.github.io/vcods/optimization-newton.html#def-iterative-method) approximates it.
 
-# 2 Solving recurrence relations by iteration
+# 3 Solving recurrence relations by iteration
 
 > **NOTE:**
 >
@@ -197,7 +211,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Iteration (unrolling))** Solving a recurrence relation ([Definition 1](#def-recurrence-relation)) by **iteration**, also called **unrolling**, finds a closed form ([Definition 2](#def-closed-form)) for its sequence in three steps:
+> **Definition 6 (Iteration (unrolling))** Solving a recurrence relation ([Definition 1](#def-recurrence-relation)) by **iteration**, also called **unrolling**, finds a closed form ([Definition 2](#def-closed-form)) for its sequence in three steps:
 >
 > 1.  use the recurrence relation again and again to write $a_n$ in terms of $a_{n-1}$, then $a_{n-2}$, then $a_{n-3}$, and so on;
 > 2.  guess, from the pattern, a formula for $a_n$ in terms of $a_{n-k}$ for every number $k$ of steps;
@@ -205,7 +219,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (Unrolling** $b_n = 2 b_{n-1} + 2^n$) The recurrence relation and [Solution 3](#sol-substitute-once) give the first steps of iteration ([Definition 5](#def-iteration)) for the sequence of [Example 1](#exm-double-plus-power-sequence):
+> **Example 6 (Unrolling** $b_n = 2 b_{n-1} + 2^n$) The recurrence relation and [Solution 3](#sol-substitute-once) give the first steps of iteration ([Definition 6](#def-iteration)) for the sequence of [Example 1](#exm-double-plus-power-sequence):
 >
 > $$\begin{aligned}
 > b_n &= 2 b_{n-1} + 1 \cdot 2^n,
@@ -230,7 +244,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Picturing the unrolling of** $b_5$) [Figure 1](#fig-double-plus-power-unrolling) draws the lines of [Example 5](#exm-double-plus-power-iteration) for $n = 5$ and $k = 0, 1, \ldots, 5$. Each bar has length $b_5 = 160$. Its blue part is $2^k b_{5-k}$. Its orange part is $k \cdot 2^5$. Each step moves $2^5 = 32$ from the first part to the second, until at $k = 5$ the first part is $2^5 b_0 = 0$.
+> **Example 7 (Picturing the unrolling of** $b_5$) [Figure 1](#fig-double-plus-power-unrolling) draws the lines of [Example 6](#exm-double-plus-power-iteration) for $n = 5$ and $k = 0, 1, \ldots, 5$. Each bar has length $b_5 = 160$. Its blue part is $2^k b_{5-k}$. Its orange part is $k \cdot 2^5$. Each step moves $2^5 = 32$ from the first part to the second, until at $k = 5$ the first part is $2^5 b_0 = 0$.
 >
 > [![Six horizontal bars, one for each k from 0 to 5, each 160 long. Each bar has a blue part, 2 to the k times b of 5 minus k, and an orange part, k times 2 to the 5. The blue part shrinks by 32 at each step: 160, 128, 96, 64, 32 and 0, while the orange part grows from 0 to 160.](recurrences-growth_files/figure-html/double-plus-power-unrolling-plot-1.png)](recurrences-growth_files/figure-html/double-plus-power-unrolling-plot-1.png "Figure 1: The two parts of b_5 = 2^k b_{5-k} + k \cdot 2^5, for k = 0, 1, \ldots, 5.")
 >
@@ -272,9 +286,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (Iteration gives a guess). In [Example 5](#exm-double-plus-power-iteration), the formula for general $k$ came from the three cases $k = 1, 2, 3$. Nothing proved that the pattern continues, so the closed form $b_n = n \cdot 2^n$ is still a guess. Induction ([Definition: Proof by induction](../chapters/induction.llms.md#def-proof-by-induction)) turns such a guess into a theorem, with the recurrence relation in the inductive step.
+> *Remark 2* (Iteration gives a guess). In [Example 6](#exm-double-plus-power-iteration), the formula for general $k$ came from the three cases $k = 1, 2, 3$. Nothing proved that the pattern continues, so the closed form $b_n = n \cdot 2^n$ is still a guess. Induction ([Definition: Proof by induction](../chapters/induction.llms.md#def-proof-by-induction)) turns such a guess into a theorem, with the recurrence relation in the inductive step.
 
-# 3 Checking a closed form by induction
+# 4 Checking a closed form by induction
 
 > **NOTE:**
 >
@@ -324,7 +338,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (Plotting** $b_n$ against $n \cdot 2^n$) [Figure 2](#fig-double-plus-power-closed) plots the terms $b_0, b_1, \ldots, b_8$ that the [recurrence relation](#def-recurrence-relation) of [Example 1](#exm-double-plus-power-sequence) gives, as points, against the [closed form](#def-closed-form) $n \cdot 2^n$ of [Theorem 1](#thm-double-plus-power-closed), as a curve. Every point lies on the curve.
+> **Example 8 (Plotting** $b_n$ against $n \cdot 2^n$) [Figure 2](#fig-double-plus-power-closed) plots the terms $b_0, b_1, \ldots, b_8$ that the [recurrence relation](#def-recurrence-relation) of [Example 1](#exm-double-plus-power-sequence) gives, as points, against the [closed form](#def-closed-form) $n \cdot 2^n$ of [Theorem 1](#thm-double-plus-power-closed), as a curve. Every point lies on the curve.
 >
 > [![A curve of n times 2 to the n for n from 0 to 8, rising from 0 to 2048, with nine points at n = 0, 1, ..., 8 for the terms b_n that the recurrence relation gives. Each point sits on the curve.](recurrences-growth_files/figure-html/double-plus-power-closed-plot-1.png)](recurrences-growth_files/figure-html/double-plus-power-closed-plot-1.png "Figure 2: The terms b_n from the recurrence relation (points) and the closed form n \cdot 2^n (curve).")
 >
@@ -393,7 +407,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (A guess that fails)** The sequence of [Exercise 4](#exr-triple-plus-power-check) starts $e_0 = 1$, $e_1 = 5$, which are $5^0$ and $5^1$. So one might guess $e_n = 5^n$. The guess fails at $n = 2$, since $e_2 = 19$ and $5^2 = 25$.
+> **Example 9 (A guess that fails)** The sequence of [Exercise 4](#exr-triple-plus-power-check) starts $e_0 = 1$, $e_1 = 5$, which are $5^0$ and $5^1$. So one might guess $e_n = 5^n$. The guess fails at $n = 2$, since $e_2 = 19$ and $5^2 = 25$.
 >
 > An attempt to prove the guess by induction ([Definition: Proof by induction](../chapters/induction.llms.md#def-proof-by-induction)) shows where it goes wrong. Supposing $e_k = 5^k$, the recurrence relation gives
 >
@@ -407,7 +421,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (Plotting the wrong guess)** [Figure 3](#fig-wrong-guess) plots the terms $e_0, e_1, \ldots, e_5$ of [Example 8](#exm-wrong-guess) against the guess $5^n$. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:
+> **Example 10 (Plotting the wrong guess)** [Figure 3](#fig-wrong-guess) plots the terms $e_0, e_1, \ldots, e_5$ of [Example 9](#exm-wrong-guess) against the guess $5^n$. The guess agrees with the first two terms and then grows faster. By the last term it is more than four times as large:
 >
 > $$5^5 = 3125 > 2660 = 4 e_5.
 > \tag{2}$$
@@ -456,9 +470,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (Finding a closed form, then proving it). Iteration ([Definition 5](#def-iteration)) and checking small cases, as in [Exercise 4](#exr-triple-plus-power-check), find a closed form ([Definition 2](#def-closed-form)) to try. Induction proves it, as in [Theorem 1](#thm-double-plus-power-closed) and [Theorem 2](#thm-triple-plus-power-closed), or shows that it is wrong, as in [Example 8](#exm-wrong-guess). A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.
+> *Remark 3* (Finding a closed form, then proving it). Iteration ([Definition 6](#def-iteration)) and checking small cases, as in [Exercise 4](#exr-triple-plus-power-check), find a closed form ([Definition 2](#def-closed-form)) to try. Induction proves it, as in [Theorem 1](#thm-double-plus-power-closed) and [Theorem 2](#thm-triple-plus-power-closed), or shows that it is wrong, as in [Example 9](#exm-wrong-guess). A proof by induction needs the closed form before it starts: it can check a formula, but it cannot find one.
 
-# 4 Running times of recursive algorithms
+# 5 Running times of recursive algorithms
 
 > **NOTE:**
 >
@@ -477,16 +491,16 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Running time)** Fix, for an algorithm ([Definition: Algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)), the size of an input and what one step is ([Remark 4](#rem-size-step)). The **[running time](https://en.wiktionary.org/wiki/running_time)** [\[7\]](#ref-wikipedia_time_complexity) of the algorithm is the function $T$ ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) whose value $T(n)$ is the largest number of steps that the algorithm takes on any input of size $n$.
+> **Definition 7 (Running time)** Fix, for an algorithm ([Definition: Algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)), the size of an input and what one step is ([Remark 4](#rem-size-step)). The **[running time](https://en.wiktionary.org/wiki/running_time)** [\[7\]](#ref-wikipedia_time_complexity) of the algorithm is the function $T$ ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) whose value $T(n)$ is the largest number of steps that the algorithm takes on any input of size $n$.
 
 > **NOTE:**
 >
-> **Example 10 (The running time of `pal`)** Take the size ([Remark 4](#rem-size-step)) of the input of `pal` ([Exercise: Is it a palindrome?](../chapters/recursion.llms.md#exr-palindrome-trace)) to be the number $n$ of symbols in the string, and count each call of `pal` as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on `s[2..n-1]` passes the shorter string as a pair of positions in `s`, which takes a fixed number of operations; copying its $n - 2$ symbols into a new string would add about $n$ steps to every call. Let $T(n)$ be the running time ([Definition 6](#def-running-time)). The running time of a call is the running time of its recursive call plus the work outside it.
+> **Example 11 (The running time of `pal`)** Take the size ([Remark 4](#rem-size-step)) of the input of `pal` ([Exercise: Is it a palindrome?](../chapters/recursion.llms.md#exr-palindrome-trace)) to be the number $n$ of symbols in the string, and count each call of `pal` as one step, since apart from its recursive call each call does at most two comparisons. This assumes that the call on `s[2..n-1]` passes the shorter string as a pair of positions in `s`, which takes a fixed number of operations; copying its $n - 2$ symbols into a new string would add about $n$ steps to every call. Let $T(n)$ be the running time ([Definition 7](#def-running-time)). The running time of a call is the running time of its recursive call plus the work outside it.
 >
 > - When $n \le 1$, `pal` returns without calling itself, so $T(0) = T(1) = 1$.
 > - When $n \ge 2$, the call that takes longest is one whose first and last symbols match, since otherwise `pal` returns at once. It calls `pal` on a string of $n - 2$ symbols, which can be any such string, so $T(n) = T(n - 2) + 1$.
 >
-> Iteration ([Definition 5](#def-iteration)) gives
+> Iteration ([Definition 6](#def-iteration)) gives
 >
 > $$\begin{aligned}
 > T(n)
@@ -503,7 +517,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A closed form for the running time of `pal`)** Let $T(0) = T(1) = 1$ and $T(n) = T(n - 2) + 1$ for every integer $n \ge 2$, as in [Example 10](#exm-pal-running-time). Then $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) for every non-negative integer ([Definition: Non-negative integers, natural numbers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
+> **Theorem 3 (A closed form for the running time of `pal`)** Let $T(0) = T(1) = 1$ and $T(n) = T(n - 2) + 1$ for every integer $n \ge 2$, as in [Example 11](#exm-pal-running-time). Then $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) for every non-negative integer ([Definition: Non-negative integers, natural numbers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
 
 > **NOTE:**
 >
@@ -525,7 +539,7 @@ flowchart TB
 >
 > So the formula holds for $n$, and by strong induction it holds for every non-negative integer $n$.
 
-# 5 Two recursive calls
+# 6 Two recursive calls
 
 > **NOTE:**
 >
@@ -568,7 +582,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 4 (Two calls of size** $n - 1$ give $2^n$ base cases) For every non-negative integer ([Definition: Non-negative integers, natural numbers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$, the calls that `(dm n)` of [Exercise 6](#exr-twice-calls) makes include exactly $2^n$ calls of `(dm 0)`, counting `(dm 0)` itself when $n = 0$. So, counting each call as one step, the running time ([Definition 6](#def-running-time)) of `dm` satisfies $T(n) \ge 2^n$.
+> **Theorem 4 (Two calls of size** $n - 1$ give $2^n$ base cases) For every non-negative integer ([Definition: Non-negative integers, natural numbers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$, the calls that `(dm n)` of [Exercise 6](#exr-twice-calls) makes include exactly $2^n$ calls of `(dm 0)`, counting `(dm 0)` itself when $n = 0$. So, counting each call as one step, the running time ([Definition 7](#def-running-time)) of `dm` satisfies $T(n) \ge 2^n$.
 
 > **NOTE:**
 >
@@ -589,7 +603,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (The calls that `(dm 3)` makes)** [Figure 4](#fig-dm-call-tree) draws the calls that `(dm 3)` of [Exercise 6](#exr-twice-calls) makes as a [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree), with each call joined to the two calls it makes. The calls of `(dm 0)` are the leaves. Each level has twice as many calls as the level above it, so the tree has $2^3 = 8$ leaves, as [Theorem 4](#thm-twice-base-calls) says.
+> **Example 12 (The calls that `(dm 3)` makes)** [Figure 4](#fig-dm-call-tree) draws the calls that `(dm 3)` of [Exercise 6](#exr-twice-calls) makes as a [tree](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree), with each call joined to the two calls it makes. The calls of `(dm 0)` are the leaves. Each level has twice as many calls as the level above it, so the tree has $2^3 = 8$ leaves, as [Theorem 4](#thm-twice-base-calls) says.
 >
 > [![A tree with four levels. The root is (dm 3). It has two children (dm 2), each has two children (dm 1), and each of those has two children (dm 0). The bottom level holds eight calls of (dm 0), shaded orange.](recurrences-growth_files/figure-html/dm-call-tree-plot-1.png)](recurrences-growth_files/figure-html/dm-call-tree-plot-1.png "Figure 4: The calls that (dm 3) makes, with the 2^3 = 8 calls of (dm 0) shaded.")
 >
@@ -664,7 +678,7 @@ flowchart TB
 >
 > [`(range 6)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._range%29%29 "range in the Racket documentation") is the list `'(0 1 2 3 4 5)`. Each call of `dm1` makes only one recursive call, so its calls form a single chain instead of a tree that doubles at every level. By [Theorem 4](#thm-twice-base-calls), `(dm 30)` makes more than a billion calls, since $2^{30} = 1073741824$.
 
-# 6 Divide and conquer
+# 7 Divide and conquer
 
 > **NOTE:**
 >
@@ -683,18 +697,18 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 7 (Decrease-and-conquer algorithm)** A **[decrease-and-conquer](https://en.wiktionary.org/wiki/decrease)** [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) is a [recursive algorithm](../chapters/recursion.llms.md#def-recursive-algorithm) that reduces a problem to one smaller problem of the same kind, and runs itself on that smaller problem [\[8\]](#ref-wikipedia_divide_and_conquer).
+> **Definition 8 (Decrease-and-conquer algorithm)** A **[decrease-and-conquer](https://en.wiktionary.org/wiki/decrease)** [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) is a [recursive algorithm](../chapters/recursion.llms.md#def-recursive-algorithm) that reduces a problem to one smaller problem of the same kind, and runs itself on that smaller problem [\[8\]](#ref-wikipedia_divide_and_conquer).
 
 > **NOTE:**
 >
-> **Example 12 (Searching for a heavy coin)** The search in [Solution 7](#sol-nine-coins) is a [decrease-and-conquer algorithm](#def-decrease-and-conquer). Suppose that exactly one of $n$ coins is heavier, and that the others all weigh the same. So that every pile splits evenly, let $n$ be a power of 3.
+> **Example 13 (Searching for a heavy coin)** The search in [Solution 7](#sol-nine-coins) is a [decrease-and-conquer algorithm](#def-decrease-and-conquer). Suppose that exactly one of $n$ coins is heavier, and that the others all weigh the same. So that every pile splits evenly, let $n$ be a power of 3.
 >
 > - With one coin, the search is over.
 > - With more coins, the search splits them into three piles of the same size, weighs two of the piles to find which pile holds the heavy coin, and runs itself on that pile.
 
 > **NOTE:**
 >
-> **Example 13 (The heavy-coin search on 27 coins)** [Figure 5](#fig-heavy-coin) follows the search of [Example 12](#exm-heavy-coin) from 27 coins down to one. The search takes 3 weighings: one after each of the first three rows.
+> **Example 14 (The heavy-coin search on 27 coins)** [Figure 5](#fig-heavy-coin) follows the search of [Example 13](#exm-heavy-coin) from 27 coins down to one. The search takes 3 weighings: one after each of the first three rows.
 >
 > [![Four rows of dots. The first row has 27 dots in three groups of nine, the second has 9 in three groups of three, the third has 3 dots, and the last has 1. In each row the group that holds the heavy coin is orange, and the next row holds only that group.](recurrences-growth_files/figure-html/heavy-coin-plot-1.png)](recurrences-growth_files/figure-html/heavy-coin-plot-1.png "Figure 5: The coins left to search before each weighing, and after the last one. The pile that holds the heavy coin is orange.")
 >
@@ -744,7 +758,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 14 (Counting the weighings of a heavy-coin search)** Count each weighing as one step, and let $W(n)$ be the number of weighings that the search of [Example 12](#exm-heavy-coin) makes. Then
+> **Example 15 (Counting the weighings of a heavy-coin search)** Count each weighing as one step, and let $W(n)$ be the number of weighings that the search of [Example 13](#exm-heavy-coin) makes. Then
 >
 > $$W(1) = 0,
 > \qquad
@@ -754,17 +768,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 8 (Weighings for 81 coins)** Use the search of [Example 12](#exm-heavy-coin) on 81 coins.
+> **Exercise 8 (Weighings for 81 coins)** Use the search of [Example 13](#exm-heavy-coin) on 81 coins.
 >
 > How many weighings does it take?
 
 > **NOTE:**
 >
-> *Solution 8*. The search of [Example 12](#exm-heavy-coin) takes 4 weighings on 81 coins. The weighings leave $27$, $9$, $3$, and finally $1$ coin to search.
+> *Solution 8*. The search of [Example 13](#exm-heavy-coin) takes 4 weighings on 81 coins. The weighings leave $27$, $9$, $3$, and finally $1$ coin to search.
 
 > **NOTE:**
 >
-> **Theorem 5 (The heavy coin among** $3^k$ coins takes $k$ weighings) The search of [Example 12](#exm-heavy-coin) takes $k$ weighings to find the heavy coin among $3^k$ coins when the other coins all weigh the same, for every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $k$. If $W(n)$ is the number of weighings for $n$ coins, then
+> **Theorem 5 (The heavy coin among** $3^k$ coins takes $k$ weighings) The search of [Example 13](#exm-heavy-coin) takes $k$ weighings to find the heavy coin among $3^k$ coins when the other coins all weigh the same, for every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $k$. If $W(n)$ is the number of weighings for $n$ coins, then
 >
 > $$W(3^k) = k.
 > \tag{4}$$
@@ -790,7 +804,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 15 (Weighings for up to 729 coins)** By [Theorem 5](#thm-heavy-coin-weighings), 729 coins take 6 weighings, since $729 = 3^6$. In [Figure 6](#fig-heavy-coin-growth), tripling the number of coins adds only one weighing. The horizontal axis names only four of the seven numbers of coins, because the others would overlap.
+> **Example 16 (Weighings for up to 729 coins)** By [Theorem 5](#thm-heavy-coin-weighings), 729 coins take 6 weighings, since $729 = 3^6$. In [Figure 6](#fig-heavy-coin-growth), tripling the number of coins adds only one weighing. The horizontal axis names only four of the seven numbers of coins, because the others would overlap.
 >
 > [![Seven points, at 1, 3, 9, 27, 81, 243, and 729 coins, with 0, 1, 2, 3, 4, 5, and 6 weighings. The points climb steeply at first and then spread far apart to the right.](recurrences-growth_files/figure-html/heavy-coin-growth-plot-1.png)](recurrences-growth_files/figure-html/heavy-coin-growth-plot-1.png "Figure 6: The number W(n) of weighings for n = 1, 3, 9, 27, 81, 243, 729 coins.")
 >
@@ -815,7 +829,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 8 (Divide-and-conquer algorithm)** A **[divide-and-conquer](https://en.wiktionary.org/wiki/divide_and_conquer)** [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) is a [recursive algorithm](../chapters/recursion.llms.md#def-recursive-algorithm) that solves a problem in three steps [\[8\]](#ref-wikipedia_divide_and_conquer):
+> **Definition 9 (Divide-and-conquer algorithm)** A **[divide-and-conquer](https://en.wiktionary.org/wiki/divide_and_conquer)** [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) is a [recursive algorithm](../chapters/recursion.llms.md#def-recursive-algorithm) that solves a problem in three steps [\[8\]](#ref-wikipedia_divide_and_conquer):
 >
 > 1.  it splits the problem into two or more smaller problems of the same kind;
 > 2.  it runs itself on each of the smaller problems;
@@ -823,7 +837,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 16 (Checking whether a photo has only one color)** A photo is a square of $n$ by $n$ pixels, where $n$ is a power of 2. This [divide-and-conquer algorithm](#def-divide-and-conquer) returns the photo’s color, or “mixed” if the photo has more than one color:
+> **Example 17 (Checking whether a photo has only one color)** A photo is a square of $n$ by $n$ pixels, where $n$ is a power of 2. This [divide-and-conquer algorithm](#def-divide-and-conquer) returns the photo’s color, or “mixed” if the photo has more than one color:
 >
 > - if $n = 1$, return the color of the only pixel;
 > - otherwise, run the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) on each quarter of the photo;
@@ -841,7 +855,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 17 (A recurrence with four runs)** Take the size of a photo in [Example 16](#exm-one-color) to be its side, $n$, and count each run of the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) as one step. Let $T(n)$ be the [running time](#def-running-time). A run with $n \ge 2$ is 1 step, and it runs the algorithm 4 more times, on squares of side $n / 2$. So [Remark 6](#rem-divide-and-conquer-recurrence) gives
+> **Example 18 (A recurrence with four runs)** Take the size of a photo in [Example 17](#exm-one-color) to be its side, $n$, and count each run of the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) as one step. Let $T(n)$ be the [running time](#def-running-time). A run with $n \ge 2$ is 1 step, and it runs the algorithm 4 more times, on squares of side $n / 2$. So [Remark 6](#rem-divide-and-conquer-recurrence) gives
 >
 > $$T(1) = 1,
 > \qquad
@@ -851,7 +865,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 18 (The runs on a photo of 4 by 4 pixels)** [Equation 7](#eq-one-color) gives $T(2) = 4 \cdot 1 + 1 = 5$ and $T(4) = 4 \cdot 5 + 1 = 21$. [Figure 7](#fig-one-color) shows the 21 runs: $1 + 4 + 16$. The run on the whole photo returns “mixed”.
+> **Example 19 (The runs on a photo of 4 by 4 pixels)** [Equation 7](#eq-one-color) gives $T(2) = 4 \cdot 1 + 1 = 5$ and $T(4) = 4 \cdot 5 + 1 = 21$. [Figure 7](#fig-one-color) shows the 21 runs: $1 + 4 + 16$. The run on the whole photo returns “mixed”.
 >
 > [![The same photo of 4 by 4 pixels three times. In the first copy one outline goes around the whole picture, in the second an outline goes around each of its 4 quarters, and in the third around each of its 16 pixels. The pixels are white except for three orange ones in the top right quarter.](recurrences-growth_files/figure-html/one-color-plot-1.png)](recurrences-growth_files/figure-html/one-color-plot-1.png "Figure 7: The runs of the algorithm on one photo, with a blue outline around the square that each run looks at.")
 >
@@ -907,7 +921,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 9 (The same check on a cube)** A medical scan is a cube of $n$ by $n$ by $n$ small cubes, where $n$ is a power of 2. An [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) checks whether a scan has only one color. It works as in [Example 16](#exm-one-color), but it cuts each side of the cube in half.
+> **Exercise 9 (The same check on a cube)** A medical scan is a cube of $n$ by $n$ by $n$ small cubes, where $n$ is a power of 2. An [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) checks whether a scan has only one color. It works as in [Example 17](#exm-one-color), but it cuts each side of the cube in half.
 >
 > Count each run as one step, and let $S(n)$ be the [running time](#def-running-time).
 >
@@ -962,12 +976,13 @@ flowchart TB
 
 - [Definition 1 (Recurrence relation)](#def-recurrence-relation)
 - [Definition 2 (Closed form)](#def-closed-form)
-- [Definition 3 (Closed-form expression (formula))](#def-closed-form-expression)
-- [Definition 4 (Closed-form solution)](#def-closed-form-solution)
-- [Definition 5 (Iteration (unrolling))](#def-iteration)
-- [Definition 6 (Running time)](#def-running-time)
-- [Definition 7 (Decrease-and-conquer algorithm)](#def-decrease-and-conquer)
-- [Definition 8 (Divide-and-conquer algorithm)](#def-divide-and-conquer)
+- [Definition 3 (Solving a recurrence relation)](#def-solve-recurrence)
+- [Definition 4 (Closed-form expression (formula))](#def-closed-form-expression)
+- [Definition 5 (Closed-form solution)](#def-closed-form-solution)
+- [Definition 6 (Iteration (unrolling))](#def-iteration)
+- [Definition 7 (Running time)](#def-running-time)
+- [Definition 8 (Decrease-and-conquer algorithm)](#def-decrease-and-conquer)
+- [Definition 9 (Divide-and-conquer algorithm)](#def-divide-and-conquer)
 
 # References
 
