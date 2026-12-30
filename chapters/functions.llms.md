@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, operations, and seq
 
 Published
 
-Last modified: 2026-12-29 09:02:11 (PST)
+Last modified: 2026-12-29 19:33:02 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -942,7 +942,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 22 (Closed under an operation)** A set $A$ is **closed under** [\[25\]](#ref-wikipedia_closure_mathematics) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
+> **Definition 22 (Closed under an operation)** A [set](../chapters/sets.llms.md#def-set) $A$ is **closed under** [\[25\]](#ref-wikipedia_closure_mathematics) an [operation](#def-operation), such as addition of numbers or [union](../chapters/set-operations.llms.md#def-union) of sets, if applying the operation to [elements](../chapters/sets.llms.md#def-element) of $A$ always gives an element of $A$. This property is called closure under the operation.
 
 > **NOTE:**
 >

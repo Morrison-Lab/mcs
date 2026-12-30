@@ -6,7 +6,7 @@ Elements and set-builder notation
 
 Published
 
-Last modified: 2026-12-29 09:02:11 (PST)
+Last modified: 2026-12-29 19:33:02 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -212,7 +212,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Definition 6 (Real numbers)** A **real number** [\[9\]](#ref-wikipedia_real_number) is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The set of real numbers is written $\mathbb{R}$.
+> **Definition 6 (Real numbers)** A **real number** [\[9\]](#ref-wikipedia_real_number) is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The [set](#def-set) of real numbers is written $\mathbb{R}$.
 
 > **NOTE:**
 >
@@ -333,7 +333,9 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Theorem 1 (There is only one empty set)** If $E_1$ and $E_2$ are sets with no elements, then $E_1 = E_2$.
+> **Theorem 1 (There is only one empty set)** Any two [sets](#def-set) $E_1$ and $E_2$ that have no [elements](#def-element) are [equal](#def-set-equality):
+>
+> $$E_1 = E_2 \tag{3}$$
 
 > **NOTE:**
 >
@@ -372,7 +374,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 > *Solution 7*. The number $m$ of full miles is a [non-negative integer](#def-nonnegative-integers), and the fare is then $4 + 3m$ dollars:
 >
 > $${\mathopen{}\left\{4 + 3 m : m \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{4, 7, 10, 13, \ldots\right\}\mathclose{}}.
-> \tag{3}$$
+> \tag{4}$$
 >
 > The fare for a ride shorter than one mile is the [element](#def-element) $4$, where $m = 0$.
 
@@ -385,7 +387,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 > *Solution 8*. The [expression](../chapters/expressions-algorithms.llms.md#def-expression) $n (n - 3)$ gives $0$ for $n = 0$ and for $n = 3$, and it gives $-2$ for $n = 1$ and for $n = 2$. A [set](#def-set) does not count repeats, so the four choices of $n$ give two [elements](#def-element):
 >
 > $${\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{-2, 0\right\}\mathclose{}}.
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-29 09:02:11 (PST)
+Last modified: 2026-12-29 19:33:02 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -207,7 +207,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Guard of a loop)** The **guard** of a `while` loop is the condition written after `while`: the loop tests it before each pass through the body, runs the body when it is true, and stops when it is false.
+> **Definition 5 (Guard of a loop)** The **guard** of a [`while` loop](#rem-pseudocode) is the condition written after `while`: the loop tests it before each pass through the body, runs the body when it is true, and stops when it is false.
 
 > **NOTE:**
 >

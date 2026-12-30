@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-29 09:02:11 (PST)
+Last modified: 2026-12-29 19:33:02 (PST)
 
 > **NOTE:**
 >
@@ -219,7 +219,9 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 2 (The empty set is a subset of every set)** For every set $A$, $\emptyset \subseteq A$.
+> **Theorem 2 (The empty set is a subset of every set )** The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) $A$:
+>
+> $$\emptyset \subseteq A \tag{1}$$
 
 > **NOTE:**
 >
@@ -227,7 +229,9 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 3 (Every set is a subset of itself)** For every set $A$, $A \subseteq A$.
+> **Theorem 3 (Every set is a subset of itself )** Every [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](#def-subset) of itself:
+>
+> $$A \subseteq A \tag{2}$$
 
 > **NOTE:**
 >
@@ -245,7 +249,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 > {\mathopen{}\left\{r\right\}\mathclose{}}, \quad {\mathopen{}\left\{y\right\}\mathclose{}}, \quad {\mathopen{}\left\{g\right\}\mathclose{}}, \quad
 > {\mathopen{}\left\{r, y\right\}\mathclose{}}, \quad {\mathopen{}\left\{r, g\right\}\mathclose{}}, \quad {\mathopen{}\left\{y, g\right\}\mathclose{}}, \quad
 > {\mathopen{}\left\{r, y, g\right\}\mathclose{}}.
-> \tag{1}$$
+> \tag{3}$$
 >
 > Each one is a [subset](#def-subset) of ${\mathopen{}\left\{r, y, g\right\}\mathclose{}}$, and every subset appears. The [set](../chapters/sets.llms.md#def-set) that holds all eight is the [power set](#def-power-set) of ${\mathopen{}\left\{r, y, g\right\}\mathclose{}}$.
 
@@ -281,7 +285,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > The set
 >
-> $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{2}$$
+> $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{4}$$
 >
 > is a [collection](#def-collection): each of its three elements is a [set](../chapters/sets.llms.md#def-set). It is not the [power set](#def-power-set) of any set, because every power set contains the [empty set](../chapters/sets.llms.md#def-empty-set) ([Theorem 2](#thm-empty-subset)), and $\emptyset \notin C$. Its elements are sets, but its elements’ elements are numbers: ${\mathopen{}\left\{1\right\}\mathclose{}} \in C$, but $1 \notin C$.
 
@@ -303,7 +307,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > **Proposition 1 (The collection containing the empty set is not the empty set)** The [collection](#def-collection) whose only element is the [empty set](../chapters/sets.llms.md#def-empty-set) is not the empty set:
 >
-> $${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset \tag{3}$$
+> $${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset \tag{5}$$
 
 > **NOTE:**
 >
@@ -315,7 +319,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of itself, by [Theorem 2](#thm-empty-subset). It has no other subset, because every other [set](../chapters/sets.llms.md#def-set) has an element, and that element is not in $\emptyset$. So the [power set](#def-power-set) of $\emptyset$ is
 >
-> $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{4}$$
+> $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{6}$$
 >
 > By [Proposition 1](#prp-empty-set-singleton), ${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} \neq \emptyset$: the empty set has no elements, but its power set has one.
 
