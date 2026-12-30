@@ -6,7 +6,7 @@ Elements, sets of numbers, and set-builder notation
 
 Published
 
-Last modified: 2026-12-30 12:59:24 (PST)
+Last modified: 2026-12-30 14:01:38 (PST)
 
 > **NOTE:**
 >
@@ -170,7 +170,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 >
 > $$\mathbb{Z} \stackrel{\text{def}}{=}\mathopen{}\left\{\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots\right\}\mathclose{}$$
 >
-> An **integer** is an element of $\mathbb{Z}$.
+> An **integer** is an [element](#def-element) of $\mathbb{Z}$.
 
 > **NOTE:**
 >
