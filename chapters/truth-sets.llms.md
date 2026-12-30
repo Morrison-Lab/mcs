@@ -6,7 +6,7 @@ Predicates as sets: and, or, not and implication
 
 Published
 
-Last modified: 2026-12-30 11:14:33 (PST)
+Last modified: 2026-12-30 12:59:24 (PST)
 
 > **NOTE:**
 >
@@ -42,7 +42,7 @@ Last modified: 2026-12-30 11:14:33 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Truth sets of compound predicates about die rolls)**  
+> **Exercise 1 (Compound predicates about die rolls)**  
 >
 > Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die, and let $E = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $L = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ be the [truth sets](#def-truth-set) of “$x$ is even” and “$x$ is at most $3$”, as in [Example 1](#exm-truth-set). Three compound [predicates](../chapters/propositional-logic.llms.md#def-predicate) about a roll $x$ are:
 >
@@ -50,7 +50,7 @@ Last modified: 2026-12-30 11:14:33 (PST)
 > - “$x$ is even [or](../chapters/propositional-logic.llms.md#def-or) at most $3$”;
 > - “$x$ is [not](../chapters/propositional-logic.llms.md#def-not) at most $3$”.
 >
-> Express the truth set of each one in terms of $E$, $L$, and $S$, using an [intersection](../chapters/set-operations.llms.md#def-intersection), a [union](../chapters/set-operations.llms.md#def-union), or a [complement](../chapters/set-operations.llms.md#def-complement).
+> Express each truth set in terms of $E$, $L$, and $S$, using an [intersection](../chapters/set-operations.llms.md#def-intersection), a [union](../chapters/set-operations.llms.md#def-union), or a [complement](../chapters/set-operations.llms.md#def-complement).
 
 > **NOTE:**
 >
@@ -90,7 +90,11 @@ Last modified: 2026-12-30 11:14:33 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> The second line follows the same steps, with “or” in place of “and” and [union](../chapters/set-operations.llms.md#def-union) in place of [intersection](../chapters/set-operations.llms.md#def-intersection). For the third line:
+> The second line follows the same steps, with “or” in place of “and” and [union](../chapters/set-operations.llms.md#def-union) in place of [intersection](../chapters/set-operations.llms.md#def-intersection).
+
+> **NOTE:**
+>
+> *Proof* (continued). For the third line:
 >
 > $$\begin{aligned}
 > x \in {{\mathopen{}\left\{x \in S : \neg P(x)\right\}\mathclose{}}}
@@ -160,10 +164,10 @@ Last modified: 2026-12-30 11:14:33 (PST)
 > The [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) of these three [predicates](../chapters/propositional-logic.llms.md#def-predicate) is the [set](../chapters/sets.llms.md#def-set) ${\mathbb{Z}_{> 0}}$ of [positive integers](../chapters/sets.llms.md#def-positive-integer):
 >
 > - $P(n)$: $n$ is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) and $n < 20$;
-> - $Q(n)$: $n$ is a power of $2$;
+> - $Q(n)$: $n$ is a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$;
 > - $R(n)$: $n$ [divides](../chapters/divisibility.llms.md#def-divides) $16$.
 >
-> Using [Theorem 2](#thm-truth-sets-implication), which of the three predicates [implies](../chapters/propositional-logic.llms.md#def-implies) one of the other two for every $n \in {\mathbb{Z}_{> 0}}$?
+> What are the [elements](../chapters/sets.llms.md#def-element) of the [truth set](#def-truth-set) of each one?
 
 > **NOTE:**
 >
@@ -172,20 +176,38 @@ Last modified: 2026-12-30 11:14:33 (PST)
 > - for $P(n)$, the [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) below $20$: ${\mathopen{}\left\{2, 3, 5, 7, 11, 13, 17, 19\right\}\mathclose{}}$;
 > - for $Q(n)$, the powers of $2$: ${\mathopen{}\left\{1, 2, 4, 8, 16, 32, \ldots\right\}\mathclose{}}$;
 > - for $R(n)$, the positive divisors of $16 = 2^4$: ${\mathopen{}\left\{1, 2, 4, 8, 16\right\}\mathclose{}}$.
->
-> Every positive divisor of $2^4$ is $2^k$ for some $k$ from $0$ to $4$, so the truth set of $R(n)$ is a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of $Q(n)$, and by [Theorem 2](#thm-truth-sets-implication), $R(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q(n)$ for every $n \in {\mathbb{Z}_{> 0}}$.
->
-> No other truth set is a subset of another, so nothing else implies anything:
->
-> - $3$ is in the truth set of $P(n)$ but not in those of $Q(n)$ or $R(n)$;
-> - $1$ is in the truth sets of $Q(n)$ and $R(n)$ but not in that of $P(n)$, since $1$ is not prime;
-> - $32$ is in the truth set of $Q(n)$ but not in that of $R(n)$.
->
-> Each of these [elements](../chapters/sets.llms.md#def-element) is a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) showing that one [predicate](../chapters/propositional-logic.llms.md#def-predicate) does not imply another.
 
 > **NOTE:**
 >
-> **Exercise 4 (An entailment question about two truth sets)**  
+> **Exercise 4 (An implication between two of three predicates)**  
+>
+> Using [Theorem 2](#thm-truth-sets-implication), which of the three [predicates](../chapters/propositional-logic.llms.md#def-predicate) in [Exercise 3](#exr-truth-sets-divisors) [implies](../chapters/propositional-logic.llms.md#def-implies) one of the other two for every $n \in {\mathbb{Z}_{> 0}}$?
+
+> **NOTE:**
+>
+> *Solution 4*. $R(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q(n)$ for every $n \in {\mathbb{Z}_{> 0}}$. Every positive divisor of $16 = 2^4$ is $2^k$ for some [integer](../chapters/sets.llms.md#def-integers) $k$ from $0$ to $4$, so the [truth set](#def-truth-set) of $R(n)$ is a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of $Q(n)$, and [Theorem 2](#thm-truth-sets-implication) gives the [implication](../chapters/propositional-logic.llms.md#def-implies).
+>
+> No other truth set is a subset of another, so no other implication between two of these [predicates](../chapters/propositional-logic.llms.md#def-predicate) holds for every $n \in {\mathbb{Z}_{> 0}}$.
+
+> **NOTE:**
+>
+> **Exercise 5 (Counterexamples to five implications)**  
+>
+> There are six [implications](../chapters/propositional-logic.llms.md#def-implies) from one of the three [predicates](../chapters/propositional-logic.llms.md#def-predicate) in [Exercise 3](#exr-truth-sets-divisors) to another, such as “$P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q(n)$”. Five of them are false for some $n \in {\mathbb{Z}_{> 0}}$.
+>
+> Give a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) to each of those five.
+
+> **NOTE:**
+>
+> *Solution 5*. A [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) makes the first [predicate](../chapters/propositional-logic.llms.md#def-predicate) of an [implication](../chapters/propositional-logic.llms.md#def-implies) true and the second false, so it is in the [truth set](#def-truth-set) of the first but not of the second. Three numbers are enough:
+>
+> - $3$ is a counterexample to “$P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q(n)$” and to “$P(n)$ implies $R(n)$”;
+> - $1$, which is not [prime](../chapters/contrapositive-contradiction.llms.md#def-prime), is a counterexample to “$Q(n)$ implies $P(n)$” and to “$R(n)$ implies $P(n)$”;
+> - $32$ is a counterexample to “$Q(n)$ implies $R(n)$”.
+
+> **NOTE:**
+>
+> **Exercise 6 (An entailment question about two truth sets)**  
 >
 > Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [integers](../chapters/sets.llms.md#def-integers). The [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, because $4$ is in the first truth set but not in the second.
 >
@@ -193,7 +215,7 @@ Last modified: 2026-12-30 11:14:33 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. The number $4$ shows that “$x$ is a multiple of $2$” does not [entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x$ is a multiple of $6$”, because $x = 4$ makes the first [predicate](../chapters/propositional-logic.llms.md#def-predicate) true and the second one false. So the same number shows two things: the [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, and the first predicate does not entail the second.
+> *Solution 6*. The number $4$ shows that “$x$ is a multiple of $2$” does not [entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x$ is a multiple of $6$”, because $x = 4$ makes the first [predicate](../chapters/propositional-logic.llms.md#def-predicate) true and the second one false. So the same number shows two things: the [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, and the first predicate does not entail the second.
 
 > **NOTE:**
 >
@@ -214,48 +236,48 @@ Last modified: 2026-12-30 11:14:33 (PST)
 > - “$x < 3$” does not entail “$x < 0$”, because $(-\infty, 3) \not\subseteq (-\infty, 0)$: the number $1$ is in $(-\infty, 3)$ but not in $(-\infty, 0)$.
 >
 > [Figure 1](#fig-entailment-subset) draws both intervals.
->
-> Show code
->
-> ``` downlit
-> ray_labels <- c("x < 0", "x < 3")
-> rays <- tibble::tibble(
->   label = factor(ray_labels, levels = rev(ray_labels)),
->   start = c(0, 3)
-> )
-> arrow_size <- grid::unit(0.1, "inches")
-> ray_arrow <- grid::arrow(length = arrow_size)
->
-> ggplot2::ggplot(rays) +
->   ggplot2::geom_vline(
->     xintercept = 1,
->     linetype = "dashed",
->     colour = "#D55E00"
->   ) +
->   ggplot2::geom_segment(
->     ggplot2::aes(x = start, xend = -3, y = label, yend = label),
->     linewidth = 1,
->     colour = "#0072B2",
->     arrow = ray_arrow
->   ) +
->   ggplot2::geom_point(
->     ggplot2::aes(x = start, y = label),
->     shape = 21,
->     size = 3.5,
->     stroke = 1,
->     fill = "white"
->   ) +
->   ggplot2::scale_x_continuous(
->     breaks = -3:4, # check-unexplained-choices: allow
->     limits = c(-3, 4)
->   ) +
->   ggplot2::labs(x = "Value of x", y = NULL) +
->   ggplot2::theme_minimal(base_size = 13)
-> ```
->
-> [![Two horizontal rays above one number line, each starting at a hollow dot and pointing left. The top ray starts at 0 and the bottom ray starts at 3. All of the top ray lies directly above the bottom ray. A dashed vertical line at 1 crosses the bottom ray and passes to the right of the top ray.](truth-sets_files/figure-html/entailment-subset-plot-1.png)](truth-sets_files/figure-html/entailment-subset-plot-1.png "Figure 1: The truth set of each inequality in Example 3. A hollow dot marks an endpoint the interval leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at 1 crosses the bottom ray and misses the top one.")
->
-> Figure 1: The [truth set](#def-truth-set) of each [inequality](../chapters/divisibility.llms.md#def-inequality) in [Example 3](#exm-entailment-subset). A hollow dot marks an [endpoint](../chapters/subsets.llms.md#def-interval) the [interval](../chapters/subsets.llms.md#def-interval) leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at $1$ crosses the bottom ray and misses the top one.
+
+Show code
+
+``` downlit
+ray_labels <- c("x < 0", "x < 3")
+rays <- tibble::tibble(
+  label = factor(ray_labels, levels = rev(ray_labels)),
+  start = c(0, 3)
+)
+arrow_size <- grid::unit(0.1, "inches")
+ray_arrow <- grid::arrow(length = arrow_size)
+
+ggplot2::ggplot(rays) +
+  ggplot2::geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    colour = "#D55E00"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = start, xend = -3, y = label, yend = label),
+    linewidth = 1,
+    colour = "#0072B2",
+    arrow = ray_arrow
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(x = start, y = label),
+    shape = 21,
+    size = 3.5,
+    stroke = 1,
+    fill = "white"
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = -3:4, # check-unexplained-choices: allow
+    limits = c(-3, 4)
+  ) +
+  ggplot2::labs(x = "Value of x", y = NULL) +
+  ggplot2::theme_minimal(base_size = 13)
+```
+
+[![Two horizontal rays above one number line, each starting at a hollow dot and pointing left. The top ray starts at 0 and the bottom ray starts at 3. All of the top ray lies directly above the bottom ray. A dashed vertical line at 1 crosses the bottom ray and passes to the right of the top ray.](truth-sets_files/figure-html/entailment-subset-plot-1.png)](truth-sets_files/figure-html/entailment-subset-plot-1.png "Figure 1: The truth set of each inequality in Example 3. A hollow dot marks an endpoint the interval leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at 1 crosses the bottom ray and misses the top one.")
+
+Figure 1: The [truth set](#def-truth-set) of each [inequality](../chapters/divisibility.llms.md#def-inequality) in [Example 3](#exm-entailment-subset). A hollow dot marks an [endpoint](../chapters/subsets.llms.md#def-interval) the [interval](../chapters/subsets.llms.md#def-interval) leaves out, and an arrow marks an interval that continues without end. Every point of the top ray lies above a point of the bottom ray. The dashed line at $1$ crosses the bottom ray and misses the top one.
 
 # Definitions on this page
 

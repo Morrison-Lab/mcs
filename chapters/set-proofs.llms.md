@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-30 11:14:33 (PST)
+Last modified: 2026-12-30 12:59:24 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -965,13 +965,16 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 > - Devlin [\[13\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
 > - Halmos [\[14\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
 > - Enderton [\[15\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
+
+> **NOTE:**
+>
 > - Barker-Plummer et al. [\[16\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
 >
 > For optional practice proving facts about subsets, unions, intersections and complements, the [Set Theory Game](#rem-set-theory-game) checks each proof in Lean.
+
+> **NOTE:**
 >
-> Courses at Western Washington University:
->
-> - [CSCI 301, Formal Languages and Functional Programming](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165288) covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language.
+> - [CSCI 301, Formal Languages and Functional Programming](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165288) at Western Washington University covers [sets](../chapters/sets.llms.md#def-set), [trees](https://morrison-lab.github.io/dsc/chapters/rooted-trees.html#def-rooted-tree), [functions](../chapters/functions.llms.md#def-function), and [relations](https://morrison-lab.github.io/dsc/chapters/relations.html#def-binary-relation), then regular and context-free languages and their machines, with programming in a functional language.
 
 # Definitions on this page
 
