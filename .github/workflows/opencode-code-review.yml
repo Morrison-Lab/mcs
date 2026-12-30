@@ -14,8 +14,11 @@ name: OpenCode Code Review
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
-  # A push by an agent session has a Bot sender, which the reusable
-  # workflow skips; dispatch the review for that head instead.
+  # The reusable workflow skips a push whose sender is a Bot (an app or a
+  # workflow token), as claude-code-review.yml's does. That is on purpose:
+  # whoever made the push starts the review by hand, once, with
+  # `gh workflow run opencode-code-review.yml -f pr_number=<N>`.
+  # A push with a person's token has that person as sender and is reviewed.
   workflow_dispatch:
     inputs:
       pr_number:
