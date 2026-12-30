@@ -7,8 +7,9 @@
 #
 # List only workflows that run on every PR (no path filters) and declare a
 # `workflow_dispatch` input `pr_number` that checks the PR as its
-# `pull_request` run does. claude-code-review.yml reviews that PR. The other
-# four read the whole tree, so the branch head is all they need.
+# `pull_request` run does. claude-code-review.yml and
+# opencode-code-review.yml review that PR. The other four read the whole
+# tree, so the branch head is all they need.
 # The diff-scoped check-* callers are not listed: gha's reusable checks take
 # their base from the `pull_request` event, so a dispatched run would not
 # check the PR's diff.
@@ -37,6 +38,7 @@ jobs:
     with:
       workflows: >-
         claude-code-review.yml,
+        opencode-code-review.yml,
         check-bibliography-dois.yml,
         check-junk-files.yml,
         check-orphaned-submodules.yml,
