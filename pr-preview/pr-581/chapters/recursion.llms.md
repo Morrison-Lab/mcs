@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-29 20:12:08 (PST)
+Last modified: 2026-12-29 20:32:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -105,7 +105,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Recursive definition)** Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers). A **recursive definition** of a [function](../chapters/functions.llms.md#def-function) $f$ on the integers $n \ge n_0$ is a [definition](../chapters/direct-proof.llms.md#def-definition) of $f$ in two parts [\[2\]](#ref-wiktionary_recursive_definition), [\[3\]](#ref-wikipedia_recursive_definition):
+> **Definition 1 (Recursive definition)**  
+>
+> Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers). A **recursive definition** of a [function](../chapters/functions.llms.md#def-function) $f$ on the integers $n \ge n_0$ is a [definition](../chapters/direct-proof.llms.md#def-definition) of $f$ in two parts [\[2\]](#ref-wiktionary_recursive_definition), [\[3\]](#ref-wikipedia_recursive_definition):
 >
 > 1.  *Base case:* the value of $f$ is given directly at $n_0$, and possibly at a few more of the smallest [inputs](../chapters/functions.llms.md#def-argument).
 > 2.  *Recursive rule:* $f(n)$ at every other input $n$ is given in terms of the values of $f$ at inputs that are smaller than $n$ and at least $n_0$.

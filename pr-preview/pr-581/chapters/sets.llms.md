@@ -6,7 +6,7 @@ Elements and set-builder notation
 
 Published
 
-Last modified: 2026-12-29 20:12:08 (PST)
+Last modified: 2026-12-29 20:32:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -54,7 +54,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Set)** Informally, a **[set](https://en.wikipedia.org/wiki/Set_(mathematics))** is a collection of distinct objects.
+> **Definition 1 (Set)**  
+>
+> Informally, a **[set](https://en.wikipedia.org/wiki/Set_(mathematics))** is a collection of distinct objects.
 
 > **NOTE:**
 >

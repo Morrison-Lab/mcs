@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-29 20:12:08 (PST)
+Last modified: 2026-12-29 20:32:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -148,7 +148,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Quantifier)** A **quantifier** is a symbol that turns a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ about the [elements](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$ into a [proposition](../chapters/propositional-logic.llms.md#def-proposition) [\[2\]](#ref-wiktionary_quantifier), [\[3\]](#ref-wikipedia_quantifier_logic). There are two, each defined next: the universal quantifier and the existential quantifier.
+> **Definition 2 (Quantifier)**  
+>
+> A **quantifier** is a symbol that turns a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ about the [elements](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$ into a [proposition](../chapters/propositional-logic.llms.md#def-proposition) [\[2\]](#ref-wiktionary_quantifier), [\[3\]](#ref-wikipedia_quantifier_logic). There are two, each defined next: the universal quantifier and the existential quantifier.
 
 > **NOTE:**
 >

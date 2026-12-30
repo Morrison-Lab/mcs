@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-29 20:12:08 (PST)
+Last modified: 2026-12-29 20:32:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -68,7 +68,9 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 1 (Definition)** A **definition** is a sentence that says what a term means, by giving a condition that an object satisfies [exactly when](../chapters/propositional-logic.llms.md#def-iff) the term applies to it [\[2\]](#ref-wiktionary_definition).
+> **Definition 1 (Definition)**  
+>
+> A **definition** is a sentence that says what a term means, by giving a condition that an object satisfies [exactly when](../chapters/propositional-logic.llms.md#def-iff) the term applies to it [\[2\]](#ref-wiktionary_definition).
 
 > **NOTE:**
 >
@@ -302,7 +304,9 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 11 (Direct proof)** A **direct proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that starts from the assumptions that $Q$ is stated under, if any, and reaches $Q$ through a chain of steps, each of which applies a definition, a previously proved [result](#def-result), or one rule of logic or algebra to the assumptions or to earlier steps [\[7\]](#ref-wikipedia_direct_proof). A direct proof never assumes that $Q$ is false; compare [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), which does.
+> **Definition 11 (Direct proof)**  
+>
+> A **direct proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that starts from the assumptions that $Q$ is stated under, if any, and reaches $Q$ through a chain of steps, each of which applies a definition, a previously proved [result](#def-result), or one rule of logic or algebra to the assumptions or to earlier steps [\[7\]](#ref-wikipedia_direct_proof). A direct proof never assumes that $Q$ is false. A [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction) does.
 
 > **NOTE:**
 >
@@ -446,7 +450,9 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Definition 13 (First-order logic)** **First-order logic** is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](#def-propositional-logic), but also using the following [\[12\]](#ref-wiktionary_first-order_logic), [\[13\]](#ref-wikipedia_first_order_logic):
+> **Definition 13 (First-order logic)**  
+>
+> **First-order logic** is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](#def-propositional-logic), but also using the following [\[12\]](#ref-wiktionary_first-order_logic), [\[13\]](#ref-wikipedia_first_order_logic):
 >
 > - variables $x, y, \ldots$ that stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set);
 > - [predicates](../chapters/propositional-logic.llms.md#def-predicate) of one or more of those variables, such as $P(x)$ or $x < y$;
@@ -551,7 +557,9 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 
 > **NOTE:**
 >
-> **Definition 15 (Proof by cases, proof by exhaustion)** A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[15\]](#ref-wiktionary_proof_by_exhaustion), [\[16\]](#ref-wikipedia_proof_by_exhaustion).
+> **Definition 15 (Proof by cases, proof by exhaustion)**  
+>
+> A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[15\]](#ref-wiktionary_proof_by_exhaustion), [\[16\]](#ref-wikipedia_proof_by_exhaustion).
 
 > **NOTE:**
 >

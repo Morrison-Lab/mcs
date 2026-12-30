@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-29 20:12:08 (PST)
+Last modified: 2026-12-29 20:32:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -229,7 +229,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Proof by contradiction)** A **proof by contradiction** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that assumes that $P$ is false, and derives from that assumption a proposition that is known to be false [\[5\]](#ref-wiktionary_proof_by_contradiction), [\[6\]](#ref-wikipedia_proof_by_contradiction).
+> **Definition 3 (Proof by contradiction)**  
+>
+> A **proof by contradiction** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that assumes that $P$ is false, and derives from that assumption a proposition that is known to be false [\[5\]](#ref-wiktionary_proof_by_contradiction), [\[6\]](#ref-wikipedia_proof_by_contradiction).
 
 > **NOTE:**
 >

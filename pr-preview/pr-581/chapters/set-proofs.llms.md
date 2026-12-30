@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-29 20:12:08 (PST)
+Last modified: 2026-12-29 20:32:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -545,7 +545,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Membership table)** A **membership table** for [sets](../chapters/sets.llms.md#def-set) $A_1, \ldots, A_n$ is a table with one row for each way an [element](../chapters/sets.llms.md#def-element) $x$ can be in or out of each $A_i$, so it has $2^n$ rows [\[4\]](#ref-wiktionary_membership), [\[5\]](#ref-wiktionary_table). A row writes 1 under $A_i$ when $x \in A_i$ and 0 when $x \notin A_i$. A column for a set built from $A_1, \ldots, A_n$ by [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection), and [complement](../chapters/set-operations.llms.md#def-complement) writes 1 in a row when $x$ is in that set and 0 when it is not.
+> **Definition 1 (Membership table)**  
+>
+> A **membership table** for [sets](../chapters/sets.llms.md#def-set) $A_1, \ldots, A_n$ is a table with one row for each way an [element](../chapters/sets.llms.md#def-element) $x$ can be in or out of each $A_i$, so it has $2^n$ rows [\[4\]](#ref-wiktionary_membership), [\[5\]](#ref-wiktionary_table). A row writes 1 under $A_i$ when $x \in A_i$ and 0 when $x \notin A_i$. A column for a set built from $A_1, \ldots, A_n$ by [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection), and [complement](../chapters/set-operations.llms.md#def-complement) writes 1 in a row when $x$ is in that set and 0 when it is not.
 
 > **NOTE:**
 >
