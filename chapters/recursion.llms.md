@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-29 21:18:33 (PST)
+Last modified: 2026-12-30 08:21:58 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -105,14 +105,16 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Recursive definition)** Let $n_0$ be an integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)). A **[recursive definition](https://en.wiktionary.org/wiki/recursive_definition)** [\[2\]](#ref-wikipedia_recursive_definition) of a function ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) $f$ on the integers $n \ge n_0$ has two parts:
+> **Definition 1 (Recursive definition)**  
 >
-> 1.  *Base case:* the value of $f$ is given directly at $n_0$, and possibly at a few more of the smallest inputs.
+> Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers). A **recursive definition** of a [function](../chapters/functions.llms.md#def-function) $f$ on the integers $n \ge n_0$ is a [definition](../chapters/direct-proof.llms.md#def-definition) of $f$ in two parts [\[2\]](#ref-wiktionary_recursive_definition), [\[3\]](#ref-wikipedia_recursive_definition):
+>
+> 1.  *Base case:* the value of $f$ is given directly at $n_0$, and possibly at a few more of the smallest [inputs](../chapters/functions.llms.md#def-argument).
 > 2.  *Recursive rule:* $f(n)$ at every other input $n$ is given in terms of the values of $f$ at inputs that are smaller than $n$ and at least $n_0$.
 
 > **NOTE:**
 >
-> Luvreet Sangha defines functions by recursion in [5.3.1 Recursively Defined Functions](https://www.youtube.com/watch?v=K4kAAugNIfM) (11 min) [\[3\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines functions by recursion in [5.3.1 Recursively Defined Functions](https://www.youtube.com/watch?v=K4kAAugNIfM) (11 min) [\[4\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -194,7 +196,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Recursively defined set)** A **[recursively defined](https://en.wikipedia.org/wiki/Recursively_defined) [set](https://en.wiktionary.org/wiki/set)** [\[2\]](#ref-wikipedia_recursive_definition) is a set ([Definition: Set](../chapters/sets.llms.md#def-set)) given by two parts, named as in [Definition 1](#def-recursive-definition):
+> **Definition 2 (Recursively defined set)** A **[recursively defined](https://en.wikipedia.org/wiki/Recursively_defined) [set](https://en.wiktionary.org/wiki/set)** [\[3\]](#ref-wikipedia_recursive_definition) is a set ([Definition: Set](../chapters/sets.llms.md#def-set)) given by two parts, named as in [Definition 1](#def-recursive-definition):
 >
 > 1.  a base case, which names some elements of the set directly;
 > 2.  a recursive rule, which says how to build new elements of the set from elements already in it.
@@ -203,7 +205,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> Luvreet Sangha defines sets and structures by recursion in [5.3.2 Recursive Definitions for Sets and Structures](https://www.youtube.com/watch?v=vNeVqc6TWY4) (17 min) [\[3\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines sets and structures by recursion in [5.3.2 Recursive Definitions for Sets and Structures](https://www.youtube.com/watch?v=vNeVqc6TWY4) (17 min) [\[4\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -231,7 +233,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Alphabet)** An **[alphabet](https://en.wiktionary.org/wiki/alphabet)** [\[4\]](#ref-wikipedia_alphabet_formal_languages) is a finite, non-empty set ([Definition: Set](../chapters/sets.llms.md#def-set)), whose elements are called its symbols. An alphabet is often written $\Sigma$, the capital Greek letter sigma.
+> **Definition 3 (Alphabet)** An **[alphabet](https://en.wiktionary.org/wiki/alphabet)** [\[5\]](#ref-wikipedia_alphabet_formal_languages) is a finite, non-empty set ([Definition: Set](../chapters/sets.llms.md#def-set)), whose elements are called its symbols. An alphabet is often written $\Sigma$, the capital Greek letter sigma.
 
 > **NOTE:**
 >
@@ -245,7 +247,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (String)** Let $\Sigma$ be an alphabet ([Definition 3](#def-alphabet)). The set $\Sigma^*$ of **strings** over $\Sigma$ [\[5\]](#ref-wikipedia_string_computer_science) is the recursively defined set ([Definition 2](#def-recursive-set)) with
+> **Definition 4 (String)** Let $\Sigma$ be an alphabet ([Definition 3](#def-alphabet)). The set $\Sigma^*$ of **strings** over $\Sigma$ [\[6\]](#ref-wikipedia_string_computer_science) is the recursively defined set ([Definition 2](#def-recursive-set)) with
 >
 > - base case: the *empty string* $\lambda$, which has no symbols, is in $\Sigma^*$;
 > - recursive rule: if $w \in \Sigma^*$ and $x \in \Sigma$, then $w x \in \Sigma^*$, where $w x$ is the string $w$ followed by the symbol $x$.
@@ -284,7 +286,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Palindrome)** A **[palindrome](https://en.wiktionary.org/wiki/palindrome)** [\[6\]](#ref-wikipedia_palindrome) is a string ([Definition 4](#def-string)) that reads the same backward as forward: its $i$th symbol equals its $i$th symbol from the end, for every $i$.
+> **Definition 5 (Palindrome)** A **[palindrome](https://en.wiktionary.org/wiki/palindrome)** [\[7\]](#ref-wikipedia_palindrome) is a string ([Definition 4](#def-string)) that reads the same backward as forward: its $i$th symbol equals its $i$th symbol from the end, for every $i$.
 
 > **NOTE:**
 >
@@ -401,7 +403,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (List)** Let $A$ be a [set](../chapters/sets.llms.md#def-set). The set of **lists** of elements of $A$ [\[7\]](#ref-wikipedia_list_abstract_data_type) is the [recursively defined set](#def-recursive-set) with
+> **Definition 6 (List)** Let $A$ be a [set](../chapters/sets.llms.md#def-set). The set of **lists** of elements of $A$ [\[8\]](#ref-wikipedia_list_abstract_data_type) is the [recursively defined set](#def-recursive-set) with
 >
 > - base case: the empty list, written $\mathtt{empty}$, is a list;
 > - recursive rule: if $x \in A$ and $L$ is a list, then ${\operatorname{cons}\mathopen{}\left(x, L\right)\mathclose{}}$ is a list, whose *first* element is $x$ and whose *rest* is $L$.
@@ -465,7 +467,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 7 (Length of a list)** The **length** ${\operatorname{len}\mathopen{}\left(L\right)\mathclose{}}$ of a [list](#def-list) $L$ is defined recursively, following the two parts of the definition of a list. The length of the empty list is
+> **Definition 7 (Length of a list)** The **length** of a [list](#def-list) $L$ is the [integer](../chapters/divisibility.llms.md#def-integers) ${\operatorname{len}\mathopen{}\left(L\right)\mathclose{}}$ defined recursively, following the two parts of the definition of a list. The length of the empty list is
 >
 > $${\operatorname{len}\mathopen{}\left(\mathtt{empty}\right)\mathclose{}} \stackrel{\text{def}}{=}0,
 > \tag{1}$$
@@ -616,7 +618,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 9 (Recursive algorithm)** An algorithm ([Definition: Algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)) is **recursive** [\[8\]](#ref-wikipedia_recursion_computer_science) if it solves a problem by calling itself on smaller inputs of the same problem and using what those calls return. The inputs that it answers without calling itself are its base cases, as in [Definition 1](#def-recursive-definition).
+> **Definition 9 (Recursive algorithm)** An algorithm ([Definition: Algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)) is **recursive** [\[9\]](#ref-wikipedia_recursion_computer_science) if it solves a problem by calling itself on smaller inputs of the same problem and using what those calls return. The inputs that it answers without calling itself are its base cases, as in [Definition 1](#def-recursive-definition).
 
 > **NOTE:**
 >
@@ -1063,14 +1065,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 15 (Structural induction)** **[Structural induction](https://en.wikipedia.org/wiki/Structural_induction)** [\[9\]](#ref-wikipedia_structural_induction) is a way to prove that every element of a recursively defined set ([Definition 2](#def-recursive-set)) has a property $P$, in two steps:
+> **Definition 15 (Structural induction)** **[Structural induction](https://en.wikipedia.org/wiki/Structural_induction)** [\[10\]](#ref-wikipedia_structural_induction) is a way to prove that every element of a recursively defined set ([Definition 2](#def-recursive-set)) has a property $P$, in two steps:
 >
 > 1.  **Base case.** Show that every element that the set’s base case names has $P$.
 > 2.  **Inductive step.** Show that whenever the recursive rule builds a new element from elements that have $P$, the new element has $P$ too.
 
 > **NOTE:**
 >
-> Luvreet Sangha introduces structural induction with a first example in [5.3.4 Structural Induction Method and First Example](https://www.youtube.com/watch?v=V_UGxxHdxi4) (8 min) [\[3\]](#ref-sangha2024discrete).
+> Luvreet Sangha introduces structural induction with a first example in [5.3.4 Structural Induction Method and First Example](https://www.youtube.com/watch?v=V_UGxxHdxi4) (8 min) [\[4\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -1275,33 +1277,37 @@ V. Koltun, “Discrete structures lecture notes.” Stanford University, CS 103X
 
 \[2\]
 
-Wikipedia contributors, “Recursive definition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Recursive_definition>
+Wiktionary contributors, “Recursive definition — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/recursive_definition>
 
 \[3\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+Wikipedia contributors, “Recursive definition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Recursive_definition>
 
 \[4\]
 
-Wikipedia contributors, “Alphabet (formal languages) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Alphabet_(formal_languages)>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[5\]
 
-Wikipedia contributors, “String (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/String_(computer_science)>
+Wikipedia contributors, “Alphabet (formal languages) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Alphabet_(formal_languages)>
 
 \[6\]
 
-Wikipedia contributors, “Palindrome — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Palindrome>
+Wikipedia contributors, “String (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/String_(computer_science)>
 
 \[7\]
 
-Wikipedia contributors, “List (abstract data type) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/List_(abstract_data_type)>
+Wikipedia contributors, “Palindrome — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Palindrome>
 
 \[8\]
 
-Wikipedia contributors, “Recursion (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Recursion_(computer_science)>
+Wikipedia contributors, “List (abstract data type) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/List_(abstract_data_type)>
 
 \[9\]
+
+Wikipedia contributors, “Recursion (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Recursion_(computer_science)>
+
+\[10\]
 
 Wikipedia contributors, “Structural induction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Structural_induction>
 

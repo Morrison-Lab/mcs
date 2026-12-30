@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-29 21:18:33 (PST)
+Last modified: 2026-12-30 08:21:58 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -68,7 +68,9 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 1 (Definition)** A **[definition](https://en.wiktionary.org/wiki/definition)** states what a term means, by giving a condition that an object satisfies exactly when the term applies to it.
+> **Definition 1 (Definition)**  
+>
+> A **definition** is a sentence that says what a term means, by giving a condition that an object satisfies [exactly when](../chapters/propositional-logic.llms.md#def-iff) the term applies to it [\[2\]](#ref-wiktionary_definition).
 
 > **NOTE:**
 >
@@ -84,7 +86,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 3 (Proof)** A **[proof](https://en.wiktionary.org/wiki/proof)** [\[2\]](#ref-wikipedia_mathematical_proof) of a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) is a finite list of statements that ends with that proposition, in which each statement is
+> **Definition 3 (Proof)** A **[proof](https://en.wiktionary.org/wiki/proof)** [\[3\]](#ref-wikipedia_mathematical_proof) of a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) is a finite list of statements that ends with that proposition, in which each statement is
 >
 > - an assumption,
 > - an axiom ([Definition 2](#def-axiom)),
@@ -220,7 +222,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 6 (Theorem)** A **[theorem](https://en.wiktionary.org/wiki/theorem)** [\[3\]](#ref-wikipedia_theorem) is a result ([Definition 5](#def-result)) of interest in its own right.
+> **Definition 6 (Theorem)** A **[theorem](https://en.wiktionary.org/wiki/theorem)** [\[4\]](#ref-wikipedia_theorem) is a result ([Definition 5](#def-result)) of interest in its own right.
 
 > **NOTE:**
 >
@@ -228,7 +230,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 7 (Lemma)** A **[lemma](https://en.wiktionary.org/wiki/lemma)** [\[4\]](#ref-wikipedia_lemma_mathematics) is a result ([Definition 5](#def-result)) proved mainly as a step in the proof of another result.
+> **Definition 7 (Lemma)** A **[lemma](https://en.wiktionary.org/wiki/lemma)** [\[5\]](#ref-wikipedia_lemma_mathematics) is a result ([Definition 5](#def-result)) proved mainly as a step in the proof of another result.
 
 > **NOTE:**
 >
@@ -236,7 +238,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 8 (Corollary)** A **[corollary](https://en.wiktionary.org/wiki/corollary)** [\[5\]](#ref-wikipedia_corollary) is a result ([Definition 5](#def-result)) that follows from a theorem with little extra work.
+> **Definition 8 (Corollary)** A **[corollary](https://en.wiktionary.org/wiki/corollary)** [\[6\]](#ref-wikipedia_corollary) is a result ([Definition 5](#def-result)) that follows from a theorem with little extra work.
 
 > **NOTE:**
 >
@@ -302,17 +304,19 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Definition 11 (Direct proof)** A **[direct proof](https://en.wikipedia.org/wiki/Direct_proof)** [\[6\]](#ref-wikipedia_direct_proof) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ starts from the assumptions that $Q$ is stated under, if any, and reaches $Q$ through a chain of steps, each of which applies a definition, a previously proved [result](#def-result), or one rule of logic or algebra to the assumptions or to earlier steps. A direct proof never assumes that $Q$ is false; compare [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), which does.
+> **Definition 11 (Direct proof)**  
+>
+> A **direct proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that starts from the assumptions that $Q$ is stated under, if any, and reaches $Q$ through a chain of steps, each of which applies a definition, a previously proved [result](#def-result), or one rule of logic or algebra to the assumptions or to earlier steps [\[7\]](#ref-wikipedia_direct_proof). A direct proof never assumes that $Q$ is false. A [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction) does.
 
 > **NOTE:**
 >
-> Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in [How to Prove Math Theorems](https://www.youtube.com/watch?v=L74bnJWdHDo) (9 min) [\[7\]](#ref-bazettdiscrete).
+> Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in [How to Prove Math Theorems](https://www.youtube.com/watch?v=L74bnJWdHDo) (9 min) [\[8\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett proves that the product of two even numbers is even, one step at a time in [Step-By-Step Guide to Proofs](https://www.youtube.com/watch?v=oqTg3D_jZWo) (19 min) [\[7\]](#ref-bazettdiscrete).
+> Trefor Bazett proves that the product of two even numbers is even, one step at a time in [Step-By-Step Guide to Proofs](https://www.youtube.com/watch?v=oqTg3D_jZWo) (19 min) [\[8\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha writes a direct proof in [1.7.2 Direct Proof](https://www.youtube.com/watch?v=8rYJAhzssyI) (11 min) [\[8\]](#ref-sangha2024discrete).
+> Luvreet Sangha writes a direct proof in [1.7.2 Direct Proof](https://www.youtube.com/watch?v=8rYJAhzssyI) (11 min) [\[9\]](#ref-sangha2024discrete).
 >
-> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) [\[9\]](#ref-leighton2010mcs).
+> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) [\[10\]](#ref-leighton2010mcs).
 
 > **NOTE:**
 >
@@ -438,7 +442,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Definition 12 (Propositional logic)** **[Propositional logic](https://en.wiktionary.org/wiki/propositional_logic)** [\[10\]](#ref-wikipedia_propositional_calculus) is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built from basic propositions $P, Q, R, \ldots$ using only the [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective). Whether such propositions entail one another depends only on the truth values of the basic propositions, not on what the basic propositions say.
+> **Definition 12 (Propositional logic)** **[Propositional logic](https://en.wiktionary.org/wiki/propositional_logic)** [\[11\]](#ref-wikipedia_propositional_calculus) is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built from basic propositions $P, Q, R, \ldots$ using only the [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective). Whether such propositions entail one another depends only on the truth values of the basic propositions, not on what the basic propositions say.
 
 > **NOTE:**
 >
@@ -446,9 +450,11 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Definition 13 (First-order logic)** **[First-order logic](https://en.wiktionary.org/wiki/first-order_logic)** [\[11\]](#ref-wikipedia_first_order_logic) extends propositional logic ([Definition 12](#def-propositional-logic)) by also allowing:
+> **Definition 13 (First-order logic)**  
 >
-> - variables $x, y, \ldots$ that stand for elements of a [set](../chapters/sets.llms.md#def-set);
+> **First-order logic** is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](#def-propositional-logic), but also using the following [\[12\]](#ref-wiktionary_first-order_logic), [\[13\]](#ref-wikipedia_first_order_logic):
+>
+> - variables $x, y, \ldots$ that stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set);
 > - [predicates](../chapters/propositional-logic.llms.md#def-predicate) of one or more of those variables, such as $P(x)$ or $x < y$;
 > - [functions](../chapters/functions.llms.md#def-function) of them, such as $x + y$;
 > - equality between them;
@@ -471,7 +477,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Definition 14 (Formal proof)** A **[formal proof](https://en.wikipedia.org/wiki/Formal_proof)** [\[12\]](#ref-wikipedia_formal_proof) is a [proof](#def-proof) written in propositional logic ([Definition 12](#def-propositional-logic)) or first-order logic ([Definition 13](#def-first-order-logic)) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its [propositions](../chapters/propositional-logic.llms.md#def-proposition) say.
+> **Definition 14 (Formal proof)** A **[formal proof](https://en.wikipedia.org/wiki/Formal_proof)** [\[14\]](#ref-wikipedia_formal_proof) is a [proof](#def-proof) written in propositional logic ([Definition 12](#def-propositional-logic)) or first-order logic ([Definition 13](#def-first-order-logic)) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its [propositions](../chapters/propositional-logic.llms.md#def-proposition) say.
 
 > **NOTE:**
 >
@@ -551,13 +557,15 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 
 > **NOTE:**
 >
-> **Definition 15 (Proof by cases, proof by exhaustion)** A **[proof by cases](https://en.wikipedia.org/wiki/Proof_by_cases)** [\[13\]](#ref-wikipedia_proof_by_exhaustion), also called a **[proof by exhaustion](https://en.wiktionary.org/wiki/proof_by_exhaustion)**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$.
+> **Definition 15 (Proof by cases, proof by exhaustion)**  
+>
+> A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[15\]](#ref-wiktionary_proof_by_exhaustion), [\[16\]](#ref-wikipedia_proof_by_exhaustion).
 
 > **NOTE:**
 >
-> Trefor Bazett splits a proof into cases in [Proof by Division Into Cases](https://www.youtube.com/watch?v=2A-EaY78bwc) (6 min) [\[7\]](#ref-bazettdiscrete).
+> Trefor Bazett splits a proof into cases in [Proof by Division Into Cases](https://www.youtube.com/watch?v=2A-EaY78bwc) (6 min) [\[8\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha writes proofs by cases in [1.8.1 Proof by Cases](https://www.youtube.com/watch?v=2Xc6px4AsVU) (9 min) [\[8\]](#ref-sangha2024discrete).
+> Luvreet Sangha writes proofs by cases in [1.8.1 Proof by Cases](https://www.youtube.com/watch?v=2Xc6px4AsVU) (9 min) [\[9\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -600,7 +608,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 > **NOTE:**
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.
-> - Velleman [\[14\]](#ref-velleman2019prove) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
+> - Velleman [\[17\]](#ref-velleman2019prove) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
 > - Daniel Solow’s [*How to Read and Do Proofs*](https://faculty.weatherhead.case.edu/dxs8/htradp.html) (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.
 
 > **NOTE:**
@@ -611,13 +619,13 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 
 > **NOTE:**
 >
-> - Barker-Plummer et al. [\[15\]](#ref-barkerplummer2011language) treats proofs as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
+> - Barker-Plummer et al. [\[18\]](#ref-barkerplummer2011language) treats proofs as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
 >
 > Proof assistants, in which a computer checks every step of a [formal proof](#def-formal-proof):
 >
 > - [Lean](https://lean-lang.org) is a programming language and proof assistant. Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), teaches Lean as a programming language, for readers who already program.
 > - [Mathlib](https://leanprover-community.github.io/) is the Lean community’s library of formalized mathematics, from logic and sets to analysis and probability, with [searchable documentation](https://leanprover-community.github.io/mathlib4_docs) and [source code](https://github.com/leanprover-community/mathlib4). The community’s textbook [*Mathematics in Lean*](https://leanprover-community.github.io/mathematics_in_lean/) teaches how to prove theorems with Mathlib.
-> - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[14\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
+> - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[17\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
 > - Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s [*Logic and Proof*](https://leanprover-community.github.io/logic_and_proof/), free online, teaches [propositional logic](#def-propositional-logic), [first-order logic](#def-first-order-logic), sets, relations, functions and induction, first on paper and then in Lean.
 > - Heather Macbeth’s [*The Mechanics of Proof*](https://hrmacbeth.github.io/math2001/), free online, teaches proof writing in Lean, from calculations through parity, divisibility, induction, functions, sets and relations.
 > - Prabhakar Ragde’s [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/), free online, has the reader build a small proof assistant in [Racket](https://racket-lang.org/), the language of the course labs.
@@ -625,7 +633,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 >
 > Optional free browser games in which you prove theorems in Lean, with nothing to install, on the same server as the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4):
 >
-> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[14\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
+> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[17\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
 > - [A Lean Intro to Logic](https://adam.math.hhu.de/g/trequetrum/lean4game-logic) teaches constructive logic by introducing and eliminating each [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective), first with terms and then with tactics.
 > - [Knights And Knaves Game](https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game) poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean while you solve them.
 > - [Reintroduction to Proofs](https://adam.math.hhu.de/g/emilyriehl/reintroductiontoproofs) by Emily Riehl is an introduction to proofs in dependent type theory. Its [Verbose Lean edition](https://adam.math.hhu.de/g/emilyriehl/verbosereintroductiontoproofs) has the same levels, with the proofs written in controlled English.
@@ -693,57 +701,69 @@ J. Bloch, “Extra, extra — read all about it: Nearly all binary searches and 
 
 \[2\]
 
-Wikipedia contributors, “Mathematical proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mathematical_proof>
+Wiktionary contributors, “Definition — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/definition>
 
 \[3\]
 
-Wikipedia contributors, “Theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Theorem>
+Wikipedia contributors, “Mathematical proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mathematical_proof>
 
 \[4\]
 
-Wikipedia contributors, “Lemma (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Lemma_(mathematics)>
+Wikipedia contributors, “Theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Theorem>
 
 \[5\]
 
-Wikipedia contributors, “Corollary — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Corollary>
+Wikipedia contributors, “Lemma (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Lemma_(mathematics)>
 
 \[6\]
 
-Wikipedia contributors, “Direct proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Direct_proof>
+Wikipedia contributors, “Corollary — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Corollary>
 
 \[7\]
 
-T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
+Wikipedia contributors, “Direct proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Direct_proof>
 
 \[8\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 
 \[9\]
 
-T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 2010: Video lectures.” MIT OpenCourseWare, 2010. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[10\]
 
-Wikipedia contributors, “Propositional calculus — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propositional_calculus>
+T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 2010: Video lectures.” MIT OpenCourseWare, 2010. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>
 
 \[11\]
 
-Wikipedia contributors, “First-order logic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/First-order_logic>
+Wikipedia contributors, “Propositional calculus — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propositional_calculus>
 
 \[12\]
 
-Wikipedia contributors, “Formal proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Formal_proof>
+Wiktionary contributors, “First-order logic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/first-order_logic>
 
 \[13\]
 
-Wikipedia contributors, “Proof by exhaustion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_exhaustion>
+Wikipedia contributors, “First-order logic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/First-order_logic>
 
 \[14\]
 
-D. J. Velleman, *How to prove it: A structured approach*, 3rd ed. Cambridge University Press, 2019. doi: [10.1017/9781108539890](https://doi.org/10.1017/9781108539890).
+Wikipedia contributors, “Formal proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Formal_proof>
 
 \[15\]
+
+Wiktionary contributors, “Proof by exhaustion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof_by_exhaustion>
+
+\[16\]
+
+Wikipedia contributors, “Proof by exhaustion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_exhaustion>
+
+\[17\]
+
+D. J. Velleman, *How to prove it: A structured approach*, 3rd ed. Cambridge University Press, 2019. doi: [10.1017/9781108539890](https://doi.org/10.1017/9781108539890).
+
+\[18\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 

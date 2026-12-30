@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-29 21:18:33 (PST)
+Last modified: 2026-12-30 08:21:58 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -545,7 +545,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Membership table)** A **membership table** for [sets](../chapters/sets.llms.md#def-set) $A_1, \ldots, A_n$ has one row for each way an [element](../chapters/sets.llms.md#def-element) $x$ can be in or out of each $A_i$, so it has $2^n$ rows [\[4\]](#ref-wiktionary_membership), [\[5\]](#ref-wiktionary_table). A row writes 1 under $A_i$ when $x \in A_i$ and 0 when $x \notin A_i$. A column for a set built from $A_1, \ldots, A_n$ by [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection), and [complement](../chapters/set-operations.llms.md#def-complement) writes 1 in a row when $x$ is in that set and 0 when it is not.
+> **Definition 1 (Membership table)**  
+>
+> A **membership table** for [sets](../chapters/sets.llms.md#def-set) $A_1, \ldots, A_n$ is a table with one row for each way an [element](../chapters/sets.llms.md#def-element) $x$ can be in or out of each $A_i$, so it has $2^n$ rows [\[4\]](#ref-wiktionary_membership), [\[5\]](#ref-wiktionary_table). A row writes 1 under $A_i$ when $x \in A_i$ and 0 when $x \notin A_i$. A column for a set built from $A_1, \ldots, A_n$ by [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection), and [complement](../chapters/set-operations.llms.md#def-complement) writes 1 in a row when $x$ is in that set and 0 when it is not.
 
 > **NOTE:**
 >
@@ -648,7 +650,7 @@ flowchart TB
 >
 > **Definition 2 (Implicit description, constraint-based description)**  
 >
-> An **[implicit](https://en.wiktionary.org/wiki/implicit) [description](https://en.wiktionary.org/wiki/description)**, also called a **[constraint](https://en.wiktionary.org/wiki/constraint)-[based](https://en.wiktionary.org/wiki/based) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the elements of a known set $A$ that pass a test ${P\mathopen{}\left(x\right)\mathclose{}}$, in [set-builder notation](../chapters/sets.llms.md#def-set-builder):
+> An **implicit description**, also called a **constraint-based description**, of a [set](../chapters/sets.llms.md#def-set) $S$ is [set-builder notation](../chapters/sets.llms.md#def-set-builder) for $S$ that writes it as the [elements](../chapters/sets.llms.md#def-element) of a known set $A$ that pass a test ${P\mathopen{}\left(x\right)\mathclose{}}$ [\[6\]](#ref-wiktionary_implicit), [\[7\]](#ref-wiktionary_constraint), [\[8\]](#ref-wiktionary_based), [\[9\]](#ref-wiktionary_description):
 >
 > $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{5}$$
 
@@ -699,7 +701,7 @@ Figure 6: The line $y= 2x+ 1$ of [Example 15](#exm-implicit-description), with
 
 > **NOTE:**
 >
-> **Definition 3 (Generative description, parametric description, explicit description)** A **[generative](https://en.wiktionary.org/wiki/generative) [description](https://en.wiktionary.org/wiki/description)**, also called a **[parametric](https://en.wiktionary.org/wiki/parametric) [description](https://en.wiktionary.org/wiki/description)** or an **[explicit](https://en.wiktionary.org/wiki/explicit) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the objects that a rule ${f\mathopen{}\left(t\right)\mathclose{}}$ gives for the elements $t$ of a set $T$, in [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression):
+> **Definition 3 (Generative description, parametric description, explicit description)** A **generative description**, also called a **parametric description** or an **explicit description**, of a [set](../chapters/sets.llms.md#def-set) $S$ is [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression) for $S$ that writes it as the objects that a rule ${f\mathopen{}\left(t\right)\mathclose{}}$ gives for the [elements](../chapters/sets.llms.md#def-element) $t$ of a set $T$ [\[9\]](#ref-wiktionary_description), [\[10\]](#ref-wiktionary_generative), [\[11\]](#ref-wiktionary_parametric), [\[12\]](#ref-wiktionary_explicit):
 >
 > $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{6}$$
 
@@ -981,5 +983,33 @@ Wiktionary contributors, “Membership — Wiktionary, the free dictionary.” 2
 \[5\]
 
 Wiktionary contributors, “Table — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/table>
+
+\[6\]
+
+Wiktionary contributors, “Implicit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implicit>
+
+\[7\]
+
+Wiktionary contributors, “Constraint — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/constraint>
+
+\[8\]
+
+Wiktionary contributors, “Based — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/based>
+
+\[9\]
+
+Wiktionary contributors, “Description — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/description>
+
+\[10\]
+
+Wiktionary contributors, “Generative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/generative>
+
+\[11\]
+
+Wiktionary contributors, “Parametric — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/parametric>
+
+\[12\]
+
+Wiktionary contributors, “Explicit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explicit>
 
 Back to top

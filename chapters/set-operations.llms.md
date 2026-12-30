@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-29 21:18:33 (PST)
+Last modified: 2026-12-30 08:21:58 (PST)
 
 > **NOTE:**
 >
@@ -212,7 +212,7 @@ Last modified: 2026-12-29 21:18:33 (PST)
 >
 > **Definition 8 (Venn diagram)**  
 >
-> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in [\[10\]](#ref-wikipedia_venn_diagram), [\[11\]](#ref-wiktionary_venn_diagram). Each region stands for the elements that are in exactly the sets whose curves surround it.
+> A **Venn diagram** of $n$ [sets](../chapters/sets.llms.md#def-set) is a diagram that draws each set as a closed curve, usually a circle, inside a rectangle that stands for the set $S$ that the sets are [subsets](../chapters/subsets.llms.md#def-subset) of, as in [Definition 6](#def-complement), and overlaps the curves so that each of the $2^n$ ways to be in some of the sets and not in the others has its own region, even a region that no [element](../chapters/sets.llms.md#def-element) is in [\[10\]](#ref-wikipedia_venn_diagram), [\[11\]](#ref-wiktionary_venn_diagram). Each region stands for the elements that are in exactly the sets whose curves surround it.
 
 > **NOTE:**
 >
@@ -290,7 +290,7 @@ Last modified: 2026-12-29 21:18:33 (PST)
 >
 > **Definition 11 (Euler diagram)**  
 >
-> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of [\[13\]](#ref-wikipedia_euler_diagram), [\[14\]](#ref-wiktionary_euler_diagram). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
+> An **Euler diagram** of some [sets](../chapters/sets.llms.md#def-set) is a diagram that draws each set as a closed curve inside a rectangle that stands for the set $S$ the sets are [subsets](../chapters/subsets.llms.md#def-subset) of [\[13\]](#ref-wikipedia_euler_diagram), [\[14\]](#ref-wiktionary_euler_diagram). It draws a region for a way to be in some of the sets and not in the others only when some [element](../chapters/sets.llms.md#def-element) of $S$ is in exactly those sets. So a subset is drawn as a curve inside the curve of the set that holds it, and [disjoint sets](#def-disjoint-sets) are drawn as curves that do not meet.
 
 > **NOTE:**
 >
