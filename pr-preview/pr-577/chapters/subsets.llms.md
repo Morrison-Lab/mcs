@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -57,7 +57,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 > **Example 2 (Strict subsets)**  
 >
 > - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subsetneq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([Example 1](#exm-subset)), and $1$ is in the second set but not the first.
-> - ${\mathbb{Z}_{\geq 0}}\subsetneq \mathbb{Z}$, because every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) is an [integer](../chapters/divisibility.llms.md#def-integers), and $-1$ is an integer that is not a non-negative integer.
+> - ${\mathbb{Z}_{\geq 0}}\subsetneq \mathbb{Z}$, because every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) is an [integer](../chapters/sets.llms.md#def-integers), and $-1$ is an integer that is not a non-negative integer.
 > - $\mathbb{Z} \subseteq \mathbb{Z}$, because every integer is an integer, but $\mathbb{Z}$ is not a strict subset of itself.
 
 > **NOTE:**
@@ -184,7 +184,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Definition 11 (Extended non-negative real numbers)** The **[extended](https://en.wiktionary.org/wiki/extended) [non-negative real numbers](https://en.wikipedia.org/wiki/Non-negative_real_numbers)**, written $[0, \infty]$, are the non-negative real numbers together with an extra element $\infty$ that is greater than every real number:
+> **Definition 11 (Extended non-negative real numbers)** The **[extended](https://en.wiktionary.org/wiki/extended) [non-negative real numbers](https://en.wikipedia.org/wiki/Non-negative_real_numbers)**, written $[0, \infty]$, are the non-negative real numbers together with an extra [element](../chapters/sets.llms.md#def-element) $\infty$ that is greater than every [real number](../chapters/sets.llms.md#def-real-numbers):
 >
 > $$[0, \infty] \stackrel{\text{def}}{=}[0, \infty) \cup {\mathopen{}\left\{\infty\right\}\mathclose{}}$$
 >
@@ -219,7 +219,9 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 2 (The empty set is a subset of every set)** For every set $A$, $\emptyset \subseteq A$.
+> **Theorem 2 (The empty set is a subset of every set )** The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) $A$:
+>
+> $$\emptyset \subseteq A \tag{1}$$
 
 > **NOTE:**
 >
@@ -227,7 +229,9 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 3 (Every set is a subset of itself)** For every set $A$, $A \subseteq A$.
+> **Theorem 3 (Every set is a subset of itself )** Every [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](#def-subset) of itself:
+>
+> $$A \subseteq A \tag{2}$$
 
 > **NOTE:**
 >
@@ -245,7 +249,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 > {\mathopen{}\left\{r\right\}\mathclose{}}, \quad {\mathopen{}\left\{y\right\}\mathclose{}}, \quad {\mathopen{}\left\{g\right\}\mathclose{}}, \quad
 > {\mathopen{}\left\{r, y\right\}\mathclose{}}, \quad {\mathopen{}\left\{r, g\right\}\mathclose{}}, \quad {\mathopen{}\left\{y, g\right\}\mathclose{}}, \quad
 > {\mathopen{}\left\{r, y, g\right\}\mathclose{}}.
-> \tag{1}$$
+> \tag{3}$$
 >
 > Each one is a [subset](#def-subset) of ${\mathopen{}\left\{r, y, g\right\}\mathclose{}}$, and every subset appears. The [set](../chapters/sets.llms.md#def-set) that holds all eight is the [power set](#def-power-set) of ${\mathopen{}\left\{r, y, g\right\}\mathclose{}}$.
 
@@ -281,7 +285,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > The set
 >
-> $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{2}$$
+> $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{4}$$
 >
 > is a [collection](#def-collection): each of its three elements is a [set](../chapters/sets.llms.md#def-set). It is not the [power set](#def-power-set) of any set, because every power set contains the [empty set](../chapters/sets.llms.md#def-empty-set) ([Theorem 2](#thm-empty-subset)), and $\emptyset \notin C$. Its elements are sets, but its elements’ elements are numbers: ${\mathopen{}\left\{1\right\}\mathclose{}} \in C$, but $1 \notin C$.
 
@@ -303,7 +307,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > **Proposition 1 (The collection containing the empty set is not the empty set)** The [collection](#def-collection) whose only element is the [empty set](../chapters/sets.llms.md#def-empty-set) is not the empty set:
 >
-> $${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset \tag{3}$$
+> $${\mathopen{}\left\{\emptyset\right\}\mathclose{}} \neq \emptyset \tag{5}$$
 
 > **NOTE:**
 >
@@ -315,7 +319,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of itself, by [Theorem 2](#thm-empty-subset). It has no other subset, because every other [set](../chapters/sets.llms.md#def-set) has an element, and that element is not in $\emptyset$. So the [power set](#def-power-set) of $\emptyset$ is
 >
-> $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{4}$$
+> $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{6}$$
 >
 > By [Proposition 1](#prp-empty-set-singleton), ${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} \neq \emptyset$: the empty set has no elements, but its power set has one.
 
@@ -365,7 +369,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > > **TIP:**
 > >
-> > Write each choice as a [set](../chapters/sets.llms.md#def-set) in [roster notation](../chapters/sets.llms.md#def-roster-notation), such as ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$. Listing an element twice does not add an element ([Example: Rosters of vowels and odd integers](../chapters/sets.llms.md#exm-roster-notation)). An [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of toppings keeps the order of the picks.
+> > Write each choice as a [set](../chapters/sets.llms.md#def-set) in [roster notation](../chapters/sets.llms.md#def-roster-notation), such as ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$. Listing an element twice does not add an element ([Example: Rosters of vowels and clock hours](../chapters/sets.llms.md#exm-roster-notation)). An [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of toppings keeps the order of the picks.
 >
 > Compute the number of different choices.
 

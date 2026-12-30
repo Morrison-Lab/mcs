@@ -6,7 +6,7 @@ Functions, their domains, images, inverses and compositions, operations, and seq
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -930,7 +930,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 11 (A sum that does not fit in a byte)** An unsigned [byte](https://en.wikipedia.org/wiki/Byte) stores an [integer](../chapters/divisibility.llms.md#def-integers) from $0$ to $255$. A program adds two bytes and stores the sum in a third byte.
+> **Exercise 11 (A sum that does not fit in a byte)** An unsigned [byte](https://en.wikipedia.org/wiki/Byte) stores an [integer](../chapters/sets.llms.md#def-integers) from $0$ to $255$. A program adds two bytes and stores the sum in a third byte.
 >
 > Find two integers that each fit in a byte, but whose sum does not.
 
@@ -938,17 +938,17 @@ flowchart TB
 >
 > *Solution 11*. $200$ and $100$ are one such pair: each is at most $255$, and their sum is $300$.
 >
-> So the [set](../chapters/sets.llms.md#def-set) of [integers](../chapters/divisibility.llms.md#def-integers) from $0$ to $255$ is not [closed under](#def-closed-under) addition. One pair whose sum leaves the set is enough to show that the set is not closed.
+> So the [set](../chapters/sets.llms.md#def-set) of [integers](../chapters/sets.llms.md#def-integers) from $0$ to $255$ is not [closed under](#def-closed-under) addition. One pair whose sum leaves the set is enough to show that the set is not closed.
 
 > **NOTE:**
 >
-> **Definition 22 (Closed under an operation)** A set $A$ is **closed under** [\[25\]](#ref-wikipedia_closure_mathematics) an operation, such as addition of numbers or union of sets, if applying the operation to elements of $A$ always gives an element of $A$. This property is called closure under the operation.
+> **Definition 22 (Closed under an operation)** A [set](../chapters/sets.llms.md#def-set) $A$ is **closed under** [\[25\]](#ref-wikipedia_closure_mathematics) an [operation](#def-operation), such as addition of numbers or [union](../chapters/set-operations.llms.md#def-union) of sets, if applying the operation to [elements](../chapters/sets.llms.md#def-element) of $A$ always gives an element of $A$. This property is called closure under the operation.
 
 > **NOTE:**
 >
 > **Example 17 (Closed and not closed)**  
 >
-> - The [even](../chapters/divisibility.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
+> - The [even](../chapters/sets.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
 > - The odd integers are not closed under addition: $1$ and $3$ are odd, but $1 + 3 = 4$ is even.
 > - The [collection](../chapters/subsets.llms.md#def-collection) of all [subsets](../chapters/subsets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$ is closed under [union](../chapters/set-operations.llms.md#def-union): the union of two subsets of $S$ is again a [subset](../chapters/subsets.llms.md#def-subset) of $S$.
 
@@ -1055,7 +1055,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 24 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ [\[27\]](#ref-wikipedia_sequence) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
+> **Definition 24 (Sequence)** A **[sequence](https://en.wiktionary.org/wiki/sequence)** in a set $S$ [\[27\]](#ref-wikipedia_sequence) is a [function](#def-function) $a : \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{} \to S$ from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to $S$. Its value $a(n)$ is written $a_n$, and the sequence is written $(a_n)$ or $a_1, a_2, a_3, \ldots$.
 
 > **NOTE:**
 >
@@ -1114,7 +1114,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 26 (Finite sequence)** Let $S$ be a set. A **[finite sequence](https://en.wikipedia.org/wiki/Finite_sequence)** of length $n$ is a function from ${\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ to $S$, written $a_1, \ldots, a_n$.
+> **Definition 26 (Finite sequence)** Let $S$ be a [set](../chapters/sets.llms.md#def-set). A **[finite sequence](https://en.wikipedia.org/wiki/Finite_sequence)** of length $n$ is a [function](#def-function) from ${\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ to $S$, written $a_1, \ldots, a_n$.
 
 > **NOTE:**
 >

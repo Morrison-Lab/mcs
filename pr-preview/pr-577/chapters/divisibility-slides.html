@@ -335,12 +335,12 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center"><h1 class="title">Divisibility</h1>
-  <p class="subtitle">Even and odd integers, divisibility and congruence</p>
+  <p class="subtitle">Divisibility, congruence and binary representation</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 13:34:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 21:39:01 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -350,64 +350,23 @@
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, <!-- check-term-links: allow: the title of the source notes --> <!-- check-forward-crossrefs: allow: the title of the source notes --> which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The definition of “<a href="#/def-divides">divides</a>” and the observation that a definition’s “if” means “<a href="../chapters/propositional-logic.html#def-iff">if and only if</a>” <!-- check-forward-crossrefs: allow: a source note; the remark it describes says what the phrase means --> come from those notes. The <a href="#/def-divides">divisibility</a> form of <a href="#/def-congruence">congruence modulo <span class="math inline">\(n\)</span></a>, and <a href="#/rem-congruence-mod-operator">the point that congruence is not the mod operator</a>, come from the same authors’ “Contrapositive Proof” lecture notes. <!-- check-term-links: allow: the title of the source notes --> The exercises are new.</p>
+<p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The definition of “<a href="#/def-divides">divides</a>” and the observation that a definition’s “if” means “<a href="../chapters/propositional-logic.html#def-iff">if and only if</a>” come from those notes. The divisibility form of congruence modulo <span class="math inline">\(n\)</span>, and the point that congruence is not the mod operator, come from the same authors’ “Contrapositive Proof” lecture notes. The exercises are new.</p>
 </div>
 </div>
 </div>
 </section><section class="slide level2"><div id="obj-divisibility" class="objectives">
 <p>After this chapter, you can:</p>
 <ul>
-<li>check from the definition whether an <a href="#/def-integers">integer</a> is <a href="#/def-even-odd">even or odd</a>;</li>
-<li>check from the definition whether one integer <a href="#/def-divides">divides</a> another;</li>
+<li>check from the definition whether one <a href="../chapters/sets.html#def-integers">integer</a> <a href="#/def-divides">divides</a> another;</li>
 <li>find the quotient and the <a href="#/def-remainder">remainder</a> of one integer divided by another, using the <a href="#/thm-quotient-remainder">quotient-remainder theorem</a>;</li>
-<li>check whether two integers are <a href="#/def-congruence">congruent modulo</a> a <a href="#/def-positive-integer">positive integer</a>, by <a href="#/thm-congruence-divides">checking whether it divides their difference</a>.</li>
+<li>check whether two integers are <a href="#/def-congruence">congruent modulo</a> a <a href="../chapters/sets.html#def-positive-integer">positive integer</a>, by <a href="#/thm-congruence-divides">checking whether it divides their difference</a>.</li>
 </ul>
 </div>
 </section><section class="slide level2"></section><section><section id="sec-even-odd-divides" class="title-slide slide level1 center" data-number="1"><h1>
-<span class="header-section-number">1</span> Even and odd</h1>
+<span class="header-section-number">1</span> Inequalities and facts about integers</h1>
 
-</section><section class="slide level2"><div id="exr-two-k" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Two times something, plus maybe one)</strong></span> Write each of <span class="math inline">\(14\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(-7\)</span> and <span class="math inline">\(0\)</span> as <span class="math inline">\(2k\)</span> or as <span class="math inline">\(2k + 1\)</span>, for an integer <span class="math inline">\(k\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="sol-two-k" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
-<ul>
-<li>
-<span class="math inline">\(14 = 2 \cdot 7\)</span>.</li>
-<li>
-<span class="math inline">\(15 = 2 \cdot 7 + 1\)</span>.</li>
-<li>
-<span class="math inline">\(-7 = 2 \cdot (-4) + 1\)</span>.</li>
-<li>
-<span class="math inline">\(0 = 2 \cdot 0\)</span>.</li>
-</ul>
-</div>
-</section><section class="slide level2"><div id="def-integers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Integers)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/integers">integers</a></strong> <span class="citation" data-cites="wikipedia_integer"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> are the whole numbers, together with their negatives and <span class="math inline">\(0\)</span>:</p>
-<p><span id="eqn-7fde239d" class="equation-anchor-auto"><span class="math display">\[\mathbb{Z} \stackrel{\text{def}}{=}\mathopen{}\left\{\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots\right\}\mathclose{}\]</span></span></p>
-<p>An <strong>integer</strong> is an element of <span class="math inline">\(\mathbb{Z}\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="def-positive-integer" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Positive integers)</strong></span> The integers (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;1</a>) greater than <span class="math inline">\(0\)</span> are the <strong><a href="https://en.wikipedia.org/wiki/Positive_integers">positive integers</a></strong>.</p>
-</div>
-</section><section class="slide level2"><div id="def-negative-integer" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Negative integers)</strong></span> The integers (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;1</a>) less than <span class="math inline">\(0\)</span> are the <strong><a href="https://en.wikipedia.org/wiki/Negative_integers">negative integers</a></strong>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-integers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Integers and non-integers)</strong></span> &nbsp;</p>
-<ul>
-<li>
-<span class="math inline">\(-7\)</span>, <span class="math inline">\(0\)</span>, and <span class="math inline">\(12\)</span> are integers.</li>
-<li>
-<span class="math inline">\(\frac{1}{2}\)</span> and <span class="math inline">\(-2.5\)</span> are not integers.</li>
-<li>
-<span class="math inline">\(\frac{6}{3}\)</span> is an integer, because <span class="math inline">\(\frac{6}{3} = 2\)</span>.</li>
-</ul>
-</div>
 </section><section class="slide level2"><div id="def-inequality" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Inequality)</strong></span> &nbsp;</p>
-<!-- def-prose-ok: the list shows the four forms in symbols -->
-<p>An <strong>inequality</strong> is a comparison of two <a href="../chapters/expressions-algorithms.html#def-expression">expressions</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> <!-- check-forward-crossrefs: allow: an everyday word here, defined formally on a later page --> whose values are <a href="../chapters/sets.html#def-real-numbers">real numbers</a> <!-- check-forward-crossrefs: allow: an everyday term here, defined formally on a later page --> <span class="citation" data-cites="wiktionary_inequality"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, in one of the forms:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Inequality)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/inequality">inequality</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) or a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate, open sentence, propositional function</a>) that compares two expressions <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> whose values are <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, in one of the forms:</p>
 <ul>
 <li>
 <span class="math inline">\(a &lt; b\)</span> (“<span class="math inline">\(a\)</span> is less than <span class="math inline">\(b\)</span>”);</li>
@@ -418,10 +377,9 @@
 <li>
 <span class="math inline">\(a \ge b\)</span> (“<span class="math inline">\(a\)</span> is greater than or equal to <span class="math inline">\(b\)</span>”).</li>
 </ul>
-<p>It is true or false (a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>), <!-- check-forward-crossrefs: allow: the line says what the term means; the Logic pages define it --> or becomes so once its variables have values (a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a>). <!-- check-forward-crossrefs: allow: the line says what the term means; the Logic pages define it --></p>
 </div>
 </section><section class="slide level2"><div id="exm-inequality" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Inequalities)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1 (Inequalities)</strong></span> &nbsp;</p>
 <ul>
 <li>“<span class="math inline">\(3 &lt; 5\)</span>” is an inequality, and it is true.</li>
 <li>“<span class="math inline">\(5 \le 3\)</span>” is an inequality, and it is false.</li>
@@ -429,52 +387,27 @@
 <li>“<span class="math inline">\(x = 2\)</span>” is not an inequality: it is an equality.</li>
 </ul>
 </div>
-</section><section class="slide level2"><div id="def-even-odd" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Even integer)</strong></span> An integer (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;1</a>) <span class="math inline">\(n\)</span> is <strong>even</strong> <span class="citation" data-cites="wikipedia_parity_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="def-odd" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Odd integer)</strong></span> An integer (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;1</a>) <span class="math inline">\(n\)</span> is <strong>odd</strong> <span class="citation" data-cites="wikipedia_parity_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if <span class="math inline">\(n = 2k + 1\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-even-odd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Even and odd integers)</strong></span> &nbsp;</p>
-<ul>
-<li>
-<span class="math inline">\(6\)</span> is even, because <span class="math inline">\(6 = 2 \cdot 3\)</span>.</li>
-<li>
-<span class="math inline">\(0\)</span> is even, because <span class="math inline">\(0 = 2 \cdot 0\)</span>.</li>
-<li>
-<span class="math inline">\(-3\)</span> is odd, because <span class="math inline">\(-3 = 2 \cdot(-2) + 1\)</span>.</li>
-<li>
-<span class="math inline">\(7\)</span> is odd, because <span class="math inline">\(7 = 2 \cdot 3 + 1\)</span>.</li>
-<li>
-<span class="math inline">\(2.5\)</span> is neither even nor odd, because it is not an integer.</li>
-</ul>
-</div>
 </section><section class="slide level2"><div id="rem-integer-closure" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Facts about integers used in proofs). </span>These notes use two facts about the <a href="#/def-integers">integers</a> in their <a href="../chapters/direct-proof.html#def-proof">proofs</a>:</p>
+<p><span class="proof-title"><em>Remark 1</em> (Facts about integers used in proofs). </span>These notes use two facts about the <a href="../chapters/sets.html#def-integers">integers</a> in their <a href="../chapters/direct-proof.html#def-proof">proofs</a>:</p>
 <ul>
 <li>the sum, difference and product of two integers are integers, which the notes use without proof;</li>
-<li>every integer is <a href="#/def-even-odd">even</a> or <a href="#/def-odd">odd</a>, and none is both, which <a href="../chapters/induction.html#thm-even-or-odd">Theorem: Every integer is even or odd, and none is both</a>, later in these notes, proves by <a href="../chapters/induction.html#def-proof-by-induction">induction</a>.</li>
+<li>every integer is <a href="../chapters/sets.html#def-even-odd">even</a> or <a href="../chapters/sets.html#def-odd">odd</a>, and none is both, which <a href="../chapters/induction.html#thm-even-or-odd">Theorem: Every integer is even or odd, and none is both</a>, later in these notes, proves by <a href="../chapters/induction.html#def-proof-by-induction">induction</a>.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-definitions-iff" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (A definition’s “if” means “if and only if”). </span><a href="#/def-even-odd" class="quarto-xref">Definition&nbsp;5</a> says that <span class="math inline">\(n\)</span> is even “if” <span class="math inline">\(n = 2k\)</span> for some <a href="#/def-integers">integer</a> <span class="math inline">\(k\)</span>, but it means “<a href="../chapters/propositional-logic.html#def-iff">if and only if</a>”: <!-- check-forward-crossrefs: allow: the rest of the sentence says what the phrase means --> an integer is even exactly when it can be written as <span class="math inline">\(2k\)</span>. So a <a href="../chapters/direct-proof.html#def-proof">proof</a> can use a definition in both directions: <!-- check-forward-crossrefs: allow: an everyday word here, defined formally on a later page --></p>
-<ul>
-<li>to show that <span class="math inline">\(n\)</span> is even, write <span class="math inline">\(n\)</span> as <span class="math inline">\(2k\)</span>;</li>
-<li>from “<span class="math inline">\(n\)</span> is even”, conclude that <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>.</li>
-</ul>
+<p><span class="proof-title"><em>Remark 2</em> (A definition’s “if” means “if and only if”). </span><a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a> says that <span class="math inline">\(n\)</span> is even “if” <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>, but it means “if and only if” (<a href="../chapters/propositional-logic.html#def-iff">Definition: If and only if, iff</a>): an integer is even exactly when it can be written as <span class="math inline">\(2k\)</span>. So a proof can use a definition in both directions: to show that <span class="math inline">\(n\)</span> is even, write <span class="math inline">\(n\)</span> as <span class="math inline">\(2k\)</span>; and from “<span class="math inline">\(n\)</span> is even”, conclude that <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
 </div>
 </section></section><section><section id="sec-divides" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Divides</h1>
 
 </section><section class="slide level2"><div id="def-divides" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Divides)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> each be an <a href="#/def-integers">integer</a>. We say that <span class="math inline">\(a\)</span> <strong><a href="https://en.wiktionary.org/wiki/divides">divides</a></strong> <span class="math inline">\(b\)</span>, written <span class="math inline">\(a \mid b\)</span>, if <span class="math inline">\(b = a c\)</span> for some integer <span class="math inline">\(c\)</span>. When <span class="math inline">\(a\)</span> does not divide <span class="math inline">\(b\)</span>, we write <span class="math inline">\(a \nmid b\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Divides)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> each be an <a href="../chapters/sets.html#def-integers">integer</a>. We say that <span class="math inline">\(a\)</span> <strong><a href="https://en.wiktionary.org/wiki/divides">divides</a></strong> <span class="math inline">\(b\)</span>, written <span class="math inline">\(a \mid b\)</span>, if <span class="math inline">\(b = a c\)</span> for some integer <span class="math inline">\(c\)</span>. When <span class="math inline">\(a\)</span> does not divide <span class="math inline">\(b\)</span>, we write <span class="math inline">\(a \nmid b\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-divides" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Divisors and non-divisors)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 2 (Divisors and non-divisors)</strong></span> &nbsp;</p>
 <ul>
 <li>
-<span class="math inline">\(3\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(12\)</span>, <span class="math inline">\(3 \mid 12\)</span>, because <span class="math inline">\(12 = 3 \cdot 4\)</span> and <span class="math inline">\(4\)</span> is an <a href="#/def-integers">integer</a>.</li>
+<span class="math inline">\(3\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(12\)</span>, <span class="math inline">\(3 \mid 12\)</span>, because <span class="math inline">\(12 = 3 \cdot 4\)</span> and <span class="math inline">\(4\)</span> is an <a href="../chapters/sets.html#def-integers">integer</a>.</li>
 <li>
 <span class="math inline">\(-2 \mid 6\)</span>, because <span class="math inline">\(6 = (-2) \cdot (-3)\)</span>.</li>
 <li>
@@ -486,13 +419,13 @@
 <!-- no-figure: single divisibility facts -->
 </div>
 </section><section class="slide level2"><div id="rem-racket-divides" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Divisibility in Racket). </span>For a nonzero integer <code>a</code>, Racket’s <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder b a)</code></a> returns <code>0</code> exactly when <span class="math inline">\(a \mid b\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;7</a>), so <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder b a))</code></a> tests divisibility. <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 12 3))</code></a> returns <code>#t</code> and <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 13 3))</code></a> returns <code>#f</code>, as in <a href="#/exm-divides" class="quarto-xref">Example&nbsp;4</a>. <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder 12 0)</code></a> raises an error, so a Racket test of <span class="math inline">\(a \mid b\)</span> has to handle <span class="math inline">\(a = 0\)</span> on its own.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Divisibility in Racket). </span>For a nonzero integer <code>a</code>, Racket’s <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder b a)</code></a> returns <code>0</code> exactly when <span class="math inline">\(a \mid b\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;2</a>), so <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder b a))</code></a> tests divisibility. <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 12 3))</code></a> returns <code>#t</code> and <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 13 3))</code></a> returns <code>#f</code>, as in <a href="#/exm-divides" class="quarto-xref">Example&nbsp;2</a>. <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder 12 0)</code></a> raises an error, so a Racket test of <span class="math inline">\(a \mid b\)</span> has to handle <span class="math inline">\(a = 0\)</span> on its own.</p>
 </div>
 </section><section class="slide level2"><div id="exr-minus-eight" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;7</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;2</a>).</p>
 </div>
 </section><section class="slide level2"><div id="sol-minus-eight" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <ul>
 <li>
 <span class="math inline">\(23 - 8 = 15 = 5 \cdot 3\)</span>, so <span class="math inline">\(5 \mid (23 - 8)\)</span>.</li>
@@ -508,38 +441,38 @@
 <span class="header-section-number">3</span> Congruence</h1>
 
 </section><section class="slide level2"><div id="exr-cookie-boxes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Cookies left over after filling boxes)</strong></span> A baker has <span class="math inline">\(53\)</span> cookies and boxes that hold <span class="math inline">\(12\)</span> cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Cookies left over after filling boxes)</strong></span> A baker has <span class="math inline">\(53\)</span> cookies and boxes that hold <span class="math inline">\(12\)</span> cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.</p>
 <p>How many cookies are left?</p>
 </div>
 </section><section class="slide level2"><div id="sol-cookie-boxes" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(5\)</span> cookies are left. Four full boxes hold <span class="math inline">\(4 \cdot 12 = 48\)</span> cookies, and the other <span class="math inline">\(5\)</span> are too few for a fifth box: <span id="eq-cookie-boxes"><span class="math display">\[53 = 4 \cdot 12 + 5. \tag{1}\]</span></span></p>
-<p><a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a> says that dividing any <a href="#/def-integers">integer</a> by a <a href="#/def-positive-integer">positive integer</a> works this way. It gives one quotient, here the <span class="math inline">\(4\)</span> boxes, and one <a href="#/def-remainder">remainder</a>, here the <span class="math inline">\(5\)</span> cookies left.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(5\)</span> cookies are left. Four full boxes hold <span class="math inline">\(4 \cdot 12 = 48\)</span> cookies, and the other <span class="math inline">\(5\)</span> are too few for a fifth box: <span id="eq-cookie-boxes"><span class="math display">\[53 = 4 \cdot 12 + 5. \tag{1}\]</span></span></p>
+<p><a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a> says that dividing any <a href="../chapters/sets.html#def-integers">integer</a> by a <a href="../chapters/sets.html#def-positive-integer">positive integer</a> works this way. It gives one quotient, here the <span class="math inline">\(4\)</span> boxes, and one <a href="#/def-remainder">remainder</a>, here the <span class="math inline">\(5\)</span> cookies left.</p>
 </div>
 </section><section class="slide level2"><div id="thm-quotient-remainder" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Each integer is <span class="math inline">\(a = q n + r\)</span> for exactly one pair of integers <span class="math inline">\(q\)</span> and <span class="math inline">\(r\)</span> with <span class="math inline">\(r\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(n - 1\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> be an <a href="#/def-integers">integer</a>, and let <span class="math inline">\(n\)</span> be a <a href="#/def-positive-integer">positive integer</a>. Then there is exactly one pair of integers <span class="math inline">\(q\)</span> and <span class="math inline">\(r\)</span> with</p>
+<p><span class="theorem-title"><strong>Theorem 1 (Each integer is <span class="math inline">\(a = q n + r\)</span> for exactly one pair of integers <span class="math inline">\(q\)</span> and <span class="math inline">\(r\)</span> with <span class="math inline">\(r\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(n - 1\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and let <span class="math inline">\(n\)</span> be a <a href="../chapters/sets.html#def-positive-integer">positive integer</a>. Then there is exactly one pair of integers <span class="math inline">\(q\)</span> and <span class="math inline">\(r\)</span> with</p>
 <p><span id="eq-quotient-remainder"><span class="math display">\[
 a = q n + r
 \quad \text{and} \quad
 r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 \tag{2}\]</span></span></p>
-<p><span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+<p><span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-remainder" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Remainder, <span class="math inline">\({a \bmod n}\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> be an <a href="#/def-integers">integer</a>, and let <span class="math inline">\(n\)</span> be a <a href="#/def-positive-integer">positive integer</a>. The <strong>remainder of <span class="math inline">\(a\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\({a \bmod n}\)</span> <span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, is the one integer <span class="math inline">\(r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}\)</span> with <span class="math inline">\(a = q n + r\)</span> for some integer <span class="math inline">\(q\)</span>, which exists and is unique by <a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a>:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Remainder, <span class="math inline">\({a \bmod n}\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and let <span class="math inline">\(n\)</span> be a <a href="../chapters/sets.html#def-positive-integer">positive integer</a>. The <strong>remainder of <span class="math inline">\(a\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\({a \bmod n}\)</span> <span class="citation" data-cites="wikipedia_euclidean_division"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, is the one integer <span class="math inline">\(r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}\)</span> with <span class="math inline">\(a = q n + r\)</span> for some integer <span class="math inline">\(q\)</span>, which exists and is unique by <a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a>:</p>
 <p><span id="eq-remainder"><span class="math display">\[
 {a \bmod n} \stackrel{\text{def}}{=}r
 \tag{3}\]</span></span></p>
 <p>That integer <span class="math inline">\(q\)</span> is called the quotient of <span class="math inline">\(a\)</span> divided by <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-negative-remainder" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The remainder of a negative integer)</strong></span> Find <span class="math inline">\({-17 \bmod 6}\)</span>, the <a href="#/def-remainder">remainder of <span class="math inline">\(-17\)</span> modulo <span class="math inline">\(6\)</span></a>.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (The remainder of a negative integer)</strong></span> Find <span class="math inline">\({-17 \bmod 6}\)</span>, the <a href="#/def-remainder">remainder of <span class="math inline">\(-17\)</span> modulo <span class="math inline">\(6\)</span></a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-negative-remainder" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\({-17 \bmod 6} = 1\)</span>, because <span class="math inline">\(-17 = (-3) \cdot 6 + 1\)</span> and <span class="math inline">\(1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\({-17 \bmod 6} = 1\)</span>, because <span class="math inline">\(-17 = (-3) \cdot 6 + 1\)</span> and <span class="math inline">\(1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}\)</span>.</p>
 <p>Writing <span class="math inline">\(-17 = (-2) \cdot 6 + (-5)\)</span> does not give the <a href="#/def-remainder">remainder</a>, because <span class="math inline">\(-5 &lt; 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-remainder" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Remainders modulo <span class="math inline">\(5\)</span>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (Remainders modulo <span class="math inline">\(5\)</span>)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <span class="math inline">\(17 = 3 \cdot 5 + 2\)</span> and <span class="math inline">\(2 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}\)</span>, so <span class="math inline">\({17 \bmod 5} = 2\)</span> (<a href="#/def-remainder">remainder</a>).</li>
@@ -549,18 +482,18 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 <!-- no-figure: two single remainders -->
 </div>
 </section><section class="slide level2"><div id="exr-same-weekday" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Dates that fall on the same weekday)</strong></span> January 5, 2027 is a Tuesday. Weekdays repeat every <span class="math inline">\(7\)</span> days.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Dates that fall on the same weekday)</strong></span> January 5, 2027 is a Tuesday. Weekdays repeat every <span class="math inline">\(7\)</span> days.</p>
 <p>Which of the dates January 12, January 20, and January 26 are also Tuesdays?</p>
 </div>
 </section><section class="slide level2"><div id="sol-same-weekday" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>January 12 and January 26. They come <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> days after January 5, and <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.</p>
-<p>Dividing by <span class="math inline">\(7\)</span> gives the same answer. The days <span class="math inline">\(5\)</span>, <span class="math inline">\(12\)</span>, and <span class="math inline">\(26\)</span> all have <a href="#/def-remainder">remainder <span class="math inline">\(5\)</span> modulo <span class="math inline">\(7\)</span></a>, but <span class="math inline">\(20 = 2 \cdot 7 + 6\)</span> does not. Weekdays repeat every <span class="math inline">\(7\)</span> days, so two dates in one month fall on the same weekday exactly when their day numbers have the same remainder modulo <span class="math inline">\(7\)</span>. Two such <a href="#/def-integers">integers</a> are called <a href="#/def-congruence">congruent modulo <span class="math inline">\(7\)</span></a>.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>January 12 and January 26. They come <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> days after January 5, and <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.</p>
+<p>Dividing by <span class="math inline">\(7\)</span> gives the same answer. The days <span class="math inline">\(5\)</span>, <span class="math inline">\(12\)</span>, and <span class="math inline">\(26\)</span> all have <a href="#/def-remainder">remainder <span class="math inline">\(5\)</span> modulo <span class="math inline">\(7\)</span></a>, but <span class="math inline">\(20 = 2 \cdot 7 + 6\)</span> does not. Weekdays repeat every <span class="math inline">\(7\)</span> days, so two dates in one month fall on the same weekday exactly when their day numbers have the same remainder modulo <span class="math inline">\(7\)</span>. Two such <a href="../chapters/sets.html#def-integers">integers</a> are called <a href="#/def-congruence">congruent modulo <span class="math inline">\(7\)</span></a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-congruence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Congruence modulo <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="#/def-integers">integers</a>, and let <span class="math inline">\(n\)</span> be a <a href="#/def-positive-integer">positive integer</a>. We say that <span class="math inline">\(a\)</span> is <strong>congruent to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\(a \equiv b \pmod{n}\)</span>, if <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> have the same <a href="#/def-remainder">remainder</a> modulo <span class="math inline">\(n\)</span>, that is, if <span class="math inline">\({a \bmod n} = {b \bmod n}\)</span> <span class="citation" data-cites="wikipedia_modular_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. When <span class="math inline">\(a\)</span> is not congruent to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span>, we write <span class="math inline">\(a \not\equiv b \pmod{n}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Congruence modulo <span class="math inline">\(n\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>, and let <span class="math inline">\(n\)</span> be a <a href="../chapters/sets.html#def-positive-integer">positive integer</a>. We say that <span class="math inline">\(a\)</span> is <strong>congruent to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span></strong>, written <span class="math inline">\(a \equiv b \pmod{n}\)</span>, if <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> have the same <a href="#/def-remainder">remainder</a> modulo <span class="math inline">\(n\)</span>, that is, if <span class="math inline">\({a \bmod n} = {b \bmod n}\)</span> <span class="citation" data-cites="wikipedia_modular_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. When <span class="math inline">\(a\)</span> is not congruent to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span>, we write <span class="math inline">\(a \not\equiv b \pmod{n}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-congruence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Clock arithmetic)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Clock arithmetic)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <span class="math inline">\(17\)</span> is <a href="#/def-congruence">congruent to <span class="math inline">\(5\)</span> modulo <span class="math inline">\(12\)</span></a>, <span class="math inline">\(17 \equiv 5 \pmod{12}\)</span>, because <span class="math inline">\(17 = 1 \cdot 12 + 5\)</span> and <span class="math inline">\(5 = 0 \cdot 12 + 5\)</span>, so <span class="math inline">\({17 \bmod 12} = 5 = {5 \bmod 12}\)</span> (<a href="#/def-remainder">remainder</a>). On a 12-hour clock, hour 17 is 5 o’clock.</li>
@@ -569,7 +502,7 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 </ul>
 <!-- no-figure: two single congruences -->
 </div>
-</section><section class="slide level2"><p><a href="#/fig-remainders-mod-five" class="quarto-xref">Figure&nbsp;1</a> lays out the <a href="#/def-integers">integers</a> by their <a href="#/def-remainder">remainders</a> modulo <span class="math inline">\(5\)</span>, so each column holds integers that are <a href="#/def-congruence">congruent</a> to each other.</p>
+</section><section class="slide level2"><p><a href="#/fig-remainders-mod-five" class="quarto-xref">Figure&nbsp;1</a> lays out the <a href="../chapters/sets.html#def-integers">integers</a> by their <a href="#/def-remainder">remainders</a> modulo <span class="math inline">\(5\)</span>, so each column holds integers that are <a href="#/def-congruence">congruent</a> to each other.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="dv">5</span></span>
 <span id="cb1-2"><a aria-label="2"></a>integers <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">value =</span> <span class="sc">-</span><span class="dv">10</span><span class="sc">:</span><span class="dv">19</span>)</span>
 <span id="cb1-3"><a aria-label="3"></a>integers<span class="sc">$</span>remainder <span class="ot">&lt;-</span> integers<span class="sc">$</span>value <span class="sc">%%</span> n</span>
@@ -596,12 +529,12 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 <span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">panel.grid =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-remainders-mod-five" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-remainders-mod-five-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Each of the <a href="#/def-integers">integers</a> from <span class="math inline">\(-10\)</span> to <span class="math inline">\(19\)</span> sits in the row of its quotient on division by <span class="math inline">\(5\)</span> and the column of its <a href="#/def-remainder">remainder</a>. The two highlighted integers are the ones in <a href="#/exm-remainder" class="quarto-xref">Example&nbsp;5</a>: <span class="math inline">\(17\)</span> has remainder <span class="math inline">\(2\)</span>, and <span class="math inline">\(-7\)</span> has remainder <span class="math inline">\(3\)</span>.
+Figure&nbsp;1: Each of the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-10\)</span> to <span class="math inline">\(19\)</span> sits in the row of its quotient on division by <span class="math inline">\(5\)</span> and the column of its <a href="#/def-remainder">remainder</a>. The two highlighted integers are the ones in <a href="#/exm-remainder" class="quarto-xref">Example&nbsp;3</a>: <span class="math inline">\(17\)</span> has remainder <span class="math inline">\(2\)</span>, and <span class="math inline">\(-7\)</span> has remainder <span class="math inline">\(3\)</span>.
 </figcaption><div aria-describedby="fig-remainders-mod-five-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divisibility_files/figure-html/remainders-mod-five-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each of the integers from -10 to 19 sits in the row of its quotient on division by 5 and the column of its remainder. The two highlighted integers are the ones in Example&nbsp;5: 17 has remainder 2, and -7 has remainder 3."><img data-src="divisibility_files/figure-html/remainders-mod-five-plot-1.png" alt="A grid of the integers from -10 to 19 in six rows and five columns. Each row holds five consecutive integers, from -10 to -6 in the bottom row up to 15 to 19 in the top row. The column is the remainder modulo 5, from 0 on the left to 4 on the right, and the row is the quotient, from -2 at the bottom to 3 at the top. The integer 17 sits in the top row, in the column for remainder 2, and -7 sits in the bottom row, in the column for remainder 3; both are highlighted." width="480"></a></p>
+<figure><p><a href="divisibility_files/figure-html/remainders-mod-five-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each of the integers from -10 to 19 sits in the row of its quotient on division by 5 and the column of its remainder. The two highlighted integers are the ones in Example&nbsp;3: 17 has remainder 2, and -7 has remainder 3."><img data-src="divisibility_files/figure-html/remainders-mod-five-plot-1.png" alt="A grid of the integers from -10 to 19 in six rows and five columns. Each row holds five consecutive integers, from -10 to -6 in the bottom row up to 15 to 19 in the top row. The column is the remainder modulo 5, from 0 on the left to 4 on the right, and the row is the quotient, from -2 at the bottom to 3 at the top. The integer 17 sits in the top row, in the column for remainder 2, and -7 sits in the bottom row, in the column for remainder 3; both are highlighted." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -610,7 +543,7 @@ Figure&nbsp;1: Each of the <a href="#/def-integers">integers</a> from <span clas
 </figure>
 </div>
 </section><section class="slide level2"><div id="thm-congruence-divides" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Two integers are congruent modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n \mid (a - b)\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="#/def-integers">integers</a>, and let <span class="math inline">\(n\)</span> be a <a href="#/def-positive-integer">positive integer</a>. Then <span class="math inline">\(a\)</span> is <a href="#/def-congruence">congruent</a> to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(a - b\)</span> <span class="citation" data-cites="wikipedia_modular_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (Two integers are congruent modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n \mid (a - b)\)</span>)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>, and let <span class="math inline">\(n\)</span> be a <a href="../chapters/sets.html#def-positive-integer">positive integer</a>. Then <span class="math inline">\(a\)</span> is <a href="#/def-congruence">congruent</a> to <span class="math inline">\(b\)</span> modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(a - b\)</span> <span class="citation" data-cites="wikipedia_modular_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
 <p><span id="eq-congruence-divides"><span class="math display">\[
 \mathopen{}\left(a \equiv b \pmod{n}\right)\mathclose{}
 \iff
@@ -618,15 +551,15 @@ Figure&nbsp;1: Each of the <a href="#/def-integers">integers</a> from <span clas
 \tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-minus-eight-congruences" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;2</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;1</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
 <!-- no-figure: four single congruences -->
 </div>
 </section><section class="slide level2"><div id="exr-congruent-to-four" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Integers congruent to <span class="math inline">\(4\)</span> modulo <span class="math inline">\(7\)</span>)</strong></span> Consider the <a href="#/def-integers">integers</a> <span class="math inline">\(-3\)</span>, <span class="math inline">\(11\)</span>, and <span class="math inline">\(30\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Integers congruent to <span class="math inline">\(4\)</span> modulo <span class="math inline">\(7\)</span>)</strong></span> Consider the <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(-3\)</span>, <span class="math inline">\(11\)</span>, and <span class="math inline">\(30\)</span>.</p>
 <p>Which of them are <a href="#/def-congruence">congruent to <span class="math inline">\(4\)</span> modulo <span class="math inline">\(7\)</span></a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-congruent-to-four" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span><span class="math inline">\(-3\)</span> and <span class="math inline">\(11\)</span> are, but <span class="math inline">\(30\)</span> is not. By <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, it is enough to subtract <span class="math inline">\(4\)</span> from each <a href="#/def-integers">integer</a> and check whether <span class="math inline">\(7\)</span> <a href="#/def-divides">divides</a> what is left:</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\(-3\)</span> and <span class="math inline">\(11\)</span> are, but <span class="math inline">\(30\)</span> is not. By <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, it is enough to subtract <span class="math inline">\(4\)</span> from each <a href="../chapters/sets.html#def-integers">integer</a> and check whether <span class="math inline">\(7\)</span> <a href="#/def-divides">divides</a> what is left:</p>
 <ul>
 <li>
 <span class="math inline">\(-3 - 4 = -7 = 7 \cdot(-1)\)</span>, so <span class="math inline">\(-3 \equiv 4 \pmod{7}\)</span>.</li>
@@ -636,33 +569,36 @@ Figure&nbsp;1: Each of the <a href="#/def-integers">integers</a> from <span clas
 <span class="math inline">\(30 - 4 = 26\)</span>. Since <span class="math inline">\(7 \cdot 3 = 21 &lt; 26 &lt; 28 = 7 \cdot 4\)</span>, no integer <span class="math inline">\(c\)</span> has <span class="math inline">\(7 c = 26\)</span>, so <span class="math inline">\(30 \not\equiv 4 \pmod{7}\)</span>.</li>
 </ul>
 </div>
+</section><section class="slide level2"><div id="rem-congruence-notation" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Two meanings of <span class="math inline">\(\equiv\)</span>). </span>The symbol <span class="math inline">\(\equiv\)</span> also means <a href="../chapters/equivalence-negation.html#def-logically-equivalent">logical equivalence</a>. The “<span class="math inline">\((\operatorname{mod} n)\)</span>” after it says which meaning is in use: <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a statement about two integers, and <span class="math inline">\(P \equiv Q\)</span> is a statement about two propositions.</p>
+</div>
 </section><section class="slide level2"><div id="rem-congruence-mod-operator" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Congruence is not the mod operator). </span><a href="#/def-congruence">Congruence</a> compares two <a href="#/def-remainder">remainders</a>, and the <a href="https://en.wikipedia.org/wiki/Modulo">mod operator</a> of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29" class="racket-doc-link" title="modulo in the Racket documentation"><code>(modulo 23 5)</code></a> is the number <span class="math inline">\(3\)</span>, which is <span class="math inline">\({23 \bmod 5}\)</span>, while <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>, <!-- check-forward-crossrefs: allow: the next line says what the term means --> which is true or false.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Congruence is not the mod operator). </span><a href="#/def-congruence">Congruence</a> compares two <a href="#/def-remainder">remainders</a>, and the mod operator of a programming language computes one remainder, so congruence and the mod operator differ. In Racket, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._modulo%29%29" class="racket-doc-link" title="modulo in the Racket documentation"><code>(modulo 23 5)</code></a> is the number <span class="math inline">\(3\)</span>, which is <span class="math inline">\({23 \bmod 5}\)</span>, while <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span> is a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>, which is true or false.</p>
 </div>
 </section></section><section><section id="sec-binary-representation" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Binary representation</h1>
 
 </section><section class="slide level2"><div id="exr-balance-weights" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Weighing with powers of two)</strong></span> A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Weighing with powers of two)</strong></span> A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.</p>
 <p>Which of the weights together weigh exactly 13 grams?</p>
 </div>
 </section><section class="slide level2"><div id="sol-balance-weights" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Three weights work: 8, 4, and 1 grams, since <span class="math inline">\(8 + 4 + 1 = 13\)</span>. Giving each weight a factor,</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>Three weights work: 8, 4, and 1 grams, since <span class="math inline">\(8 + 4 + 1 = 13\)</span>. Giving each weight a factor,</p>
 <p><span id="eq-balance-weights"><span class="math display">\[
 13 = 1 \cdot 8 + 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1.
 \tag{5}\]</span></span></p>
 <p>Each factor 1 marks a weight on the pan, and the factor 0 marks the weight left off.</p>
 </div>
 </section><section class="slide level2"><div id="def-binary-representation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Binary representation)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 5 (Binary representation)</strong></span> &nbsp;</p>
 <!-- no-figure: a way of writing an integer, with no shape or graph to draw -->
-<p>A <strong>binary representation</strong> of a <a href="#/def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> is a choice of digits from <span class="math inline">\(d_k\)</span> down to <span class="math inline">\(d_0\)</span> such that each digit is 1 or 0, the first digit <span class="math inline">\(d_k\)</span> is 1, and <a href="#/eq-binary-representation" class="quarto-xref">Equation&nbsp;6</a> holds <span class="citation" data-cites="wikipedia_binary_number"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p>A <strong>binary representation</strong> of a <a href="../chapters/sets.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span> is a choice of digits from <span class="math inline">\(d_k\)</span> down to <span class="math inline">\(d_0\)</span> such that each digit is 1 or 0, the first digit <span class="math inline">\(d_k\)</span> is 1, and <a href="#/eq-binary-representation" class="quarto-xref">Equation&nbsp;6</a> holds <span class="citation" data-cites="wikipedia_binary_number"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
 <p><span id="eq-binary-representation"><span class="math display">\[
 n = d_k 2^k + \cdots + d_1 2 + d_0.
 \tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-binary-six" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (The binary representation of 6)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (The binary representation of 6)</strong></span> &nbsp;</p>
 <!-- no-figure: one integer and its digits; there is no data or function to plot -->
 <p>The <a href="#/def-binary-representation">binary representation</a> of 6 is 110, because</p>
 <p><span id="eq-binary-six"><span class="math display">\[
@@ -670,15 +606,15 @@ n = d_k 2^k + \cdots + d_1 2 + d_0.
 \tag{7}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-binary-digit" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Binary digit)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 6 (Binary digit)</strong></span> &nbsp;</p>
 <!-- no-figure: a way of writing an integer, with no shape or graph to draw -->
 <!-- def-prose-ok: a binary digit is a name for an entry of a list, with no formula of its own -->
-<p>A <strong>binary digit</strong> is one of the digits 0 and 1 of a <a href="#/def-binary-representation">binary representation</a>, whose digits are placed side by side: <span class="math inline">\(d_k d_{k - 1} \cdots d_1 d_0\)</span> <span class="citation" data-cites="wiktionary_binary_digit"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>A <strong>binary digit</strong> is one of the digits 0 and 1 of a <a href="#/def-binary-representation">binary representation</a>, whose digits are placed side by side: <span class="math inline">\(d_k d_{k - 1} \cdots d_1 d_0\)</span> <span class="citation" data-cites="wiktionary_binary_digit"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-binary-six-division" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Finding the binary digits of 6 by division)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Finding the binary digits of 6 by division)</strong></span> &nbsp;</p>
 <!-- no-figure: three divisions of small integers; there is no data or function to plot -->
-<p>The <a href="#/def-binary-digit">binary digits</a> of 6 in <a href="#/exm-binary-six" class="quarto-xref">Example&nbsp;8</a> are the <a href="#/def-remainder">remainders</a> of repeated division by 2, read from the last division to the first:</p>
+<p>The <a href="#/def-binary-digit">binary digits</a> of 6 in <a href="#/exm-binary-six" class="quarto-xref">Example&nbsp;6</a> are the <a href="#/def-remainder">remainders</a> of repeated division by 2, read from the last division to the first:</p>
 <p><span id="eq-binary-six-division"><span class="math display">\[
 \begin{aligned}
 6 &amp;= 2 \cdot 3 + 0 &amp;&amp; \text{(last digit 0)}
@@ -690,38 +626,23 @@ n = d_k 2^k + \cdots + d_1 2 + d_0.
 </section><section class="slide level2"></section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_integer" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Integer — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Integer">https://en.wikipedia.org/wiki/Integer</a>
-</div>
-</div>
-<div id="ref-wiktionary_inequality" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div>
-<div class="csl-right-inline">Wiktionary contributors, <span>“Inequality — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/inequality">https://en.wiktionary.org/wiki/inequality</a>
-</div>
-</div>
-<div id="ref-wikipedia_parity_mathematics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Parity (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Parity_(mathematics)">https://en.wikipedia.org/wiki/Parity_(mathematics)</a>
-</div>
-</div>
 <div id="ref-wikipedia_euclidean_division" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[1] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Euclidean division — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Euclidean_division">https://en.wikipedia.org/wiki/Euclidean_division</a>
 </div>
 </div>
 <div id="ref-wikipedia_modular_arithmetic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Modular arithmetic — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Modular_arithmetic">https://en.wikipedia.org/wiki/Modular_arithmetic</a>
 </div>
 </div>
 <div id="ref-wikipedia_binary_number" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Binary number — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Binary_number">https://en.wikipedia.org/wiki/Binary_number</a>
 </div>
 </div>
 <div id="ref-wiktionary_binary_digit" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Binary digit — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/binary_digit">https://en.wiktionary.org/wiki/binary_digit</a>
 </div>
 </div>

@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -69,7 +69,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Union of a family of sets)** Let $I$ be a set of indices, such as $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ or $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and let $A_i$ be a set for each $i \in I$. The **union** of the sets $A_i$, written $\bigcup_{i \in I} A_i$, is the set of elements that are in at least one $A_i$. For $I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$, it is also written $\bigcup_{i=1}^{n} A_i$ or $A_1 \cup \cdots \cup A_n$, and for $I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, it is written $\bigcup_{i=1}^{\infty} A_i$.
+> **Definition 2 (Union of a family of sets)** Let $I$ be a [set of indices](../chapters/subsets.llms.md#def-index-set), such as $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ or $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and let $A_i$ be a [set](../chapters/sets.llms.md#def-set) for each $i \in I$. The **union** of the sets $A_i$, written $\bigcup_{i \in I} A_i$, is the set of [elements](../chapters/sets.llms.md#def-element) that are in at least one $A_i$. For $I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$, it is also written $\bigcup_{i=1}^{n} A_i$ or $A_1 \cup \cdots \cup A_n$, and for $I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, it is written $\bigcup_{i=1}^{\infty} A_i$.
 
 > **NOTE:**
 >
@@ -87,7 +87,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Intersection of a family of sets)** Let $I$ be a nonempty set of indices, such as $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ or $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and let $A_i$ be a set for each $i \in I$. The **intersection** of the sets $A_i$, written $\bigcap_{i \in I} A_i$, is the set of elements that are in every $A_i$. For $I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$, it is also written $\bigcap_{i=1}^{n} A_i$ or $A_1 \cap \cdots \cap A_n$, and for $I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, it is written $\bigcap_{i=1}^{\infty} A_i$.
+> **Definition 4 (Intersection of a family of sets)** Let $I$ be a nonempty [set of indices](../chapters/subsets.llms.md#def-index-set), such as $\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$ or $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and let $A_i$ be a [set](../chapters/sets.llms.md#def-set) for each $i \in I$. The **intersection** of the sets $A_i$, written $\bigcap_{i \in I} A_i$, is the set of [elements](../chapters/sets.llms.md#def-element) that are in every $A_i$. For $I = \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$, it is also written $\bigcap_{i=1}^{n} A_i$ or $A_1 \cap \cdots \cap A_n$, and for $I = \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, it is written $\bigcap_{i=1}^{\infty} A_i$.
 
 > **NOTE:**
 >
@@ -184,11 +184,11 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (A universal set for the even integers)** For the [set](../chapters/sets.llms.md#def-set) of [even integers](../chapters/divisibility.llms.md#def-even-odd), the [universal set](#def-universal-set) might be the set of all [integers](../chapters/divisibility.llms.md#def-integers). Then the [complement](#def-complement) is the set of [odd integers](../chapters/divisibility.llms.md#def-odd) ([Figure 1](#fig-universal-set)).
+> **Example 3 (A universal set for the even integers)** For the [set](../chapters/sets.llms.md#def-set) of [even integers](../chapters/sets.llms.md#def-even-odd), the [universal set](#def-universal-set) might be the set of all [integers](../chapters/sets.llms.md#def-integers). Then the [complement](#def-complement) is the set of [odd integers](../chapters/sets.llms.md#def-odd) ([Figure 1](#fig-universal-set)).
 >
 > [![A shaded rectangle labeled with the set of all integers holds an unshaded circle labeled E. The even numbers -2, 0, 4 and 6 are inside the circle. The odd numbers -3, 1, 5 and 9 are outside it, in the shaded part, which is labeled as the complement of E.](set-operations_files/figure-html/universal-set-plot-1.png)](set-operations_files/figure-html/universal-set-plot-1.png "Figure 1: The even integers, E, in the universal set of all integers, with a few numbers written in. The shaded region is the complement, E^c.")
 >
-> Figure 1: The [even integers](../chapters/divisibility.llms.md#def-even-odd), $E$, in the [universal set](#def-universal-set) of all [integers](../chapters/divisibility.llms.md#def-integers), with a few numbers written in. The shaded region is the [complement](#def-complement), $E^c$.
+> Figure 1: The [even integers](../chapters/sets.llms.md#def-even-odd), $E$, in the [universal set](#def-universal-set) of all [integers](../chapters/sets.llms.md#def-integers), with a few numbers written in. The shaded region is the [complement](#def-complement), $E^c$.
 
 > **NOTE:**
 >
@@ -228,7 +228,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > **Exercise 6 (The region of a Venn diagram that holds** $9$)  
 >
-> A [Venn diagram](#def-venn-diagram) has a circle for the [set](../chapters/sets.llms.md#def-set) $E$ of [even integers](../chapters/divisibility.llms.md#def-even-odd) and a circle for the set $T$ of multiples of $3$, inside a rectangle for $\mathbb{Z}$.
+> A [Venn diagram](#def-venn-diagram) has a circle for the [set](../chapters/sets.llms.md#def-set) $E$ of [even integers](../chapters/sets.llms.md#def-even-odd) and a circle for the set $T$ of multiples of $3$, inside a rectangle for $\mathbb{Z}$.
 >
 > Which region holds $9$?
 
@@ -239,13 +239,13 @@ Last modified: 2026-12-29 13:34:42 (PST)
 > $9$ is in circle $T$ and outside circle $E$, as [Figure 3](#fig-venn-region) shows:
 >
 > - $9 = 3 \cdot 3$ is a multiple of $3$, so $9 \in T$;
-> - $9$ is not [even](../chapters/divisibility.llms.md#def-even-odd), so $9 \notin E$.
+> - $9$ is not [even](../chapters/sets.llms.md#def-even-odd), so $9 \notin E$.
 >
 > That region is the [set difference](#def-set-difference) $T \setminus E$.
 >
 > [![A Venn diagram inside a rectangle labeled Z. Two circles overlap: E on the left and T on the right. The number 4 is in E only, 6 is in the overlap, 9 is in T only, in the shaded part, and 5 is outside both circles.](set-operations_files/figure-html/venn-region-plot-1.png)](set-operations_files/figure-html/venn-region-plot-1.png "Figure 3: A Venn diagram of the even integers, E, and the multiples of 3, T, with one number written in each region. The shaded region, T \setminus E, holds 9.")
 >
-> Figure 3: A [Venn diagram](#def-venn-diagram) of the [even integers](../chapters/divisibility.llms.md#def-even-odd), $E$, and the multiples of $3$, $T$, with one number written in each region. The shaded region, $T \setminus E$, holds $9$.
+> Figure 3: A [Venn diagram](#def-venn-diagram) of the [even integers](../chapters/sets.llms.md#def-even-odd), $E$, and the multiples of $3$, $T$, with one number written in each region. The shaded region, $T \setminus E$, holds $9$.
 
 > **NOTE:**
 >

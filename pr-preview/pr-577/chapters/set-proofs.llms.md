@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -66,7 +66,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 1 (Filter in either order)** A [data pipeline](https://en.wikipedia.org/wiki/Pipeline_(software)) takes the [list](../chapters/recursion.llms.md#def-list) of [integers](../chapters/divisibility.llms.md#def-integers) $3, 8, 12, 15, 20, 27, 30$ and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the [odd](../chapters/divisibility.llms.md#def-odd) numbers among those (each step is a [filter](https://en.wikipedia.org/wiki/Filter_(higher-order_function))). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?
+> **Exercise 1 (Filter in either order)** A [data pipeline](https://en.wikipedia.org/wiki/Pipeline_(software)) takes the [list](../chapters/recursion.llms.md#def-list) of [integers](../chapters/sets.llms.md#def-integers) $3, 8, 12, 15, 20, 27, 30$ and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the [odd](../chapters/sets.llms.md#def-odd) numbers among those (each step is a [filter](https://en.wikipedia.org/wiki/Filter_(higher-order_function))). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?
 
 > **NOTE:**
 >
@@ -163,7 +163,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (Subsets of subsets)** Let $A$, $B$ and $C$ be sets. If $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$.
+> **Theorem 1 (A subset of a subset is a subset )** If a [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$, and $B$ is a subset of a set $C$, then $A$ is a subset of $C$:
+>
+> $$\mathopen{}\left((A \subseteq B) \land (B \subseteq C)\right)\mathclose{} \Rightarrow (A \subseteq C) \tag{1}$$
 
 > **NOTE:**
 >
@@ -237,7 +239,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 2 (Equal sets are subsets of each other)** Let $A$ and $B$ be sets. Then $A = B$ if and only if $A \subseteq B$ and $B \subseteq A$.
+> **Theorem 2 (Equal sets are subsets of each other)** Two [sets](../chapters/sets.llms.md#def-set) $A$ and $B$ are [equal](../chapters/sets.llms.md#def-set-equality) [if and only if](../chapters/propositional-logic.llms.md#def-iff) each is a [subset](../chapters/subsets.llms.md#def-subset) of the other:
+>
+> $$(A = B) \Leftrightarrow \mathopen{}\left((A \subseteq B) \land (B \subseteq A)\right)\mathclose{} \tag{2}$$
 
 > **NOTE:**
 >
@@ -273,14 +277,16 @@ flowchart TB
 >
 > ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)).
 >
-> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
-> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/sets.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
 >
 > Either way, $x$ is in the left-hand side. So the two sets are equal ([Theorem 2](#thm-double-inclusion)).
 
 > **NOTE:**
 >
-> **Theorem 3 (A subset is its own intersection)** Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \cap B = A$.
+> **Theorem 3 (A subset is its own intersection )** A [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$ [if and only if](../chapters/propositional-logic.llms.md#def-iff) the [intersection](../chapters/set-operations.llms.md#def-intersection) of $A$ and $B$ is [equal](../chapters/sets.llms.md#def-set-equality) to $A$:
+>
+> $$(A \subseteq B) \Leftrightarrow (A \cap B = A) \tag{3}$$
 
 > **NOTE:**
 >
@@ -624,7 +630,7 @@ flowchart TB
 > $$L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}},
 > \qquad
 > M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}
-> \tag{1}$$
+> \tag{4}$$
 >
 > ([Definition: Set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), [Definition: Set-builder notation](../chapters/sets.llms.md#def-set-builder), [Definition: Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product)).
 >
@@ -644,7 +650,7 @@ flowchart TB
 >
 > An **[implicit](https://en.wiktionary.org/wiki/implicit) [description](https://en.wiktionary.org/wiki/description)**, also called a **[constraint](https://en.wiktionary.org/wiki/constraint)-[based](https://en.wiktionary.org/wiki/based) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the elements of a known set $A$ that pass a test ${P\mathopen{}\left(x\right)\mathclose{}}$, in [set-builder notation](../chapters/sets.llms.md#def-set-builder):
 >
-> $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{2}$$
+> $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{5}$$
 
 > **NOTE:**
 >
@@ -695,7 +701,7 @@ Figure 6: The line $y= 2x+ 1$ of [Example 15](#exm-implicit-description), with
 >
 > **Definition 3 (Generative description, parametric description, explicit description)** A **[generative](https://en.wiktionary.org/wiki/generative) [description](https://en.wiktionary.org/wiki/description)**, also called a **[parametric](https://en.wiktionary.org/wiki/parametric) [description](https://en.wiktionary.org/wiki/description)** or an **[explicit](https://en.wiktionary.org/wiki/explicit) [description](https://en.wiktionary.org/wiki/description)**, of a [set](../chapters/sets.llms.md#def-set) $S$ writes $S$ as the objects that a rule ${f\mathopen{}\left(t\right)\mathclose{}}$ gives for the elements $t$ of a set $T$, in [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression):
 >
-> $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{3}$$
+> $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{6}$$
 
 > **NOTE:**
 >

@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -77,9 +77,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
+> *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/sets.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
 >
-> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $x + y$ is not odd.
+> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $x + y$ is not odd.
 >
 > That proves “if $x = y$, then $x + y$ is not odd”. Why proving this proposition proves the one we were asked about is the subject of this section.
 
@@ -111,7 +111,7 @@ flowchart TB
 > The [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: A true proposition with a false converse](../chapters/propositional-logic.llms.md#exm-converse) has:
 >
 > - converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)): “if $n$ is even, then $n$ is a multiple of $4$”, which is false;
-> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/divisibility.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
+> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/sets.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
 
 > **NOTE:**
 >
@@ -239,7 +239,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/divisibility.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
+> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/sets.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
 >
 > $$\begin{aligned}
 > 2j &= 2k + 1
@@ -345,9 +345,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (A proof by contradiction that never uses its assumption). Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](../chapters/divisibility.llms.md#def-even-odd) $n$ has an even square.
+> *Remark 4* (A proof by contradiction that never uses its assumption). Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](../chapters/sets.llms.md#def-even-odd) $n$ has an even square.
 >
-> > Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $n$ is even and $n^2$ is [odd](../chapters/divisibility.llms.md#def-odd). Since $n$ is even, there is an [integer](../chapters/divisibility.llms.md#def-integers) $k$ with $n = 2k$. Then $n^2 = 4k^2 = 2 (2k^2)$, so $n^2$ is even. That contradicts the assumption that $n^2$ is odd.
+> > Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $n$ is even and $n^2$ is [odd](../chapters/sets.llms.md#def-odd). Since $n$ is even, there is an [integer](../chapters/sets.llms.md#def-integers) $k$ with $n = 2k$. Then $n^2 = 4k^2 = 2 (2k^2)$, so $n^2$ is even. That contradicts the assumption that $n^2$ is odd.
 >
 > The middle two sentences never use the assumption that $n^2$ is odd. They are a [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) that $n^2$ is even, and the first and last sentences add nothing to it. When a proof by contradiction uses its assumption only to contradict the final line, delete the first and last lines, and keep the direct proof in between.
 
@@ -393,7 +393,7 @@ flowchart TB
 >
 > **Example 10 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/divisibility.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[7\]](#ref-wikipedia_square_root_of_2).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/sets.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[7\]](#ref-wikipedia_square_root_of_2).
 > - $\pi = 3.14159\ldots$ is irrational [\[8\]](#ref-wikipedia_proof_that_pi_is_irrational).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 
@@ -451,25 +451,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Prime number)** An [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/divisibility.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[10\]](#ref-wikipedia_prime_number).
+> **Definition 5 (Prime number)** An [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/sets.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[10\]](#ref-wikipedia_prime_number).
 
 > **NOTE:**
 >
 > **Example 12 (Primes and non-primes)**  
 >
-> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/divisibility.llms.md#def-divides) $7$, and no [integer](../chapters/divisibility.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
+> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/divisibility.llms.md#def-divides) $7$, and no [integer](../chapters/sets.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
 > - $9$ is not prime, because $3$ divides $9$.
 > - $1$ is not prime, because the definition requires $n \ge 2$.
 
 > **NOTE:**
 >
-> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/divisibility.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/divisibility.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
+> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/divisibility.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/sets.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
 >
 > Under that rule, which integers would be [prime](#def-prime)?
 
 > **NOTE:**
 >
-> *Solution 8*. No [integer](../chapters/divisibility.llms.md#def-integers) would be [prime](#def-prime).
+> *Solution 8*. No [integer](../chapters/sets.llms.md#def-integers) would be [prime](#def-prime).
 >
 > Every integer $a \ne 0$ would [divide](../chapters/divisibility.llms.md#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
 >
@@ -477,7 +477,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
+> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
 >
 > $$p \mid n.
 > \tag{1}$$

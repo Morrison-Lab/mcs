@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -110,7 +110,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 > **Example 2 (Propositions and a predicate)**  
 >
 > - “$2 + 3 = 5$” is a proposition, and it is true.
-> - “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition, and it is false.
+> - “$7$ is [even](../chapters/sets.llms.md#def-even-odd)” is a proposition, and it is false.
 > - “$x > 2$” is a [predicate](#def-predicate), not a proposition on its own: it is true when $x = 3$ and false when $x = 1$, so it has no truth value until $x$ is given a value.
 
 > **NOTE:**
@@ -250,7 +250,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Truth values of connectives)** Let $P$ be “$2 + 3 = 5$”, which is true, and let $Q$ be “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)”, which is false.
+> **Example 8 (Truth values of connectives)** Let $P$ be “$2 + 3 = 5$”, which is true, and let $Q$ be “$7$ is [even](../chapters/sets.llms.md#def-even-odd)”, which is false.
 >
 > - $\neg Q$, “$7$ is not even”, is true, because $Q$ is false.
 > - $P \land Q$ is false, because $Q$ is false.
@@ -501,7 +501,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 15 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[35\]](#ref-wikipedia_converse_logic) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
+> **Definition 15 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[35\]](#ref-wikipedia_converse_logic) of the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is the proposition “if $Q$, then $P$”.
 
 > **NOTE:**
 >
@@ -569,7 +569,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 >
 > Both of these sentences are [paradoxes of material implication](#def-paradox-material-implication). English speakers usually reject them [\[24\]](#ref-wikipedia_material_conditional), but each is true as an [implication](#def-implication):
 >
-> - “If 8 is [odd](../chapters/divisibility.llms.md#def-odd), then 3 is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime)” is [vacuously true](#def-vacuously-true-implication) because its [premise](#def-implication-premise) is false.
+> - “If 8 is [odd](../chapters/sets.llms.md#def-odd), then 3 is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime)” is [vacuously true](#def-vacuously-true-implication) because its [premise](#def-implication-premise) is false.
 > - “If I have a penny in my pocket, then Paris is in France” is true because its [conclusion](#def-implication-conclusion) is true, whether or not I have a penny.
 
 > **NOTE:**
@@ -578,7 +578,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 17 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+> **Definition 17 (Sufficient condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
 
 > **NOTE:**
 >
@@ -586,7 +586,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 18 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+> **Definition 18 (Necessary condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
 
 > **NOTE:**
 >
@@ -652,7 +652,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Exercise 14 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/divisibility.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
+> **Exercise 14 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/sets.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
 >
 > Which of the three biconditionals are true?
 

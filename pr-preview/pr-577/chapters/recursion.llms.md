@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -105,7 +105,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Recursive definition)** Let $n_0$ be an integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)). A **[recursive definition](https://en.wiktionary.org/wiki/recursive_definition)** [\[2\]](#ref-wikipedia_recursive_definition) of a function ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) $f$ on the integers $n \ge n_0$ has two parts:
+> **Definition 1 (Recursive definition)** Let $n_0$ be an integer ([Definition: Integers](../chapters/sets.llms.md#def-integers)). A **[recursive definition](https://en.wiktionary.org/wiki/recursive_definition)** [\[2\]](#ref-wikipedia_recursive_definition) of a function ([Definition: Function, map, mapping, transformation](../chapters/functions.llms.md#def-function)) $f$ on the integers $n \ge n_0$ has two parts:
 >
 > 1.  *Base case:* the value of $f$ is given directly at $n_0$, and possibly at a few more of the smallest inputs.
 > 2.  *Recursive rule:* $f(n)$ at every other input $n$ is given in terms of the values of $f$ at inputs that are smaller than $n$ and at least $n_0$.
@@ -207,7 +207,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (The non-negative integers, defined recursively)** The [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) are a [recursively defined set](#def-recursive-set). The [base case](#def-recursive-set) is $0 \in {\mathbb{Z}_{\geq 0}}$, and the recursive rule is that if $n \in {\mathbb{Z}_{\geq 0}}$, then $n + 1 \in {\mathbb{Z}_{\geq 0}}$. The base case gives 0, one application of the rule gives $0 + 1 = 1$, a second gives $1 + 1 = 2$, and so on. The [positive integers](../chapters/divisibility.llms.md#def-positive-integer) have the same recursive rule, with the base case 1. [Figure 2](#fig-natural-numbers-build) draws the first few steps.
+> **Example 5 (The non-negative integers, defined recursively)** The [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) are a [recursively defined set](#def-recursive-set). The [base case](#def-recursive-set) is $0 \in {\mathbb{Z}_{\geq 0}}$, and the recursive rule is that if $n \in {\mathbb{Z}_{\geq 0}}$, then $n + 1 \in {\mathbb{Z}_{\geq 0}}$. The base case gives 0, one application of the rule gives $0 + 1 = 1$, a second gives $1 + 1 = 2$, and so on. The [positive integers](../chapters/sets.llms.md#def-positive-integer) have the same recursive rule, with the base case 1. [Figure 2](#fig-natural-numbers-build) draws the first few steps.
 >
 > [![Four boxes in a row, labeled 0, 1, 2 and 3. The box for 0 is shaded as built by the base case, and the others are shaded as built by the recursive rule. An arrow labeled add 1 points from each box to the next, and a last arrow labeled add 1 points to an ellipsis.](recursion_files/figure-html/fig-natural-numbers-build-1.png)](recursion_files/figure-html/fig-natural-numbers-build-1.png "Figure 2: The non-negative integers, built from the base case by the rule.")
 >
@@ -664,42 +664,42 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 7 (The largest common divisor of 12 and 18)** Find the largest [positive integer](../chapters/divisibility.llms.md#def-positive-integer) that [divides](../chapters/divisibility.llms.md#def-divides) both 12 and 18.
+> **Exercise 7 (The largest common divisor of 12 and 18)** Find the largest [positive integer](../chapters/sets.llms.md#def-positive-integer) that [divides](../chapters/divisibility.llms.md#def-divides) both 12 and 18.
 
 > **NOTE:**
 >
-> *Solution 7*. Each of 1, 2, 3, 4, 6, and 12 [divides](../chapters/divisibility.llms.md#def-divides) 12, and no other [positive integer](../chapters/divisibility.llms.md#def-positive-integer) does. Of those six [integers](../chapters/divisibility.llms.md#def-integers), 1, 2, 3, and 6 also divide 18, since $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6 = 6 \cdot 3$, while 4 and 12 do not. So the largest positive integer that divides both 12 and 18 is 6.
+> *Solution 7*. Each of 1, 2, 3, 4, 6, and 12 [divides](../chapters/divisibility.llms.md#def-divides) 12, and no other [positive integer](../chapters/sets.llms.md#def-positive-integer) does. Of those six [integers](../chapters/sets.llms.md#def-integers), 1, 2, 3, and 6 also divide 18, since $18 = 1 \cdot 18 = 2 \cdot 9 = 3 \cdot 6 = 6 \cdot 3$, while 4 and 12 do not. So the largest positive integer that divides both 12 and 18 is 6.
 
 > **NOTE:**
 >
-> **Definition 10 (Common divisor)** Let $a$ and $b$ each be an [integer](../chapters/divisibility.llms.md#def-integers). An integer $d$ is a **[common divisor](https://en.wikipedia.org/wiki/Common_divisor)** of $a$ and $b$ [\[1, Sec. 4.3\]](#ref-koltun2008cs103x) if $d$ [divides](../chapters/divisibility.llms.md#def-divides) both $a$ and $b$, that is, $d \mid a$ and $d \mid b$.
+> **Definition 10 (Common divisor)** Let $a$ and $b$ each be an [integer](../chapters/sets.llms.md#def-integers). An integer $d$ is a **[common divisor](https://en.wikipedia.org/wiki/Common_divisor)** of $a$ and $b$ [\[1, Sec. 4.3\]](#ref-koltun2008cs103x) if $d$ [divides](../chapters/divisibility.llms.md#def-divides) both $a$ and $b$, that is, $d \mid a$ and $d \mid b$.
 
 > **NOTE:**
 >
-> **Definition 11 (Greatest common divisor,** $\gcd(a, b)$) Let $a$ and $b$ each be an [integer](../chapters/divisibility.llms.md#def-integers), not both 0. The **[greatest common divisor](https://en.wiktionary.org/wiki/greatest_common_divisor)** of $a$ and $b$, denoted $\gcd(a, b)$ [\[1, Sec. 4.3\]](#ref-koltun2008cs103x), is the largest [common divisor](#def-common-divisor) of $a$ and $b$.
+> **Definition 11 (Greatest common divisor,** $\gcd(a, b)$) Let $a$ and $b$ each be an [integer](../chapters/sets.llms.md#def-integers), not both 0. The **[greatest common divisor](https://en.wiktionary.org/wiki/greatest_common_divisor)** of $a$ and $b$, denoted $\gcd(a, b)$ [\[1, Sec. 4.3\]](#ref-koltun2008cs103x), is the largest [common divisor](#def-common-divisor) of $a$ and $b$.
 
 > **NOTE:**
 >
-> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/divisibility.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ [\[1, Theorem 4.2.1(b)\]](#ref-koltun2008cs103x), so $a$ and $b$ have [finitely many](../chapters/cardinality.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case [\[1, Sec. 4.3\]](#ref-koltun2008cs103x).
+> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/sets.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ [\[1, Theorem 4.2.1(b)\]](#ref-koltun2008cs103x), so $a$ and $b$ have [finitely many](../chapters/cardinality.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case [\[1, Sec. 4.3\]](#ref-koltun2008cs103x).
 
 > **NOTE:**
 >
 > **Example 18 (Three greatest common divisors)**  
 >
 > - The [greatest common divisor](#def-gcd) $\gcd(12, 18)$ is 6, by [Exercise 7](#exr-common-divisors).
-> - $\gcd(9, 0) = 9$: every [integer](../chapters/divisibility.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, since $0 = d \cdot 0$, so the [common divisors](#def-common-divisor) of 9 and 0 are the divisors of 9, and the largest divisor of 9 is 9.
+> - $\gcd(9, 0) = 9$: every [integer](../chapters/sets.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, since $0 = d \cdot 0$, so the [common divisors](#def-common-divisor) of 9 and 0 are the divisors of 9, and the largest divisor of 9 is 9.
 > - $\gcd(-8, 12) = 4$: an integer $d$ divides $-8$ exactly when $d$ divides 8, so the common divisors of $-8$ and 12 are those of 8 and 12, which are $\pm 1$, $\pm 2$, and $\pm 4$.
 
 > **NOTE:**
 >
-> **Lemma 1 (Replacing a number by its remainder keeps the greatest common divisor )** Let $b$ be a nonzero [integer](../chapters/divisibility.llms.md#def-integers), and let $a$, $q$, and $r$ be integers with $a = q b + r$. Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$, and the same [greatest common divisor](#def-gcd) [\[1, Lemma 4.3.1\]](#ref-koltun2008cs103x):
+> **Lemma 1 (Replacing a number by its remainder keeps the greatest common divisor )** Let $b$ be a nonzero [integer](../chapters/sets.llms.md#def-integers), and let $a$, $q$, and $r$ be integers with $a = q b + r$. Then $a$ and $b$ have the same [common divisors](#def-common-divisor) as $b$ and $r$, and the same [greatest common divisor](#def-gcd) [\[1, Lemma 4.3.1\]](#ref-koltun2008cs103x):
 >
 > $$\gcd(a, b) = \gcd(b, r).
 > \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $d$ be a [common divisor](#def-common-divisor) of $b$ and $r$. Then $b = d s$ and $r = d t$ for some [integers](../chapters/divisibility.llms.md#def-integers) $s$ and $t$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides), so
+> *Proof*. Let $d$ be a [common divisor](#def-common-divisor) of $b$ and $r$. Then $b = d s$ and $r = d t$ for some [integers](../chapters/sets.llms.md#def-integers) $s$ and $t$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides), so
 >
 > $$\begin{aligned}
 > a
@@ -716,7 +716,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof* (continued). Now let $d$ be a [common divisor](#def-common-divisor) of $a$ and $b$, so $a = d u$ and $b = d s$ for some [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $s$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides). Since $a = q b + r$,
+> *Proof* (continued). Now let $d$ be a [common divisor](#def-common-divisor) of $a$ and $b$, so $a = d u$ and $b = d s$ for some [integers](../chapters/sets.llms.md#def-integers) $u$ and $s$, by the definition of [divides](../chapters/divisibility.llms.md#def-divides). Since $a = q b + r$,
 >
 > $$\begin{aligned}
 > r
@@ -749,7 +749,7 @@ flowchart TB
 > |  54, 36  |  $54 = 1 \cdot 36 + 18$  |  36, 18   |
 > |  36, 18  |  $36 = 2 \cdot 18 + 0$   |   18, 0   |
 >
-> So $\gcd(252, 198) = \gcd(18, 0) = 18$, since the largest divisor of 18 is 18 and every [integer](../chapters/divisibility.llms.md#def-integers) divides 0.
+> So $\gcd(252, 198) = \gcd(18, 0) = 18$, since the largest divisor of 18 is 18 and every [integer](../chapters/sets.llms.md#def-integers) divides 0.
 
 > **NOTE:**
 >
@@ -758,7 +758,7 @@ flowchart TB
 > - [base case](#def-recursive-algorithm): if $b = 0$, it returns $a$;
 > - recursive rule: if $b > 0$, it returns $\gcd\mathopen{}\left(b, {a \bmod b}\right)\mathclose{}$, where ${a \bmod b}$ is the [remainder of](../chapters/divisibility.llms.md#def-remainder) $a$ modulo $b$.
 >
-> The base case is right because every [integer](../chapters/divisibility.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, so the largest [common divisor](#def-common-divisor) of $a$ and 0 is $a$. The recursive rule is right by [Lemma 1](#lem-gcd-remainder), since $a = q b + {a \bmod b}$. Each recursive call has a smaller second number, since ${a \bmod b} < b$, and the second number is never negative, so the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) reaches the base case.
+> The base case is right because every [integer](../chapters/sets.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, so the largest [common divisor](#def-common-divisor) of $a$ and 0 is $a$. The recursive rule is right by [Lemma 1](#lem-gcd-remainder), since $a = q b + {a \bmod b}$. Each recursive call has a smaller second number, since ${a \bmod b} < b$, and the second number is never negative, so the [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) reaches the base case.
 
 > **NOTE:**
 >
@@ -813,7 +813,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 9 (Writing 18 from 252 and 198)** [Exercise 8](#exr-euclid-trace) found that $\gcd(252, 198) = 18$. Find [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with $18 = 252 u + 198 v$, by solving each line of the table in [Solution 8](#sol-euclid-trace) for its [remainder](../chapters/divisibility.llms.md#def-remainder) and substituting, starting from the last line with a nonzero remainder.
+> **Exercise 9 (Writing 18 from 252 and 198)** [Exercise 8](#exr-euclid-trace) found that $\gcd(252, 198) = 18$. Find [integers](../chapters/sets.llms.md#def-integers) $u$ and $v$ with $18 = 252 u + 198 v$, by solving each line of the table in [Solution 8](#sol-euclid-trace) for its [remainder](../chapters/divisibility.llms.md#def-remainder) and substituting, starting from the last line with a nonzero remainder.
 
 > **NOTE:**
 >
@@ -847,31 +847,31 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 13 (Integer linear combination)** Let $a$ and $b$ each be an [integer](../chapters/divisibility.llms.md#def-integers). An integer $z$ is an **[integer](https://en.wiktionary.org/wiki/integer) [linear combination](https://en.wiktionary.org/wiki/linear_combination)** of $a$ and $b$ [\[1, Sec. 4.2\]](#ref-koltun2008cs103x) if there are integers $u$ and $v$ with
+> **Definition 13 (Integer linear combination)** Let $a$ and $b$ each be an [integer](../chapters/sets.llms.md#def-integers). An integer $z$ is an **[integer](https://en.wiktionary.org/wiki/integer) [linear combination](https://en.wiktionary.org/wiki/linear_combination)** of $a$ and $b$ [\[1, Sec. 4.2\]](#ref-koltun2008cs103x) if there are integers $u$ and $v$ with
 >
 > $$z = u a + v b.
 > \tag{10}$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Bezout’s identity: the greatest common divisor is an integer linear combination )** Let $a$ and $b$ each be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), not both 0. Then the [greatest common divisor](#def-gcd) of $a$ and $b$ is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [\[1, Theorem 4.4.1\]](#ref-koltun2008cs103x): there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with
+> **Theorem 1 (Bezout’s identity: the greatest common divisor is an integer linear combination )** Let $a$ and $b$ each be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), not both 0. Then the [greatest common divisor](#def-gcd) of $a$ and $b$ is an [integer linear combination](#def-integer-combination) of $a$ and $b$ [\[1, Theorem 4.4.1\]](#ref-koltun2008cs103x): there are [integers](../chapters/sets.llms.md#def-integers) $u$ and $v$ with
 >
 > $$\gcd(a, b) = u a + v b.
 > \tag{11}$$
 
 > **NOTE:**
 >
-> *Proof*. The proof is by [strong induction](../chapters/induction.llms.md#def-strong-induction) on $b$, starting at $b = 0$. Let $P(b)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0, there are [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$”.
+> *Proof*. The proof is by [strong induction](../chapters/induction.llms.md#def-strong-induction) on $b$, starting at $b = 0$. Let $P(b)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $a$ with $a$ and $b$ not both 0, there are [integers](../chapters/sets.llms.md#def-integers) $u$ and $v$ with $\gcd(a, b) = u a + v b$”.
 >
 > Suppose $b = 0$, so $a > 0$. Then $a$ [divides](../chapters/divisibility.llms.md#def-divides) both $a$ and 0, and no divisor of $a$ is larger than $a$, so $\gcd(a, 0) = a = 1 \cdot a + 0 \cdot b$.
 
 > **NOTE:**
 >
-> *Proof* (continued). Suppose $b \ge 1$. Suppose also that $P(0), P(1), \ldots, P(b - 1)$ are all true. Here $P(k)$ says that $\gcd(m, k)$ is an [integer linear combination](#def-integer-combination) of $m$ and $k$ for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $m$ with $m$ and $k$ not both 0. Let $a$ be a nonnegative integer. By [Theorem: Each integer is](../chapters/divisibility.llms.md#thm-quotient-remainder) $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$, $a = q b + r$ for some [integers](../chapters/divisibility.llms.md#def-integers) $q$ and $r$ with $r \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. Since $b \ge 1$, the pair $b$ and $r$ is not both 0, so the [strong induction hypothesis](../chapters/induction.llms.md#def-strong-induction) $P(r)$, applied with $m = b$, gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$.
+> *Proof* (continued). Suppose $b \ge 1$. Suppose also that $P(0), P(1), \ldots, P(b - 1)$ are all true. Here $P(k)$ says that $\gcd(m, k)$ is an [integer linear combination](#def-integer-combination) of $m$ and $k$ for every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $m$ with $m$ and $k$ not both 0. Let $a$ be a nonnegative integer. By [Theorem: Each integer is](../chapters/divisibility.llms.md#thm-quotient-remainder) $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$, $a = q b + r$ for some [integers](../chapters/sets.llms.md#def-integers) $q$ and $r$ with $r \in {\mathopen{}\left\{0, 1, \ldots, b - 1\right\}\mathclose{}}$. Since $b \ge 1$, the pair $b$ and $r$ is not both 0, so the [strong induction hypothesis](../chapters/induction.llms.md#def-strong-induction) $P(r)$, applied with $m = b$, gives integers $s$ and $t$ with $\gcd(b, r) = s b + t r$.
 
 > **NOTE:**
 >
-> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $q, r, s, t$ with $a = q b + r$ and $\gcd(b, r) = s b + t r$. By [Lemma 1](#lem-gcd-remainder), $\gcd(a, b)$ is also $s b + t r$. Then
+> *Proof* (continued). So there are [integers](../chapters/sets.llms.md#def-integers) $q, r, s, t$ with $a = q b + r$ and $\gcd(b, r) = s b + t r$. By [Lemma 1](#lem-gcd-remainder), $\gcd(a, b)$ is also $s b + t r$. Then
 >
 > $$\begin{aligned}
 > s b + t r
@@ -888,7 +888,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 10 (Undoing multiplication by 7 modulo 40)** Find an [integer](../chapters/divisibility.llms.md#def-integers) $x$ with $x \in {\mathopen{}\left\{0, 1, \ldots, 39\right\}\mathclose{}}$ such that $7 x$ is [congruent](../chapters/divisibility.llms.md#def-congruence) to 1 modulo 40.
+> **Exercise 10 (Undoing multiplication by 7 modulo 40)** Find an [integer](../chapters/sets.llms.md#def-integers) $x$ with $x \in {\mathopen{}\left\{0, 1, \ldots, 39\right\}\mathclose{}}$ such that $7 x$ is [congruent](../chapters/divisibility.llms.md#def-congruence) to 1 modulo 40.
 
 > **NOTE:**
 >
@@ -922,7 +922,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 14 (Inverse modulo** $n$) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be an [integer](../chapters/divisibility.llms.md#def-integers). An integer $x$ is an **inverse of** $a$ modulo $n$ [\[1, Sec. 6.2\]](#ref-koltun2008cs103x) if $a x$ is [congruent](../chapters/divisibility.llms.md#def-congruence) to 1 modulo $n$:
+> **Definition 14 (Inverse modulo** $n$) Let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer), and let $a$ be an [integer](../chapters/sets.llms.md#def-integers). An integer $x$ is an **inverse of** $a$ modulo $n$ [\[1, Sec. 6.2\]](#ref-koltun2008cs103x) if $a x$ is [congruent](../chapters/divisibility.llms.md#def-congruence) to 1 modulo $n$:
 >
 > $$a x \equiv 1 \pmod{n}.
 > \tag{14}$$
@@ -941,13 +941,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 12*. Let $a$ be 0, 2, 4, 5, 6, or 8, and let $x$ be an [integer](../chapters/divisibility.llms.md#def-integers). Then 2 or 5 [divides](../chapters/divisibility.llms.md#def-divides) $a$, so 2 or 5 divides $a x$. If $a x$ had [remainder](../chapters/divisibility.llms.md#def-remainder) 1 modulo 10, then $a x$ would be $10 k + 1$ for some integer $k$. But neither 2 nor 5 divides $10 k + 1$, since each divides $10 k$ but not 1. So $a$ has no [inverse modulo 10](#def-modular-inverse).
+> *Solution 12*. Let $a$ be 0, 2, 4, 5, 6, or 8, and let $x$ be an [integer](../chapters/sets.llms.md#def-integers). Then 2 or 5 [divides](../chapters/divisibility.llms.md#def-divides) $a$, so 2 or 5 divides $a x$. If $a x$ had [remainder](../chapters/divisibility.llms.md#def-remainder) 1 modulo 10, then $a x$ would be $10 k + 1$ for some integer $k$. But neither 2 nor 5 divides $10 k + 1$, since each divides $10 k$ but not 1. So $a$ has no [inverse modulo 10](#def-modular-inverse).
 >
 > These six integers share a divisor larger than 1 with 10. The other four integers from 0 to 9 are 1, 3, 7, and 9, and the [greatest common divisor](#def-gcd) of each with 10 is 1.
 
 > **NOTE:**
 >
-> **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
+> **Theorem 2 (A number has an inverse modulo** $n$ exactly when its greatest common divisor with $n$ is 1) Let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer), and let $a$ be a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers). Then $a$ has an [inverse modulo](#def-modular-inverse) $n$ exactly when the [greatest common divisor](#def-gcd) of $a$ and $n$ is 1:
 >
 > $$\begin{aligned}
 > &\mathopen{}\left(\exists x \in \mathbb{Z}: a x \equiv 1 \pmod{n}\right)\mathclose{}
@@ -958,15 +958,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. Suppose first that $\gcd(a, n) = 1$, the case that Koltun proves [\[1, Theorem 6.2.1\]](#ref-koltun2008cs103x). By [Theorem 1](#thm-bezout), $1 = u a + v n$ for some [integers](../chapters/divisibility.llms.md#def-integers) $u$ and $v$, so $a u - 1 = (-v) n$, with $-v$ an integer, and $n$ [divides](../chapters/divisibility.llms.md#def-divides) $a u - 1$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $a u \equiv 1 \pmod{n}$, so $u$ is an [inverse of](#def-modular-inverse) $a$ modulo $n$.
+> *Proof*. Suppose first that $\gcd(a, n) = 1$, the case that Koltun proves [\[1, Theorem 6.2.1\]](#ref-koltun2008cs103x). By [Theorem 1](#thm-bezout), $1 = u a + v n$ for some [integers](../chapters/sets.llms.md#def-integers) $u$ and $v$, so $a u - 1 = (-v) n$, with $-v$ an integer, and $n$ [divides](../chapters/divisibility.llms.md#def-divides) $a u - 1$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $a u \equiv 1 \pmod{n}$, so $u$ is an [inverse of](#def-modular-inverse) $a$ modulo $n$.
 
 > **NOTE:**
 >
-> *Proof* (continued). Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](../chapters/divisibility.llms.md#def-integers) $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $a x - k n = 1$.
+> *Proof* (continued). Suppose instead that $a x \equiv 1 \pmod{n}$ for some [integer](../chapters/sets.llms.md#def-integers) $x$. By [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$, $n \mid (a x - 1)$, so $a x - 1 = k n$ for some integer $k$, and $a x - k n = 1$.
 
 > **NOTE:**
 >
-> *Proof* (continued). So there are [integers](../chapters/divisibility.llms.md#def-integers) $x$ and $k$ with $a x - k n = 1$. Let $d = \gcd(a, n)$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then
+> *Proof* (continued). So there are [integers](../chapters/sets.llms.md#def-integers) $x$ and $k$ with $a x - k n = 1$. Let $d = \gcd(a, n)$, so $a = d s$ and $n = d t$ for some integers $s$ and $t$. Then
 >
 > $$\begin{aligned}
 > a x - k n
@@ -1039,7 +1039,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A formula for the double-minus-one sequence)** Let $a_0, a_1, \ldots$ be the sequence with $a_0 = 2$ and $a_n = 2 a_{n-1} - 1$ for every integer $n \ge 1$ ([Example 1](#exm-doubling-sequence)). Then $a_n = 2^n + 1$ for every non-negative integer $n$.
+> **Theorem 3 (A formula for the double-minus-one sequence)** Let $a_0, a_1, \ldots$ be the [sequence](../chapters/functions.llms.md#def-sequence) with $a_0 = 2$ and $a_n = 2 a_{n-1} - 1$ for every integer $n \ge 1$ ([Example 1](#exm-doubling-sequence)). Then $a_n = 2^n + 1$ for every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$.
 
 > **NOTE:**
 >
@@ -1074,7 +1074,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 23 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 15](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)) integer.
+> **Example 23 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 15](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)) integer.
 >
 > **Base case.** The base case names 1, and $1 = 2 \cdot 0 + 1$ is positive and odd.
 >
@@ -1172,7 +1172,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 5 (The function** $d$ counts digits) Let $d$ be the function of [Example 3](#exm-digit-count). For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+> **Theorem 5 (The function** $d$ counts digits) Let $d$ be the function of [Example 3](#exm-digit-count). For every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$,
 >
 > $$10^{d(n) - 1} \le n < 10^{d(n)},$$
 >

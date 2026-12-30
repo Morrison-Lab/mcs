@@ -5,15 +5,6 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "modules": [
   {
-   "title": "Divisibility",
-   "pages": [
-    {
-     "page": "divisibility",
-     "title": "Divisibility"
-    }
-   ]
-  },
-  {
    "title": "Sets",
    "pages": [
     {
@@ -57,6 +48,10 @@
     {
      "page": "rules-of-inference",
      "title": "Rules of Inference"
+    },
+    {
+     "page": "divisibility",
+     "title": "Divisibility"
     },
     {
      "page": "direct-proof",
@@ -710,7 +705,7 @@
    "kind": "def",
    "title": "Binary digit",
    "external": false,
-   "position": 12
+   "position": 7
   },
   {
    "id": "mcs/divisibility#def-binary-representation",
@@ -720,7 +715,7 @@
    "kind": "def",
    "title": "Binary representation",
    "external": false,
-   "position": 11
+   "position": 6
   },
   {
    "id": "mcs/divisibility#def-congruence",
@@ -730,7 +725,7 @@
    "kind": "def",
    "title": "Congruence modulo $n$",
    "external": false,
-   "position": 9
+   "position": 4
   },
   {
    "id": "mcs/divisibility#def-divides",
@@ -740,17 +735,7 @@
    "kind": "def",
    "title": "Divides",
    "external": false,
-   "position": 6
-  },
-  {
-   "id": "mcs/divisibility#def-even-odd",
-   "site": "mcs",
-   "page": "divisibility",
-   "div": "def-even-odd",
-   "kind": "def",
-   "title": "Even integer",
-   "external": false,
-   "position": 4
+   "position": 1
   },
   {
    "id": "mcs/divisibility#def-inequality",
@@ -760,47 +745,7 @@
    "kind": "def",
    "title": "Inequality",
    "external": false,
-   "position": 3
-  },
-  {
-   "id": "mcs/divisibility#def-integers",
-   "site": "mcs",
-   "page": "divisibility",
-   "div": "def-integers",
-   "kind": "def",
-   "title": "Integers",
-   "external": false,
    "position": 0
-  },
-  {
-   "id": "mcs/divisibility#def-negative-integer",
-   "site": "mcs",
-   "page": "divisibility",
-   "div": "def-negative-integer",
-   "kind": "def",
-   "title": "Negative integers",
-   "external": false,
-   "position": 2
-  },
-  {
-   "id": "mcs/divisibility#def-odd",
-   "site": "mcs",
-   "page": "divisibility",
-   "div": "def-odd",
-   "kind": "def",
-   "title": "Odd integer",
-   "external": false,
-   "position": 5
-  },
-  {
-   "id": "mcs/divisibility#def-positive-integer",
-   "site": "mcs",
-   "page": "divisibility",
-   "div": "def-positive-integer",
-   "kind": "def",
-   "title": "Positive integers",
-   "external": false,
-   "position": 1
   },
   {
    "id": "mcs/divisibility#def-remainder",
@@ -810,7 +755,7 @@
    "kind": "def",
    "title": "Remainder, $\\remainderf{a}{n}$",
    "external": false,
-   "position": 8
+   "position": 3
   },
   {
    "id": "mcs/divisibility#thm-congruence-divides",
@@ -820,7 +765,7 @@
    "kind": "thm",
    "title": "Two integers are congruent modulo $n$ exactly when $n \\mid (a - b)$",
    "external": false,
-   "position": 10
+   "position": 5
   },
   {
    "id": "mcs/divisibility#thm-quotient-remainder",
@@ -830,7 +775,7 @@
    "kind": "thm",
    "title": "Each integer is $a = q n + r$ for exactly one pair of integers $q$ and $r$ with $r$ from $0$ to $n - 1$",
    "external": false,
-   "position": 7
+   "position": 2
   },
   {
    "id": "mcs/equivalence-negation#cor-conditional-as-or",
@@ -2538,7 +2483,7 @@
    "page": "set-proofs",
    "div": "thm-subset-intersection",
    "kind": "thm",
-   "title": "A subset is its own intersection",
+   "title": "A subset is its own intersection <!-- check-exercise-before-result: allow -->",
    "external": false,
    "position": 2
   },
@@ -2548,7 +2493,7 @@
    "page": "set-proofs",
    "div": "thm-subset-transitive",
    "kind": "thm",
-   "title": "Subsets of subsets",
+   "title": "A subset of a subset is a subset <!-- check-exercise-before-result: allow -->",
    "external": false,
    "position": 0
   },
@@ -2570,7 +2515,37 @@
    "kind": "def",
    "title": "Empty set",
    "external": false,
-   "position": 9
+   "position": 14
+  },
+  {
+   "id": "mcs/sets#def-even-odd",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-even-odd",
+   "kind": "def",
+   "title": "Even integer",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mcs/sets#def-integers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-integers",
+   "kind": "def",
+   "title": "Integers",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mcs/sets#def-negative-integer",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-negative-integer",
+   "kind": "def",
+   "title": "Negative integers",
+   "external": false,
+   "position": 6
   },
   {
    "id": "mcs/sets#def-nonnegative-integers",
@@ -2580,7 +2555,27 @@
    "kind": "def",
    "title": "Non-negative integers, natural numbers",
    "external": false,
-   "position": 4
+   "position": 9
+  },
+  {
+   "id": "mcs/sets#def-odd",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-odd",
+   "kind": "def",
+   "title": "Odd integer",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mcs/sets#def-positive-integer",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-positive-integer",
+   "kind": "def",
+   "title": "Positive integers",
+   "external": false,
+   "position": 5
   },
   {
    "id": "mcs/sets#def-rational-numbers",
@@ -2590,7 +2585,7 @@
    "kind": "def",
    "title": "Rational numbers",
    "external": false,
-   "position": 5
+   "position": 10
   },
   {
    "id": "mcs/sets#def-real-numbers",
@@ -2600,7 +2595,7 @@
    "kind": "def",
    "title": "Real numbers",
    "external": false,
-   "position": 6
+   "position": 11
   },
   {
    "id": "mcs/sets#def-reciprocal",
@@ -2610,7 +2605,7 @@
    "kind": "def",
    "title": "Reciprocal (multiplicative inverse)",
    "external": false,
-   "position": 7
+   "position": 12
   },
   {
    "id": "mcs/sets#def-roster-notation",
@@ -2640,7 +2635,7 @@
    "kind": "def",
    "title": "Set-builder notation",
    "external": false,
-   "position": 8
+   "position": 13
   },
   {
    "id": "mcs/sets#def-set-builder-expression",
@@ -2650,7 +2645,7 @@
    "kind": "def",
    "title": "Set-builder notation with an expression",
    "external": false,
-   "position": 12
+   "position": 17
   },
   {
    "id": "mcs/sets#def-set-equality",
@@ -2670,7 +2665,7 @@
    "kind": "def",
    "title": "Vacuous truth",
    "external": false,
-   "position": 10
+   "position": 15
   },
   {
    "id": "mcs/sets#thm-empty-set-unique",
@@ -2680,7 +2675,7 @@
    "kind": "thm",
    "title": "There is only one empty set",
    "external": false,
-   "position": 11
+   "position": 16
   },
   {
    "id": "mcs/subsets#def-binomial-coefficient",
@@ -2878,7 +2873,7 @@
    "page": "subsets",
    "div": "thm-empty-subset",
    "kind": "thm",
-   "title": "The empty set is a subset of every set",
+   "title": "The empty set is a subset of every set <!-- check-exercise-before-result: allow -->",
    "external": false,
    "position": 12
   },
@@ -2898,7 +2893,7 @@
    "page": "subsets",
    "div": "thm-subset-reflexive",
    "kind": "thm",
-   "title": "Every set is a subset of itself",
+   "title": "Every set is a subset of itself <!-- check-exercise-before-result: allow -->",
    "external": false,
    "position": 13
   },
@@ -2946,10 +2941,6 @@
  "edges": [
   [
    "mcs/asymptotic-notation#def-big-o",
-   "mcs/divisibility#def-positive-integer"
-  ],
-  [
-   "mcs/asymptotic-notation#def-big-o",
    "mcs/functions#def-function"
   ],
   [
@@ -2959,6 +2950,10 @@
   [
    "mcs/asymptotic-notation#def-big-o",
    "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mcs/asymptotic-notation#def-big-o",
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#def-big-o",
@@ -2974,11 +2969,11 @@
   ],
   [
    "mcs/asymptotic-notation#def-big-omega",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/asymptotic-notation#def-big-omega",
-   "mcs/functions#def-function"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#def-big-omega",
@@ -2994,11 +2989,11 @@
   ],
   [
    "mcs/asymptotic-notation#def-big-theta",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/asymptotic-notation#def-big-theta",
-   "mcs/functions#def-function"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#def-big-theta",
@@ -3006,11 +3001,11 @@
   ],
   [
    "mcs/asymptotic-notation#def-little-o",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/asymptotic-notation#def-little-o",
-   "mcs/functions#def-function"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#def-little-o",
@@ -3022,7 +3017,7 @@
   ],
   [
    "mcs/asymptotic-notation#def-witness",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#def-witness",
@@ -3046,11 +3041,11 @@
   ],
   [
    "mcs/asymptotic-notation#thm-limit-test",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/asymptotic-notation#thm-limit-test",
-   "mcs/functions#def-function"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#thm-limit-test",
@@ -3062,11 +3057,11 @@
   ],
   [
    "mcs/asymptotic-notation#thm-sum-rule",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/asymptotic-notation#thm-sum-rule",
-   "mcs/functions#def-function"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/asymptotic-notation#thm-sum-rule",
@@ -3102,11 +3097,11 @@
   ],
   [
    "mcs/cardinality#def-finite-set",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-finite-sequence"
   ],
   [
    "mcs/cardinality#def-finite-set",
-   "mcs/functions#def-finite-sequence"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/cardinality#def-infinite-set",
@@ -3162,11 +3157,11 @@
   ],
   [
    "mcs/contrapositive-contradiction#def-prime",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/contrapositive-contradiction#def-prime",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/contrapositive-contradiction#def-proof-by-contrapositive",
@@ -3218,7 +3213,7 @@
   ],
   [
    "mcs/contrapositive-contradiction#thm-prime-divisor",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/contrapositive-contradiction#thm-proof-by-contradiction",
@@ -3234,11 +3229,11 @@
   ],
   [
    "mcs/counting#def-derangement",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/expressions-algorithms#def-denotes"
   ],
   [
    "mcs/counting#def-derangement",
-   "mcs/expressions-algorithms#def-denotes"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/counting#def-derangement",
@@ -3318,7 +3313,7 @@
   ],
   [
    "mcs/counting#thm-derangements-count",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/counting#thm-derangements-count",
@@ -3358,11 +3353,11 @@
   ],
   [
    "mcs/counting#thm-pascal-rule",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/counting#thm-pascal-rule",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/counting#thm-pascal-rule",
@@ -3622,31 +3617,23 @@
   ],
   [
    "mcs/divisibility#def-binary-representation",
-   "mcs/divisibility#def-positive-integer"
-  ],
-  [
-   "mcs/divisibility#def-congruence",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-congruence",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/divisibility#def-congruence",
    "mcs/divisibility#def-remainder"
   ],
   [
+   "mcs/divisibility#def-congruence",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-congruence",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "mcs/divisibility#def-divides",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-even-odd",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-inequality",
-   "mcs/expressions-algorithms#def-expression"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/divisibility#def-inequality",
@@ -3661,28 +3648,16 @@
    "mcs/sets#def-real-numbers"
   ],
   [
-   "mcs/divisibility#def-negative-integer",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-odd",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-positive-integer",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-remainder",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/divisibility#def-remainder",
-   "mcs/divisibility#def-positive-integer"
-  ],
-  [
    "mcs/divisibility#def-remainder",
    "mcs/divisibility#thm-quotient-remainder"
+  ],
+  [
+   "mcs/divisibility#def-remainder",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/divisibility#def-remainder",
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/divisibility#thm-congruence-divides",
@@ -3694,19 +3669,19 @@
   ],
   [
    "mcs/divisibility#thm-congruence-divides",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/divisibility#thm-congruence-divides",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/divisibility#thm-quotient-remainder",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/divisibility#thm-quotient-remainder",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/equivalence-negation#cor-conditional-as-or",
@@ -3917,6 +3892,14 @@
    "mcs/propositional-logic#def-proposition"
   ],
   [
+   "mcs/expressions-algorithms#def-algorithm",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/expressions-algorithms#def-algorithm",
+   "mcs/functions#def-value"
+  ],
+  [
    "mcs/expressions-algorithms#def-computes",
    "mcs/expressions-algorithms#def-algorithm"
   ],
@@ -3949,12 +3932,36 @@
    "mcs/functions#def-value"
   ],
   [
+   "mcs/expressions-algorithms#def-expression",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/expressions-algorithms#def-expression",
+   "mcs/functions#def-operation"
+  ],
+  [
    "mcs/expressions-algorithms#def-parse-tree",
    "mcs/expressions-algorithms#def-expression"
   ],
   [
    "mcs/functions#def-argument",
    "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-closed-under",
+   "mcs/functions#def-operation"
+  ],
+  [
+   "mcs/functions#def-closed-under",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mcs/functions#def-closed-under",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/functions#def-closed-under",
+   "mcs/sets#def-set"
   ],
   [
    "mcs/functions#def-codomain",
@@ -3987,6 +3994,14 @@
   [
    "mcs/functions#def-elementwise-function",
    "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-finite-sequence",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/functions#def-finite-sequence",
+   "mcs/sets#def-set"
   ],
   [
    "mcs/functions#def-function",
@@ -4146,11 +4161,11 @@
   ],
   [
    "mcs/functions#def-sequence",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/functions#def-sequence",
-   "mcs/functions#def-function"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/functions#def-sequence-term",
@@ -4166,11 +4181,11 @@
   ],
   [
    "mcs/growth-rates#def-factorial",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-nonnegative-integers"
   ],
   [
    "mcs/growth-rates#def-factorial",
-   "mcs/sets#def-nonnegative-integers"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/growth-rates#def-logarithm",
@@ -4182,19 +4197,15 @@
   ],
   [
    "mcs/growth-rates#thm-big-o-transitive",
-   "mcs/divisibility#def-positive-integer"
-  ],
-  [
-   "mcs/growth-rates#thm-big-o-transitive",
    "mcs/functions#def-function"
   ],
   [
    "mcs/growth-rates#thm-big-o-transitive",
-   "mcs/sets#def-real-numbers"
+   "mcs/sets#def-positive-integer"
   ],
   [
-   "mcs/growth-rates#thm-growth-chain",
-   "mcs/divisibility#def-integers"
+   "mcs/growth-rates#thm-big-o-transitive",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mcs/growth-rates#thm-growth-chain",
@@ -4203,6 +4214,10 @@
   [
    "mcs/growth-rates#thm-growth-chain",
    "mcs/growth-rates#def-logarithm"
+  ],
+  [
+   "mcs/growth-rates#thm-growth-chain",
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/growth-rates#thm-polynomial-big-o",
@@ -4258,10 +4273,6 @@
   ],
   [
    "mcs/induction#def-fibonacci-sequence",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/induction#def-fibonacci-sequence",
    "mcs/functions#def-sequence-term"
   ],
   [
@@ -4269,24 +4280,24 @@
    "mcs/induction#def-recursive-sequence"
   ],
   [
+   "mcs/induction#def-fibonacci-sequence",
+   "mcs/sets#def-integers"
+  ],
+  [
    "mcs/induction#def-prime-factorization",
    "mcs/contrapositive-contradiction#def-prime"
   ],
   [
    "mcs/induction#def-prime-factorization",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/induction#def-proof-by-induction",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/induction#def-proof-by-induction",
    "mcs/propositional-logic#def-predicate"
   ],
   [
-   "mcs/induction#def-recursive-sequence",
-   "mcs/divisibility#def-integers"
+   "mcs/induction#def-proof-by-induction",
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/induction#def-recursive-sequence",
@@ -4301,8 +4312,8 @@
    "mcs/functions#def-value"
   ],
   [
-   "mcs/induction#def-strong-induction",
-   "mcs/divisibility#def-integers"
+   "mcs/induction#def-recursive-sequence",
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/induction#def-strong-induction",
@@ -4314,23 +4325,27 @@
   ],
   [
    "mcs/induction#def-strong-induction",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/induction#def-strong-induction",
    "mcs/sets#def-vacuous-truth"
   ],
   [
    "mcs/induction#thm-chocolate",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/induction#thm-even-or-odd",
-   "mcs/divisibility#def-even-odd"
+   "mcs/sets#def-even-odd"
   ],
   [
    "mcs/induction#thm-even-or-odd",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/induction#thm-even-or-odd",
-   "mcs/divisibility#def-odd"
+   "mcs/sets#def-odd"
   ],
   [
    "mcs/induction#thm-fundamental-arithmetic",
@@ -4338,11 +4353,11 @@
   ],
   [
    "mcs/induction#thm-fundamental-arithmetic",
-   "mcs/divisibility#def-integers"
+   "mcs/induction#def-prime-factorization"
   ],
   [
    "mcs/induction#thm-fundamental-arithmetic",
-   "mcs/induction#def-prime-factorization"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/loop-invariants#def-correct-algorithm",
@@ -4354,7 +4369,7 @@
   ],
   [
    "mcs/loop-invariants#def-floor",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/loop-invariants#def-floor",
@@ -4477,6 +4492,14 @@
    "mcs/propositional-logic#def-proposition"
   ],
   [
+   "mcs/propositional-logic#def-converse",
+   "mcs/propositional-logic#def-implies"
+  ],
+  [
+   "mcs/propositional-logic#def-converse",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
    "mcs/propositional-logic#def-iff",
    "mcs/propositional-logic#def-logical-connective"
   ],
@@ -4557,6 +4580,14 @@
    "mcs/propositional-logic#def-proposition"
   ],
   [
+   "mcs/propositional-logic#def-necessary-condition",
+   "mcs/propositional-logic#def-implies"
+  ],
+  [
+   "mcs/propositional-logic#def-necessary-condition",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
    "mcs/propositional-logic#def-necessary-sufficient",
    "mcs/propositional-logic#def-converse"
   ],
@@ -4599,6 +4630,14 @@
   [
    "mcs/propositional-logic#def-proposition",
    "mcs/propositional-logic#def-declarative-sentence"
+  ],
+  [
+   "mcs/propositional-logic#def-sufficient-condition",
+   "mcs/propositional-logic#def-implies"
+  ],
+  [
+   "mcs/propositional-logic#def-sufficient-condition",
+   "mcs/propositional-logic#def-proposition"
   ],
   [
    "mcs/propositional-logic#def-truth-table",
@@ -4738,15 +4777,11 @@
   ],
   [
    "mcs/recursion#def-common-divisor",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/recursion#def-euclids-algorithm",
    "mcs/divisibility#def-divides"
-  ],
-  [
-   "mcs/recursion#def-euclids-algorithm",
-   "mcs/divisibility#def-integers"
   ],
   [
    "mcs/recursion#def-euclids-algorithm",
@@ -4774,19 +4809,23 @@
   ],
   [
    "mcs/recursion#def-euclids-algorithm",
-   "mcs/sets#def-nonnegative-integers"
+   "mcs/sets#def-integers"
   ],
   [
-   "mcs/recursion#def-gcd",
-   "mcs/divisibility#def-integers"
+   "mcs/recursion#def-euclids-algorithm",
+   "mcs/sets#def-nonnegative-integers"
   ],
   [
    "mcs/recursion#def-gcd",
    "mcs/recursion#def-common-divisor"
   ],
   [
+   "mcs/recursion#def-gcd",
+   "mcs/sets#def-integers"
+  ],
+  [
    "mcs/recursion#def-integer-combination",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/recursion#def-list",
@@ -4806,11 +4845,11 @@
   ],
   [
    "mcs/recursion#def-modular-inverse",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/recursion#def-modular-inverse",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/recursion#def-palindrome",
@@ -4826,11 +4865,11 @@
   ],
   [
    "mcs/recursion#def-recursive-definition",
-   "mcs/divisibility#def-integers"
+   "mcs/functions#def-function"
   ],
   [
    "mcs/recursion#def-recursive-definition",
-   "mcs/functions#def-function"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/recursion#def-recursive-set",
@@ -4854,15 +4893,15 @@
   ],
   [
    "mcs/recursion#lem-gcd-remainder",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/recursion#lem-gcd-remainder",
    "mcs/recursion#def-common-divisor"
   ],
   [
    "mcs/recursion#lem-gcd-remainder",
    "mcs/recursion#def-gcd"
+  ],
+  [
+   "mcs/recursion#lem-gcd-remainder",
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/recursion#thm-append-length",
@@ -4878,10 +4917,6 @@
   ],
   [
    "mcs/recursion#thm-bezout",
-   "mcs/divisibility#def-integers"
-  ],
-  [
-   "mcs/recursion#thm-bezout",
    "mcs/recursion#def-gcd"
   ],
   [
@@ -4890,15 +4925,23 @@
   ],
   [
    "mcs/recursion#thm-bezout",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/recursion#thm-bezout",
    "mcs/sets#def-nonnegative-integers"
   ],
   [
    "mcs/recursion#thm-digit-count",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
-   "mcs/recursion#thm-modular-inverse",
-   "mcs/divisibility#def-positive-integer"
+   "mcs/recursion#thm-doubling-closed",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mcs/recursion#thm-doubling-closed",
+   "mcs/sets#def-nonnegative-integers"
   ],
   [
    "mcs/recursion#thm-modular-inverse",
@@ -4911,6 +4954,10 @@
   [
    "mcs/recursion#thm-modular-inverse",
    "mcs/sets#def-nonnegative-integers"
+  ],
+  [
+   "mcs/recursion#thm-modular-inverse",
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mcs/rules-of-inference#def-argument-form",
@@ -5197,6 +5244,30 @@
    "mcs/subsets#def-subset"
   ],
   [
+   "mcs/set-operations#def-indexed-intersection",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-indexed-intersection",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-indexed-intersection",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mcs/set-operations#def-indexed-union",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/set-operations#def-indexed-union",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-operations#def-indexed-union",
+   "mcs/subsets#def-index-set"
+  ],
+  [
    "mcs/set-operations#def-intersection",
    "mcs/sets#def-element"
   ],
@@ -5361,23 +5432,95 @@
    "mcs/subsets#def-subset"
   ],
   [
+   "mcs/set-proofs#thm-double-inclusion",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "mcs/set-proofs#thm-double-inclusion",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#thm-double-inclusion",
+   "mcs/sets#def-set-equality"
+  ],
+  [
+   "mcs/set-proofs#thm-double-inclusion",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-intersection",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-intersection",
+   "mcs/set-operations#def-intersection"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-intersection",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-intersection",
+   "mcs/sets#def-set-equality"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-intersection",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-transitive",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/set-proofs#thm-subset-transitive",
+   "mcs/subsets#def-subset"
+  ],
+  [
    "mcs/sets#def-element",
    "mcs/sets#def-set"
   ],
   [
+   "mcs/sets#def-empty-set",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/sets#def-empty-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-even-odd",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/sets#def-negative-integer",
+   "mcs/sets#def-integers"
+  ],
+  [
    "mcs/sets#def-nonnegative-integers",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/sets#def-nonnegative-integers",
    "mcs/sets#def-set"
   ],
   [
-   "mcs/sets#def-rational-numbers",
-   "mcs/divisibility#def-integers"
+   "mcs/sets#def-odd",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/sets#def-positive-integer",
+   "mcs/sets#def-integers"
   ],
   [
    "mcs/sets#def-rational-numbers",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/sets#def-rational-numbers",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#def-real-numbers",
    "mcs/sets#def-set"
   ],
   [
@@ -5430,6 +5573,14 @@
   ],
   [
    "mcs/sets#thm-empty-set-unique",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/sets#thm-empty-set-unique",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/sets#thm-empty-set-unique",
    "mcs/sets#def-set-equality"
   ],
   [
@@ -5471,6 +5622,14 @@
   [
    "mcs/subsets#def-collection",
    "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#def-extended-nonneg-reals",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/subsets#def-extended-nonneg-reals",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mcs/subsets#def-half-open-interval",
@@ -5610,11 +5769,19 @@
   ],
   [
    "mcs/subsets#thm-empty-subset",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mcs/subsets#thm-empty-subset",
    "mcs/subsets#def-subset"
   ],
   [
    "mcs/subsets#thm-interval-uncountable",
    "mcs/cardinality#def-countable-set"
+  ],
+  [
+   "mcs/subsets#thm-subset-reflexive",
+   "mcs/sets#def-set"
   ],
   [
    "mcs/subsets#thm-subset-reflexive",

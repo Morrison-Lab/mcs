@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -73,7 +73,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > Let $P_1$, $P_2$ and $Q$ be these [propositions](../chapters/propositional-logic.llms.md#def-proposition):
 >
-> - $P_1$: “if $n$ is [even](../chapters/divisibility.llms.md#def-even-odd), then $n^2$ is even”;
+> - $P_1$: “if $n$ is [even](../chapters/sets.llms.md#def-even-odd), then $n^2$ is even”;
 > - $P_2$: “$n$ is even”;
 > - $Q$: “$n^2$ is even”.
 >
@@ -87,7 +87,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > **Example 2 (The premises of an argument)**  
 >
-> The [premises](#def-premise) of the [logical argument](#def-logical-argument) $P_1, P_2 \therefore Q$ of [Example 1](#exm-logical-argument) are $P_1$, “if $n$ is [even](../chapters/divisibility.llms.md#def-even-odd), then $n^2$ is even”, and $P_2$, “$n$ is even”.
+> The [premises](#def-premise) of the [logical argument](#def-logical-argument) $P_1, P_2 \therefore Q$ of [Example 1](#exm-logical-argument) are $P_1$, “if $n$ is [even](../chapters/sets.llms.md#def-even-odd), then $n^2$ is even”, and $P_2$, “$n$ is even”.
 
 > **NOTE:**
 >
@@ -97,11 +97,11 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > **Example 3 (The conclusion of an argument)**  
 >
-> The [conclusion](#def-conclusion) of the [logical argument](#def-logical-argument) $P_1, P_2 \therefore Q$ of [Example 1](#exm-logical-argument) is $Q$, “$n^2$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
+> The [conclusion](#def-conclusion) of the [logical argument](#def-logical-argument) $P_1, P_2 \therefore Q$ of [Example 1](#exm-logical-argument) is $Q$, “$n^2$ is [even](../chapters/sets.llms.md#def-even-odd)”.
 
 > **NOTE:**
 >
-> *Remark 1* (The conclusion need not come last in English). Only the symbolic form $P_1, \ldots, P_n \therefore Q$ puts the [conclusion](#def-conclusion) last. English often states the conclusion first and the [premises](#def-premise) after “because”. For example, the [logical argument](#def-logical-argument) $P_1, P_2 \therefore Q$ of [Example 1](#exm-logical-argument) can be written “$n^2$ is [even](../chapters/divisibility.llms.md#def-even-odd), because if $n$ is even, then $n^2$ is even, and $n$ is even.”
+> *Remark 1* (The conclusion need not come last in English). Only the symbolic form $P_1, \ldots, P_n \therefore Q$ puts the [conclusion](#def-conclusion) last. English often states the conclusion first and the [premises](#def-premise) after “because”. For example, the [logical argument](#def-logical-argument) $P_1, P_2 \therefore Q$ of [Example 1](#exm-logical-argument) can be written “$n^2$ is [even](../chapters/sets.llms.md#def-even-odd), because if $n$ is even, then $n^2$ is even, and $n$ is even.”
 
 > **NOTE:**
 >
@@ -136,7 +136,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Entailment, and its failure)** Let $x$ be an [integer](../chapters/divisibility.llms.md#def-integers).
+> **Example 5 (Entailment, and its failure)** Let $x$ be an [integer](../chapters/sets.llms.md#def-integers).
 >
 > - “$x = 2$” entails “$x^2 = 4$”: the only value that makes “$x = 2$” true is $x = 2$, and $2^2 = 4$.
 > - “$x > 3$” and “$x < 5$” together entail “$x = 4$”: $4$ is the only integer greater than $3$ and less than $5$.
@@ -274,7 +274,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > $$\frac{P \Rightarrow Q, \quad Q}{P}$$
 >
-> is not a [rule of inference](#def-rule-of-inference). In the row of the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) where $P$ is false and $Q$ is true, both [premises](#def-premise) are true, by the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), but the [conclusion](#def-conclusion) $P$ is false. For example, “if $n = 2$, then $n$ is [even](../chapters/divisibility.llms.md#def-even-odd)” and “$n$ is even” are both true for $n = 4$, but “$n = 2$” is false.
+> is not a [rule of inference](#def-rule-of-inference). In the row of the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) where $P$ is false and $Q$ is true, both [premises](#def-premise) are true, by the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), but the [conclusion](#def-conclusion) $P$ is false. For example, “if $n = 2$, then $n$ is [even](../chapters/sets.llms.md#def-even-odd)” and “$n$ is even” are both true for $n = 4$, but “$n = 2$” is false.
 
 > **NOTE:**
 >

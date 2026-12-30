@@ -16,7 +16,7 @@ Combining bounds, common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -58,7 +58,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 1 (Combining two bounds)** Let $f$, $g$, and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the positive [real numbers](../chapters/sets.llms.md#def-real-numbers). Suppose that
+> **Exercise 1 (Combining two bounds)** Let $f$, $g$, and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the positive [real numbers](../chapters/sets.llms.md#def-real-numbers). Suppose that
 >
 > - $f(n) \le 3 g(n)$ for every $n \ge 4$, and
 > - $g(n) \le 5 h(n)$ for every $n \ge 10$.
@@ -81,14 +81,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (If** $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$ and $g(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}$, then $f(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}$) Let $f$, $g$, and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). If $f(n)$ is [big-O](../chapters/asymptotic-notation.llms.md#def-big-o) of $g(n)$, and $g(n)$ is big-O of $h(n)$, then $f(n)$ is big-O of $h(n)$: $$\mathopen{}\left(f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}\right)\mathclose{} \land \mathopen{}\left(g(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}\right)\mathclose{}
+> **Theorem 1 (If** $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$ and $g(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}$, then $f(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}$) Let $f$, $g$, and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). If $f(n)$ is [big-O](../chapters/asymptotic-notation.llms.md#def-big-o) of $g(n)$, and $g(n)$ is big-O of $h(n)$, then $f(n)$ is big-O of $h(n)$: $$\mathopen{}\left(f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}\right)\mathclose{} \land \mathopen{}\left(g(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}\right)\mathclose{}
 > \Rightarrow
 > \mathopen{}\left(f(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}\right)\mathclose{}.
 > \tag{2}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $c_1$ and $N_1$ be [witnesses](../chapters/asymptotic-notation.llms.md#def-witness) for $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$, and let $c_2$ and $N_2$ be witnesses for $g(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}$. Let $N$ be the larger of $N_1$ and $N_2$. For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge N$, both $n \ge N_1$ and $n \ge N_2$ hold, so $$\begin{aligned}
+> *Proof*. Let $c_1$ and $N_1$ be [witnesses](../chapters/asymptotic-notation.llms.md#def-witness) for $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$, and let $c_2$ and $N_2$ be witnesses for $g(n) = {O\mathopen{}\left(h(n)\right)\mathclose{}}$. Let $N$ be the larger of $N_1$ and $N_2$. For every [integer](../chapters/sets.llms.md#def-integers) $n \ge N$, both $n \ge N_1$ and $n \ge N_2$ hold, so $$\begin{aligned}
 > \mathopen{}\left|f(n)\right|\mathclose{}
 > &\le c_1 \mathopen{}\left|g(n)\right|\mathclose{}
 > && \text{(} c_1, N_1 \text{ are witnesses)}
@@ -101,7 +101,7 @@ flowchart TB
 >
 > **Example 1 (**$3n + 5$ is big-O of $n^2$)  
 >
-> By [Example: The function](../chapters/asymptotic-notation.llms.md#exm-big-o) $3n + 5$ is big-O of $n$, $3n + 5 = {O\mathopen{}\left(n\right)\mathclose{}}$. Also $n = {O\mathopen{}\left(n^2\right)\mathclose{}}$, with [witnesses](../chapters/asymptotic-notation.llms.md#def-witness) $c = 1$ and $N = 1$, because $n \le n \cdot n$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$. So $3n + 5 = {O\mathopen{}\left(n^2\right)\mathclose{}}$, by [Theorem 1](#thm-big-o-transitive).
+> By [Example: The function](../chapters/asymptotic-notation.llms.md#exm-big-o) $3n + 5$ is big-O of $n$, $3n + 5 = {O\mathopen{}\left(n\right)\mathclose{}}$. Also $n = {O\mathopen{}\left(n^2\right)\mathclose{}}$, with [witnesses](../chapters/asymptotic-notation.llms.md#def-witness) $c = 1$ and $N = 1$, because $n \le n \cdot n$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$. So $3n + 5 = {O\mathopen{}\left(n^2\right)\mathclose{}}$, by [Theorem 1](#thm-big-o-transitive).
 >
 > This bound is true but loose: $n^2$ grows faster than $3n + 5$ does. A [running time](../chapters/recurrences-growth.llms.md#def-running-time) is usually described by the slowest-growing of the [common growth rates](../chapters/growth-rates.llms.md#sec-growth-rates) that bounds it.
 
@@ -122,7 +122,7 @@ flowchart TB
 >
 > **Example 2 (Two functions with no big-O bound in either order)** Neither [function](../chapters/functions.llms.md#def-function) in [Figure 1](#fig-incomparable-functions) is [big-O](../chapters/asymptotic-notation.llms.md#def-big-o) of the other.
 >
-> - $f(n) = n$ when $n$ is [even](../chapters/divisibility.llms.md#def-even-odd), and $f(n) = 1$ when $n$ is [odd](../chapters/divisibility.llms.md#def-odd).
+> - $f(n) = n$ when $n$ is [even](../chapters/sets.llms.md#def-even-odd), and $f(n) = 1$ when $n$ is [odd](../chapters/sets.llms.md#def-odd).
 > - $g(n) = 1$ when $n$ is even, and $g(n) = n$ when $n$ is odd.
 >
 > For any $c > 0$ and $N$, an even $n$ larger than both has $f(n) > c \, g(n)$, and an odd one has $g(n) > c \, f(n)$, so neither bound has [witnesses](../chapters/asymptotic-notation.llms.md#def-witness).
@@ -158,7 +158,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. Let $c = \mathopen{}\left|a_d\right|\mathclose{} + \cdots + \mathopen{}\left|a_1\right|\mathclose{} + \mathopen{}\left|a_0\right|\mathclose{}$ and $N = 1$. Then $c > 0$, because $a_d \ne 0$. For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 1$, each power $1, n, \ldots, n^d$ is at most $n^d$, so $$\begin{aligned}
+> *Proof*. Let $c = \mathopen{}\left|a_d\right|\mathclose{} + \cdots + \mathopen{}\left|a_1\right|\mathclose{} + \mathopen{}\left|a_0\right|\mathclose{}$ and $N = 1$. Then $c > 0$, because $a_d \ne 0$. For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 1$, each power $1, n, \ldots, n^d$ is at most $n^d$, so $$\begin{aligned}
 > \mathopen{}\left|f(n)\right|\mathclose{}
 > &\le \mathopen{}\left|a_d\right|\mathclose{} n^d + \cdots + \mathopen{}\left|a_1\right|\mathclose{} n + \mathopen{}\left|a_0\right|\mathclose{}
 > && \text{(triangle inequality)}
@@ -318,7 +318,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Factorial)** For a [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$, the **factorial** of $n$, denoted ${{n}!}$, is $1 \cdot 2 \cdots n$, the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) from 1 to $n$ multiplied together [\[2\]](#ref-wiktionary_factorial), [\[3\]](#ref-wikipedia_factorial). For $n = 0$ there is nothing to multiply, and ${{0}!} = 1$.
+> **Definition 2 (Factorial)** For a [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$, the **factorial** of $n$, denoted ${{n}!}$, is $1 \cdot 2 \cdots n$, the [positive integers](../chapters/sets.llms.md#def-positive-integer) from 1 to $n$ multiplied together [\[2\]](#ref-wiktionary_factorial), [\[3\]](#ref-wikipedia_factorial). For $n = 0$ there is nothing to multiply, and ${{0}!} = 1$.
 
 > **NOTE:**
 >
@@ -369,7 +369,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A chain of growth rates)** For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 4$,
+> **Theorem 3 (A chain of growth rates)** For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 4$,
 >
 > $$1 \le \log_2 n < n \le n \log_2 n < n^2 \le 2^n \le n!,$$
 >
@@ -377,11 +377,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. We use that $2^y < 2^z$ for real numbers $y < z$. Let $n \ge 4$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let $y = \log_2 n$, so that $2^y = n$.
+> *Proof*. We use that $2^y < 2^z$ for real numbers $y < z$. Let $n \ge 4$ be an [integer](../chapters/sets.llms.md#def-integers), and let $y = \log_2 n$, so that $2^y = n$.
 >
 > $1 \le \log_2 n$. If $y < 1$, then $n = 2^y < 2^1 = 2$, which is false.
 >
-> $\log_2 n < n$. First, $m < 2^m$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $m$, by [induction](../chapters/induction.llms.md#def-proof-by-induction).
+> $\log_2 n < n$. First, $m < 2^m$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $m$, by [induction](../chapters/induction.llms.md#def-proof-by-induction).
 >
 > **Base case.** $1 < 2 = 2^1$.
 >
@@ -494,7 +494,7 @@ flowchart TB
 > - *exponential*, for $2^n$;
 > - *factorial*, for $n!$.
 >
-> Other powers of $n$ fit between $n$ and $2^n$. For [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) $a \le b$, $n^a \le n^b$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
+> Other powers of $n$ fit between $n$ and $2^n$. For [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) $a \le b$, $n^a \le n^b$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
 
 # 3 Counting the steps of loops
 
@@ -540,7 +540,7 @@ flowchart TB
 >     return s + t
 > ```
 >
-> Count each run of an assignment inside a loop as one step. The first loop takes $n$ steps, and the nested loops take $n \cdot n = n^2$ steps, as in [Solution 6](#sol-table-loops), so the algorithm takes $f(n) = n + n^2$ steps. Since $n \le n^2$ and $n^2 \le n^2$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, both $n = O(n^2)$ and $n^2 = O(n^2)$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$, so $f(n) = O(n^2)$ by [Theorem: Sums of big-O functions](../chapters/asymptotic-notation.llms.md#thm-sum-rule). Also $f(n) \ge n^2$, so $f(n) = \Omega(n^2)$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = 1$, $N = 1$. So $f(n) = \Theta(n^2)$ ([Definition: Big-Theta](../chapters/asymptotic-notation.llms.md#def-big-theta)): the nested loops decide the growth, and the first loop does not. [Figure 7](#fig-loops-in-sequence) plots $f(n)$.
+> Count each run of an assignment inside a loop as one step. The first loop takes $n$ steps, and the nested loops take $n \cdot n = n^2$ steps, as in [Solution 6](#sol-table-loops), so the algorithm takes $f(n) = n + n^2$ steps. Since $n \le n^2$ and $n^2 \le n^2$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$, both $n = O(n^2)$ and $n^2 = O(n^2)$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$, so $f(n) = O(n^2)$ by [Theorem: Sums of big-O functions](../chapters/asymptotic-notation.llms.md#thm-sum-rule). Also $f(n) \ge n^2$, so $f(n) = \Omega(n^2)$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = 1$, $N = 1$. So $f(n) = \Theta(n^2)$ ([Definition: Big-Theta](../chapters/asymptotic-notation.llms.md#def-big-theta)): the nested loops decide the growth, and the first loop does not. [Figure 7](#fig-loops-in-sequence) plots $f(n)$.
 
 > **NOTE:**
 >
@@ -601,7 +601,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 12 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/divisibility.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) $n$.
+> **Example 12 (`root` takes** $\Theta(\sqrt{n})$ steps) The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `root` of [Exercise: Tracing a square-root loop](../chapters/loop-invariants.llms.md#exr-root-trace) returns $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 9 in Equalities, Inequalities and Minimizers (Math for Data Science)](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)), the largest [integer](../chapters/sets.llms.md#def-integers) whose square is at most $n$, and its body adds 1 to `r` on each pass, starting from 0. So on [input](../chapters/functions.llms.md#def-argument) $n$ the body runs exactly $\mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ times. Let $f(n) = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$, for [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) $n$.
 >
 > - $f(n) \le \sqrt{n}$, so $f(n) = O(\sqrt{n})$ ([Definition: Big-O](../chapters/asymptotic-notation.llms.md#def-big-o)) with witnesses ([Definition: Witnesses](../chapters/asymptotic-notation.llms.md#def-witness)) $c = 1$, $N = 1$.
 > - $\sqrt{n} < f(n) + 1$ by the [definition of the floor](../chapters/loop-invariants.llms.md#def-floor). For $n \ge 1$, $f(n) \ge 1$, so $f(n) + 1 \le 2 f(n)$. Together, $\sqrt{n} < 2 f(n)$, so $f(n) > \frac{1}{2} \sqrt{n}$, and $f(n) = \Omega(\sqrt{n})$ ([Definition: Big-Omega](../chapters/asymptotic-notation.llms.md#def-big-omega)) with $c = \frac{1}{2}$, $N = 1$.

@@ -6,7 +6,7 @@ Ordered pairs, tuples and Cartesian products
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -180,7 +180,7 @@ Figure 1: Each point is one of the $36$ [ordered pairs](#def-ordered-pair) in t
 
 > **NOTE:**
 >
-> **Exercise 5 (The colors of a screen)** Computers often store the color of a dot on the screen as a $3$-[tuple](#def-tuple) $(r, g, b)$: the amounts of red, green, and blue light, in that order. Each amount is an [integer](../chapters/divisibility.llms.md#def-integers) from 0 to 255. For example, $(255, 0, 0)$ is pure red.
+> **Exercise 5 (The colors of a screen)** Computers often store the color of a dot on the screen as a $3$-[tuple](#def-tuple) $(r, g, b)$: the amounts of red, green, and blue light, in that order. Each amount is an [integer](../chapters/sets.llms.md#def-integers) from 0 to 255. For example, $(255, 0, 0)$ is pure red.
 >
 > What [Cartesian product](#def-cartesian-product-many) is the [set](../chapters/sets.llms.md#def-set) of all the colors?
 

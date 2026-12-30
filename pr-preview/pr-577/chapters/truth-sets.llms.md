@@ -6,7 +6,7 @@ Predicates as sets: and, or, not and implication
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -157,7 +157,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > **Exercise 3 (Truth sets of three predicates on the positive integers)**  
 >
-> The [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) of these three [predicates](../chapters/propositional-logic.llms.md#def-predicate) is the [set](../chapters/sets.llms.md#def-set) ${\mathbb{Z}_{> 0}}$ of [positive integers](../chapters/divisibility.llms.md#def-positive-integer):
+> The [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) of these three [predicates](../chapters/propositional-logic.llms.md#def-predicate) is the [set](../chapters/sets.llms.md#def-set) ${\mathbb{Z}_{> 0}}$ of [positive integers](../chapters/sets.llms.md#def-positive-integer):
 >
 > - $P(n)$: $n$ is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) and $n < 20$;
 > - $Q(n)$: $n$ is a power of $2$;
@@ -187,7 +187,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > **Exercise 4 (An entailment question about two truth sets)**  
 >
-> Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [integers](../chapters/divisibility.llms.md#def-integers). The [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, because $4$ is in the first truth set but not in the second.
+> Let the [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) be the [integers](../chapters/sets.llms.md#def-integers). The [truth set](#def-truth-set) of “$x$ is a multiple of $2$” is not a [subset](../chapters/subsets.llms.md#def-subset) of the truth set of “$x$ is a multiple of $6$”, because $4$ is in the first truth set but not in the second.
 >
 > What does the number $4$ show about whether “$x$ is a multiple of $2$” [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$x$ is a multiple of $6$”?
 

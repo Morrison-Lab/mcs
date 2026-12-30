@@ -6,7 +6,7 @@ Expressions, parse trees, and algorithms, the two ways to write down a function
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -24,7 +24,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Expression)** An **[expression](https://en.wiktionary.org/wiki/expression)** [\[1\]](#ref-wikipedia_expression_mathematics) is a string of symbols, built from constants, variables, operations and function names according to the rules of the notation.
+> **Definition 1 (Expression)** An **[expression](https://en.wiktionary.org/wiki/expression)** [\[1\]](#ref-wikipedia_expression_mathematics) is a string of symbols, built from constants, variables, [operations](../chapters/functions.llms.md#def-operation) and [function](../chapters/functions.llms.md#def-function) names according to the rules of the notation.
 
 > **NOTE:**
 >
@@ -179,7 +179,7 @@ Figure 1: The [parse trees](#def-parse-tree) of $(\beta_{2} x + \beta_{1})\,x +
 
 > **NOTE:**
 >
-> **Definition 4 (Algorithm)** An **[algorithm](https://en.wiktionary.org/wiki/algorithm)** [\[3\]](#ref-wikipedia_algorithm) is a finite list of unambiguous steps that, applied to any valid input, halts and returns an output.
+> **Definition 4 (Algorithm)** An **[algorithm](https://en.wiktionary.org/wiki/algorithm)** [\[3\]](#ref-wikipedia_algorithm) is a finite list of unambiguous steps that, applied to any valid [input](../chapters/functions.llms.md#def-argument), halts and returns an [output](../chapters/functions.llms.md#def-value).
 
 > **NOTE:**
 >

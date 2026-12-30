@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -114,10 +114,6 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Two meanings of $\equiv$). The symbol $\equiv$ means [logical equivalence](#def-logically-equivalent) here, and [congruence](../chapters/divisibility.llms.md#def-congruence) in $23 \equiv 8 \pmod{5}$. The “$(\operatorname{mod} n)$” after it says which meaning is in use: $23 \equiv 8 \pmod{5}$ is a [statement](../chapters/propositional-logic.llms.md#def-proposition) about two [integers](../chapters/divisibility.llms.md#def-integers), and $P \equiv Q$ is a statement about two [propositions](../chapters/propositional-logic.llms.md#def-proposition).
-
-> **NOTE:**
->
 > **Exercise 3 (Combine two logical equivalences)** Suppose that two [truth tables](../chapters/propositional-logic.llms.md#def-truth-table) have shown these [logical equivalences](#def-logically-equivalent):
 >
 > - $\mathopen{}\left(\neg (P \land \neg Q)\right)\mathclose{} \equiv \mathopen{}\left((\neg P) \lor (\neg \neg Q)\right)\mathclose{}$
@@ -199,7 +195,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Contradictions in proofs). A proof by contradiction is named for this kind of proposition: it assumes the negation of what it proves, and derives a contradiction ([Definition 3](#def-contradiction)), such as $Q \land \neg Q$.
+> *Remark 2* (Contradictions in proofs). A proof by contradiction is named for this kind of proposition: it assumes the negation of what it proves, and derives a contradiction ([Definition 3](#def-contradiction)), such as $Q \land \neg Q$.
 
 > **NOTE:**
 >
@@ -294,7 +290,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Checking an equivalence in Racket). A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, [`for*/and`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29 "for*/and in the Racket documentation") runs its body for every combination of `p` and `q`, and returns `#f` as soon as the body returns `#f`, and `#t` if it never does:
+> *Remark 3* (Checking an equivalence in Racket). A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, [`for*/and`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29 "for*/and in the Racket documentation") runs its body for every combination of `p` and `q`, and returns `#f` as soon as the body returns `#f`, and `#t` if it never does:
 >
 > ``` racket
 > (for*/and ([p '(#t #f)]
@@ -351,7 +347,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > **Example 9 (Removing a double negation)**  
 >
-> Let $P$ be the [proposition](../chapters/propositional-logic.llms.md#def-proposition) “$7$ is [odd](../chapters/divisibility.llms.md#def-odd)”. Then $\neg \neg P$ is “it is not the case that $7$ is not odd”. By [double negation](#thm-double-negation), $\neg \neg P$ says the same thing as $P$: $7$ is odd.
+> Let $P$ be the [proposition](../chapters/propositional-logic.llms.md#def-proposition) “$7$ is [odd](../chapters/sets.llms.md#def-odd)”. Then $\neg \neg P$ is “it is not the case that $7$ is not odd”. By [double negation](#thm-double-negation), $\neg \neg P$ says the same thing as $P$: $7$ is odd.
 
 > **NOTE:**
 >
@@ -678,7 +674,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (Reading $\equiv$ between quantified propositions). In [Theorem 10](#thm-negate-quantifiers), and in [Theorem 11](#thm-negate-existential), the symbol $\equiv$ means “has the same truth value as”, for every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ with [domain of discourse](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) $S$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as in [Definition 1](#def-logically-equivalent), cannot show that either law holds. It does not look inside a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier), so it treats $\forall x \in S, P(x)$ and $\exists x \in S, \neg P(x)$ as two separate [propositions](../chapters/propositional-logic.llms.md#def-proposition), and one of its rows makes both of them true. In that row, $\neg (\forall x \in S, P(x))$ is false and $\exists x \in S, \neg P(x)$ is true, so the first law fails there. In the same way, the second law fails in a row where $\exists x \in S, P(x)$ and $\forall x \in S, \neg P(x)$ are both true. The definitions of the two quantifiers show that neither row ever happens.
+> *Remark 4* (Reading $\equiv$ between quantified propositions). In [Theorem 10](#thm-negate-quantifiers), and in [Theorem 11](#thm-negate-existential), the symbol $\equiv$ means “has the same truth value as”, for every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ with [domain of discourse](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) $S$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as in [Definition 1](#def-logically-equivalent), cannot show that either law holds. It does not look inside a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier), so it treats $\forall x \in S, P(x)$ and $\exists x \in S, \neg P(x)$ as two separate [propositions](../chapters/propositional-logic.llms.md#def-proposition), and one of its rows makes both of them true. In that row, $\neg (\forall x \in S, P(x))$ is false and $\exists x \in S, \neg P(x)$ is true, so the first law fails there. In the same way, the second law fails in a row where $\exists x \in S, P(x)$ and $\forall x \in S, \neg P(x)$ are both true. The definitions of the two quantifiers show that neither row ever happens.
 
 > **NOTE:**
 >
@@ -686,17 +682,17 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (How the two quantifier laws relate). De Morgan’s laws for a [universal quantifier](#thm-negate-quantifiers) and an [existential quantifier](#thm-negate-existential) are one rule seen from each side: negating a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) swaps $\forall$ and $\exists$ and moves the [negation](../chapters/propositional-logic.llms.md#def-not) onto the [predicate](../chapters/propositional-logic.llms.md#def-predicate). De Morgan’s laws for a [conjunction](#thm-de-morgan-logic) and a [disjunction](#thm-de-morgan-disjunction) of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole [set](../chapters/sets.llms.md#def-set) of them.
+> *Remark 5* (How the two quantifier laws relate). De Morgan’s laws for a [universal quantifier](#thm-negate-quantifiers) and an [existential quantifier](#thm-negate-existential) are one rule seen from each side: negating a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) swaps $\forall$ and $\exists$ and moves the [negation](../chapters/propositional-logic.llms.md#def-not) onto the [predicate](../chapters/propositional-logic.llms.md#def-predicate). De Morgan’s laws for a [conjunction](#thm-de-morgan-logic) and a [disjunction](#thm-de-morgan-disjunction) of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole [set](../chapters/sets.llms.md#def-set) of them.
 
 > **NOTE:**
 >
 > **Example 18 (Negating “every integer is even”)**  
 >
-> Let $S$ be the [integers](../chapters/divisibility.llms.md#def-integers), and let $P(x)$ be “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”. By [De Morgan’s law for a universal quantifier](#thm-negate-quantifiers), $\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)$: the [negation](../chapters/propositional-logic.llms.md#def-not) of “every [integer](../chapters/divisibility.llms.md#def-integers) is even” is “some integer is not even”. By [De Morgan’s law for an existential quantifier](#thm-negate-existential), $\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)$: the negation of “some integer is even” is “no integer is even”.
+> Let $S$ be the [integers](../chapters/sets.llms.md#def-integers), and let $P(x)$ be “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”. By [De Morgan’s law for a universal quantifier](#thm-negate-quantifiers), $\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)$: the [negation](../chapters/propositional-logic.llms.md#def-not) of “every [integer](../chapters/sets.llms.md#def-integers) is even” is “some integer is not even”. By [De Morgan’s law for an existential quantifier](#thm-negate-existential), $\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)$: the negation of “some integer is even” is “no integer is even”.
 
 > **NOTE:**
 >
-> *Remark 7* (De Morgan’s laws for quantifiers).
+> *Remark 6* (De Morgan’s laws for quantifiers).
 >
 > On a finite set $S = \{a, b\}$, $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$, and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$, so [Theorem 10](#thm-negate-quantifiers) and [Theorem 11](#thm-negate-existential) are De Morgan’s laws for a conjunction and a disjunction ([Theorem 6](#thm-de-morgan-logic), [Theorem 7](#thm-de-morgan-disjunction)) applied to $P(a)$ and $P(b)$.
 >
@@ -704,7 +700,7 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Remark 8* (Pushing a negation inward). To negate a proposition built with $\neg$, $\land$, $\lor$, $\Rightarrow$ and quantifiers, move the $\neg$ inward one step at a time:
+> *Remark 7* (Pushing a negation inward). To negate a proposition built with $\neg$, $\land$, $\lor$, $\Rightarrow$ and quantifiers, move the $\neg$ inward one step at a time:
 >
 > - across a quantifier, with [Theorem 10](#thm-negate-quantifiers) or [Theorem 11](#thm-negate-existential), which swap $\forall$ and $\exists$;
 > - across $\land$ or $\lor$, with De Morgan’s laws ([Theorem 6](#thm-de-morgan-logic), [Theorem 7](#thm-de-morgan-disjunction));

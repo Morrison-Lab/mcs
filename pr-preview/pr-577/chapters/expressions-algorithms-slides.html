@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 13:34:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 21:39:01 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -369,7 +369,7 @@
 <span class="header-section-number">1</span> Expressions and parse trees</h1>
 
 </section><section class="slide level2"><div id="def-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Expression)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> <span class="citation" data-cites="wikipedia_expression_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> is a string of symbols, built from constants, variables, operations and function names according to the rules of the notation.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Expression)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> <span class="citation" data-cites="wikipedia_expression_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> is a string of symbols, built from constants, variables, <a href="../chapters/functions.html#def-operation">operations</a> and <a href="../chapters/functions.html#def-function">function</a> names according to the rules of the notation.</p>
 </div>
 </section><section class="slide level2"><div id="def-denotes" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Denotes)</strong></span> An <a href="#/def-expression">expression</a> <strong><a href="https://en.wiktionary.org/wiki/denotes">denotes</a></strong> a <a href="../chapters/functions.html#def-function">function</a> when evaluating the expression at each <a href="../chapters/functions.html#def-argument">input</a> of the function, with the expression’s variables taking that input, gives the function’s <a href="../chapters/functions.html#def-value">value</a> at that input.</p>
@@ -533,7 +533,7 @@ Figure&nbsp;1: The <a href="#/def-parse-tree">parse trees</a> of <span class="ma
 <span class="header-section-number">2</span> Algorithms</h1>
 
 </section><section class="slide level2"><div id="def-algorithm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Algorithm)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/algorithm">algorithm</a></strong> <span class="citation" data-cites="wikipedia_algorithm"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is a finite list of unambiguous steps that, applied to any valid input, halts and returns an output.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Algorithm)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/algorithm">algorithm</a></strong> <span class="citation" data-cites="wikipedia_algorithm"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is a finite list of unambiguous steps that, applied to any valid <a href="../chapters/functions.html#def-argument">input</a>, halts and returns an <a href="../chapters/functions.html#def-value">output</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-algorithms-halt" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Every algorithm halts). </span>Every <a href="#/def-algorithm">algorithm</a> halts on every valid <a href="../chapters/functions.html#def-argument">input</a>, because the definition requires it. <span class="citation" data-cites="knuth1997art">Knuth <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 1.1]</a></span> calls this requirement <em>finiteness</em>. He calls a procedure that has every other property of an algorithm, but may run forever on some input, a <em>computational method</em>. So a program that loops forever on some valid input is not an algorithm, and if it has every other property of one, it is a computational method.</p>

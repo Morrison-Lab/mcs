@@ -6,7 +6,7 @@ Finite, countable and uncountable sets
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 > **NOTE:**
 >
@@ -32,11 +32,11 @@ Last modified: 2026-12-29 13:34:42 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. Four: M, I, S and P. The set of its letters is ${\mathopen{}\left\{\text{M}, \text{I}, \text{S}, \text{P}\right\}\mathclose{}}$, and listing a letter again, as the word does, does not add an element ([Example: Rosters of vowels and odd integers](../chapters/sets.llms.md#exm-roster-notation)).
+> *Solution 1*. Four: M, I, S and P. The set of its letters is ${\mathopen{}\left\{\text{M}, \text{I}, \text{S}, \text{P}\right\}\mathclose{}}$, and listing a letter again, as the word does, does not add an element ([Example: Rosters of vowels and clock hours](../chapters/sets.llms.md#exm-roster-notation)).
 
 > **NOTE:**
 >
-> **Definition 1 (Finite set)** A set $A$ is **finite** [\[1\]](#ref-wikipedia_finite_set) if it is empty, or if, for some [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, its elements can be listed as a finite sequence ([Definition: Finite sequence](../chapters/functions.llms.md#def-finite-sequence)) $a_1, \ldots, a_n$ in which each element of $A$ appears exactly once.
+> **Definition 1 (Finite set)** A set $A$ is **finite** [\[1\]](#ref-wikipedia_finite_set) if it is empty, or if, for some [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$, its elements can be listed as a finite sequence ([Definition: Finite sequence](../chapters/functions.llms.md#def-finite-sequence)) $a_1, \ldots, a_n$ in which each element of $A$ appears exactly once.
 
 > **NOTE:**
 >
@@ -97,17 +97,17 @@ Last modified: 2026-12-29 13:34:42 (PST)
 >
 > - ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ is countable, because it is finite.
 > - The [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) ${\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}}$ are countably infinite: the sequence $0, 1, 2, \ldots$ lists them.
-> - The [integers](../chapters/divisibility.llms.md#def-integers) are countably infinite too: the sequence $0, 1, -1, 2, -2, 3, -3, \ldots$ lists every one of them.
+> - The [integers](../chapters/sets.llms.md#def-integers) are countably infinite too: the sequence $0, 1, -1, 2, -2, 3, -3, \ldots$ lists every one of them.
 
 > **NOTE:**
 >
-> **Exercise 3 (Listing every odd integer)** Consider the [sequence](../chapters/functions.llms.md#def-sequence) $1, 3, 5, 7, \ldots$ of positive [odd integers](../chapters/divisibility.llms.md#def-odd). It never reaches $-1$, so some odd integer is missing from it.
+> **Exercise 3 (Listing every odd integer)** Consider the [sequence](../chapters/functions.llms.md#def-sequence) $1, 3, 5, 7, \ldots$ of positive [odd integers](../chapters/sets.llms.md#def-odd). It never reaches $-1$, so some odd integer is missing from it.
 >
 > Find a sequence of odd integers in which every odd integer appears.
 
 > **NOTE:**
 >
-> *Solution 3*. $1, -1, 3, -3, 5, -5, \ldots$ is one such [sequence](../chapters/functions.llms.md#def-sequence). It alternates between a positive [odd integer](../chapters/divisibility.llms.md#def-odd) and its negative, so each odd integer has a place in it: $7$ is the seventh term, and $-7$ is the eighth.
+> *Solution 3*. $1, -1, 3, -3, 5, -5, \ldots$ is one such [sequence](../chapters/functions.llms.md#def-sequence). It alternates between a positive [odd integer](../chapters/sets.llms.md#def-odd) and its negative, so each odd integer has a place in it: $7$ is the seventh term, and $-7$ is the eighth.
 >
 > So the [set](../chapters/sets.llms.md#def-set) of odd integers is [countable](#def-countable-set). It is not [finite](#def-finite-set), so it is [countably infinite](#def-countably-infinite). A sequence that starts with all the positive odd integers does not work, because it never gets to a negative one.
 

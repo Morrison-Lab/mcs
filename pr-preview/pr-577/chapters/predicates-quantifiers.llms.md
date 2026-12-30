@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-29 13:34:42 (PST)
+Last modified: 2026-12-29 21:39:01 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -82,7 +82,7 @@ flowchart TB
 >
 > **Example 1 (The domain changes the truth value)**  
 >
-> Let $P(x)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](../chapters/sets.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](../chapters/divisibility.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](../chapters/divisibility.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
+> Let $P(x)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](../chapters/sets.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](../chapters/sets.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](../chapters/sets.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
 
 > **NOTE:**
 >
@@ -170,21 +170,21 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
+> **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”.
 >
 > - “$\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)$” is true, because $2$, $4$, and $6$ are all even.
 > - “$\forall x \in \mathopen{}\left\{2, 3, 4\right\}\mathclose{}, P(x)$” is false, because $P(3)$ is false.
 
 > **NOTE:**
 >
-> **Example 3 (An existentially quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
+> **Example 3 (An existentially quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”.
 >
 > - “$\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is true, because $P(2)$ is true.
 > - “$\exists x \in \mathopen{}\left\{1, 3, 5\right\}\mathclose{}, P(x)$” is false, because none of $1$, $3$, and $5$ is even.
 
 > **NOTE:**
 >
-> **Example 4 (Quantified propositions)** Let $P(x)$ be the predicate “$x > 2$”, for [integers](../chapters/divisibility.llms.md#def-integers) $x$.
+> **Example 4 (Quantified propositions)** Let $P(x)$ be the predicate “$x > 2$”, for [integers](../chapters/sets.llms.md#def-integers) $x$.
 >
 > - “$\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is true, because $P(3)$ is true.
 > - “$\forall x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is false, because $P(1)$ is false.
