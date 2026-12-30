@@ -1,12 +1,12 @@
 ::: {#thm-subset-intersection}
-#### A subset is its own intersection
+#### A subset is its own intersection <!-- check-exercise-before-result: allow -->
 
-Let $A$ and $B$ be sets.
-Then $A \subseteq B$ if and only if $A \cap B = A$.
+A [set](#def-set) $A$ is a [subset](#def-subset) of a set $B$
+[if and only if](#def-iff) the [intersection](#def-intersection) of $A$ and $B$ is [equal](#def-set-equality) to $A$:
+
+$$(A \subseteq B) \Leftrightarrow (A \cap B = A)$$ {#eq-subset-intersection}
 
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
@@ -24,7 +24,5 @@ Suppose $A \cap B = A$, and let $x \in A$.
 Then $x \in A \cap B$, since the two sets are equal,
 so $x \in B$.
 So $A \subseteq B$.
-
-:::
 
 :::
