@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-29 19:33:02 (PST)
+Last modified: 2026-12-29 21:18:33 (PST)
 
 > **NOTE:**
 >
@@ -184,7 +184,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Definition 11 (Extended non-negative real numbers)** The **[extended](https://en.wiktionary.org/wiki/extended) [non-negative real numbers](https://en.wikipedia.org/wiki/Non-negative_real_numbers)**, written $[0, \infty]$, are the non-negative real numbers together with an extra element $\infty$ that is greater than every real number:
+> **Definition 11 (Extended non-negative real numbers)** The **[extended](https://en.wiktionary.org/wiki/extended) [non-negative real numbers](https://en.wikipedia.org/wiki/Non-negative_real_numbers)**, written $[0, \infty]$, are the non-negative real numbers together with an extra [element](../chapters/sets.llms.md#def-element) $\infty$ that is greater than every [real number](../chapters/sets.llms.md#def-real-numbers):
 >
 > $$[0, \infty] \stackrel{\text{def}}{=}[0, \infty) \cup {\mathopen{}\left\{\infty\right\}\mathclose{}}$$
 >

@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-29 19:33:02 (PST)
+Last modified: 2026-12-29 21:18:33 (PST)
 
 > **NOTE:**
 >
@@ -501,7 +501,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 15 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[35\]](#ref-wikipedia_converse_logic) of the proposition “if $P$, then $Q$” is the proposition “if $Q$, then $P$”.
+> **Definition 15 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[35\]](#ref-wikipedia_converse_logic) of the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is the proposition “if $Q$, then $P$”.
 
 > **NOTE:**
 >
@@ -578,7 +578,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 17 (Sufficient condition)** When the proposition “if $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+> **Definition 17 (Sufficient condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
 
 > **NOTE:**
 >
@@ -586,7 +586,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 18 (Necessary condition)** When the proposition “if $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+> **Definition 18 (Necessary condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[39\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
 
 > **NOTE:**
 >

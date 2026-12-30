@@ -6,7 +6,7 @@ Elements and set-builder notation
 
 Published
 
-Last modified: 2026-12-29 19:33:02 (PST)
+Last modified: 2026-12-29 21:18:33 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -303,7 +303,7 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Definition 9 (Empty set)** The **[empty set](https://en.wiktionary.org/wiki/empty_set)** [\[14\]](#ref-wikipedia_empty_set), denoted $\emptyset$, is the set that has no elements.
+> **Definition 9 (Empty set)** The **[empty set](https://en.wiktionary.org/wiki/empty_set)** [\[14\]](#ref-wikipedia_empty_set), denoted $\emptyset$, is the [set](#def-set) that has no [elements](#def-element).
 
 > **NOTE:**
 >

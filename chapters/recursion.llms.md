@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-29 19:33:02 (PST)
+Last modified: 2026-12-29 21:18:33 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -1039,7 +1039,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A formula for the double-minus-one sequence)** Let $a_0, a_1, \ldots$ be the sequence with $a_0 = 2$ and $a_n = 2 a_{n-1} - 1$ for every integer $n \ge 1$ ([Example 1](#exm-doubling-sequence)). Then $a_n = 2^n + 1$ for every non-negative integer $n$.
+> **Theorem 3 (A formula for the double-minus-one sequence)** Let $a_0, a_1, \ldots$ be the [sequence](../chapters/functions.llms.md#def-sequence) with $a_0 = 2$ and $a_n = 2 a_{n-1} - 1$ for every integer $n \ge 1$ ([Example 1](#exm-doubling-sequence)). Then $a_n = 2^n + 1$ for every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$.
 
 > **NOTE:**
 >
