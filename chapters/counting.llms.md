@@ -6,7 +6,7 @@ The addition and product principles, permutations, combinations, inclusion-exclu
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 > **NOTE:**
 >
@@ -384,7 +384,7 @@ Last modified: 2026-12-30 09:21:43 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Pascal’s rule:** ${\binom{n}{k}}$ equals ${\binom{n - 1}{k - 1}} + {\binom{n - 1}{k}}$) Let $n$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let $k$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) less than $n$. Then the [binomial coefficient](../chapters/subsets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ equals the sum of the binomial coefficients ${\binom{n - 1}{k - 1}}$ and ${\binom{n - 1}{k}}$:
+> **Theorem 6 (Pascal’s rule:** ${\binom{n}{k}}$ equals ${\binom{n - 1}{k - 1}} + {\binom{n - 1}{k}}$) Let $n$ be an [integer](../chapters/sets.llms.md#def-integers), and let $k$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer) less than $n$. Then the [binomial coefficient](../chapters/subsets.llms.md#def-binomial-coefficient) ${\binom{n}{k}}$ equals the sum of the binomial coefficients ${\binom{n - 1}{k - 1}}$ and ${\binom{n - 1}{k}}$:
 >
 > $${\binom{n}{k}} = {\binom{n - 1}{k - 1}} + {\binom{n - 1}{k}}.
 > \tag{12}$$
@@ -484,7 +484,7 @@ Last modified: 2026-12-30 09:21:43 (PST)
 >
 > **Example 9 (Multiples of 2 or 3)**  
 >
-> How many of the [integers](../chapters/divisibility.llms.md#def-integers) from 1 to 100 are multiples of 2 or of 3? Let $A$ be the [set](../chapters/sets.llms.md#def-set) of multiples of 2 in that range and $B$ the set of multiples of 3. Then ${\mathopen{}\left|A\right|\mathclose{}} = 50$ and ${\mathopen{}\left|B\right|\mathclose{}} = 33$. A number is a multiple of both 2 and 3 exactly when it is a multiple of 6, so ${\mathopen{}\left|A \cap B\right|\mathclose{}} = 16$. By [inclusion-exclusion](#thm-inclusion-exclusion), ${\mathopen{}\left|A \cup B\right|\mathclose{}} = 50 + 33 - 16 = 67$. Adding $50 + 33$ alone would count each of the 16 multiples of 6 twice.
+> How many of the [integers](../chapters/sets.llms.md#def-integers) from 1 to 100 are multiples of 2 or of 3? Let $A$ be the [set](../chapters/sets.llms.md#def-set) of multiples of 2 in that range and $B$ the set of multiples of 3. Then ${\mathopen{}\left|A\right|\mathclose{}} = 50$ and ${\mathopen{}\left|B\right|\mathclose{}} = 33$. A number is a multiple of both 2 and 3 exactly when it is a multiple of 6, so ${\mathopen{}\left|A \cap B\right|\mathclose{}} = 16$. By [inclusion-exclusion](#thm-inclusion-exclusion), ${\mathopen{}\left|A \cup B\right|\mathclose{}} = 50 + 33 - 16 = 67$. Adding $50 + 33$ alone would count each of the 16 multiples of 6 twice.
 
 > **NOTE:**
 >
@@ -500,7 +500,7 @@ Last modified: 2026-12-30 09:21:43 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Derangement)** Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer). A **derangement** of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$ is a [permutation](#def-permutation) $(a_1, a_2, \ldots, a_n)$ of that [set](../chapters/sets.llms.md#def-set) in which $a_i \neq i$ for every $i$, so that no number is in its own position [\[1, Sec. 11.2\]](#ref-koltun2008cs103x), [\[7\]](#ref-wiktionary_derangement), [\[8\]](#ref-wikipedia_derangement). Let $D_n$ [denote](../chapters/expressions-algorithms.llms.md#def-denotes) the number of derangements of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$.
+> **Definition 2 (Derangement)** Let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). A **derangement** of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$ is a [permutation](#def-permutation) $(a_1, a_2, \ldots, a_n)$ of that [set](../chapters/sets.llms.md#def-set) in which $a_i \neq i$ for every $i$, so that no number is in its own position [\[1, Sec. 11.2\]](#ref-koltun2008cs103x), [\[7\]](#ref-wiktionary_derangement), [\[8\]](#ref-wikipedia_derangement). Let $D_n$ [denote](../chapters/expressions-algorithms.llms.md#def-denotes) the number of derangements of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -529,7 +529,7 @@ Last modified: 2026-12-30 09:21:43 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (The number of derangements of** $n$ numbers is ${{n}!} \sum_{k=0}^{n} \frac{(-1)^k}{{{k}!}}$ ) Let $n$ be a [positive integer](../chapters/divisibility.llms.md#def-positive-integer). Then the number $D_n$ of [derangements](#def-derangement) of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$ is
+> **Theorem 8 (The number of derangements of** $n$ numbers is ${{n}!} \sum_{k=0}^{n} \frac{(-1)^k}{{{k}!}}$ ) Let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). Then the number $D_n$ of [derangements](#def-derangement) of ${\mathopen{}\left\{1, 2, \ldots, n\right\}\mathclose{}}$ is
 >
 > $$D_n = \sum_{k=0}^{n} (-1)^k {\binom{n}{k}} {{(n - k)}!}
 > \tag{20}$$
@@ -651,7 +651,7 @@ Last modified: 2026-12-30 09:21:43 (PST)
 >
 > *Proof*. We prove the claim by [induction](../chapters/induction.llms.md#def-proof-by-induction) on $n = {\mathopen{}\left|B\right|\mathclose{}}$.
 >
-> [Base case](../chapters/induction.llms.md#def-proof-by-induction), $n = 0$: then $B$ is empty and $A$ is not, so no [function](../chapters/functions.llms.md#def-function) from $A$ to $B$ exists, and the claim holds [vacuously](../chapters/predicates-quantifiers.llms.md#def-vacuous-truth).
+> [Base case](../chapters/induction.llms.md#def-proof-by-induction), $n = 0$: then $B$ is empty and $A$ is not, so no [function](../chapters/functions.llms.md#def-function) from $A$ to $B$ exists, and the claim holds [vacuously](../chapters/sets.llms.md#def-vacuous-truth).
 >
 > Inductive step: suppose the claim holds whenever the [codomain](../chapters/functions.llms.md#def-codomain) has $n$ elements, and let ${\mathopen{}\left|B\right|\mathclose{}} = n + 1$ and ${\mathopen{}\left|A\right|\mathclose{}} > n + 1$. Choose an element $b$ of $B$.
 >

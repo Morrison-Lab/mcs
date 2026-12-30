@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -47,7 +47,7 @@ flowchart TB
 >
 > - write a [proof by induction](#def-proof-by-induction), with its [base case](#def-proof-by-induction), [induction hypothesis](#def-proof-by-induction), and inductive step;
 > - prove what a sum equals, such as a [geometric sum](#exm-geometric-sum), by [induction](#def-proof-by-induction);
-> - start an induction at any [integer](../chapters/divisibility.llms.md#def-integers);
+> - start an induction at any [integer](../chapters/sets.llms.md#def-integers);
 > - write a [proof by strong induction](#def-strong-induction);
 > - find the [terms](../chapters/functions.llms.md#def-sequence-term) of a [recursively defined sequence](#def-recursive-sequence);
 > - find the step that fails in a [false proof by induction](#sec-induction-fails).
@@ -66,7 +66,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Adding unit fractions of neighbors)** Consider the claim that for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+> **Exercise 2 (Adding unit fractions of neighbors)** Consider the claim that for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$,
 >
 > $$\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{n(n + 1)} = \frac{n}{n + 1}.$$
 >
@@ -78,7 +78,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 3 (From one positive integer to the next)** Continuing from [Exercise 2](#exr-unit-fractions), suppose the claim holds for some [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $k$. Add the next term, $\frac{1}{(k + 1)(k + 2)}$, to both sides, and show that the claim then holds for $k + 1$.
+> **Exercise 3 (From one positive integer to the next)** Continuing from [Exercise 2](#exr-unit-fractions), suppose the claim holds for some [positive integer](../chapters/sets.llms.md#def-positive-integer) $k$. Add the next term, $\frac{1}{(k + 1)(k + 2)}$, to both sides, and show that the claim then holds for $k + 1$.
 
 > **NOTE:**
 >
@@ -105,7 +105,7 @@ flowchart TB
 >
 > **Definition 1 (Proof by induction)**  
 >
-> Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the integers $n \ge n_0$. A **proof by induction** on $n$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that $P(n)$ holds for every integer $n \ge n_0$ by showing two things [\[1\]](#ref-wikipedia_mathematical_induction):
+> Let $n_0$ be an [integer](../chapters/sets.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the integers $n \ge n_0$. A **proof by induction** on $n$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that $P(n)$ holds for every integer $n \ge n_0$ by showing two things [\[1\]](#ref-wikipedia_mathematical_induction):
 >
 > 1.  **Base case:** $P(n_0)$ holds.
 > 2.  **Inductive step:** for every integer $n > n_0$, if $P(n - 1)$ holds, then $P(n)$ holds.
@@ -128,7 +128,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 1 (A sum whose terms go up by 3)** For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+> **Example 1 (A sum whose terms go up by 3)** For every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$,
 >
 > $$\sum_{i=1}^n(3i - 1) = \frac{n(3n + 1)}{2}.
 > \tag{1}$$
@@ -220,7 +220,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Common mistakes in proofs by induction). These mistakes refer to the [template](#rem-induction-template), which proves that $P(n)$ holds for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge n_0$.
+> *Remark 4* (Common mistakes in proofs by induction). These mistakes refer to the [template](#rem-induction-template), which proves that $P(n)$ holds for every [integer](../chapters/sets.llms.md#def-integers) $n \ge n_0$.
 >
 > - $P(n)$ is a number. “Let $P(n)$ be $1 + 2 + \dots + n$” names a number, and a number cannot be true or false, so there is nothing to prove. Instead write “Let $P(n)$ be the [statement](../chapters/propositional-logic.llms.md#def-proposition) that $1 + 2 + \dots + n = \frac{n (n + 1)}{2}$.”
 > - **The step runs backwards.** A step that starts from the equation in $P(k + 1)$ and simplifies it until it becomes $P(k)$ assumes the goal it was meant to prove. Instead start from one side of $P(k + 1)$, use $P(k)$ along the way, and end at the other side.
@@ -229,7 +229,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (A sum of products of neighbors)** Claim: for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+> **Example 2 (A sum of products of neighbors)** Claim: for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$,
 >
 > $$1 \cdot 2 + 2 \cdot 3 + \cdots + n(n + 1) = \frac{n(n + 1)(n + 2)}{3}.$$
 >
@@ -274,7 +274,7 @@ flowchart TB
 >
 > **Base case.** For $n = 0$, both sides equal 1: $\frac{1}{2^0} = 1 = 2 - \frac{1}{2^0}$.
 >
-> **Inductive step.** Let $k \ge 0$ be an [integer](../chapters/divisibility.llms.md#def-integers), and suppose $P(k)$:
+> **Inductive step.** Let $k \ge 0$ be an [integer](../chapters/sets.llms.md#def-integers), and suppose $P(k)$:
 >
 > $$\begin{aligned}
 > 1 + \frac{1}{2} + \cdots + \frac{1}{2^k} &= 2 - \frac{1}{2^k}
@@ -303,7 +303,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (A sum of squares, with two steps left blank)** Claim: for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+> **Exercise 4 (A sum of squares, with two steps left blank)** Claim: for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$,
 >
 > $$1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}.
 > \tag{9}$$
@@ -316,7 +316,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (A sum of squares, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
+> **Exercise 5 (A sum of squares, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/sets.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
 > 1^2 + 2^2 + \cdots + k^2 &= \frac{k(k + 1)(2k + 1)}{6}
 > && \text{(hypothesis)}
 > \\ 1^2 + 2^2 + \cdots + (k + 1)^2 &= \frac{(k + 1)(k + 2)(2k + 3)}{6},
@@ -357,11 +357,11 @@ flowchart TB
 > \end{aligned}
 > \tag{12}$$
 >
-> The second box is the goal’s right side. So the claim holds for $k + 1$, and by [induction](#def-proof-by-induction) it holds for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer).
+> The second box is the goal’s right side. So the claim holds for $k + 1$, and by [induction](#def-proof-by-induction) it holds for every [positive integer](../chapters/sets.llms.md#def-positive-integer).
 
 > **NOTE:**
 >
-> **Exercise 7 (A sum of cubes, with the algebra left to you)** Claim: for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$,
+> **Exercise 7 (A sum of cubes, with the algebra left to you)** Claim: for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$,
 >
 > $$1^3 + 2^3 + \cdots + n^3 = \mathopen{}\left(\frac{n(n + 1)}{2}\right)\mathclose{}^2.
 > \tag{13}$$
@@ -374,7 +374,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 8 (A sum of cubes, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/divisibility.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
+> **Exercise 8 (A sum of cubes, continued: the inductive step)** Let $k \ge 1$ be an [integer](../chapters/sets.llms.md#def-integers). The hypothesis and the goal are $$\begin{aligned}
 > 1^3 + 2^3 + \cdots + k^3 &= \mathopen{}\left(\frac{k(k + 1)}{2}\right)\mathclose{}^2
 > && \text{(hypothesis)}
 > \\ 1^3 + 2^3 + \cdots + (k + 1)^3 &= \mathopen{}\left(\frac{(k + 1)(k + 2)}{2}\right)\mathclose{}^2.
@@ -410,18 +410,18 @@ flowchart TB
 > \end{aligned}
 > \tag{16}$$
 >
-> So the claim holds for $k + 1$, and by [induction](#def-proof-by-induction) it holds for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer).
+> So the claim holds for $k + 1$, and by [induction](#def-proof-by-induction) it holds for every [positive integer](../chapters/sets.llms.md#def-positive-integer).
 
 > **NOTE:**
 >
-> **Theorem 1 (Every integer is even or odd, and none is both)** Every [integer](../chapters/divisibility.llms.md#def-integers) is [even](../chapters/divisibility.llms.md#def-even-odd) or [odd](../chapters/divisibility.llms.md#def-odd), and no integer is both. Let $E(n)$ denote “$n$ is even”, and let $O(n)$ denote “$n$ is odd”. Then
+> **Theorem 1 (Every integer is even or odd, and none is both)** Every [integer](../chapters/sets.llms.md#def-integers) is [even](../chapters/sets.llms.md#def-even-odd) or [odd](../chapters/sets.llms.md#def-odd), and no integer is both. Let $E(n)$ denote “$n$ is even”, and let $O(n)$ denote “$n$ is odd”. Then
 >
 > $$\forall n \in \mathbb{Z},\ \mathopen{}\left(E(n) \lor O(n)\right)\mathclose{} \land \neg \mathopen{}\left(E(n) \land O(n)\right)\mathclose{}.
 > \tag{17}$$
 
 > **NOTE:**
 >
-> *Proof*. *Every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) is even or [odd](../chapters/divisibility.llms.md#def-odd).* We use [induction](#def-proof-by-induction) on $n$, starting at $n_0 = 0$. Let $P(n)$ be the claim that $n$ is even or odd.
+> *Proof*. *Every [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) is even or [odd](../chapters/sets.llms.md#def-odd).* We use [induction](#def-proof-by-induction) on $n$, starting at $n_0 = 0$. Let $P(n)$ be the claim that $n$ is even or odd.
 >
 > *Base case.* $0 = 2 \cdot 0$, so $0$ is even.
 >
@@ -433,7 +433,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Classifying** $10$ and $-7$) By [Theorem 1](#thm-even-or-odd), each of $10$ and $-7$ is [even](../chapters/divisibility.llms.md#def-even-odd) or [odd](../chapters/divisibility.llms.md#def-odd), and not both.
+> **Example 6 (Classifying** $10$ and $-7$) By [Theorem 1](#thm-even-or-odd), each of $10$ and $-7$ is [even](../chapters/sets.llms.md#def-even-odd) or [odd](../chapters/sets.llms.md#def-odd), and not both.
 >
 > - $10 = 2 \cdot 5$, so $10$ is even. It is not also odd: $10 = 2 b + 1$ would give $2 b = 9$, and no integer $b$ satisfies that, since $2 \cdot 4 = 8 < 9 < 10 = 2 \cdot 5$.
 > - $-7 = 2 \cdot (-4) + 1$, so $-7$ is odd. It is not also even: $-7 = 2 a$ would need $a$ to be between $-4 = -8 / 2$ and $-3 = -6 / 2$, and no integer is strictly between them.
@@ -453,7 +453,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 9 (When does** $2^n$ catch up with $n^2$?) Compare $n^2$ with $2^n$ for $n = 1, 2, \ldots, 6$. Find the smallest [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n_0$ such that $n^2 \le 2^n$ holds for $n_0$ and for every $n$ you checked after it.
+> **Exercise 9 (When does** $2^n$ catch up with $n^2$?) Compare $n^2$ with $2^n$ for $n = 1, 2, \ldots, 6$. Find the smallest [positive integer](../chapters/sets.llms.md#def-positive-integer) $n_0$ such that $n^2 \le 2^n$ holds for $n_0$ and for every $n$ you checked after it.
 
 > **NOTE:**
 >
@@ -468,7 +468,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) $n \ge 4$.
+> **Example 7 (An induction that starts at 4)** Claim: $n^2 \le 2^n$ for every integer ([Definition: Integers](../chapters/sets.llms.md#def-integers)) $n \ge 4$.
 >
 > Let $P(n)$ be the inequality $n^2 \le 2^n$ ([Definition: Inequality](../chapters/divisibility.llms.md#def-inequality)), and follow [Remark 3](#rem-induction-template) with $n_0 = 4$. [Solution 7](#sol-squares-powers) shows that $n_0 = 1$ would not work, since $P(3)$ is false.
 >
@@ -536,11 +536,11 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 >
 > **Definition 2 (Proof by strong induction)**  
 >
-> Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [integers](../chapters/divisibility.llms.md#def-integers) $n \ge n_0$. A **proof by strong induction** on $n$ is a proof that $P(n)$ holds for every integer $n \ge n_0$ by showing one thing [\[1\]](#ref-wikipedia_mathematical_induction): for every integer $n \ge n_0$, if $P(k)$ holds for every integer $k$ with $n_0 \le k < n$, then $P(n)$ holds.
+> Let $n_0$ be an [integer](../chapters/sets.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [integers](../chapters/sets.llms.md#def-integers) $n \ge n_0$. A **proof by strong induction** on $n$ is a proof that $P(n)$ holds for every integer $n \ge n_0$ by showing one thing [\[1\]](#ref-wikipedia_mathematical_induction): for every integer $n \ge n_0$, if $P(k)$ holds for every integer $k$ with $n_0 \le k < n$, then $P(n)$ holds.
 >
 > The assumption that $P(k)$ holds for every integer $k$ with $n_0 \le k < n$ is the **strong induction hypothesis**.
 >
-> For $n = n_0$ no integer $k$ satisfies $n_0 \le k < n$, so the strong induction hypothesis is [vacuously true](../chapters/predicates-quantifiers.llms.md#def-vacuous-truth), and the proof for $n = n_0$ is a [base case](#def-proof-by-induction). When the proof for $n$ needs particular earlier cases that do not exist for the first few $n$, those few cases are shown separately as further [base cases](#def-proof-by-induction).
+> For $n = n_0$ no integer $k$ satisfies $n_0 \le k < n$, so the strong induction hypothesis is [vacuously true](../chapters/sets.llms.md#def-vacuous-truth), and the proof for $n = n_0$ is a [base case](#def-proof-by-induction). When the proof for $n$ needs particular earlier cases that do not exist for the first few $n$, those few cases are shown separately as further [base cases](#def-proof-by-induction).
 
 > **NOTE:**
 >
@@ -552,7 +552,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Theorem 2 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
+> **Theorem 2 (Breaking a chocolate bar takes one break fewer than its squares)** For every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$, however a bar of chocolate, a row of $n$ squares, is split into single squares, the number $m$ of breaks it takes is
 >
 > $$m = n - 1.
 > \tag{18}$$
@@ -597,7 +597,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/divisibility.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
+> **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/sets.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
 >
 > $$n = p_1 p_2 \cdots p_k.
 > \tag{21}$$
@@ -606,7 +606,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one [\[5\]](#ref-wikipedia_fundamental_theorem_of_arithmetic): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
+> **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one [\[5\]](#ref-wikipedia_fundamental_theorem_of_arithmetic): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
 >
 > $$n = p_1 p_2 \cdots p_k,
 > \tag{22}$$
@@ -678,11 +678,11 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 > - $1, 2, 3$, since $1 \cdot 2 \cdot 3 = 6$;
 > - $1, 1, 2, 3$, since $1 \cdot 1 \cdot 2 \cdot 3 = 6$.
 >
-> Adding another $1$ to the front never changes the product, so $6$, and every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$, would have infinitely many prime factorizations. The existence half of [Theorem 3](#thm-fundamental-arithmetic) would still hold. Leaving $1$ out of the primes keeps [Theorem 3](#thm-fundamental-arithmetic) true as stated, without “apart from $1$s” added to it.
+> Adding another $1$ to the front never changes the product, so $6$, and every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$, would have infinitely many prime factorizations. The existence half of [Theorem 3](#thm-fundamental-arithmetic) would still hold. Leaving $1$ out of the primes keeps [Theorem 3](#thm-fundamental-arithmetic) true as stated, without “apart from $1$s” added to it.
 
 > **NOTE:**
 >
-> **Definition 4 (Recursively defined sequence)** Let $n_0$ be an [integer](../chapters/divisibility.llms.md#def-integers) and $m$ a positive integer. A [sequence](../chapters/functions.llms.md#def-sequence) $a_{n_0}, a_{n_0 + 1}, \ldots$ is **recursively defined** [\[6\]](#ref-wikipedia_recurrence_relation) by two things:
+> **Definition 4 (Recursively defined sequence)** Let $n_0$ be an [integer](../chapters/sets.llms.md#def-integers) and $m$ a positive integer. A [sequence](../chapters/functions.llms.md#def-sequence) $a_{n_0}, a_{n_0 + 1}, \ldots$ is **recursively defined** [\[6\]](#ref-wikipedia_recurrence_relation) by two things:
 >
 > 1.  **Initial [terms](../chapters/functions.llms.md#def-sequence-term):** specific [values](../chapters/functions.llms.md#def-value) for $a_{n_0}, \ldots, a_{n_0 + m - 1}$.
 > 2.  **Recurrence:** a rule that gives $a_n$ from the $m$ entries $a_{n-1}, \ldots, a_{n-m}$ just before it, for every integer $n \ge n_0 + m$.
@@ -695,11 +695,11 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Example 9 (Powers of 3)** The [sequence](../chapters/functions.llms.md#def-sequence) $a_0, a_1, \ldots$ with initial [term](../chapters/functions.llms.md#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](../chapters/functions.llms.md#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
+> **Example 9 (Powers of 3)** The [sequence](../chapters/functions.llms.md#def-sequence) $a_0, a_1, \ldots$ with initial [term](../chapters/functions.llms.md#def-sequence-term) $a_0 = 1$ and recurrence $a_n = 3 a_{n-1}$ for $n \ge 1$ has $m = 1$, and its [terms](../chapters/functions.llms.md#def-sequence-term) are $1, 3, 9, 27, \ldots$ A [proof by induction](#def-proof-by-induction) shows $a_n = 3^n$ for every [integer](../chapters/sets.llms.md#def-integers) $n \ge 0$, using the recurrence in the inductive step: if $a_{n-1} = 3^{n-1}$, then $a_n = 3 \cdot 3^{n-1} = 3^n$.
 
 > **NOTE:**
 >
-> **Definition 5 (Fibonacci sequence)** The **[Fibonacci sequence](https://en.wiktionary.org/wiki/Fibonacci_sequence)** $F_1, F_2, \ldots$ [\[7\]](#ref-wikipedia_fibonacci_sequence) is the [recursively defined sequence](#def-recursive-sequence) with $m = 2$, initial [terms](../chapters/functions.llms.md#def-sequence-term) $F_1 = 1$ and $F_2 = 1$, and recurrence $F_n = F_{n-1} + F_{n-2}$ for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 3$.
+> **Definition 5 (Fibonacci sequence)** The **[Fibonacci sequence](https://en.wiktionary.org/wiki/Fibonacci_sequence)** $F_1, F_2, \ldots$ [\[7\]](#ref-wikipedia_fibonacci_sequence) is the [recursively defined sequence](#def-recursive-sequence) with $m = 2$, initial [terms](../chapters/functions.llms.md#def-sequence-term) $F_1 = 1$ and $F_2 = 1$, and recurrence $F_n = F_{n-1} + F_{n-2}$ for every [integer](../chapters/sets.llms.md#def-integers) $n \ge 3$.
 
 > **NOTE:**
 >
@@ -711,7 +711,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Example 11 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../chapters/divisibility.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
+> **Example 11 (Every term of the Fibonacci sequence is less than a power of 2)** Let $F_1, F_2, \ldots$ be the [Fibonacci sequence](#def-fibonacci-sequence). To prove $F_n < 2^n$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$, let $P(n)$ be the [inequality](../chapters/divisibility.llms.md#def-inequality) $F_n < 2^n$ and use [Definition 2](#def-strong-induction) with $n_0 = 1$.
 >
 > **[Base cases](#def-proof-by-induction),** $n = 1$ and $n = 2$. The step below uses the two entries $F_{n-1}$ and $F_{n-2}$ before $F_n$, which do not exist for $n = 1$ and $n = 2$, so these two cases are shown directly:
 >
@@ -723,7 +723,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 > && \text{(} 1 < 4 \text{)}
 > \end{aligned}$$
 >
-> **Step of the [strong induction](#def-strong-induction),** $n \ge 3$. Let $n \ge 3$, and suppose $P(k)$ holds for every [integer](../chapters/divisibility.llms.md#def-integers) $k$ with $1 \le k < n$. Then $k = n - 1$ and $k = n - 2$ both satisfy $1 \le k < n$, so $F_{n-1} < 2^{n-1}$ and $F_{n-2} < 2^{n-2}$. Therefore
+> **Step of the [strong induction](#def-strong-induction),** $n \ge 3$. Let $n \ge 3$, and suppose $P(k)$ holds for every [integer](../chapters/sets.llms.md#def-integers) $k$ with $1 \le k < n$. Then $k = n - 1$ and $k = n - 2$ both satisfy $1 \le k < n$, so $F_{n-1} < 2^{n-1}$ and $F_{n-2} < 2^{n-2}$. Therefore
 >
 > $$\begin{aligned}
 > F_n

@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -77,9 +77,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
+> *Solution 2*. The direct start gives $x + y = 2k + 1$ for some integer $k$ ([Definition: Odd integer](../chapters/sets.llms.md#def-odd)), which says little about whether $x$ and $y$ are equal.
 >
-> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $x + y$ is not odd.
+> The second start goes further. Suppose $x = y$. Then $x + y = x + x = 2x$, and $x$ is an integer, so $x + y$ is even ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)). No integer is both even and odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $x + y$ is not odd.
 >
 > That proves “if $x = y$, then $x + y$ is not odd”. Why proving this proposition proves the one we were asked about is the subject of this section.
 
@@ -111,7 +111,7 @@ flowchart TB
 > The [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: A true proposition with a false converse](../chapters/propositional-logic.llms.md#exm-converse) has:
 >
 > - converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)): “if $n$ is even, then $n$ is a multiple of $4$”, which is false;
-> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/divisibility.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
+> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/sets.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
 
 > **NOTE:**
 >
@@ -241,7 +241,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/divisibility.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
+> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/sets.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
 >
 > $$\begin{aligned}
 > 2j &= 2k + 1
@@ -347,9 +347,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (A proof by contradiction that never uses its assumption). Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](../chapters/divisibility.llms.md#def-even-odd) $n$ has an even square.
+> *Remark 4* (A proof by contradiction that never uses its assumption). Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](../chapters/sets.llms.md#def-even-odd) $n$ has an even square.
 >
-> > Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $n$ is even and $n^2$ is [odd](../chapters/divisibility.llms.md#def-odd). Since $n$ is even, there is an [integer](../chapters/divisibility.llms.md#def-integers) $k$ with $n = 2k$. Then $n^2 = 4k^2 = 2 (2k^2)$, so $n^2$ is even. That contradicts the assumption that $n^2$ is odd.
+> > Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $n$ is even and $n^2$ is [odd](../chapters/sets.llms.md#def-odd). Since $n$ is even, there is an [integer](../chapters/sets.llms.md#def-integers) $k$ with $n = 2k$. Then $n^2 = 4k^2 = 2 (2k^2)$, so $n^2$ is even. That contradicts the assumption that $n^2$ is odd.
 >
 > The middle two sentences never use the assumption that $n^2$ is odd. They are a [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) that $n^2$ is even, and the first and last sentences add nothing to it. When a proof by contradiction uses its assumption only to contradict the final line, delete the first and last lines, and keep the direct proof in between.
 
@@ -383,22 +383,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (Rational numbers)** A **rational number** [\[7\]](#ref-wikipedia_rational_number) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are integers ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) and $b \ne 0$. The set of rational numbers is written $\mathbb{Q}$:
->
-> $$\mathbb{Q} \stackrel{\text{def}}{=}\mathopen{}\left\{\frac{a}{b} : a \in \mathbb{Z},\ b \in \mathbb{Z},\ b \ne 0\right\}\mathclose{}$$
-
-> **NOTE:**
->
-> **Example 10 (Rational numbers)**  
->
-> - $\frac{3}{4}$ is rational, with $a = 3$ and $b = 4$.
-> - $0.75$ is rational, because $0.75 = \frac{3}{4}$.
-> - Every integer is rational: for example, $-5 = \frac{-5}{1}$.
-> - $0.333\ldots$, with the $3$s repeating forever, is rational, because $0.333\ldots = \frac{1}{3}$.
-
-> **NOTE:**
->
-> **Definition 5 (Irrational numbers)** An **irrational number** [\[8\]](#ref-wikipedia_irrational_number) is a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)) that is not rational ([Definition 4](#def-rational-numbers)).
+> **Definition 4 (Irrational numbers)** An **irrational number** [\[7\]](#ref-wikipedia_irrational_number) is a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)) that is not rational ([Definition: Rational numbers](../chapters/sets.llms.md#def-rational-numbers)).
 
 > **NOTE:**
 >
@@ -408,15 +393,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (Irrational numbers)**  
+> **Example 10 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/divisibility.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[9\]](#ref-wikipedia_square_root_of_2).
-> - $\pi = 3.14159\ldots$ is irrational [\[10\]](#ref-wikipedia_proof_that_pi_is_irrational).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/sets.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[8\]](#ref-wikipedia_square_root_of_2).
+> - $\pi = 3.14159\ldots$ is irrational [\[9\]](#ref-wikipedia_proof_that_pi_is_irrational).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 
 > **NOTE:**
 >
-> *Remark 5* (Smallest elements). These notes use one more fact about the integers without proving it [\[11\]](#ref-wikipedia_well_ordering_principle):
+> *Remark 5* (Smallest elements). These notes use one more fact about the integers without proving it [\[10\]](#ref-wikipedia_well_ordering_principle):
 >
 > - every set of positive integers that has at least one element has a smallest element.
 >
@@ -424,11 +409,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 4 (**$\sqrt{2}$ is irrational) The square root of $2$ is irrational ([Definition 5](#def-irrational-numbers)) [\[9\]](#ref-wikipedia_square_root_of_2).
+> **Theorem 4 (**$\sqrt{2}$ is irrational) The square root of $2$ is irrational ([Definition 4](#def-irrational-numbers)) [\[8\]](#ref-wikipedia_square_root_of_2).
 
 > **NOTE:**
 >
-> *Proof*. Suppose, for contradiction, that $\sqrt{2}$ is rational ([Definition 4](#def-rational-numbers)). Then $\sqrt{2} = \frac{a}{b}$ for some integers $a$ and $b$ with $b \ne 0$. Since $\sqrt{2} > 0$, we can take $a$ and $b$ positive (if $b < 0$, replace $a$ and $b$ with $-a$ and $-b$). So the set of positive integers $b$ for which $\sqrt{2}\, b$ is an integer has an element, and by [Remark 5](#rem-well-ordering) it has a smallest element. Let $b$ be that smallest element, and let $a = \sqrt{2}\, b$, a positive integer.
+> *Proof*. Suppose, for contradiction, that $\sqrt{2}$ is rational ([Definition: Rational numbers](../chapters/sets.llms.md#def-rational-numbers)). Then $\sqrt{2} = \frac{a}{b}$ for some integers $a$ and $b$ with $b \ne 0$. Since $\sqrt{2} > 0$, we can take $a$ and $b$ positive (if $b < 0$, replace $a$ and $b$ with $-a$ and $-b$). So the set of positive integers $b$ for which $\sqrt{2}\, b$ is an integer has an element, and by [Remark 5](#rem-well-ordering) it has a smallest element. Let $b$ be that smallest element, and let $a = \sqrt{2}\, b$, a positive integer.
 >
 > By [Solution 6](#sol-sqrt-bounds), $b < a < 2b$, so $b' = a - b$ is an integer with $0 < b' < b$. Let $a' = 2b - a$, also an integer. Then
 >
@@ -450,7 +435,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 12 (The step in the proof, on a fraction near** $\sqrt{2}$) The proof of [Theorem 4](#thm-sqrt-two) turns a fraction $\frac{a}{b}$ into $\frac{2b - a}{a - b}$. Applied to $\frac{7}{5} = 1.4$, whose square is $\frac{49}{25} = 1.96$, it gives $\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5$, whose square is $\frac{9}{4} = 2.25$. Neither fraction is exactly $\sqrt{2}$, and the step moved from denominator $5$ to the smaller denominator $2$. If some fraction were exactly $\sqrt{2}$, the step would give another fraction exactly equal to $\sqrt{2}$, with a smaller positive denominator, and a smallest positive denominator could not exist.
+> **Example 11 (The step in the proof, on a fraction near** $\sqrt{2}$) The proof of [Theorem 4](#thm-sqrt-two) turns a fraction $\frac{a}{b}$ into $\frac{2b - a}{a - b}$. Applied to $\frac{7}{5} = 1.4$, whose square is $\frac{49}{25} = 1.96$, it gives $\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5$, whose square is $\frac{9}{4} = 2.25$. Neither fraction is exactly $\sqrt{2}$, and the step moved from denominator $5$ to the smaller denominator $2$. If some fraction were exactly $\sqrt{2}$, the step would give another fraction exactly equal to $\sqrt{2}$, with a smaller positive denominator, and a smallest positive denominator could not exist.
 
 # 4 Infinitely many primes
 
@@ -468,25 +453,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Prime number)** An [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/divisibility.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[12\]](#ref-wikipedia_prime_number).
+> **Definition 5 (Prime number)** An [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/sets.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[11\]](#ref-wikipedia_prime_number).
 
 > **NOTE:**
 >
-> **Example 13 (Primes and non-primes)**  
+> **Example 12 (Primes and non-primes)**  
 >
-> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/divisibility.llms.md#def-divides) $7$, and no [integer](../chapters/divisibility.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
+> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/divisibility.llms.md#def-divides) $7$, and no [integer](../chapters/sets.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
 > - $9$ is not prime, because $3$ divides $9$.
 > - $1$ is not prime, because the definition requires $n \ge 2$.
 
 > **NOTE:**
 >
-> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/divisibility.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/divisibility.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
+> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/divisibility.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/sets.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
 >
 > Under that rule, which integers would be [prime](#def-prime)?
 
 > **NOTE:**
 >
-> *Solution 8*. No [integer](../chapters/divisibility.llms.md#def-integers) would be [prime](#def-prime).
+> *Solution 8*. No [integer](../chapters/sets.llms.md#def-integers) would be [prime](#def-prime).
 >
 > Every integer $a \ne 0$ would [divide](../chapters/divisibility.llms.md#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
 >
@@ -494,7 +479,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
+> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
 >
 > $$p \mid n.
 > \tag{1}$$
@@ -505,11 +490,11 @@ flowchart TB
 >
 > *Proof*. Let $n \ge 2$ be an integer, and let $D$ be the set of integers $d \ge 2$ with $d \mid n$. Since $n = n \cdot 1$, $n \mid n$, so $n$ is an element of $D$. So $D$ is a set of positive integers with at least one element, and by [Remark 5](#rem-well-ordering) it has a smallest element. Let $p$ be that smallest element.
 >
-> Suppose, for contradiction, that $p$ is not prime. Then by [Definition 6](#def-prime) some positive integer $c$ other than $1$ and $p$ divides $p$: $p = c k$ for some integer $k$. Since $p > 0$ and $c > 0$, $k > 0$, so $k \ge 1$ and $p = c k \ge c$. Since $c \ne 1$, $c \ge 2$. Since $c \ne p$, $c < p$. Since $c \mid p$ and $p \mid n$, [Solution](../chapters/direct-proof.llms.md#sol-divides-transitive) gives $c \mid n$, so $c$ is an element of $D$ that is smaller than $p$. That contradicts the choice of $p$ as the smallest element of $D$. So $p$ is prime, and $p \mid n$.
+> Suppose, for contradiction, that $p$ is not prime. Then by [Definition 5](#def-prime) some positive integer $c$ other than $1$ and $p$ divides $p$: $p = c k$ for some integer $k$. Since $p > 0$ and $c > 0$, $k > 0$, so $k \ge 1$ and $p = c k \ge c$. Since $c \ne 1$, $c \ge 2$. Since $c \ne p$, $c < p$. Since $c \mid p$ and $p \mid n$, [Solution](../chapters/direct-proof.llms.md#sol-divides-transitive) gives $c \mid n$, so $c$ is an element of $D$ that is smaller than $p$. That contradicts the choice of $p$ as the smallest element of $D$. So $p$ is prime, and $p \mid n$.
 
 > **NOTE:**
 >
-> **Theorem 6 (There are infinitely many primes)** There are infinitely many prime numbers ([Definition 6](#def-prime)) [\[13\]](#ref-wikipedia_euclids_theorem).
+> **Theorem 6 (There are infinitely many primes)** There are infinitely many prime numbers ([Definition 5](#def-prime)) [\[12\]](#ref-wikipedia_euclids_theorem).
 
 > **NOTE:**
 >
@@ -533,7 +518,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 14 (The number** $N$ in the proof) The proof of [Theorem 6](#thm-infinitely-many-primes) does not claim that $N$ is prime.
+> **Example 13 (The number** $N$ in the proof) The proof of [Theorem 6](#thm-infinitely-many-primes) does not claim that $N$ is prime.
 >
 > - From the list $2, 3, 5$, $N = 2 \cdot 3 \cdot 5 + 1 = 31$, which is prime.
 > - From the list $2, 3, 5, 7, 11, 13$, $N = 30030 + 1 = 30031 = 59 \cdot 509$, which is not prime. Its prime divisors $59$ and $509$ are not in the list, which is what the proof needs: every list of primes misses some prime.
@@ -634,9 +619,8 @@ flowchart TB
 - [Definition 1 (Contrapositive)](#def-contrapositive)
 - [Definition 2 (Proof by contrapositive)](#def-proof-by-contrapositive)
 - [Definition 3 (Proof by contradiction)](#def-proof-by-contradiction)
-- [Definition 4 (Rational numbers)](#def-rational-numbers)
-- [Definition 5 (Irrational numbers)](#def-irrational-numbers)
-- [Definition 6 (Prime number)](#def-prime)
+- [Definition 4 (Irrational numbers)](#def-irrational-numbers)
+- [Definition 5 (Prime number)](#def-prime)
 
 # References
 
@@ -666,29 +650,25 @@ Wikipedia contributors, “Proof by contradiction — Wikipedia, the free encycl
 
 \[7\]
 
-Wikipedia contributors, “Rational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rational_number>
+Wikipedia contributors, “Irrational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Irrational_number>
 
 \[8\]
 
-Wikipedia contributors, “Irrational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Irrational_number>
+Wikipedia contributors, “Square root of 2 — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_root_of_2>
 
 \[9\]
 
-Wikipedia contributors, “Square root of 2 — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_root_of_2>
+Wikipedia contributors, “Proof that pi is irrational — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational>
 
 \[10\]
 
-Wikipedia contributors, “Proof that pi is irrational — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational>
+Wikipedia contributors, “Well-ordering principle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Well-ordering_principle>
 
 \[11\]
 
-Wikipedia contributors, “Well-ordering principle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Well-ordering_principle>
-
-\[12\]
-
 Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
 
-\[13\]
+\[12\]
 
 Wikipedia contributors, “Euclid’s theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclid%27s_theorem>
 

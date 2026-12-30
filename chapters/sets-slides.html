@@ -335,12 +335,12 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center"><h1 class="title">Sets</h1>
-  <p class="subtitle">Elements and set-builder notation</p>
+  <p class="subtitle">Elements, sets of numbers, and set-builder notation</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 09:21:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -365,7 +365,8 @@
 <p>After this chapter, you can:</p>
 <ul>
 <li>write a <a href="#/def-set">set</a> in <a href="#/def-roster-notation">roster notation</a> and in <a href="#/def-set-builder">set-builder notation</a>, with a test or with an <a href="#/def-set-builder-expression">expression</a>;</li>
-<li>check whether an object is an <a href="#/def-element">element</a> of a set.</li>
+<li>check whether an object is an <a href="#/def-element">element</a> of a set;</li>
+<li>check from the definition whether an <a href="#/def-integers">integer</a> is <a href="#/def-even-odd">even or odd</a>.</li>
 </ul>
 </div>
 </section><section class="slide level2"></section><section><section id="sec-sets" class="title-slide slide level1 center" data-number="1"><h1>
@@ -383,7 +384,9 @@
 <p>Informally, a <strong><a href="https://en.wikipedia.org/wiki/Set_(mathematics)">set</a></strong> <!-- check-def-commentary: allow --> is a collection of distinct objects. <!-- check-term-links: allow: here "collection" is the everyday word that a set formalizes, not def-collection (a set of sets), which builds on this definition --></p>
 </div>
 </section><section class="slide level2"><div id="def-element" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Element)</strong></span> The objects in a <a href="#/def-set">set</a> are its <strong><a href="https://en.wiktionary.org/wiki/element">elements</a></strong> <span class="citation" data-cites="wikipedia_element_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The <a href="../chapters/propositional-logic.html#def-proposition">statement</a> <span class="math inline">\(a \in A\)</span> means that <span class="math inline">\(a\)</span> is an element of the set <span class="math inline">\(A\)</span>, and <span class="math inline">\(a \notin A\)</span> means that <span class="math inline">\(a\)</span> is not an element of <span class="math inline">\(A\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Element)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the second sentence gives the notation -->
+<p>The objects in a <a href="#/def-set">set</a> are its <strong><a href="https://en.wiktionary.org/wiki/element">elements</a></strong> <span class="citation" data-cites="wikipedia_element_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The notation <span class="math inline">\(a \in A\)</span> means that <span class="math inline">\(a\)</span> is an element of the set <span class="math inline">\(A\)</span>, and <span class="math inline">\(a \notin A\)</span> means that <span class="math inline">\(a\)</span> is not an element of <span class="math inline">\(A\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-set-equality" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Set equality)</strong></span> Two <a href="#/def-set">sets</a> are <strong>equal</strong> when they have exactly the same <a href="#/def-element">elements</a> <span class="citation" data-cites="wikipedia_set_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
@@ -474,7 +477,7 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 <p><span class="proof-title"><em>Remark 1</em> (Naive and formal set theory). </span><a href="#/def-set" class="quarto-xref">Definition&nbsp;1</a> is the informal (“naive”) notion of a set, which is all these notes need. Formal set theory states axioms for sets instead <span class="citation" data-cites="wikipedia_set_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. One of those axioms, the <em>axiom of extensionality</em>, is <a href="#/def-set-equality" class="quarto-xref">Definition&nbsp;3</a>: two sets are equal when they have exactly the same <a href="#/def-element">elements</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-russell-paradox" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Russell’s paradox). </span>The naive view of <a href="#/rem-naive-set" class="quarto-xref">Remark&nbsp;1</a> lets any description of objects define a <a href="#/def-set">set</a>. That freedom leads to a <a href="../chapters/equivalence-negation.html#def-contradiction">contradiction</a> known as <em>Russell’s paradox</em> <span class="citation" data-cites="hammack2018book"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 1.10]</a></span>. Suppose that <span class="math inline">\(R\)</span> is a set whose <a href="#/def-element">elements</a> are exactly the sets that are not elements of themselves. If <span class="math inline">\(R \in R\)</span>, then <span class="math inline">\(R\)</span> is a set that is an element of itself, so <span class="math inline">\(R \notin R\)</span>. If <span class="math inline">\(R \notin R\)</span>, then <span class="math inline">\(R\)</span> is a set that is not an element of itself, so <span class="math inline">\(R \in R\)</span>. Each case contradicts itself, so no such set <span class="math inline">\(R\)</span> exists. The <a href="../chapters/direct-proof.html#def-axiom">axioms</a> of formal set theory avoid the paradox by saying which descriptions define sets.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Russell’s paradox). </span>The naive view of <a href="#/rem-naive-set" class="quarto-xref">Remark&nbsp;1</a> lets any description of objects define a <a href="#/def-set">set</a>. That freedom leads to a <a href="../chapters/equivalence-negation.html#def-contradiction">contradiction</a> known as <em>Russell’s paradox</em> <!-- check-forward-crossrefs: allow: an everyday mention; the Direct Proof page defines the term --> <span class="citation" data-cites="hammack2018book"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 1.10]</a></span>. Suppose that <span class="math inline">\(R\)</span> is a set whose <a href="#/def-element">elements</a> are exactly the sets that are not elements of themselves. If <span class="math inline">\(R \in R\)</span>, then <span class="math inline">\(R\)</span> is a set that is an element of itself, so <span class="math inline">\(R \notin R\)</span>. If <span class="math inline">\(R \notin R\)</span>, then <span class="math inline">\(R\)</span> is a set that is not an element of itself, so <span class="math inline">\(R \in R\)</span>. Each case contradicts itself, so no such set <span class="math inline">\(R\)</span> exists. The <a href="../chapters/direct-proof.html#def-axiom">axioms</a> of formal set theory avoid the paradox <!-- check-forward-crossrefs: allow: a pointer to theory beyond these notes --> by saying which descriptions define sets.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett introduces sets, their notation and their properties in <a href="https://www.youtube.com/watch?v=B1v2-nGXNzs">Intro to Sets</a> (7 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
@@ -487,23 +490,85 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 <p><span class="theorem-title"><strong>Definition 4 (Roster notation)</strong></span> Writing a <a href="#/def-set">set</a> by listing its elements between braces, as in <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, is called <strong><a href="https://en.wikipedia.org/wiki/Roster_notation">roster notation</a></strong> <span class="citation" data-cites="wikipedia_set_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. An ellipsis, “<span class="math inline">\(\ldots\)</span>”, can stand for elements that follow a clear pattern, as in <span class="math inline">\({\mathopen{}\left\{10, 20, 30, \ldots, 90\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-roster-notation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Rosters of vowels and odd integers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Rosters of vowels and clock hours)</strong></span> &nbsp;</p>
 <!-- no-figure: a few written sets; nothing to plot -->
-<p>In <a href="#/def-roster-notation">roster notation</a>, the vowels of English are <span class="math inline">\({\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}\)</span>, and the <a href="../chapters/divisibility.html#def-odd">odd integers</a> from <span class="math inline">\(1\)</span> to <span class="math inline">\(99\)</span> are <span class="math inline">\({\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}\)</span>, where the ellipsis stands for the odd integers from <span class="math inline">\(7\)</span> to <span class="math inline">\(97\)</span>. Listing an element twice does not add an element, and the order of the list does not matter: <span class="math inline">\({\mathopen{}\left\{a, a, e\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathopen{}\left\{e, a\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{a, e\right\}\mathclose{}}\)</span> are the same <a href="#/def-set">set</a>, since they have the same elements.</p>
+<p>In <a href="#/def-roster-notation">roster notation</a>, the vowels of English are <span class="math inline">\({\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}\)</span>, and the hours on a clock face are <span class="math inline">\({\mathopen{}\left\{1, 2, 3, \ldots, 12\right\}\mathclose{}}\)</span>, where the ellipsis stands for the hours from <span class="math inline">\(4\)</span> to <span class="math inline">\(11\)</span>. Listing an <a href="#/def-element">element</a> twice does not add an element, and the order in which they are written does not matter: <span class="math inline">\({\mathopen{}\left\{a, a, e\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathopen{}\left\{e, a\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{a, e\right\}\mathclose{}}\)</span> are the same <a href="#/def-set">set</a>, since they have the same elements.</p>
+</div>
+</section></section><section><section id="sec-sets-of-numbers" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Integers, rational numbers, and real numbers</h1>
+
+</section><section class="slide level2"><div id="def-integers" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Integers)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/integers">integers</a></strong> <span class="citation" data-cites="wikipedia_integer"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> are the whole numbers, together with their negatives and <span class="math inline">\(0\)</span>:</p>
+<p><span id="eqn-7fde239d" class="equation-anchor-auto"><span class="math display">\[\mathbb{Z} \stackrel{\text{def}}{=}\mathopen{}\left\{\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots\right\}\mathclose{}\]</span></span></p>
+<p>An <strong>integer</strong> is an element of <span class="math inline">\(\mathbb{Z}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-positive-integer" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Positive integers)</strong></span> The integers (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;5</a>) greater than <span class="math inline">\(0\)</span> are the <strong><a href="https://en.wikipedia.org/wiki/Positive_integers">positive integers</a></strong>.</p>
+</div>
+</section><section class="slide level2"><div id="def-negative-integer" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Negative integers)</strong></span> The integers (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;5</a>) less than <span class="math inline">\(0\)</span> are the <strong><a href="https://en.wikipedia.org/wiki/Negative_integers">negative integers</a></strong>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-integers" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Integers and non-integers)</strong></span> &nbsp;</p>
+<ul>
+<li>
+<span class="math inline">\(-7\)</span>, <span class="math inline">\(0\)</span>, and <span class="math inline">\(12\)</span> are integers.</li>
+<li>
+<span class="math inline">\(\frac{1}{2}\)</span> and <span class="math inline">\(-2.5\)</span> are not integers.</li>
+<li>
+<span class="math inline">\(\frac{6}{3}\)</span> is an integer, because <span class="math inline">\(\frac{6}{3} = 2\)</span>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exr-two-k" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Two times something, plus maybe one)</strong></span> Write each of <span class="math inline">\(14\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(-7\)</span> and <span class="math inline">\(0\)</span> as <span class="math inline">\(2k\)</span> or as <span class="math inline">\(2k + 1\)</span>, for an integer <span class="math inline">\(k\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-two-k" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<ul>
+<li>
+<span class="math inline">\(14 = 2 \cdot 7\)</span>.</li>
+<li>
+<span class="math inline">\(15 = 2 \cdot 7 + 1\)</span>.</li>
+<li>
+<span class="math inline">\(-7 = 2 \cdot (-4) + 1\)</span>.</li>
+<li>
+<span class="math inline">\(0 = 2 \cdot 0\)</span>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="def-even-odd" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Even integer)</strong></span> An integer (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;5</a>) <span class="math inline">\(n\)</span> is <strong>even</strong> <span class="citation" data-cites="wikipedia_parity_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> if <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-odd" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Odd integer)</strong></span> An integer (<a href="#/def-integers" class="quarto-xref">Definition&nbsp;5</a>) <span class="math inline">\(n\)</span> is <strong>odd</strong> <span class="citation" data-cites="wikipedia_parity_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> if <span class="math inline">\(n = 2k + 1\)</span> for some integer <span class="math inline">\(k\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-even-odd" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Even and odd integers)</strong></span> &nbsp;</p>
+<ul>
+<li>
+<span class="math inline">\(6\)</span> is even, because <span class="math inline">\(6 = 2 \cdot 3\)</span>.</li>
+<li>
+<span class="math inline">\(0\)</span> is even, because <span class="math inline">\(0 = 2 \cdot 0\)</span>.</li>
+<li>
+<span class="math inline">\(-3\)</span> is odd, because <span class="math inline">\(-3 = 2 \cdot(-2) + 1\)</span>.</li>
+<li>
+<span class="math inline">\(7\)</span> is odd, because <span class="math inline">\(7 = 2 \cdot 3 + 1\)</span>.</li>
+<li>
+<span class="math inline">\(2.5\)</span> is neither even nor odd, because it is not an integer.</li>
+</ul>
 </div>
 </section><section class="slide level2"><div id="def-nonnegative-integers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Non-negative integers, natural numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 10 (Non-negative integers, natural numbers)</strong></span> &nbsp;</p>
 <span id="def-natural-numbers" data-alias-of="def-nonnegative-integers"></span>
-<p>The <strong>non-negative integers</strong> are the <a href="../chapters/divisibility.html#def-integers">integers</a> greater than or equal to <span class="math inline">\(0\)</span> <!-- check-term-links: allow: "equal" here compares numbers, not sets, so def-set-equality is the wrong target --> <span class="citation" data-cites="wikipedia_non-negative_integers"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p>The <strong>non-negative integers</strong> are the <a href="#/def-integers">integers</a> greater than or equal to <span class="math inline">\(0\)</span> <!-- check-term-links: allow: "equal" here compares numbers, not sets, so def-set-equality is the wrong target --> <span class="citation" data-cites="wikipedia_non-negative_integers"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
 <p><span id="eq-nonnegative-integers"><span class="math display">\[{\mathbb{Z}_{\geq 0}}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}\]</span></span></p>
-<p>The international standard ISO 80000-2 calls this <a href="#/def-set">set</a> the natural numbers and denotes it <span class="math inline">\(\mathbb{N}\)</span> <!-- check-number-sets: allow: names the ISO symbol so the conventions note can discuss it --> <!-- check-term-links: allow: "denotes" names a symbol for a set here, not def-denotes (an expression denoting a function) --> <span class="citation" data-cites="iso80000_2_2019 wikipedia_natural_number"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>The international standard ISO 80000-2 calls this <a href="#/def-set">set</a> the natural numbers and denotes it <span class="math inline">\(\mathbb{N}\)</span> <!-- check-number-sets: allow: names the ISO symbol so the conventions note can discuss it --> <!-- check-term-links: allow: "denotes" names a symbol for a set here, not def-denotes (an expression denoting a function) --> <span class="citation" data-cites="iso80000_2_2019 wikipedia_natural_number"><a href="#/references" role="doc-biblioref" onclick="">[9]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
 <!-- The aliases attribute keeps def-natural-numbers (the definition merged here in mcs#448) a working crossref. -->
 </div>
 </section><section class="slide level2"><div id="exr-naturals-below-three" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Which numbers are natural?)</strong></span> List the <a href="#/def-nonnegative-integers">natural numbers</a> less than 3. <!-- check-term-links: allow: "List" is the verb here, not the data structure --> Is your answer the same in every textbook?</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Which numbers are natural?)</strong></span> List the <a href="#/def-nonnegative-integers">natural numbers</a> less than 3. <!-- check-term-links: allow: "List" is the verb here, not the data structure --> Is your answer the same in every textbook?</p>
 </div>
 </section><section class="slide level2"><div id="sol-naturals-below-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>The answer depends on whether the source counts <span class="math inline">\(0\)</span> as a natural number:</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>The answer depends on whether the source counts <span class="math inline">\(0\)</span> as a natural number:</p>
 <ul>
 <li>if the <a href="#/def-nonnegative-integers">natural numbers</a> start at <span class="math inline">\(0\)</span>, they are <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(2\)</span>;</li>
 <li>if the natural numbers start at <span class="math inline">\(1\)</span>, they are <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>.</li>
@@ -520,43 +585,60 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 </div>
 <div class="callout-content">
 <!-- check-number-sets: allow: this note compares other sources' notations for the natural numbers -->
-<p>These notes follow ISO 80000-2, which includes <span class="math inline">\(0\)</span> in <span class="math inline">\(\mathbb{N}\)</span>, as the earlier standard ISO 31-11 (1978) did. <!-- check-number-sets: allow: this note compares other sources' notations for the natural numbers --> Other sources may define <span class="math inline">\(\mathbb{N}\)</span> differently, so check each source’s definition before reading its formulas:</p>
+<p>These notes follow ISO 80000-2, which includes <span class="math inline">\(0\)</span> in <span class="math inline">\(\mathbb{N}\)</span>, as the earlier standard ISO 31-11 (1978) did. <!-- check-number-sets: allow: this note compares other sources' notations for the natural numbers --> Other sources may define <span class="math inline">\(\mathbb{N}\)</span> differently, so check each source’s definition before reading its formulas: <!-- check-term-links: allow: an everyday word here --></p>
 <ul>
 <li>Many sources start <span class="math inline">\(\mathbb{N}\)</span> at <span class="math inline">\(1\)</span> instead. <!-- check-number-sets: allow: this note compares other sources' notations for the natural numbers -->
 </li>
 <li>To remove the ambiguity, some sources write <span class="math inline">\(\mathbb{N}_1\)</span> or <span class="math inline">\(\mathbb{Z}^+\)</span> for <span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>, <!-- check-number-sets: allow: this note compares other sources' notations for the natural numbers --> and <span class="math inline">\(\mathbb{N}_0\)</span> or <span class="math inline">\(\mathbb{Z}^{0+}\)</span> for <span class="math inline">\(\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}\)</span>. <!-- check-number-sets: allow: this note compares other sources' notations for the natural numbers -->
 </li>
-<li>The words vary too. “Positive integers” (<span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>) and “non-negative integers” (<span class="math inline">\(\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}\)</span>) are unambiguous. “Whole numbers” usually includes <span class="math inline">\(0\)</span>, but can also mean all of the integers, negative ones included. “Counting numbers” usually starts at <span class="math inline">\(1\)</span>, but some sources include <span class="math inline">\(0\)</span>.</li>
-<li>Some older texts write <span class="math inline">\(J\)</span> for the natural numbers.</li>
+<li>The words vary too. “<a href="#/def-positive-integer">Positive integers</a>” (<span class="math inline">\(\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span>) and “<a href="#/def-nonnegative-integers">non-negative integers</a>” (<span class="math inline">\(\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}\)</span>) are unambiguous. “Whole numbers” usually includes <span class="math inline">\(0\)</span>, but can also mean all of the <a href="#/def-integers">integers</a>, negative ones included. “Counting numbers” usually starts at <span class="math inline">\(1\)</span>, but some sources include <span class="math inline">\(0\)</span>.</li>
+<li>Some older texts write <span class="math inline">\(J\)</span> for the <a href="#/def-nonnegative-integers">natural numbers</a>.</li>
 </ul>
-<p>To avoid the ambiguity, these notes denote the <a href="#/def-nonnegative-integers">non-negative integers</a> by <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span> <!-- check-term-links: allow: def-denotes is an expression denoting a function, not a symbol naming a set --> and say “<a href="../chapters/divisibility.html#def-positive-integer">positive integer</a>” when a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> needs its numbers to start at <span class="math inline">\(1\)</span>.</p>
+<p>To avoid the ambiguity, these notes denote the <a href="#/def-nonnegative-integers">non-negative integers</a> by <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span> <!-- check-term-links: allow: def-denotes is an expression denoting a function, not a symbol naming a set --> and say “<a href="#/def-positive-integer">positive integer</a>” when the numbers need to start at <span class="math inline">\(1\)</span>.</p>
 <p>Source: <a href="https://en.wikipedia.org/w/index.php?title=Natural_number&amp;oldid=1388446538">Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”</a>, which cites ISO 80000-2:2019 and the textbooks using each notation.</p>
 </div>
 </div>
 </div>
+</section><section class="slide level2"><div id="def-rational-numbers" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Rational numbers)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: set-builder notation comes later on the page; @exm-two-ways-to-build-a-set displays the set -->
+<p>A <strong>rational number</strong> <span class="citation" data-cites="wikipedia_rational_number"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> is a number that can be written as a fraction <span class="math inline">\(\frac{a}{b}\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are <a href="#/def-integers">integers</a> and the denominator <span class="math inline">\(b\)</span> is not zero. We denote the <a href="#/def-set">set</a> of rational numbers by <span class="math inline">\(\mathbb{Q}\)</span>. <!-- check-term-links: allow: "denote" is defined on a later page, so a link here would be a forward reference --></p>
+</div>
+</section><section class="slide level2"><div id="exm-rational-numbers" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Rational numbers)</strong></span> &nbsp;</p>
+<ul>
+<li>
+<span class="math inline">\(\frac{3}{4}\)</span> is rational, with <span class="math inline">\(a = 3\)</span> and <span class="math inline">\(b = 4\)</span>.</li>
+<li>
+<span class="math inline">\(0.75\)</span> is rational, because <span class="math inline">\(0.75 = \frac{3}{4}\)</span>.</li>
+<li>Every integer is rational: for example, <span class="math inline">\(-5 = \frac{-5}{1}\)</span>.</li>
+<li>
+<span class="math inline">\(0.333\ldots\)</span>, with the <span class="math inline">\(3\)</span>s repeating forever, is rational, because <span class="math inline">\(0.333\ldots = \frac{1}{3}\)</span>.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="def-real-numbers" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Real numbers)</strong></span> A <strong>real number</strong> <span class="citation" data-cites="wikipedia_real_number"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The <a href="#/def-set">set</a> of real numbers is written <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 12 (Real numbers)</strong></span> A <strong>real number</strong> <span class="citation" data-cites="wikipedia_real_number"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The <a href="#/def-set">set</a> of real numbers is written <span class="math inline">\(\mathbb{R}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-real-numbers-working-definition" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (A working definition). </span><a href="#/def-real-numbers" class="quarto-xref">Definition&nbsp;6</a> is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. <span class="citation" data-cites="rudin1976principles">Rudin <a href="#/references" role="doc-biblioref" onclick="">[10, Appendix to Chapter 1]</a></span> constructs the <a href="#/def-real-numbers">real numbers</a> rigorously. Some real numbers have two decimal expansions: for example, <span class="math inline">\(0.999\ldots\)</span> and <span class="math inline">\(1.000\ldots\)</span> are the same real number, <span class="math inline">\(1\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (A working definition). </span><a href="#/def-real-numbers" class="quarto-xref">Definition&nbsp;12</a> is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. <span class="citation" data-cites="rudin1976principles">Rudin <a href="#/references" role="doc-biblioref" onclick="">[13, Appendix to Chapter 1]</a></span> constructs the <a href="#/def-real-numbers">real numbers</a> rigorously. Some real numbers have two decimal expansions: for example, <span class="math inline">\(0.999\ldots\)</span> and <span class="math inline">\(1.000\ldots\)</span> are the same real number, <span class="math inline">\(1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-real-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Real numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (Real numbers)</strong></span> &nbsp;</p>
 <!-- no-figure: a list of numbers that are real, with no data to plot -->
 <ul>
 <li>
 <span class="math inline">\(3\)</span>, <span class="math inline">\(-0.5\)</span>, and <span class="math inline">\(\frac{1}{3} = 0.333\ldots\)</span> are real numbers.</li>
 <li>
 <span class="math inline">\(\pi = 3.14159\ldots\)</span> is a real number.</li>
-<li>Every rational number (<a href="../chapters/contrapositive-contradiction.html#def-rational-numbers">Definition: Rational numbers</a>) is a real number, so <span class="math inline">\({\mathbb{Z}_{\geq 0}}\subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}\)</span>.</li>
+<li>Every rational number (<a href="#/def-rational-numbers" class="quarto-xref">Definition&nbsp;11</a>) is a real number, so <span class="math inline">\({\mathbb{Z}_{\geq 0}}\subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}\)</span>.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="def-reciprocal" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Reciprocal (multiplicative inverse))</strong></span> The <strong>reciprocal</strong> (also called the <strong>multiplicative inverse</strong>) <span class="citation" data-cites="wikipedia_multiplicative_inverse"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> of a nonzero <a href="#/def-real-numbers">real number</a> <span class="math inline">\(x\)</span> is the real number <span class="math inline">\(\frac{1}{x}\)</span> whose product with <span class="math inline">\(x\)</span> is <span class="math inline">\(1\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 13 (Reciprocal (multiplicative inverse))</strong></span> The <strong>reciprocal</strong> (also called the <strong>multiplicative inverse</strong>) <span class="citation" data-cites="wikipedia_multiplicative_inverse"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> of a nonzero <a href="#/def-real-numbers">real number</a> <span class="math inline">\(x\)</span> is the real number <span class="math inline">\(\frac{1}{x}\)</span> whose product with <span class="math inline">\(x\)</span> is <span class="math inline">\(1\)</span>:</p>
 <p><span id="eqn-7626bd7c" class="equation-anchor-auto"><span class="math display">\[x \cdot \frac{1}{x} = 1\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-reciprocal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Reciprocals)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Reciprocals)</strong></span> &nbsp;</p>
 <!-- no-figure: the example lists three reciprocals and one non-example as numbers -->
 <ul>
 <li>The <a href="#/def-reciprocal">reciprocal</a> of <span class="math inline">\(5\)</span> is <span class="math inline">\(\frac{1}{5} = 0.2\)</span>, because <span class="math inline">\(5 \cdot 0.2 = 1\)</span>.</li>
@@ -582,12 +664,12 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\(\mathbb{Z}\)</span></td>
-<td style="text-align: left;"><a href="../chapters/divisibility.html#def-integers">integers</a></td>
+<td style="text-align: left;"><a href="#/def-integers">integers</a></td>
 <td style="text-align: left;"><span class="math inline">\(\ldots, -2, -1, 0, 1, 2, \ldots\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(\mathbb{Q}\)</span></td>
-<td style="text-align: left;"><a href="../chapters/contrapositive-contradiction.html#def-rational-numbers">rational numbers</a></td>
+<td style="text-align: left;"><a href="#/def-rational-numbers">rational numbers</a></td>
 <td style="text-align: left;">fractions <span class="math inline">\(\frac{a}{b}\)</span> of integers with <span class="math inline">\(b \ne 0\)</span>
 </td>
 </tr>
@@ -599,99 +681,107 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 </tbody>
 </table>
 </div>
-</section></section><section><section id="sec-set-builder" class="title-slide slide level1 center" data-number="2"><h1>
-<span class="header-section-number">2</span> Set-builder notation</h1>
+</section></section><section><section id="sec-set-builder" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Set-builder notation</h1>
 
 </section><section class="slide level2"><div id="exr-small-cubes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Non-negative integers with small cubes)</strong></span> List the <a href="#/def-nonnegative-integers">non-negative integers</a> <span class="math inline">\(n\)</span> with <span class="math inline">\(n^3 &lt; 100\)</span>. <!-- check-term-links: allow: "List" is the verb, not the list data structure of def-list --></p>
+<p><span class="theorem-title"><strong>Exercise 4 (Non-negative integers with small cubes)</strong></span> List the <a href="#/def-nonnegative-integers">non-negative integers</a> <span class="math inline">\(n\)</span> with <span class="math inline">\(n^3 &lt; 100\)</span>. <!-- check-term-links: allow: "List" is the verb, not the list data structure of def-list --></p>
 </div>
 </section><section class="slide level2"><div id="sol-small-cubes" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>, whose cubes are <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(27\)</span> and <span class="math inline">\(64\)</span>. Every other <a href="#/def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(n\)</span> has <span class="math inline">\(n \ge 5\)</span>, so <span class="math inline">\(n^3 \ge 125\)</span>, which is not less than <span class="math inline">\(100\)</span>.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>, whose cubes are <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(27\)</span> and <span class="math inline">\(64\)</span>. Every other <a href="#/def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(n\)</span> has <span class="math inline">\(n \ge 5\)</span>, so <span class="math inline">\(n^3 \ge 125\)</span>, which is not less than <span class="math inline">\(100\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-set-builder" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Set-builder notation)</strong></span> For a <a href="#/def-set">set</a> <span class="math inline">\(A\)</span> and a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\({P\mathopen{}\left(x\right)\mathclose{}}\)</span> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain</a> is <span class="math inline">\(A\)</span>, <strong>set-builder notation</strong> <span class="math inline">\({{\mathopen{}\left\{x\in A : {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}}\)</span> denotes the set of <a href="#/def-element">elements</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\({P\mathopen{}\left(x\right)\mathclose{}}\)</span> is true <!-- check-term-links: allow: def-denotes is an expression denoting a function, not notation naming a set --> <span class="citation" data-cites="wiktionary_set-builder_notation wikipedia_set_builder_notation"><a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 14 (Set-builder notation)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the definition says what a piece of notation denotes -->
+<p>Let <span class="math inline">\(A\)</span> be a <a href="#/def-set">set</a>, and let <span class="math inline">\({P\mathopen{}\left(x\right)\mathclose{}}\)</span> be a condition that is true or false for each <a href="#/def-element">element</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>: a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> whose <a href="../chapters/predicates-quantifiers.html#def-domain-of-discourse">domain</a> is <span class="math inline">\(A\)</span>. <!-- check-forward-crossrefs: allow: the sentence says what both terms mean here; the Logic pages define them in general --> The <strong>set-builder notation</strong> <span class="math inline">\({{\mathopen{}\left\{x\in A : {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}}\)</span> denotes the set of <a href="#/def-element">elements</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\({P\mathopen{}\left(x\right)\mathclose{}}\)</span> is true <!-- check-term-links: allow: def-denotes is an expression denoting a function, not notation naming a set --> <span class="citation" data-cites="wiktionary_set-builder_notation wikipedia_set_builder_notation"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett compares roster and set-builder notation in <a href="https://www.youtube.com/watch?v=aTlR03t1dTQ">Set-Roster vs Set-Builder notation</a> (5 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-set-builder" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Even die rolls in set-builder notation)</strong></span> <span class="math inline">\({\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> is the set of <a href="../chapters/divisibility.html#def-even-odd">even</a> rolls, and <span class="math inline">\({\mathopen{}\left\{x \in \mathbb{R}: x &gt; 0\right\}\mathclose{}}\)</span> is the set of positive <a href="#/def-real-numbers">real numbers</a>.</p>
+<p><span class="theorem-title"><strong>Example 10 (Even die rolls in set-builder notation)</strong></span> <span class="math inline">\({\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}\)</span> is the set of <a href="#/def-even-odd">even</a> rolls, and <span class="math inline">\({\mathopen{}\left\{x \in \mathbb{R}: x &gt; 0\right\}\mathclose{}}\)</span> is the set of positive <a href="#/def-real-numbers">real numbers</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-elevator-loads" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The loads that an elevator can carry)</strong></span> An elevator can carry a load of at most 1000 kilograms. A load can weigh any amount from 0 kilograms up, and the amount need not be a whole number.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The loads that an elevator can carry)</strong></span> An elevator can carry a load of at most 1000 kilograms. A load can weigh any amount from 0 kilograms up, and the amount need not be a whole number.</p>
 <p>Express the <a href="#/def-set">set</a> of the loads that the elevator can carry, in kilograms, in <a href="#/def-set-builder">set-builder notation</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-elevator-loads" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>A load is a <a href="#/def-real-numbers">real number</a>, and the test has two parts:</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>A load is a <a href="#/def-real-numbers">real number</a>, and the test has two parts:</p>
 <p><span id="eq-elevator-loads"><span class="math display">\[
-{\mathopen{}\left\{x \in \mathbb{R}: (x \ge 0) \land (x \le 1000)\right\}\mathclose{}}.
+{\mathopen{}\left\{x \in \mathbb{R}: x \ge 0 \text{ and } x \le 1000\right\}\mathclose{}}.
 \tag{2}\]</span></span></p>
 <p>Without the first part, <span class="math inline">\(-5\)</span> would be in the <a href="#/def-set">set</a>, and no load weighs <span class="math inline">\(-5\)</span> kilograms.</p>
 <!-- restated-ok: one written set, not a general result -->
 </div>
 </section><section class="slide level2"><div id="exr-elevator-element" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Checking loads against the set)</strong></span> Let <span class="math inline">\(L\)</span> be the <a href="#/def-set">set</a> of loads, in kilograms, that the elevator of <a href="#/exr-elevator-loads" class="quarto-xref">Exercise&nbsp;4</a> can carry.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Checking loads against the set)</strong></span> Let <span class="math inline">\(L\)</span> be the <a href="#/def-set">set</a> of loads, in kilograms, that the elevator of <a href="#/exr-elevator-loads" class="quarto-xref">Exercise&nbsp;5</a> can carry.</p>
 <p>Which of the numbers <span class="math inline">\(0\)</span>, <span class="math inline">\(999.9\)</span>, <span class="math inline">\(1000\)</span>, and <span class="math inline">\(1000.1\)</span> are <a href="#/def-element">elements</a> of <span class="math inline">\(L\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-elevator-element" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>The first three are <a href="#/def-element">elements</a> of <span class="math inline">\(L\)</span>. Each is a <a href="#/def-real-numbers">real number</a> that is at least <span class="math inline">\(0\)</span> and at most <span class="math inline">\(1000\)</span>. The number <span class="math inline">\(0\)</span> is itself at least <span class="math inline">\(0\)</span>, and <span class="math inline">\(1000\)</span> is itself at most <span class="math inline">\(1000\)</span>.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The first three are <a href="#/def-element">elements</a> of <span class="math inline">\(L\)</span>. Each is a <a href="#/def-real-numbers">real number</a> that is at least <span class="math inline">\(0\)</span> and at most <span class="math inline">\(1000\)</span>. The number <span class="math inline">\(0\)</span> is itself at least <span class="math inline">\(0\)</span>, and <span class="math inline">\(1000\)</span> is itself at most <span class="math inline">\(1000\)</span>.</p>
 <p><span class="math inline">\(1000.1 \notin L\)</span>, because <span class="math inline">\(1000.1 &gt; 1000\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-empty-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Empty set)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/empty_set">empty set</a></strong> <span class="citation" data-cites="wikipedia_empty_set"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>, denoted <span class="math inline">\(\emptyset\)</span>, is the <a href="#/def-set">set</a> that has no <a href="#/def-element">elements</a>.</p>
+<p><span class="theorem-title"><strong>Definition 15 (Empty set)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/empty_set">empty set</a></strong> <span class="citation" data-cites="wikipedia_empty_set"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>, denoted <span class="math inline">\(\emptyset\)</span>, is the <a href="#/def-set">set</a> that has no <a href="#/def-element">elements</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-empty-set-notation" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Other notation for the empty set). </span>Other sources write <span class="math inline">\({\mathopen{}\left\{\right\}\mathclose{}}\)</span> for <span class="math inline">\(\emptyset\)</span> <span class="citation" data-cites="wikipedia_empty_set"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>. Some sources call it the <strong>null set</strong>, but in measure theory a “null set” usually means a set of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero" class="cross-site-xref">measure zero</a>, which need not be empty. For example, the interval <span class="math inline">\([0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}\)</span> has length <span class="math inline">\(0 - 0 = 0\)</span>, so it is a null set in that sense, but it is not empty, because <span class="math inline">\(0 \in {\mathopen{}\left\{0\right\}\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Other notation for the empty set). </span>Other sources write <span class="math inline">\({\mathopen{}\left\{\right\}\mathclose{}}\)</span> for <span class="math inline">\(\emptyset\)</span> <span class="citation" data-cites="wikipedia_empty_set"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>. Some sources call it the <strong>null set</strong>, but in measure theory a “null set” usually means a set of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero" class="cross-site-xref">measure zero</a>, which need not be empty. For example, the interval <span class="math inline">\([0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}\)</span> has length <span class="math inline">\(0 - 0 = 0\)</span>, so it is a null set in that sense, but it is not empty, because <span class="math inline">\(0 \in {\mathopen{}\left\{0\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Luvreet Sangha defines the empty set and the cardinality of a set in <a href="https://www.youtube.com/watch?v=yKcnMFCzEdo">2.1.2 Empty Set and Cardinality</a> (7 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-empty-set" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Impossible die rolls)</strong></span> No roll of a six-sided die is greater than 6, so <span class="math inline">\({\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x &gt; 6\right\}\mathclose{}} = \emptyset\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 11 (Impossible die rolls)</strong></span> No roll of a six-sided die is greater than 6, so <span class="math inline">\({\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x &gt; 6\right\}\mathclose{}} = \emptyset\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-vacuous-truth" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Vacuous truth)</strong></span> A statement of the form “every element of <span class="math inline">\(A\)</span> has property <span class="math inline">\(P\)</span>” is <strong>vacuously true</strong> <span class="citation" data-cites="wikipedia_vacuous_truth"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> when <span class="math inline">\(A\)</span> is the <a href="#/def-empty-set">empty set</a>: <span class="math inline">\(A\)</span> has no elements, so no element of <span class="math inline">\(A\)</span> fails to have property <span class="math inline">\(P\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-vacuous-truth" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Every impossible die roll is even)</strong></span> The set of die rolls greater than 6 is <span class="math inline">\(\emptyset\)</span> (<a href="#/exm-empty-set" class="quarto-xref">Example&nbsp;8</a>). So “every die roll greater than 6 is even” is vacuously true, and so is “every die roll greater than 6 is odd”: there is no such roll to fail either statement.</p>
+<p><span class="theorem-title"><strong>Example 12 (Every impossible die roll is even)</strong></span> The set of die rolls greater than 6 is <span class="math inline">\(\emptyset\)</span> (<a href="#/exm-empty-set" class="quarto-xref">Example&nbsp;11</a>). So “every die roll greater than 6 is even” is <a href="#/def-vacuous-truth">vacuously true</a>, and so is “every die roll greater than 6 is odd”: there is no such roll to fail either statement.</p>
 </div>
 </section><section class="slide level2"><div id="exr-empty-set-unique" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Compare two sets with no elements)</strong></span> Let <span class="math inline">\(E_1\)</span> and <span class="math inline">\(E_2\)</span> be <a href="#/def-set">sets</a> that have no <a href="#/def-element">elements</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Compare two sets with no elements)</strong></span> Let <span class="math inline">\(E_1\)</span> and <span class="math inline">\(E_2\)</span> be <a href="#/def-set">sets</a> that have no <a href="#/def-element">elements</a>.</p>
 <p>Decide whether <span class="math inline">\(E_1 = E_2\)</span>, using <a href="#/def-set-equality">set equality</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-empty-set-unique" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Yes: <span class="math inline">\(E_1 = E_2\)</span>. Neither <a href="#/def-set">set</a> has an <a href="#/def-element">element</a>, so the <a href="../chapters/propositional-logic.html#def-proposition">statement</a> “every element of <span class="math inline">\(E_1\)</span> is an element of <span class="math inline">\(E_2\)</span>” is <a href="../chapters/predicates-quantifiers.html#def-vacuous-truth">vacuously true</a>, and so is the statement with <span class="math inline">\(E_1\)</span> and <span class="math inline">\(E_2\)</span> swapped. The two sets have the same elements, so they are <a href="#/def-set-equality">equal</a>.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>Yes: <span class="math inline">\(E_1 = E_2\)</span>. Neither <a href="#/def-set">set</a> has an <a href="#/def-element">element</a>, so “every element of <span class="math inline">\(E_1\)</span> is an element of <span class="math inline">\(E_2\)</span>” is <a href="#/def-vacuous-truth">vacuously true</a>, and so is “every element of <span class="math inline">\(E_2\)</span> is an element of <span class="math inline">\(E_1\)</span>”. The two sets have the same elements, so they are <a href="#/def-set-equality">equal</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-empty-set-unique" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (There is only one empty set)</strong></span> Any two <a href="#/def-set">sets</a> <span class="math inline">\(E_1\)</span> and <span class="math inline">\(E_2\)</span> that have no <a href="#/def-element">elements</a> are <a href="#/def-set-equality">equal</a>:</p>
 <p><span id="eq-empty-set-unique"><span class="math display">\[E_1 = E_2 \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Neither set has any elements, so every element of <span class="math inline">\(E_1\)</span> is an element of <span class="math inline">\(E_2\)</span> and vice versa, <a href="../chapters/predicates-quantifiers.html#def-vacuous-truth">vacuously</a>. Sets with the same elements are <a href="#/def-set-equality">equal</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Neither set has any elements, so every element of <span class="math inline">\(E_1\)</span> is an element of <span class="math inline">\(E_2\)</span> and vice versa, <a href="#/def-vacuous-truth">vacuously</a>. Sets with the same elements are <a href="#/def-set-equality">equal</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-set-builder-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Set-builder notation with an expression)</strong></span> For a <a href="#/def-set">set</a> <span class="math inline">\(A\)</span> and an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> <span class="math inline">\({f\mathopen{}\left(x\right)\mathclose{}}\)</span> that names an object for each <a href="#/def-element">element</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>, the notation <span class="math inline">\({{\mathopen{}\left\{{f\mathopen{}\left(x\right)\mathclose{}} : x\in A\right\}\mathclose{}}}\)</span> stands for the set of the objects <span class="math inline">\({f\mathopen{}\left(x\right)\mathclose{}}\)</span> for <span class="math inline">\(x\in A\)</span> <span class="citation" data-cites="wikipedia_set_builder_notation"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 17 (Set-builder notation with an expression)</strong></span> For a <a href="#/def-set">set</a> <span class="math inline">\(A\)</span> and an <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> <span class="math inline">\({f\mathopen{}\left(x\right)\mathclose{}}\)</span> that names an object for each <a href="#/def-element">element</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>, the notation <span class="math inline">\({{\mathopen{}\left\{{f\mathopen{}\left(x\right)\mathclose{}} : x\in A\right\}\mathclose{}}}\)</span> stands for the set of the objects <span class="math inline">\({f\mathopen{}\left(x\right)\mathclose{}}\)</span> for <span class="math inline">\(x\in A\)</span> <span class="citation" data-cites="wikipedia_set_builder_notation"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-set-builder-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Squaring die rolls)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Squaring die rolls)</strong></span> &nbsp;</p>
 <!-- no-figure: a few written sets; nothing to plot -->
 <p>Squaring each possible roll of a six-sided die gives the <a href="#/def-set">set</a></p>
 <p><span id="eqn-6f0ee6b5" class="equation-anchor-auto"><span class="math display">\[{\mathopen{}\left\{x^2 : x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 4, 9, 16, 25, 36\right\}\mathclose{}},\]</span></span></p>
 <p>written in <a href="#/def-set-builder-expression">set-builder notation with an expression</a>. Two choices of <span class="math inline">\(x\)</span> can give the same <span class="math inline">\(x^2\)</span>, and that object is then one element of the set: <span class="math inline">\({\mathopen{}\left\{x^2 : x \in {\mathopen{}\left\{-2, -1, 0, 1, 2\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 4\right\}\mathclose{}}\)</span>, since <span class="math inline">\((-2)^2 = 2^2\)</span> and <span class="math inline">\((-1)^2 = 1^2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-ways-to-build-a-set" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Two ways to build a set)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (Two ways to build a set)</strong></span> &nbsp;</p>
 <ul>
-<li>The numbers of <a href="#/exr-small-cubes" class="quarto-xref">Exercise&nbsp;3</a> form the <a href="#/def-set">set</a> <span class="math inline">\({\mathopen{}\left\{n \in {\mathbb{Z}_{\geq 0}}: n^3 &lt; 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\)</span>, written in <a href="#/def-set-builder">set-builder notation</a>.</li>
+<li>The numbers of <a href="#/exr-small-cubes" class="quarto-xref">Exercise&nbsp;4</a> form the <a href="#/def-set">set</a> <span class="math inline">\({\mathopen{}\left\{n \in {\mathbb{Z}_{\geq 0}}: n^3 &lt; 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\)</span>, written in <a href="#/def-set-builder">set-builder notation</a>.</li>
 <li>Their cubes form the set <span class="math inline">\({\mathopen{}\left\{n^3 : n \in {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 8, 27, 64\right\}\mathclose{}}\)</span>, written in <a href="#/def-set-builder-expression">set-builder notation with an expression</a>.</li>
 <li>
-<span class="math inline">\({\mathopen{}\left\{2^k : k \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}\)</span>, the powers of <span class="math inline">\(2\)</span>.</li>
+<span class="math inline">\({\mathopen{}\left\{2^k : k \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a> of <span class="math inline">\(2\)</span>. <!-- check-forward-crossrefs: allow: readers know powers from algebra; the link is a reminder -->
+</li>
+<li>
+<span class="math inline">\(\mathbb{Q}= {\mathopen{}\left\{\frac{a}{b} : a \in \mathbb{Z},\ b \in \mathbb{Z},\ b \ne 0\right\}\mathclose{}}\)</span>, the <a href="#/def-rational-numbers">rational numbers</a>.</li>
 </ul>
 <!-- no-figure: set-builder expressions; the sets are the display -->
 </div>
 </section><section class="slide level2"><div id="exr-taxi-fares" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (The fares that a taxi can charge)</strong></span> A taxi charges 4 dollars, plus 3 dollars for each full mile of the ride. A ride can be shorter than one mile.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (The fares that a taxi can charge)</strong></span> A taxi charges 4 dollars, plus 3 dollars for each full mile of the ride. A ride can be shorter than one mile.</p>
 <p>Express the <a href="#/def-set">set</a> of possible fares, in dollars, in <a href="#/def-set-builder-expression">set-builder notation with an expression</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-taxi-fares" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>The number <span class="math inline">\(m\)</span> of full miles is a <a href="#/def-nonnegative-integers">non-negative integer</a>, and the fare is then <span class="math inline">\(4 + 3m\)</span> dollars:</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>The number <span class="math inline">\(m\)</span> of full miles is a <a href="#/def-nonnegative-integers">non-negative integer</a>, and the fare is then <span class="math inline">\(4 + 3m\)</span> dollars:</p>
 <p><span id="eq-taxi-fares"><span class="math display">\[
 {\mathopen{}\left\{4 + 3 m : m \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{4, 7, 10, 13, \ldots\right\}\mathclose{}}.
 \tag{4}\]</span></span></p>
@@ -699,10 +789,10 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 <!-- restated-ok: one written set, not a general result -->
 </div>
 </section><section class="slide level2"><div id="exr-repeated-values" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Turning an expression into a roster)</strong></span> Express <span class="math inline">\({\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}}\)</span> in <a href="#/def-roster-notation">roster notation</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Turning an expression into a roster)</strong></span> Express <span class="math inline">\({\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}}\)</span> in <a href="#/def-roster-notation">roster notation</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-repeated-values" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>The <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> <span class="math inline">\(n (n - 3)\)</span> gives <span class="math inline">\(0\)</span> for <span class="math inline">\(n = 0\)</span> and for <span class="math inline">\(n = 3\)</span>, and it gives <span class="math inline">\(-2\)</span> for <span class="math inline">\(n = 1\)</span> and for <span class="math inline">\(n = 2\)</span>. A <a href="#/def-set">set</a> does not count repeats, so the four choices of <span class="math inline">\(n\)</span> give two <a href="#/def-element">elements</a>:</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span>The <a href="../chapters/expressions-algorithms.html#def-expression">expression</a> <span class="math inline">\(n (n - 3)\)</span> gives <span class="math inline">\(0\)</span> for <span class="math inline">\(n = 0\)</span> and for <span class="math inline">\(n = 3\)</span>, and it gives <span class="math inline">\(-2\)</span> for <span class="math inline">\(n = 1\)</span> and for <span class="math inline">\(n = 2\)</span>. A <a href="#/def-set">set</a> does not count repeats, so the four choices of <span class="math inline">\(n\)</span> give two <a href="#/def-element">elements</a>:</p>
 <p><span id="eq-repeated-values"><span class="math display">\[
 {\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{-2, 0\right\}\mathclose{}}.
 \tag{5}\]</span></span></p>
@@ -736,48 +826,68 @@ Figure&nbsp;1: Three written <a href="#/def-set">sets</a> and the numbers they c
 <div class="csl-right-inline">L. Sangha, <span>“Discrete math (full course), math 51, santa clara university.”</span> YouTube playlist, 2024. Available: <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>
 </div>
 </div>
-<div id="ref-wikipedia_non-negative_integers" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_integer" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Integer — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Integer">https://en.wikipedia.org/wiki/Integer</a>
+</div>
+</div>
+<div id="ref-wikipedia_parity_mathematics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Parity (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Parity_(mathematics)">https://en.wikipedia.org/wiki/Parity_(mathematics)</a>
+</div>
+</div>
+<div id="ref-wikipedia_non-negative_integers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Non-negative integers — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Non-negative_integers">https://en.wikipedia.org/wiki/Non-negative_integers</a>
 </div>
 </div>
 <div id="ref-iso80000_2_2019" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">International Organization for Standardization, <span>“<span>ISO</span> 80000-2:2019, quantities and units — part 2: mathematics.”</span> 2019. Available: <a href="https://www.iso.org/standard/64973.html">https://www.iso.org/standard/64973.html</a>
 </div>
 </div>
 <div id="ref-wikipedia_natural_number" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Natural number — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Natural_number">https://en.wikipedia.org/wiki/Natural_number</a>
 </div>
 </div>
+<div id="ref-wikipedia_rational_number" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Rational number — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Rational_number">https://en.wikipedia.org/wiki/Rational_number</a>
+</div>
+</div>
 <div id="ref-wikipedia_real_number" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Real number — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Real_number">https://en.wikipedia.org/wiki/Real_number</a>
 </div>
 </div>
 <div id="ref-rudin1976principles" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">W. Rudin, <em>Principles of mathematical analysis</em>, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.</div>
 </div>
 <div id="ref-wikipedia_multiplicative_inverse" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Multiplicative inverse — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Multiplicative_inverse">https://en.wikipedia.org/wiki/Multiplicative_inverse</a>
 </div>
 </div>
 <div id="ref-wiktionary_set-builder_notation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Set-builder notation — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/set-builder_notation">https://en.wiktionary.org/wiki/set-builder_notation</a>
 </div>
 </div>
 <div id="ref-wikipedia_set_builder_notation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Set-builder notation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Set-builder_notation">https://en.wikipedia.org/wiki/Set-builder_notation</a>
 </div>
 </div>
 <div id="ref-wikipedia_empty_set" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Empty set — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Empty_set">https://en.wikipedia.org/wiki/Empty_set</a>
+</div>
+</div>
+<div id="ref-wikipedia_vacuous_truth" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Vacuous truth — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Vacuous_truth">https://en.wikipedia.org/wiki/Vacuous_truth</a>
 </div>
 </div>
 </div>

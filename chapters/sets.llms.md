@@ -2,11 +2,11 @@
 
 Code
 
-Elements and set-builder notation
+Elements, sets of numbers, and set-builder notation
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -40,7 +40,8 @@ flowchart TB
 > After this chapter, you can:
 >
 > - write a [set](#def-set) in [roster notation](#def-roster-notation) and in [set-builder notation](#def-set-builder), with a test or with an [expression](#def-set-builder-expression);
-> - check whether an object is an [element](#def-element) of a set.
+> - check whether an object is an [element](#def-element) of a set;
+> - check from the definition whether an [integer](#def-integers) is [even or odd](#def-even-odd).
 
 # 1 Sets and their elements
 
@@ -60,7 +61,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Element)** The objects in a [set](#def-set) are its **[elements](https://en.wiktionary.org/wiki/element)** [\[1\]](#ref-wikipedia_element_mathematics). The [statement](../chapters/propositional-logic.llms.md#def-proposition) $a \in A$ means that $a$ is an element of the set $A$, and $a \notin A$ means that $a$ is not an element of $A$.
+> **Definition 2 (Element)**  
+>
+> The objects in a [set](#def-set) are its **[elements](https://en.wiktionary.org/wiki/element)** [\[1\]](#ref-wikipedia_element_mathematics). The notation $a \in A$ means that $a$ is an element of the set $A$, and $a \notin A$ means that $a$ is not an element of $A$.
 
 > **NOTE:**
 >
@@ -172,27 +175,84 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Example 4 (Rosters of vowels and odd integers)**  
+> **Example 4 (Rosters of vowels and clock hours)**  
 >
-> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the [odd integers](../chapters/divisibility.llms.md#def-odd) from $1$ to $99$ are ${\mathopen{}\left\{1, 3, 5, \ldots, 99\right\}\mathclose{}}$, where the ellipsis stands for the odd integers from $7$ to $97$. Listing an element twice does not add an element, and the order of the list does not matter: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$, ${\mathopen{}\left\{e, a\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
+> In [roster notation](#def-roster-notation), the vowels of English are ${\mathopen{}\left\{a, e, i, o, u\right\}\mathclose{}}$, and the hours on a clock face are ${\mathopen{}\left\{1, 2, 3, \ldots, 12\right\}\mathclose{}}$, where the ellipsis stands for the hours from $4$ to $11$. Listing an [element](#def-element) twice does not add an element, and the order in which they are written does not matter: ${\mathopen{}\left\{a, a, e\right\}\mathclose{}}$, ${\mathopen{}\left\{e, a\right\}\mathclose{}}$ and ${\mathopen{}\left\{a, e\right\}\mathclose{}}$ are the same [set](#def-set), since they have the same elements.
+
+# 2 Integers, rational numbers, and real numbers
 
 > **NOTE:**
 >
-> **Definition 5 (Non-negative integers, natural numbers)**  
+> **Definition 5 (Integers)** The **[integers](https://en.wiktionary.org/wiki/integers)** [\[6\]](#ref-wikipedia_integer) are the whole numbers, together with their negatives and $0$:
 >
-> The **non-negative integers** are the [integers](../chapters/divisibility.llms.md#def-integers) greater than or equal to $0$ [\[6\]](#ref-wikipedia_non-negative_integers):
+> $$\mathbb{Z} \stackrel{\text{def}}{=}\mathopen{}\left\{\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots\right\}\mathclose{}$$
+>
+> An **integer** is an element of $\mathbb{Z}$.
+
+> **NOTE:**
+>
+> **Definition 6 (Positive integers)** The integers ([Definition 5](#def-integers)) greater than $0$ are the **[positive integers](https://en.wikipedia.org/wiki/Positive_integers)**.
+
+> **NOTE:**
+>
+> **Definition 7 (Negative integers)** The integers ([Definition 5](#def-integers)) less than $0$ are the **[negative integers](https://en.wikipedia.org/wiki/Negative_integers)**.
+
+> **NOTE:**
+>
+> **Example 5 (Integers and non-integers)**  
+>
+> - $-7$, $0$, and $12$ are integers.
+> - $\frac{1}{2}$ and $-2.5$ are not integers.
+> - $\frac{6}{3}$ is an integer, because $\frac{6}{3} = 2$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Two times something, plus maybe one)** Write each of $14$, $15$, $-7$ and $0$ as $2k$ or as $2k + 1$, for an integer $k$.
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> - $14 = 2 \cdot 7$.
+> - $15 = 2 \cdot 7 + 1$.
+> - $-7 = 2 \cdot (-4) + 1$.
+> - $0 = 2 \cdot 0$.
+
+> **NOTE:**
+>
+> **Definition 8 (Even integer)** An integer ([Definition 5](#def-integers)) $n$ is **even** [\[7\]](#ref-wikipedia_parity_mathematics) if $n = 2k$ for some integer $k$.
+
+> **NOTE:**
+>
+> **Definition 9 (Odd integer)** An integer ([Definition 5](#def-integers)) $n$ is **odd** [\[7\]](#ref-wikipedia_parity_mathematics) if $n = 2k + 1$ for some integer $k$.
+
+> **NOTE:**
+>
+> **Example 6 (Even and odd integers)**  
+>
+> - $6$ is even, because $6 = 2 \cdot 3$.
+> - $0$ is even, because $0 = 2 \cdot 0$.
+> - $-3$ is odd, because $-3 = 2 \cdot(-2) + 1$.
+> - $7$ is odd, because $7 = 2 \cdot 3 + 1$.
+> - $2.5$ is neither even nor odd, because it is not an integer.
+
+> **NOTE:**
+>
+> **Definition 10 (Non-negative integers, natural numbers)**  
+>
+> The **non-negative integers** are the [integers](#def-integers) greater than or equal to $0$ [\[8\]](#ref-wikipedia_non-negative_integers):
 >
 > $${\mathbb{Z}_{\geq 0}}\stackrel{\text{def}}{=}\mathopen{}\left\{0, 1, 2, 3, \ldots\right\}\mathclose{} \tag{1}$$
 >
-> The international standard ISO 80000-2 calls this [set](#def-set) the natural numbers and denotes it $\mathbb{N}$ [\[7\]](#ref-iso80000_2_2019), [\[8\]](#ref-wikipedia_natural_number).
+> The international standard ISO 80000-2 calls this [set](#def-set) the natural numbers and denotes it $\mathbb{N}$ [\[9\]](#ref-iso80000_2_2019), [\[10\]](#ref-wikipedia_natural_number).
 
 > **NOTE:**
 >
-> **Exercise 2 (Which numbers are natural?)** List the [natural numbers](#def-nonnegative-integers) less than 3. Is your answer the same in every textbook?
+> **Exercise 3 (Which numbers are natural?)** List the [natural numbers](#def-nonnegative-integers) less than 3. Is your answer the same in every textbook?
 
 > **NOTE:**
 >
-> *Solution 2*. The answer depends on whether the source counts $0$ as a natural number:
+> *Solution 3*. The answer depends on whether the source counts $0$ as a natural number:
 >
 > - if the [natural numbers](#def-nonnegative-integers) start at $0$, they are $0$, $1$, and $2$;
 > - if the natural numbers start at $1$, they are $1$ and $2$.
@@ -205,38 +265,53 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 >
 > - Many sources start $\mathbb{N}$ at $1$ instead.
 > - To remove the ambiguity, some sources write $\mathbb{N}_1$ or $\mathbb{Z}^+$ for $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and $\mathbb{N}_0$ or $\mathbb{Z}^{0+}$ for $\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$.
-> - The words vary too. “Positive integers” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “non-negative integers” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous. “Whole numbers” usually includes $0$, but can also mean all of the integers, negative ones included. “Counting numbers” usually starts at $1$, but some sources include $0$.
-> - Some older texts write $J$ for the natural numbers.
+> - The words vary too. “[Positive integers](#def-positive-integer)” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “[non-negative integers](#def-nonnegative-integers)” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous. “Whole numbers” usually includes $0$, but can also mean all of the [integers](#def-integers), negative ones included. “Counting numbers” usually starts at $1$, but some sources include $0$.
+> - Some older texts write $J$ for the [natural numbers](#def-nonnegative-integers).
 >
-> To avoid the ambiguity, these notes denote the [non-negative integers](#def-nonnegative-integers) by ${\mathbb{Z}_{\geq 0}}$ and say “[positive integer](../chapters/divisibility.llms.md#def-positive-integer)” when a [statement](../chapters/propositional-logic.llms.md#def-proposition) needs its numbers to start at $1$.
+> To avoid the ambiguity, these notes denote the [non-negative integers](#def-nonnegative-integers) by ${\mathbb{Z}_{\geq 0}}$ and say “[positive integer](#def-positive-integer)” when the numbers need to start at $1$.
 >
 > Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1388446538), which cites ISO 80000-2:2019 and the textbooks using each notation.
 
 > **NOTE:**
 >
-> **Definition 6 (Real numbers)** A **real number** [\[9\]](#ref-wikipedia_real_number) is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The [set](#def-set) of real numbers is written $\mathbb{R}$.
+> **Definition 11 (Rational numbers)**  
+>
+> A **rational number** [\[11\]](#ref-wikipedia_rational_number) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are [integers](#def-integers) and the denominator $b$ is not zero. We denote the [set](#def-set) of rational numbers by $\mathbb{Q}$.
 
 > **NOTE:**
 >
-> *Remark 3* (A working definition). [Definition 6](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin [\[10, Appendix to Chapter 1\]](#ref-rudin1976principles) constructs the [real numbers](#def-real-numbers) rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
+> **Example 7 (Rational numbers)**  
+>
+> - $\frac{3}{4}$ is rational, with $a = 3$ and $b = 4$.
+> - $0.75$ is rational, because $0.75 = \frac{3}{4}$.
+> - Every integer is rational: for example, $-5 = \frac{-5}{1}$.
+> - $0.333\ldots$, with the $3$s repeating forever, is rational, because $0.333\ldots = \frac{1}{3}$.
 
 > **NOTE:**
 >
-> **Example 5 (Real numbers)**  
+> **Definition 12 (Real numbers)** A **real number** [\[12\]](#ref-wikipedia_real_number) is a number that can be written as a decimal expansion: an integer part, followed by a decimal point and a finite or infinite list of decimal places after it. Equivalently, the real numbers are the points on the number line. The [set](#def-set) of real numbers is written $\mathbb{R}$.
+
+> **NOTE:**
+>
+> *Remark 3* (A working definition). [Definition 12](#def-real-numbers) is a working definition, not a construction: it does not say what an infinite decimal expansion is, or how to add or multiply two of them. Rudin [\[13, Appendix to Chapter 1\]](#ref-rudin1976principles) constructs the [real numbers](#def-real-numbers) rigorously. Some real numbers have two decimal expansions: for example, $0.999\ldots$ and $1.000\ldots$ are the same real number, $1$.
+
+> **NOTE:**
+>
+> **Example 8 (Real numbers)**  
 >
 > - $3$, $-0.5$, and $\frac{1}{3} = 0.333\ldots$ are real numbers.
 > - $\pi = 3.14159\ldots$ is a real number.
-> - Every rational number ([Definition: Rational numbers](../chapters/contrapositive-contradiction.llms.md#def-rational-numbers)) is a real number, so ${\mathbb{Z}_{\geq 0}}\subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}$.
+> - Every rational number ([Definition 11](#def-rational-numbers)) is a real number, so ${\mathbb{Z}_{\geq 0}}\subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}$.
 
 > **NOTE:**
 >
-> **Definition 7 (Reciprocal (multiplicative inverse))** The **reciprocal** (also called the **multiplicative inverse**) [\[11\]](#ref-wikipedia_multiplicative_inverse) of a nonzero [real number](#def-real-numbers) $x$ is the real number $\frac{1}{x}$ whose product with $x$ is $1$:
+> **Definition 13 (Reciprocal (multiplicative inverse))** The **reciprocal** (also called the **multiplicative inverse**) [\[14\]](#ref-wikipedia_multiplicative_inverse) of a nonzero [real number](#def-real-numbers) $x$ is the real number $\frac{1}{x}$ whose product with $x$ is $1$:
 >
 > $$x \cdot \frac{1}{x} = 1$$
 
 > **NOTE:**
 >
-> **Example 6 (Reciprocals)**  
+> **Example 9 (Reciprocals)**  
 >
 > - The [reciprocal](#def-reciprocal) of $5$ is $\frac{1}{5} = 0.2$, because $5 \cdot 0.2 = 1$.
 > - The reciprocal of $0.25$ is $4$, because $0.25 \cdot 4 = 1$.
@@ -250,23 +325,25 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 > | Symbol | Name | Elements |
 > |:--:|:---|:---|
 > | ${\mathbb{Z}_{\geq 0}}$ | [non-negative integers](#def-nonnegative-integers) | $0, 1, 2, \ldots$ |
-> | $\mathbb{Z}$ | [integers](../chapters/divisibility.llms.md#def-integers) | $\ldots, -2, -1, 0, 1, 2, \ldots$ |
-> | $\mathbb{Q}$ | [rational numbers](../chapters/contrapositive-contradiction.llms.md#def-rational-numbers) | fractions $\frac{a}{b}$ of integers with $b \ne 0$ |
+> | $\mathbb{Z}$ | [integers](#def-integers) | $\ldots, -2, -1, 0, 1, 2, \ldots$ |
+> | $\mathbb{Q}$ | [rational numbers](#def-rational-numbers) | fractions $\frac{a}{b}$ of integers with $b \ne 0$ |
 > | $\mathbb{R}$ | [real numbers](#def-real-numbers) | decimal expansions |
 
-# 2 Set-builder notation
+# 3 Set-builder notation
 
 > **NOTE:**
 >
-> **Exercise 3 (Non-negative integers with small cubes)** List the [non-negative integers](#def-nonnegative-integers) $n$ with $n^3 < 100$.
+> **Exercise 4 (Non-negative integers with small cubes)** List the [non-negative integers](#def-nonnegative-integers) $n$ with $n^3 < 100$.
 
 > **NOTE:**
 >
-> *Solution 3*. $0$, $1$, $2$, $3$ and $4$, whose cubes are $0$, $1$, $8$, $27$ and $64$. Every other [non-negative integer](#def-nonnegative-integers) $n$ has $n \ge 5$, so $n^3 \ge 125$, which is not less than $100$.
+> *Solution 4*. $0$, $1$, $2$, $3$ and $4$, whose cubes are $0$, $1$, $8$, $27$ and $64$. Every other [non-negative integer](#def-nonnegative-integers) $n$ has $n \ge 5$, so $n^3 \ge 125$, which is not less than $100$.
 
 > **NOTE:**
 >
-> **Definition 8 (Set-builder notation)** For a [set](#def-set) $A$ and a [predicate](../chapters/propositional-logic.llms.md#def-predicate) ${P\mathopen{}\left(x\right)\mathclose{}}$ whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is $A$, **set-builder notation** ${{\mathopen{}\left\{x\in A : {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}}$ denotes the set of [elements](#def-element) $x$ of $A$ for which ${P\mathopen{}\left(x\right)\mathclose{}}$ is true [\[12\]](#ref-wiktionary_set-builder_notation), [\[13\]](#ref-wikipedia_set_builder_notation).
+> **Definition 14 (Set-builder notation)**  
+>
+> Let $A$ be a [set](#def-set), and let ${P\mathopen{}\left(x\right)\mathclose{}}$ be a condition that is true or false for each [element](#def-element) $x$ of $A$: a [predicate](../chapters/propositional-logic.llms.md#def-predicate) whose [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) is $A$. The **set-builder notation** ${{\mathopen{}\left\{x\in A : {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}}$ denotes the set of [elements](#def-element) $x$ of $A$ for which ${P\mathopen{}\left(x\right)\mathclose{}}$ is true [\[15\]](#ref-wiktionary_set-builder_notation), [\[16\]](#ref-wikipedia_set_builder_notation).
 
 > **NOTE:**
 >
@@ -274,42 +351,42 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Example 7 (Even die rolls in set-builder notation)** ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is the set of [even](../chapters/divisibility.llms.md#def-even-odd) rolls, and ${\mathopen{}\left\{x \in \mathbb{R}: x > 0\right\}\mathclose{}}$ is the set of positive [real numbers](#def-real-numbers).
+> **Example 10 (Even die rolls in set-builder notation)** ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x \text{ is even}\right\}\mathclose{}} = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is the set of [even](#def-even-odd) rolls, and ${\mathopen{}\left\{x \in \mathbb{R}: x > 0\right\}\mathclose{}}$ is the set of positive [real numbers](#def-real-numbers).
 
 > **NOTE:**
 >
-> **Exercise 4 (The loads that an elevator can carry)** An elevator can carry a load of at most 1000 kilograms. A load can weigh any amount from 0 kilograms up, and the amount need not be a whole number.
+> **Exercise 5 (The loads that an elevator can carry)** An elevator can carry a load of at most 1000 kilograms. A load can weigh any amount from 0 kilograms up, and the amount need not be a whole number.
 >
 > Express the [set](#def-set) of the loads that the elevator can carry, in kilograms, in [set-builder notation](#def-set-builder).
 
 > **NOTE:**
 >
-> *Solution 4*. A load is a [real number](#def-real-numbers), and the test has two parts:
+> *Solution 5*. A load is a [real number](#def-real-numbers), and the test has two parts:
 >
-> $${\mathopen{}\left\{x \in \mathbb{R}: (x \ge 0) \land (x \le 1000)\right\}\mathclose{}}.
+> $${\mathopen{}\left\{x \in \mathbb{R}: x \ge 0 \text{ and } x \le 1000\right\}\mathclose{}}.
 > \tag{2}$$
 >
 > Without the first part, $-5$ would be in the [set](#def-set), and no load weighs $-5$ kilograms.
 
 > **NOTE:**
 >
-> **Exercise 5 (Checking loads against the set)** Let $L$ be the [set](#def-set) of loads, in kilograms, that the elevator of [Exercise 4](#exr-elevator-loads) can carry.
+> **Exercise 6 (Checking loads against the set)** Let $L$ be the [set](#def-set) of loads, in kilograms, that the elevator of [Exercise 5](#exr-elevator-loads) can carry.
 >
 > Which of the numbers $0$, $999.9$, $1000$, and $1000.1$ are [elements](#def-element) of $L$?
 
 > **NOTE:**
 >
-> *Solution 5*. The first three are [elements](#def-element) of $L$. Each is a [real number](#def-real-numbers) that is at least $0$ and at most $1000$. The number $0$ is itself at least $0$, and $1000$ is itself at most $1000$.
+> *Solution 6*. The first three are [elements](#def-element) of $L$. Each is a [real number](#def-real-numbers) that is at least $0$ and at most $1000$. The number $0$ is itself at least $0$, and $1000$ is itself at most $1000$.
 >
 > $1000.1 \notin L$, because $1000.1 > 1000$.
 
 > **NOTE:**
 >
-> **Definition 9 (Empty set)** The **[empty set](https://en.wiktionary.org/wiki/empty_set)** [\[14\]](#ref-wikipedia_empty_set), denoted $\emptyset$, is the [set](#def-set) that has no [elements](#def-element).
+> **Definition 15 (Empty set)** The **[empty set](https://en.wiktionary.org/wiki/empty_set)** [\[17\]](#ref-wikipedia_empty_set), denoted $\emptyset$, is the [set](#def-set) that has no [elements](#def-element).
 
 > **NOTE:**
 >
-> *Remark 5* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ [\[14\]](#ref-wikipedia_empty_set). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
+> *Remark 5* (Other notation for the empty set). Other sources write ${\mathopen{}\left\{\right\}\mathclose{}}$ for $\emptyset$ [\[17\]](#ref-wikipedia_empty_set). Some sources call it the **null set**, but in measure theory a “null set” usually means a set of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which need not be empty. For example, the interval $[0, 0] = {\mathopen{}\left\{0\right\}\mathclose{}}$ has length $0 - 0 = 0$, so it is a null set in that sense, but it is not empty, because $0 \in {\mathopen{}\left\{0\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -317,21 +394,25 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Example 8 (Impossible die rolls)** No roll of a six-sided die is greater than 6, so ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x > 6\right\}\mathclose{}} = \emptyset$.
+> **Example 11 (Impossible die rolls)** No roll of a six-sided die is greater than 6, so ${\mathopen{}\left\{x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} : x > 6\right\}\mathclose{}} = \emptyset$.
 
 > **NOTE:**
 >
-> **Example 9 (Every impossible die roll is even)** The set of die rolls greater than 6 is $\emptyset$ ([Example 8](#exm-empty-set)). So “every die roll greater than 6 is even” is vacuously true, and so is “every die roll greater than 6 is odd”: there is no such roll to fail either statement.
+> **Definition 16 (Vacuous truth)** A statement of the form “every element of $A$ has property $P$” is **vacuously true** [\[18\]](#ref-wikipedia_vacuous_truth) when $A$ is the [empty set](#def-empty-set): $A$ has no elements, so no element of $A$ fails to have property $P$.
 
 > **NOTE:**
 >
-> **Exercise 6 (Compare two sets with no elements)** Let $E_1$ and $E_2$ be [sets](#def-set) that have no [elements](#def-element).
+> **Example 12 (Every impossible die roll is even)** The set of die rolls greater than 6 is $\emptyset$ ([Example 11](#exm-empty-set)). So “every die roll greater than 6 is even” is [vacuously true](#def-vacuous-truth), and so is “every die roll greater than 6 is odd”: there is no such roll to fail either statement.
+
+> **NOTE:**
+>
+> **Exercise 7 (Compare two sets with no elements)** Let $E_1$ and $E_2$ be [sets](#def-set) that have no [elements](#def-element).
 >
 > Decide whether $E_1 = E_2$, using [set equality](#def-set-equality).
 
 > **NOTE:**
 >
-> *Solution 6*. Yes: $E_1 = E_2$. Neither [set](#def-set) has an [element](#def-element), so the [statement](../chapters/propositional-logic.llms.md#def-proposition) “every element of $E_1$ is an element of $E_2$” is [vacuously true](../chapters/predicates-quantifiers.llms.md#def-vacuous-truth), and so is the statement with $E_1$ and $E_2$ swapped. The two sets have the same elements, so they are [equal](#def-set-equality).
+> *Solution 7*. Yes: $E_1 = E_2$. Neither [set](#def-set) has an [element](#def-element), so “every element of $E_1$ is an element of $E_2$” is [vacuously true](#def-vacuous-truth), and so is “every element of $E_2$ is an element of $E_1$”. The two sets have the same elements, so they are [equal](#def-set-equality).
 
 > **NOTE:**
 >
@@ -341,15 +422,15 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> *Proof*. Neither set has any elements, so every element of $E_1$ is an element of $E_2$ and vice versa, [vacuously](../chapters/predicates-quantifiers.llms.md#def-vacuous-truth). Sets with the same elements are [equal](#def-set-equality).
+> *Proof*. Neither set has any elements, so every element of $E_1$ is an element of $E_2$ and vice versa, [vacuously](#def-vacuous-truth). Sets with the same elements are [equal](#def-set-equality).
 
 > **NOTE:**
 >
-> **Definition 10 (Set-builder notation with an expression)** For a [set](#def-set) $A$ and an [expression](../chapters/expressions-algorithms.llms.md#def-expression) ${f\mathopen{}\left(x\right)\mathclose{}}$ that names an object for each [element](#def-element) $x$ of $A$, the notation ${{\mathopen{}\left\{{f\mathopen{}\left(x\right)\mathclose{}} : x\in A\right\}\mathclose{}}}$ stands for the set of the objects ${f\mathopen{}\left(x\right)\mathclose{}}$ for $x\in A$ [\[13\]](#ref-wikipedia_set_builder_notation).
+> **Definition 17 (Set-builder notation with an expression)** For a [set](#def-set) $A$ and an [expression](../chapters/expressions-algorithms.llms.md#def-expression) ${f\mathopen{}\left(x\right)\mathclose{}}$ that names an object for each [element](#def-element) $x$ of $A$, the notation ${{\mathopen{}\left\{{f\mathopen{}\left(x\right)\mathclose{}} : x\in A\right\}\mathclose{}}}$ stands for the set of the objects ${f\mathopen{}\left(x\right)\mathclose{}}$ for $x\in A$ [\[16\]](#ref-wikipedia_set_builder_notation).
 
 > **NOTE:**
 >
-> **Example 10 (Squaring die rolls)**  
+> **Example 13 (Squaring die rolls)**  
 >
 > Squaring each possible roll of a six-sided die gives the [set](#def-set)
 >
@@ -359,21 +440,22 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Example 11 (Two ways to build a set)**  
+> **Example 14 (Two ways to build a set)**  
 >
-> - The numbers of [Exercise 3](#exr-small-cubes) form the [set](#def-set) ${\mathopen{}\left\{n \in {\mathbb{Z}_{\geq 0}}: n^3 < 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}$, written in [set-builder notation](#def-set-builder).
+> - The numbers of [Exercise 4](#exr-small-cubes) form the [set](#def-set) ${\mathopen{}\left\{n \in {\mathbb{Z}_{\geq 0}}: n^3 < 100\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}$, written in [set-builder notation](#def-set-builder).
 > - Their cubes form the set ${\mathopen{}\left\{n^3 : n \in {\mathopen{}\left\{0, 1, 2, 3, 4\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{0, 1, 8, 27, 64\right\}\mathclose{}}$, written in [set-builder notation with an expression](#def-set-builder-expression).
-> - ${\mathopen{}\left\{2^k : k \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}$, the powers of $2$.
+> - ${\mathopen{}\left\{2^k : k \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{1, 2, 4, 8, \ldots\right\}\mathclose{}}$, the [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$.
+> - $\mathbb{Q}= {\mathopen{}\left\{\frac{a}{b} : a \in \mathbb{Z},\ b \in \mathbb{Z},\ b \ne 0\right\}\mathclose{}}$, the [rational numbers](#def-rational-numbers).
 
 > **NOTE:**
 >
-> **Exercise 7 (The fares that a taxi can charge)** A taxi charges 4 dollars, plus 3 dollars for each full mile of the ride. A ride can be shorter than one mile.
+> **Exercise 8 (The fares that a taxi can charge)** A taxi charges 4 dollars, plus 3 dollars for each full mile of the ride. A ride can be shorter than one mile.
 >
 > Express the [set](#def-set) of possible fares, in dollars, in [set-builder notation with an expression](#def-set-builder-expression).
 
 > **NOTE:**
 >
-> *Solution 7*. The number $m$ of full miles is a [non-negative integer](#def-nonnegative-integers), and the fare is then $4 + 3m$ dollars:
+> *Solution 8*. The number $m$ of full miles is a [non-negative integer](#def-nonnegative-integers), and the fare is then $4 + 3m$ dollars:
 >
 > $${\mathopen{}\left\{4 + 3 m : m \in {\mathbb{Z}_{\geq 0}}\right\}\mathclose{}} = {\mathopen{}\left\{4, 7, 10, 13, \ldots\right\}\mathclose{}}.
 > \tag{4}$$
@@ -382,11 +464,11 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 
 > **NOTE:**
 >
-> **Exercise 8 (Turning an expression into a roster)** Express ${\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}}$ in [roster notation](#def-roster-notation).
+> **Exercise 9 (Turning an expression into a roster)** Express ${\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}}$ in [roster notation](#def-roster-notation).
 
 > **NOTE:**
 >
-> *Solution 8*. The [expression](../chapters/expressions-algorithms.llms.md#def-expression) $n (n - 3)$ gives $0$ for $n = 0$ and for $n = 3$, and it gives $-2$ for $n = 1$ and for $n = 2$. A [set](#def-set) does not count repeats, so the four choices of $n$ give two [elements](#def-element):
+> *Solution 9*. The [expression](../chapters/expressions-algorithms.llms.md#def-expression) $n (n - 3)$ gives $0$ for $n = 0$ and for $n = 3$, and it gives $-2$ for $n = 1$ and for $n = 2$. A [set](#def-set) does not count repeats, so the four choices of $n$ give two [elements](#def-element):
 >
 > $${\mathopen{}\left\{n (n - 3) : n \in {\mathopen{}\left\{0, 1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left\{-2, 0\right\}\mathclose{}}.
 > \tag{5}$$
@@ -424,12 +506,19 @@ flowchart TB
 - [Definition 2 (Element)](#def-element)
 - [Definition 3 (Set equality)](#def-set-equality)
 - [Definition 4 (Roster notation)](#def-roster-notation)
-- [Definition 5 (Non-negative integers, natural numbers)](#def-nonnegative-integers)
-- [Definition 6 (Real numbers)](#def-real-numbers)
-- [Definition 7 (Reciprocal (multiplicative inverse))](#def-reciprocal)
-- [Definition 8 (Set-builder notation)](#def-set-builder)
-- [Definition 9 (Empty set)](#def-empty-set)
-- [Definition 10 (Set-builder notation with an expression)](#def-set-builder-expression)
+- [Definition 5 (Integers)](#def-integers)
+- [Definition 6 (Positive integers)](#def-positive-integer)
+- [Definition 7 (Negative integers)](#def-negative-integer)
+- [Definition 8 (Even integer)](#def-even-odd)
+- [Definition 9 (Odd integer)](#def-odd)
+- [Definition 10 (Non-negative integers, natural numbers)](#def-nonnegative-integers)
+- [Definition 11 (Rational numbers)](#def-rational-numbers)
+- [Definition 12 (Real numbers)](#def-real-numbers)
+- [Definition 13 (Reciprocal (multiplicative inverse))](#def-reciprocal)
+- [Definition 14 (Set-builder notation)](#def-set-builder)
+- [Definition 15 (Empty set)](#def-empty-set)
+- [Definition 16 (Vacuous truth)](#def-vacuous-truth)
+- [Definition 17 (Set-builder notation with an expression)](#def-set-builder-expression)
 
 # References
 
@@ -455,38 +544,54 @@ L. Sangha, “Discrete math (full course), math 51, santa clara university.” Y
 
 \[6\]
 
-Wikipedia contributors, “Non-negative integers — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Non-negative_integers>
+Wikipedia contributors, “Integer — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Integer>
 
 \[7\]
 
-International Organization for Standardization, “ISO 80000-2:2019, quantities and units — part 2: mathematics.” 2019. Available: <https://www.iso.org/standard/64973.html>
+Wikipedia contributors, “Parity (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Parity_(mathematics)>
 
 \[8\]
 
-Wikipedia contributors, “Natural number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_number>
+Wikipedia contributors, “Non-negative integers — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Non-negative_integers>
 
 \[9\]
 
-Wikipedia contributors, “Real number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Real_number>
+International Organization for Standardization, “ISO 80000-2:2019, quantities and units — part 2: mathematics.” 2019. Available: <https://www.iso.org/standard/64973.html>
 
 \[10\]
 
-W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
+Wikipedia contributors, “Natural number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_number>
 
 \[11\]
 
-Wikipedia contributors, “Multiplicative inverse — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Multiplicative_inverse>
+Wikipedia contributors, “Rational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rational_number>
 
 \[12\]
 
-Wiktionary contributors, “Set-builder notation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set-builder_notation>
+Wikipedia contributors, “Real number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Real_number>
 
 \[13\]
 
-Wikipedia contributors, “Set-builder notation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Set-builder_notation>
+W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
 
 \[14\]
 
+Wikipedia contributors, “Multiplicative inverse — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Multiplicative_inverse>
+
+\[15\]
+
+Wiktionary contributors, “Set-builder notation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/set-builder_notation>
+
+\[16\]
+
+Wikipedia contributors, “Set-builder notation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Set-builder_notation>
+
+\[17\]
+
 Wikipedia contributors, “Empty set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Empty_set>
+
+\[18\]
+
+Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
 
 Back to top

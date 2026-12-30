@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -69,7 +69,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-O](https://en.wikipedia.org/wiki/Big-O)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), [\[2, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
+> **Definition 1 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-O](https://en.wikipedia.org/wiki/Big-O)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), [\[2, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
 
 > **NOTE:**
 >
@@ -77,11 +77,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Witnesses)** A [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $N$ for which the inequality in [Definition 1](#def-big-o) holds for every integer $n \ge N$ are a pair of **[witnesses](https://en.wiktionary.org/wiki/witnesses)** for $f(n) = O(g(n))$. Some books write $n_0$ for $N$.
+> **Definition 2 (Witnesses)** A [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ for which the inequality in [Definition 1](#def-big-o) holds for every integer $n \ge N$ are a pair of **[witnesses](https://en.wiktionary.org/wiki/witnesses)** for $f(n) = O(g(n))$. Some books write $n_0$ for $N$.
 
 > **NOTE:**
 >
-> **Example 1 (The running time of `pal` is** $O(n)$) By [Example: The running time of `pal`](../chapters/recurrences-growth.llms.md#exm-pal-running-time), `pal` takes $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ steps on a string of $n$ symbols. For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$,
+> **Example 1 (The running time of `pal` is** $O(n)$) By [Example: The running time of `pal`](../chapters/recurrences-growth.llms.md#exm-pal-running-time), `pal` takes $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ steps on a string of $n$ symbols. For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$,
 >
 > $$\begin{aligned}
 > \mathopen{}\left|T(n)\right|\mathclose{}
@@ -155,7 +155,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (Finding witnesses for** $2 n^3 + 40 = O(n^3)$) To prove $2 n^3 + 40 = O(n^3)$ ([Definition 1](#def-big-o)), we look for witnesses ([Definition 2](#def-witness)) $c$ and $N$. Since $2 n^3 + 40 > 2 n^3$, the term $2 n^3$ needs $c > 2$. With $c = 3$, the inequality $2 n^3 + 40 \le 3 n^3$ is the same as $40 \le n^3$, which holds when $n \ge 4$, since $4^3 = 64$, but not when $n = 3$, since $3^3 = 27$. So for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 4$,
+> **Example 3 (Finding witnesses for** $2 n^3 + 40 = O(n^3)$) To prove $2 n^3 + 40 = O(n^3)$ ([Definition 1](#def-big-o)), we look for witnesses ([Definition 2](#def-witness)) $c$ and $N$. Since $2 n^3 + 40 > 2 n^3$, the term $2 n^3$ needs $c > 2$. With $c = 3$, the inequality $2 n^3 + 40 \le 3 n^3$ is the same as $40 \le n^3$, which holds when $n \ge 4$, since $4^3 = 64$, but not when $n = 3$, since $3^3 = 27$. So for every [integer](../chapters/sets.llms.md#def-integers) $n \ge 4$,
 >
 > $$\begin{aligned}
 > \mathopen{}\left|2 n^3 + 40\right|\mathclose{}
@@ -216,7 +216,7 @@ flowchart TB
 >
 > **Example 5 (The function** $3n + 5$ is big-O of $n$)  
 >
-> Let $f(n) = 3n + 5$ and $g(n) = n$. To show $f(n) = O(g(n))$ by [Definition 1](#def-big-o), choose the witnesses ([Definition 2](#def-witness)) $c = 4$ and $N = 5$. For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 5$,
+> Let $f(n) = 3n + 5$ and $g(n) = n$. To show $f(n) = O(g(n))$ by [Definition 1](#def-big-o), choose the witnesses ([Definition 2](#def-witness)) $c = 4$ and $N = 5$. For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 5$,
 >
 > $$\begin{aligned}
 > |f(n)|
@@ -286,11 +286,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Omega](https://en.wikipedia.org/wiki/Big_O_notation#Family_of_Bachmann%E2%80%93Landau_notations)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. As for big-O, such $c$ and $N$ are a pair of witnesses ([Definition 2](#def-witness)) for $f(n) = \Omega(g(n))$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 1](#def-big-o).
+> **Definition 3 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Omega](https://en.wikipedia.org/wiki/Big_O_notation#Family_of_Bachmann%E2%80%93Landau_notations)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. As for big-O, such $c$ and $N$ are a pair of witnesses ([Definition 2](#def-witness)) for $f(n) = \Omega(g(n))$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 1](#def-big-o).
 
 > **NOTE:**
 >
-> **Example 7 (**$2 n^3 + 40 = \Omega(n^3)$) For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 1$,
+> **Example 7 (**$2 n^3 + 40 = \Omega(n^3)$) For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 1$,
 >
 > $$\begin{aligned}
 > \mathopen{}\left|2 n^3 + 40\right|\mathclose{}
@@ -351,7 +351,7 @@ flowchart TB
 >
 > **Example 9 (The function** $3n + 5$ is big-Omega of $n$)  
 >
-> Let $f(n) = 3n + 5$ and $g(n) = n$. To show $f(n) = \Omega(g(n))$ by [Definition 3](#def-big-omega), choose the witnesses ([Definition 2](#def-witness)) $c = 3$ and $N = 1$. For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 1$,
+> Let $f(n) = 3n + 5$ and $g(n) = n$. To show $f(n) = \Omega(g(n))$ by [Definition 3](#def-big-omega), choose the witnesses ([Definition 2](#def-witness)) $c = 3$ and $N = 1$. For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 1$,
 >
 > $$\begin{aligned}
 > |f(n)|
@@ -369,7 +369,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (Big-Theta)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Theta](https://en.wikipedia.org/wiki/Big-Theta)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), written $f(n) = \Theta(g(n))$, when both $f(n) = O(g(n))$ ([big-O](#def-big-o)) and $f(n) = \Omega(g(n))$ ([big-Omega](#def-big-omega)). In words, $f(n)$ and $g(n)$ are within fixed multiples of each other, from some point on.
+> **Definition 4 (Big-Theta)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Theta](https://en.wikipedia.org/wiki/Big-Theta)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), written $f(n) = \Theta(g(n))$, when both $f(n) = O(g(n))$ ([big-O](#def-big-o)) and $f(n) = \Omega(g(n))$ ([big-Omega](#def-big-omega)). In words, $f(n)$ and $g(n)$ are within fixed multiples of each other, from some point on.
 
 > **NOTE:**
 >
@@ -474,14 +474,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Little-o (dominates))** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **little-o** of $g(n)$ [\[2, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = o(g(n))$, when, for every [real number](../chapters/sets.llms.md#def-real-numbers) $\varepsilon> 0$, there exists a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le \varepsilon\, |g(n)|.
+> **Definition 5 (Little-o (dominates))** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **little-o** of $g(n)$ [\[2, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = o(g(n))$, when, for every [real number](../chapters/sets.llms.md#def-real-numbers) $\varepsilon> 0$, there exists a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le \varepsilon\, |g(n)|.
 > \tag{1}$$ In words, from some point on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most any fixed fraction $\varepsilon$ of the absolute value of $g(n)$, however small. When $f(n) = o(g(n))$, we also say that $g(n)$ **dominates** $f(n)$.
 
 > **NOTE:**
 >
 > **Example 14 (A cubic dominates a quadratic)**  
 >
-> Let $f(n) = n^2$ and $g(n) = n^3$, and let $\varepsilon> 0$. Choose a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $N \ge 1 / \varepsilon$. For every integer $n \ge N$,
+> Let $f(n) = n^2$ and $g(n) = n^3$, and let $\varepsilon> 0$. Choose a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N \ge 1 / \varepsilon$. For every integer $n \ge N$,
 >
 > $$\begin{aligned}
 > |f(n)|
@@ -547,13 +547,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 2 (Witnesses for a sum)** Let $f$, $g$, and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Suppose that $f(n)$ is [big-O](#def-big-o) of $h(n)$ with [witnesses](#def-witness) $c_1 = 3$ and $N_1 = 4$, and that $g(n)$ is big-O of $h(n)$ with witnesses $c_2 = 2$ and $N_2 = 7$.
+> **Exercise 2 (Witnesses for a sum)** Let $f$, $g$, and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Suppose that $f(n)$ is [big-O](#def-big-o) of $h(n)$ with [witnesses](#def-witness) $c_1 = 3$ and $N_1 = 4$, and that $g(n)$ is big-O of $h(n)$ with witnesses $c_2 = 2$ and $N_2 = 7$.
 >
 > Find witnesses for $f(n) + g(n) = O(h(n))$.
 
 > **NOTE:**
 >
-> *Solution 2*. The triangle [inequality](../chapters/divisibility.llms.md#def-inequality) [\[5\]](#ref-wikipedia_triangle_inequality) says that $\mathopen{}\left|x + y\right|\mathclose{} \le \mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|y\right|\mathclose{}$ [for all](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) [real numbers](../chapters/sets.llms.md#def-real-numbers) $x$ and $y$. The larger of $N_1$ and $N_2$ is $7$, so for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 7$ both given bounds hold:
+> *Solution 2*. The triangle [inequality](../chapters/divisibility.llms.md#def-inequality) [\[5\]](#ref-wikipedia_triangle_inequality) says that $\mathopen{}\left|x + y\right|\mathclose{} \le \mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|y\right|\mathclose{}$ [for all](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) [real numbers](../chapters/sets.llms.md#def-real-numbers) $x$ and $y$. The larger of $N_1$ and $N_2$ is $7$, so for every [integer](../chapters/sets.llms.md#def-integers) $n \ge 7$ both given bounds hold:
 >
 > $$\begin{aligned}
 > &\mathopen{}\left|f(n) + g(n)\right|\mathclose{}
@@ -569,7 +569,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (Sums of big-O functions)** Let $f$, $g$ and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). If $f(n)$ and $g(n)$ are both [big-O](#def-big-o) of $h(n)$, then so is their sum:
+> **Theorem 1 (Sums of big-O functions)** Let $f$, $g$ and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). If $f(n)$ and $g(n)$ are both [big-O](#def-big-o) of $h(n)$, then so is their sum:
 >
 > $$f(n) + g(n) = O(h(n)).
 > \tag{4}$$
@@ -580,7 +580,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof* (continued). For every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge N$, both $n \ge N_1$ and $n \ge N_2$ hold, so
+> *Proof* (continued). For every [integer](../chapters/sets.llms.md#def-integers) $n \ge N$, both $n \ge N_1$ and $n \ge N_2$ hold, so
 >
 > $$\begin{aligned}
 > &\mathopen{}\left|f(n) + g(n)\right|\mathclose{}
@@ -604,13 +604,13 @@ flowchart TB
 >
 > *Solution 3*.
 >
-> We use proof by contradiction ([Definition: Proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)). Suppose $n \cdot 2^n = O(2^n)$, with witnesses ([Definition 2](#def-witness)) $c > 0$ and $N$. Then $n \cdot 2^n \le c \cdot 2^n$ for every [integer](../chapters/divisibility.llms.md#def-integers) $n \ge N$, and dividing by $2^n > 0$ gives $n \le c$ for every integer $n \ge N$.
+> We use proof by contradiction ([Definition: Proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)). Suppose $n \cdot 2^n = O(2^n)$, with witnesses ([Definition 2](#def-witness)) $c > 0$ and $N$. Then $n \cdot 2^n \le c \cdot 2^n$ for every [integer](../chapters/sets.llms.md#def-integers) $n \ge N$, and dividing by $2^n > 0$ gives $n \le c$ for every integer $n \ge N$.
 >
 > Let $n = N + \mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1$, where $\mathopen{}\left\lfloor c\right\rfloor\mathclose{}$ is the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) of $c$. Then $n$ is an integer with $n \ge N$, so $n \le c$. But $\mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1 > c$ by the definition of the floor, and $N \ge 1$, so $n > c$. This is a contradiction, so $n \cdot 2^n = O(2^n)$ is false.
 
 > **NOTE:**
 >
-> *Remark 3* (How to disprove a big-O bound). The statement $f(n) = O(g(n))$ ([Definition 1](#def-big-o)) says that there exist $c > 0$ and $N$ such that every $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$. Its negation says that for every $c > 0$ and every $N$, some [integer](../chapters/divisibility.llms.md#def-integers) $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$, by the rules for negating the existential ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)) and universal ([Definition: Universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier)) quantifiers. So a disproof cannot pick $c$ and $N$: like [Solution 3](#sol-not-big-o), it takes any $c$ and $N$ and finds such an $n$, which depends on $c$ and $N$. Checking that the inequality fails for a few chosen $c$ and $N$ is not a disproof.
+> *Remark 3* (How to disprove a big-O bound). The statement $f(n) = O(g(n))$ ([Definition 1](#def-big-o)) says that there exist $c > 0$ and $N$ such that every $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$. Its negation says that for every $c > 0$ and every $N$, some [integer](../chapters/sets.llms.md#def-integers) $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$, by the rules for negating the existential ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)) and universal ([Definition: Universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier)) quantifiers. So a disproof cannot pick $c$ and $N$: like [Solution 3](#sol-not-big-o), it takes any $c$ and $N$ and finds such an $n$, which depends on $c$ and $N$. Checking that the inequality fails for a few chosen $c$ and $N$ is not a disproof.
 
 > **NOTE:**
 >
@@ -618,7 +618,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 2 (Limit test: a finite limit of** $\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}$ makes $f(n) = O(g(n))$) Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/divisibility.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers), with $g(n)$ nonzero ($g(n) \ne 0$) for every $n$ from some point on, and let $r(n) = \mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}$ for those $n$. Write $r(n) \to L$ when $L$ is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of $r(n)$ as $n \to \infty$. If the ratio $r(n)$ has a finite limit, then $f(n)$ is big-O of $g(n)$ ([Definition 1](#def-big-o)):
+> **Theorem 2 (Limit test: a finite limit of** $\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}$ makes $f(n) = O(g(n))$) Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers), with $g(n)$ nonzero ($g(n) \ne 0$) for every $n$ from some point on, and let $r(n) = \mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}$ for those $n$. Write $r(n) \to L$ when $L$ is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of $r(n)$ as $n \to \infty$. If the ratio $r(n)$ has a finite limit, then $f(n)$ is big-O of $g(n)$ ([Definition 1](#def-big-o)):
 >
 > $$\mathopen{}\left(r(n) \to L \text{ for a real number } L\right)\mathclose{}
 > \implies

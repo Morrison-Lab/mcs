@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 09:21:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -389,7 +389,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">2</span> Recurrence relations</h1>
 
 </section><section class="slide level2"><div id="exr-double-plus-power-terms" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Double and add a power of 2)</strong></span> A sequence (<a href="../chapters/functions.html#def-sequence">Definition: Sequence</a>) starts with <span class="math inline">\(b_0 = 0\)</span>, and for every integer (<a href="../chapters/divisibility.html#def-integers">Definition: Integers</a>) <span class="math inline">\(n \ge 1\)</span> the term <span class="math inline">\(b_n\)</span> is twice the term before it, plus <span class="math inline">\(2^n\)</span>. Find <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, <span class="math inline">\(b_3\)</span>, <span class="math inline">\(b_4\)</span> and <span class="math inline">\(b_5\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Double and add a power of 2)</strong></span> A sequence (<a href="../chapters/functions.html#def-sequence">Definition: Sequence</a>) starts with <span class="math inline">\(b_0 = 0\)</span>, and for every integer (<a href="../chapters/sets.html#def-integers">Definition: Integers</a>) <span class="math inline">\(n \ge 1\)</span> the term <span class="math inline">\(b_n\)</span> is twice the term before it, plus <span class="math inline">\(2^n\)</span>. Find <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, <span class="math inline">\(b_3\)</span>, <span class="math inline">\(b_4\)</span> and <span class="math inline">\(b_5\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-double-plus-power-terms" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Each term comes from the one before it:</p>
@@ -852,7 +852,7 @@ W(3^k) = k.
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We use <a href="../chapters/induction.html#def-proof-by-induction">induction</a> on <span class="math inline">\(k\)</span>.</p>
 <p><strong>Base case.</strong> <span class="math inline">\(W(3^0) = W(1) = 0\)</span>.</p>
-<p><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge 0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>, and suppose that <span class="math inline">\(3^k\)</span> coins take <span class="math inline">\(k\)</span> weighings. A third of <span class="math inline">\(3^{k + 1}\)</span> is <span class="math inline">\(3^k\)</span>, so <a href="#/eq-heavy-coin" class="quarto-xref">Equation&nbsp;3</a> gives</p>
+<p><strong>Inductive step.</strong> Let <span class="math inline">\(k \ge 0\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and suppose that <span class="math inline">\(3^k\)</span> coins take <span class="math inline">\(k\)</span> weighings. A third of <span class="math inline">\(3^{k + 1}\)</span> is <span class="math inline">\(3^k\)</span>, so <a href="#/eq-heavy-coin" class="quarto-xref">Equation&nbsp;3</a> gives</p>
 <p><span id="eq-heavy-coin-step"><span class="math display">\[
 \begin{aligned}
 W(3^{k + 1})
@@ -900,7 +900,7 @@ Figure&nbsp;6: The number <span class="math inline">\(W(n)\)</span> of weighings
 <!-- no-figure: @exm-one-color-runs draws the runs on one photo -->
 </div>
 </section><section class="slide level2"><div id="rem-divide-and-conquer-recurrence" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Writing a recurrence for an algorithm that splits its input). </span>Let <span class="math inline">\(T(n)\)</span> be the <a href="#/def-running-time">running time</a> of an <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> on an <a href="../chapters/functions.html#def-argument">input</a> of size <span class="math inline">\(n\)</span>, where <span class="math inline">\(n\)</span> is a power of an <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(b \ge 2\)</span>. Suppose that for <span class="math inline">\(n \ge b\)</span> the algorithm calls itself <span class="math inline">\(a\)</span> times, on inputs of size <span class="math inline">\(n / b\)</span>, and takes <span class="math inline">\(f(n)\)</span> other steps. Then</p>
+<p><span class="proof-title"><em>Remark 6</em> (Writing a recurrence for an algorithm that splits its input). </span>Let <span class="math inline">\(T(n)\)</span> be the <a href="#/def-running-time">running time</a> of an <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a> on an <a href="../chapters/functions.html#def-argument">input</a> of size <span class="math inline">\(n\)</span>, where <span class="math inline">\(n\)</span> is a power of an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(b \ge 2\)</span>. Suppose that for <span class="math inline">\(n \ge b\)</span> the algorithm calls itself <span class="math inline">\(a\)</span> times, on inputs of size <span class="math inline">\(n / b\)</span>, and takes <span class="math inline">\(f(n)\)</span> other steps. Then</p>
 <p><span id="eq-divide-and-conquer"><span class="math display">\[
 T(n) = a \, T(n / b) + f(n)
 \quad\text{for } n \ge b.

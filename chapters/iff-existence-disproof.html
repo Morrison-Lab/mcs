@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/sets.html" rel="next">
+<link href="../chapters/truth-sets.html" rel="next">
 <link href="../chapters/contrapositive-contradiction.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -207,25 +207,35 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-objectives.callout {
   border-left-color: #5D4037;
@@ -241,63 +251,15 @@ div.callout-objectives.callout-style-default .callout-icon::before, div.callout-
   content: '\f140' !important;
   background-image: none;
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -319,6 +281,16 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -329,25 +301,53 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-reading.callout {
+  border-left-color: #00695C;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -585,6 +585,29 @@ window.Quarto = {
     </ul>
 </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sets</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
+<li>
+    <a class="dropdown-item" href="../chapters/sets.html">
+ <span class="dropdown-text">Sets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/subsets.html">
+ <span class="dropdown-text">Subsets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/cartesian-products.html">
+ <span class="dropdown-text">Cartesian Products</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/set-operations.html">
+ <span class="dropdown-text">Set Operations</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logic" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Logic</span>
     </a>
@@ -628,28 +651,9 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/iff-existence-disproof.html">
  <span class="dropdown-text">Proving Non-Conditional Statements</span></a>
   </li>  
-    </ul>
-</li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sets</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
-<li>
-    <a class="dropdown-item" href="../chapters/sets.html">
- <span class="dropdown-text">Sets</span></a>
-  </li>  
         <li>
-    <a class="dropdown-item" href="../chapters/subsets.html">
- <span class="dropdown-text">Subsets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../chapters/cartesian-products.html">
- <span class="dropdown-text">Cartesian Products</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../chapters/set-operations.html">
- <span class="dropdown-text">Set Operations</span></a>
+    <a class="dropdown-item" href="../chapters/truth-sets.html">
+ <span class="dropdown-text">Truth Sets</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/set-proofs.html">
@@ -807,9 +811,41 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Logic</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/subsets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subsets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartesian-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartesian Products</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/set-operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Operations</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Logic</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/propositional-logic.html" class="sidebar-item-text sidebar-link">
@@ -832,10 +868,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Proofs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Proofs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/rules-of-inference.html" class="sidebar-item-text sidebar-link">
@@ -866,36 +902,10 @@ window.Quarto = {
  <span class="menu-text">Proving Non-Conditional Statements</span></a>
   </div>
 </li>
-      </ul>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
-<li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/sets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sets</span></a>
-  </div>
-</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/subsets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Subsets</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/cartesian-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Cartesian Products</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/set-operations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Set Operations</span></a>
+  <a href="../chapters/truth-sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Truth Sets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1031,7 +1041,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-30 09:21:43 (PST)</p>
+      <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
     </div>
   </div>
   
@@ -1274,7 +1284,7 @@ x^2
 <div id="exm-biconditional-split" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Proving an “if and only if” in two parts)</strong></span> &nbsp;</p>
 <!-- no-figure: two short conditionals; nothing to plot -->
-<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. By <a href="#thm-biconditional-split">a biconditional is two conditionals</a>, to prove “<span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> <span class="math inline">\(n + 2\)</span> is even”, it is enough to prove both conditionals:</p>
+<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>. By <a href="#thm-biconditional-split">a biconditional is two conditionals</a>, to prove “<span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> <span class="math inline">\(n + 2\)</span> is even”, it is enough to prove both conditionals:</p>
 <ul>
 <li>If <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n + 2 = 2m + 2 = 2(m + 1)\)</span>, which is even, since <span class="math inline">\(m + 1\)</span> is an integer.</li>
 <li>If <span class="math inline">\(n + 2\)</span> is even, then <span class="math inline">\(n + 2 = 2m\)</span> for some integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n = 2m - 2 = 2(m - 1)\)</span>, which is even, since <span class="math inline">\(m - 1\)</span> is an integer.</li>
@@ -1374,7 +1384,7 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <p>By <a href="#thm-equivalent-cycle" class="quarto-xref">Theorem&nbsp;2</a>, three conditionals show that all three have the same truth value.</p>
 <ul>
 <li>
-<span class="math inline">\(P_1 \Rightarrow P_2\)</span>: if <span class="math inline">\(n = 2k + 1\)</span> (<a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>), then <span class="math inline">\(n + 1 = 2k + 2 = 2(k + 1)\)</span>.</li>
+<span class="math inline">\(P_1 \Rightarrow P_2\)</span>: if <span class="math inline">\(n = 2k + 1\)</span> (<a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>), then <span class="math inline">\(n + 1 = 2k + 2 = 2(k + 1)\)</span>.</li>
 <li>
 <span class="math inline">\(P_2 \Rightarrow P_3\)</span>: if <span class="math inline">\(n + 1 = 2m\)</span>, then <span class="math inline">\(n - 1 = 2m - 2 = 2(m - 1)\)</span>.</li>
 <li>
@@ -1395,12 +1405,12 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <div id="exm-equivalent-cycle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Three equivalent statements)</strong></span> &nbsp;</p>
 <!-- no-figure: a short chain of implications; nothing to plot -->
-<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>, and let:</p>
+<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and let:</p>
 <ul>
 <li>
-<span class="math inline">\(P_1\)</span> be “<span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”;</li>
+<span class="math inline">\(P_1\)</span> be “<span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>”;</li>
 <li>
-<span class="math inline">\(P_2\)</span> be “<span class="math inline">\(n + 1\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>”;</li>
+<span class="math inline">\(P_2\)</span> be “<span class="math inline">\(n + 1\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>”;</li>
 <li>
 <span class="math inline">\(P_3\)</span> be “<span class="math inline">\(n + 2\)</span> is even”.</li>
 </ul>
@@ -1501,9 +1511,9 @@ x - y
 </div>
 <div class="callout-body-container">
 <div id="exm-constructive-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A constructive proof)</strong></span> Claim: there are <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (A constructive proof)</strong></span> Claim: there are <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>.</p>
 <p>Proof: take <span class="math inline">\(m = 0\)</span> and <span class="math inline">\(n = 1\)</span>. Then <span class="math inline">\(m + n = 0 + 1 = 1\)</span>.</p>
-<p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#def-constructive-proof">constructive proof</a>, since it names an <a href="../chapters/divisibility.html#def-integers">integer</a> for each of the two <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>.</p>
+<p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#def-constructive-proof">constructive proof</a>, since it names an <a href="../chapters/sets.html#def-integers">integer</a> for each of the two <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>.</p>
 </div>
 </div>
 </div>
@@ -1529,7 +1539,7 @@ x - y
 </div>
 <div class="callout-body-container">
 <div id="exm-irrational-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (An irrational power of an irrational number)</strong></span> Claim: there are irrational numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> (<a href="../chapters/contrapositive-contradiction.html#def-irrational-numbers">Definition: Irrational numbers</a>) for which <span class="math inline">\(x^y\)</span> is rational (<a href="../chapters/contrapositive-contradiction.html#def-rational-numbers">Definition: Rational numbers</a>).</p>
+<p><span class="theorem-title"><strong>Example 6 (An irrational power of an irrational number)</strong></span> Claim: there are irrational numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> (<a href="../chapters/contrapositive-contradiction.html#def-irrational-numbers">Definition: Irrational numbers</a>) for which <span class="math inline">\(x^y\)</span> is rational (<a href="../chapters/sets.html#def-rational-numbers">Definition: Rational numbers</a>).</p>
 <p>The number <span class="math inline">\(\sqrt{2}\)</span> is irrational (<a href="../chapters/contrapositive-contradiction.html#thm-sqrt-two">Theorem: <span class="math inline">\(\sqrt{2}\)</span> is irrational</a>). Consider <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span>, and take two cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
 <p><strong>Case 1: <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is rational.</strong> Then <span class="math inline">\(x = \sqrt{2}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span> work.</p>
 <p><strong>Case 2: <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is irrational.</strong> Then take <span class="math inline">\(x = \sqrt{2}^{\sqrt{2}}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span>, both irrational, and</p>
@@ -1559,8 +1569,8 @@ x^y
 </div>
 <div class="callout-body-container">
 <div id="exm-nonconstructive-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A non-constructive proof)</strong></span> Claim: among any three <a href="../chapters/divisibility.html#def-integers">integers</a>, there are two that are both <a href="../chapters/divisibility.html#def-even-odd">even</a> or both <a href="../chapters/divisibility.html#def-odd">odd</a>.</p>
-<p>Proof: each <a href="../chapters/divisibility.html#def-integers">integer</a> is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.</p>
+<p><span class="theorem-title"><strong>Example 7 (A non-constructive proof)</strong></span> Claim: among any three <a href="../chapters/sets.html#def-integers">integers</a>, there are two that are both <a href="../chapters/sets.html#def-even-odd">even</a> or both <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<p>Proof: each <a href="../chapters/sets.html#def-integers">integer</a> is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.</p>
 <p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#def-nonconstructive-proof">non-constructive proof</a>, since it does not say which two of the integers share their parity.</p>
 </div>
 </div>
@@ -1628,7 +1638,7 @@ x^y
 </div>
 </div>
 </div>
-<p><a href="#fig-integer-squares" class="quarto-xref">Figure&nbsp;1</a> shows the two cases of <a href="#exm-no-integer-root-two" class="quarto-xref">Example&nbsp;8</a> for the <a href="../chapters/divisibility.html#def-integers">integers</a> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(3\)</span>.</p>
+<p><a href="#fig-integer-squares" class="quarto-xref">Figure&nbsp;1</a> shows the two cases of <a href="#exm-no-integer-root-two" class="quarto-xref">Example&nbsp;8</a> for the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(3\)</span>.</p>
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>n <span class="op">=</span> <span class="op">-</span><span class="fl">3</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="va">values</span><span class="op">$</span><span class="va">square</span> <span class="op">&lt;-</span> <span class="va">values</span><span class="op">$</span><span class="va">n</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="va">values</span><span class="op">$</span><span class="va">side</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">values</span><span class="op">$</span><span class="va">square</span> <span class="op">&lt;</span> <span class="fl">2</span>, <span class="st">"Below 2"</span>, <span class="st">"Above 2"</span><span class="op">)</span></span>
@@ -1653,7 +1663,7 @@ x^y
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-integer-squares" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-integer-squares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The squares of the <a href="../chapters/divisibility.html#def-integers">integers</a> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(3\)</span>, with a dashed line at <span class="math inline">\(2\)</span>. Every square is below <span class="math inline">\(2\)</span> or at least <span class="math inline">\(4\)</span>.
+Figure&nbsp;1: The squares of the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(3\)</span>, with a dashed line at <span class="math inline">\(2\)</span>. Every square is below <span class="math inline">\(2\)</span> or at least <span class="math inline">\(4\)</span>.
 </figcaption><div aria-describedby="fig-integer-squares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1673,8 +1683,8 @@ Figure&nbsp;1: The squares of the <a href="../chapters/divisibility.html#def-int
 </div>
 <div class="callout-body-container">
 <div id="exm-disproof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A disproof)</strong></span> Claim: every <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> is <a href="../chapters/divisibility.html#def-odd">odd</a>.</p>
-<p><a href="#def-disproof">Disproof</a>: the <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(2\)</span> is prime, and <span class="math inline">\(2\)</span> is not odd, since <span class="math inline">\(2 = 2k + 1\)</span> would need <span class="math inline">\(k = 1/2\)</span>, which is not an integer. So there is a prime that is not odd, which is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of the claim.</p>
+<p><span class="theorem-title"><strong>Example 9 (A disproof)</strong></span> Claim: every <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<p><a href="#def-disproof">Disproof</a>: the <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(2\)</span> is prime, and <span class="math inline">\(2\)</span> is not odd, since <span class="math inline">\(2 = 2k + 1\)</span> would need <span class="math inline">\(k = 1/2\)</span>, which is not an integer. So there is a prime that is not odd, which is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of the claim.</p>
 <p>This disproof gives a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a>, <span class="math inline">\(2\)</span>.</p>
 </div>
 </div>
@@ -1735,7 +1745,7 @@ Figure&nbsp;1: The squares of the <a href="../chapters/divisibility.html#def-int
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-six-four-three" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>The proposition is false. Applying <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a> to each of its two quantifiers in turn, its negation is “for all integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>, <span class="math inline">\(6m + 4n \ne 3\)</span>”, and we prove that. Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers. Then <span class="math inline">\(6m + 4n = 2(3m + 2n)\)</span>, and <span class="math inline">\(3m + 2n\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n\)</span> is even (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>). But <span class="math inline">\(3 = 2 \cdot 1 + 1\)</span> is odd (<a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>), and no integer is both even and odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n \ne 3\)</span>.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The proposition is false. Applying <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a> to each of its two quantifiers in turn, its negation is “for all integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>, <span class="math inline">\(6m + 4n \ne 3\)</span>”, and we prove that. Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers. Then <span class="math inline">\(6m + 4n = 2(3m + 2n)\)</span>, and <span class="math inline">\(3m + 2n\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n\)</span> is even (<a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>). But <span class="math inline">\(3 = 2 \cdot 1 + 1\)</span> is odd (<a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>), and no integer is both even and odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so <span class="math inline">\(6m + 4n \ne 3\)</span>.</p>
 </div>
 </div>
 </div>
@@ -3364,8 +3374,8 @@ document.addEventListener("DOMContentLoaded", function () {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/sets.html" class="pagination-link" aria-label="Sets">
-        <span class="nav-page-text">Sets</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/truth-sets.html" class="pagination-link" aria-label="Truth Sets">
+        <span class="nav-page-text">Truth Sets</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">

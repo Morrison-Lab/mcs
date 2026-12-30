@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 09:21:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -374,7 +374,7 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="exr-filter-order" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Filter in either order)</strong></span> A <a href="https://en.wikipedia.org/wiki/Pipeline_(software)">data pipeline</a> takes the <a href="../chapters/recursion.html#def-list">list</a> of <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(3, 8, 12, 15, 20, 27, 30\)</span> and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the <a href="../chapters/divisibility.html#def-odd">odd</a> numbers among those (each step is a <a href="https://en.wikipedia.org/wiki/Filter_(higher-order_function)">filter</a>). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Filter in either order)</strong></span> A <a href="https://en.wikipedia.org/wiki/Pipeline_(software)">data pipeline</a> takes the <a href="../chapters/recursion.html#def-list">list</a> of <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(3, 8, 12, 15, 20, 27, 30\)</span> and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the <a href="../chapters/sets.html#def-odd">odd</a> numbers among those (each step is a <a href="https://en.wikipedia.org/wiki/Filter_(higher-order_function)">filter</a>). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?</p>
 </div>
 </section><section class="slide level2"><div id="sol-filter-order" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Yes. The first version keeps <span class="math inline">\(12, 15, 20, 27, 30\)</span>, and then <span class="math inline">\(15, 27\)</span>. The second version keeps <span class="math inline">\(3, 15, 27\)</span>, and then <span class="math inline">\(15, 27\)</span>. Both keep <span class="math inline">\(15\)</span> and <span class="math inline">\(27\)</span>.</p>
@@ -521,8 +521,8 @@ So <span class="math inline">\(A = B\)</span>.</div>
 <p>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(x\)</span> be in the left-hand side. If <span class="math inline">\(x = 4k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, then <span class="math inline">\(x = 2(2k) + 1\)</span>. If <span class="math inline">\(x = 4k + 3\)</span> for some integer <span class="math inline">\(k\)</span>, then <span class="math inline">\(x = 2(2k + 1) + 1\)</span>. Both <span class="math inline">\(2k\)</span> and <span class="math inline">\(2k + 1\)</span> are integers (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so either way <span class="math inline">\(x\)</span> is in the right-hand side.</p>
 <p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\(x = 2m + 1\)</span> for some integer <span class="math inline">\(m\)</span>. The integer <span class="math inline">\(m\)</span> is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>).</p>
 <ul>
-<li>If <span class="math inline">\(m\)</span> is even, then <span class="math inline">\(m = 2j\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>), so <span class="math inline">\(x = 2(2j) + 1 = 4j + 1\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
-<li>If <span class="math inline">\(m\)</span> is odd, then <span class="math inline">\(m = 2j + 1\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>), so <span class="math inline">\(x = 2(2j + 1) + 1 = 4j + 3\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
+<li>If <span class="math inline">\(m\)</span> is even, then <span class="math inline">\(m = 2j\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>), so <span class="math inline">\(x = 2(2j) + 1 = 4j + 1\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
+<li>If <span class="math inline">\(m\)</span> is odd, then <span class="math inline">\(m = 2j + 1\)</span> for some integer <span class="math inline">\(j\)</span> (<a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>), so <span class="math inline">\(x = 2(2j + 1) + 1 = 4j + 3\)</span>, and <span class="math inline">\(x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}\)</span>.</li>
 </ul>
 <p>Either way, <span class="math inline">\(x\)</span> is in the left-hand side. So the two sets are equal (<a href="#/thm-double-inclusion" class="quarto-xref">Theorem&nbsp;2</a>).</p>
 </div>
@@ -1325,6 +1325,25 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 <li>Stanford’s CS 103 posts a <a href="https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets">Guide to Proofs on Sets</a>, with worked subset, equality, and <a href="../chapters/subsets.html#def-power-set">power-set</a> proofs and a table of what to assume and what to prove.</li>
 </ul>
 </div>
+</section><section class="slide level2"><div id="read-sets" class="reading" title="Going further">
+<ul>
+<li>
+<span class="citation" data-cites="devlin1993joy">Devlin <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span> is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.</li>
+<li>
+<span class="citation" data-cites="halmos1974naive">Halmos <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.</li>
+<li>
+<span class="citation" data-cites="enderton2001logic">Enderton <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span> is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.</li>
+<li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span> teaches propositional and first-order logic, the language behind statements such as “for every set <span class="math inline">\(A\)</span> there exists…”.</li>
+</ul>
+<p>For optional practice proving facts about subsets, unions, intersections and complements, the <a href="#/rem-set-theory-game">Set Theory Game</a> checks each proof in Lean.</p>
+<p>Courses at Western Washington University:</p>
+<ul>
+<li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165288">CSCI 301, Formal Languages and Functional Programming</a> covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language. <!-- check-term-links: allow: functional programming, not a functional in the analysis sense -->
+</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -1386,6 +1405,23 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 <div id="ref-wiktionary_explicit" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Explicit — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/explicit">https://en.wiktionary.org/wiki/explicit</a>
+</div>
+</div>
+<div id="ref-devlin1993joy" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">K. Devlin, <em>The joy of sets: Fundamentals of contemporary set theory</em>, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: <a href="https://doi.org/10.1007/978-1-4612-0903-4">10.1007/978-1-4612-0903-4</a>.</div>
+</div>
+<div id="ref-halmos1974naive" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">P. R. Halmos, <em>Naive set theory</em>. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: <a href="https://doi.org/10.1007/978-1-4757-1645-0">10.1007/978-1-4757-1645-0</a>.</div>
+</div>
+<div id="ref-enderton2001logic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div>
+<div class="csl-right-inline">H. B. Enderton, <em>A mathematical introduction to logic</em>, 2nd ed. San Diego, CA: Academic Press, 2001. doi: <a href="https://doi.org/10.1016/C2009-0-22107-6">10.1016/C2009-0-22107-6</a>.</div>
+</div>
+<div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div>
+<div class="csl-right-inline">D. Barker-Plummer, J. Barwise, and J. Etchemendy, <em>Language, proof and logic</em>, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>
 </div>
 </div>
 </div>

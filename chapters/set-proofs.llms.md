@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -66,7 +66,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 1 (Filter in either order)** A [data pipeline](https://en.wikipedia.org/wiki/Pipeline_(software)) takes the [list](../chapters/recursion.llms.md#def-list) of [integers](../chapters/divisibility.llms.md#def-integers) $3, 8, 12, 15, 20, 27, 30$ and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the [odd](../chapters/divisibility.llms.md#def-odd) numbers among those (each step is a [filter](https://en.wikipedia.org/wiki/Filter_(higher-order_function))). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?
+> **Exercise 1 (Filter in either order)** A [data pipeline](https://en.wikipedia.org/wiki/Pipeline_(software)) takes the [list](../chapters/recursion.llms.md#def-list) of [integers](../chapters/sets.llms.md#def-integers) $3, 8, 12, 15, 20, 27, 30$ and keeps only some of them. One version first keeps the numbers greater than 10, and then keeps the [odd](../chapters/sets.llms.md#def-odd) numbers among those (each step is a [filter](https://en.wikipedia.org/wiki/Filter_(higher-order_function))). Another version first keeps the odd numbers, and then keeps the numbers greater than 10 among those. Do the two versions keep the same numbers?
 
 > **NOTE:**
 >
@@ -277,8 +277,8 @@ flowchart TB
 >
 > ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)).
 >
-> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
-> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/divisibility.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/sets.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
 >
 > Either way, $x$ is in the left-hand side. So the two sets are equal ([Theorem 2](#thm-double-inclusion)).
 
@@ -956,6 +956,19 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [methods of proof for sets](https://icsatkcc.github.io/DM4CS/section6_1-proof-methods-sets.html) and the laws of set theory in Sections 6.1 and 6.2.
 > - Stanford’s CS 103 posts a [Guide to Proofs on Sets](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets), with worked subset, equality, and [power-set](../chapters/subsets.llms.md#def-power-set) proofs and a table of what to assume and what to prove.
 
+> **NOTE:**
+>
+> - Devlin [\[13\]](#ref-devlin1993joy) is an undergraduate introduction to axiomatic set theory. It covers the axioms of set theory, ordinals, and cardinals, which go well beyond the countable sets and functions in these notes.
+> - Halmos [\[14\]](#ref-halmos1974naive) is a short, informal treatment of the same axioms, covering relations, functions, families of sets, and cardinal numbers.
+> - Enderton [\[15\]](#ref-enderton2001logic) is a standard introduction to mathematical logic. Its first chapter collects the facts about sets, relations, and functions that the later chapters use.
+> - Barker-Plummer et al. [\[16\]](#ref-barkerplummer2011language) teaches propositional and first-order logic, the language behind statements such as “for every set $A$ there exists…”.
+>
+> For optional practice proving facts about subsets, unions, intersections and complements, the [Set Theory Game](#rem-set-theory-game) checks each proof in Lean.
+>
+> Courses at Western Washington University:
+>
+> - [CSCI 301, Formal Languages and Functional Programming](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165288) covers sets, trees, functions, and relations, then regular and context-free languages and their machines, with programming in a functional language.
+
 # Definitions on this page
 
 - [Definition 1 (Membership table)](#def-membership-table)
@@ -1011,5 +1024,21 @@ Wiktionary contributors, “Parametric — Wiktionary, the free dictionary.” 2
 \[12\]
 
 Wiktionary contributors, “Explicit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explicit>
+
+\[13\]
+
+K. Devlin, *The joy of sets: Fundamentals of contemporary set theory*, 2nd ed. in Undergraduate texts in mathematics. New York: Springer, 1993. doi: [10.1007/978-1-4612-0903-4](https://doi.org/10.1007/978-1-4612-0903-4).
+
+\[14\]
+
+P. R. Halmos, *Naive set theory*. in Undergraduate texts in mathematics. New York: Springer, 1974. doi: [10.1007/978-1-4757-1645-0](https://doi.org/10.1007/978-1-4757-1645-0).
+
+\[15\]
+
+H. B. Enderton, *A mathematical introduction to logic*, 2nd ed. San Diego, CA: Academic Press, 2001. doi: [10.1016/C2009-0-22107-6](https://doi.org/10.1016/C2009-0-22107-6).
+
+\[16\]
+
+D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 
 Back to top

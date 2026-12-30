@@ -210,15 +210,35 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{">":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29","andmap":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","odd?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._odd~3f%29%29","ormap":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29","string-length":"https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-length%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -229,16 +249,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -278,25 +288,15 @@ div.callout-objectives.callout-style-default .callout-icon::before, div.callout-
   content: '\f140' !important;
   background-image: none;
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -307,36 +307,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-reading.callout {
   border-left-color: #00695C;
@@ -351,6 +321,36 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   font-style: normal;
   content: '\f518' !important;
   background-image: none;
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -588,6 +588,29 @@ window.Quarto = {
     </ul>
 </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sets</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
+<li>
+    <a class="dropdown-item" href="../chapters/sets.html">
+ <span class="dropdown-text">Sets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/subsets.html">
+ <span class="dropdown-text">Subsets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/cartesian-products.html">
+ <span class="dropdown-text">Cartesian Products</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/set-operations.html">
+ <span class="dropdown-text">Set Operations</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-logic" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Logic</span>
     </a>
@@ -631,28 +654,9 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/iff-existence-disproof.html">
  <span class="dropdown-text">Proving Non-Conditional Statements</span></a>
   </li>  
-    </ul>
-</li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Sets</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets">
-<li>
-    <a class="dropdown-item" href="../chapters/sets.html">
- <span class="dropdown-text">Sets</span></a>
-  </li>  
         <li>
-    <a class="dropdown-item" href="../chapters/subsets.html">
- <span class="dropdown-text">Subsets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../chapters/cartesian-products.html">
- <span class="dropdown-text">Cartesian Products</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../chapters/set-operations.html">
- <span class="dropdown-text">Set Operations</span></a>
+    <a class="dropdown-item" href="../chapters/truth-sets.html">
+ <span class="dropdown-text">Truth Sets</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/set-proofs.html">
@@ -809,10 +813,42 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Logic</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/subsets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subsets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartesian-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cartesian Products</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/set-operations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Operations</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Logic</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/propositional-logic.html" class="sidebar-item-text sidebar-link">
@@ -835,10 +871,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Proofs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Proofs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/rules-of-inference.html" class="sidebar-item-text sidebar-link">
@@ -869,36 +905,10 @@ window.Quarto = {
  <span class="menu-text">Proving Non-Conditional Statements</span></a>
   </div>
 </li>
-      </ul>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
-<li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/sets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sets</span></a>
-  </div>
-</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/subsets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Subsets</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/cartesian-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Cartesian Products</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/set-operations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Set Operations</span></a>
+  <a href="../chapters/truth-sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Truth Sets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1037,7 +1047,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-30 09:21:43 (PST)</p>
+      <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
     </div>
   </div>
   
@@ -1108,7 +1118,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <div class="callout-body-container callout-body">
 <p>After this chapter, you can also:</p>
 <ul>
-<li>find the truth value of a quantified <a href="../chapters/propositional-logic.html#def-implication">conditional</a>, including a <a href="#def-vacuous-truth">vacuously true</a> one;</li>
+<li>find the truth value of a quantified <a href="../chapters/propositional-logic.html#def-implication">conditional</a>, including a <a href="../chapters/sets.html#def-vacuous-truth">vacuously true</a> one;</li>
 <li>translate a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> with nested <a href="#def-quantifier">quantifiers</a> into English, and explain why their order matters.</li>
 </ul>
 </div>
@@ -1235,7 +1245,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <div id="exm-domain-of-discourse" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The domain changes the truth value)</strong></span> &nbsp;</p>
 <!-- no-figure: two short cases; nothing to plot -->
-<p>Let <span class="math inline">\(P(x)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “<span class="math inline">\(x^2 = 2\)</span>”. If its <a href="#def-domain-of-discourse">domain of discourse</a> is the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, then <span class="math inline">\(P(x)\)</span> is true for <span class="math inline">\(x = \sqrt{2}\)</span>. If its domain of discourse is the <a href="../chapters/divisibility.html#def-integers">integers</a>, then <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span>, since the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the <a href="../chapters/divisibility.html#def-integers">integers</a> are <span class="math inline">\(0, 1, 4, 9, \ldots\)</span>, and none of them is <span class="math inline">\(2\)</span>.</p>
+<p>Let <span class="math inline">\(P(x)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “<span class="math inline">\(x^2 = 2\)</span>”. If its <a href="#def-domain-of-discourse">domain of discourse</a> is the <a href="../chapters/sets.html#def-real-numbers">real numbers</a>, then <span class="math inline">\(P(x)\)</span> is true for <span class="math inline">\(x = \sqrt{2}\)</span>. If its domain of discourse is the <a href="../chapters/sets.html#def-integers">integers</a>, then <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span>, since the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the <a href="../chapters/sets.html#def-integers">integers</a> are <span class="math inline">\(0, 1, 4, 9, \ldots\)</span>, and none of them is <span class="math inline">\(2\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1473,7 +1483,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exm-universal-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A universally quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”.</p>
+<p><span class="theorem-title"><strong>Example 2 (A universally quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>”.</p>
 <ul>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(6\)</span> are all even.</li>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{2, 3, 4\right\}\mathclose{}, P(x)\)</span>” is false, because <span class="math inline">\(P(3)\)</span> is false.</li>
@@ -1489,7 +1499,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exm-existential-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (An existentially quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>”.</p>
+<p><span class="theorem-title"><strong>Example 3 (An existentially quantified proposition)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>”.</p>
 <ul>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(P(2)\)</span> is true.</li>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 3, 5\right\}\mathclose{}, P(x)\)</span>” is false, because none of <span class="math inline">\(1\)</span>, <span class="math inline">\(3\)</span>, and <span class="math inline">\(5\)</span> is even.</li>
@@ -1505,7 +1515,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="exm-quantifier" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Quantified propositions)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x &gt; 2\)</span>”, for <a href="../chapters/divisibility.html#def-integers">integers</a> <span class="math inline">\(x\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 4 (Quantified propositions)</strong></span> Let <span class="math inline">\(P(x)\)</span> be the predicate “<span class="math inline">\(x &gt; 2\)</span>”, for <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(x\)</span>.</p>
 <ul>
 <li>“<span class="math inline">\(\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is true, because <span class="math inline">\(P(3)\)</span> is true.</li>
 <li>“<span class="math inline">\(\forall x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)\)</span>” is false, because <span class="math inline">\(P(1)\)</span> is false.</li>
@@ -1593,18 +1603,6 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <p><span class="proof-title"><em>Solution 8</em>. </span><span class="math inline">\(\forall x \in \emptyset, x &gt; 5\)</span> is true. It would be false only if some element of <span class="math inline">\(\emptyset\)</span> were not greater than <span class="math inline">\(5\)</span>, and <span class="math inline">\(\emptyset\)</span> has no elements.</p>
 <p><span class="math inline">\(\exists x \in \emptyset, x &gt; 5\)</span> is false, since <span class="math inline">\(\emptyset\)</span> has no element at all, let alone one greater than <span class="math inline">\(5\)</span>.</p>
 <p>Racket agrees: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29" class="racket-doc-link" title="andmap in the Racket documentation"><code>(andmap positive? '())</code></a> returns <code>#t</code>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29" class="racket-doc-link" title="ormap in the Racket documentation"><code>(ormap positive? '())</code></a> returns <code>#f</code>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-simple callout-def no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="def-vacuous-truth" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Vacuous truth)</strong></span> A statement of the form “every element of <span class="math inline">\(A\)</span> has property <span class="math inline">\(P\)</span>” is <strong>vacuously true</strong> <span class="citation" data-cites="wikipedia_vacuous_truth"><a href="#ref-wikipedia_vacuous_truth" role="doc-biblioref">[8]</a></span> when <span class="math inline">\(A\)</span> is the <a href="../chapters/sets.html#def-empty-set">empty set</a>: <span class="math inline">\(A\)</span> has no elements, so no element of <span class="math inline">\(A\)</span> fails to have property <span class="math inline">\(P\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1710,7 +1708,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="def-counterexample" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Counterexample)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/counterexample">counterexample</a></strong> <span class="citation" data-cites="wikipedia_counterexample"><a href="#ref-wikipedia_counterexample" role="doc-biblioref">[9]</a></span> to a proposition of the form “for every <span class="math inline">\(x\)</span> in <span class="math inline">\(A\)</span>, <span class="math inline">\(P(x)\)</span>”, where <span class="math inline">\(P(x)\)</span> is a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate, open sentence, propositional function</a>), is an element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\(P(x)\)</span> is false. A single counterexample shows that the proposition is false.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Counterexample)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/counterexample">counterexample</a></strong> <span class="citation" data-cites="wikipedia_counterexample"><a href="#ref-wikipedia_counterexample" role="doc-biblioref">[8]</a></span> to a proposition of the form “for every <span class="math inline">\(x\)</span> in <span class="math inline">\(A\)</span>, <span class="math inline">\(P(x)\)</span>”, where <span class="math inline">\(P(x)\)</span> is a predicate (<a href="../chapters/propositional-logic.html#def-predicate">Definition: Predicate, open sentence, propositional function</a>), is an element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span> for which <span class="math inline">\(P(x)\)</span> is false. A single counterexample shows that the proposition is false.</p>
 </div>
 </div>
 </div>
@@ -1863,7 +1861,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-body-container">
 <div id="thm-implied-for-all" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (An implication between predicates is a “for all” statement)</strong></span> Let <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> be <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> whose <a href="#def-domain-of-discourse">domain</a> is a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>. <!-- check-forward-crossrefs: allow: a familiar term, defined formally on a later page --> The <a href="../chapters/propositional-logic.html#def-implication-predicates">implication between predicates</a> <span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> is true exactly when this <a href="#def-universal-quantifier">universally quantified</a> <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (An implication between predicates is a “for all” statement)</strong></span> Let <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> be <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> whose <a href="#def-domain-of-discourse">domain</a> is a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>. The <a href="../chapters/propositional-logic.html#def-implication-predicates">implication between predicates</a> <span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> is true exactly when this <a href="#def-universal-quantifier">universally quantified</a> <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true:</p>
 <p><span id="eq-implied-for-all"><span class="math display">\[
 \forall x \in S, \mathopen{}\left(P(x) \Rightarrow Q(x)\right)\mathclose{}.
 \tag{1}\]</span></span></p>
@@ -2586,8 +2584,7 @@ flowchart TB
 <li><a href="#def-quantifier"><span class="quarto-xref">Definition&nbsp;2</span> (Quantifier)</a></li>
 <li><a href="#def-universal-quantifier"><span class="quarto-xref">Definition&nbsp;3</span> (Universal quantifier)</a></li>
 <li><a href="#def-existential-quantifier"><span class="quarto-xref">Definition&nbsp;4</span> (Existential quantifier)</a></li>
-<li><a href="#def-vacuous-truth"><span class="quarto-xref">Definition&nbsp;5</span> (Vacuous truth)</a></li>
-<li><a href="#def-counterexample"><span class="quarto-xref">Definition&nbsp;6</span> (Counterexample)</a></li>
+<li><a href="#def-counterexample"><span class="quarto-xref">Definition&nbsp;5</span> (Counterexample)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-microsoft_excel_1900_leap_year" class="csl-entry" role="listitem">
@@ -2625,13 +2622,8 @@ flowchart TB
 <div class="csl-right-inline">L. Sangha, <span>“Discrete math (full course), math 51, santa clara university.”</span> YouTube playlist, 2024. Available: <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>
 </div>
 </div>
-<div id="ref-wikipedia_vacuous_truth" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Vacuous truth — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Vacuous_truth">https://en.wikipedia.org/wiki/Vacuous_truth</a>
-</div>
-</div>
 <div id="ref-wikipedia_counterexample" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Counterexample — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Counterexample">https://en.wikipedia.org/wiki/Counterexample</a>
 </div>
 </div>
@@ -2640,7 +2632,7 @@ flowchart TB
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-counterexample":"_subfiles/proof-writing/_counterexample_def.qmd","def-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_def.qmd","def-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_def.qmd","def-quantifier":"_subfiles/proof-writing/_quantifier_def.qmd","def-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_def.qmd","def-vacuous-truth":"_subfiles/sets/_vacuous-truth_def.qmd","exm-counterexample":"_subfiles/proof-writing/_counterexample_exm.qmd","exm-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_exm.qmd","exm-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_exm.qmd","exm-quantifier":"_subfiles/proof-writing/_quantifier_exm.qmd","exm-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_exm.qmd","exr-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_exr.qmd","exr-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_exr.qmd","exr-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd","exr-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd","exr-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd","exr-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd","exr-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd","exr-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_exr.qmd","exr-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_exr.qmd","exr-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_exr.qmd","exr-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_exr.qmd","exr-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_exr.qmd","exr-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_exr.qmd","exr-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd","exr-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd","exr-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_exr.qmd","exr-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_exr.qmd","exr-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_exr.qmd","exr-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_exr.qmd","exr-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_exr.qmd","exr-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_exr.qmd","exr-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_exr.qmd","exr-token-world-patterns":"chapters/_subfiles/predicates-quantifiers/_token-world-patterns_exr.qmd","exr-translate":"chapters/_subfiles/predicates-quantifiers/_translate_exr.qmd","exr-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd","exr-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd","obj-predicates-quantifiers":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_objectives.qmd","obj-predicates-quantifiers-2":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_objectives-continued.qmd","read-predicates-quantifiers":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd","read-predicates-quantifiers-more":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers-more_reading.qmd","rem-domain":"chapters/_subfiles/predicates-quantifiers/_domain_rem.qmd","rem-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_rem.qmd","rem-one-or-all":"chapters/_subfiles/predicates-quantifiers/_one-or-all_rem.qmd","rem-quantifier-notation":"chapters/_subfiles/predicates-quantifiers/_quantifier-notation_rem.qmd","rem-quantifier-order":"chapters/_subfiles/predicates-quantifiers/_quantifier-order_rem.qmd","rem-quantifier-translation-patterns":"chapters/_subfiles/predicates-quantifiers/_quantifier-translation-patterns_rem.qmd","rem-racket-predicates":"chapters/_subfiles/predicates-quantifiers/_racket-predicates_rem.qmd","rem-racket-quantifiers":"chapters/_subfiles/predicates-quantifiers/_racket-quantifiers_rem.qmd","sol-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_sol.qmd","sol-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_sol.qmd","sol-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd","sol-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd","sol-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd","sol-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd","sol-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd","sol-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_sol.qmd","sol-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_sol.qmd","sol-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_sol.qmd","sol-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_sol.qmd","sol-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_sol.qmd","sol-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_sol.qmd","sol-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd","sol-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd","sol-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_sol.qmd","sol-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_sol.qmd","sol-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_sol.qmd","sol-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_sol.qmd","sol-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_sol.qmd","sol-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_sol.qmd","sol-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_sol.qmd","sol-token-world-patterns":"chapters/_subfiles/predicates-quantifiers/_token-world-patterns_sol.qmd","sol-translate":"chapters/_subfiles/predicates-quantifiers/_translate_sol.qmd","sol-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd","sol-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd","thm-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_thm.qmd"},"page":"chapters/predicates-quantifiers.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-counterexample":"_subfiles/proof-writing/_counterexample_def.qmd","def-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_def.qmd","def-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_def.qmd","def-quantifier":"_subfiles/proof-writing/_quantifier_def.qmd","def-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_def.qmd","exm-counterexample":"_subfiles/proof-writing/_counterexample_exm.qmd","exm-domain-of-discourse":"_subfiles/proof-writing/_domain-of-discourse_exm.qmd","exm-existential-quantifier":"_subfiles/proof-writing/_existential-quantifier_exm.qmd","exm-quantifier":"_subfiles/proof-writing/_quantifier_exm.qmd","exm-universal-quantifier":"_subfiles/proof-writing/_universal-quantifier_exm.qmd","exr-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_exr.qmd","exr-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_exr.qmd","exr-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd","exr-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd","exr-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd","exr-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd","exr-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd","exr-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_exr.qmd","exr-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_exr.qmd","exr-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_exr.qmd","exr-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_exr.qmd","exr-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_exr.qmd","exr-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_exr.qmd","exr-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd","exr-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd","exr-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_exr.qmd","exr-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_exr.qmd","exr-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_exr.qmd","exr-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_exr.qmd","exr-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_exr.qmd","exr-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_exr.qmd","exr-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_exr.qmd","exr-token-world-patterns":"chapters/_subfiles/predicates-quantifiers/_token-world-patterns_exr.qmd","exr-translate":"chapters/_subfiles/predicates-quantifiers/_translate_exr.qmd","exr-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd","exr-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd","obj-predicates-quantifiers":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_objectives.qmd","obj-predicates-quantifiers-2":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_objectives-continued.qmd","read-predicates-quantifiers":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd","read-predicates-quantifiers-more":"chapters/_subfiles/predicates-quantifiers/_predicates-quantifiers-more_reading.qmd","rem-domain":"chapters/_subfiles/predicates-quantifiers/_domain_rem.qmd","rem-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_rem.qmd","rem-one-or-all":"chapters/_subfiles/predicates-quantifiers/_one-or-all_rem.qmd","rem-quantifier-notation":"chapters/_subfiles/predicates-quantifiers/_quantifier-notation_rem.qmd","rem-quantifier-order":"chapters/_subfiles/predicates-quantifiers/_quantifier-order_rem.qmd","rem-quantifier-translation-patterns":"chapters/_subfiles/predicates-quantifiers/_quantifier-translation-patterns_rem.qmd","rem-racket-predicates":"chapters/_subfiles/predicates-quantifiers/_racket-predicates_rem.qmd","rem-racket-quantifiers":"chapters/_subfiles/predicates-quantifiers/_racket-quantifiers_rem.qmd","sol-empty-domain":"chapters/_subfiles/predicates-quantifiers/_empty-domain_sol.qmd","sol-enrollment":"chapters/_subfiles/predicates-quantifiers/_enrollment_sol.qmd","sol-enrollment-busy-student":"chapters/_subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd","sol-enrollment-every-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd","sol-enrollment-shared-course":"chapters/_subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd","sol-euler-polynomial":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd","sol-euler-polynomial-failure":"chapters/_subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd","sol-false-premise-for-all":"chapters/_subfiles/predicates-quantifiers/_false-premise-for-all_sol.qmd","sol-finite-quantifiers":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers_sol.qmd","sol-finite-quantifiers-even":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-even_sol.qmd","sol-finite-quantifiers-large":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-large_sol.qmd","sol-finite-quantifiers-odd":"chapters/_subfiles/predicates-quantifiers/_finite-quantifiers-odd_sol.qmd","sol-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_sol.qmd","sol-implied-for-all-converse":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd","sol-implied-for-all-truth":"chapters/_subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd","sol-leap-year-tests":"chapters/_subfiles/predicates-quantifiers/_leap-year-tests_sol.qmd","sol-predicate-values":"chapters/_subfiles/predicates-quantifiers/_predicate-values_sol.qmd","sol-predicate-values-plug-in":"chapters/_subfiles/predicates-quantifiers/_predicate-values-plug-in_sol.qmd","sol-token-world":"chapters/_subfiles/predicates-quantifiers/_token-world_sol.qmd","sol-token-world-build":"chapters/_subfiles/predicates-quantifiers/_token-world-build_sol.qmd","sol-token-world-change":"chapters/_subfiles/predicates-quantifiers/_token-world-change_sol.qmd","sol-token-world-converse":"chapters/_subfiles/predicates-quantifiers/_token-world-converse_sol.qmd","sol-token-world-patterns":"chapters/_subfiles/predicates-quantifiers/_token-world-patterns_sol.qmd","sol-translate":"chapters/_subfiles/predicates-quantifiers/_translate_sol.qmd","sol-translate-largest-element":"chapters/_subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd","sol-translate-positive-negative":"chapters/_subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd","thm-implied-for-all":"chapters/_subfiles/predicates-quantifiers/_implied-for-all_thm.qmd"},"page":"chapters/predicates-quantifiers.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -4383,208 +4375,204 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_vacuous-truth_def.qmd &gt;}}</span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_vacuous-truth_videos.qmd &gt;}}</span>
 <span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="fu"># Counterexamples {#sec-counterexamples}</span></span>
 <span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_vacuous-truth_videos.qmd &gt;}}</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd &gt;}}</span>
 <span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="fu"># Counterexamples {#sec-counterexamples}</span></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_exr.qmd &gt;}}</span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd &gt;}}</span>
 <span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial_sol.qmd &gt;}}</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd &gt;}}</span>
 <span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial-failure_exr.qmd &gt;}}</span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd &gt;}}</span>
 <span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_euler-polynomial-failure_sol.qmd &gt;}}</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_def.qmd &gt;}}</span>
 <span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_def.qmd &gt;}}</span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_counterexample_videos.qmd &gt;}}</span>
 <span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_counterexample_videos.qmd &gt;}}</span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_exm.qmd &gt;}}</span>
 <span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/proof-writing/_counterexample_exm.qmd &gt;}}</span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_one-or-all_rem.qmd &gt;}}</span>
 <span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quantified conditionals {#sec-quantified-conditionals}</span></span>
 <span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_one-or-all_rem.qmd &gt;}}</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_exr.qmd &gt;}}</span>
 <span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quantified conditionals {#sec-quantified-conditionals}</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_exr.qmd &gt;}}</span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_sol.qmd &gt;}}</span>
 <span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_sol.qmd &gt;}}</span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd &gt;}}</span>
 <span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-truth_exr.qmd &gt;}}</span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd &gt;}}</span>
 <span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-truth_sol.qmd &gt;}}</span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd &gt;}}</span>
 <span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-converse_exr.qmd &gt;}}</span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd &gt;}}</span>
 <span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all-converse_sol.qmd &gt;}}</span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_thm.qmd &gt;}}</span>
 <span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_thm.qmd &gt;}}</span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_rem.qmd &gt;}}</span>
 <span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_implied-for-all_rem.qmd &gt;}}</span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_false-premise-for-all_exr.qmd &gt;}}</span>
 <span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_false-premise-for-all_exr.qmd &gt;}}</span>
+<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_false-premise-for-all_sol.qmd &gt;}}</span>
 <span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-237"><a href="#cb4-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_false-premise-for-all_sol.qmd &gt;}}</span>
+<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantified-conditionals_videos.qmd &gt;}}</span>
 <span id="cb4-239"><a href="#cb4-239" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a><span class="fu"># Nested quantifiers {#sec-nested-quantifiers}</span></span>
 <span id="cb4-241"><a href="#cb4-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantified-conditionals_videos.qmd &gt;}}</span>
+<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_exr.qmd &gt;}}</span>
 <span id="cb4-243"><a href="#cb4-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a><span class="fu"># Nested quantifiers {#sec-nested-quantifiers}</span></span>
+<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_exr.qmd &gt;}}</span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_sol.qmd &gt;}}</span>
 <span id="cb4-247"><a href="#cb4-247" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-248"><a href="#cb4-248" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-249"><a href="#cb4-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-250"><a href="#cb4-250" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment_sol.qmd &gt;}}</span>
+<span id="cb4-250"><a href="#cb4-250" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd &gt;}}</span>
 <span id="cb4-251"><a href="#cb4-251" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-252"><a href="#cb4-252" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-253"><a href="#cb4-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-254"><a href="#cb4-254" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-shared-course_exr.qmd &gt;}}</span>
+<span id="cb4-254"><a href="#cb4-254" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd &gt;}}</span>
 <span id="cb4-255"><a href="#cb4-255" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-256"><a href="#cb4-256" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-257"><a href="#cb4-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-258"><a href="#cb4-258" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-shared-course_sol.qmd &gt;}}</span>
+<span id="cb4-258"><a href="#cb4-258" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd &gt;}}</span>
 <span id="cb4-259"><a href="#cb4-259" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-260"><a href="#cb4-260" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-261"><a href="#cb4-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-262"><a href="#cb4-262" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-every-course_exr.qmd &gt;}}</span>
+<span id="cb4-262"><a href="#cb4-262" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd &gt;}}</span>
 <span id="cb4-263"><a href="#cb4-263" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-264"><a href="#cb4-264" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-265"><a href="#cb4-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-266"><a href="#cb4-266" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-every-course_sol.qmd &gt;}}</span>
+<span id="cb4-266"><a href="#cb4-266" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd &gt;}}</span>
 <span id="cb4-267"><a href="#cb4-267" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-268"><a href="#cb4-268" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-269"><a href="#cb4-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-busy-student_exr.qmd &gt;}}</span>
+<span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd &gt;}}</span>
 <span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_enrollment-busy-student_sol.qmd &gt;}}</span>
+<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-order_rem.qmd &gt;}}</span>
 <span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-277"><a href="#cb4-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-order_rem.qmd &gt;}}</span>
+<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_nested-quantifiers_videos.qmd &gt;}}</span>
 <span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-281"><a href="#cb4-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_nested-quantifiers_videos.qmd &gt;}}</span>
+<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-translation-patterns_rem.qmd &gt;}}</span>
 <span id="cb4-283"><a href="#cb4-283" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-284"><a href="#cb4-284" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-285"><a href="#cb4-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_quantifier-translation-patterns_rem.qmd &gt;}}</span>
+<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_exr.qmd &gt;}}</span>
 <span id="cb4-287"><a href="#cb4-287" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-288"><a href="#cb4-288" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-289"><a href="#cb4-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_exr.qmd &gt;}}</span>
+<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_sol.qmd &gt;}}</span>
 <span id="cb4-291"><a href="#cb4-291" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-292"><a href="#cb4-292" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-293"><a href="#cb4-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate_sol.qmd &gt;}}</span>
+<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd &gt;}}</span>
 <span id="cb4-295"><a href="#cb4-295" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-296"><a href="#cb4-296" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-297"><a href="#cb4-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-298"><a href="#cb4-298" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-positive-negative_exr.qmd &gt;}}</span>
+<span id="cb4-298"><a href="#cb4-298" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd &gt;}}</span>
 <span id="cb4-299"><a href="#cb4-299" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-300"><a href="#cb4-300" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-301"><a href="#cb4-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-302"><a href="#cb4-302" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-positive-negative_sol.qmd &gt;}}</span>
+<span id="cb4-302"><a href="#cb4-302" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd &gt;}}</span>
 <span id="cb4-303"><a href="#cb4-303" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-304"><a href="#cb4-304" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-305"><a href="#cb4-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-306"><a href="#cb4-306" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-largest-element_exr.qmd &gt;}}</span>
+<span id="cb4-306"><a href="#cb4-306" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd &gt;}}</span>
 <span id="cb4-307"><a href="#cb4-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-308"><a href="#cb4-308" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-308"><a href="#cb4-308" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sentences about a small world {#sec-small-world}</span></span>
 <span id="cb4-309"><a href="#cb4-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-310"><a href="#cb4-310" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_translate-largest-element_sol.qmd &gt;}}</span>
+<span id="cb4-310"><a href="#cb4-310" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_exr.qmd &gt;}}</span>
 <span id="cb4-311"><a href="#cb4-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-312"><a href="#cb4-312" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sentences about a small world {#sec-small-world}</span></span>
+<span id="cb4-312"><a href="#cb4-312" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-313"><a href="#cb4-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-314"><a href="#cb4-314" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_exr.qmd &gt;}}</span>
+<span id="cb4-314"><a href="#cb4-314" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_sol.qmd &gt;}}</span>
 <span id="cb4-315"><a href="#cb4-315" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-316"><a href="#cb4-316" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-317"><a href="#cb4-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-318"><a href="#cb4-318" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world_sol.qmd &gt;}}</span>
+<span id="cb4-318"><a href="#cb4-318" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_exr.qmd &gt;}}</span>
 <span id="cb4-319"><a href="#cb4-319" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-320"><a href="#cb4-320" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-321"><a href="#cb4-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-322"><a href="#cb4-322" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_exr.qmd &gt;}}</span>
+<span id="cb4-322"><a href="#cb4-322" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_sol.qmd &gt;}}</span>
 <span id="cb4-323"><a href="#cb4-323" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-324"><a href="#cb4-324" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-325"><a href="#cb4-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-326"><a href="#cb4-326" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-change_sol.qmd &gt;}}</span>
+<span id="cb4-326"><a href="#cb4-326" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_exr.qmd &gt;}}</span>
 <span id="cb4-327"><a href="#cb4-327" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-328"><a href="#cb4-328" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-329"><a href="#cb4-329" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-330"><a href="#cb4-330" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_exr.qmd &gt;}}</span>
+<span id="cb4-330"><a href="#cb4-330" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_sol.qmd &gt;}}</span>
 <span id="cb4-331"><a href="#cb4-331" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-332"><a href="#cb4-332" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-333"><a href="#cb4-333" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-334"><a href="#cb4-334" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-build_sol.qmd &gt;}}</span>
+<span id="cb4-334"><a href="#cb4-334" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_exr.qmd &gt;}}</span>
 <span id="cb4-335"><a href="#cb4-335" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-336"><a href="#cb4-336" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-337"><a href="#cb4-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-338"><a href="#cb4-338" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_exr.qmd &gt;}}</span>
+<span id="cb4-338"><a href="#cb4-338" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_sol.qmd &gt;}}</span>
 <span id="cb4-339"><a href="#cb4-339" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-340"><a href="#cb4-340" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-341"><a href="#cb4-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-342"><a href="#cb4-342" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-converse_sol.qmd &gt;}}</span>
+<span id="cb4-342"><a href="#cb4-342" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-patterns_exr.qmd &gt;}}</span>
 <span id="cb4-343"><a href="#cb4-343" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-344"><a href="#cb4-344" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-345"><a href="#cb4-345" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-346"><a href="#cb4-346" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-patterns_exr.qmd &gt;}}</span>
+<span id="cb4-346"><a href="#cb4-346" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-patterns_sol.qmd &gt;}}</span>
 <span id="cb4-347"><a href="#cb4-347" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-348"><a href="#cb4-348" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-349"><a href="#cb4-349" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-350"><a href="#cb4-350" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_token-world-patterns_sol.qmd &gt;}}</span>
+<span id="cb4-350"><a href="#cb4-350" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd &gt;}}</span>
 <span id="cb4-351"><a href="#cb4-351" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-352"><a href="#cb4-352" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-353"><a href="#cb4-353" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-354"><a href="#cb4-354" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicates-quantifiers_reading.qmd &gt;}}</span>
+<span id="cb4-354"><a href="#cb4-354" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicates-quantifiers-more_reading.qmd &gt;}}</span>
 <span id="cb4-355"><a href="#cb4-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-356"><a href="#cb4-356" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-356"><a href="#cb4-356" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
 <span id="cb4-357"><a href="#cb4-357" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-358"><a href="#cb4-358" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/predicates-quantifiers/_predicates-quantifiers-more_reading.qmd &gt;}}</span>
-<span id="cb4-359"><a href="#cb4-359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-360"><a href="#cb4-360" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb4-361"><a href="#cb4-361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-362"><a href="#cb4-362" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb4-363"><a href="#cb4-363" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-358"><a href="#cb4-358" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb4-359"><a href="#cb4-359" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 > **NOTE:**
 >
@@ -57,7 +57,7 @@ Last modified: 2026-12-30 09:21:43 (PST)
 > **Example 2 (Strict subsets)**  
 >
 > - ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subsetneq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, because ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}} \subseteq {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([Example 1](#exm-subset)), and $1$ is in the second set but not the first.
-> - ${\mathbb{Z}_{\geq 0}}\subsetneq \mathbb{Z}$, because every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) is an [integer](../chapters/divisibility.llms.md#def-integers), and $-1$ is an integer that is not a non-negative integer.
+> - ${\mathbb{Z}_{\geq 0}}\subsetneq \mathbb{Z}$, because every [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) is an [integer](../chapters/sets.llms.md#def-integers), and $-1$ is an integer that is not a non-negative integer.
 > - $\mathbb{Z} \subseteq \mathbb{Z}$, because every integer is an integer, but $\mathbb{Z}$ is not a strict subset of itself.
 
 > **NOTE:**
@@ -369,7 +369,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > > **TIP:**
 > >
-> > Write each choice as a [set](../chapters/sets.llms.md#def-set) in [roster notation](../chapters/sets.llms.md#def-roster-notation), such as ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$. Listing an element twice does not add an element ([Example: Rosters of vowels and odd integers](../chapters/sets.llms.md#exm-roster-notation)). An [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of toppings keeps the order of the picks.
+> > Write each choice as a [set](../chapters/sets.llms.md#def-set) in [roster notation](../chapters/sets.llms.md#def-roster-notation), such as ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$. Listing an element twice does not add an element ([Example: Rosters of vowels and clock hours](../chapters/sets.llms.md#exm-roster-notation)). An [ordered pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of toppings keeps the order of the picks.
 >
 > Compute the number of different choices.
 

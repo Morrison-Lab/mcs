@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -39,7 +39,7 @@ flowchart TB
 >
 > After this chapter, you can also:
 >
-> - find the truth value of a quantified [conditional](../chapters/propositional-logic.llms.md#def-implication), including a [vacuously true](#def-vacuous-truth) one;
+> - find the truth value of a quantified [conditional](../chapters/propositional-logic.llms.md#def-implication), including a [vacuously true](../chapters/sets.llms.md#def-vacuous-truth) one;
 > - translate a [proposition](../chapters/propositional-logic.llms.md#def-proposition) with nested [quantifiers](#def-quantifier) into English, and explain why their order matters.
 
 > **NOTE:**
@@ -82,7 +82,7 @@ flowchart TB
 >
 > **Example 1 (The domain changes the truth value)**  
 >
-> Let $P(x)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](../chapters/sets.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](../chapters/divisibility.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](../chapters/divisibility.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
+> Let $P(x)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “$x^2 = 2$”. If its [domain of discourse](#def-domain-of-discourse) is the [real numbers](../chapters/sets.llms.md#def-real-numbers), then $P(x)$ is true for $x = \sqrt{2}$. If its domain of discourse is the [integers](../chapters/sets.llms.md#def-integers), then $P(x)$ is false for every $x$, since the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [integers](../chapters/sets.llms.md#def-integers) are $0, 1, 4, 9, \ldots$, and none of them is $2$.
 
 > **NOTE:**
 >
@@ -172,21 +172,21 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
+> **Example 2 (A universally quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”.
 >
 > - “$\forall x \in \mathopen{}\left\{2, 4, 6\right\}\mathclose{}, P(x)$” is true, because $2$, $4$, and $6$ are all even.
 > - “$\forall x \in \mathopen{}\left\{2, 3, 4\right\}\mathclose{}, P(x)$” is false, because $P(3)$ is false.
 
 > **NOTE:**
 >
-> **Example 3 (An existentially quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/divisibility.llms.md#def-even-odd)”.
+> **Example 3 (An existentially quantified proposition)** Let $P(x)$ be the predicate “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”.
 >
 > - “$\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is true, because $P(2)$ is true.
 > - “$\exists x \in \mathopen{}\left\{1, 3, 5\right\}\mathclose{}, P(x)$” is false, because none of $1$, $3$, and $5$ is even.
 
 > **NOTE:**
 >
-> **Example 4 (Quantified propositions)** Let $P(x)$ be the predicate “$x > 2$”, for [integers](../chapters/divisibility.llms.md#def-integers) $x$.
+> **Example 4 (Quantified propositions)** Let $P(x)$ be the predicate “$x > 2$”, for [integers](../chapters/sets.llms.md#def-integers) $x$.
 >
 > - “$\exists x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is true, because $P(3)$ is true.
 > - “$\forall x \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}, P(x)$” is false, because $P(1)$ is false.
@@ -230,10 +230,6 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Vacuous truth)** A statement of the form “every element of $A$ has property $P$” is **vacuously true** [\[8\]](#ref-wikipedia_vacuous_truth) when $A$ is the [empty set](../chapters/sets.llms.md#def-empty-set): $A$ has no elements, so no element of $A$ fails to have property $P$.
-
-> **NOTE:**
->
 > Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) [\[6\]](#ref-bazettdiscrete).
 
 # 3 Counterexamples
@@ -262,7 +258,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[9\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
+> **Definition 5 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[8\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
 
 > **NOTE:**
 >
@@ -586,8 +582,7 @@ flowchart TB
 - [Definition 2 (Quantifier)](#def-quantifier)
 - [Definition 3 (Universal quantifier)](#def-universal-quantifier)
 - [Definition 4 (Existential quantifier)](#def-existential-quantifier)
-- [Definition 5 (Vacuous truth)](#def-vacuous-truth)
-- [Definition 6 (Counterexample)](#def-counterexample)
+- [Definition 5 (Counterexample)](#def-counterexample)
 
 # References
 
@@ -620,10 +615,6 @@ T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, grap
 L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[8\]
-
-Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
-
-\[9\]
 
 Wikipedia contributors, “Counterexample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Counterexample>
 

@@ -4,14 +4,14 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
-This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `number-systems.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
+This page’s definitions and [results](chapters/direct-proof.llms.md#def-result) now live in the course chapters, with the same ids, so a link to one of them, such as `number-systems.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
-- the [Sets](chapters/sets.llms.md) chapter: the natural, non-negative integer and real numbers, and reciprocals
-- the [Divisibility](chapters/divisibility.llms.md) chapter: the [integers](chapters/divisibility.llms.md#def-integers), [even and odd](chapters/divisibility.llms.md#def-even-odd) integers, divisibility, and [congruence](chapters/divisibility.llms.md#def-congruence)
-- the [Contrapositive and Contradiction](chapters/contrapositive-contradiction.llms.md) chapter: primes, and rational and irrational numbers
-- the [Loop Invariants](chapters/loop-invariants.llms.md) chapter: the floor of a real number
+- the [Sets](chapters/sets.llms.md) chapter: the [integers](chapters/sets.llms.md#def-integers), [even and odd](chapters/sets.llms.md#def-even-odd) integers, [natural numbers](chapters/sets.llms.md#def-nonnegative-integers), [rational numbers](chapters/sets.llms.md#def-rational-numbers), [real numbers](chapters/sets.llms.md#def-real-numbers), and [reciprocals](chapters/sets.llms.md#def-reciprocal)
+- the [Divisibility](chapters/divisibility.llms.md) chapter: [divisibility](chapters/divisibility.llms.md#def-divides) and [congruence](chapters/divisibility.llms.md#def-congruence)
+- the [Contrapositive and Contradiction](chapters/contrapositive-contradiction.llms.md) chapter: [primes](chapters/contrapositive-contradiction.llms.md#def-prime) and [irrational numbers](chapters/contrapositive-contradiction.llms.md#def-irrational-numbers)
+- the [Loop Invariants](chapters/loop-invariants.llms.md) chapter: the [floor](chapters/loop-invariants.llms.md#def-floor) of a real number
 - the [Growth Rates](chapters/growth-rates.llms.md) chapter: the [factorial](chapters/growth-rates.llms.md#def-factorial)
 
 Back to top

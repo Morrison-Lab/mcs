@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 09:21:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -355,19 +355,23 @@
 </div>
 </div>
 </div>
-<p>The <a href="#/def-proof">proofs</a> on this page use the <a href="../chapters/rules-of-inference.html#def-rule-of-inference">rules of inference</a> from the <a href="../chapters/rules-of-inference.html">Rules of Inference</a> page and the definitions of <a href="../chapters/divisibility.html#def-even-odd">even and odd</a> and <a href="../chapters/divisibility.html#def-divides">divides</a> from the <a href="../chapters/divisibility.html">Divisibility</a> page.</p>
-</section><section class="slide level2"><div id="obj-direct-proof" class="objectives">
+</section><section class="slide level2"><p>The <a href="#/def-proof">proofs</a> on this page use definitions and rules from three earlier pages:</p>
+<ul>
+<li>the <a href="../chapters/rules-of-inference.html#def-rule-of-inference">rules of inference</a>, from the <a href="../chapters/rules-of-inference.html">Rules of Inference</a> page;</li>
+<li>the definitions of <a href="../chapters/sets.html#def-even-odd">even and odd</a>, from the <a href="../chapters/sets.html">Sets</a> page;</li>
+<li>the definition of <a href="../chapters/divisibility.html#def-divides">divides</a>, from the <a href="../chapters/divisibility.html">Divisibility</a> page.</li>
+</ul></section><section class="slide level2"><div id="obj-direct-proof" class="objectives">
 <p>After this chapter, you can:</p>
 <ul>
 <li>tell a <a href="#/def-definition">definition</a>, an <a href="#/def-axiom">axiom</a>, a <a href="#/def-theorem">theorem</a>, a <a href="#/def-lemma">lemma</a>, and a <a href="#/def-corollary">corollary</a> apart;</li>
-<li>write a <a href="#/def-direct-proof">direct proof</a> of a <a href="../chapters/propositional-logic.html#def-implication">conditional</a> about <a href="../chapters/divisibility.html#def-even-odd">even and odd</a> <a href="../chapters/divisibility.html#def-integers">integers</a> or <a href="../chapters/divisibility.html#def-divides">divisibility</a>;</li>
+<li>write a <a href="#/def-direct-proof">direct proof</a> of a <a href="../chapters/propositional-logic.html#def-implication">conditional</a> about <a href="../chapters/sets.html#def-even-odd">even and odd</a> <a href="../chapters/sets.html#def-integers">integers</a> or <a href="../chapters/divisibility.html#def-divides">divisibility</a>;</li>
 <li>split a <a href="#/def-proof">proof</a> into cases with a <a href="#/def-proof-by-cases">proof by cases</a>;</li>
 <li>
 <a href="#/sec-annotate-each-step">annotate each step</a> of a proof with the definition, <a href="#/def-result">result</a>, or rule it uses.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exr-midpoint" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A safer middle index)</strong></span> The <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">binary search</a> in <a href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>’s standard library, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)"><code>Arrays.binarySearch</code></a>, used to compute the middle of a range with <code>mid = (low + high) / 2</code>. When <code>low</code> and <code>high</code> are both large, the sum <code>low + high</code> is larger than the largest <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"><code>int</code></a>, <span class="math inline">\(2^{31} - 1\)</span>. The sum then <a href="https://en.wikipedia.org/wiki/Integer_overflow">wraps around</a> to a negative number, and the search fails with an error <span class="citation" data-cites="bloch2006binarysearch"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The fix computes <code>mid = low + (high - low) / 2</code>. Here <code>/</code> divides and <a href="../chapters/loop-invariants.html#def-floor">rounds the result down</a> to an <a href="../chapters/divisibility.html#def-integers">integer</a>. Let <code>low</code> and <code>high</code> be <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> with <span class="math inline">\(\text{low} \le \text{high}\)</span>. Is <code>mid</code> always in the <a href="../chapters/subsets.html#def-closed-interval">interval</a> <span class="math inline">\([\text{low}, \text{high}]\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 1 (A safer middle index)</strong></span> The <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">binary search</a> in <a href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>’s standard library, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)"><code>Arrays.binarySearch</code></a>, used to compute the middle of a range with <code>mid = (low + high) / 2</code>. When <code>low</code> and <code>high</code> are both large, the sum <code>low + high</code> is larger than the largest <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"><code>int</code></a>, <span class="math inline">\(2^{31} - 1\)</span>. The sum then <a href="https://en.wikipedia.org/wiki/Integer_overflow">wraps around</a> to a negative number, and the search fails with an error <span class="citation" data-cites="bloch2006binarysearch"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The fix computes <code>mid = low + (high - low) / 2</code>. Here <code>/</code> divides and <a href="../chapters/loop-invariants.html#def-floor">rounds the result down</a> to an <a href="../chapters/sets.html#def-integers">integer</a>. Let <code>low</code> and <code>high</code> be <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> with <span class="math inline">\(\text{low} \le \text{high}\)</span>. Is <code>mid</code> always in the <a href="../chapters/subsets.html#def-closed-interval">interval</a> <span class="math inline">\([\text{low}, \text{high}]\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-midpoint" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Yes. Let <span class="math inline">\(d = \text{high} - \text{low}\)</span>, so <span class="math inline">\(d \ge 0\)</span>. Dividing <span class="math inline">\(d\)</span> by 2 and rounding down gives an integer <span class="math inline">\(h\)</span> with <span class="math inline">\(h \in [0, d]\)</span>. Adding <code>low</code> to <span class="math inline">\(h\)</span> and to each end of that interval gives <span class="math inline">\(\text{low} + h \in [\text{low}, \text{low} + d]\)</span>. Here <span class="math inline">\(\text{low} + h\)</span> is <code>mid</code>, and <span class="math inline">\(\text{low} + d\)</span> is <code>high</code>. So <span class="math inline">\(\text{mid} \in [\text{low}, \text{high}]\)</span>.</p>
@@ -387,15 +391,15 @@
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>What does <a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a> let you write in place of <span class="math inline">\(n\)</span>?</p>
+<p>What does <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a> let you write in place of <span class="math inline">\(n\)</span>?</p>
 </div>
 </div>
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-odd-linear" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 2</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
 3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).
-\]</span></span> Since <span class="math inline">\(3 k + 4\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>.</p>
+\]</span></span> Since <span class="math inline">\(3 k + 4\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-definition" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Definition)</strong></span> &nbsp;</p>
@@ -403,13 +407,13 @@
 <p>A <strong>definition</strong> is a sentence that says what a term means, by giving a condition that an object satisfies <a href="../chapters/propositional-logic.html#def-iff">exactly when</a> the term applies to it <span class="citation" data-cites="wiktionary_definition"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-definition-if" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (“If” in a definition means “if and only if”). </span>A definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) is usually written with “if”, as in “an integer <span class="math inline">\(n\)</span> is even if <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>” (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>). In a definition, that “if” is read as “<a href="../chapters/propositional-logic.html#def-iff">if and only if</a>”: an integer that is not of the form <span class="math inline">\(2k\)</span> is not even.</p>
+<p><span class="proof-title"><em>Remark 1</em> (“If” in a definition means “if and only if”). </span>A definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) is usually written with “if”, as in “an integer <span class="math inline">\(n\)</span> is even if <span class="math inline">\(n = 2k\)</span> for some integer <span class="math inline">\(k\)</span>” (<a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>). In a definition, that “if” is read as “<a href="../chapters/propositional-logic.html#def-iff">if and only if</a>”: an integer that is not of the form <span class="math inline">\(2k\)</span> is not even.</p>
 </div>
 </section><section class="slide level2"><div id="def-axiom" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Axiom)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/axiom">axiom</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that is accepted without proof, as a starting point for proofs.</p>
 </div>
 </section><section class="slide level2"><div id="exm-axiom" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A fact about integers as an axiom)</strong></span> These notes treat the first fact in <a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>, that sums, differences and products of <a href="../chapters/divisibility.html#def-integers">integers</a> are integers, as an <a href="#/def-axiom">axiom</a>. For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove this fact from more basic axioms.</p>
+<p><span class="theorem-title"><strong>Example 1 (A fact about integers as an axiom)</strong></span> These notes treat the first fact in <a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>, that sums, differences and products of <a href="../chapters/sets.html#def-integers">integers</a> are integers, as an <a href="#/def-axiom">axiom</a>. For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove this fact from more basic axioms.</p>
 <!-- no-figure: the example names facts about integers; it has no data to plot -->
 </div>
 </section><section class="slide level2"><div id="def-proof" class="theorem definition">
@@ -426,13 +430,13 @@
 <p><span class="theorem-title"><strong>Example 2 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>) of “<span class="math inline">\(3 n + 5\)</span> is even” in which “<span class="math inline">\(n\)</span> is an odd integer” is an assumption. Its statements are:</p>
 <ul>
 <li>the assumption: <span class="math inline">\(n\)</span> is an odd integer;</li>
-<li>a definition: <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, by <a href="../chapters/divisibility.html#def-odd">Definition: Odd integer</a>;</li>
+<li>a definition: <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, by <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>;</li>
 <li>consequences by algebra: <span class="math inline">\(3 n + 5 = 6 k + 8 = 2 (3 k + 4)\)</span>;</li>
-<li>a definition: <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>, since <span class="math inline">\(3 k + 4\)</span> is an integer.</li>
+<li>a definition: <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>, since <span class="math inline">\(3 k + 4\)</span> is an integer.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The sum of two even integers is even)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be even integers (<a href="../chapters/divisibility.html#def-even-odd">definition</a>). Then <span class="math inline">\(a = 2j\)</span> and <span class="math inline">\(b = 2k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
+<p><span class="theorem-title"><strong>Example 3 (The sum of two even integers is even)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be even integers (<a href="../chapters/sets.html#def-even-odd">definition</a>). Then <span class="math inline">\(a = 2j\)</span> and <span class="math inline">\(b = 2k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
 <p><span id="eqn-7f52a706" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a + b
@@ -443,7 +447,7 @@ a + b
 &amp;&amp; \text{(distributive law)}
 \end{aligned}
 \]</span></span></p>
-<p>The second line uses the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive" class="cross-site-xref">distributive law</a>. Since <span class="math inline">\(j + k\)</span> is an integer, <span class="math inline">\(a + b\)</span> is even (<a href="../chapters/divisibility.html#def-even-odd">definition</a>). For example,</p>
+<p>The second line uses the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive" class="cross-site-xref">distributive law</a>. Since <span class="math inline">\(j + k\)</span> is an integer, <span class="math inline">\(a + b\)</span> is even (<a href="../chapters/sets.html#def-even-odd">definition</a>). For example,</p>
 <p><span id="eqn-db26b66a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 4 + 10 &amp;= 2 \cdot 2 + 2 \cdot 5 \\
@@ -545,7 +549,7 @@ a + b
 </section><section class="slide level2"><div id="exm-result" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (A result and a false proposition)</strong></span> &nbsp;</p>
 <!-- no-figure: two short propositions about integers; nothing to plot -->
-<p>“<span class="math inline">\(2 + 3 = 5\)</span>” is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof, the computation of <span class="math inline">\(2 + 3\)</span>, so it is a result. “<span class="math inline">\(7\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>” is a proposition that is false, so it has no proof and is not a result.</p>
+<p>“<span class="math inline">\(2 + 3 = 5\)</span>” is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof, the computation of <span class="math inline">\(2 + 3\)</span>, so it is a result. “<span class="math inline">\(7\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>” is a proposition that is false, so it has no proof and is not a result.</p>
 </div>
 </section><section class="slide level2"><div id="rem-proposition-as-result" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (“Proposition” as a kind of result). </span>Some sources also call a result of moderate importance a “proposition”. In these notes, “proposition” always means a sentence that is true or false (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>), whether or not it has been proved.</p>
@@ -577,7 +581,7 @@ a + b
 <p>which is even.</p>
 </div>
 </section><section class="slide level2"><div id="exr-three-sentences" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/divisibility.html#def-integers">integers</a> has these three sentences on one page:</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/sets.html#def-integers">integers</a> has these three sentences on one page:</p>
 <ul>
 <li>The product of two square numbers is a square number.</li>
 <li>The product of three square numbers is a square number.</li>
@@ -589,7 +593,7 @@ a + b
 <p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <ul>
 <li>The third sentence is the <a href="#/def-definition">definition</a>: it says what “square number” means.</li>
-<li>The first is the <a href="#/def-theorem">theorem</a>, because it needs a proof from the definition. If <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> are <a href="../chapters/divisibility.html#def-integers">integers</a>, then the product of the square numbers <span class="math inline">\(j^2\)</span> and <span class="math inline">\(k^2\)</span> is <span class="math inline">\((j k)^2\)</span>, and <span class="math inline">\(j k\)</span> is an integer.</li>
+<li>The first is the <a href="#/def-theorem">theorem</a>, because it needs a proof from the definition. If <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> are <a href="../chapters/sets.html#def-integers">integers</a>, then the product of the square numbers <span class="math inline">\(j^2\)</span> and <span class="math inline">\(k^2\)</span> is <span class="math inline">\((j k)^2\)</span>, and <span class="math inline">\(j k\)</span> is an integer.</li>
 <li>The second is the <a href="#/def-corollary">corollary</a>, because the theorem proves it in two steps: the product of the first two square numbers is a square number, and so is the product of that number and the third.</li>
 </ul>
 </div>
@@ -636,7 +640,7 @@ a + b
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (The square of an odd integer is odd)</strong></span> Claim: if <span class="math inline">\(n\)</span> is an <a href="../chapters/divisibility.html#def-odd">odd</a> <a href="../chapters/divisibility.html#def-integers">integer</a>, then <span class="math inline">\(n^2\)</span> is odd.</p>
+<p><span class="theorem-title"><strong>Example 14 (The square of an odd integer is odd)</strong></span> Claim: if <span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd</a> <a href="../chapters/sets.html#def-integers">integer</a>, then <span class="math inline">\(n^2\)</span> is odd.</p>
 <p>Since <span class="math inline">\(n\)</span> is odd, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k + 1\)</span>. Then</p>
 <p><span id="eqn-6f9e1e13" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -651,7 +655,7 @@ n^2
 &amp;&amp; \text{(distributive law, read from right to left)}
 \end{aligned}
 \]</span></span></p>
-<p>and <span class="math inline">\(2k^2 + 2k\)</span> is an integer, because adding or multiplying <a href="../chapters/divisibility.html#def-integers">integers</a> gives an integer. So <span class="math inline">\(n^2 = 2 \cdot(\text{an integer}) + 1\)</span>, which is the definition of odd. For example,</p>
+<p>and <span class="math inline">\(2k^2 + 2k\)</span> is an integer, because adding or multiplying <a href="../chapters/sets.html#def-integers">integers</a> gives an integer. So <span class="math inline">\(n^2 = 2 \cdot(\text{an integer}) + 1\)</span>, which is the definition of odd. For example,</p>
 <p><span id="eqn-39b27747" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 n &amp;= 7 \\
@@ -705,7 +709,7 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">2.2</span> Annotate each step</h2>
 <p>For each step, note the definition, <a href="#/def-theorem">theorem</a>, or algebraic rule that justifies it. A brief annotation to the right of the line is usually enough. Annotations make the proof checkable, and they teach the reader which tool to reach for next time.</p>
 </section><section class="slide level2 scrollable"><div id="exr-missing-reasons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/divisibility.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
+<p><span class="theorem-title"><strong>Exercise 5 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
 <ol type="1">
 <li>Suppose <span class="math inline">\(a \mid b\)</span>.</li>
 <li>Then <span class="math inline">\(b = a k\)</span> for some integer <span class="math inline">\(k\)</span>.</li>
@@ -721,7 +725,7 @@ c = b k = (a j) k = a (j k).
 <ol start="2" type="1">
 <li>The definition of <a href="../chapters/divisibility.html#def-divides">divides</a>, applied to <span class="math inline">\(a \mid b\)</span>.</li>
 <li>Algebra: the first equality substitutes <span class="math inline">\(a k\)</span> for <span class="math inline">\(b\)</span>, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.</li>
-<li>A fact about <a href="../chapters/divisibility.html#def-integers">integers</a>: a product of integers is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>).</li>
+<li>A fact about <a href="../chapters/sets.html#def-integers">integers</a>: a product of integers is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>).</li>
 <li>The definition of divides again, with <span class="math inline">\(5 k\)</span> as the integer that it asks for.</li>
 </ol>
 </div>
@@ -735,14 +739,14 @@ c = b k = (a j) k = a (j k).
 <p><span class="proof-title"><em>Remark 8</em> (Common mistakes in writing proofs). </span>These mistakes break the <a href="#/sec-golden-rule">golden rule</a>: each one leaves the reader to guess what the writer meant.</p>
 <ul>
 <li>
-<strong>A variable appears before it is introduced.</strong> “Since <span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>, <span class="math inline">\(n = 2k\)</span>” never says what <span class="math inline">\(k\)</span> is. Instead write “Since <span class="math inline">\(n\)</span> is even, there is an <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>.”</li>
+<strong>A variable appears before it is introduced.</strong> “Since <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>, <span class="math inline">\(n = 2k\)</span>” never says what <span class="math inline">\(k\)</span> is. Instead write “Since <span class="math inline">\(n\)</span> is even, there is an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>.”</li>
 <li>
 <strong>One name stands for two things.</strong> If <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> are both even, writing <span class="math inline">\(m = 2k\)</span> and <span class="math inline">\(n = 2k\)</span> says that <span class="math inline">\(m = n\)</span>. Instead give each its own letter: <span class="math inline">\(m = 2j\)</span> and <span class="math inline">\(n = 2k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>.</li>
 <li>
-<strong>A <a href="#/def-definition">definition</a> is restated, not used.</strong> “Since <span class="math inline">\(n\)</span> is even, and an <a href="../chapters/divisibility.html#def-even-odd">even integer</a> is twice some integer, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>” spends a clause on the definition itself. The reader knows the definition. The proof should show what the definition gives you here. Instead write “Since <span class="math inline">\(n\)</span> is even, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>,” and then compute with <span class="math inline">\(k\)</span>. <!-- hybrid-ok: the math is inside a quoted sentence of an example proof -->
+<strong>A <a href="#/def-definition">definition</a> is restated, not used.</strong> “Since <span class="math inline">\(n\)</span> is even, and an <a href="../chapters/sets.html#def-even-odd">even integer</a> is twice some integer, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>” spends a clause on the definition itself. The reader knows the definition. The proof should show what the definition gives you here. Instead write “Since <span class="math inline">\(n\)</span> is even, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>,” and then compute with <span class="math inline">\(k\)</span>. <!-- hybrid-ok: the math is inside a quoted sentence of an example proof -->
 </li>
 <li>
-<strong>A prose proof uses symbols for <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>.</strong> “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\land\)</span> <span class="math inline">\(m\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>” and “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\implies\)</span> <span class="math inline">\(n^2\)</span> is even” mix symbols into sentences. Instead write “and”, “or”, “not”, “<a href="../chapters/propositional-logic.html#def-implies">implies</a>”, and “for every” in words. The symbols belong in <a href="#/def-formal-proof">formal proofs</a>.</li>
+<strong>A prose proof uses symbols for <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>.</strong> “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\land\)</span> <span class="math inline">\(m\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>” and “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\implies\)</span> <span class="math inline">\(n^2\)</span> is even” mix symbols into sentences. Instead write “and”, “or”, “not”, “<a href="../chapters/propositional-logic.html#def-implies">implies</a>”, and “for every” in words. The symbols belong in <a href="#/def-formal-proof">formal proofs</a>.</li>
 </ul>
 </div>
 </section></section><section><section id="sec-formal-logic" class="title-slide slide level1 center" data-number="3"><h1>
@@ -774,7 +778,7 @@ c = b k = (a j) k = a (j k).
 <p><span class="theorem-title"><strong>Example 16 (From “for all” to one element)</strong></span> Let <span class="math inline">\(P(x)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the elements of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>, and let <span class="math inline">\(a \in S\)</span>. The <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(a \in S\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(P(a)\)</span>: if <span class="math inline">\(P(x)\)</span> is true for every element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span>, then it is true for the element <span class="math inline">\(a\)</span>. For example, <span class="math inline">\(\forall x \in \mathbb{Z}, x^2 \ge 0\)</span> entails <span class="math inline">\(3^2 \ge 0\)</span>. <a href="#/def-propositional-logic">Propositional logic</a> alone cannot express this entailment, because it has no way to refer to the elements of <span class="math inline">\(S\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-first-order-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (Why “first order”). </span>The variables of <a href="#/def-first-order-logic">first-order logic</a> stand for elements of a <a href="../chapters/sets.html#def-set">set</a>, a collection of objects that a later chapter defines, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Why “first order”). </span>The variables of <a href="#/def-first-order-logic">first-order logic</a> stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
 <ul>
 <li>
 <a href="https://en.wikipedia.org/wiki/Second-order_logic">Second-order logic</a> adds variables for predicates, and quantifiers over them.</li>
@@ -783,7 +787,7 @@ c = b k = (a j) k = a (j k).
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-induction-second-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 10</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter defines them --> the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span> (also defined in a later chapter): if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="#/def-first-order-logic">First-order logic</a> can only state it as a schema: one separate axiom for each predicate that a formula can write down. Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
+<p><span class="proof-title"><em>Remark 10</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span>: if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="#/def-first-order-logic">First-order logic</a> can only state it as a schema: one separate <a href="#/def-axiom">axiom</a> for each predicate that a formula can write down. <!-- check-term-links: allow: a formula of first-order logic, which these notes do not define --> Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
 </div>
 </section><section class="slide level2"><div id="def-formal-proof" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Formal proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Formal_proof">formal proof</a></strong> <span class="citation" data-cites="wikipedia_formal_proof"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is a <a href="#/def-proof">proof</a> written in propositional logic (<a href="#/def-propositional-logic" class="quarto-xref">Definition&nbsp;12</a>) or first-order logic (<a href="#/def-first-order-logic" class="quarto-xref">Definition&nbsp;13</a>) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> say.</p>
@@ -837,15 +841,15 @@ c = b k = (a j) k = a (j k).
 <p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <!-- restated-ok: the page uses this solution only as an example of proof by cases; no later step cites its result -->
 <p>Let <span class="math inline">\(n\)</span> be an integer. Every integer is <a href="../chapters/divisibility.html#rem-integer-closure">even or odd</a>, so one of these cases holds.</p>
-<p><strong>Case 1: <span class="math inline">\(n\)</span> is even.</strong> By the <a href="../chapters/divisibility.html#def-even-odd">definition of even</a>, <span class="math inline">\(n = 2 k\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-56e085ef" class="equation-anchor-auto"><span class="math display">\[
+<p><strong>Case 1: <span class="math inline">\(n\)</span> is even.</strong> By the <a href="../chapters/sets.html#def-even-odd">definition of even</a>, <span class="math inline">\(n = 2 k\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-56e085ef" class="equation-anchor-auto"><span class="math display">\[
 n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).
 \]</span></span></p>
-<p><strong>Case 2: <span class="math inline">\(n\)</span> is odd.</strong> By the <a href="../chapters/divisibility.html#def-odd">definition of odd</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-77c4361f" class="equation-anchor-auto"><span class="math display">\[
+<p><strong>Case 2: <span class="math inline">\(n\)</span> is odd.</strong> By the <a href="../chapters/sets.html#def-odd">definition of odd</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, and <span id="eqn-77c4361f" class="equation-anchor-auto"><span class="math display">\[
 n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k + 2 = 2 (2 k^2 + 3 k + 1).
 \]</span></span></p>
-<p>In each case, <span class="math inline">\(n^2 + n\)</span> is <span class="math inline">\(2\)</span> times <a href="../chapters/divisibility.html#rem-integer-closure">an integer</a>, so <span class="math inline">\(n^2 + n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a>.</p>
+<p>In each case, <span class="math inline">\(n^2 + n\)</span> is <span class="math inline">\(2\)</span> times <a href="../chapters/divisibility.html#rem-integer-closure">an integer</a>, so <span class="math inline">\(n^2 + n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>.</p>
 </div>
-</section><section class="slide level2"><p><a href="#/fig-consecutive-product" class="quarto-xref">Figure&nbsp;1</a> plots <span class="math inline">\(n^2 + n\)</span> for the <a href="../chapters/divisibility.html#def-integers">integers</a> from <span class="math inline">\(-4\)</span> to <span class="math inline">\(4\)</span>, with each bar colored by the case of that proof that covers it.</p>
+</section><section class="slide level2"><p><a href="#/fig-consecutive-product" class="quarto-xref">Figure&nbsp;1</a> plots <span class="math inline">\(n^2 + n\)</span> for the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-4\)</span> to <span class="math inline">\(4\)</span>, with each bar colored by the case of that proof that covers it.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="sc">-</span><span class="dv">4</span><span class="sc">:</span><span class="dv">4</span>)</span>
 <span id="cb3-2"><a aria-label="2"></a>values<span class="sc">$</span>product <span class="ot">&lt;-</span> values<span class="sc">$</span>n<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> values<span class="sc">$</span>n</span>
 <span id="cb3-3"><a aria-label="3"></a>values<span class="sc">$</span>case <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(values<span class="sc">$</span>n <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"n even"</span>, <span class="st">"n odd"</span>)</span>
@@ -873,7 +877,7 @@ n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k 
 <span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-consecutive-product" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-consecutive-product-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one <a href="../chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, blue when <span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-even-odd">even</a> and orange when <span class="math inline">\(n\)</span> is <a href="../chapters/divisibility.html#def-odd">odd</a>. Every height is even.
+Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, blue when <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a> and orange when <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>. Every height is even.
 </figcaption><div aria-describedby="fig-consecutive-product-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -987,7 +991,7 @@ x^2
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164752">PHIL 202, Logic II</a> extends PHIL 201 to natural deduction with <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a>, <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, relations, and identity. <!-- check-term-links: allow: identity is the logical equality relation, not an identity function -->
 </li>
 <li>
-<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164348">MATH 302, Introduction to Proofs Via Number Theory</a> teaches proof writing through the properties of <a href="../chapters/divisibility.html#def-integers">integers</a>, <a href="../chapters/contrapositive-contradiction.html#def-prime">prime numbers</a>, the Euclidean <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>, and congruences. Amites Sarkar’s <a href="https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf">Winter 2025 syllabus</a> describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.</li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164348">MATH 302, Introduction to Proofs Via Number Theory</a> teaches proof writing through the properties of <a href="../chapters/sets.html#def-integers">integers</a>, <a href="../chapters/contrapositive-contradiction.html#def-prime">prime numbers</a>, the Euclidean <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>, and congruences. Amites Sarkar’s <a href="https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf">Winter 2025 syllabus</a> describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.</li>
 <li>
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165293">MATH 309, Introduction to Proof in Discrete Mathematics</a> teaches proof writing through logic, sets, functions, <a href="../chapters/functions.html#def-sequence">sequences</a>, counting, and graph theory. Its <a href="https://morrison-lab.github.io/swc/course/MATH-309.html">course explorer page</a> lists its past offerings, and Branko Ćurgus’s <a href="https://faculty.curgus.wwu.edu/Courses/309_201910/309.html">Winter 2019 course site</a> posts its daily topics and exercise lists.</li>
 </ul>

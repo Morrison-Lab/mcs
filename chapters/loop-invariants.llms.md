@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -123,14 +123,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Floor)** The **[floor](https://en.wiktionary.org/wiki/floor)** $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ of a [real number](../chapters/sets.llms.md#def-real-numbers) $x$ [\[2\]](#ref-wikipedia_floor_ceiling) is the largest [integer](../chapters/divisibility.llms.md#def-integers) that is at most $x$.
+> **Definition 1 (Floor)** The **[floor](https://en.wiktionary.org/wiki/floor)** $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ of a [real number](../chapters/sets.llms.md#def-real-numbers) $x$ [\[2\]](#ref-wikipedia_floor_ceiling) is the largest [integer](../chapters/sets.llms.md#def-integers) that is at most $x$.
 
 > **NOTE:**
 >
 > **Example 1 (Floors)**  
 >
 > - $\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2$, by the [definition of the floor](#def-floor).
-> - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/divisibility.llms.md#def-integers).
+> - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/sets.llms.md#def-integers).
 > - $\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2$, because $-2 \le -1.5 < -1$.
 >
 > The [graph](../chapters/functions.llms.md#def-graph) of $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is a staircase: each step starts at an integer, with a filled dot, and stops before the next integer, at an open dot.
@@ -293,7 +293,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (A loop that halves)** The algorithm `halvings` takes a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) $n$ and counts how many times $n$ can be halved, rounding down, before it reaches 1:
+> **Exercise 4 (A loop that halves)** The algorithm `halvings` takes a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$ and counts how many times $n$ can be halved, rounding down, before it reaches 1:
 >
 > ``` text
 > procedure halvings(n)    // n is a positive integer
@@ -309,7 +309,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 4*. First, `k` is a [positive integer](../chapters/divisibility.llms.md#def-positive-integer) at every test of the guard. At the first test $k = n$, a positive integer. If $k$ is a positive integer and the guard $k \ge 2$ is true, then $k / 2 \ge 1$, so the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is an integer that is at least 1. So, by [Theorem 1](#thm-loop-invariant), “`k` is a positive integer” is a [loop invariant](#def-loop-invariant).
+> *Solution 4*. First, `k` is a [positive integer](../chapters/sets.llms.md#def-positive-integer) at every test of the guard. At the first test $k = n$, a positive integer. If $k$ is a positive integer and the guard $k \ge 2$ is true, then $k / 2 \ge 1$, so the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is an integer that is at least 1. So, by [Theorem 1](#thm-loop-invariant), “`k` is a positive integer” is a [loop invariant](#def-loop-invariant).
 >
 > Second, each pass through the body makes `k` smaller: the new value is $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{} \le k / 2 < k$, since $k > 0$. Both values are integers, so `k` decreases by at least 1.
 >
@@ -462,7 +462,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 6 (Tracing `power`)** The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `power` takes an [integer](../chapters/divisibility.llms.md#def-integers) $a$ and a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $m$:
+> **Exercise 6 (Tracing `power`)** The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `power` takes an [integer](../chapters/sets.llms.md#def-integers) $a$ and a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers) $m$:
 >
 > ``` text
 > procedure power(a, m)    // a is an integer, m is a nonnegative integer
@@ -509,7 +509,7 @@ flowchart TB
 >
 > **Example 11 (`power` keeps its invariant)**  
 >
-> Suppose $I$ ([Example 10](#exm-power-invariant)) and the [guard](#def-loop-guard) $k > 0$ hold at a test. Let $q = \mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ and $r = k - 2q$. Then $r$ is 1 if $k$ is [odd](../chapters/divisibility.llms.md#def-odd), and 0 if $k$ is [even](../chapters/divisibility.llms.md#def-even-odd). The body changes `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
+> Suppose $I$ ([Example 10](#exm-power-invariant)) and the [guard](#def-loop-guard) $k > 0$ hold at a test. Let $q = \mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ and $r = k - 2q$. Then $r$ is 1 if $k$ is [odd](../chapters/sets.llms.md#def-odd), and 0 if $k$ is [even](../chapters/sets.llms.md#def-even-odd). The body changes `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
 >
 > $$b t^r \cdot \mathopen{}\left(t^2\right)\mathclose{}^q = b \cdot t^{2q + r}.
 > \tag{1}$$

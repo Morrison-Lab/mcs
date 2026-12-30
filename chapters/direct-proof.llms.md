@@ -6,7 +6,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-30 09:21:43 (PST)
+Last modified: 2026-12-30 10:31:37 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -31,20 +31,24 @@ flowchart TB
 >
 > The remark on common mistakes in writing proofs follows Stanford CS103’s [Proofwriting Checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/proofwriting_checklist) and [Guide to Proofs](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs), with new examples and wording.
 
-The [proofs](#def-proof) on this page use the [rules of inference](../chapters/rules-of-inference.llms.md#def-rule-of-inference) from the [Rules of Inference](../chapters/rules-of-inference.llms.md) page and the definitions of [even and odd](../chapters/divisibility.llms.md#def-even-odd) and [divides](../chapters/divisibility.llms.md#def-divides) from the [Divisibility](../chapters/divisibility.llms.md) page.
+The [proofs](#def-proof) on this page use definitions and rules from three earlier pages:
+
+- the [rules of inference](../chapters/rules-of-inference.llms.md#def-rule-of-inference), from the [Rules of Inference](../chapters/rules-of-inference.llms.md) page;
+- the definitions of [even and odd](../chapters/sets.llms.md#def-even-odd), from the [Sets](../chapters/sets.llms.md) page;
+- the definition of [divides](../chapters/divisibility.llms.md#def-divides), from the [Divisibility](../chapters/divisibility.llms.md) page.
 
 > **NOTE:**
 >
 > After this chapter, you can:
 >
 > - tell a [definition](#def-definition), an [axiom](#def-axiom), a [theorem](#def-theorem), a [lemma](#def-lemma), and a [corollary](#def-corollary) apart;
-> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implication) about [even and odd](../chapters/divisibility.llms.md#def-even-odd) [integers](../chapters/divisibility.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
+> - write a [direct proof](#def-direct-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implication) about [even and odd](../chapters/sets.llms.md#def-even-odd) [integers](../chapters/sets.llms.md#def-integers) or [divisibility](../chapters/divisibility.llms.md#def-divides);
 > - split a [proof](#def-proof) into cases with a [proof by cases](#def-proof-by-cases);
 > - [annotate each step](#sec-annotate-each-step) of a proof with the definition, [result](#def-result), or rule it uses.
 
 > **NOTE:**
 >
-> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error [\[1\]](#ref-bloch2006binarysearch). The fix computes `mid = low + (high - low) / 2`. Here `/` divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](../chapters/divisibility.llms.md#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
+> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error [\[1\]](#ref-bloch2006binarysearch). The fix computes `mid = low + (high - low) / 2`. Here `/` divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](../chapters/sets.llms.md#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
 
 > **NOTE:**
 >
@@ -60,11 +64,11 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 >
 > > **TIP:**
 > >
-> > What does [Definition: Odd integer](../chapters/divisibility.llms.md#def-odd) let you write in place of $n$?
+> > What does [Definition: Odd integer](../chapters/sets.llms.md#def-odd) let you write in place of $n$?
 
 > **NOTE:**
 >
-> *Solution 2*. Suppose $n$ is an odd integer. By [Definition: Odd integer](../chapters/divisibility.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$. Then $$3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).$$ Since $3 k + 4$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $3 n + 5$ is even, by [Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd).
+> *Solution 2*. Suppose $n$ is an odd integer. By [Definition: Odd integer](../chapters/sets.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$. Then $$3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).$$ Since $3 k + 4$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $3 n + 5$ is even, by [Definition: Even integer](../chapters/sets.llms.md#def-even-odd).
 
 > **NOTE:**
 >
@@ -74,7 +78,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> *Remark 1* (“If” in a definition means “if and only if”). A definition ([Definition 1](#def-definition)) is usually written with “if”, as in “an integer $n$ is even if $n = 2k$ for some integer $k$” ([Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd)). In a definition, that “if” is read as “[if and only if](../chapters/propositional-logic.llms.md#def-iff)”: an integer that is not of the form $2k$ is not even.
+> *Remark 1* (“If” in a definition means “if and only if”). A definition ([Definition 1](#def-definition)) is usually written with “if”, as in “an integer $n$ is even if $n = 2k$ for some integer $k$” ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)). In a definition, that “if” is read as “[if and only if](../chapters/propositional-logic.llms.md#def-iff)”: an integer that is not of the form $2k$ is not even.
 
 > **NOTE:**
 >
@@ -82,7 +86,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Example 1 (A fact about integers as an axiom)** These notes treat the first fact in [Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure), that sums, differences and products of [integers](../chapters/divisibility.llms.md#def-integers) are integers, as an [axiom](#def-axiom). For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove this fact from more basic axioms.
+> **Example 1 (A fact about integers as an axiom)** These notes treat the first fact in [Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure), that sums, differences and products of [integers](../chapters/sets.llms.md#def-integers) are integers, as an [axiom](#def-axiom). For example, a proof here may use “the sum of two integers is an integer” as a step without proving it. Courses on the foundations of mathematics prove this fact from more basic axioms.
 
 > **NOTE:**
 >
@@ -99,13 +103,13 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 > **Example 2 (A proof, statement by statement)** [Solution 2](#sol-odd-linear) is a proof ([Definition 3](#def-proof)) of “$3 n + 5$ is even” in which “$n$ is an odd integer” is an assumption. Its statements are:
 >
 > - the assumption: $n$ is an odd integer;
-> - a definition: $n = 2 k + 1$ for some integer $k$, by [Definition: Odd integer](../chapters/divisibility.llms.md#def-odd);
+> - a definition: $n = 2 k + 1$ for some integer $k$, by [Definition: Odd integer](../chapters/sets.llms.md#def-odd);
 > - consequences by algebra: $3 n + 5 = 6 k + 8 = 2 (3 k + 4)$;
-> - a definition: $3 n + 5$ is even, by [Definition: Even integer](../chapters/divisibility.llms.md#def-even-odd), since $3 k + 4$ is an integer.
+> - a definition: $3 n + 5$ is even, by [Definition: Even integer](../chapters/sets.llms.md#def-even-odd), since $3 k + 4$ is an integer.
 
 > **NOTE:**
 >
-> **Example 3 (The sum of two even integers is even)** Let $a$ and $b$ be even integers ([definition](../chapters/divisibility.llms.md#def-even-odd)). Then $a = 2j$ and $b = 2k$ for some integers $j$ and $k$, and
+> **Example 3 (The sum of two even integers is even)** Let $a$ and $b$ be even integers ([definition](../chapters/sets.llms.md#def-even-odd)). Then $a = 2j$ and $b = 2k$ for some integers $j$ and $k$, and
 >
 > $$\begin{aligned}
 > a + b
@@ -116,7 +120,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 > && \text{(distributive law)}
 > \end{aligned}$$
 >
-> The second line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive). Since $j + k$ is an integer, $a + b$ is even ([definition](../chapters/divisibility.llms.md#def-even-odd)). For example,
+> The second line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive). Since $j + k$ is an integer, $a + b$ is even ([definition](../chapters/sets.llms.md#def-even-odd)). For example,
 >
 > $$\begin{aligned}
 > 4 + 10 &= 2 \cdot 2 + 2 \cdot 5 \\
@@ -214,7 +218,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 >
 > **Example 6 (A result and a false proposition)**  
 >
-> “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/divisibility.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
+> “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/sets.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
 
 > **NOTE:**
 >
@@ -254,7 +258,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Exercise 3 (A definition, a theorem, and a corollary)** A textbook on [integers](../chapters/divisibility.llms.md#def-integers) has these three sentences on one page:
+> **Exercise 3 (A definition, a theorem, and a corollary)** A textbook on [integers](../chapters/sets.llms.md#def-integers) has these three sentences on one page:
 >
 > - The product of two square numbers is a square number.
 > - The product of three square numbers is a square number.
@@ -267,7 +271,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 > *Solution 3*.
 >
 > - The third sentence is the [definition](#def-definition): it says what “square number” means.
-> - The first is the [theorem](#def-theorem), because it needs a proof from the definition. If $j$ and $k$ are [integers](../chapters/divisibility.llms.md#def-integers), then the product of the square numbers $j^2$ and $k^2$ is $(j k)^2$, and $j k$ is an integer.
+> - The first is the [theorem](#def-theorem), because it needs a proof from the definition. If $j$ and $k$ are [integers](../chapters/sets.llms.md#def-integers), then the product of the square numbers $j^2$ and $k^2$ is $(j k)^2$, and $j k$ is an integer.
 > - The second is the [corollary](#def-corollary), because the theorem proves it in two steps: the product of the first two square numbers is a square number, and so is the product of that number and the third.
 
 > **NOTE:**
@@ -324,7 +328,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 
 > **NOTE:**
 >
-> **Example 14 (The square of an odd integer is odd)** Claim: if $n$ is an [odd](../chapters/divisibility.llms.md#def-odd) [integer](../chapters/divisibility.llms.md#def-integers), then $n^2$ is odd.
+> **Example 14 (The square of an odd integer is odd)** Claim: if $n$ is an [odd](../chapters/sets.llms.md#def-odd) [integer](../chapters/sets.llms.md#def-integers), then $n^2$ is odd.
 >
 > Since $n$ is odd, there is an integer $k$ with $n = 2k + 1$. Then
 >
@@ -340,7 +344,7 @@ The [proofs](#def-proof) on this page use the [rules of inference](../chapters/r
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}$$
 >
-> and $2k^2 + 2k$ is an integer, because adding or multiplying [integers](../chapters/divisibility.llms.md#def-integers) gives an integer. So $n^2 = 2 \cdot(\text{an integer}) + 1$, which is the definition of odd. For example,
+> and $2k^2 + 2k$ is an integer, because adding or multiplying [integers](../chapters/sets.llms.md#def-integers) gives an integer. So $n^2 = 2 \cdot(\text{an integer}) + 1$, which is the definition of odd. For example,
 >
 > $$\begin{aligned}
 > n &= 7 \\
@@ -402,7 +406,7 @@ For each step, note the definition, [theorem](#def-theorem), or algebraic rule t
 
 > **NOTE:**
 >
-> **Exercise 5 (A proof with its reasons left out)** Let $a$ and $b$ be [integers](../chapters/divisibility.llms.md#def-integers). Here is a proof that if $a \mid b$, then $a \mid 5b$:
+> **Exercise 5 (A proof with its reasons left out)** Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers). Here is a proof that if $a \mid b$, then $a \mid 5b$:
 >
 > 1.  Suppose $a \mid b$.
 > 2.  Then $b = a k$ for some integer $k$.
@@ -418,7 +422,7 @@ For each step, note the definition, [theorem](#def-theorem), or algebraic rule t
 >
 > 2.  The definition of [divides](../chapters/divisibility.llms.md#def-divides), applied to $a \mid b$.
 > 3.  Algebra: the first equality substitutes $a k$ for $b$, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.
-> 4.  A fact about [integers](../chapters/divisibility.llms.md#def-integers): a product of integers is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)).
+> 4.  A fact about [integers](../chapters/sets.llms.md#def-integers): a product of integers is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)).
 > 5.  The definition of divides again, with $5 k$ as the integer that it asks for.
 
 ## 2.3 Follow the golden rule
@@ -433,10 +437,10 @@ When you read someone else’s proof, you want to be able to follow every step w
 >
 > *Remark 8* (Common mistakes in writing proofs). These mistakes break the [golden rule](#sec-golden-rule): each one leaves the reader to guess what the writer meant.
 >
-> - **A variable appears before it is introduced.** “Since $n$ is [even](../chapters/divisibility.llms.md#def-even-odd), $n = 2k$” never says what $k$ is. Instead write “Since $n$ is even, there is an [integer](../chapters/divisibility.llms.md#def-integers) $k$ with $n = 2k$.”
+> - **A variable appears before it is introduced.** “Since $n$ is [even](../chapters/sets.llms.md#def-even-odd), $n = 2k$” never says what $k$ is. Instead write “Since $n$ is even, there is an [integer](../chapters/sets.llms.md#def-integers) $k$ with $n = 2k$.”
 > - **One name stands for two things.** If $m$ and $n$ are both even, writing $m = 2k$ and $n = 2k$ says that $m = n$. Instead give each its own letter: $m = 2j$ and $n = 2k$ for some integers $j$ and $k$.
-> - **A [definition](#def-definition) is restated, not used.** “Since $n$ is even, and an [even integer](../chapters/divisibility.llms.md#def-even-odd) is twice some integer, there is an integer $k$ with $n = 2k$” spends a clause on the definition itself. The reader knows the definition. The proof should show what the definition gives you here. Instead write “Since $n$ is even, there is an integer $k$ with $n = 2k$,” and then compute with $k$.
-> - **A prose proof uses symbols for [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective).** “$n$ is even $\land$ $m$ is [odd](../chapters/divisibility.llms.md#def-odd)” and “$n$ is even $\implies$ $n^2$ is even” mix symbols into sentences. Instead write “and”, “or”, “not”, “[implies](../chapters/propositional-logic.llms.md#def-implies)”, and “for every” in words. The symbols belong in [formal proofs](#def-formal-proof).
+> - **A [definition](#def-definition) is restated, not used.** “Since $n$ is even, and an [even integer](../chapters/sets.llms.md#def-even-odd) is twice some integer, there is an integer $k$ with $n = 2k$” spends a clause on the definition itself. The reader knows the definition. The proof should show what the definition gives you here. Instead write “Since $n$ is even, there is an integer $k$ with $n = 2k$,” and then compute with $k$.
+> - **A prose proof uses symbols for [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective).** “$n$ is even $\land$ $m$ is [odd](../chapters/sets.llms.md#def-odd)” and “$n$ is even $\implies$ $n^2$ is even” mix symbols into sentences. Instead write “and”, “or”, “not”, “[implies](../chapters/propositional-logic.llms.md#def-implies)”, and “for every” in words. The symbols belong in [formal proofs](#def-formal-proof).
 
 # 3 Formal logic
 
@@ -466,14 +470,14 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 9* (Why “first order”). The variables of [first-order logic](#def-first-order-logic) stand for elements of a [set](../chapters/sets.llms.md#def-set), a collection of objects that a later chapter defines, so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
+> *Remark 9* (Why “first order”). The variables of [first-order logic](#def-first-order-logic) stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
 >
 > - [Second-order logic](https://en.wikipedia.org/wiki/Second-order_logic) adds variables for predicates, and quantifiers over them.
 > - [Higher-order logic](https://plato.stanford.edu/entries/logic-higher-order/) adds variables for predicates about predicates, and so on up.
 
 > **NOTE:**
 >
-> *Remark 10* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$ (also defined in a later chapter): if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](#def-first-order-logic) can only state it as a schema: one separate axiom for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
+> *Remark 10* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$: if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](#def-first-order-logic) can only state it as a schema: one separate [axiom](#def-axiom) for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
 
 > **NOTE:**
 >
@@ -513,13 +517,13 @@ When you read someone else’s proof, you want to be able to follow every step w
 >
 > Let $n$ be an integer. Every integer is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure), so one of these cases holds.
 >
-> **Case 1:** $n$ is even. By the [definition of even](../chapters/divisibility.llms.md#def-even-odd), $n = 2 k$ for some integer $k$, and $$n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).$$
+> **Case 1:** $n$ is even. By the [definition of even](../chapters/sets.llms.md#def-even-odd), $n = 2 k$ for some integer $k$, and $$n^2 + n = (2 k)^2 + 2 k = 4 k^2 + 2 k = 2 (2 k^2 + k).$$
 >
-> **Case 2:** $n$ is odd. By the [definition of odd](../chapters/divisibility.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$, and $$n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k + 2 = 2 (2 k^2 + 3 k + 1).$$
+> **Case 2:** $n$ is odd. By the [definition of odd](../chapters/sets.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$, and $$n^2 + n = (2 k + 1)^2 + (2 k + 1) = (4 k^2 + 4 k + 1) + (2 k + 1) = 4 k^2 + 6 k + 2 = 2 (2 k^2 + 3 k + 1).$$
 >
-> In each case, $n^2 + n$ is $2$ times [an integer](../chapters/divisibility.llms.md#rem-integer-closure), so $n^2 + n$ is [even](../chapters/divisibility.llms.md#def-even-odd).
+> In each case, $n^2 + n$ is $2$ times [an integer](../chapters/divisibility.llms.md#rem-integer-closure), so $n^2 + n$ is [even](../chapters/sets.llms.md#def-even-odd).
 
-[Figure 1](#fig-consecutive-product) plots $n^2 + n$ for the [integers](../chapters/divisibility.llms.md#def-integers) from $-4$ to $4$, with each bar colored by the case of that proof that covers it.
+[Figure 1](#fig-consecutive-product) plots $n^2 + n$ for the [integers](../chapters/sets.llms.md#def-integers) from $-4$ to $4$, with each bar colored by the case of that proof that covers it.
 
 Show code
 
@@ -553,7 +557,7 @@ ggplot2::ggplot(
 
 [![A bar chart of n squared plus n for each integer n from -4 to 4. Bars for even n are blue and bars for odd n are orange. The heights, labeled above the bars, are 12, 6, 2, 0, 0, 2, 6, 12 and 20, and every one of them is even.](direct-proof_files/figure-html/consecutive-product-plot-1.png)](direct-proof_files/figure-html/consecutive-product-plot-1.png "Figure 1: Each bar is n^2 + n for one integer n, blue when n is even and orange when n is odd. Every height is even.")
 
-Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms.md#def-integers) $n$, blue when $n$ is [even](../chapters/divisibility.llms.md#def-even-odd) and orange when $n$ is [odd](../chapters/divisibility.llms.md#def-odd). Every height is even.
+Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-integers) $n$, blue when $n$ is [even](../chapters/sets.llms.md#def-even-odd) and orange when $n$ is [odd](../chapters/sets.llms.md#def-odd). Every height is even.
 
 > **NOTE:**
 >
@@ -649,7 +653,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/divisibility.llms
 >
 > - [PHIL 201, Logic I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166946) builds a symbolic language and a [formal proof](#def-formal-proof) system, and uses them to assess arguments.
 > - [PHIL 202, Logic II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164752) extends PHIL 201 to natural deduction with [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier), [predicates](../chapters/propositional-logic.llms.md#def-predicate), relations, and identity.
-> - [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](../chapters/divisibility.llms.md#def-integers), [prime numbers](../chapters/contrapositive-contradiction.llms.md#def-prime), the Euclidean [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), and congruences. Amites Sarkar’s [Winter 2025 syllabus](https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf) describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.
+> - [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](../chapters/sets.llms.md#def-integers), [prime numbers](../chapters/contrapositive-contradiction.llms.md#def-prime), the Euclidean [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), and congruences. Amites Sarkar’s [Winter 2025 syllabus](https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf) describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.
 > - [MATH 309, Introduction to Proof in Discrete Mathematics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165293) teaches proof writing through logic, sets, functions, [sequences](../chapters/functions.llms.md#def-sequence), counting, and graph theory. Its [course explorer page](https://morrison-lab.github.io/swc/course/MATH-309.html) lists its past offerings, and Branko Ćurgus’s [Winter 2019 course site](https://faculty.curgus.wwu.edu/Courses/309_201910/309.html) posts its daily topics and exercise lists.
 
 > **NOTE:**
