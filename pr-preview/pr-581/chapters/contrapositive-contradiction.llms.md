@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-29 19:40:30 (PST)
+Last modified: 2026-12-29 20:12:08 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -229,7 +229,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 3 (Proof by contradiction)** A **[proof by contradiction](https://en.wiktionary.org/wiki/proof_by_contradiction)** [\[5\]](#ref-wikipedia_proof_by_contradiction) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that assumes that $P$ is false, and derives from that assumption a proposition that is known to be false.
+> **Definition 3 (Proof by contradiction)** A **proof by contradiction** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that assumes that $P$ is false, and derives from that assumption a proposition that is known to be false [\[5\]](#ref-wiktionary_proof_by_contradiction), [\[6\]](#ref-wikipedia_proof_by_contradiction).
 
 > **NOTE:**
 >
@@ -381,7 +381,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (Rational numbers)** A **rational number** [\[6\]](#ref-wikipedia_rational_number) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are integers ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) and $b \ne 0$. The set of rational numbers is written $\mathbb{Q}$:
+> **Definition 4 (Rational numbers)** A **rational number** [\[7\]](#ref-wikipedia_rational_number) is a number that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are integers ([Definition: Integers](../chapters/divisibility.llms.md#def-integers)) and $b \ne 0$. The set of rational numbers is written $\mathbb{Q}$:
 >
 > $$\mathbb{Q} \stackrel{\text{def}}{=}\mathopen{}\left\{\frac{a}{b} : a \in \mathbb{Z},\ b \in \mathbb{Z},\ b \ne 0\right\}\mathclose{}$$
 
@@ -396,7 +396,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Irrational numbers)** An **irrational number** [\[7\]](#ref-wikipedia_irrational_number) is a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)) that is not rational ([Definition 4](#def-rational-numbers)).
+> **Definition 5 (Irrational numbers)** An **irrational number** [\[8\]](#ref-wikipedia_irrational_number) is a real number ([Definition: Real numbers](../chapters/sets.llms.md#def-real-numbers)) that is not rational ([Definition 4](#def-rational-numbers)).
 
 > **NOTE:**
 >
@@ -408,13 +408,13 @@ flowchart TB
 >
 > **Example 11 (Irrational numbers)**  
 >
-> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/divisibility.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[8\]](#ref-wikipedia_square_root_of_2).
-> - $\pi = 3.14159\ldots$ is irrational [\[9\]](#ref-wikipedia_proof_that_pi_is_irrational).
+> - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/divisibility.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[9\]](#ref-wikipedia_square_root_of_2).
+> - $\pi = 3.14159\ldots$ is irrational [\[10\]](#ref-wikipedia_proof_that_pi_is_irrational).
 > - $1.5$ is not irrational, because $1.5 = \frac{3}{2}$ is rational.
 
 > **NOTE:**
 >
-> *Remark 5* (Smallest elements). These notes use one more fact about the integers without proving it [\[10\]](#ref-wikipedia_well_ordering_principle):
+> *Remark 5* (Smallest elements). These notes use one more fact about the integers without proving it [\[11\]](#ref-wikipedia_well_ordering_principle):
 >
 > - every set of positive integers that has at least one element has a smallest element.
 >
@@ -422,7 +422,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 4 (**$\sqrt{2}$ is irrational) The square root of $2$ is irrational ([Definition 5](#def-irrational-numbers)) [\[8\]](#ref-wikipedia_square_root_of_2).
+> **Theorem 4 (**$\sqrt{2}$ is irrational) The square root of $2$ is irrational ([Definition 5](#def-irrational-numbers)) [\[9\]](#ref-wikipedia_square_root_of_2).
 
 > **NOTE:**
 >
@@ -466,7 +466,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Prime number)** An [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/divisibility.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[11\]](#ref-wikipedia_prime_number).
+> **Definition 6 (Prime number)** An [integer](../chapters/divisibility.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/divisibility.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[12\]](#ref-wikipedia_prime_number).
 
 > **NOTE:**
 >
@@ -507,7 +507,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 6 (There are infinitely many primes)** There are infinitely many prime numbers ([Definition 6](#def-prime)) [\[12\]](#ref-wikipedia_euclids_theorem).
+> **Theorem 6 (There are infinitely many primes)** There are infinitely many prime numbers ([Definition 6](#def-prime)) [\[13\]](#ref-wikipedia_euclids_theorem).
 
 > **NOTE:**
 >
@@ -656,33 +656,37 @@ L. Sangha, “Discrete math (full course), math 51, santa clara university.” Y
 
 \[5\]
 
-Wikipedia contributors, “Proof by contradiction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_contradiction>
+Wiktionary contributors, “Proof by contradiction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof_by_contradiction>
 
 \[6\]
 
-Wikipedia contributors, “Rational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rational_number>
+Wikipedia contributors, “Proof by contradiction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_contradiction>
 
 \[7\]
 
-Wikipedia contributors, “Irrational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Irrational_number>
+Wikipedia contributors, “Rational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Rational_number>
 
 \[8\]
 
-Wikipedia contributors, “Square root of 2 — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_root_of_2>
+Wikipedia contributors, “Irrational number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Irrational_number>
 
 \[9\]
 
-Wikipedia contributors, “Proof that pi is irrational — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational>
+Wikipedia contributors, “Square root of 2 — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_root_of_2>
 
 \[10\]
 
-Wikipedia contributors, “Well-ordering principle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Well-ordering_principle>
+Wikipedia contributors, “Proof that pi is irrational — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational>
 
 \[11\]
 
-Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
+Wikipedia contributors, “Well-ordering principle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Well-ordering_principle>
 
 \[12\]
+
+Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
+
+\[13\]
 
 Wikipedia contributors, “Euclid’s theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclid%27s_theorem>
 

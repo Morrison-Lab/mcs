@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-29 19:40:30 (PST)
+Last modified: 2026-12-29 20:12:08 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -148,25 +148,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Quantifier)** A **[quantifier](https://en.wiktionary.org/wiki/quantifier)** [\[2\]](#ref-wikipedia_quantifier_logic) is a symbol that turns a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ about the [elements](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$ into a [proposition](../chapters/propositional-logic.llms.md#def-proposition). There are two, each defined next: the universal quantifier and the existential quantifier.
+> **Definition 2 (Quantifier)** A **quantifier** is a symbol that turns a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ about the [elements](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$ into a [proposition](../chapters/propositional-logic.llms.md#def-proposition) [\[2\]](#ref-wiktionary_quantifier), [\[3\]](#ref-wikipedia_quantifier_logic). There are two, each defined next: the universal quantifier and the existential quantifier.
 
 > **NOTE:**
 >
-> **Definition 3 (Universal quantifier)** The **[universal quantifier](https://en.wiktionary.org/wiki/universal_quantifier)** [\[3\]](#ref-wikipedia_universal_quantification) “for all” is a quantifier ([Definition 2](#def-quantifier)): $\forall x \in S, P(x)$ (“for every $x$ in $S$, $P(x)$”) is true when $P(x)$ is true for every element $x$ of $S$, and false otherwise.
+> **Definition 3 (Universal quantifier)** The **[universal quantifier](https://en.wiktionary.org/wiki/universal_quantifier)** [\[4\]](#ref-wikipedia_universal_quantification) “for all” is a quantifier ([Definition 2](#def-quantifier)): $\forall x \in S, P(x)$ (“for every $x$ in $S$, $P(x)$”) is true when $P(x)$ is true for every element $x$ of $S$, and false otherwise.
 
 > **NOTE:**
 >
-> **Definition 4 (Existential quantifier)** The **[existential quantifier](https://en.wiktionary.org/wiki/existential_quantifier)** [\[4\]](#ref-wikipedia_existential_quantification) “there exists” is a quantifier ([Definition 2](#def-quantifier)): $\exists x \in S, P(x)$ (“there is an $x$ in $S$ such that $P(x)$”) is true when $P(x)$ is true for at least one element $x$ of $S$, and false otherwise.
+> **Definition 4 (Existential quantifier)** The **[existential quantifier](https://en.wiktionary.org/wiki/existential_quantifier)** [\[5\]](#ref-wikipedia_existential_quantification) “there exists” is a quantifier ([Definition 2](#def-quantifier)): $\exists x \in S, P(x)$ (“there is an $x$ in $S$ such that $P(x)$”) is true when $P(x)$ is true for at least one element $x$ of $S$, and false otherwise.
 
 > **NOTE:**
 >
-> Trefor Bazett introduces predicates and the sets that make them true in [Predicates and their Truth Sets](https://www.youtube.com/watch?v=9MPA_LUmmoo) (6 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett introduces predicates and the sets that make them true in [Predicates and their Truth Sets](https://www.youtube.com/watch?v=9MPA_LUmmoo) (6 min) [\[6\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett introduces for all and there exists in [Universal and Existential Quantifiers](https://www.youtube.com/watch?v=GJpezCUMOxA) (10 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett introduces for all and there exists in [Universal and Existential Quantifiers](https://www.youtube.com/watch?v=GJpezCUMOxA) (10 min) [\[6\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha defines the universal quantifier in [1.4.2 For All Quantifier](https://www.youtube.com/watch?v=oNbNyGnvYt8) (5 min) [\[6\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines the universal quantifier in [1.4.2 For All Quantifier](https://www.youtube.com/watch?v=oNbNyGnvYt8) (5 min) [\[7\]](#ref-sangha2024discrete).
 >
-> Luvreet Sangha defines the existential quantifier in [1.4.3 There Exists Quantifier](https://www.youtube.com/watch?v=bO0R8H6H0u4) (5 min) [\[6\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines the existential quantifier in [1.4.3 There Exists Quantifier](https://www.youtube.com/watch?v=bO0R8H6H0u4) (5 min) [\[7\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -228,11 +228,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Vacuous truth)** A statement of the form “every element of $A$ has property $P$” is **vacuously true** [\[7\]](#ref-wikipedia_vacuous_truth) when $A$ is the [empty set](../chapters/sets.llms.md#def-empty-set): $A$ has no elements, so no element of $A$ fails to have property $P$.
+> **Definition 5 (Vacuous truth)** A statement of the form “every element of $A$ has property $P$” is **vacuously true** [\[8\]](#ref-wikipedia_vacuous_truth) when $A$ is the [empty set](../chapters/sets.llms.md#def-empty-set): $A$ has no elements, so no element of $A$ fails to have property $P$.
 
 > **NOTE:**
 >
-> Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) [\[6\]](#ref-bazettdiscrete).
 
 # 3 Counterexamples
 
@@ -260,11 +260,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[8\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
+> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[9\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
 
 > **NOTE:**
 >
-> Trefor Bazett disproves universal statements with counterexamples in [Disproving implications with Counterexamples](https://www.youtube.com/watch?v=TcfVpnRRAvk) (8 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett disproves universal statements with counterexamples in [Disproving implications with Counterexamples](https://www.youtube.com/watch?v=TcfVpnRRAvk) (8 min) [\[6\]](#ref-bazettdiscrete).
 
 > **NOTE:**
 >
@@ -336,7 +336,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) [\[5\]](#ref-bazettdiscrete).
+> Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) [\[6\]](#ref-bazettdiscrete).
 
 # 5 Nested quantifiers
 
@@ -398,9 +398,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> Luvreet Sangha introduces statements with more than one quantifier in [1.5.1 Intro to Nested Quantifiers](https://www.youtube.com/watch?v=ykBt9XMisXI) (11 min) [\[6\]](#ref-sangha2024discrete).
+> Luvreet Sangha introduces statements with more than one quantifier in [1.5.1 Intro to Nested Quantifiers](https://www.youtube.com/watch?v=ykBt9XMisXI) (11 min) [\[7\]](#ref-sangha2024discrete).
 >
-> Luvreet Sangha turns nested quantifiers into words in [1.5.3 Converting Nested Quantifier Statement to Words](https://www.youtube.com/watch?v=TYDr8wiRvr8) (5 min) [\[6\]](#ref-sangha2024discrete).
+> Luvreet Sangha turns nested quantifiers into words in [1.5.3 Converting Nested Quantifier Statement to Words](https://www.youtube.com/watch?v=TYDr8wiRvr8) (5 min) [\[7\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -595,29 +595,33 @@ Microsoft, “Excel incorrectly assumes that the year 1900 is a leap year.” Mi
 
 \[2\]
 
-Wikipedia contributors, “Quantifier (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quantifier_(logic)>
+Wiktionary contributors, “Quantifier — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/quantifier>
 
 \[3\]
 
-Wikipedia contributors, “Universal quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Universal_quantification>
+Wikipedia contributors, “Quantifier (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quantifier_(logic)>
 
 \[4\]
 
-Wikipedia contributors, “Existential quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Existential_quantification>
+Wikipedia contributors, “Universal quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Universal_quantification>
 
 \[5\]
 
-T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
+Wikipedia contributors, “Existential quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Existential_quantification>
 
 \[6\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 
 \[7\]
 
-Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[8\]
+
+Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
+
+\[9\]
 
 Wikipedia contributors, “Counterexample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Counterexample>
 

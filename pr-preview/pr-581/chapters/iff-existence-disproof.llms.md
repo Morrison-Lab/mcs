@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-29 19:40:30 (PST)
+Last modified: 2026-12-29 20:12:08 (PST)
 
 > **NOTE:**
 >
@@ -167,7 +167,7 @@ Last modified: 2026-12-29 19:40:30 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Constructive proof)** A **[constructive proof](https://en.wikipedia.org/wiki/Constructive_proof)** [\[3\]](#ref-wikipedia_constructive_proof) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ with an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) is a [proof](../chapters/direct-proof.llms.md#def-proof) that names a particular [element](../chapters/sets.llms.md#def-element) of $S$ and shows that $P$ is true of it.
+> **Definition 1 (Constructive proof)** A **constructive proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ with an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) is a [proof](../chapters/direct-proof.llms.md#def-proof) that names a particular [element](../chapters/sets.llms.md#def-element) of $S$ and shows that $P$ is true of it [\[3\]](#ref-wikipedia_constructive_proof).
 
 > **NOTE:**
 >
@@ -203,7 +203,7 @@ Last modified: 2026-12-29 19:40:30 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Non-constructive proof)** A **[non-constructive proof](https://en.wikipedia.org/wiki/Non-constructive_proof)** [\[3\]](#ref-wikipedia_constructive_proof) of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that shows it is true without naming any [element](../chapters/sets.llms.md#def-element) $x$ of $S$ for which $P(x)$ is true. So it is a proof that is not a [constructive proof](#def-constructive-proof).
+> **Definition 2 (Non-constructive proof)** A **non-constructive proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $\exists x \in S,\ P(x)$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that shows it is true without naming any [element](../chapters/sets.llms.md#def-element) $x$ of $S$ for which $P(x)$ is true [\[3\]](#ref-wikipedia_constructive_proof). So it is a proof that is not a [constructive proof](#def-constructive-proof).
 
 > **NOTE:**
 >

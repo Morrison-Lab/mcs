@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 19:40:30 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 20:12:08 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -409,7 +409,7 @@ a_1 &amp;= 2 \cdot 2 - 1 = 3,
 <p>To find <span class="math inline">\(a_5\)</span> this way, we had to find <span class="math inline">\(a_1\)</span> through <span class="math inline">\(a_4\)</span> first.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-recursive-definition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Recursive definition)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. A <strong><a href="https://en.wiktionary.org/wiki/recursive_definition">recursive definition</a></strong> <span class="citation" data-cites="wikipedia_recursive_definition"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of a <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(f\)</span> on the integers <span class="math inline">\(n \ge n_0\)</span> is a <a href="../chapters/direct-proof.html#def-definition">definition</a> of <span class="math inline">\(f\)</span> in two parts:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Recursive definition)</strong></span> Let <span class="math inline">\(n_0\)</span> be an <a href="../chapters/divisibility.html#def-integers">integer</a>. A <strong>recursive definition</strong> of a <a href="../chapters/functions.html#def-function">function</a> <span class="math inline">\(f\)</span> on the integers <span class="math inline">\(n \ge n_0\)</span> is a <a href="../chapters/direct-proof.html#def-definition">definition</a> of <span class="math inline">\(f\)</span> in two parts <span class="citation" data-cites="wiktionary_recursive_definition wikipedia_recursive_definition"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
 <ol type="1">
 <li>
 <em>Base case:</em> the value of <span class="math inline">\(f\)</span> is given directly at <span class="math inline">\(n_0\)</span>, and possibly at a few more of the smallest <a href="../chapters/functions.html#def-argument">inputs</a>.</li>
@@ -418,7 +418,7 @@ a_1 &amp;= 2 \cdot 2 - 1 = 3,
 </ol>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Luvreet Sangha defines functions by recursion in <a href="https://www.youtube.com/watch?v=K4kAAugNIfM">5.3.1 Recursively Defined Functions</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Luvreet Sangha defines functions by recursion in <a href="https://www.youtube.com/watch?v=K4kAAugNIfM">5.3.1 Recursively Defined Functions</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-doubling-sequence" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The double-minus-one sequence, defined recursively)</strong></span> The sequence of <a href="#/exr-doubling-terms" class="quarto-xref">Exercise&nbsp;2</a> has a recursive definition (<a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>) with <span class="math inline">\(n_0 = 0\)</span>. Its base case is</p>
@@ -492,7 +492,7 @@ Figure&nbsp;1: The calls that compute <span class="math inline">\(d(2026)\)</spa
 <p><span class="proof-title"><em>Solution 3</em>. </span>Starting from 1 and adding 2 again and again gives <span class="math inline">\(1, 3, 5, 7, 9, 11\)</span>, so all six are in <span class="math inline">\(S\)</span>. Tripling gives nothing new below 12: <span class="math inline">\(3 \cdot 1 = 3\)</span> and <span class="math inline">\(3 \cdot 3 = 9\)</span> are already in the list, and tripling 5 or more gives at least 15. Both rules turn an odd number into an odd number, so no even number is in <span class="math inline">\(S\)</span>. So the elements of <span class="math inline">\(S\)</span> less than 12 are <span class="math inline">\(1, 3, 5, 7, 9\)</span> and <span class="math inline">\(11\)</span>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-recursive-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Recursively defined set)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Recursively_defined">recursively defined</a> <a href="https://en.wiktionary.org/wiki/set">set</a></strong> <span class="citation" data-cites="wikipedia_recursive_definition"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> is a set (<a href="../chapters/sets.html#def-set">Definition: Set</a>) given by two parts, named as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Recursively defined set)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Recursively_defined">recursively defined</a> <a href="https://en.wiktionary.org/wiki/set">set</a></strong> <span class="citation" data-cites="wikipedia_recursive_definition"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is a set (<a href="../chapters/sets.html#def-set">Definition: Set</a>) given by two parts, named as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>:</p>
 <ol type="1">
 <li>a base case, which names some elements of the set directly;</li>
 <li>a recursive rule, which says how to build new elements of the set from elements already in it.</li>
@@ -500,7 +500,7 @@ Figure&nbsp;1: The calls that compute <span class="math inline">\(d(2026)\)</spa
 <p>The set has no other elements: each of its elements comes from the base case by applying the recursive rule a finite number of times.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Luvreet Sangha defines sets and structures by recursion in <a href="https://www.youtube.com/watch?v=vNeVqc6TWY4">5.3.2 Recursive Definitions for Sets and Structures</a> (17 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Luvreet Sangha defines sets and structures by recursion in <a href="https://www.youtube.com/watch?v=vNeVqc6TWY4">5.3.2 Recursive Definitions for Sets and Structures</a> (17 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-natural-numbers-recursive" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The non-negative integers, defined recursively)</strong></span> The <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> are a <a href="#/def-recursive-set">recursively defined set</a>. The <a href="#/def-recursive-set">base case</a> is <span class="math inline">\(0 \in {\mathbb{Z}_{\geq 0}}\)</span>, and the recursive rule is that if <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(n + 1 \in {\mathbb{Z}_{\geq 0}}\)</span>. The base case gives 0, one application of the rule gives <span class="math inline">\(0 + 1 = 1\)</span>, a second gives <span class="math inline">\(1 + 1 = 2\)</span>, and so on. The <a href="../chapters/divisibility.html#def-positive-integer">positive integers</a> have the same recursive rule, with the base case 1. <a href="#/fig-natural-numbers-build" class="quarto-xref">Figure&nbsp;2</a> draws the first few steps.</p>
@@ -521,7 +521,7 @@ Figure&nbsp;2: The non-negative integers, built from the base case by the rule.
 <p><span class="proof-title"><em>Remark 1</em> (The nonnegative integers in Lean). </span>The <a href="../chapters/induction.html#rem-natural-number-game">Natural Number Game</a> builds <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span> the way <a href="#/exm-natural-numbers-recursive" class="quarto-xref">Example&nbsp;5</a> does: from a base element <code>0</code> and a function <code>succ</code>, where <code>succ n</code> stands for <span class="math inline">\(n + 1\)</span>. It then defines addition recursively, on the second argument: <span class="math inline">\(a + 0 = a\)</span>, and <span class="math inline">\(a + \operatorname{succ}(b) = \operatorname{succ}(a + b)\)</span>. Its Multiplication and Power Worlds define multiplication and powers the same way, and prove facts about them by induction.</p>
 </div>
 </section><section class="slide level2"><div id="def-alphabet" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Alphabet)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/alphabet">alphabet</a></strong> <span class="citation" data-cites="wikipedia_alphabet_formal_languages"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a finite, non-empty set (<a href="../chapters/sets.html#def-set">Definition: Set</a>), whose elements are called its symbols. An alphabet is often written <span class="math inline">\(\Sigma\)</span>, the capital Greek letter sigma.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Alphabet)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/alphabet">alphabet</a></strong> <span class="citation" data-cites="wikipedia_alphabet_formal_languages"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is a finite, non-empty set (<a href="../chapters/sets.html#def-set">Definition: Set</a>), whose elements are called its symbols. An alphabet is often written <span class="math inline">\(\Sigma\)</span>, the capital Greek letter sigma.</p>
 </div>
 </section><section class="slide level2"><div id="exm-alphabet" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Three alphabets)</strong></span> Each of these sets is an alphabet (<a href="#/def-alphabet" class="quarto-xref">Definition&nbsp;3</a>):</p>
@@ -536,7 +536,7 @@ Figure&nbsp;2: The non-negative integers, built from the base case by the rule.
 <p>The set of all integers is not an alphabet, because it is not finite.</p>
 </div>
 </section><section class="slide level2"><div id="def-string" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (String)</strong></span> Let <span class="math inline">\(\Sigma\)</span> be an alphabet (<a href="#/def-alphabet" class="quarto-xref">Definition&nbsp;3</a>). The set <span class="math inline">\(\Sigma^*\)</span> of <strong>strings</strong> over <span class="math inline">\(\Sigma\)</span> <span class="citation" data-cites="wikipedia_string_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is the recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) with</p>
+<p><span class="theorem-title"><strong>Definition 4 (String)</strong></span> Let <span class="math inline">\(\Sigma\)</span> be an alphabet (<a href="#/def-alphabet" class="quarto-xref">Definition&nbsp;3</a>). The set <span class="math inline">\(\Sigma^*\)</span> of <strong>strings</strong> over <span class="math inline">\(\Sigma\)</span> <span class="citation" data-cites="wikipedia_string_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> is the recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) with</p>
 <ul>
 <li>base case: the <em>empty string</em> <span class="math inline">\(\lambda\)</span>, which has no symbols, is in <span class="math inline">\(\Sigma^*\)</span>;</li>
 <li>recursive rule: if <span class="math inline">\(w \in \Sigma^*\)</span> and <span class="math inline">\(x \in \Sigma\)</span>, then <span class="math inline">\(w x \in \Sigma^*\)</span>, where <span class="math inline">\(w x\)</span> is the string <span class="math inline">\(w\)</span> followed by the symbol <span class="math inline">\(x\)</span>.</li>
@@ -571,7 +571,7 @@ Figure&nbsp;3: The string GAT, built from the empty string by the rule.
 </div>
 </div>
 </section><section class="slide level2"><div id="def-palindrome" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Palindrome)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/palindrome">palindrome</a></strong> <span class="citation" data-cites="wikipedia_palindrome"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> is a string (<a href="#/def-string" class="quarto-xref">Definition&nbsp;4</a>) that reads the same backward as forward: its <span class="math inline">\(i\)</span>th symbol equals its <span class="math inline">\(i\)</span>th symbol from the end, for every <span class="math inline">\(i\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Palindrome)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/palindrome">palindrome</a></strong> <span class="citation" data-cites="wikipedia_palindrome"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> is a string (<a href="#/def-string" class="quarto-xref">Definition&nbsp;4</a>) that reads the same backward as forward: its <span class="math inline">\(i\)</span>th symbol equals its <span class="math inline">\(i\)</span>th symbol from the end, for every <span class="math inline">\(i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-palindrome" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Some palindromes)</strong></span> Over the alphabet of lowercase letters, <span class="math inline">\(\mathtt{noon}\)</span> and <span class="math inline">\(\mathtt{racecar}\)</span> are palindromes (<a href="#/def-palindrome" class="quarto-xref">Definition&nbsp;5</a>), and so is <span class="math inline">\(\mathtt{abba}\)</span>, from <a href="../chapters/equivalence-negation.html#exr-palindrome">Exercise: Completing a palindrome</a>. The string <span class="math inline">\(\mathtt{recur}\)</span> is not a palindrome: backward it reads <span class="math inline">\(\mathtt{rucer}\)</span>. The empty string and every string of one symbol are palindromes.</p>
@@ -680,7 +680,7 @@ Figure&nbsp;3: The string GAT, built from the empty string by the rule.
 </div>
 </div>
 </section><section class="slide level2"><div id="def-list" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (List)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="../chapters/sets.html#def-set">set</a>. The set of <strong>lists</strong> of elements of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_list_abstract_data_type"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> is the <a href="#/def-recursive-set">recursively defined set</a> with</p>
+<p><span class="theorem-title"><strong>Definition 6 (List)</strong></span> Let <span class="math inline">\(A\)</span> be a <a href="../chapters/sets.html#def-set">set</a>. The set of <strong>lists</strong> of elements of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_list_abstract_data_type"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> is the <a href="#/def-recursive-set">recursively defined set</a> with</p>
 <ul>
 <li>base case: the empty list, written <span class="math inline">\(\mathtt{empty}\)</span>, is a list;</li>
 <li>recursive rule: if <span class="math inline">\(x \in A\)</span> and <span class="math inline">\(L\)</span> is a list, then <span class="math inline">\({\operatorname{cons}\mathopen{}\left(x, L\right)\mathclose{}}\)</span> is a list, whose <em>first</em> element is <span class="math inline">\(x\)</span> and whose <em>rest</em> is <span class="math inline">\(L\)</span>.</li>
@@ -856,7 +856,7 @@ Figure&nbsp;5: The cells of <code>L</code>, <code>M</code> and <code>(app L M)</
 <p><code>pal(v)</code> returns true, so <code>pal(eve)</code> returns true, and so <code>pal(level)</code> returns true: <span class="math inline">\(\mathtt{level}\)</span> is a palindrome.</p>
 </div>
 </section><section class="slide level2"><div id="def-recursive-algorithm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Recursive algorithm)</strong></span> An algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>) is <strong>recursive</strong> <span class="citation" data-cites="wikipedia_recursion_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> if it solves a problem by calling itself on smaller inputs of the same problem and using what those calls return. The inputs that it answers without calling itself are its base cases, as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Recursive algorithm)</strong></span> An algorithm (<a href="../chapters/expressions-algorithms.html#def-algorithm">Definition: Algorithm</a>) is <strong>recursive</strong> <span class="citation" data-cites="wikipedia_recursion_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> if it solves a problem by calling itself on smaller inputs of the same problem and using what those calls return. The inputs that it answers without calling itself are its base cases, as in <a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-palindrome-recursive" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (<code>pal</code> is recursive)</strong></span> The algorithm <code>pal</code> of <a href="#/exr-palindrome-trace" class="quarto-xref">Exercise&nbsp;6</a> is recursive (<a href="#/def-recursive-algorithm" class="quarto-xref">Definition&nbsp;9</a>). On a string of <span class="math inline">\(n \ge 2\)</span> symbols whose first and last symbols match, it calls itself on the string without those two symbols, which has <span class="math inline">\(n - 2\)</span> symbols, and returns what that call returns.</p>
@@ -1294,7 +1294,7 @@ a x - k n
 <p><span class="theorem-title"><strong>Theorem 3 (A formula for the double-minus-one sequence)</strong></span> Let <span class="math inline">\(a_0, a_1, \ldots\)</span> be the sequence with <span class="math inline">\(a_0 = 2\)</span> and <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span> for every integer <span class="math inline">\(n \ge 1\)</span> (<a href="#/exm-doubling-sequence" class="quarto-xref">Example&nbsp;1</a>). Then <span class="math inline">\(a_n = 2^n + 1\)</span> for every non-negative integer <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-structural-induction" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Structural induction)</strong></span> <strong><a href="https://en.wikipedia.org/wiki/Structural_induction">Structural induction</a></strong> <span class="citation" data-cites="wikipedia_structural_induction"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> is a way to prove that every element of a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) has a property <span class="math inline">\(P\)</span>, in two steps:</p>
+<p><span class="theorem-title"><strong>Definition 15 (Structural induction)</strong></span> <strong><a href="https://en.wikipedia.org/wiki/Structural_induction">Structural induction</a></strong> <span class="citation" data-cites="wikipedia_structural_induction"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> is a way to prove that every element of a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>) has a property <span class="math inline">\(P\)</span>, in two steps:</p>
 <ol type="1">
 <li>
 <strong>Base case.</strong> Show that every element that the set’s base case names has <span class="math inline">\(P\)</span>.</li>
@@ -1303,7 +1303,7 @@ a x - k n
 </ol>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Luvreet Sangha introduces structural induction with a first example in <a href="https://www.youtube.com/watch?v=V_UGxxHdxi4">5.3.4 Structural Induction Method and First Example</a> (8 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Luvreet Sangha introduces structural induction with a first example in <a href="https://www.youtube.com/watch?v=V_UGxxHdxi4">5.3.4 Structural Induction Method and First Example</a> (8 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-odd-set-odd" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Every element of <span class="math inline">\(S\)</span> is odd)</strong></span> Let <span class="math inline">\(S\)</span> be the set of <a href="#/exr-odd-set" class="quarto-xref">Exercise&nbsp;3</a>. It is a recursively defined set (<a href="#/def-recursive-set" class="quarto-xref">Definition&nbsp;2</a>), with base case <span class="math inline">\(1 \in S\)</span> and recursive rule that if <span class="math inline">\(x \in S\)</span>, then <span class="math inline">\(x + 2 \in S\)</span> and <span class="math inline">\(3x \in S\)</span>. We use structural induction (<a href="#/def-structural-induction" class="quarto-xref">Definition&nbsp;15</a>) to show that every element of <span class="math inline">\(S\)</span> is a positive odd (<a href="../chapters/divisibility.html#def-even-odd">Definition: Even integer</a>) integer.</p>
@@ -1455,43 +1455,48 @@ Table&nbsp;1: The three pairs, with the <a href="#/def-list-length">length</a> o
 <div class="csl-right-inline">V. Koltun, <span>“Discrete structures lecture notes.”</span> Stanford University, CS 103X, 2008. Available: <a href="https://web.stanford.edu/class/cs103x/cs103x-notes.pdf">https://web.stanford.edu/class/cs103x/cs103x-notes.pdf</a>
 </div>
 </div>
-<div id="ref-wikipedia_recursive_definition" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_recursive_definition" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Recursive definition — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/recursive_definition">https://en.wiktionary.org/wiki/recursive_definition</a>
+</div>
+</div>
+<div id="ref-wikipedia_recursive_definition" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Recursive definition — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Recursive_definition">https://en.wikipedia.org/wiki/Recursive_definition</a>
 </div>
 </div>
 <div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">L. Sangha, <span>“Discrete math (full course), math 51, santa clara university.”</span> YouTube playlist, 2024. Available: <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>
 </div>
 </div>
 <div id="ref-wikipedia_alphabet_formal_languages" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Alphabet (formal languages) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Alphabet_(formal_languages)">https://en.wikipedia.org/wiki/Alphabet_(formal_languages)</a>
 </div>
 </div>
 <div id="ref-wikipedia_string_computer_science" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“String (computer science) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/String_(computer_science)">https://en.wikipedia.org/wiki/String_(computer_science)</a>
 </div>
 </div>
 <div id="ref-wikipedia_palindrome" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Palindrome — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Palindrome">https://en.wikipedia.org/wiki/Palindrome</a>
 </div>
 </div>
 <div id="ref-wikipedia_list_abstract_data_type" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“List (abstract data type) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/List_(abstract_data_type)">https://en.wikipedia.org/wiki/List_(abstract_data_type)</a>
 </div>
 </div>
 <div id="ref-wikipedia_recursion_computer_science" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Recursion (computer science) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Recursion_(computer_science)">https://en.wikipedia.org/wiki/Recursion_(computer_science)</a>
 </div>
 </div>
 <div id="ref-wikipedia_structural_induction" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Structural induction — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Structural_induction">https://en.wikipedia.org/wiki/Structural_induction</a>
 </div>
 </div>

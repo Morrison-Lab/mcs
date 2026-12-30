@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-29 19:40:30 (PST)
+Last modified: 2026-12-29 20:12:08 (PST)
 
 > **NOTE:**
 >
@@ -234,7 +234,7 @@ Last modified: 2026-12-29 19:40:30 (PST)
 >
 > **Definition 5 (Argument form)**  
 >
-> An **argument form** is the pattern of a [logical argument](#def-logical-argument), made of [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $F_1, \ldots, F_n$ together with one more expression $G$, each built from letters, such as $P$ and $Q$, and [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective) [\[3\]](#ref-wiktionary_argument_form). As in a logical argument, an argument form has [premises](#def-premise), here $F_1, \ldots, F_n$, and a [conclusion](#def-conclusion), here $G$. We display it with its premises above a line and its conclusion below:
+> An **argument form** is the pattern of a [logical argument](#def-logical-argument), made of [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $F_1, \ldots, F_n$ together with one more expression $G$, each built from letters, such as $P$ and $Q$, and [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective) [\[3\]](#ref-wiktionary_argument_form). Its [premises](#def-premise) are $F_1, \ldots, F_n$, and its [conclusion](#def-conclusion) is $G$. We display it with its premises above a line and its conclusion below:
 >
 > $$\frac{F_1, \ldots, F_n}{G}.
 > \tag{2}$$
