@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-30 10:31:37 (PST)
+Last modified: 2026-12-30 11:14:33 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -207,7 +207,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Guard of a loop)** The **guard** of a [`while` loop](#rem-pseudocode) is the condition written after `while`: the loop tests it before each pass through the body, runs the body when it is true, and stops when it is false.
+> **Definition 5 (Guard of a loop)**  
+>
+> The **guard** of a [`while` loop](#rem-pseudocode) is the [condition](../chapters/propositional-logic.llms.md#def-predicate) written after `while`: the loop tests it before each [pass](https://en.wikipedia.org/wiki/Iteration#Computing) through the [body](#rem-pseudocode), runs the body when it is true, and stops when it is false [\[3\]](#ref-wiktionary_guard), [\[4\]](#ref-wikipedia_guard_computer_science).
 
 > **NOTE:**
 >
@@ -269,7 +271,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> Andy Guna proves a loop correct with a [loop invariant](#def-loop-invariant) in [Loop Invariants](https://www.youtube.com/watch?v=7_kiWYYLngQ) (11 min), from Carnegie Mellon’s course *Principles of Imperative Computation* [\[3\]](#ref-gunaloopinvariants).
+> Andy Guna proves a loop correct with a [loop invariant](#def-loop-invariant) in [Loop Invariants](https://www.youtube.com/watch?v=7_kiWYYLngQ) (11 min), from Carnegie Mellon’s course *Principles of Imperative Computation* [\[5\]](#ref-gunaloopinvariants).
 
 > **NOTE:**
 >
@@ -385,7 +387,7 @@ flowchart TB
 >         n := 3 * n + 1
 > ```
 >
-> on a positive integer $n$. Nobody knows whether it stops for every positive integer $n$: that is the Collatz conjecture [\[4\]](#ref-wikipedia_collatz_conjecture). So nobody has found a loop variant ([Definition 7](#def-loop-variant)) for it, since [Theorem 2](#thm-variant-terminates) would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.
+> on a positive integer $n$. Nobody knows whether it stops for every positive integer $n$: that is the Collatz conjecture [\[6\]](#ref-wikipedia_collatz_conjecture). So nobody has found a loop variant ([Definition 7](#def-loop-variant)) for it, since [Theorem 2](#thm-variant-terminates) would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.
 
 # 4 Choosing a strong enough invariant
 
@@ -642,9 +644,17 @@ Wikipedia contributors, “Floor and ceiling functions — Wikipedia, the free e
 
 \[3\]
 
-A. Guna, “Loop invariants - principles of imperative computation (carnegie mellon university).” YouTube video. Available: <https://www.youtube.com/watch?v=7_kiWYYLngQ>
+Wiktionary contributors, “Guard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/guard>
 
 \[4\]
+
+Wikipedia contributors, “Guard (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Guard_(computer_science)>
+
+\[5\]
+
+A. Guna, “Loop invariants - principles of imperative computation (carnegie mellon university).” YouTube video. Available: <https://www.youtube.com/watch?v=7_kiWYYLngQ>
+
+\[6\]
 
 Wikipedia contributors, “Collatz conjecture — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Collatz_conjecture>
 

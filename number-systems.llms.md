@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 10:31:37 (PST)
+Last modified: 2026-12-30 11:14:33 (PST)
 
 This page’s definitions and [results](chapters/direct-proof.llms.md#def-result) now live in the course chapters, with the same ids, so a link to one of them, such as `number-systems.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 

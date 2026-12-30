@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-30 10:31:37 (PST)
+Last modified: 2026-12-30 11:14:33 (PST)
 
 > **NOTE:**
 >
@@ -715,26 +715,22 @@ flowchart TB
   t_proof_direct["direct proofs"]
   t_proof_contrapositive["contrapositive proofs"]
   t_proof_contradiction["proofs by contradiction"]
-  t_sets["sets"]
   t_set_proofs["proofs with sets"]
   t_logic --> t_predicates
   t_logic -.-> t_proof_direct
   t_logic -.-> t_proof_contrapositive
   t_logic -.-> t_proof_contradiction
-  t_logic -.-> t_sets
   t_logic -.-> t_set_proofs
   style t_logic fill:#DCEAF9,stroke:#1565C0,stroke-width:4px,font-weight:bold
   style t_predicates fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
   style t_proof_direct fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
   style t_proof_contrapositive fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
   style t_proof_contradiction fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
-  style t_sets fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
   style t_set_proofs fill:#DCEAF9,stroke:#1565C0,stroke-width:2px
   click t_predicates "https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html" "Open the notes" _blank
   click t_proof_direct "https://morrison-lab.github.io/mcs/chapters/direct-proof.html" "Open the notes" _blank
   click t_proof_contrapositive "https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html" "Open the notes" _blank
   click t_proof_contradiction "https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html" "Open the notes" _blank
-  click t_sets "https://morrison-lab.github.io/mcs/chapters/sets.html" "Open the notes" _blank
   click t_set_proofs "https://morrison-lab.github.io/mcs/chapters/set-proofs.html" "Open the notes" _blank
 ```
 

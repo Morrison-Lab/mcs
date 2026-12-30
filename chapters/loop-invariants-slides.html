@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 10:31:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 11:14:33 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -542,7 +542,9 @@
 <p>so <span class="math inline">\(r^2 \le n\)</span> is true again, for the new value of <code>r</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-loop-guard" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Guard of a loop)</strong></span> The <strong>guard</strong> of a <a href="#/rem-pseudocode"><code>while</code> loop</a> is the condition written after <code>while</code>: the loop tests it before each pass through the body, runs the body when it is true, and stops when it is false.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Guard of a loop)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a guard is a part of a loop's pseudocode, which has no formula -->
+<p>The <strong>guard</strong> of a <a href="#/rem-pseudocode"><code>while</code> loop</a> is the <a href="../chapters/propositional-logic.html#def-predicate">condition</a> written after <code>while</code>: the loop tests it before each <a href="https://en.wikipedia.org/wiki/Iteration#Computing">pass</a> through the <a href="#/rem-pseudocode">body</a>, runs the body when it is true, and stops when it is false <span class="citation" data-cites="wiktionary_guard wikipedia_guard_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-for-as-while" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (The guard of a <code>for</code> loop)</strong></span> The guard (<a href="#/def-loop-guard" class="quarto-xref">Definition&nbsp;5</a>) of <code>root</code> (<a href="#/exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>) is <span class="math inline">\((r + 1)^2 \le n\)</span>.</p>
@@ -576,7 +578,7 @@
 <p>Initialization and maintenance are the two hypotheses of <a href="#/thm-loop-invariant" class="quarto-xref">Theorem&nbsp;1</a>, and they play the roles of the base case and the inductive step of a proof by induction (<a href="../chapters/induction.html#def-proof-by-induction">Definition: Proof by induction</a>). The theorem then says that <span class="math inline">\(I\)</span> is a loop invariant, so the proof does not have to repeat the induction each time. Termination is the part an induction proof does not have: the theorem says what is true <em>if</em> the loop stops, not that it does.</p>
 </div>
 <div class="videos">
-<p>Andy Guna proves a loop correct with a <a href="#/def-loop-invariant">loop invariant</a> in <a href="https://www.youtube.com/watch?v=7_kiWYYLngQ">Loop Invariants</a> (11 min), from Carnegie Mellon’s course <em>Principles of Imperative Computation</em> <span class="citation" data-cites="gunaloopinvariants"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Andy Guna proves a loop correct with a <a href="#/def-loop-invariant">loop invariant</a> in <a href="https://www.youtube.com/watch?v=7_kiWYYLngQ">Loop Invariants</a> (11 min), from Carnegie Mellon’s course <em>Principles of Imperative Computation</em> <span class="citation" data-cites="gunaloopinvariants"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-root-correct" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (<code>root</code> is correct)</strong></span> We show that <code>root</code> (<a href="#/exr-root-trace" class="quarto-xref">Exercise&nbsp;2</a>) is correct (<a href="#/def-correct-algorithm" class="quarto-xref">Definition&nbsp;4</a>) for the precondition and postcondition of <a href="#/exm-root-spec" class="quarto-xref">Example&nbsp;2</a>. Let <span class="math inline">\(n\)</span> be a non-negative integer, and let <span class="math inline">\(I\)</span> be the statement</p>
@@ -652,7 +654,7 @@ n &lt; (r + 1)^2,
 <span id="cb7-3"><a aria-label="3"></a>        n := n / 2</span>
 <span id="cb7-4"><a aria-label="4"></a>    else</span>
 <span id="cb7-5"><a aria-label="5"></a>        n := 3 * n + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>on a positive integer <span class="math inline">\(n\)</span>. Nobody knows whether it stops for every positive integer <span class="math inline">\(n\)</span>: that is the Collatz conjecture <span class="citation" data-cites="wikipedia_collatz_conjecture"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. So nobody has found a loop variant (<a href="#/def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) for it, since <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.</p>
+<p>on a positive integer <span class="math inline">\(n\)</span>. Nobody knows whether it stops for every positive integer <span class="math inline">\(n\)</span>: that is the Collatz conjecture <span class="citation" data-cites="wikipedia_collatz_conjecture"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. So nobody has found a loop variant (<a href="#/def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) for it, since <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.</p>
 </div>
 </section></section><section><section id="sec-strong-invariants" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Choosing a strong enough invariant</h1>
@@ -943,13 +945,23 @@ b \cdot t^0 = a^m.
 <div class="csl-right-inline">Wikipedia contributors, <span>“Floor and ceiling functions — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Floor_and_ceiling_functions">https://en.wikipedia.org/wiki/Floor_and_ceiling_functions</a>
 </div>
 </div>
-<div id="ref-gunaloopinvariants" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_guard" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Guard — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/guard">https://en.wiktionary.org/wiki/guard</a>
+</div>
+</div>
+<div id="ref-wikipedia_guard_computer_science" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Guard (computer science) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Guard_(computer_science)">https://en.wikipedia.org/wiki/Guard_(computer_science)</a>
+</div>
+</div>
+<div id="ref-gunaloopinvariants" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">A. Guna, <span>“Loop invariants - principles of imperative computation (carnegie mellon university).”</span> YouTube video. Available: <a href="https://www.youtube.com/watch?v=7_kiWYYLngQ">https://www.youtube.com/watch?v=7_kiWYYLngQ</a>
 </div>
 </div>
 <div id="ref-wikipedia_collatz_conjecture" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Collatz conjecture — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Collatz_conjecture">https://en.wikipedia.org/wiki/Collatz_conjecture</a>
 </div>
 </div>
