@@ -1,13 +1,11 @@
 ::: {#sol-divisors-counterexamples}
 
-Each number below is in one [truth set](#def-truth-set) but not in another,
-so by @thm-truth-sets-implication the first [predicate](#def-predicate) does not [imply](#def-implies) the second for every $n$:
+A [counterexample](#def-counterexample) makes the first [predicate](#def-predicate) of an [implication](#def-implies) true and the second false,
+so it is in the [truth set](#def-truth-set) of the first but not of the second.
+Three numbers are enough:
 
-- $3$ makes $P(n)$ true and both $Q(n)$ and $R(n)$ false,
-  so $P(n)$ does not imply $Q(n)$ or $R(n)$ for every $n$.
-- $1$ makes $Q(n)$ and $R(n)$ true and $P(n)$ false, since $1$ is not [prime](#def-prime),
-  so neither $Q(n)$ nor $R(n)$ implies $P(n)$ for every $n$.
-- $32$ makes $Q(n)$ true and $R(n)$ false,
-  so $Q(n)$ does not imply $R(n)$ for every $n$.
+- $3$ is a counterexample to "$P(n)$ [implies](#def-implies) $Q(n)$" and to "$P(n)$ implies $R(n)$";
+- $1$, which is not [prime](#def-prime), is a counterexample to "$Q(n)$ implies $P(n)$" and to "$R(n)$ implies $P(n)$";
+- $32$ is a counterexample to "$Q(n)$ implies $R(n)$".
 
 :::
