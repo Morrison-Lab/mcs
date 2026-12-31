@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-31 11:13:47 (PST)
+Last modified: 2026-12-31 11:30:52 (PST)
 
 > **NOTE:**
 >
@@ -31,9 +31,8 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > - show that two [propositions](../chapters/propositional-logic.llms.md#def-proposition) are [logically equivalent](#def-logically-equivalent) with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table);
 > - decide whether a proposition is a [tautology](#def-tautology) or a [contradiction](#def-contradiction);
 > - rewrite a proposition with [De Morgan’s laws](#thm-de-morgan-logic), the [distributive laws](#thm-distributive), and [double negation](#thm-double-negation);
-> - [negate a conditional](#thm-negate-conditional);
-> - rewrite a proposition with [NAND](#def-nand) alone;
-> - [negate a quantified proposition](#thm-negate-quantifiers) by moving the negation past each [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier).
+> - negate a [conditional](#thm-negate-conditional), a [“for all”](#thm-negate-quantifiers), or a [“there exists”](#thm-negate-existential);
+> - rewrite a proposition with [NAND](#def-nand) alone.
 
 > **NOTE:**
 >
@@ -86,7 +85,9 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (**$P \Rightarrow Q$ is logically equivalent to $\neg P \lor Q$) Adding a column for $\neg P \lor Q$ to the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of [Example: A truth table for](../chapters/propositional-logic.llms.md#exm-truth-table) $P \Rightarrow Q$ gives:
+> **Example 1 (**$P \Rightarrow Q$ is logically equivalent to $\neg P \lor Q$)  
+>
+> Compare the last two columns of the [truth table](../chapters/propositional-logic.llms.md#def-truth-table):
 >
 > | $P$ | $Q$ | $\neg P$ | $\neg P \lor Q$ | $P \Rightarrow Q$ |
 > |:---:|:---:|:--------:|:---------------:|:-----------------:|
@@ -103,14 +104,15 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Notation for logical equivalence).
+> *Remark 1* (Notation for logical equivalence). $A \equiv B$, read “$A$ is [logically equivalent](#def-logically-equivalent) to $B$”, is a claim about $A$ and $B$, not a new [proposition](../chapters/propositional-logic.llms.md#def-proposition) built from them with a logical connective ([Definition: Logical connective](../chapters/propositional-logic.llms.md#def-logical-connective)). Some books write $A \Leftrightarrow B$ or $A \iff B$ for it instead, which is easy to confuse with the biconditional ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)); these notes use $\equiv$.
+
+> **NOTE:**
 >
-> $A \equiv B$, read “$A$ is [logically equivalent](#def-logically-equivalent) to $B$”, is a claim about $A$ and $B$, not a new [proposition](../chapters/propositional-logic.llms.md#def-proposition) built from them with a logical connective ([Definition: Logical connective](../chapters/propositional-logic.llms.md#def-logical-connective)). Some books write $A \Leftrightarrow B$ or $A \iff B$ for it instead, which is easy to confuse with the biconditional ([Definition: If and only if, iff](../chapters/propositional-logic.llms.md#def-iff)); these notes use $\equiv$.
+> *Remark 2* (Equivalent propositions can be different propositions). Some books write “$A$ is [logically equivalent](#def-logically-equivalent) to $B$” as $A = B$ [\[4, Sec. 2.6\]](#ref-hammack2018book). These notes do not, because an equals sign would say that $A$ and $B$ are the same [proposition](../chapters/propositional-logic.llms.md#def-proposition). $\neg \neg P$ and $P$ have the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value) in every row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), but they are different propositions: the first is built from the second with two [negations](../chapters/propositional-logic.llms.md#def-not).
+
+> **NOTE:**
 >
-> Other books write $A = B$ [\[4, Sec. 2.6\]](#ref-hammack2018book). These notes do not, for two reasons:
->
-> - An equals sign would say that $A$ and $B$ are the same proposition. $\neg \neg P$ and $P$ have the same truth value in every row, but they are different propositions: the first is built from the second with two [negations](../chapters/propositional-logic.llms.md#def-not).
-> - A proposition can contain an equals sign of its own. In $((1 + 1 = 2) \land P) \equiv (P \land (1 + 1 = 2))$, the sign $\equiv$ shows where one proposition ends and the other begins. A third equals sign in its place would look like part of a proposition.
+> *Remark 3* (A proposition can contain an equals sign). These notes write $\equiv$, not $=$, for [logical equivalence](#def-logically-equivalent), because a [proposition](../chapters/propositional-logic.llms.md#def-proposition) can contain an equals sign. In $((1 + 1 = 2) \land P) \equiv (P \land (1 + 1 = 2))$, the sign $\equiv$ shows where one proposition ends and the other begins. A third equals sign in place of $\equiv$ would look like part of a proposition.
 
 > **NOTE:**
 >
@@ -195,7 +197,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Contradictions in proofs). A proof by contradiction is named for this kind of proposition: it assumes the negation of what it proves, and derives a contradiction ([Definition 3](#def-contradiction)), such as $Q \land \neg Q$.
+> *Remark 4* (Contradictions in proofs). A proof by contradiction is named for this kind of proposition: it assumes the negation of what it proves, and derives a contradiction ([Definition 3](#def-contradiction)), such as $Q \land \neg Q$.
 
 > **NOTE:**
 >
@@ -213,7 +215,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 >
 > **Example 6 (A tautological biconditional)**  
 >
-> [Example 1](#exm-logically-equivalent) showed that $P \Rightarrow Q$ and $\neg P \lor Q$ are [logically equivalent](#def-logically-equivalent). Adding a column for the biconditional to its [truth table](../chapters/propositional-logic.llms.md#def-truth-table) gives:
+> $P \Rightarrow Q$ and $\neg P \lor Q$ are [logically equivalent](#def-logically-equivalent). So their [biconditional](../chapters/propositional-logic.llms.md#def-biconditional) is a [tautology](#def-tautology), as [Theorem 2](#thm-equivalence-iff) says: its column in [Table 1](#tbl-equivalence-iff) is always T.
 >
 > | $P$ | $Q$ | $\neg P \lor Q$ | $P \Rightarrow Q$ | $(P \Rightarrow Q) \Leftrightarrow (\neg P \lor Q)$ |
 > |:--:|:--:|:--:|:--:|:--:|
@@ -222,7 +224,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > | F | T | T | T | T |
 > | F | F | T | T | T |
 >
-> The last column is true in every row, so the biconditional is a [tautology](#def-tautology), as [equivalence as a tautological biconditional](#thm-equivalence-iff) says it must be.
+> Table 1: The [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $(P \Rightarrow Q) \Leftrightarrow (\neg P \lor Q)$.
 
 > **NOTE:**
 >
@@ -230,20 +232,16 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 5*. Yes: “or” distributes over “and”. $A \lor (B \land C)$ and $(A \lor B) \land (A \lor C)$ are true where $A$ is true. Where $A$ is false, their columns of the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) agree:
 >
 > | $A$ | $B$ | $C$ | $B \land C$ | $A \lor (B \land C)$ | $A \lor B$ | $A \lor C$ | $(A \lor B) \land (A \lor C)$ |
 > |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-> | T | T | T | T | T | T | T | T |
-> | T | T | F | F | T | T | T | T |
-> | T | F | T | F | T | T | T | T |
-> | T | F | F | F | T | T | T | T |
 > | F | T | T | T | T | T | T | T |
 > | F | T | F | F | F | T | F | F |
 > | F | F | T | F | F | F | T | F |
 > | F | F | F | F | F | F | F | F |
 >
-> Yes: the fifth and last columns match in every row. Addition does not distribute over multiplication in arithmetic: $1 + 2 \cdot 3 = 7$, but $(1 + 2)(1 + 3) = 12$. But “or” distributes over “and”.
+> Table 2: [Truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $A \lor (B \land C)$ and $(A \lor B) \land (A \lor C)$: the rows where $A$ is false
 
 > **NOTE:**
 >
@@ -290,7 +288,11 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Checking an equivalence in Racket). A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, [`for*/and`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29 "for*/and in the Racket documentation") runs its body for every combination of `p` and `q`, and returns `#f` as soon as the body returns `#f`, and `#t` if it never does:
+> *Remark 5* (Addition does not distribute over multiplication). “And” and “or” each distribute over the other, as [Theorem 3](#thm-distributive) says. Arithmetic is different. Multiplication distributes over addition, but addition does not distribute over multiplication: $1 + 2 \cdot 3 = 7$, but $(1 + 2)(1 + 3) = 12$.
+
+> **NOTE:**
+>
+> *Remark 6* (Checking an equivalence in Racket). A truth table is a loop over every combination of truth values, so a program can check an equivalence. In Racket, [`for*/and`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%2A%2Fand%29%29 "for*/and in the Racket documentation") runs its body for every combination of `p` and `q`, and returns `#f` as soon as the body returns `#f`, and `#t` if it never does:
 >
 > ``` racket
 > (for*/and ([p '(#t #f)]
@@ -299,7 +301,13 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > ; #t
 > ```
 >
-> The result agrees with [Exercise 2](#exr-absorption). With a new body, the same loop checks whether the two statements of [Exercise 4](#exr-not-and) are equivalent:
+> The result agrees with [Exercise 2](#exr-absorption).
+
+> **NOTE:**
+>
+> *Remark 7* (Racket can show that two propositions are not equivalent).
+>
+> The loop of [Remark 6](#rem-racket-equivalence) tests whether two [propositions](../chapters/propositional-logic.llms.md#def-proposition) are [logically equivalent](#def-logically-equivalent). With a new body, the loop compares the two propositions of [Exercise 4](#exr-not-and):
 >
 > ``` racket
 > (for*/and ([p '(#t #f)]
@@ -308,7 +316,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > ; #f
 > ```
 >
-> This result agrees with [Exercise 4](#exr-not-and).
+> The value `#f` says that they differ in some row, so they are not equivalent.
 
 # 2 Negation
 
@@ -377,7 +385,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Each side is built from $P$ and $Q$, so by [Definition 1](#def-logically-equivalent) it is enough to compare the two sides in each of the four rows of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table):
+> *Proof* (De Morgan’s law for a conjunction). Each side of the law is built from $P$ and $Q$, so by [Definition 1](#def-logically-equivalent) it is enough to compare the two sides in each of the four rows of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table):
 >
 > | $P$ | $Q$ | $\neg (P \land Q)$ | $\neg P \lor \neg Q$ |
 > |:---:|:---:|:------------------:|:--------------------:|
@@ -398,7 +406,11 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Not both coordinates positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a conjunction](#thm-de-morgan-logic), “not ($x > 0$ and $y > 0$)” is logically equivalent to “$x \le 0$ or $y \le 0$”. The plot that follows shades the points $(x, y)$ where both sentences are true: every point except those with both coordinates positive.
+> **Example 12 (Not both coordinates positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a conjunction](#thm-de-morgan-logic), “not ($x > 0$ and $y > 0$)” is logically equivalent to “$x \le 0$ or $y \le 0$”.
+
+> **NOTE:**
+>
+> **Example 13 (Not both positive, as a plot)** [The example about two coordinates](#exm-de-morgan-conjunction) has the sentence “$x \le 0$ or $y \le 0$”, which is true at the shaded points $(x, y)$: every point except those with both coordinates positive.
 >
 > Show code
 >
@@ -421,7 +433,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 >   ggplot2::geom_hline(yintercept = 0) +
 >   ggplot2::geom_vline(xintercept = 0) +
 >   ggplot2::coord_equal() +
->   ggplot2::labs(x = "x", y = "y")
+>   ggplot2::labs(x = "First coordinate, x", y = "Second coordinate, y")
 >
 > region_plot
 > ```
@@ -436,7 +448,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Each side is built from $P$ and $Q$, so by [Definition 1](#def-logically-equivalent) it is enough to compare the two sides in each of the four rows of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table):
+> *Proof* (De Morgan’s law for a disjunction). Each side of the law is built from $P$ and $Q$, so by [Definition 1](#def-logically-equivalent) it is enough to compare the two sides in each of the four rows of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table):
 >
 > | $P$ | $Q$ | $\neg (P \lor Q)$ | $\neg P \land \neg Q$ |
 > |:---:|:---:|:-----------------:|:---------------------:|
@@ -449,7 +461,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Neither coordinate positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a disjunction](#thm-de-morgan-disjunction), “not ($x > 0$ or $y > 0$)” is logically equivalent to “$x \le 0$ and $y \le 0$”.
+> **Example 14 (Neither coordinate positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a disjunction](#thm-de-morgan-disjunction), “not ($x > 0$ or $y > 0$)” is logically equivalent to “$x \le 0$ and $y \le 0$”.
 
 > **NOTE:**
 >
@@ -479,7 +491,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (When a search claim fails)** The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” ([Theorem 8](#thm-negate-conditional)).
+> **Example 15 (When a search claim fails)** The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” ([Theorem 8](#thm-negate-conditional)).
 
 > **NOTE:**
 >
@@ -489,7 +501,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Proof*.
+> *Proof* (A conditional without the arrow).
 >
 > 1.  By [double negation](#thm-double-negation), $P \Rightarrow Q \equiv \neg \neg (P \Rightarrow Q)$.
 > 2.  By [negating a conditional](#thm-negate-conditional) and [replacing a part by an equivalent part](#thm-substitution-logic), $\neg \neg (P \Rightarrow Q) \equiv \neg (P \land \neg Q)$.
@@ -498,7 +510,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (A rule as an “or”)** By [Corollary 1](#cor-conditional-as-or), “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.
+> **Example 16 (A rule as an “or”)** By [Corollary 1](#cor-conditional-as-or), “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.
 
 # 3 One connective that builds the others
 
@@ -513,7 +525,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (The truth table of NAND)**  
+> **Example 17 (The truth table of NAND)**  
 >
 > By [Equation 2](#eq-nand), the column for $P \uparrow Q$ is the column for $P \land Q$ with each value flipped:
 >
@@ -524,9 +536,13 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > |  F  |  T  |      F      |       T        |
 > |  F  |  F  |      F      |       T        |
 >
-> Table 1: The [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of [NAND](#def-nand) for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$. T is true and F is false.
+> Table 3: The [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of [NAND](#def-nand) for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$. T is true and F is false.
+
+> **NOTE:**
 >
-> For example, “the door is locked [NAND](#def-nand) the alarm is on” is false only when the door is locked and the alarm is on.
+> **Example 18 (NAND in a sentence)**  
+>
+> “The door is locked [NAND](#def-nand) the alarm is on” is false only when the door is locked and the alarm is on. It is true in the other three cases.
 
 > **NOTE:**
 >
@@ -545,7 +561,7 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > |  T  |      T      |       F        |    F     |
 > |  F  |      F      |       T        |    T     |
 >
-> Table 2: The [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $P \uparrow P$ beside that of $\neg P$. T is true and F is false.
+> Table 4: The [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $P \uparrow P$ beside that of $\neg P$. T is true and F is false.
 >
 > The columns for $P \uparrow P$ and $\neg P$ agree in both rows, so $P \uparrow P$ is [logically equivalent](#def-logically-equivalent) to [not](../chapters/propositional-logic.llms.md#def-not) $P$.
 
@@ -562,20 +578,20 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Each step gives its reason at its right: “substitution” is [Theorem 5](#thm-substitution-logic), replacing a part by an equivalent part, “De Morgan” is [Theorem 6](#thm-de-morgan-logic), and “not” is the first line of [Equation 3](#eq-nand-universal).
->
-> **Not.** $P \land P$ has the truth value of $P$ in each row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), so
+> *Proof* (“Not” written with NAND). $P \land P$ has the [truth value](../chapters/propositional-logic.llms.md#def-truth-value) of $P$ in each row of a [truth table](../chapters/propositional-logic.llms.md#def-truth-table). So $P \land P$ can be replaced by $P$:
 >
 > $$\begin{aligned}
 > P \uparrow P
 > &\equiv \neg (P \land P)
 > && \text{(NAND)} \\
 > &\equiv \neg P
-> && \text{(substitution)}
+> && \text{(replacing } P \land P \text{)}
 > \end{aligned}
 > \tag{4}$$
+
+> **NOTE:**
 >
-> **And.** By the line for not, with $P \uparrow Q$ in place of $P$:
+> *Proof* (“And” written with NAND). The first step is [Equation 4](#eq-nand-not-proof) with $P \uparrow Q$ in place of $P$:
 >
 > $$\begin{aligned}
 > (P \uparrow Q) \uparrow (P \uparrow Q)
@@ -587,8 +603,10 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > && \text{(double negation)}
 > \end{aligned}
 > \tag{5}$$
+
+> **NOTE:**
 >
-> **Or.**
+> *Proof* (“Or” written with NAND). The first step uses [Equation 4](#eq-nand-not-proof) twice, and the third step uses [Theorem 6](#thm-de-morgan-logic):
 >
 > $$\begin{aligned}
 > (P \uparrow P) \uparrow (Q \uparrow Q)
@@ -628,7 +646,11 @@ Last modified: 2026-12-31 11:13:47 (PST)
 > \end{aligned}
 > \tag{7}$$
 >
-> The last step is the line for not in [Theorem 9](#thm-nand-universal), applied to $Q$. Writing $P \Rightarrow Q$ as $\neg P \lor Q$ and applying [Theorem 9](#thm-nand-universal) line by line gives $((P \uparrow P) \uparrow (P \uparrow P)) \uparrow (Q \uparrow Q)$ instead, which is also correct but uses five $\uparrow$.
+> The last step is the line for not in [Theorem 9](#thm-nand-universal), applied to $Q$.
+
+> **NOTE:**
+>
+> *Remark 8* (A longer way to write a conditional with NAND). There is more than one way to write $P \Rightarrow Q$ with [NAND](#def-nand) alone. Writing it as $\neg P \lor Q$ and applying [Theorem 9](#thm-nand-universal) line by line gives $((P \uparrow P) \uparrow (P \uparrow P)) \uparrow (Q \uparrow Q)$. This longer [proposition](../chapters/propositional-logic.llms.md#def-proposition) is equivalent to $P \Rightarrow Q$, but it uses five $\uparrow$, and the answer of [Solution 9](#sol-nand-implies) uses two.
 
 # 4 Negating quantified propositions
 
@@ -674,25 +696,29 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Reading $\equiv$ between quantified propositions). In [Theorem 10](#thm-negate-quantifiers), and in [Theorem 11](#thm-negate-existential), the symbol $\equiv$ means “has the same truth value as”, for every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ with [domain of discourse](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) $S$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as in [Definition 1](#def-logically-equivalent), cannot show that either law holds. It does not look inside a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier), so it treats $\forall x \in S, P(x)$ and $\exists x \in S, \neg P(x)$ as two separate [propositions](../chapters/propositional-logic.llms.md#def-proposition), and one of its rows makes both of them true. In that row, $\neg (\forall x \in S, P(x))$ is false and $\exists x \in S, \neg P(x)$ is true, so the first law fails there. In the same way, the second law fails in a row where $\exists x \in S, P(x)$ and $\forall x \in S, \neg P(x)$ are both true. The definitions of the two quantifiers show that neither row ever happens.
+> *Remark 9* (Reading $\equiv$ between quantified propositions). In [Theorem 10](#thm-negate-quantifiers), and in [Theorem 11](#thm-negate-existential), the symbol $\equiv$ means “has the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value) as”, for every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ with [domain of discourse](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) $S$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as in [Definition 1](#def-logically-equivalent), cannot show that either law holds. It does not look inside a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier), so it treats $\forall x \in S, P(x)$ and $\exists x \in S, \neg P(x)$ as two separate [propositions](../chapters/propositional-logic.llms.md#def-proposition), with nothing to link their truth values.
 
 > **NOTE:**
 >
-> **Example 17 (No non-negative integer is a square root of 2)** By [Theorem 11](#thm-negate-existential), $\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)$ has the same truth value as $\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2$.
+> *Remark 10* (Truth table rows that never happen). A [truth table](../chapters/propositional-logic.llms.md#def-truth-table) treats $\forall x \in S, P(x)$ and $\exists x \in S, \neg P(x)$ as separate [propositions](../chapters/propositional-logic.llms.md#def-proposition), so one of its rows makes both of them true. In that row, $\neg (\forall x \in S, P(x))$ is false but $\exists x \in S, \neg P(x)$ is true, so the law of [Theorem 10](#thm-negate-quantifiers) fails there. In the same way, the law of [Theorem 11](#thm-negate-existential) fails in a row where $\exists x \in S, P(x)$ and $\forall x \in S, \neg P(x)$ are both true. The meanings of [“for all”](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) and [“there exists”](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) show that neither row ever happens.
 
 > **NOTE:**
 >
-> *Remark 5* (How the two quantifier laws relate). De Morgan’s laws for a [universal quantifier](#thm-negate-quantifiers) and an [existential quantifier](#thm-negate-existential) are one rule seen from each side: negating a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) swaps $\forall$ and $\exists$ and moves the [negation](../chapters/propositional-logic.llms.md#def-not) onto the [predicate](../chapters/propositional-logic.llms.md#def-predicate). De Morgan’s laws for a [conjunction](#thm-de-morgan-logic) and a [disjunction](#thm-de-morgan-disjunction) of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole [set](../chapters/sets.llms.md#def-set) of them.
+> **Example 19 (No non-negative integer is a square root of 2)** By [Theorem 11](#thm-negate-existential), $\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)$ has the same truth value as $\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2$.
 
 > **NOTE:**
 >
-> **Example 18 (Negating “every integer is even”)**  
+> *Remark 11* (How the two quantifier laws relate). De Morgan’s laws for a [universal quantifier](#thm-negate-quantifiers) and an [existential quantifier](#thm-negate-existential) are one rule seen from each side: negating a [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) swaps $\forall$ and $\exists$ and moves the [negation](../chapters/propositional-logic.llms.md#def-not) onto the [predicate](../chapters/propositional-logic.llms.md#def-predicate). De Morgan’s laws for a [conjunction](#thm-de-morgan-logic) and a [disjunction](#thm-de-morgan-disjunction) of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole [set](../chapters/sets.llms.md#def-set) of them.
+
+> **NOTE:**
+>
+> **Example 20 (Negating “every integer is even”)**  
 >
 > Let $S$ be the [integers](../chapters/sets.llms.md#def-integers), and let $P(x)$ be “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”. By [De Morgan’s law for a universal quantifier](#thm-negate-quantifiers), $\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)$: the [negation](../chapters/propositional-logic.llms.md#def-not) of “every [integer](../chapters/sets.llms.md#def-integers) is even” is “some integer is not even”. By [De Morgan’s law for an existential quantifier](#thm-negate-existential), $\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)$: the negation of “some integer is even” is “no integer is even”.
 
 > **NOTE:**
 >
-> *Remark 6* (De Morgan’s laws for quantifiers).
+> *Remark 12* (De Morgan’s laws for quantifiers).
 >
 > On a finite set $S = \{a, b\}$, $\forall x \in S, P(x)$ has the same truth value as $P(a) \land P(b)$, and $\exists x \in S, P(x)$ has the same truth value as $P(a) \lor P(b)$, so [Theorem 10](#thm-negate-quantifiers) and [Theorem 11](#thm-negate-existential) are De Morgan’s laws for a conjunction and a disjunction ([Theorem 6](#thm-de-morgan-logic), [Theorem 7](#thm-de-morgan-disjunction)) applied to $P(a)$ and $P(b)$.
 >
@@ -700,14 +726,16 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (Pushing a negation inward). To negate a proposition built with $\neg$, $\land$, $\lor$, $\Rightarrow$ and quantifiers, move the $\neg$ inward one step at a time:
+> *Remark 13* (Pushing a negation inward). To negate a [proposition](../chapters/propositional-logic.llms.md#def-proposition) built with $\neg$, $\land$, $\lor$, $\Rightarrow$, and [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier), move the $\neg$ inward one step at a time:
 >
-> - across a quantifier, with [Theorem 10](#thm-negate-quantifiers) or [Theorem 11](#thm-negate-existential), which swap $\forall$ and $\exists$;
-> - across $\land$ or $\lor$, with De Morgan’s laws ([Theorem 6](#thm-de-morgan-logic), [Theorem 7](#thm-de-morgan-disjunction));
-> - across $\Rightarrow$, with [Theorem 8](#thm-negate-conditional);
-> - across another $\neg$, with double negation ([Theorem 4](#thm-double-negation)).
+> - across a quantifier, swap $\forall$ and $\exists$ ([Theorem 10](#thm-negate-quantifiers), [Theorem 11](#thm-negate-existential));
+> - across $\land$ or $\lor$, use De Morgan’s laws ([Theorem 6](#thm-de-morgan-logic), [Theorem 7](#thm-de-morgan-disjunction));
+> - across $\Rightarrow$, use [Theorem 8](#thm-negate-conditional);
+> - across another $\neg$, use [Theorem 4](#thm-double-negation).
+
+> **NOTE:**
 >
-> Stop when every $\neg$ sits in front of a proposition with no connective or quantifier inside it. The result is easier to read and to check than a $\neg$ in front of the whole proposition.
+> *Remark 14* (Stop pushing a negation inward at the simplest propositions). Repeat the steps of [Remark 13](#rem-negation-procedure) until every $\neg$ sits in front of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) with no [connective](../chapters/propositional-logic.llms.md#def-logical-connective) or [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier) inside it. The final proposition is easier to read and to check than the [negation](../chapters/propositional-logic.llms.md#def-not) you started with.
 
 > **NOTE:**
 >
@@ -717,7 +745,21 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 > **NOTE:**
 >
-> *Solution 11*. Push the negation inward, from the outside in. First, by [Theorem 10](#thm-negate-quantifiers), the negation has the truth value of $$\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).$$ For each word $s$, [Theorem 11](#thm-negate-existential) says that $\neg (\exists t \in W,\ s t \text{ is a palindrome})$ has the truth value of $\forall t \in W,\ s t \text{ is not a palindrome}$. These have the same truth value for every $s$, so the $\exists s$ propositions built from them do too ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)), and the negation has the truth value of $$\exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.$$ In English: some word cannot be made into a palindrome by adding letters at its end.
+> *Solution 11*. First, [negate the “for all”](#thm-negate-quantifiers):
+>
+> $$\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
+> \tag{8}$$
+>
+> Then [negate the “there exists”](#thm-negate-existential) inside:
+>
+> $$\exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
+> \tag{9}$$
+>
+> In English: some word cannot be made into a palindrome by adding letters at its end.
+
+> **NOTE:**
+>
+> *Remark 15* (Negating inside a quantifier). The second step of [Solution 11](#sol-palindrome) changes the part of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) after $\exists s \in W$. For each word $s$ in the [set](../chapters/sets.llms.md#def-set) $W$ of [Exercise 11](#exr-palindrome), [Theorem 11](#thm-negate-existential) says that $\neg (\exists t \in W,\ s t \text{ is a palindrome})$ and $\forall t \in W,\ s t \text{ is not a palindrome}$ have the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value). So the $\exists s$ propositions built from them have the same truth value too, by what the [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) $\exists$ says.
 
 > **NOTE:**
 >
@@ -734,26 +776,51 @@ Last modified: 2026-12-31 11:13:47 (PST)
 
 # 5 Summary of logical equivalences
 
-[Table 3](#tbl-logical-equivalences) collects the [logical equivalences](#def-logically-equivalent) used most often in [proofs](../chapters/direct-proof.llms.md#def-proof), with the names most sources give them [\[1\]](#ref-wikipedia_logical_equivalence). The last column names the [result](../chapters/direct-proof.llms.md#def-result) or exercise on these pages that shows each one. A row with no result there can be checked with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as [Definition 1](#def-logically-equivalent) describes and [Exercise 2](#exr-absorption) does for the first absorption law.
+[Table 5](#tbl-logical-equivalences) and the tables after it collect the [logical equivalences](#def-logically-equivalent) used most often in [proofs](../chapters/direct-proof.llms.md#def-proof), with the names most sources give them [\[1\]](#ref-wikipedia_logical_equivalence). The last column of each table names the [result](../chapters/direct-proof.llms.md#def-result) or exercise on these pages that shows each equivalence. A row with no result there can be checked with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as [Definition 1](#def-logically-equivalent) describes and [Exercise 2](#exr-absorption) does for the first absorption law.
 
 | Name | Equivalences | Shown in |
 |:---|:---|:---|
 | Identity laws | $(P \land T) \equiv P$; $(P \lor F) \equiv P$ | a truth table |
 | Domination laws | $(P \lor T) \equiv T$; $(P \land F) \equiv F$ | a truth table |
 | Idempotent laws | $(P \land P) \equiv P$; $(P \lor P) \equiv P$ | a truth table |
+
+Table 5: Laws for one [proposition](../chapters/propositional-logic.llms.md#def-proposition) $P$, a [tautology](#def-tautology) $T$, and a [contradiction](#def-contradiction) $F$
+
+| Name | Equivalences | Shown in |
+|:---|:---|:---|
 | Double [negation](../chapters/propositional-logic.llms.md#def-not) | $\neg \neg P \equiv P$ | [Theorem 4](#thm-double-negation) |
-| Commutative laws | $(P \land Q) \equiv (Q \land P)$; $(P \lor Q) \equiv (Q \lor P)$ | a truth table |
-| Associative laws | $((P \land Q) \land R) \equiv (P \land (Q \land R))$; $((P \lor Q) \lor R) \equiv (P \lor (Q \lor R))$ | a truth table |
-| Distributive laws | $(P \land (Q \lor R)) \equiv ((P \land Q) \lor (P \land R))$; $(P \lor (Q \land R)) \equiv ((P \lor Q) \land (P \lor R))$ | [Theorem 3](#thm-distributive) |
+| Negation laws | $(P \lor \neg P) \equiv T$; $(P \land \neg P) \equiv F$ | a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) |
 | De Morgan’s laws | $\neg (P \land Q) \equiv (\neg P \lor \neg Q)$; $\neg (P \lor Q) \equiv (\neg P \land \neg Q)$ | [Theorem 6](#thm-de-morgan-logic), [Theorem 7](#thm-de-morgan-disjunction) |
+
+Table 6: Laws with $\neg$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, a [tautology](#def-tautology) $T$, and a [contradiction](#def-contradiction) $F$
+
+| Name | Equivalences | Shown in |
+|:---|:---|:---|
+| Commutative laws | $(P \land Q) \equiv (Q \land P)$; $(P \lor Q) \equiv (Q \lor P)$ | a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) |
 | Absorption laws | $(P \lor (P \land Q)) \equiv P$; $(P \land (P \lor Q)) \equiv P$ | [Exercise 2](#exr-absorption) (the first law) |
-| Negation laws | $(P \lor \neg P) \equiv T$; $(P \land \neg P) \equiv F$ | a truth table |
+
+Table 7: Laws with $\land$ and $\lor$, for two [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
+
+| Name | Equivalences | Shown in |
+|:---|:---|:---|
+| Associative laws | $((P \land Q) \land R) \equiv (P \land (Q \land R))$; $((P \lor Q) \lor R) \equiv (P \lor (Q \lor R))$ | a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) |
+| [Distributive laws](#thm-distributive) | $(P \land (Q \lor R)) \equiv ((P \land Q) \lor (P \land R))$; $(P \lor (Q \land R)) \equiv ((P \lor Q) \land (P \lor R))$ | [Theorem 3](#thm-distributive) |
+
+Table 8: Laws with $\land$ and $\lor$, for three [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$, $Q$, and $R$
+
+| Name | Equivalences | Shown in |
+|:---|:---|:---|
 | [Conditional](../chapters/propositional-logic.llms.md#def-implication) as a disjunction | $(P \Rightarrow Q) \equiv (\neg P \lor Q)$ | [Corollary 1](#cor-conditional-as-or) |
 | Negated conditional | $\neg (P \Rightarrow Q) \equiv (P \land \neg Q)$ | [Theorem 8](#thm-negate-conditional) |
-| [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [Theorem: A conditional is equivalent to its contrapositive](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
-| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [Theorem: A biconditional is two conditionals](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
 
-Table 3: Logical equivalences, where $P$, $Q$, and $R$ are [propositions](../chapters/propositional-logic.llms.md#def-proposition), $T$ is a [tautology](#def-tautology), and $F$ is a [contradiction](#def-contradiction)
+Table 9: Laws that rewrite $\Rightarrow$ with $\neg$, $\lor$, and $\land$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
+
+| Name | Equivalences | Shown in |
+|:---|:---|:---|
+| [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [contrapositive theorem](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
+| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two [conditionals](../chapters/propositional-logic.llms.md#def-implication) | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [biconditional theorem](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
+
+Table 10: More laws with $\Rightarrow$ and $\Leftrightarrow$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
 
 # Definitions on this page
 
