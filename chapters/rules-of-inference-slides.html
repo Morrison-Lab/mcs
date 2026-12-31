@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:30:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 11:52:15 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -487,16 +487,15 @@
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="#/def-logical-entailment">logical entailment</a>, <span class="math inline">\(P\)</span> <a href="#/def-logical-entailment">entails</a> <span class="math inline">\(Q\)</span> exactly when every choice of values that makes <span class="math inline">\(P\)</span> true also makes <span class="math inline">\(Q\)</span> true. That is, no choice of values makes <span class="math inline">\(P\)</span> true and <span class="math inline">\(Q\)</span> false. By the definition of <a href="../chapters/propositional-logic.html#def-implies">“implies”</a>, <span class="math inline">\(P \Rightarrow Q\)</span> is false exactly when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false. So <span class="math inline">\(P\)</span> entails <span class="math inline">\(Q\)</span> exactly when no choice of values makes <span class="math inline">\(P \Rightarrow Q\)</span> false.</p>
 </div>
 </section><section class="slide level2"><div id="exm-entailment-implication" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Entailment with and without a tautology)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (An entailment that comes from a tautology)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the forms of propositions, which a picture would not show -->
-<p>By <a href="#/thm-entailment-implication" class="quarto-xref">Theorem&nbsp;1</a>, both of these <a href="#/def-logical-entailment">entailments</a> hold because an <a href="../chapters/propositional-logic.html#def-implication">implication</a> has no exception:</p>
-<ul>
-<li>
-<strong>The form rules out an exception.</strong> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, <span class="math inline">\(P \land Q\)</span> <a href="#/def-logical-entailment">entails</a> <span class="math inline">\(P\)</span>. <span class="math inline">\((P \land Q) \Rightarrow P\)</span> is true in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, so it is a <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a>.</li>
-<li>
-<strong>The meaning of the symbols rules out an exception.</strong> “<span class="math inline">\(x &gt; 2\)</span>” entails “<span class="math inline">\(x &gt; 1\)</span>” (<a href="../chapters/propositional-logic.html#exm-implies-variable">Example: Implications about a variable</a>). The form <span class="math inline">\(P \Rightarrow Q\)</span> alone does not guarantee this entailment, because its truth table has a false row, where <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false. Every number greater than <span class="math inline">\(2\)</span> is greater than <span class="math inline">\(1\)</span>, so no value of <span class="math inline">\(x\)</span> reaches that row.</li>
-</ul>
-<p>So the second entailment holds although <span class="math inline">\(P \Rightarrow Q\)</span> is not a tautology.</p>
+<p>Let <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> be <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>. The <a href="../chapters/propositional-logic.html#def-implication">implication</a> <span class="math inline">\((P \land Q) \Rightarrow P\)</span> is true in every row of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, so the implication is a <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a>. No choice of <a href="../chapters/propositional-logic.html#def-truth-value">truth values</a> makes the implication false, so <span class="math inline">\(P \land Q\)</span> <a href="#/def-logical-entailment">entails</a> <span class="math inline">\(P\)</span>, as <a href="#/thm-entailment-implication">the theorem on entailment as implication</a> says.</p>
+</div>
+</section><section class="slide level2"><div id="exm-entailment-without-tautology" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (An entailment that does not come from a tautology)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares the forms of propositions, which a picture would not show -->
+<p>“<span class="math inline">\(x &gt; 2\)</span>” <a href="#/def-logical-entailment">entails</a> “<span class="math inline">\(x &gt; 1\)</span>” (<a href="../chapters/propositional-logic.html#exm-implies-variable">Example: Implications about a variable</a>), because every number greater than <span class="math inline">\(2\)</span> is greater than <span class="math inline">\(1\)</span>.</p>
+<p>The form of the <a href="../chapters/propositional-logic.html#def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span> does not guarantee this <a href="#/def-logical-entailment">entailment</a>: the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> of <span class="math inline">\(P \Rightarrow Q\)</span> has a false row, where <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, so <span class="math inline">\(P \Rightarrow Q\)</span> is not a <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a>. The meaning of “&gt;” rules out that row: no value of <span class="math inline">\(x\)</span> makes “<span class="math inline">\(x &gt; 2\)</span>” true and “<span class="math inline">\(x &gt; 1\)</span>” false.</p>
 </div>
 </section><section class="slide level2"><div id="rem-entailment-symbols" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Symbols for entailment). </span></p>
@@ -514,13 +513,13 @@
 <p>Let’s save <span class="math inline">\(\rightarrow\)</span> (<code>\rightarrow</code>) for <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">convergence</a> <a href="../chapters/direct-proof.html#def-result">results</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-implies-entails-authors" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Many logic texts separate “implies” from “entails”). </span>In these notes, “<span class="math inline">\(P(x)\)</span> <a href="#/def-logical-entailment">entails</a> <span class="math inline">\(Q(x)\)</span>” and “<span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> is true” are one claim (<a href="#/thm-entailment-implication" class="quarto-xref">Theorem&nbsp;1</a>). Logicians often keep the two words apart, for two reasons:</p>
-<ul>
-<li>
-<strong>What kind of claim each one is.</strong> The <a href="../chapters/propositional-logic.html#def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span> is one <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>, built with a <a href="../chapters/propositional-logic.html#def-logical-connective">connective</a>. “<span class="math inline">\(P\)</span> entails <span class="math inline">\(Q\)</span>” is a claim about two propositions, usually stated in a separate language that talks about them <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</li>
-<li>
-<strong>What may vary.</strong> In logic, <a href="#/def-logical-entailment">entailment</a> often means that the <a href="#/def-conclusion">conclusion</a> holds in every interpretation of the symbols that makes the <a href="#/def-premise">premises</a> true <span class="citation" data-cites="wikipedia_logical_consequence"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. If an interpretation may also change the meaning of “<span class="math inline">\(&gt;\)</span>”, then “<span class="math inline">\(x &gt; 2\)</span>” entails “<span class="math inline">\(x &gt; 1\)</span>” only after the facts about “<span class="math inline">\(&gt;\)</span>” are added as premises. These notes keep the usual meaning of “<span class="math inline">\(&gt;\)</span>” and vary only <span class="math inline">\(x\)</span>.</li>
-</ul>
+<p><span class="proof-title"><em>Remark 4</em> (Many logic texts separate “implies” from “entails”). </span></p>
+<!-- one-point-remark-ok: the second paragraph says why the texts differ from these notes -->
+<p>In these notes, “<span class="math inline">\(P(x)\)</span> <a href="#/def-logical-entailment">entails</a> <span class="math inline">\(Q(x)\)</span>” and “<span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> is true” are one claim (<a href="#/thm-entailment-implication" class="quarto-xref">Theorem&nbsp;1</a>).</p>
+<p>Logicians often keep the two words apart, because each word names a different kind of claim. The <a href="../chapters/propositional-logic.html#def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span> is one <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>, built with a <a href="../chapters/propositional-logic.html#def-logical-connective">connective</a>. “<span class="math inline">\(P\)</span> entails <span class="math inline">\(Q\)</span>” is a claim about two propositions, usually stated in a separate language that talks about them <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-entailment-interpretations" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Many logic texts test entailment under every meaning of the symbols). </span>Logicians also keep <a href="#/def-logical-entailment">entailment</a> apart from <a href="../chapters/propositional-logic.html#def-implication">implication</a> because of what may vary. In logic, entailment often means that the <a href="#/def-conclusion">conclusion</a> holds in every interpretation of the symbols that makes the <a href="#/def-premise">premises</a> true <span class="citation" data-cites="wikipedia_logical_consequence"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. If an interpretation may also change the meaning of “<span class="math inline">\(&gt;\)</span>”, then “<span class="math inline">\(x &gt; 2\)</span>” <a href="#/def-logical-entailment">entails</a> “<span class="math inline">\(x &gt; 1\)</span>” only after the facts about “<span class="math inline">\(&gt;\)</span>” are added as premises. These notes keep the usual meaning of “<span class="math inline">\(&gt;\)</span>” and vary only <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-entailment-or-implies" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Entailment from an “or” and an “if”)</strong></span> Let <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> be <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>.</p>
@@ -605,7 +604,7 @@ Table&nbsp;1: The <a href="../chapters/propositional-logic.html#def-truth-table"
 <p>A <strong>substitution instance</strong> of an <a href="#/def-argument-form">argument form</a> is a <a href="#/def-logical-argument">logical argument</a> made by putting a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> in place of each letter, the same proposition everywhere that letter appears <span class="citation" data-cites="wikipedia_substitution_logic"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. We also say that the logical argument has that form.</p>
 </div>
 </section><section class="slide level2"><div id="exm-argument-form" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The form of an argument)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (The form of an argument)</strong></span> &nbsp;</p>
 <!-- no-figure: the argument form is the display -->
 <p>The <a href="#/def-logical-argument">logical argument</a> of <a href="#/exm-logical-argument" class="quarto-xref">Example&nbsp;1</a> is a <a href="#/def-substitution-instance">substitution instance</a> of the <a href="#/def-argument-form">argument form</a></p>
 <p><span id="eq-argument-form-example"><span class="math display">\[
@@ -619,13 +618,13 @@ Table&nbsp;1: The <a href="../chapters/propositional-logic.html#def-truth-table"
 <p>A <strong>rule of inference</strong> is an <a href="#/def-argument-form">argument form</a> for which, in every <a href="#/def-substitution-instance">substitution instance</a>, the <a href="#/def-premise">premises</a> <a href="#/def-logical-entailment">logically entail</a> the <a href="#/def-conclusion">conclusion</a> <span class="citation" data-cites="wikipedia_rule_of_inference"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-modus-ponens-pattern" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Modus ponens)</strong></span> The <a href="#/def-logical-argument">argument</a> of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;1</a> has the <a href="#/def-argument-form">argument form</a> <span id="eqn-cc4f8466" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 9 (Modus ponens)</strong></span> The <a href="#/def-logical-argument">argument</a> of <a href="#/exr-valid-arguments" class="quarto-xref">Exercise&nbsp;1</a> has the <a href="#/def-argument-form">argument form</a> <span id="eqn-cc4f8466" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad P}{Q},
 \]</span></span> called modus ponens. It is a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;7</a>): by <a href="#/sol-valid-arguments" class="quarto-xref">Solution&nbsp;1</a>, its premises entail its conclusion for any propositions <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, not only for tests and builds.</p>
 <!-- no-figure: the argument form is the display -->
 </div>
 </section><section class="slide level2"><div id="exm-rule-of-inference" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A form that is not a rule of inference)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (A form that is not a rule of inference)</strong></span> &nbsp;</p>
 <!-- no-figure: the truth table row is the display -->
 <p>The <a href="#/def-argument-form">argument form</a></p>
 <p><span id="eqn-7f970f1d" class="equation-anchor-auto"><span class="math display">\[
@@ -633,49 +632,16 @@ Table&nbsp;1: The <a href="../chapters/propositional-logic.html#def-truth-table"
 \]</span></span></p>
 <p>is not a <a href="#/def-rule-of-inference">rule of inference</a>. In the row of the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> where <span class="math inline">\(P\)</span> is false and <span class="math inline">\(Q\)</span> is true, both <a href="#/def-premise">premises</a> are true, by the definition of <a href="../chapters/propositional-logic.html#def-implies">implies</a>, but the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(P\)</span> is false. For example, “if <span class="math inline">\(n = 2\)</span>, then <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>” and “<span class="math inline">\(n\)</span> is even” are both true for <span class="math inline">\(n = 4\)</span>, but “<span class="math inline">\(n = 2\)</span>” is false.</p>
 </div>
-</section><section class="slide level2 scrollable"><div id="thm-inference-rules" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Common rules of inference)</strong></span> For propositions <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, each of the following is a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;7</a>):</p>
-<ol type="1">
-<li>modus ponens: <span id="eqn-2b773c92" class="equation-anchor-auto"><span class="math display">\[
-\frac{P \Rightarrow Q, \quad P}{Q}
-\]</span></span>
-</li>
-<li>modus tollens: <span id="eqn-9dbe28aa" class="equation-anchor-auto"><span class="math display">\[
-\frac{P \Rightarrow Q, \quad \neg Q}{\neg P}
-\]</span></span>
-</li>
-<li>disjunctive syllogism: <span id="eqn-ab056150" class="equation-anchor-auto"><span class="math display">\[
-\frac{P \lor Q, \quad \neg P}{Q}
-\]</span></span>
-</li>
-<li>simplification: <span id="eqn-7ddc8d35" class="equation-anchor-auto"><span class="math display">\[
-\frac{P \land Q}{P}
-\]</span></span>
-</li>
-<li>conjunction: <span id="eqn-20ed5ddb" class="equation-anchor-auto"><span class="math display">\[
-\frac{P, \quad Q}{P \land Q}
-\]</span></span>
-</li>
-<li>addition: <span id="eqn-154f5ec2" class="equation-anchor-auto"><span class="math display">\[
-\frac{P}{P \lor Q}
-\]</span></span>
-</li>
-</ol>
-</div>
-</section><section class="slide level2"><div id="exm-slow-page-tollens" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Modus tollens on a slow page)</strong></span> “If the cache is warm, then the page loads in under a second” and “the page did not load in under a second” together give “the cache is not warm”, by modus tollens (<a href="#/thm-inference-rules" class="quarto-xref">Theorem&nbsp;2</a>).</p>
-<!-- no-figure: a one-step argument in words; nothing to plot -->
-</div>
 </section><section class="slide level2"><div id="thm-modus-ponens" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Modus ponens)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
-<p><span id="eqn-2b773c92-2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 2 (Modus ponens)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
+<p><span id="eqn-2b773c92" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad P}{Q}
 \]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="../chapters/propositional-logic.html#def-implies">implies</a>, <span class="math inline">\(P \Rightarrow Q\)</span> is false only when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false. Both <a href="#/def-premise">premises</a> are true, so <span class="math inline">\(P\)</span> is true and <span class="math inline">\(P \Rightarrow Q\)</span> is true. So <span class="math inline">\(Q\)</span> is not false, and the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(Q\)</span> is true.</p>
 </div>
-</section><section class="slide level2"><p><a href="#/fig-modus-ponens-table" class="quarto-xref">Figure&nbsp;1</a> checks modus ponens row by row, as the definition of <a href="#/def-logical-entailment">logical entailment</a> asks.</p>
+</section><section class="slide level2"><p><a href="#/fig-modus-ponens-table" class="quarto-xref">Figure&nbsp;1</a> checks modus ponens row by row, as <a href="#/def-logical-entailment">logical entailment</a> requires.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>rows <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">Q =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>), <span class="at">P =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>))</span>
 <span id="cb1-2"><a aria-label="2"></a>rows<span class="sc">$</span>implies <span class="ot">&lt;-</span> <span class="sc">!</span>rows<span class="sc">$</span>P <span class="sc">|</span> rows<span class="sc">$</span>Q</span>
 <span id="cb1-3"><a aria-label="3"></a>rows<span class="sc">$</span>row <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(rows))</span>
@@ -714,12 +680,12 @@ Table&nbsp;1: The <a href="../chapters/propositional-logic.html#def-truth-table"
 <span id="cb1-36"><a aria-label="36"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-modus-ponens-table" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-modus-ponens-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> of <a href="#/thm-modus-ponens" class="quarto-xref">Theorem&nbsp;3</a>. Only the shaded row makes both <a href="#/def-premise">premises</a> of modus ponens true. In that row the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(Q\)</span> is true too.
+Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> of <a href="#/thm-modus-ponens" class="quarto-xref">Theorem&nbsp;2</a>. Only the shaded row makes both <a href="#/def-premise">premises</a> of modus ponens true. In that row the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(Q\)</span> is true too.
 </figcaption><div aria-describedby="fig-modus-ponens-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each row is one choice of truth values for the propositions of Theorem&nbsp;3. Only the shaded row makes both premises of modus ponens true. In that row the conclusion Q is true too."><img data-src="rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png" alt="A grid with four rows, one for each choice of truth values of P and Q, and three columns: P, P implies Q, and Q. Each cell reads T for true or F for false. Only the row where P and Q are both true has T in both premise columns, P and P implies Q; that row is shaded, and its Q cell reads T." width="480"></a></p>
+<figure><p><a href="rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each row is one choice of truth values for the propositions of Theorem&nbsp;2. Only the shaded row makes both premises of modus ponens true. In that row the conclusion Q is true too."><img data-src="rules-of-inference_files/figure-html/modus-ponens-table-plot-1.png" alt="A grid with four rows, one for each choice of truth values of P and Q, and three columns: P, P implies Q, and Q. Each cell reads T for true or F for false. Only the row where P and Q are both true has T in both premise columns, P and P implies Q; that row is shaded, and its Q cell reads T." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -728,21 +694,25 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 </figure>
 </div>
 </section><section class="slide level2"><div id="thm-modus-tollens" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Modus tollens)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
-<p><span id="eqn-9dbe28aa-2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 3 (Modus tollens)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
+<p><span id="eqn-9dbe28aa" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad \neg Q}{\neg P}
 \]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose both <a href="#/def-premise">premises</a> are true. By the definition of <a href="../chapters/propositional-logic.html#def-not">not</a>, <span class="math inline">\(Q\)</span> is false. By the definition of <a href="../chapters/propositional-logic.html#def-implies">implies</a>, a true <span class="math inline">\(P \Rightarrow Q\)</span> with a false <span class="math inline">\(Q\)</span> needs a false <span class="math inline">\(P\)</span>. So <span class="math inline">\(P\)</span> is false, and the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(\neg P\)</span> is true.</p>
 </div>
+</section><section class="slide level2"><div id="exm-slow-page-tollens" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Modus tollens on a slow page)</strong></span> “If the cache is warm, then the page loads in under a second” and “the page did not load in under a second” together give “the cache is not warm”, by <a href="#/thm-modus-tollens">modus tollens</a>.</p>
+<!-- no-figure: a one-step argument in words; nothing to plot -->
+</div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett explains modus ponens and modus tollens in <a href="https://www.youtube.com/watch?v=NTSZMdGlo4g">Logical Arguments - Modus Ponens &amp; Modus Tollens</a> (9 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 <p>Trefor Bazett checks an argument for validity in <a href="https://www.youtube.com/watch?v=ON7yAw6W9VY">Analyzing an argument for validity</a> (2 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-disjunctive-syllogism" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Disjunctive syllogism)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
-<p><span id="eqn-ab056150-2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 4 (Disjunctive syllogism)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
+<p><span id="eqn-ab056150" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \lor Q, \quad \neg P}{Q}
 \]</span></span></p>
 </div>
@@ -750,8 +720,8 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose both <a href="#/def-premise">premises</a> are true. By the definition of <a href="../chapters/propositional-logic.html#def-not">not</a>, <span class="math inline">\(P\)</span> is false. By the definition of <a href="../chapters/propositional-logic.html#def-or">or</a>, <span class="math inline">\(P \lor Q\)</span> is true only if <span class="math inline">\(P\)</span> is true or <span class="math inline">\(Q\)</span> is true. So the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(Q\)</span> is true.</p>
 </div>
 </section><section class="slide level2"><div id="thm-addition-rule" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Addition)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
-<p><span id="eqn-154f5ec2-2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 5 (Addition)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
+<p><span id="eqn-154f5ec2" class="equation-anchor-auto"><span class="math display">\[
 \frac{P}{P \lor Q}
 \]</span></span></p>
 </div>
@@ -759,8 +729,8 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose the <a href="#/def-premise">premise</a> is true. By the definition of <a href="../chapters/propositional-logic.html#def-or">or</a>, <span class="math inline">\(P \lor Q\)</span> is true when <span class="math inline">\(P\)</span> is true. So the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(P \lor Q\)</span> is true.</p>
 </div>
 </section><section class="slide level2"><div id="thm-simplification" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Simplification)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
-<p><span id="eqn-7ddc8d35-2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 6 (Simplification)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
+<p><span id="eqn-7ddc8d35" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \land Q}{P}
 \]</span></span></p>
 </div>
@@ -768,8 +738,8 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose the <a href="#/def-premise">premise</a> is true. By the definition of <a href="../chapters/propositional-logic.html#def-and">and</a>, <span class="math inline">\(P \land Q\)</span> is true only if <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are both true. So the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(P\)</span> is true.</p>
 </div>
 </section><section class="slide level2"><div id="thm-conjunction-rule" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Conjunction)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
-<p><span id="eqn-20ed5ddb-2" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 7 (Conjunction)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
+<p><span id="eqn-20ed5ddb" class="equation-anchor-auto"><span class="math display">\[
 \frac{P, \quad Q}{P \land Q}
 \]</span></span></p>
 </div>
@@ -777,7 +747,7 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose both <a href="#/def-premise">premises</a> are true. By the definition of <a href="../chapters/propositional-logic.html#def-and">and</a>, <span class="math inline">\(P \land Q\)</span> is true when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are both true. So the <a href="#/def-conclusion">conclusion</a> <span class="math inline">\(P \land Q\)</span> is true.</p>
 </div>
 </section><section class="slide level2"><div id="exm-inference-rules" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Chaining rules of inference)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (Chaining rules of inference)</strong></span> &nbsp;</p>
 <!-- no-figure: the derivation is the display -->
 <p>Suppose these three <a href="#/def-premise">premises</a> are true:</p>
 <ul>
@@ -786,6 +756,54 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 <li>“we do not go to the museum”.</li>
 </ul>
 <p>By <a href="#/thm-modus-tollens">modus tollens</a> on the second and third premises, “the game is not cancelled” is true. By modus tollens again, on the first <a href="#/def-premise">premise</a> and the fact derived from them, “it does not rain” is true. So the <a href="#/def-conclusion">conclusion</a> “it does not rain” follows from the premises.</p>
+</div>
+</section><section class="slide level2"><p><a href="#/tbl-inference-rules" class="quarto-xref">Table&nbsp;2</a> collects the six rules.</p>
+<div id="tbl-inference-rules" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inference-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Common <a href="#/def-rule-of-inference">rules of inference</a>, for <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>
+</figcaption><div aria-describedby="tbl-inference-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><span id="thm-inference-rules"></span></p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: center;"><a href="#/def-premise">Premises</a></th>
+<th style="text-align: center;"><a href="#/def-conclusion">Conclusion</a></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/thm-modus-ponens">modus ponens</a></td>
+<td style="text-align: center;"><span class="math inline">\(P \Rightarrow Q, \quad P\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Q\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/thm-modus-tollens">modus tollens</a></td>
+<td style="text-align: center;"><span class="math inline">\(P \Rightarrow Q, \quad \neg Q\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\neg P\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/thm-disjunctive-syllogism">disjunctive syllogism</a></td>
+<td style="text-align: center;"><span class="math inline">\(P \lor Q, \quad \neg P\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Q\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/thm-addition-rule">addition</a></td>
+<td style="text-align: center;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P \lor Q\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/thm-simplification">simplification</a></td>
+<td style="text-align: center;"><span class="math inline">\(P \land Q\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/thm-conjunction-rule">conjunction</a></td>
+<td style="text-align: center;"><span class="math inline">\(P, \quad Q\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P \land Q\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
 </div>
 </section><section class="slide level2 scrollable"><div id="exr-where-is-sam" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (Finding Sam)</strong></span> Suppose these three <a href="#/def-premise">premises</a> are true:</p>
@@ -811,14 +829,14 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 </ol>
 </div>
 </section><section class="slide level2"><div id="rem-fallacies" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Affirming the consequent). </span>The <a href="#/def-argument-form">argument form</a> of <a href="#/exr-valid-arguments-converse" class="quarto-xref">Exercise&nbsp;2</a>, <span id="eqn-2a284670" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Remark 6</em> (Affirming the consequent). </span>The <a href="#/def-argument-form">argument form</a> of <a href="#/exr-valid-arguments-converse" class="quarto-xref">Exercise&nbsp;2</a>, <span id="eqn-2a284670" class="equation-anchor-auto"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad Q}{P},
-\]</span></span> is called affirming the consequent, since it concludes <span class="math inline">\(P\)</span> from the <a href="../chapters/propositional-logic.html#def-implication-conclusion">consequent</a> <span class="math inline">\(Q\)</span> of <span class="math inline">\(P \Rightarrow Q\)</span>. It is not a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;7</a>): <span class="math inline">\(P\)</span> false and <span class="math inline">\(Q\)</span> true make its premises true and its conclusion false. It reads like <a href="#/thm-inference-rules">modus ponens</a>, which is why it is a common mistake.</p>
+\]</span></span> is called affirming the consequent, since it concludes <span class="math inline">\(P\)</span> from the <a href="../chapters/propositional-logic.html#def-implication-conclusion">consequent</a> <span class="math inline">\(Q\)</span> of <span class="math inline">\(P \Rightarrow Q\)</span>. It is not a rule of inference (<a href="#/def-rule-of-inference" class="quarto-xref">Definition&nbsp;7</a>): <span class="math inline">\(P\)</span> false and <span class="math inline">\(Q\)</span> true make its premises true and its conclusion false. It reads like <a href="#/thm-modus-ponens">modus ponens</a>, which is why it is a common mistake.</p>
 </div>
 </section><section class="slide level2"><div id="rem-denying-the-antecedent" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Denying the antecedent). </span>The <a href="#/def-argument-form">argument form</a> <span id="eq-denying-the-antecedent"><span class="math display">\[
+<p><span class="proof-title"><em>Remark 7</em> (Denying the antecedent). </span>The <a href="#/def-argument-form">argument form</a> <span id="eq-denying-the-antecedent"><span class="math display">\[
 \frac{P \Rightarrow Q, \quad \neg P}{\neg Q}
-\tag{4}\]</span></span> is called denying the antecedent, since its second <a href="#/def-premise">premise</a> denies the <a href="../chapters/propositional-logic.html#def-implication-premise">antecedent</a> <span class="math inline">\(P\)</span> of <span class="math inline">\(P \Rightarrow Q\)</span>. It is not a <a href="#/def-rule-of-inference">rule of inference</a> either: it fails for the same values of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> as <a href="#/rem-fallacies">affirming the consequent</a>. It reads like <a href="#/thm-inference-rules">modus tollens</a>, which is why it is a common mistake.</p>
+\tag{4}\]</span></span> is called denying the antecedent, since its second <a href="#/def-premise">premise</a> denies the <a href="../chapters/propositional-logic.html#def-implication-premise">antecedent</a> <span class="math inline">\(P\)</span> of <span class="math inline">\(P \Rightarrow Q\)</span>. It is not a <a href="#/def-rule-of-inference">rule of inference</a> either: it fails for the same values of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> as <a href="#/rem-fallacies">affirming the consequent</a>. It reads like <a href="#/thm-modus-tollens">modus tollens</a>, which is why it is a common mistake.</p>
 </div>
 </section><section class="slide level2"><div id="exr-tennis-court-rectangle" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (A tennis court is a rectangle)</strong></span> &nbsp;</p>
