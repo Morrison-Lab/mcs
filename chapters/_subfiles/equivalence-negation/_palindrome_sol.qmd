@@ -1,13 +1,18 @@
 ::: {#sol-palindrome}
 
-[Negating the "for all"](#thm-negate-quantifiers) gives a [proposition](#def-proposition) with the [truth value](#def-truth-value) of the [negation](#def-not):
+The [negation](#def-not) of "every $s$ has a $t$ that makes $s t$ a palindrome" is <!-- check-term-links: allow: the exercise defines palindromes -->
+equivalent, by [negating the "for all"](#thm-negate-quantifiers), to
+
 $$
-\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
-$$
-[Negating the "there exists"](#thm-negate-existential) keeps the truth value again:
+\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}),
+$$ {#eq-palindrome-outer}
+
+and, by [negating the "there exists"](#thm-negate-existential), to
+
 $$
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
-$$
+$$ {#eq-palindrome-negation}
+
 In English: some word cannot be made into a palindrome by adding letters at its end. <!-- check-term-links: allow: the exercise defines palindromes -->
 
 :::
