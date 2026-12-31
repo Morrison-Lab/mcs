@@ -6,7 +6,7 @@ Winter 2027
 
 Published
 
-Last modified: 2026-12-30 23:33:56 (PST)
+Last modified: 2026-12-31 00:35:47 (PST)
 
 The CSCI 201 syllabus now lives with the rest of the course logistics. Read it at the [CSCI 201 syllabus](https://morrison-lab.github.io/csci201/chapters/syllabus.html).
 
