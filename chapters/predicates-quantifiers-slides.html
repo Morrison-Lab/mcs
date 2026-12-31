@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 01:37:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:34:05 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -355,7 +355,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-content">
 <p>Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 2” and “Logic 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. Only the content listed here is adapted. The sections and their order are new. The convention that a conditional about a variable means “for all” comes from those notes. The exercises are new.</p>
-<p>The two translation patterns of <a href="#/rem-quantifier-translation-patterns" class="quarto-xref">Remark&nbsp;8</a>, and the mistake of swapping their connectives, follow the “Common Patterns” slide of the <a href="https://web.stanford.edu/class/cs103a/handouts/SlidesWeek3.pdf">Week 3 slides</a> of Stanford’s CS 103A (Winter 2020), restated in our own words.</p>
+<p>The two translation patterns of <a href="#/rem-quantifier-translation-patterns" class="quarto-xref">Remark&nbsp;10</a>, and the mistake of swapping their connectives, follow the “Common Patterns” slide of the <a href="https://web.stanford.edu/class/cs103a/handouts/SlidesWeek3.pdf">Week 3 slides</a> of Stanford’s CS 103A (Winter 2020), restated in our own words.</p>
 </div>
 </div>
 </div>
@@ -587,14 +587,21 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="theorem-title"><strong>Example 5 (A counterexample)</strong></span> The proposition “for every integer <span class="math inline">\(n\)</span>, <span class="math inline">\(n + n &gt; n\)</span>” is false. The integer <span class="math inline">\(n = 0\)</span> is a counterexample: <span class="math inline">\(0 + 0 = 0\)</span>, and <span class="math inline">\(0 &gt; 0\)</span> is false. The proposition is true for some integers, such as <span class="math inline">\(n = 3\)</span>, since <span class="math inline">\(3 + 3 = 6 &gt; 3\)</span>, but one counterexample is enough to make it false.</p>
 </div>
 </section><section class="slide level2"><div id="rem-one-or-all" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (One example, or every element). </span>Settling a quantified proposition takes one element in two cases, and every element of the domain in the other two:</p>
+<p><span class="proof-title"><em>Remark 5</em> (One element can settle a quantified proposition). </span>In two cases, one <a href="../chapters/sets.html#def-element">element</a> of the <a href="#/def-domain-of-discourse">domain</a> <span class="math inline">\(S\)</span> is enough for a quantified <a href="../chapters/propositional-logic.html#def-proposition">proposition</a>:</p>
 <ul>
 <li>To show that <span class="math inline">\(\exists x \in S, P(x)\)</span> is true, it is enough to find one <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span> with <span class="math inline">\(P(x)\)</span> true.</li>
 <li>To show that <span class="math inline">\(\forall x \in S, P(x)\)</span> is false, it is enough to find one <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span> with <span class="math inline">\(P(x)\)</span> false.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-every-element" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Every element must be covered). </span></p>
+<!-- one-point-remark-ok: both paragraphs say what covering every element takes -->
+<p>Showing that a <a href="#/def-universal-quantifier">“for all”</a> is true, or that a <a href="#/def-existential-quantifier">“there exists”</a> is false, takes every <a href="../chapters/sets.html#def-element">element</a> of the <a href="#/def-domain-of-discourse">domain</a> <span class="math inline">\(S\)</span>:</p>
+<ul>
 <li>To show that <span class="math inline">\(\forall x \in S, P(x)\)</span> is true, show <span class="math inline">\(P(x)\)</span> for every <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>.</li>
 <li>To show that <span class="math inline">\(\exists x \in S, P(x)\)</span> is false, show that <span class="math inline">\(P(x)\)</span> is false for every <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>.</li>
 </ul>
-<p>When <span class="math inline">\(S\)</span> is infinite, the last two need a proof rather than a check of each element.</p>
+<p>When <span class="math inline">\(S\)</span> is infinite, checking the elements one by one never ends, so these two need a <a href="../chapters/direct-proof.html#def-proof">proof</a>. <!-- check-forward-crossrefs: allow: a later page defines proof, and the plain word is enough here --></p>
 </div>
 </section></section><section><section id="sec-quantified-conditionals" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Quantified conditionals</h1>
@@ -627,15 +634,20 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of an <a href="../chapters/propositional-logic.html#def-implication-predicates">implication between predicates</a>, <span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> is true exactly when no <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span> makes <span class="math inline">\(P(x)\)</span> true and <span class="math inline">\(Q(x)\)</span> false. By the definition of <a href="../chapters/propositional-logic.html#def-implies">“implies”</a>, that happens exactly when <span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> has the value true at every <span class="math inline">\(x\)</span> in <span class="math inline">\(S\)</span>. By the definition of the <a href="#/def-universal-quantifier">universal quantifier</a>, that is what <a href="#/eq-implied-for-all" class="quarto-xref">Equation&nbsp;1</a> says.</p>
 </div>
 </section><section class="slide level2"><div id="rem-implied-for-all" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Put the hidden “for all” back). </span>A sentence such as “if <span class="math inline">\(x &gt; 3\)</span>, then <span class="math inline">\(x &gt; 1\)</span>” <a href="#/thm-implied-for-all">means the same as</a> <span class="math inline">\(\forall x, ((x &gt; 3) \Rightarrow (x &gt; 1))\)</span>, even though no <a href="#/def-quantifier">quantifier</a> is written. Mathematical <a href="../chapters/propositional-logic.html#def-proposition">statements</a> leave out <a href="#/def-universal-quantifier">“for all”</a> in this way all the time, so put it back before deciding whether the statement is true.</p>
+<p><span class="proof-title"><em>Remark 7</em> (Put the hidden “for all” back). </span>A sentence such as “if <span class="math inline">\(x &gt; 3\)</span>, then <span class="math inline">\(x &gt; 1\)</span>” <a href="#/thm-implied-for-all">means the same as</a> <span class="math inline">\(\forall x, ((x &gt; 3) \Rightarrow (x &gt; 1))\)</span>, even though no <a href="#/def-quantifier">quantifier</a> is written. Mathematical <a href="../chapters/propositional-logic.html#def-proposition">statements</a> leave out <a href="#/def-universal-quantifier">“for all”</a> in this way all the time, so put it back before deciding whether the statement is true.</p>
 </div>
 </section><section class="slide level2"><div id="exr-false-premise-for-all" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 14 (Changing when implies is true)</strong></span> By the definition of <a href="../chapters/propositional-logic.html#def-implies">implies</a>, <span class="math inline">\(P \Rightarrow Q\)</span> is true whenever <span class="math inline">\(P\)</span> is false. Suppose instead that <span class="math inline">\(P \Rightarrow Q\)</span> were false whenever <span class="math inline">\(P\)</span> is false, with the rest of its <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> unchanged. Consider the <a href="../chapters/propositional-logic.html#def-proposition">statement</a> from <a href="#/exr-implied-for-all" class="quarto-xref">Exercise&nbsp;11</a> about <a href="../chapters/recursion.html#def-string">strings</a>, which a later page defines: “for every string <span class="math inline">\(s\)</span>, if <span class="math inline">\(s\)</span> has more than 3 characters, then <span class="math inline">\(s\)</span> is not empty”.</p>
 <p>Under that rule, would this statement be true or false?</p>
 </div>
 </section><section class="slide level2"><div id="sol-false-premise-for-all" class="proof solution">
-<p><span class="proof-title"><em>Solution 14</em>. </span>The <a href="../chapters/propositional-logic.html#def-proposition">statement</a> “for every <a href="../chapters/recursion.html#def-string">string</a> <span class="math inline">\(s\)</span>, if <span class="math inline">\(s\)</span> has more than 3 characters, then <span class="math inline">\(s\)</span> is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so under that rule “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a <a href="#/def-counterexample">counterexample</a>.</p>
-<p>The same would happen to every statement of the form <span class="math inline">\(\forall x, (P(x) \Rightarrow Q(x))\)</span> whose <a href="#/def-domain-of-discourse">domain</a> has an element where <span class="math inline">\(P(x)\)</span> is false: the statement would be false no matter how <span class="math inline">\(Q\)</span> relates to <span class="math inline">\(P\)</span>. By <a href="#/rem-implied-for-all" class="quarto-xref">Remark&nbsp;6</a>, a <a href="../chapters/propositional-logic.html#def-implication">conditional</a> about a variable means such a universal statement, which is true only if the conditional is true for every <span class="math inline">\(x\)</span>, including each <span class="math inline">\(x\)</span> where <span class="math inline">\(P(x)\)</span> is false. Making <span class="math inline">\(P \Rightarrow Q\)</span> true when <span class="math inline">\(P\)</span> is false is what lets those statements be true: an <span class="math inline">\(x\)</span> with <span class="math inline">\(P(x)\)</span> false is not a case the statement is about.</p>
+<p><span class="proof-title"><em>Solution 14</em>. </span>The <a href="../chapters/propositional-logic.html#def-proposition">statement</a> “for every <a href="../chapters/recursion.html#def-string">string</a> <span class="math inline">\(s\)</span>, if <span class="math inline">\(s\)</span> has more than 3 characters, then <span class="math inline">\(s\)</span> is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so if an <a href="../chapters/propositional-logic.html#def-implication">implication</a> were false whenever its <a href="../chapters/propositional-logic.html#def-implication-premise">hypothesis</a> is false, “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a <a href="#/def-counterexample">counterexample</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-false-premise-for-all" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (A false hypothesis makes an implication true). </span></p>
+<!-- one-point-remark-ok: the first paragraph shows the problem that the second explains -->
+<p>If <span class="math inline">\(P \Rightarrow Q\)</span> were false whenever <span class="math inline">\(P\)</span> is false, as <a href="#/exr-false-premise-for-all" class="quarto-xref">Exercise&nbsp;14</a> supposes, <span class="math inline">\(\forall x, (P(x) \Rightarrow Q(x))\)</span> would be false whenever the <a href="#/def-domain-of-discourse">domain</a> has an <a href="../chapters/sets.html#def-element">element</a> where <span class="math inline">\(P(x)\)</span> is false, no matter how <span class="math inline">\(Q\)</span> relates to <span class="math inline">\(P\)</span>.</p>
+<p>By <a href="#/rem-implied-for-all" class="quarto-xref">Remark&nbsp;7</a>, a <a href="../chapters/propositional-logic.html#def-implication">conditional</a> about a variable means such a universal <a href="../chapters/propositional-logic.html#def-proposition">statement</a>. Making <span class="math inline">\(P \Rightarrow Q\)</span> true when <span class="math inline">\(P\)</span> is false is what lets those statements be true: an <span class="math inline">\(x\)</span> with <span class="math inline">\(P(x)\)</span> false is not a case the statement is about.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett reads statements that say every element with one property has another in <a href="https://www.youtube.com/watch?v=4XrfeNIGUKM">Universal Conditionals P(x) implies Q(x)</a> (3 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
@@ -643,36 +655,44 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section></section><section><section id="sec-nested-quantifiers" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Nested quantifiers</h1>
 
-</section><section class="slide level2"><div id="exr-enrollment" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 15 (Who takes what)</strong></span> Three students take courses as follows.</p>
+</section><section class="slide level2"><div id="exm-enrollment" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Three students and their courses)</strong></span> &nbsp;</p>
+<!-- no-figure: the table holds all of the data -->
+<p><a href="#/tbl-enrollment" class="quarto-xref">Table&nbsp;1</a> gives the courses that three students take.</p>
+<div id="tbl-enrollment" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-enrollment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The students and their courses.
+</figcaption><div aria-describedby="tbl-enrollment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
 <th>Student</th>
-<th>Courses</th>
+<th>Ana</th>
+<th>Ben</th>
+<th>Cy</th>
 </tr></thead>
-<tbody>
-<tr class="odd">
-<td>Ana</td>
+<tbody><tr class="odd">
+<td>Courses</td>
 <td>201, 241</td>
-</tr>
-<tr class="even">
-<td>Ben</td>
 <td>241</td>
-</tr>
-<tr class="odd">
-<td>Cy</td>
 <td>201, 247</td>
-</tr>
-</tbody>
+</tr></tbody>
 </table>
-<p>Let <span class="math inline">\(E(s, c)\)</span> be “student <span class="math inline">\(s\)</span> takes course <span class="math inline">\(c\)</span>”, where <span class="math inline">\(s\)</span> ranges over the students and <span class="math inline">\(c\)</span> over the courses 201, 241 and 247. Is this sentence true?</p>
+</div>
+</figure>
+</div>
+<p>Let <span class="math inline">\(E(s, c)\)</span> be the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> “student <span class="math inline">\(s\)</span> takes course <span class="math inline">\(c\)</span>”, where <span class="math inline">\(s\)</span> ranges over the students <!-- check-term-links: allow: "ranges" is a verb here, not the range of a function --> and <span class="math inline">\(c\)</span> over the courses 201, 241, and 247.</p>
+</div>
+</section><section class="slide level2"><div id="exr-enrollment" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 15 (Who takes what)</strong></span> Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.</p>
+<p>With the students, courses, and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exm-enrollment" class="quarto-xref">Example&nbsp;6</a>, is this sentence true?</p>
 <p><span id="eq-every-student-some-course"><span class="math display">\[\forall s, \exists c, E(s, c) \tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-enrollment" class="proof solution">
 <p><span class="proof-title"><em>Solution 15</em>. </span>True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.</p>
 </div>
 </section><section class="slide level2"><div id="exr-enrollment-shared-course" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 16 (A course everyone takes)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;15</a>, is this sentence true?</p>
+<p><span class="theorem-title"><strong>Exercise 16 (A course everyone takes)</strong></span> Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.</p>
+<p>With the students, courses, and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exm-enrollment" class="quarto-xref">Example&nbsp;6</a>, is this sentence true?</p>
 <p><span id="eq-some-course-every-student"><span class="math display">\[\exists c, \forall s, E(s, c) \tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-enrollment-shared-course" class="proof solution">
@@ -680,21 +700,23 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>This sentence and the one in <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;15</a> use the same quantifiers and the same predicate in a different order, and they have different truth values.</p>
 </div>
 </section><section class="slide level2"><div id="exr-enrollment-every-course" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 17 (Every course has a student)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;15</a>, is this sentence true?</p>
+<p><span class="theorem-title"><strong>Exercise 17 (Every course has a student)</strong></span> Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.</p>
+<p>With the students, courses, and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exm-enrollment" class="quarto-xref">Example&nbsp;6</a>, is this sentence true?</p>
 <p><span id="eq-every-course-some-student"><span class="math display">\[\forall c, \exists s, E(s, c) \tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-enrollment-every-course" class="proof solution">
 <p><span class="proof-title"><em>Solution 17</em>. </span>True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.</p>
 </div>
 </section><section class="slide level2"><div id="exr-enrollment-busy-student" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 18 (A student who takes everything)</strong></span> With the students, courses and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;15</a>, is this sentence true?</p>
+<p><span class="theorem-title"><strong>Exercise 18 (A student who takes everything)</strong></span> Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.</p>
+<p>With the students, courses, and <span class="math inline">\(E(s, c)\)</span> of <a href="#/exm-enrollment" class="quarto-xref">Example&nbsp;6</a>, is this sentence true?</p>
 <p><span id="eq-some-student-every-course"><span class="math display">\[\exists s, \forall c, E(s, c) \tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-enrollment-busy-student" class="proof solution">
 <p><span class="proof-title"><em>Solution 18</em>. </span>False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.</p>
 </div>
 </section><section class="slide level2"><div id="rem-quantifier-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Order of quantifiers). </span>Read nested quantifiers from left to right. In <span class="math inline">\(\forall s, \exists c, E(s, c)\)</span>, the course <span class="math inline">\(c\)</span> is chosen after the student <span class="math inline">\(s\)</span>, so it may depend on <span class="math inline">\(s\)</span>. In <span class="math inline">\(\exists c, \forall s, E(s, c)\)</span>, one course <span class="math inline">\(c\)</span> must work for every student.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Order of quantifiers). </span>Read nested quantifiers from left to right. In <span class="math inline">\(\forall s, \exists c, E(s, c)\)</span>, the course <span class="math inline">\(c\)</span> is chosen after the student <span class="math inline">\(s\)</span>, so it may depend on <span class="math inline">\(s\)</span>. In <span class="math inline">\(\exists c, \forall s, E(s, c)\)</span>, one course <span class="math inline">\(c\)</span> must work for every student.</p>
 <p>Swapping two quantifiers of the same kind does not change the meaning: <span class="math inline">\(\forall x, \forall y, P(x, y)\)</span> means the same as <span class="math inline">\(\forall y, \forall x, P(x, y)\)</span>, and likewise for <span class="math inline">\(\exists\)</span>. Swapping a <span class="math inline">\(\forall\)</span> and an <span class="math inline">\(\exists\)</span> can change it, as <a href="#/exr-enrollment" class="quarto-xref">Exercise&nbsp;15</a> and <a href="#/exr-enrollment-shared-course" class="quarto-xref">Exercise&nbsp;16</a> show.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
@@ -702,8 +724,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Luvreet Sangha turns nested quantifiers into words in <a href="https://www.youtube.com/watch?v=TYDr8wiRvr8">1.5.3 Converting Nested Quantifier Statement to Words</a> (5 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-quantifier-translation-patterns" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (“Every” goes with an implication, and “some” goes with a conjunction). </span>“Every <span class="math inline">\(P\)</span> is a <span class="math inline">\(Q\)</span>” translates to <span class="math inline">\(\forall x, (P(x) \Rightarrow Q(x))\)</span>. The <a href="../chapters/propositional-logic.html#def-implication">implication</a> limits the claim to the values of <span class="math inline">\(x\)</span> that make <span class="math inline">\(P(x)\)</span> true. “Some <span class="math inline">\(P\)</span> is a <span class="math inline">\(Q\)</span>” translates to <span class="math inline">\(\exists x, (P(x) \land Q(x))\)</span>. It asks for one value of <span class="math inline">\(x\)</span> that has both properties.</p>
-<p>Swapping the connectives gives a different <a href="../chapters/propositional-logic.html#def-proposition">statement</a>. <span class="math inline">\(\forall x, (P(x) \land Q(x))\)</span> says that every <span class="math inline">\(x\)</span> has both properties, so it is false as soon as one <span class="math inline">\(x\)</span> makes <span class="math inline">\(P(x)\)</span> false. <span class="math inline">\(\exists x, (P(x) \Rightarrow Q(x))\)</span> is true as soon as one <span class="math inline">\(x\)</span> makes <span class="math inline">\(P(x)\)</span> false, because an implication with a false hypothesis is true. So a <span class="math inline">\(\forall\)</span> whose body is a conjunction, or an <span class="math inline">\(\exists\)</span> whose body is an implication, is almost always a translation mistake.</p>
+<p><span class="proof-title"><em>Remark 10</em> (“Every” goes with an implication, and “some” goes with a conjunction). </span>“Every <span class="math inline">\(P\)</span> is a <span class="math inline">\(Q\)</span>” translates to <span class="math inline">\(\forall x, (P(x) \Rightarrow Q(x))\)</span>. The <a href="../chapters/propositional-logic.html#def-implication">implication</a> limits the claim to the values of <span class="math inline">\(x\)</span> that make <span class="math inline">\(P(x)\)</span> true. “Some <span class="math inline">\(P\)</span> is a <span class="math inline">\(Q\)</span>” translates to <span class="math inline">\(\exists x, (P(x) \land Q(x))\)</span>. It asks for one value of <span class="math inline">\(x\)</span> that has both properties.</p>
+</div>
+</section><section class="slide level2"><div id="rem-swapped-connectives" class="proof remark">
+<p><span class="proof-title"><em>Remark 11</em> (Swapping the connectives of “every” and “some”). </span></p>
+<!-- one-point-remark-ok: the paragraphs show one mistake and its two forms -->
+<p>In <a href="#/rem-quantifier-translation-patterns" class="quarto-xref">Remark&nbsp;10</a>, <span class="math inline">\(\forall\)</span> goes with <span class="math inline">\(\Rightarrow\)</span> and <span class="math inline">\(\exists\)</span> goes with <span class="math inline">\(\land\)</span>. Swapping these <a href="../chapters/propositional-logic.html#def-logical-connective">connectives</a> gives different <a href="../chapters/propositional-logic.html#def-proposition">statements</a>.</p>
+<p><span class="math inline">\(\forall x, (P(x) \land Q(x))\)</span> says that every <span class="math inline">\(x\)</span> has both properties, so it is false as soon as one <span class="math inline">\(x\)</span> makes <span class="math inline">\(P(x)\)</span> false. <span class="math inline">\(\exists x, (P(x) \Rightarrow Q(x))\)</span> is true as soon as one <span class="math inline">\(x\)</span> makes <span class="math inline">\(P(x)\)</span> false, because an <a href="../chapters/propositional-logic.html#def-implication">implication</a> with a false <a href="../chapters/propositional-logic.html#def-implication-premise">hypothesis</a> is true.</p>
+<p>So a <span class="math inline">\(\forall\)</span> whose body is a <a href="../chapters/propositional-logic.html#def-and">conjunction</a>, or an <span class="math inline">\(\exists\)</span> whose body is an implication, is almost always a translation mistake.</p>
 </div>
 </section><section class="slide level2"><div id="exr-translate" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 19 (English to symbols)</strong></span> Write this sentence in symbols, and say whether it is true.</p>
@@ -742,48 +770,8 @@ x \le m.
 </section></section><section><section id="sec-small-world" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Sentences about a small world</h1>
 
-</section><section class="slide level2"><div id="exr-token-world" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 22 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots:</p>
-<table class="caption-top">
-<thead><tr class="header">
-<th>Token</th>
-<th>Slot</th>
-<th>Shape</th>
-<th>Color</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(a\)</span></td>
-<td>1</td>
-<td>circle</td>
-<td>red</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(b\)</span></td>
-<td>2</td>
-<td>square</td>
-<td>blue</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(c\)</span></td>
-<td>3</td>
-<td>triangle</td>
-<td>red</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(d\)</span></td>
-<td>4</td>
-<td>circle</td>
-<td>blue</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(e\)</span></td>
-<td>5</td>
-<td>square</td>
-<td>red</td>
-</tr>
-</tbody>
-</table>
+</section><section class="slide level2"><div id="exm-token-shelf" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Tokens on a shelf)</strong></span> Five tokens sit on a shelf, one in each of five numbered slots, as <a href="#/fig-token-world" class="quarto-xref">Figure&nbsp;1</a> shows. The five tokens are the <a href="#/def-domain-of-discourse">domain of discourse</a> of each <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about them.</p>
 <div id="fig-token-world" class="quarto-float quarto-figure quarto-figure-center" alt="A shelf with five tokens in a row, labeled a to e above and slot 1 to slot 5 below. Token a is a red circle, b a blue square, c a red triangle, d a blue circle and e a red square. The color of each token is also written under its slot number.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-token-world-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The shelf of tokens.
@@ -792,7 +780,9 @@ Figure&nbsp;1: The shelf of tokens.
 </div>
 </figure>
 </div>
-<p>The variables range over these five tokens. <span class="math inline">\(\text{Circle}(x)\)</span>, <span class="math inline">\(\text{Square}(x)\)</span> and <span class="math inline">\(\text{Triangle}(x)\)</span> say what shape <span class="math inline">\(x\)</span> has. <span class="math inline">\(\text{Red}(x)\)</span> and <span class="math inline">\(\text{Blue}(x)\)</span> say what color <span class="math inline">\(x\)</span> is. <span class="math inline">\(\text{Before}(x, y)\)</span> says that <span class="math inline">\(x\)</span> sits in a lower-numbered slot than <span class="math inline">\(y\)</span>. Consider these five sentences:</p>
+</div>
+</section><section class="slide level2"><div id="exr-token-world" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 22 (Sentences about shape and color)</strong></span> Let the variables range over the five tokens on the shelf of <a href="#/exm-token-shelf" class="quarto-xref">Example&nbsp;7</a>. <!-- check-term-links: allow: "range" is a verb here, not the range of a function --> <span class="math inline">\(\text{Circle}(x)\)</span>, <span class="math inline">\(\text{Square}(x)\)</span> and <span class="math inline">\(\text{Triangle}(x)\)</span> say what shape <span class="math inline">\(x\)</span> has. <span class="math inline">\(\text{Red}(x)\)</span> and <span class="math inline">\(\text{Blue}(x)\)</span> say what color <span class="math inline">\(x\)</span> is. Consider these three sentences:</p>
 <ul>
 <li>
 <span class="math inline">\(S_1\)</span>: <span class="math inline">\(\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))\)</span>
@@ -803,6 +793,27 @@ Figure&nbsp;1: The shelf of tokens.
 <li>
 <span class="math inline">\(S_3\)</span>: <span class="math inline">\(\exists x, (\text{Triangle}(x) \land \text{Blue}(x))\)</span>
 </li>
+</ul>
+<p>Which of them are true on this shelf?</p>
+</div>
+</section><section class="slide level2"><div id="sol-token-world" class="proof solution">
+<p><span class="proof-title"><em>Solution 22</em>. </span></p>
+<!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world just above -->
+<p>Only <span class="math inline">\(S_2\)</span> is true.</p>
+<ul>
+<li>
+<span class="math inline">\(S_1\)</span> says “every circle is red”. It is false: token <span class="math inline">\(d\)</span> is a blue circle, so <span class="math inline">\(d\)</span> is a <a href="#/def-counterexample">counterexample</a>.</li>
+<li>
+<span class="math inline">\(S_2\)</span> says “some square is red”. It is true: token <span class="math inline">\(e\)</span> is a red square.</li>
+<li>
+<span class="math inline">\(S_3\)</span> says “some triangle is blue”. It is false: the only triangle is <span class="math inline">\(c\)</span>, and <span class="math inline">\(c\)</span> is red. To show that a <a href="#/def-existential-quantifier">“there exists”</a> sentence is false, check every token.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exr-token-world-order" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 23 (Sentences about order on the shelf)</strong></span> &nbsp;</p>
+<!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world -->
+<p>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> range over the five tokens of <a href="#/exm-token-shelf" class="quarto-xref">Example&nbsp;7</a>, <!-- check-term-links: allow: "range" is a verb here, not the range of a function --> and let <span class="math inline">\(\text{Before}(x, y)\)</span> say that <span class="math inline">\(x\)</span> sits in a lower-numbered slot than <span class="math inline">\(y\)</span>. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a>:</p>
+<ul>
 <li>
 <span class="math inline">\(S_4\)</span>: <span class="math inline">\(\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))\)</span>
 </li>
@@ -810,66 +821,60 @@ Figure&nbsp;1: The shelf of tokens.
 <span class="math inline">\(S_5\)</span>: <span class="math inline">\(\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))\)</span>
 </li>
 </ul>
-<p>Which of them are true on this shelf?</p>
+<p>Which of them are true on that shelf?</p>
 </div>
-</section><section class="slide level2"><div id="sol-token-world" class="proof solution">
-<p><span class="proof-title"><em>Solution 22</em>. </span></p>
-<!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world just above -->
-<p><span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> are true; <span class="math inline">\(S_1\)</span> and <span class="math inline">\(S_3\)</span> are false.</p>
+</section><section class="slide level2"><div id="sol-token-world-order" class="proof solution">
+<p><span class="proof-title"><em>Solution 23</em>. </span></p>
+<!-- no-figure: the shelf is drawn in @fig-token-world -->
+<p>Both are true.</p>
 <ul>
 <li>
-<span class="math inline">\(S_1\)</span> says “every circle is red”. It is false: token <span class="math inline">\(d\)</span> is a blue circle, so <span class="math inline">\(d\)</span> is a counterexample.</li>
+<span class="math inline">\(S_4\)</span> says “some token comes before every other token”. Token <span class="math inline">\(a\)</span> sits in slot 1, so <span class="math inline">\(a\)</span> comes before <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, <span class="math inline">\(d\)</span> and <span class="math inline">\(e\)</span>.</li>
 <li>
-<span class="math inline">\(S_2\)</span> says “some square is red”. It is true: token <span class="math inline">\(e\)</span> is a red square.</li>
-<li>
-<span class="math inline">\(S_3\)</span> says “some triangle is blue”. It is false: the only triangle is <span class="math inline">\(c\)</span>, and <span class="math inline">\(c\)</span> is red.</li>
-<li>
-<span class="math inline">\(S_4\)</span> says “some token comes before every other token”. It is true: token <span class="math inline">\(a\)</span> sits in slot 1, so <span class="math inline">\(a\)</span> comes before <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, <span class="math inline">\(d\)</span> and <span class="math inline">\(e\)</span>.</li>
-<li>
-<span class="math inline">\(S_5\)</span> says “every blue token has a red token somewhere before it”. It is true: the blue tokens are <span class="math inline">\(b\)</span> and <span class="math inline">\(d\)</span>, and the red token <span class="math inline">\(a\)</span> comes before both of them.</li>
+<span class="math inline">\(S_5\)</span> says “every blue token has a red token somewhere before it”. The blue tokens are <span class="math inline">\(b\)</span> and <span class="math inline">\(d\)</span>, and the red token <span class="math inline">\(a\)</span> comes before both of them.</li>
 </ul>
-<p>To show that a “for all” sentence is false, one counterexample is enough. To show that a “there exists” sentence is false, we check every token, as we did for <span class="math inline">\(S_3\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-change" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 23 (Change one token)</strong></span> Change the shape or the color of exactly one token on the shelf of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a> so that all five sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_5\)</span> are true.</p>
+<p><span class="theorem-title"><strong>Exercise 24 (Change one token)</strong></span> Consider the sentences <span class="math inline">\(S_1\)</span> to <span class="math inline">\(S_3\)</span> of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a> and <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> of <a href="#/exr-token-world-order" class="quarto-xref">Exercise&nbsp;23</a>.</p>
+<p>Which change to the shape or the color of exactly one token on the shelf of <a href="#/exm-token-shelf" class="quarto-xref">Example&nbsp;7</a> makes all five sentences true?</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-change" class="proof solution">
-<p><span class="proof-title"><em>Solution 23</em>. </span></p>
+<p><span class="proof-title"><em>Solution 24</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the shelf is drawn in @fig-token-world -->
 <p>Make <span class="math inline">\(d\)</span> a triangle, and keep it blue. No other single change works.</p>
-<p><span class="math inline">\(S_1\)</span> is false only because of <span class="math inline">\(d\)</span>, a blue circle, so the change must be to <span class="math inline">\(d\)</span>: either <span class="math inline">\(d\)</span> becomes red, or <span class="math inline">\(d\)</span> stops being a circle. <span class="math inline">\(S_3\)</span> needs a blue triangle. If <span class="math inline">\(d\)</span> becomes red, the shelf has no blue triangle, because <span class="math inline">\(c\)</span> is the only triangle and <span class="math inline">\(c\)</span> is red. If <span class="math inline">\(d\)</span> becomes a square, the shelf still has no triangle but <span class="math inline">\(c\)</span>. So the only change that works is to make <span class="math inline">\(d\)</span> a blue triangle.</p>
-<p>That change keeps <span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span> and <span class="math inline">\(S_5\)</span> true: <span class="math inline">\(e\)</span> is still a red square, <span class="math inline">\(a\)</span> still sits in slot 1, and <span class="math inline">\(d\)</span> is still blue, with the red token <span class="math inline">\(a\)</span> before it.</p>
+<p><span class="math inline">\(S_1\)</span> is false only because of <span class="math inline">\(d\)</span>, a blue circle, so the change must be to <span class="math inline">\(d\)</span>. <span class="math inline">\(S_3\)</span> needs a blue triangle, and the only triangle now, <span class="math inline">\(c\)</span>, stays red. So <span class="math inline">\(d\)</span> must become a triangle and stay blue.</p>
+<p>That change makes <span class="math inline">\(S_1\)</span> and <span class="math inline">\(S_3\)</span> true. It keeps <span class="math inline">\(S_2\)</span>, <span class="math inline">\(S_4\)</span>, and <span class="math inline">\(S_5\)</span> true: <span class="math inline">\(e\)</span> is still a red square, <span class="math inline">\(a\)</span> still sits in slot 1, and <span class="math inline">\(d\)</span> is still blue, with the red token <span class="math inline">\(a\)</span> before it.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-build" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 24 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
+<p><span class="theorem-title"><strong>Exercise 25 (Build a shelf)</strong></span> Using the shapes, colors and predicates of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a>, describe a shelf of three tokens on which <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is true but <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-build" class="proof solution">
-<p><span class="proof-title"><em>Solution 24</em>. </span></p>
+<p><span class="proof-title"><em>Solution 25</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, not a geometric object; the three-token shelf is listed in words -->
 <p>One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.</p>
 <p>The blue circle makes “some token is a circle” true. The red square makes “some token is red” true. But no token is both a circle and red. Any shelf works that has a circle and a red token but no red circle.</p>
 <p>The two parts of the first sentence may have different witnesses. The second sentence needs one token that is both a circle and red.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-converse" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 25 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
+<p><span class="theorem-title"><strong>Exercise 26 (The other direction)</strong></span> Is there a shelf on which <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is true but <span class="math inline">\((\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))\)</span> is false?</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-converse" class="proof solution">
-<p><span class="proof-title"><em>Solution 25</em>. </span></p>
+<p><span class="proof-title"><em>Solution 26</em>. </span></p>
 <!-- no-figure: "circle" names a token's shape, and the argument holds for every shelf, so no one shelf shows it -->
 <p>No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.</p>
-<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#/exr-token-world-build" class="quarto-xref">Exercise&nbsp;24</a> shows a shelf where the implication in the other direction fails.</p>
+<p>So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. <a href="#/exr-token-world-build" class="quarto-xref">Exercise&nbsp;25</a> shows a shelf where the implication in the other direction fails.</p>
 </div>
 </section><section class="slide level2"><div id="exr-token-world-patterns" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 26 (A shelf with no circles)</strong></span> Use the <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a> on a shelf where every token is a blue square.</p>
+<p><span class="theorem-title"><strong>Exercise 27 (A shelf with no circles)</strong></span> Use the <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> of <a href="#/exr-token-world" class="quarto-xref">Exercise&nbsp;22</a> on a shelf where every token is a blue square.</p>
 <p>Which of the formulas <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines --> <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> and <span class="math inline">\(\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))\)</span> is true on that shelf?</p>
 </div>
 </section><section class="slide level2"><div id="sol-token-world-patterns" class="proof solution">
-<p><span class="proof-title"><em>Solution 26</em>. </span></p>
+<p><span class="proof-title"><em>Solution 27</em>. </span></p>
 <!-- no-figure: the shelf holds only blue squares, and the argument names no token -->
 <p>Only <span class="math inline">\(\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))\)</span> is true.</p>
 <p>No token is a circle, so no token is a red circle. So <span class="math inline">\(\exists x, (\text{Circle}(x) \land \text{Red}(x))\)</span> is false.</p>
 <p>Pick any token <span class="math inline">\(x\)</span>. <span class="math inline">\(\text{Circle}(x)\)</span> is false, so the <a href="../chapters/propositional-logic.html#def-implication">implication</a> <span class="math inline">\(\text{Circle}(x) \Rightarrow \text{Red}(x)\)</span> is true. So <span class="math inline">\(\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))\)</span> is true.</p>
-<p>The second formula is true on a shelf with no circles at all, <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines --> so it does not say “some circle is red”. The first formula says it, <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines --> as <a href="#/rem-quantifier-translation-patterns" class="quarto-xref">Remark&nbsp;8</a> states.</p>
+<p>The second formula is true on a shelf with no circles at all, <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines --> so it does not say “some circle is red”. The first formula says it, <!-- check-term-links: allow: a logical formula, not the closed-form expression that #def-closed-form-expression defines --> as <a href="#/rem-quantifier-translation-patterns" class="quarto-xref">Remark&nbsp;10</a> states.</p>
 </div>
 </section><section class="slide level2"><div id="read-predicates-quantifiers" class="reading" title="Another take">
 <ul>

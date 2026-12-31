@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-31 01:37:21 (PST)
+Last modified: 2026-12-31 09:34:05 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -29,7 +29,7 @@ flowchart TB
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 2” and “Logic 3”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. Only the content listed here is adapted. The sections and their order are new. The convention that a conditional about a variable means “for all” comes from those notes. The exercises are new.
 >
-> The two translation patterns of [Remark 8](#rem-quantifier-translation-patterns), and the mistake of swapping their connectives, follow the “Common Patterns” slide of the [Week 3 slides](https://web.stanford.edu/class/cs103a/handouts/SlidesWeek3.pdf) of Stanford’s CS 103A (Winter 2020), restated in our own words.
+> The two translation patterns of [Remark 10](#rem-quantifier-translation-patterns), and the mistake of swapping their connectives, follow the “Common Patterns” slide of the [Week 3 slides](https://web.stanford.edu/class/cs103a/handouts/SlidesWeek3.pdf) of Stanford’s CS 103A (Winter 2020), restated in our own words.
 
 > **NOTE:**
 >
@@ -274,14 +274,21 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (One example, or every element). Settling a quantified proposition takes one element in two cases, and every element of the domain in the other two:
+> *Remark 5* (One element can settle a quantified proposition). In two cases, one [element](../chapters/sets.llms.md#def-element) of the [domain](#def-domain-of-discourse) $S$ is enough for a quantified [proposition](../chapters/propositional-logic.llms.md#def-proposition):
 >
 > - To show that $\exists x \in S, P(x)$ is true, it is enough to find one $x$ in $S$ with $P(x)$ true.
 > - To show that $\forall x \in S, P(x)$ is false, it is enough to find one $x$ in $S$ with $P(x)$ false.
+
+> **NOTE:**
+>
+> *Remark 6* (Every element must be covered).
+>
+> Showing that a [“for all”](#def-universal-quantifier) is true, or that a [“there exists”](#def-existential-quantifier) is false, takes every [element](../chapters/sets.llms.md#def-element) of the [domain](#def-domain-of-discourse) $S$:
+>
 > - To show that $\forall x \in S, P(x)$ is true, show $P(x)$ for every $x$ in $S$.
 > - To show that $\exists x \in S, P(x)$ is false, show that $P(x)$ is false for every $x$ in $S$.
 >
-> When $S$ is infinite, the last two need a proof rather than a check of each element.
+> When $S$ is infinite, checking the elements one by one never ends, so these two need a [proof](../chapters/direct-proof.llms.md#def-proof).
 
 # 4 Quantified conditionals
 
@@ -322,7 +329,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (Put the hidden “for all” back). A sentence such as “if $x > 3$, then $x > 1$” [means the same as](#thm-implied-for-all) $\forall x, ((x > 3) \Rightarrow (x > 1))$, even though no [quantifier](#def-quantifier) is written. Mathematical [statements](../chapters/propositional-logic.llms.md#def-proposition) leave out [“for all”](#def-universal-quantifier) in this way all the time, so put it back before deciding whether the statement is true.
+> *Remark 7* (Put the hidden “for all” back). A sentence such as “if $x > 3$, then $x > 1$” [means the same as](#thm-implied-for-all) $\forall x, ((x > 3) \Rightarrow (x > 1))$, even though no [quantifier](#def-quantifier) is written. Mathematical [statements](../chapters/propositional-logic.llms.md#def-proposition) leave out [“for all”](#def-universal-quantifier) in this way all the time, so put it back before deciding whether the statement is true.
 
 > **NOTE:**
 >
@@ -332,9 +339,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 14*. The [statement](../chapters/propositional-logic.llms.md#def-proposition) “for every [string](../chapters/recursion.llms.md#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so under that rule “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a [counterexample](#def-counterexample).
+> *Solution 14*. The [statement](../chapters/propositional-logic.llms.md#def-proposition) “for every [string](../chapters/recursion.llms.md#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so if an [implication](../chapters/propositional-logic.llms.md#def-implication) were false whenever its [hypothesis](../chapters/propositional-logic.llms.md#def-implication-premise) is false, “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a [counterexample](#def-counterexample).
+
+> **NOTE:**
 >
-> The same would happen to every statement of the form $\forall x, (P(x) \Rightarrow Q(x))$ whose [domain](#def-domain-of-discourse) has an element where $P(x)$ is false: the statement would be false no matter how $Q$ relates to $P$. By [Remark 6](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implication) about a variable means such a universal statement, which is true only if the conditional is true for every $x$, including each $x$ where $P(x)$ is false. Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
+> *Remark 8* (A false hypothesis makes an implication true).
+>
+> If $P \Rightarrow Q$ were false whenever $P$ is false, as [Exercise 14](#exr-false-premise-for-all) supposes, $\forall x, (P(x) \Rightarrow Q(x))$ would be false whenever the [domain](#def-domain-of-discourse) has an [element](../chapters/sets.llms.md#def-element) where $P(x)$ is false, no matter how $Q$ relates to $P$.
+>
+> By [Remark 7](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implication) about a variable means such a universal [statement](../chapters/propositional-logic.llms.md#def-proposition). Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
 
 > **NOTE:**
 >
@@ -344,15 +357,23 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 15 (Who takes what)** Three students take courses as follows.
+> **Example 6 (Three students and their courses)**  
 >
-> | Student | Courses  |
-> |---------|----------|
-> | Ana     | 201, 241 |
-> | Ben     | 241      |
-> | Cy      | 201, 247 |
+> [Table 1](#tbl-enrollment) gives the courses that three students take.
 >
-> Let $E(s, c)$ be “student $s$ takes course $c$”, where $s$ ranges over the students and $c$ over the courses 201, 241 and 247. Is this sentence true?
+> | Student | Ana      | Ben | Cy       |
+> |---------|----------|-----|----------|
+> | Courses | 201, 241 | 241 | 201, 247 |
+>
+> Table 1: The students and their courses.
+>
+> Let $E(s, c)$ be the [predicate](../chapters/propositional-logic.llms.md#def-predicate) “student $s$ takes course $c$”, where $s$ ranges over the students and $c$ over the courses 201, 241, and 247.
+
+> **NOTE:**
+>
+> **Exercise 15 (Who takes what)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+>
+> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
 >
 > $$\forall s, \exists c, E(s, c) \tag{2}$$
 
@@ -362,7 +383,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 16 (A course everyone takes)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
+> **Exercise 16 (A course everyone takes)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+>
+> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
 >
 > $$\exists c, \forall s, E(s, c) \tag{3}$$
 
@@ -374,7 +397,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 17 (Every course has a student)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
+> **Exercise 17 (Every course has a student)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+>
+> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
 >
 > $$\forall c, \exists s, E(s, c) \tag{4}$$
 
@@ -384,7 +409,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 18 (A student who takes everything)** With the students, courses and $E(s, c)$ of [Exercise 15](#exr-enrollment), is this sentence true?
+> **Exercise 18 (A student who takes everything)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+>
+> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
 >
 > $$\exists s, \forall c, E(s, c) \tag{5}$$
 
@@ -394,7 +421,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 7* (Order of quantifiers). Read nested quantifiers from left to right. In $\forall s, \exists c, E(s, c)$, the course $c$ is chosen after the student $s$, so it may depend on $s$. In $\exists c, \forall s, E(s, c)$, one course $c$ must work for every student.
+> *Remark 9* (Order of quantifiers). Read nested quantifiers from left to right. In $\forall s, \exists c, E(s, c)$, the course $c$ is chosen after the student $s$, so it may depend on $s$. In $\exists c, \forall s, E(s, c)$, one course $c$ must work for every student.
 >
 > Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 15](#exr-enrollment) and [Exercise 16](#exr-enrollment-shared-course) show.
 
@@ -406,9 +433,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 8* (“Every” goes with an implication, and “some” goes with a conjunction). “Every $P$ is a $Q$” translates to $\forall x, (P(x) \Rightarrow Q(x))$. The [implication](../chapters/propositional-logic.llms.md#def-implication) limits the claim to the values of $x$ that make $P(x)$ true. “Some $P$ is a $Q$” translates to $\exists x, (P(x) \land Q(x))$. It asks for one value of $x$ that has both properties.
+> *Remark 10* (“Every” goes with an implication, and “some” goes with a conjunction). “Every $P$ is a $Q$” translates to $\forall x, (P(x) \Rightarrow Q(x))$. The [implication](../chapters/propositional-logic.llms.md#def-implication) limits the claim to the values of $x$ that make $P(x)$ true. “Some $P$ is a $Q$” translates to $\exists x, (P(x) \land Q(x))$. It asks for one value of $x$ that has both properties.
+
+> **NOTE:**
 >
-> Swapping the connectives gives a different [statement](../chapters/propositional-logic.llms.md#def-proposition). $\forall x, (P(x) \land Q(x))$ says that every $x$ has both properties, so it is false as soon as one $x$ makes $P(x)$ false. $\exists x, (P(x) \Rightarrow Q(x))$ is true as soon as one $x$ makes $P(x)$ false, because an implication with a false hypothesis is true. So a $\forall$ whose body is a conjunction, or an $\exists$ whose body is an implication, is almost always a translation mistake.
+> *Remark 11* (Swapping the connectives of “every” and “some”).
+>
+> In [Remark 10](#rem-quantifier-translation-patterns), $\forall$ goes with $\Rightarrow$ and $\exists$ goes with $\land$. Swapping these [connectives](../chapters/propositional-logic.llms.md#def-logical-connective) gives different [statements](../chapters/propositional-logic.llms.md#def-proposition).
+>
+> $\forall x, (P(x) \land Q(x))$ says that every $x$ has both properties, so it is false as soon as one $x$ makes $P(x)$ false. $\exists x, (P(x) \Rightarrow Q(x))$ is true as soon as one $x$ makes $P(x)$ false, because an [implication](../chapters/propositional-logic.llms.md#def-implication) with a false [hypothesis](../chapters/propositional-logic.llms.md#def-implication-premise) is true.
+>
+> So a $\forall$ whose body is a [conjunction](../chapters/propositional-logic.llms.md#def-and), or an $\exists$ whose body is an implication, is almost always a translation mistake.
 
 > **NOTE:**
 >
@@ -452,27 +487,29 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 22 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots:
+> **Example 7 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots, as [Figure 1](#fig-token-world) shows. The five tokens are the [domain of discourse](#def-domain-of-discourse) of each [predicate](../chapters/propositional-logic.llms.md#def-predicate) about them.
 >
-> | Token | Slot | Shape    | Color |
-> |-------|------|----------|-------|
-> | $a$   | 1    | circle   | red   |
-> | $b$   | 2    | square   | blue  |
-> | $c$   | 3    | triangle | red   |
-> | $d$   | 4    | circle   | blue  |
-> | $e$   | 5    | square   | red   |
+> [Table 2](#tbl-token-world) describes the same tokens.
+>
+> | Token | $a$    | $b$    | $c$      | $d$    | $e$    |
+> |-------|--------|--------|----------|--------|--------|
+> | Slot  | 1      | 2      | 3        | 4      | 5      |
+> | Shape | circle | square | triangle | circle | square |
+> | Color | red    | blue   | red      | blue   | red    |
+>
+> Table 2: The slot, shape, and color of each token.
 >
 > [![A shelf with five tokens in a row, labeled a to e above and slot 1 to slot 5 below. Token a is a red circle, b a blue square, c a red triangle, d a blue circle and e a red square. The color of each token is also written under its slot number.](../images/token-world.png)](../images/token-world.png "Figure 1: The shelf of tokens.")
 >
 > Figure 1: The shelf of tokens.
+
+> **NOTE:**
 >
-> The variables range over these five tokens. $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. $\text{Before}(x, y)$ says that $x$ sits in a lower-numbered slot than $y$. Consider these five sentences:
+> **Exercise 22 (Sentences about shape and color)** Let the variables range over the five tokens on the shelf of [Example 7](#exm-token-shelf). $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. Consider these three sentences:
 >
 > - $S_1$: $\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$
 > - $S_2$: $\exists x, (\text{Square}(x) \land \text{Red}(x))$
 > - $S_3$: $\exists x, (\text{Triangle}(x) \land \text{Blue}(x))$
-> - $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
-> - $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
 >
 > Which of them are true on this shelf?
 
@@ -480,37 +517,55 @@ flowchart TB
 >
 > *Solution 22*.
 >
-> $S_2$, $S_4$ and $S_5$ are true; $S_1$ and $S_3$ are false.
+> Only $S_2$ is true.
 >
-> - $S_1$ says “every circle is red”. It is false: token $d$ is a blue circle, so $d$ is a counterexample.
+> - $S_1$ says “every circle is red”. It is false: token $d$ is a blue circle, so $d$ is a [counterexample](#def-counterexample).
 > - $S_2$ says “some square is red”. It is true: token $e$ is a red square.
-> - $S_3$ says “some triangle is blue”. It is false: the only triangle is $c$, and $c$ is red.
-> - $S_4$ says “some token comes before every other token”. It is true: token $a$ sits in slot 1, so $a$ comes before $b$, $c$, $d$ and $e$.
-> - $S_5$ says “every blue token has a red token somewhere before it”. It is true: the blue tokens are $b$ and $d$, and the red token $a$ comes before both of them.
->
-> To show that a “for all” sentence is false, one counterexample is enough. To show that a “there exists” sentence is false, we check every token, as we did for $S_3$.
+> - $S_3$ says “some triangle is blue”. It is false: the only triangle is $c$, and $c$ is red. To show that a [“there exists”](#def-existential-quantifier) sentence is false, check every token.
 
 > **NOTE:**
 >
-> **Exercise 23 (Change one token)** Change the shape or the color of exactly one token on the shelf of [Exercise 22](#exr-token-world) so that all five sentences $S_1$ to $S_5$ are true.
+> **Exercise 23 (Sentences about order on the shelf)**  
+>
+> Let $x$ and $y$ range over the five tokens of [Example 7](#exm-token-shelf), and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world):
+>
+> - $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
+> - $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
+>
+> Which of them are true on that shelf?
 
 > **NOTE:**
 >
 > *Solution 23*.
 >
-> Make $d$ a triangle, and keep it blue. No other single change works.
+> Both are true.
 >
-> $S_1$ is false only because of $d$, a blue circle, so the change must be to $d$: either $d$ becomes red, or $d$ stops being a circle. $S_3$ needs a blue triangle. If $d$ becomes red, the shelf has no blue triangle, because $c$ is the only triangle and $c$ is red. If $d$ becomes a square, the shelf still has no triangle but $c$. So the only change that works is to make $d$ a blue triangle.
->
-> That change keeps $S_2$, $S_4$ and $S_5$ true: $e$ is still a red square, $a$ still sits in slot 1, and $d$ is still blue, with the red token $a$ before it.
+> - $S_4$ says “some token comes before every other token”. Token $a$ sits in slot 1, so $a$ comes before $b$, $c$, $d$ and $e$.
+> - $S_5$ says “every blue token has a red token somewhere before it”. The blue tokens are $b$ and $d$, and the red token $a$ comes before both of them.
 
 > **NOTE:**
 >
-> **Exercise 24 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 22](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+> **Exercise 24 (Change one token)** Consider the sentences $S_1$ to $S_3$ of [Exercise 22](#exr-token-world) and $S_4$ and $S_5$ of [Exercise 23](#exr-token-world-order).
+>
+> Which change to the shape or the color of exactly one token on the shelf of [Example 7](#exm-token-shelf) makes all five sentences true?
 
 > **NOTE:**
 >
 > *Solution 24*.
+>
+> Make $d$ a triangle, and keep it blue. No other single change works.
+>
+> $S_1$ is false only because of $d$, a blue circle, so the change must be to $d$. $S_3$ needs a blue triangle, and the only triangle now, $c$, stays red. So $d$ must become a triangle and stay blue.
+>
+> That change makes $S_1$ and $S_3$ true. It keeps $S_2$, $S_4$, and $S_5$ true: $e$ is still a red square, $a$ still sits in slot 1, and $d$ is still blue, with the red token $a$ before it.
+
+> **NOTE:**
+>
+> **Exercise 25 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 22](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+
+> **NOTE:**
+>
+> *Solution 25*.
 >
 > One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.
 >
@@ -520,25 +575,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 25 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
+> **Exercise 26 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
 
 > **NOTE:**
 >
-> *Solution 25*.
+> *Solution 26*.
 >
 > No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.
 >
-> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 24](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
+> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 25](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
 
 > **NOTE:**
 >
-> **Exercise 26 (A shelf with no circles)** Use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world) on a shelf where every token is a blue square.
+> **Exercise 27 (A shelf with no circles)** Use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world) on a shelf where every token is a blue square.
 >
 > Which of the formulas $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ and $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true on that shelf?
 
 > **NOTE:**
 >
-> *Solution 26*.
+> *Solution 27*.
 >
 > Only $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
 >
@@ -546,7 +601,7 @@ flowchart TB
 >
 > Pick any token $x$. $\text{Circle}(x)$ is false, so the [implication](../chapters/propositional-logic.llms.md#def-implication) $\text{Circle}(x) \Rightarrow \text{Red}(x)$ is true. So $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
 >
-> The second formula is true on a shelf with no circles at all, so it does not say “some circle is red”. The first formula says it, as [Remark 8](#rem-quantifier-translation-patterns) states.
+> The second formula is true on a shelf with no circles at all, so it does not say “some circle is red”. The first formula says it, as [Remark 10](#rem-quantifier-translation-patterns) states.
 
 > **NOTE:**
 >
