@@ -1,0 +1,12 @@
+::: {#exm-append-definition-or-program}
+#### The definition of append and a program that computes it
+
+<!-- no-figure: a comparison of a definition with a program, with no data to plot -->
+
+The equations in @def-append say which [list](#def-list) the [append](#def-append) of two lists is.
+The Racket [function](#def-function) `app` in @exm-append is a program that computes that list.
+It builds a new cell for each [element](#def-element) of `L` and reuses the cells of `M` (@exm-append-cells).
+The [definition](#def-definition) says nothing about cells,
+so a program that also copied the cells of `M` would compute the same function.
+
+:::

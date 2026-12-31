@@ -1,7 +1,9 @@
 ::: {#exm-list-length}
 #### The length of `'(7 2 9)`
 
-In Racket, the definition of length (@def-list-length) is
+<!-- no-figure: a trace of recursive calls, with no data to plot -->
+
+This Racket [function](#def-function) computes the [length of a list](#def-list-length):
 
 ```{racket}
 #| code-fold: false
@@ -11,7 +13,7 @@ In Racket, the definition of length (@def-list-length) is
       (+ 1 (len (rest L)))))
 ```
 
-where `(empty? L)` tests whether `L` is the empty list.
+Here `(empty? L)` tests whether `L` is the empty [list](#def-list).
 Replacing each call with the recursive rule:
 
 ```text
