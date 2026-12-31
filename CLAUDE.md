@@ -65,9 +65,9 @@ Authoritative style guides:
   logic and proof writing, sets, functions, induction, growth rates and the rest.
   The relation-property subfiles moved on to dsc, the only site that showed them.
   The pages under `chapters/` include them (Morrison-Lab/mcs#246).
-  The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
+  The old top-level reference pages (`sets.qmd`, `functions.qmd`, and the rest) are now stubs that point to the pages under `chapters/`;
   keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
-  They are named `_<stem>_<type>.qmd`, like the chapter subfiles (`_big-o_def.qmd`).
+  They are named `_<stem>_<type>.qmd`, like the subfiles under `chapters/_subfiles/` (`_big-o_def.qmd`).
   They began as verbatim copies of the `mds` files, which are named `_<type>-<stem>.qmd`;
   the rename changed no content, so every `#id` survives
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
