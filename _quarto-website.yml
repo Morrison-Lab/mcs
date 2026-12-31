@@ -9,10 +9,11 @@ project:
   # A third-party extension with no license is fetched, not vendored.
   # See tools/install-extensions.py.
   # Then writes dependency-graph.json: the prerequisite graph of the
-  # definitions and results in the chapters.
+  # definitions and results in the pages, grouped by chapter
+  # (--group-noun names the sidebar sections in the tree's menu, mcs#598).
   pre-render:
     - tools/install-extensions.py
-    - python3 tools/build_dependency_graph.py --pages chapters --site mcs --out dependency-graph.json
+    - python3 tools/build_dependency_graph.py --pages chapters --site mcs --group-noun chapter --out dependency-graph.json
   resources:
     - dependency-graph.js
     - dependency-graph.json
