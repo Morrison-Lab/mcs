@@ -1,9 +1,10 @@
 ::: {#thm-proof-entails}
 #### The assumptions of a proof entail what it proves
 
-Suppose that $Q$ has a [proof](#def-proof) from assumptions $\dsn{P}$, where
+Suppose that $Q$ has a [proof](#def-proof) from assumptions $\dsn{P}$,
+where
 
-- each [axiom](#def-axiom), [definition](#def-definition), and earlier [result](#def-result) in it is true, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
+- each [axiom](#def-axiom), [definition](#def-definition), and earlier [result](#def-result) it uses is true, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
 - each rule gives a [logical consequence](#def-logical-entailment) of the [statements](#def-proposition) it starts from, and
 - each variable has one value in the whole proof.
 
@@ -51,9 +52,11 @@ One kind of [statement](#def-proposition) remains:
 [$A \Rightarrow B$](#def-implication), after an inner [proof](#def-proof) of $B$ from $A$ and earlier statements.
 Suppose that every earlier statement is true.
 
-- If $A$ is true, then so is everything that the inner proof assumes.
+- If $A$ is true,
+  then so is everything that the inner proof assumes.
   By the same reasoning, its last statement, $B$, is true,
   and so is $A \Rightarrow B$.
-- If $A$ is false, then [$A \Rightarrow B$](#def-implies) is true.
+- If $A$ is false,
+  then [$A \Rightarrow B$](#def-implies) is true.
 
 :::
