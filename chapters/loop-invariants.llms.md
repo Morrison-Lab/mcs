@@ -16,7 +16,7 @@ Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2026-12-31 00:35:47 (PST)
+Last modified: 2026-12-31 01:37:21 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -377,7 +377,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (A loop nobody knows how to stop). The process of [Example: A proposition whose truth value nobody knows](../chapters/propositional-logic.llms.md#exm-collatz) is the loop
+> *Remark 3* (A loop nobody knows how to stop). The process of [Example: Halve it, or triple it and add 1](../chapters/propositional-logic.llms.md#exm-collatz-process) is the loop
 >
 > ``` text
 > while n != 1
@@ -387,7 +387,7 @@ flowchart TB
 >         n := 3 * n + 1
 > ```
 >
-> on a positive integer $n$. Nobody knows whether it stops for every positive integer $n$: that is the Collatz conjecture [\[6\]](#ref-wikipedia_collatz_conjecture). So nobody has found a loop variant ([Definition 7](#def-loop-variant)) for it, since [Theorem 2](#thm-variant-terminates) would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.
+> on a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$. Nobody knows whether it stops for every positive integer $n$: that is the Collatz [conjecture](../chapters/direct-proof.llms.md#def-conjecture) [\[6\]](#ref-wikipedia_collatz_conjecture). So nobody has found a loop variant ([Definition 7](#def-loop-variant)) for it, since [Theorem 2](#thm-variant-terminates) would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.
 
 # 4 Choosing a strong enough invariant
 

@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2026-12-31 00:35:47 (PST)
+Last modified: 2026-12-31 01:37:21 (PST)
 
 > **NOTE:**
 >
@@ -47,8 +47,10 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > **NOTE:**
 >
 > *Solution 1*. Yes. For this user, `is_admin` is true, `is_owner` is false, and `is_locked` is true. Python groups the condition as `is_admin or (is_owner and (not is_locked))`. The part in parentheses is false, because `is_owner` is false. But `is_admin` is true, so the whole condition is true, and the locked administrator may edit.
+
+> **NOTE:**
 >
-> A programmer who meant “an administrator or the owner, as long as the account is not locked” needed `(is_admin or is_owner) and not is_locked`, which is false for this user. The two conditions are built from the same three true-or-false pieces, or [propositions](#def-proposition). They differ only in how the pieces are grouped. [Propositional logic](../chapters/direct-proof.llms.md#def-propositional-logic) names those pieces and the ways of combining them (see the [Logical connectives](#sec-connectives) section below). It computes the [truth value](#def-truth-value) of a combination from the truth values of its pieces, as a [truth table](#def-truth-table) lists them.
+> *Remark 1* (The same pieces, grouped differently). A programmer who meant “an administrator or the owner, as long as the account is not locked” needed `(is_admin or is_owner) and not is_locked`, which is false for the user in [Exercise 1](#exr-python-access). That code and the exercise’s line of Python are built from the same three true-or-false pieces, or [propositions](#def-proposition). They differ only in how the pieces are grouped. [Propositional logic](../chapters/direct-proof.llms.md#def-propositional-logic) names those pieces and the ways of combining them (see the [Logical connectives](#sec-connectives) section below). It computes the [truth value](#def-truth-value) of a combination from the truth values of its pieces, as a [truth table](#def-truth-table) lists them.
 
 # 1 Propositions
 
@@ -60,10 +62,6 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > - $42$
 > - $42$ is an integer.
 > - Adding 5 to both sides of $x - 5 = 37$ gives $x = 42$.
-> - What is the solution of $2x = 84$?
-> - The solution of $2x = 84$ is $41$.
-> - $42$ is not a number.
-> - $x$ is a multiple of $8$.
 
 > **NOTE:**
 >
@@ -73,12 +71,26 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > - “$42$” is a number, not a sentence, so it is neither true nor false.
 > - “$42$ is an [integer](../chapters/sets.llms.md#def-integers)” is true.
 > - “Adding 5 to both sides of $x - 5 = 37$ gives $x = 42$” is true.
-> - “What is the solution of $2x = 84$?” is a question, so it is neither true nor false.
-> - “The solution of $2x = 84$ is $41$” is false, since the solution is $42$. A false sentence still has a definite [truth value](#def-truth-value).
-> - “$42$ is not a number” is false.
-> - “$x$ is a multiple of $8$” is neither until we know $x$: it is true when $x = 16$ and false when $x = 3$.
 >
-> The four sentences with a definite truth value are [propositions](#def-proposition). The last sentence, whose truth value depends on $x$, is a [predicate](#def-predicate).
+> The last two sentences have a definite [truth value](#def-truth-value), so they are [propositions](#def-proposition).
+
+> **NOTE:**
+>
+> **Exercise 3 (Four more sentences)** Which of these sentences are definitely true or definitely false?
+>
+> - What is the solution of $2x = 84$?
+> - The solution of $2x = 84$ is $41$.
+> - $42$ is not a number.
+> - $x$ is a multiple of $8$.
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> - “What is the solution of $2x = 84$?” is a question, so it is neither true nor false.
+> - “The solution of $2x = 84$ is $41$” is false, since the solution is $42$. A false sentence still has a definite [truth value](#def-truth-value), so it is a [proposition](#def-proposition).
+> - “$42$ is not a number” is false, so it is a proposition too.
+> - “$x$ is a multiple of $8$” is neither until we know $x$: it is true when $x = 16$ and false when $x = 3$. A sentence whose truth value depends on $x$ is a [predicate](#def-predicate).
 
 > **NOTE:**
 >
@@ -140,7 +152,7 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (A proposition whose truth value nobody knows)** Start with a positive integer $n$. If $n$ is even, replace it with $n / 2$; if $n$ is odd, replace it with $3n + 1$. Repeat. Starting from $n = 6$ gives $6, 3, 10, 5, 16, 8, 4, 2, 1$. The graph plots each value against its step number.
+> **Example 5 (Halve it, or triple it and add 1)** Start with a positive integer $n$. If $n$ is even, replace it with $n / 2$; if $n$ is odd, replace it with $3n + 1$. Repeat. Starting from $n = 6$ gives $6, 3, 10, 5, 16, 8, 4, 2, 1$. The graph plots each value against its step number.
 >
 > Show code
 >
@@ -171,14 +183,18 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > ```
 >
 > [![The Collatz sequence starting at 6, plotted as points joined by line segments. The value is 6 at step 0, falls to 3, jumps to 10 and then to 5, rises to a peak of 16 at step 4, and then falls through 8, 4 and 2 to reach 1 at step 8.](propositional-logic_files/figure-html/unnamed-chunk-1-1.png)](propositional-logic_files/figure-html/unnamed-chunk-1-1.png)
+
+> **NOTE:**
 >
-> The *Collatz conjecture* [\[16\]](#ref-wikipedia_collatz_conjecture) is the sentence “starting from any positive integer, the process reaches 1 after finitely many steps”. It is a proposition, because it is either true or false, but nobody has yet proved which. A proposition needs a definite truth value, not a known one.
+> **Example 6 (A proposition whose truth value nobody knows)**  
+>
+> The *Collatz [conjecture](../chapters/direct-proof.llms.md#def-conjecture)* [\[16\]](#ref-wikipedia_collatz_conjecture) is the sentence “starting from any [positive integer](../chapters/sets.llms.md#def-positive-integer), the process of [Example 5](#exm-collatz-process) reaches 1 after [finitely many](../chapters/cardinality.llms.md#def-finite-set) steps”. It is a [proposition](#def-proposition), because it is either true or false, but nobody has yet proved which. A proposition needs a definite [truth value](#def-truth-value), not a known one.
 
 # 2 Logical connectives
 
 > **NOTE:**
 >
-> **Exercise 3 (What do these symbols mean?)** Each table lists every combination of truth values of propositions $P$ and $Q$ (T for true, F for false), and the truth value of a new proposition built from them. Describe in words when each new proposition is true.
+> **Exercise 4 (Reading the symbol** $\land$) For every combination of [truth values](#def-truth-value) (T for true, F for false) of [propositions](#def-proposition) $P$ and $Q$, a table shows the truth value of $P \land Q$.
 >
 > | $P$ | $Q$ | $P \land Q$ |
 > |:---:|:---:|:-----------:|
@@ -187,6 +203,16 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > |  F  |  T  |      F      |
 > |  F  |  F  |      F      |
 >
+> Describe in words when $P \land Q$ is true.
+
+> **NOTE:**
+>
+> *Solution 4*. $P \land Q$ is true only in the first row, where $P$ and $Q$ are both true. It reads “$P$ and $Q$”.
+
+> **NOTE:**
+>
+> **Exercise 5 (Reading the symbol** $\lor$) A second table shows the [truth value](#def-truth-value) of another [proposition](#def-proposition) built from $P$ and $Q$.
+>
 > | $P$ | $Q$ | $P \lor Q$ |
 > |:---:|:---:|:----------:|
 > |  T  |  T  |     T      |
@@ -194,18 +220,26 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > |  F  |  T  |     T      |
 > |  F  |  F  |     F      |
 >
+> Describe in words when $P \lor Q$ is true.
+
+> **NOTE:**
+>
+> *Solution 5*. $P \lor Q$ is false only in the last row, where $P$ and $Q$ are both false, so it is true when at least one of them is true. It reads “$P$ or $Q$”. It is true in the first row too, where both are true.
+
+> **NOTE:**
+>
+> **Exercise 6 (Reading the symbol** $\neg$) A third table shows the [truth value](#def-truth-value) of a [proposition](#def-proposition) built from $P$ alone.
+>
 > | $P$ | $\neg P$ |
 > |:---:|:--------:|
 > |  T  |    F     |
 > |  F  |    T     |
+>
+> Describe in words when $\neg P$ is true.
 
 > **NOTE:**
 >
-> *Solution 3*.
->
-> - $P \land Q$ is true only in the first row, where $P$ and $Q$ are both true. It reads “$P$ and $Q$”.
-> - $P \lor Q$ is false only in the last row, where $P$ and $Q$ are both false, so it is true when at least one of them is true. It reads “$P$ or $Q$”. It is true in the first row too, where both are true.
-> - $\neg P$ has the opposite truth value to $P$. It reads “not $P$”.
+> *Solution 6*. $\neg P$ is true when $P$ is false, and false when $P$ is true: it has the opposite [truth value](#def-truth-value) to $P$. It reads “not $P$”.
 
 > **NOTE:**
 >
@@ -221,7 +255,7 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Negating a true and a false proposition)** Let $P$ be “$5 > 3$”, which is true, and let $Q$ be “$2 > 3$”, which is false.
+> **Example 7 (Negating a true and a false proposition)** Let $P$ be “$5 > 3$”, which is true, and let $Q$ be “$2 > 3$”, which is false.
 >
 > - $\neg P$, “it is not true that $5 > 3$”, is false, because $P$ is true.
 > - $\neg Q$, “it is not true that $2 > 3$”, is true, because $Q$ is false.
@@ -234,7 +268,7 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Two propositions joined by “and”)** Let $P$ be “$3 < 5$”, which is true, let $Q$ be “$5 < 4$”, which is false, and let $R$ be “$5 < 7$”, which is true.
+> **Example 8 (Two propositions joined by “and”)** Let $P$ be “$3 < 5$”, which is true, let $Q$ be “$5 < 4$”, which is false, and let $R$ be “$5 < 7$”, which is true.
 >
 > - $P \land R$ is true, because $P$ and $R$ are both true.
 > - $P \land Q$ is false, because $Q$ is false.
@@ -247,22 +281,22 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Two propositions joined by “or”)** Let $P$ be “$3 < 2$”, which is false, let $Q$ be “$5 < 7$”, which is true, and let $R$ be “$5 < 4$”, which is false.
+> **Example 9 (Two propositions joined by “or”)** Let $P$ be “$3 < 2$”, which is false, let $Q$ be “$5 < 7$”, which is true, and let $R$ be “$5 < 4$”, which is false.
 >
 > - $P \lor Q$ is true, because $Q$ is true.
 > - $P \lor R$ is false, because $P$ and $R$ are both false.
 
 > **NOTE:**
 >
-> *Remark 1* (Connectives in programming languages). Programming languages spell the [connectives](#def-logical-connective) “not”, “and”, and “or” as words or symbols: Racket writes `(not p)`, `(and p q)`, and `(or p q)`, and Java and C write `!p`, `p && q`, and `p || q`.
+> *Remark 2* (Connectives in programming languages). Programming languages spell the [connectives](#def-logical-connective) “not”, “and”, and “or” as words or symbols: Racket writes `(not p)`, `(and p q)`, and `(or p q)`, and Java and C write `!p`, `p && q`, and `p || q`.
 
 > **NOTE:**
 >
-> *Remark 2* (The inclusive “or”). In everyday English, “soup or salad” often means one but not both. The logical [“or”](#def-or) always allows both, as the first row of the table for $P \lor Q$ in [Exercise 3](#exr-decode-connectives) shows.
+> *Remark 3* (The inclusive “or”). In everyday English, “soup or salad” often means one but not both. The logical [“or”](#def-or) always allows both, as the first row of the table for $P \lor Q$ in [Exercise 5](#exr-decode-or) shows.
 
 > **NOTE:**
 >
-> **Example 9 (Truth values of connectives)** Let $P$ be “$2 + 3 = 5$”, which is true, and let $Q$ be “$7$ is [even](../chapters/sets.llms.md#def-even-odd)”, which is false.
+> **Example 10 (Truth values of connectives)** Let $P$ be “$2 + 3 = 5$”, which is true, and let $Q$ be “$7$ is [even](../chapters/sets.llms.md#def-even-odd)”, which is false.
 >
 > - $\neg Q$, “$7$ is not even”, is true, because $Q$ is false.
 > - $P \land Q$ is false, because $Q$ is false.
@@ -281,11 +315,11 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Evaluate a compound proposition)** Suppose $P$ is true, $Q$ is false, and $R$ is false. Is $(\neg P \lor Q) \land \neg R$ true or false?
+> **Exercise 7 (Evaluate a compound proposition)** Suppose $P$ is true, $Q$ is false, and $R$ is false. Is $(\neg P \lor Q) \land \neg R$ true or false?
 
 > **NOTE:**
 >
-> *Solution 4*. Substitute the truth values, then evaluate from the innermost parentheses outward:
+> *Solution 7*. Substitute the truth values, then evaluate from the innermost parentheses outward:
 >
 > $$\begin{aligned}
 > (\neg P \lor Q) \land \neg R
@@ -299,11 +333,11 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Evaluate another compound proposition)** With the same truth values as [Exercise 4](#exr-evaluate-or-and) ($P$ true, $Q$ false, $R$ false), is $\neg (P \land Q) \lor R$ true or false?
+> **Exercise 8 (Evaluate another compound proposition)** With the same truth values as [Exercise 7](#exr-evaluate-or-and) ($P$ true, $Q$ false, $R$ false), is $\neg (P \land Q) \lor R$ true or false?
 
 > **NOTE:**
 >
-> *Solution 5*. $$\begin{aligned}
+> *Solution 8*. $$\begin{aligned}
 > \neg (P \land Q) \lor R
 > &= \neg (\mathrm{T} \land \mathrm{F}) \lor \mathrm{F} \\
 > &= \neg \mathrm{F} \lor \mathrm{F} \\
@@ -317,11 +351,11 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (How many cases?)** [Exercise 5](#exr-evaluate-not-and) found the truth value of $\neg (P \land Q) \lor R$ for one choice of truth values of $P$, $Q$ and $R$. How many different choices are there?
+> **Exercise 9 (How many cases?)** [Exercise 8](#exr-evaluate-not-and) found the truth value of $\neg (P \land Q) \lor R$ for one choice of truth values of $P$, $Q$ and $R$. How many different choices are there?
 
 > **NOTE:**
 >
-> *Solution 6*. Each of $P$, $Q$ and $R$ is either true or false, independently of the other two, so there are $2 \times 2 \times 2 = 2^3 = 8$ choices. With $n$ propositions there are $2^n$.
+> *Solution 9*. Each of $P$, $Q$ and $R$ is either true or false, independently of the other two, so there are $2 \times 2 \times 2 = 2^3 = 8$ choices. With $n$ propositions there are $2^n$.
 
 > **NOTE:**
 >
@@ -331,7 +365,7 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (A truth table for** $P \Rightarrow Q$) The [proposition](#def-proposition) $P \Rightarrow Q$ is built from two [propositions](#def-proposition), so its [truth table](#def-truth-table) has $2^2 = 4$ rows. By the definition of [implies](#def-implies), $P \Rightarrow Q$ is false only in the row where $P$ is true and $Q$ is false:
+> **Example 11 (A truth table for** $P \Rightarrow Q$) The [proposition](#def-proposition) $P \Rightarrow Q$ is built from two [propositions](#def-proposition), so its [truth table](#def-truth-table) has $2^2 = 4$ rows. By the definition of [implies](#def-implies), $P \Rightarrow Q$ is false only in the row where $P$ is true and $Q$ is false:
 >
 > | $P$ | $Q$ | $P \Rightarrow Q$ |
 > |:---:|:---:|:-----------------:|
@@ -342,7 +376,7 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (A truth table with three propositions)** Make a truth table ([Definition 9](#def-truth-table)) for $\neg (P \land Q) \lor R$.
+> **Exercise 10 (A truth table with three propositions)** Make a truth table ([Definition 9](#def-truth-table)) for $\neg (P \land Q) \lor R$.
 >
 > > **TIP:**
 > >
@@ -350,7 +384,7 @@ Last modified: 2026-12-31 00:35:47 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 10*.
 >
 > | $P$ | $Q$ | $R$ | $P \land Q$ | $\neg (P \land Q)$ | $\neg (P \land Q) \lor R$ |
 > |:---:|:---:|:---:|:-----------:|:------------------:|:-------------------------:|
@@ -362,8 +396,10 @@ Last modified: 2026-12-31 00:35:47 (PST)
 > |  F  |  T  |  F  |      F      |         T          |             T             |
 > |  F  |  F  |  T  |      F      |         T          |             T             |
 > |  F  |  F  |  F  |      F      |         T          |             T             |
+
+> **NOTE:**
 >
-> The proposition is false in only one row: $P$ and $Q$ true, and $R$ false. The fourth row is the case in [Exercise 5](#exr-evaluate-not-and).
+> *Remark 4* (The one false row). The [proposition](#def-proposition) of [Exercise 10](#exr-truth-table-not-and) is false in only one row of its table: $P$ and $Q$ true, and $R$ false. The fourth row of the table, with $P$ true and the other two false, is the case in [Exercise 8](#exr-evaluate-not-and).
 
 # 3 Conditionals
 
@@ -371,7 +407,7 @@ Many claims in math begin with “if”. Before we define that form, we ask when
 
 > **NOTE:**
 >
-> **Exercise 8 (When is a promise broken?)** A parent tells a child, “If you clean your room, then you get dessert.” In which of these four situations did the parent break the promise?
+> **Exercise 11 (When is a promise broken?)** A parent tells a child, “If you clean your room, then you get dessert.” In which of these four situations did the parent break the promise?
 >
 > | Room cleaned? | Dessert? |
 > |:-------------:|:--------:|
@@ -382,7 +418,7 @@ Many claims in math begin with “if”. Before we define that form, we ask when
 
 > **NOTE:**
 >
-> *Solution 8*. Only in the second row: the child cleaned the room and got no dessert.
+> *Solution 11*. Only in the second row: the child cleaned the room and got no dessert.
 >
 > When the room was not cleaned, the promise says nothing about dessert, so the parent kept it whether or not dessert came.
 >
@@ -430,7 +466,7 @@ With both parts named, we can find the truth value of an “if, then” sentence
 
 > **NOTE:**
 >
-> **Example 11 (Implications with a true and a false premise)**  
+> **Example 12 (Implications with a true and a false premise)**  
 >
 > By the definition of [implies](#def-implies), the truth value of each [implication](#def-implication) depends only on whether its [premise](#def-implication-premise) and its [conclusion](#def-implication-conclusion) are true:
 >
@@ -438,29 +474,29 @@ With both parts named, we can find the truth value of an “if, then” sentence
 > - $(3 > 2) \Rightarrow (3 > 4)$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
 > - $(3 > 4) \Rightarrow (3 > 5)$ is true: the premise $3 > 4$ is false, so the implication is true whatever the conclusion.
 
-What does the definition of [implies](#def-implies) say when the [premise](#def-implication-premise) is false? [Exercise 9](#exr-false-premise) and [Exercise 10](#exr-false-premise-true-conclusion) practice that case.
+What does the definition of [implies](#def-implies) say when the [premise](#def-implication-premise) is false? [Exercise 12](#exr-false-premise) and [Exercise 13](#exr-false-premise-true-conclusion) practice that case.
 
 > **NOTE:**
 >
-> **Exercise 9 (A false premise)** Is this proposition true or false?
+> **Exercise 12 (A false premise)** Is this proposition true or false?
 >
 > > If $7$ is even, then $7$ is divisible by $4$.
 
 > **NOTE:**
 >
-> *Solution 9*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is divisible by $4$”, is false too, and that does not matter.
+> *Solution 12*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is divisible by $4$”, is false too, and that does not matter.
 
 > **NOTE:**
 >
-> **Exercise 10 (A false premise with a true conclusion)** Is this proposition true or false?
+> **Exercise 13 (A false premise with a true conclusion)** Is this proposition true or false?
 >
 > > If $7$ is even, then $7$ is odd.
 
 > **NOTE:**
 >
-> *Solution 10*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 9](#exr-false-premise), whose conclusion is false.
+> *Solution 13*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 12](#exr-false-premise), whose conclusion is false.
 
-[Exercise 9](#exr-false-premise) and [Exercise 10](#exr-false-premise-true-conclusion) have the same false [premise](#def-implication-premise), and that settles both answers. It is [vacuous truth](../chapters/sets.llms.md#def-vacuous-truth) again, now for one [implication](#def-implication).
+[Exercise 12](#exr-false-premise) and [Exercise 13](#exr-false-premise-true-conclusion) have the same false [premise](#def-implication-premise), and that settles both answers. It is [vacuous truth](../chapters/sets.llms.md#def-vacuous-truth) again, now for one [implication](#def-implication).
 
 > **NOTE:**
 >
@@ -470,16 +506,16 @@ What does the definition of [implies](#def-implies) say when the [premise](#def-
 
 > **NOTE:**
 >
-> **Example 12 (Two vacuously true implications about 7)**  
+> **Example 13 (Two vacuously true implications about 7)**  
 >
-> The [implications](#def-implication) in [Exercise 9](#exr-false-premise) and [Exercise 10](#exr-false-premise-true-conclusion) are both [vacuously true](#def-vacuously-true-implication), because their shared [premise](#def-implication-premise), “$7$ is even”, is false. “If $7$ is less than $8$, then $7$ is less than $9$” is true but not vacuously true, because its premise is true.
+> The [implications](#def-implication) in [Exercise 12](#exr-false-premise) and [Exercise 13](#exr-false-premise-true-conclusion) are both [vacuously true](#def-vacuously-true-implication), because their shared [premise](#def-implication-premise), “$7$ is even”, is false. “If $7$ is less than $8$, then $7$ is less than $9$” is true but not vacuously true, because its premise is true.
 
 > **NOTE:**
 >
-> *Remark 3* (Reading an implication). A [vacuously true implication](#def-vacuously-true-implication) can sound strange. Three habits help:
+> *Remark 5* (Reading an implication). A [vacuously true implication](#def-vacuously-true-implication) can sound strange. Three habits help:
 >
 > - Apply the definition ([Definition 10](#def-implies)) rather than intuition about the sentence.
-> - Read $P \Rightarrow Q$ as a promise, as in [Exercise 8](#exr-broken-promise).
+> - Read $P \Rightarrow Q$ as a promise, as in [Exercise 11](#exr-broken-promise).
 > - Look at the cases where $P$ is true; they are the only cases where $P \Rightarrow Q$ can be false.
 
 So far, both parts of each [implication](#def-implication) were [propositions](#def-proposition). In math, the parts often contain a variable, so we need to say when such an implication is true.
@@ -492,7 +528,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 13 (Implications about a variable)**  
+> **Example 14 (Implications about a variable)**  
 >
 > Let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers). Each item is an [implication between predicates](#def-implication-predicates) about $x$:
 >
@@ -503,11 +539,11 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Exercise 11 (Reverse an implication)** For all real numbers $x$ and $y$, “if $x = y$, then $x^2 = y^2$” is true. Is “if $x^2 = y^2$, then $x = y$” also true for all real numbers $x$ and $y$?
+> **Exercise 14 (Reverse an implication)** For all real numbers $x$ and $y$, “if $x = y$, then $x^2 = y^2$” is true. Is “if $x^2 = y^2$, then $x = y$” also true for all real numbers $x$ and $y$?
 
 > **NOTE:**
 >
-> *Solution 11*. No. Take $x = 1$ and $y = -1$. Then $x^2 = 1 = y^2$, so the premise is true, but $x \ne y$, so the conclusion is false.
+> *Solution 14*. No. Take $x = 1$ and $y = -1$. Then $x^2 = 1 = y^2$, so the premise is true, but $x \ne y$, so the conclusion is false.
 >
 > Swapping the premise and the conclusion of a true implication can give a false one.
 
@@ -521,30 +557,35 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 14 (A true proposition with a false converse)** For an integer $n$, call $n$ a multiple of $4$ if $n = 4k$ for some integer $k$.
+> **Example 15 (Every multiple of** $4$ is even)  
 >
-> - “If $n$ is a multiple of $4$, then $n$ is even” is true:
+> For an [integer](../chapters/sets.llms.md#def-integers) $n$, call $n$ a multiple of $4$ if $n = 4k$ for some integer $k$. “If $n$ is a multiple of $4$, then $n$ is even” is true:
 >
->   $$\begin{aligned}
->   n &= 4k \\
->   &= 2 \cdot(2k),
->   \end{aligned}$$
+> $$\begin{aligned}
+> n &= 4k \\
+> &= 2 \cdot(2k).
+> \end{aligned}
+> \tag{1}$$
 >
->   and $2k$ is an integer.
+> Since $2k$ is an integer, $n$ is even.
+
+> **NOTE:**
 >
-> - Its converse, “if $n$ is even, then $n$ is a multiple of $4$”, is false. The integer $n = 2$ is a counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)): $2$ is even, but $2 = 4k$ only for $k = \frac{1}{2}$, which is not an integer.
+> **Example 16 (A true proposition with a false converse)**  
 >
-> So a proposition can be true while its converse is false.
+> For an [integer](../chapters/sets.llms.md#def-integers) $n$, “if $n$ is a multiple of $4$, then $n$ is even” is true, as [Example 15](#exm-multiple-of-four) shows. Its [converse](#def-converse), “if $n$ is even, then $n$ is a multiple of $4$”, is false. The integer $n = 2$ is a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample): $2$ is even, but $2 = 4k$ only for $k = \frac{1}{2}$, which is not an integer.
+>
+> So a [proposition](#def-proposition) can be true while its converse is false.
 
 ## 3.2 Conditionals in English
 
 > **NOTE:**
 >
-> **Exercise 12 (“Only if”)** Rewrite “I go to class only if I am healthy” in the form “if $P$, then $Q$”.
+> **Exercise 15 (“Only if”)** Rewrite “I go to class only if I am healthy” in the form “if $P$, then $Q$”.
 
 > **NOTE:**
 >
-> *Solution 12*. “If I go to class, then I am healthy.”
+> *Solution 15*. “If I go to class, then I am healthy.”
 >
 > The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse ([Definition 16](#def-converse)), and a healthy person may still skip class.
 >
@@ -552,22 +593,27 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> *Remark 4* (English phrasings of $P \Rightarrow Q$). Each of these sentences means $P \Rightarrow Q$:
+> *Remark 6* (English phrasings of $P \Rightarrow Q$). Each of these sentences means $P \Rightarrow Q$:
 >
 > - If $P$, then $Q$.
 > - $Q$ if $P$.
 > - $Q$ whenever $P$.
 > - $Q$, provided that $P$.
 > - Whenever $P$, then also $Q$.
-> - $P$ is a sufficient condition for $Q$.
-> - For $Q$, it is sufficient that $P$.
-> - $Q$ is a necessary condition for $P$.
-> - For $P$, it is necessary that $Q$.
+
+> **NOTE:**
+>
+> *Remark 7* (More English phrasings of $P \Rightarrow Q$). Each of these sentences also means $P \Rightarrow Q$:
+>
+> - $P$ is a [sufficient condition](#def-sufficient-condition) for $Q$.
+> - For $Q$, it is [sufficient](#def-sufficient-condition) that $P$.
+> - $Q$ is a [necessary condition](#def-necessary-condition) for $P$.
+> - For $P$, it is [necessary](#def-necessary-condition) that $Q$.
 > - $P$ only if $Q$.
 
 > **NOTE:**
 >
-> *Remark 5* (“If” says more in English than $\Rightarrow$ says). In everyday English, “if $P$, then $Q$” suggests that $P$ is a reason for $Q$ [\[38, Sec. 2.4\]](#ref-fleck2013building). The [connective](#def-logical-connective) [“implies”](#def-implies) makes no such claim: only the truth values of $P$ and $Q$ matter. So an [implication](#def-implication) can be true, because its [premise](#def-implication-premise) is false or its [conclusion](#def-implication-conclusion) is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use $\Rightarrow$ to explain the English “if” [\[26\]](#ref-wikipedia_material_conditional). In these notes, “if $P$, then $Q$” always means $P \Rightarrow Q$.
+> *Remark 8* (“If” says more in English than $\Rightarrow$ says). In everyday English, “if $P$, then $Q$” suggests that $P$ is a reason for $Q$ [\[38, Sec. 2.4\]](#ref-fleck2013building). The [connective](#def-logical-connective) [“implies”](#def-implies) makes no such claim: only the truth values of $P$ and $Q$ matter. So an [implication](#def-implication) can be true, because its [premise](#def-implication-premise) is false or its [conclusion](#def-implication-conclusion) is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use $\Rightarrow$ to explain the English “if” [\[26\]](#ref-wikipedia_material_conditional). In these notes, “if $P$, then $Q$” always means $P \Rightarrow Q$.
 
 > **NOTE:**
 >
@@ -577,7 +623,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 15 (True implications that sound false in English)**  
+> **Example 17 (True implications that sound false in English)**  
 >
 > Both of these sentences are [paradoxes of material implication](#def-paradox-material-implication). English speakers usually reject them [\[26\]](#ref-wikipedia_material_conditional), but each is true as an [implication](#def-implication):
 >
@@ -586,7 +632,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> *Remark 6* (A rule is not broken while its premise is false). The definition of [“implies”](#def-implies) suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the [implication](#def-implication) should count as true when its [premise](#def-implication-premise) is false [\[40, Sec. 3.1.2\]](#ref-lehman2015mathematics).
+> *Remark 9* (A rule is not broken while its premise is false). The definition of [“implies”](#def-implies) suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the [implication](#def-implication) should count as true when its [premise](#def-implication-premise) is false [\[40, Sec. 3.1.2\]](#ref-lehman2015mathematics).
 
 > **NOTE:**
 >
@@ -594,7 +640,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 16 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
+> **Example 18 (A sufficient condition)** For a real number $x$, “if $x > 5$, then $x > 2$” is true, because a number greater than $5$ is greater than $2$. So $x > 5$ is a sufficient condition for $x > 2$: knowing that $x = 6$ satisfies $x > 5$ is enough to conclude that $6 > 2$.
 
 > **NOTE:**
 >
@@ -602,20 +648,20 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 17 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
+> **Example 19 (A necessary condition)** For an integer $n$, “if $n$ is a multiple of $6$, then $n$ is a multiple of $3$” is true, because $6k = 3 \cdot(2k)$ for every integer $k$. So being a multiple of $3$ is a necessary condition for being a multiple of $6$: $12 = 6 \cdot 2$ is a multiple of $6$, and it is also a multiple of $3$, since $12 = 3 \cdot 4$.
 
 # 4 Biconditionals
 
 > **NOTE:**
 >
-> **Exercise 13 (Split “if and only if”)** “$P$ if and only if $Q$” combines “$P$ if $Q$” and “$P$ only if $Q$”. Write each of the two halves as an implication.
+> **Exercise 16 (Split “if and only if”)** “$P$ if and only if $Q$” combines “$P$ if $Q$” and “$P$ only if $Q$”. Write each of the two halves as an implication.
 
 > **NOTE:**
 >
-> *Solution 13*.
+> *Solution 16*.
 >
-> - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 4](#rem-conditional-phrasings)).
-> - “$P$ only if $Q$” is $P \Rightarrow Q$ ([Solution 12](#sol-only-if)).
+> - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 6](#rem-conditional-phrasings)).
+> - “$P$ only if $Q$” is $P \Rightarrow Q$ ([Solution 15](#sol-only-if)).
 >
 > So “$P$ if and only if $Q$” says that $P \Rightarrow Q$ and $Q \Rightarrow P$ are both true.
 
@@ -637,7 +683,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 18 (“If and only if” with equal and different truth values)**  
+> **Example 20 (“If and only if” with equal and different truth values)**  
 >
 > By the definition of [if and only if](#def-iff), the truth value of each [biconditional](#def-biconditional) depends only on whether its two sides have the same truth value:
 >
@@ -655,22 +701,24 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 19 (Necessary but not sufficient)** In [Example 14](#exm-converse), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
+> **Example 21 (Necessary but not sufficient)**  
 >
-> - being a multiple of $4$ is a sufficient condition for $n$ to be even;
-> - being even is a necessary condition for $n$ to be a multiple of $4$.
+> By [Example 15](#exm-multiple-of-four), “if $n$ is a multiple of $4$, then $n$ is even” is true, so:
+>
+> - being a multiple of $4$ is a [sufficient condition](#def-sufficient-condition) for $n$ to be even;
+> - being even is a [necessary condition](#def-necessary-condition) for $n$ to be a multiple of $4$.
 >
 > Being even is not a sufficient condition for being a multiple of $4$: $n = 2$ is even, but not a multiple of $4$.
 
 > **NOTE:**
 >
-> **Exercise 14 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/sets.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
+> **Exercise 17 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/sets.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
 >
 > Which of the three biconditionals are true?
 
 > **NOTE:**
 >
-> *Solution 14*.
+> *Solution 17*.
 >
 > | $n$ | $n$ is even | $n$ is divisible by $3$ | biconditional |
 > |:---:|:-----------:|:-----------------------:|:-------------:|
@@ -688,7 +736,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Example 20 (Biconditionals about a variable)**  
+> **Example 22 (Biconditionals about a variable)**  
 >
 > Let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers). Each item is a [biconditional between predicates](#def-biconditional-predicates) about $x$:
 >

@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-31 00:35:47 (PST)
+Last modified: 2026-12-31 01:37:21 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -108,10 +108,10 @@ flowchart TB
 >
 > **Example 2 (The contrapositive versus the converse)**  
 >
-> The [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: A true proposition with a false converse](../chapters/propositional-logic.llms.md#exm-converse) has:
+> For an [integer](../chapters/sets.llms.md#def-integers) $n$, the [proposition](../chapters/propositional-logic.llms.md#def-proposition) “if $n$ is a multiple of $4$, then $n$ is even” from [Example: Every multiple of](../chapters/propositional-logic.llms.md#exm-multiple-of-four) $4$ is even has:
 >
 > - converse ([Definition: Converse](../chapters/propositional-logic.llms.md#def-converse)): “if $n$ is even, then $n$ is a multiple of $4$”, which is false;
-> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each [integer](../chapters/sets.llms.md#def-integers) $n$ [Theorem 1](#thm-contrapositive) gives it the same truth value as the original, which is true.
+> - contrapositive ([Definition 1](#def-contrapositive)): “if $n$ is not even, then $n$ is not a multiple of $4$”, which is true, because at each integer $n$ [Theorem 1](#thm-contrapositive) gives it the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value) as the original, which is true.
 
 > **NOTE:**
 >

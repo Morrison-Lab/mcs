@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 00:35:47 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:37:21 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -648,13 +648,13 @@ n &lt; (r + 1)^2,
 <p>So <span class="math inline">\(60x + y\)</span> is a loop variant. Write <span class="math inline">\(x_0\)</span> for the input value of <code>x</code>. The variant starts at <span class="math inline">\(60 x_0\)</span>, so by <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> the body runs at most <span class="math inline">\(60 x_0\)</span> times, and the loop stops. When it stops, the guard is false, so <span class="math inline">\(x \le 0\)</span> and <span class="math inline">\(y \le 0\)</span>, and <span class="math inline">\(I\)</span> gives <span class="math inline">\(x \ge 0\)</span> and <span class="math inline">\(y \ge 0\)</span>, so <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, where <span class="math inline">\(60x + y = 0\)</span>. The variant went down by exactly 1 each time, so the body ran exactly <span class="math inline">\(60 x_0\)</span> times, once for each second.</p>
 </div>
 </section><section class="slide level2"><div id="rem-collatz-loop" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (A loop nobody knows how to stop). </span>The process of <a href="../chapters/propositional-logic.html#exm-collatz">Example: A proposition whose truth value nobody knows</a> is the loop</p>
+<p><span class="proof-title"><em>Remark 3</em> (A loop nobody knows how to stop). </span>The process of <a href="../chapters/propositional-logic.html#exm-collatz-process">Example: Halve it, or triple it and add 1</a> is the loop</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a aria-label="1"></a>while n != 1</span>
 <span id="cb7-2"><a aria-label="2"></a>    if n is even</span>
 <span id="cb7-3"><a aria-label="3"></a>        n := n / 2</span>
 <span id="cb7-4"><a aria-label="4"></a>    else</span>
 <span id="cb7-5"><a aria-label="5"></a>        n := 3 * n + 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>on a positive integer <span class="math inline">\(n\)</span>. Nobody knows whether it stops for every positive integer <span class="math inline">\(n\)</span>: that is the Collatz conjecture <span class="citation" data-cites="wikipedia_collatz_conjecture"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. So nobody has found a loop variant (<a href="#/def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) for it, since <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.</p>
+<p>on a <a href="../chapters/sets.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>. Nobody knows whether it stops for every positive integer <span class="math inline">\(n\)</span>: that is the Collatz <a href="../chapters/direct-proof.html#def-conjecture">conjecture</a> <span class="citation" data-cites="wikipedia_collatz_conjecture"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. So nobody has found a loop variant (<a href="#/def-loop-variant" class="quarto-xref">Definition&nbsp;7</a>) for it, since <a href="#/thm-variant-terminates" class="quarto-xref">Theorem&nbsp;2</a> would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.</p>
 </div>
 </section></section><section><section id="sec-strong-invariants" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Choosing a strong enough invariant</h1>
