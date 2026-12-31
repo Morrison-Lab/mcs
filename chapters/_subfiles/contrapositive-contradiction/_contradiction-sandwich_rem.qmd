@@ -1,16 +1,17 @@
 ::: {#rem-contradiction-sandwich}
-#### A proof by contradiction that never uses its assumption
+#### An unused assumption
 
 <!-- one-point-remark-ok: the last lines state the one point that the quoted proof shows -->
 
 Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](#def-even-odd) $n$ has an even square.
 
 > Suppose, for [contradiction](#def-contradiction), that $n$ is even and $n^2$ is [odd](#def-odd).
-> Then $n = 2k$ for some [integer](#def-integers) $k$, so $n^2 = 2 (2k^2)$ is even.
+> Since $n$ is even, $n = 2k$ for some [integer](#def-integers) $k$.
+> Then $n^2 = 4k^2$ is $2 (2k^2)$, so $n^2$ is even.
 > That contradicts the assumption that $n^2$ is odd.
 
-The middle sentence is a [direct proof](#def-direct-proof) that $n^2$ is even,
-and never uses the assumption that $n^2$ is odd.
-Delete the first and last sentences, and keep the direct proof.
+Only the last line uses the assumption that $n^2$ is odd.
+In such a [proof](#def-proof), delete the first and last lines:
+the middle is a [direct proof](#def-direct-proof).
 
 :::
