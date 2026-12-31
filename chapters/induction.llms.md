@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2026-12-30 16:53:18 (PST)
+Last modified: 2026-12-30 17:08:46 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -536,7 +536,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 >
 > **Definition 2 (Proof by strong induction)**  
 >
-> Let $n_0$ be an [integer](../chapters/sets.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [integers](../chapters/sets.llms.md#def-integers) $n \ge n_0$. A **proof by strong induction** on $n$ is a proof that $P(n)$ holds for every integer $n \ge n_0$ by showing one thing [\[1\]](#ref-wikipedia_mathematical_induction): for every integer $n \ge n_0$, if $P(k)$ holds for every integer $k$ with $n_0 \le k < n$, then $P(n)$ holds.
+> Let $n_0$ be an [integer](../chapters/sets.llms.md#def-integers), and let $P(n)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [integers](../chapters/sets.llms.md#def-integers) $n \ge n_0$. A **proof by strong induction** on $n$ is a [proof](../chapters/direct-proof.llms.md#def-proof) that $P(n)$ holds for every integer $n \ge n_0$ by showing one thing [\[1\]](#ref-wikipedia_mathematical_induction): for every integer $n \ge n_0$, if $P(k)$ holds for every integer $k$ with $n_0 \le k < n$, then $P(n)$ holds.
 >
 > The assumption that $P(k)$ holds for every integer $k$ with $n_0 \le k < n$ is the **strong induction hypothesis**.
 >
