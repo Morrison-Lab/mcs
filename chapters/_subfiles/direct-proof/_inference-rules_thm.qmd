@@ -1,57 +1,50 @@
 ::: {#thm-inference-rules}
-#### Common rules of inference
+#### Common rules of inference <!-- check-exercise-before-result: allow: a summary of the rules; each rule has its own theorem and proof later on this page -->
 
-For propositions $P$ and $Q$,
-each of the following is a rule of inference (@def-rule-of-inference):
+For [propositions](#def-proposition) $P$ and $Q$,
+each row of @tbl-inference-rules is a [rule of inference](#def-rule-of-inference):
+its [premises](#def-premise) [entail](#def-logical-entailment) its [conclusion](#def-conclusion).
 
-1. modus ponens:
-   $$
-   \frac{P \Rightarrow Q, \quad P}{Q}
-   $$
-2. modus tollens:
-   $$
-   \frac{P \Rightarrow Q, \quad \neg Q}{\neg P}
-   $$
-3. disjunctive syllogism:
-   $$
-   \frac{P \lor Q, \quad \neg P}{Q}
-   $$
-4. simplification:
-   $$
-   \frac{P \land Q}{P}
-   $$
-5. conjunction:
-   $$
-   \frac{P, \quad Q}{P \land Q}
-   $$
-6. addition:
-   $$
-   \frac{P}{P \lor Q}
-   $$
+::: {#tbl-inference-rules}
+
+| Rule | [Premises](#def-premise) | [Conclusion](#def-conclusion) |
+|:---|:---|:---|
+| modus ponens | $P \Rightarrow Q$ and $P$ | $Q$ |
+| modus tollens | $P \Rightarrow Q$ and $\neg Q$ | $\neg P$ |
+| disjunctive syllogism | $P \lor Q$ and $\neg P$ | $Q$ |
+| simplification | $P \land Q$ | $P$ |
+| conjunction rule <!-- check-term-links: allow: the name of a rule of inference, not the connective --> | $P$ and $Q$ | $P \land Q$ |
+| addition rule | $P$ | $P \lor Q$ |
+
+The premises and the conclusion of six common [rules of inference](#def-rule-of-inference).
 
 :::
 
-::: {.content-hidden when-format="revealjs"}
+:::
 
 {{< slidebreak >}}
 
 ::: proof
 
-For each rule, suppose every premise is true, and show that the conclusion is true.
+For each rule, suppose every [premise](#def-premise) is true, and show that the [conclusion](#def-conclusion) is true.
 
-1. $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false (@def-implies).
-   $P$ is true and $P \Rightarrow Q$ is true, so $Q$ is not false.
-2. $\neg Q$ is true, so $Q$ is false (@def-not).
-   If $P$ were true, $P \Rightarrow Q$ would be false,
-   so $P$ is false and $\neg P$ is true.
-3. $\neg P$ is true, so $P$ is false.
-   $P \lor Q$ is true only if $P$ or $Q$ is true (@def-or),
-   so $Q$ is true.
-4. $P \land Q$ is true only if both $P$ and $Q$ are true (@def-and),
-   so $P$ is true.
-5. $P$ and $Q$ are both true, so $P \land Q$ is true (@def-and).
-6. $P$ is true, so $P \lor Q$ is true (@def-or).
-
-:::
+- **Modus ponens.**
+  $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false (@def-implies).
+  $P$ is true and $P \Rightarrow Q$ is true, so $Q$ is not false.
+- **Modus tollens.**
+  $\neg Q$ is true, so $Q$ is false (@def-not).
+  If $P$ were true, $P \Rightarrow Q$ would be false,
+  so $P$ is false and $\neg P$ is true.
+- **Disjunctive syllogism.**
+  $\neg P$ is true, so $P$ is false.
+  $P \lor Q$ is true only if $P$ or $Q$ is true (@def-or),
+  so $Q$ is true.
+- **Simplification.**
+  $P \land Q$ is true only if both $P$ and $Q$ are true (@def-and),
+  so $P$ is true.
+- **Conjunction rule.** <!-- check-term-links: allow: the name of a rule of inference, not the connective -->
+  $P$ and $Q$ are both true, so $P \land Q$ is true (@def-and).
+- **Addition rule.**
+  $P$ is true, so $P \lor Q$ is true (@def-or).
 
 :::
