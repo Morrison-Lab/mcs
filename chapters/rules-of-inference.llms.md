@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-31 11:52:15 (PST)
+Last modified: 2026-12-31 12:23:03 (PST)
 
 > **NOTE:**
 >
@@ -174,7 +174,7 @@ Last modified: 2026-12-31 11:52:15 (PST)
 >
 > “$x > 2$” [entails](#def-logical-entailment) “$x > 1$” ([Example: Implications about a variable](../chapters/propositional-logic.llms.md#exm-implies-variable)), because every number greater than $2$ is greater than $1$.
 >
-> The form of the [implication](../chapters/propositional-logic.llms.md#def-implication) $P \Rightarrow Q$ does not guarantee this [entailment](#def-logical-entailment): the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $P \Rightarrow Q$ has a false row, where $P$ is true and $Q$ is false, so $P \Rightarrow Q$ is not a [tautology](../chapters/equivalence-negation.llms.md#def-tautology). The meaning of “\>” rules out that row: no value of $x$ makes “$x > 2$” true and “$x > 1$” false.
+> Let $P$ be “$x > 2$” and $Q$ be “$x > 1$”. The form of the [implication](../chapters/propositional-logic.llms.md#def-implication) $P \Rightarrow Q$ does not guarantee this [entailment](#def-logical-entailment): the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $P \Rightarrow Q$ has a false row, where $P$ is true and $Q$ is false, so $P \Rightarrow Q$ is not a [tautology](../chapters/equivalence-negation.llms.md#def-tautology). The meaning of “\>” rules out that row: no value of $x$ makes $P$ true and $Q$ false.
 
 > **NOTE:**
 >
