@@ -1,9 +1,11 @@
 ::: {#sol-or-distributes}
 
-Yes.
-In the four rows of the truth table where $A$ is true, both sides are true,
-since each "or" in them has $A$ as a part.
-The other four rows are:
+Yes: "or" distributes over "and".
+Both sides are true where $A$ is true.
+Where $A$ is false,
+the fifth and last columns of the [truth table](#def-truth-table) agree:
+
+::: {#tbl-or-distributes}
 
 | $A$ | $B$ | $C$ | $B \land C$ | $A \lor (B \land C)$ | $A \lor B$ | $A \lor C$ | $(A \lor B) \land (A \lor C)$ |
 |:-:|:-:|:-:|:----:|:--------:|:----:|:----:|:--------------:|
@@ -12,6 +14,8 @@ The other four rows are:
 | F | F | T | F | F | F | T | F |
 | F | F | F | F | F | F | F | F |
 
-The fifth and last columns match in these rows too.
+The rows where $A$ is false.
+
+:::
 
 :::

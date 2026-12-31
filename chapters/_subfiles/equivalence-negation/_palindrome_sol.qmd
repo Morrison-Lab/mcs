@@ -1,14 +1,13 @@
 ::: {#sol-palindrome}
 
-Push the negation inward, from the outside in.
-By @thm-negate-quantifiers, the negation has the truth value of
+[Negating the "for all"](#thm-negate-quantifiers) gives a [proposition](#def-proposition) with the [truth value](#def-truth-value) of the [negation](#def-not):
 $$
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 $$
-By @thm-negate-existential, that has the truth value of
+[Negating the "there exists"](#thm-negate-existential) keeps the truth value again:
 $$
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
 $$
-In English: some word cannot be made into a palindrome by adding letters at its end.
+In English: some word cannot be made into a palindrome by adding letters at its end. <!-- check-term-links: allow: the exercise defines palindromes -->
 
 :::
