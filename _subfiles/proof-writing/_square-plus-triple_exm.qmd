@@ -1,0 +1,27 @@
+:::{#exm-square-plus-triple}
+#### The proof that $x \ge 0$ gives $x^2 + 3x \ge 0$
+
+<!-- no-figure: a proof in two lines of algebra; nothing to plot -->
+
+We prove the [contrapositive](#def-contrapositive) from @exm-proof-by-contrapositive.
+Let $x$ be a [real number](#def-real-numbers),
+and suppose $x \ge 0$.
+A product of two nonnegative numbers is nonnegative,
+so $x \cd x$ and $3x$ are both nonnegative.
+So
+
+$$
+\ba
+x^2 + 3x
+&\ge 0 + 0
+&& \text{(add the inequalities } x^2 \ge 0 \text{ and } 3x \ge 0 \text{)}
+\\&= 0.
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-square-plus-triple}
+
+That proves the contrapositive,
+so by @thm-contrapositive the claim holds:
+if $x^2 + 3x < 0$, then $x < 0$.
+
+:::
