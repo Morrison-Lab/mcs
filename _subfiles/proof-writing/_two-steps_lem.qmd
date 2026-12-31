@@ -1,23 +1,25 @@
 :::{#lem-two-steps}
-#### Two steps of a derivation give one relation <!-- check-exercise-before-result: allow: a step in the proof of the theorem that follows it --> <!-- check-example-placement: allow: the theorem after it, and that theorem's examples, apply it -->
+#### Two steps of a derivation give one relation <!-- check-exercise-before-result: allow: a step in the proof of the theorem that follows it --> <!-- check-example-placement: allow: the theorem after it applies it in its proof -->
 
-For [real numbers](#def-real-numbers) $a$, $b$, and $c$,
-suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$,
-where $R$ and $S$ are each one of $=$, $\le$, and $<$.
-Then $\relates{T}{a}{c}$, where $T$ is
+Let $R$ and $S$ each be one of $=$, $\le$, and $<$.
+For [real numbers](#def-real-numbers) $a$, $b$, and $c$:
+
+$$
+\paren{\relates{R}{a}{b} \land \relates{S}{b}{c}} \implies \relates{T}{a}{c}
+$$ {#eq-two-steps}
+
+Here $T$ is
 
 - $<$ if $R$ or $S$ is $<$;
 - otherwise $\le$ if $R$ or $S$ is $\le$;
 - otherwise $=$.
-
-<!-- check-result-titles: allow-statement: the result is three cases, each already a formula, so no one display restates the title -->
 
 :::
 
 {{< slidebreak >}}
 
 ::: proof
-#### The rule holds when a step is an equality
+#### The lemma on two steps, when a step is an equality
 
 Suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$.
 
@@ -31,14 +33,15 @@ Suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$.
 {{< slidebreak >}}
 
 ::: proof
-#### The rule holds when both steps are inequalities
+#### The lemma on two steps, when both are inequalities
 
 Suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$,
 where $R$ and $S$ are each $\le$ or $<$.
 Here $\le$ means $<$ or $=$ ([strict](@mds:def-strict-inequality) and [non-strict inequalities](@mds:def-non-strict-inequality)). <!-- check-forward-crossrefs: allow: the sentence says what the sign means; the links are further reading -->
 
 - If $a = b$ or $b = c$,
-  the rule for a step that is an equality applies.
+  then one step is an equality,
+  and the lemma's case with an equality applies.
 - Otherwise $a < b$ and $b < c$,
   so $a < c$,
   because $<$ is transitive on the [real numbers](#def-real-numbers).
