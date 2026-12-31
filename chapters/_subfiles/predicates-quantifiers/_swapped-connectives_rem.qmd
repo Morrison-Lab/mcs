@@ -1,0 +1,16 @@
+::: {#rem-swapped-connectives}
+#### Swapping the connectives of "every" and "some"
+<!-- one-point-remark-ok: the paragraphs show one mistake and its two forms -->
+
+Swapping the [connectives](#def-logical-connective) of @rem-quantifier-translation-patterns gives a different [statement](#def-proposition).
+
+$\forall x, (P(x) \land Q(x))$ says that every $x$ has both properties,
+so it is false as soon as one $x$ makes $P(x)$ false.
+$\exists x, (P(x) \Rightarrow Q(x))$ is true as soon as one $x$ makes $P(x)$ false,
+because an [implication](#def-implication) with a false [hypothesis](#def-implication-premise) is true.
+
+So a $\forall$ whose body is a [conjunction](#def-and),
+or an $\exists$ whose body is an implication,
+is almost always a translation mistake.
+
+:::
