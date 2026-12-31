@@ -2,9 +2,9 @@
 #### Two steps of a derivation give one relation <!-- check-exercise-before-result: allow: a step in the proof of the theorem that follows it --> <!-- check-example-placement: allow: the theorem after it, and that theorem's example, apply it -->
 
 For [real numbers](#def-real-numbers) $a$, $b$, and $c$,
-suppose $a \mathrel{R} b$ and $b \mathrel{S} c$,
+suppose $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$,
 where $R$ and $S$ are each one of $=$, $\le$, and $<$.
-Then $a \mathrel{T} c$, where $T$ is
+Then $\relates{T}{a}{c}$, where $T$ is
 
 - $<$ if $R$ or $S$ is $<$;
 - otherwise $\le$ if $R$ or $S$ is $\le$;
@@ -24,7 +24,7 @@ This holds in each case:
 - If exactly one of $R$ and $S$ is $=$, replace $b$ by the equal [expression](#def-expression)
   in the other [relation](#def-relation) ([substitution](@mds:thm-substitution)).
   This gives the other relation between $a$ and $c$.
-- If neither is $=$, then each of $a \mathrel{R} b$ and $b \mathrel{S} c$ is $\le$ or $<$,
+- If neither is $=$, then each of $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$ is $\le$ or $<$,
   and $\le$ means $<$ or $=$ ([strict](@mds:def-strict-inequality) and [non-strict inequalities](@mds:def-non-strict-inequality)).
   A case with an $=$ is covered by the previous bullet, and the remaining case is $a < b$ and $b < c$,
   which gives $a < c$ because $<$ is transitive on the [real numbers](#def-real-numbers).

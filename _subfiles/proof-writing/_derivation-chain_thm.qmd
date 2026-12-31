@@ -22,7 +22,8 @@ Let $T_j$ be the one of $=$, $\le$, and $<$ that the rule of @lem-two-steps name
 with $T_0$ being $=$.
 We show $E_0 \mathrel{T_j} E_j$ by [induction](#def-proof-by-induction) on $j$.
 For $j = 0$, $E_0 = E_0$.
-If $E_0 \mathrel{T_j} E_j$, then the step from $E_j$ to $E_{j+1}$ and @lem-two-steps give $E_0 \mathrel{T_{j+1}} E_{j+1}$.
+If $\relates{T_j}{E_0}{E_j}$,
+then the step from $E_j$ to $E_{j+1}$ and @lem-two-steps give $\relates{T_{j+1}}{E_0}{E_{j+1}}$.
 At $j = n$, $T_n$ is $=$ when every step is $=$, which is part 1.
 It is $\le$ or $=$ when every step is $=$ or $\le$, and $=$ [implies](#def-implies) $\le$, which is part 2.
 It is $<$ when some step is $<$, which is part 3.
