@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-31 09:57:10 (PST)
+Last modified: 2026-12-31 10:24:40 (PST)
 
 > **NOTE:**
 >
@@ -406,7 +406,11 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Not both coordinates positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a conjunction](#thm-de-morgan-logic), “not ($x > 0$ and $y > 0$)” is logically equivalent to “$x \le 0$ or $y \le 0$”. The plot that follows shades the points $(x, y)$ where both sentences are true: every point except those with both coordinates positive.
+> **Example 12 (Not both coordinates positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a conjunction](#thm-de-morgan-logic), “not ($x > 0$ and $y > 0$)” is logically equivalent to “$x \le 0$ or $y \le 0$”.
+
+> **NOTE:**
+>
+> **Example 13 (Not both positive, as a plot)** [The example about two coordinates](#exm-de-morgan-conjunction) has the sentence “$x \le 0$ or $y \le 0$”, which is true at the shaded points $(x, y)$: every point except those with both coordinates positive.
 >
 > Show code
 >
@@ -429,7 +433,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 >   ggplot2::geom_hline(yintercept = 0) +
 >   ggplot2::geom_vline(xintercept = 0) +
 >   ggplot2::coord_equal() +
->   ggplot2::labs(x = "x", y = "y")
+>   ggplot2::labs(x = "First coordinate, x", y = "Second coordinate, y")
 >
 > region_plot
 > ```
@@ -457,7 +461,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Neither coordinate positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a disjunction](#thm-de-morgan-disjunction), “not ($x > 0$ or $y > 0$)” is logically equivalent to “$x \le 0$ and $y \le 0$”.
+> **Example 14 (Neither coordinate positive)** For real numbers $x$ and $y$, by [De Morgan’s law for a disjunction](#thm-de-morgan-disjunction), “not ($x > 0$ or $y > 0$)” is logically equivalent to “$x \le 0$ and $y \le 0$”.
 
 > **NOTE:**
 >
@@ -487,7 +491,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (When a search claim fails)** The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” ([Theorem 8](#thm-negate-conditional)).
+> **Example 15 (When a search claim fails)** The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” ([Theorem 8](#thm-negate-conditional)).
 
 > **NOTE:**
 >
@@ -506,7 +510,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (A rule as an “or”)** By [Corollary 1](#cor-conditional-as-or), “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.
+> **Example 16 (A rule as an “or”)** By [Corollary 1](#cor-conditional-as-or), “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.
 
 # 3 One connective that builds the others
 
@@ -521,7 +525,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (The truth table of NAND)**  
+> **Example 17 (The truth table of NAND)**  
 >
 > By [Equation 2](#eq-nand), the column for $P \uparrow Q$ is the column for $P \land Q$ with each value flipped:
 >
@@ -536,7 +540,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (NAND in a sentence)**  
+> **Example 18 (NAND in a sentence)**  
 >
 > “The door is locked [NAND](#def-nand) the alarm is on” is false only when the door is locked and the alarm is on. It is true in the other three cases.
 
@@ -700,7 +704,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (No non-negative integer is a square root of 2)** By [Theorem 11](#thm-negate-existential), $\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)$ has the same truth value as $\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2$.
+> **Example 19 (No non-negative integer is a square root of 2)** By [Theorem 11](#thm-negate-existential), $\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)$ has the same truth value as $\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2$.
 
 > **NOTE:**
 >
@@ -708,7 +712,7 @@ Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (Negating “every integer is even”)**  
+> **Example 20 (Negating “every integer is even”)**  
 >
 > Let $S$ be the [integers](../chapters/sets.llms.md#def-integers), and let $P(x)$ be “$x$ is [even](../chapters/sets.llms.md#def-even-odd)”. By [De Morgan’s law for a universal quantifier](#thm-negate-quantifiers), $\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)$: the [negation](../chapters/propositional-logic.llms.md#def-not) of “every [integer](../chapters/sets.llms.md#def-integers) is even” is “some integer is not even”. By [De Morgan’s law for an existential quantifier](#thm-negate-existential), $\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)$: the negation of “some integer is even” is “no integer is even”.
 
@@ -808,10 +812,15 @@ Table 8: Laws with $\land$ and $\lor$, for three [propositions](../chapters/pro
 |:---|:---|:---|
 | [Conditional](../chapters/propositional-logic.llms.md#def-implication) as a disjunction | $(P \Rightarrow Q) \equiv (\neg P \lor Q)$ | [Corollary 1](#cor-conditional-as-or) |
 | Negated conditional | $\neg (P \Rightarrow Q) \equiv (P \land \neg Q)$ | [Theorem 8](#thm-negate-conditional) |
-| [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [the contrapositive theorem](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
-| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [the biconditional theorem](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
 
-Table 9: Laws with $\Rightarrow$ and $\Leftrightarrow$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
+Table 9: Laws that rewrite $\Rightarrow$ with $\neg$, $\lor$, and $\land$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
+
+| Name | Equivalences | Shown in |
+|:---|:---|:---|
+| [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [contrapositive theorem](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
+| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two [conditionals](../chapters/propositional-logic.llms.md#def-implication) | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [biconditional theorem](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
+
+Table 10: More laws with $\Rightarrow$ and $\Leftrightarrow$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
 
 # Definitions on this page
 

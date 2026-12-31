@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:57:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:24:40 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -906,7 +906,11 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p>Luvreet Sangha proves an equivalence from known equivalences in <a href="https://www.youtube.com/watch?v=npW06k2xNSw">1.3.4 Showing Equivalence Using a Chain of Common Equivalences</a> (13 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-de-morgan-conjunction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Not both coordinates positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> or <span class="math inline">\(y \le 0\)</span>”. The plot that follows shades the points <span class="math inline">\((x, y)\)</span> where both sentences are true: every point except those with both coordinates positive.</p>
+<p><span class="theorem-title"><strong>Example 12 (Not both coordinates positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-logic">De Morgan’s law for a conjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> or <span class="math inline">\(y \le 0\)</span>”.</p>
+<!-- no-figure: a plot and this text do not fit on one slide -->
+</div>
+</section><section class="slide level2"><div id="exm-de-morgan-conjunction-plot" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Not both positive, as a plot)</strong></span> <a href="#/exm-de-morgan-conjunction">The example about two coordinates</a> has the sentence “<span class="math inline">\(x \le 0\)</span> or <span class="math inline">\(y \le 0\)</span>”, which is true at the shaded points <span class="math inline">\((x, y)\)</span>: every point except those with both coordinates positive.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># the region x &lt;= 0 or y &lt;= 0, as two rectangles:</span></span>
 <span id="cb4-2"><a aria-label="2"></a><span class="co"># the left half, and the bottom right quarter</span></span>
@@ -926,12 +930,12 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
-<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"y"</span>)</span>
+<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"First coordinate, x"</span>, <span class="at">y =</span> <span class="st">"Second coordinate, y"</span>)</span>
 <span id="cb4-20"><a aria-label="20"></a></span>
 <span id="cb4-21"><a aria-label="21"></a>region_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="equivalence-negation_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="equivalence-negation_files/figure-html/unnamed-chunk-3-1.png" alt="The square from -2 to 2 on both axes, with the axes drawn through the origin. The left half (x at most 0) and the bottom half (y at most 0) are shaded; only the upper right quadrant, where x and y are both positive, is left blank." width="672"></a></p>
+<figure><p><a href="equivalence-negation_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="equivalence-negation_files/figure-html/unnamed-chunk-3-1.png" alt="The square from -2 to 2 on both axes, with the axes drawn through the origin. The left half (x at most 0) and the bottom half (y at most 0) are shaded; only the upper right quadrant, where x and y are both positive, is left blank." width="288"></a></p>
 </figure>
 </div>
 </div>
@@ -982,7 +986,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p>The third and fourth columns agree in every row.</p>
 </div>
 </section><section class="slide level2"><div id="exm-de-morgan-logic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Neither coordinate positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-disjunction">De Morgan’s law for a disjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> or <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> and <span class="math inline">\(y \le 0\)</span>”.</p>
+<p><span class="theorem-title"><strong>Example 14 (Neither coordinate positive)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, by <a href="#/thm-de-morgan-disjunction">De Morgan’s law for a disjunction</a>, “not (<span class="math inline">\(x &gt; 0\)</span> or <span class="math inline">\(y &gt; 0\)</span>)” is logically equivalent to “<span class="math inline">\(x \le 0\)</span> and <span class="math inline">\(y \le 0\)</span>”.</p>
 </div>
 </section><section class="slide level2"><div id="exr-negate-conditional" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (A broken deployment rule)</strong></span> A team’s rule is “if the tests pass, then the build is deployed”. Let <span class="math inline">\(P\)</span> be “the tests pass” and <span class="math inline">\(Q\)</span> be “the build is deployed”. The rule is broken on the days when <span class="math inline">\(\neg (P \Rightarrow Q)\)</span> is true.</p>
@@ -1002,7 +1006,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 <p>Trefor Bazett negates an if-then statement in <a href="https://www.youtube.com/watch?v=j7qVcc6X8g4">Negating a Conditional Statement</a> (3 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-negate-conditional" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (When a search claim fails)</strong></span> The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” (<a href="#/thm-negate-conditional" class="quarto-xref">Theorem&nbsp;8</a>).</p>
+<p><span class="theorem-title"><strong>Example 15 (When a search claim fails)</strong></span> The negation of “if the list is sorted, then binary search finds the key” is “the list is sorted and binary search does not find the key” (<a href="#/thm-negate-conditional" class="quarto-xref">Theorem&nbsp;8</a>).</p>
 </div>
 </section><section class="slide level2"><div id="cor-conditional-as-or" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (A conditional without the arrow)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>,</p>
@@ -1020,7 +1024,7 @@ A \lor (B \land C) &amp;\equiv (A \lor B) \land (A \lor C)
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-conditional-as-or" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (A rule as an “or”)</strong></span> By <a href="#/cor-conditional-as-or" class="quarto-xref">Corollary&nbsp;1</a>, “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.</p>
+<p><span class="theorem-title"><strong>Example 16 (A rule as an “or”)</strong></span> By <a href="#/cor-conditional-as-or" class="quarto-xref">Corollary&nbsp;1</a>, “if the tests pass, then the build is deployed” is logically equivalent to “the tests fail or the build is deployed”.</p>
 </div>
 </section></section><section><section id="sec-nand" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> One connective that builds the others</h1>
@@ -1033,7 +1037,7 @@ P \uparrow Q \stackrel{\text{def}}{=}\neg (P \land Q)
 <p>It is false when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are both true, and true otherwise <span class="citation" data-cites="wiktionary_nand wikipedia_sheffer_stroke"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-nand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (The truth table of NAND)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 17 (The truth table of NAND)</strong></span> &nbsp;</p>
 <!-- no-figure: the truth table is the content -->
 <p>By <a href="#/eq-nand" class="quarto-xref">Equation&nbsp;2</a>, the column for <span class="math inline">\(P \uparrow Q\)</span> is the column for <span class="math inline">\(P \land Q\)</span> with each value flipped:</p>
 <div id="tbl-nand" class="quarto-float quarto-figure quarto-figure-center">
@@ -1079,7 +1083,7 @@ Table&nbsp;3: The <a href="../chapters/propositional-logic.html#def-truth-table"
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-nand-door" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (NAND in a sentence)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 18 (NAND in a sentence)</strong></span> &nbsp;</p>
 <!-- no-figure: one sentence and when it is false; there is nothing to plot -->
 <p>“The door is locked <a href="#/def-nand">NAND</a> the alarm is on” is false only when the door is locked and the alarm is on. It is true in the other three cases.</p>
 </div>
@@ -1241,14 +1245,14 @@ P \Rightarrow Q
 <p><span class="proof-title"><em>Remark 10</em> (Truth table rows that never happen). </span>A <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> treats <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> as separate <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>, so one of its rows makes both of them true. In that row, <span class="math inline">\(\neg (\forall x \in S, P(x))\)</span> is false but <span class="math inline">\(\exists x \in S, \neg P(x)\)</span> is true, so the law of <a href="#/thm-negate-quantifiers" class="quarto-xref">Theorem&nbsp;10</a> fails there. In the same way, the law of <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;11</a> fails in a row where <span class="math inline">\(\exists x \in S, P(x)\)</span> and <span class="math inline">\(\forall x \in S, \neg P(x)\)</span> are both true. The meanings of <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">“for all”</a> and <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">“there exists”</a> show that neither row ever happens.</p>
 </div>
 </section><section class="slide level2"><div id="exm-no-natural-root-two" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (No non-negative integer is a square root of 2)</strong></span> By <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;11</a>, <span class="math inline">\(\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)\)</span> has the same truth value as <span class="math inline">\(\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 19 (No non-negative integer is a square root of 2)</strong></span> By <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;11</a>, <span class="math inline">\(\neg (\exists n \in {\mathbb{Z}_{\geq 0}}, n^2 = 2)\)</span> has the same truth value as <span class="math inline">\(\forall n \in {\mathbb{Z}_{\geq 0}}, n^2 \ne 2\)</span>.</p>
 <!-- no-figure: a one-line negation; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="rem-negate-quantifiers" class="proof remark">
 <p><span class="proof-title"><em>Remark 11</em> (How the two quantifier laws relate). </span>De Morgan’s laws for a <a href="#/thm-negate-quantifiers">universal quantifier</a> and an <a href="#/thm-negate-existential">existential quantifier</a> are one rule seen from each side: negating a <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a> swaps <span class="math inline">\(\forall\)</span> and <span class="math inline">\(\exists\)</span> and moves the <a href="../chapters/propositional-logic.html#def-not">negation</a> onto the <a href="../chapters/propositional-logic.html#def-predicate">predicate</a>. De Morgan’s laws for a <a href="#/thm-de-morgan-logic">conjunction</a> and a <a href="#/thm-de-morgan-disjunction">disjunction</a> of two propositions pair up the same way, and the quantifier laws extend them from two propositions to a whole <a href="../chapters/sets.html#def-set">set</a> of them.</p>
 </div>
 </section><section class="slide level2"><div id="exm-negate-quantifiers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Negating “every integer is even”)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 20 (Negating “every integer is even”)</strong></span> &nbsp;</p>
 <!-- no-figure: a rewording of one sentence; nothing to plot -->
 <p>Let <span class="math inline">\(S\)</span> be the <a href="../chapters/sets.html#def-integers">integers</a>, and let <span class="math inline">\(P(x)\)</span> be “<span class="math inline">\(x\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>”. By <a href="#/thm-negate-quantifiers">De Morgan’s law for a universal quantifier</a>, <span class="math inline">\(\neg (\forall x \in S, P(x)) \equiv \exists x \in S, \neg P(x)\)</span>: the <a href="../chapters/propositional-logic.html#def-not">negation</a> of “every <a href="../chapters/sets.html#def-integers">integer</a> is even” is “some integer is not even”. By <a href="#/thm-negate-existential">De Morgan’s law for an existential quantifier</a>, <span class="math inline">\(\neg (\exists x \in S, P(x)) \equiv \forall x \in S, \neg P(x)\)</span>: the negation of “some integer is even” is “no integer is even”.</p>
 </div>
@@ -1452,7 +1456,7 @@ Table&nbsp;8: Laws with <span class="math inline">\(\land\)</span> and <span cla
 </div>
 </section><section class="slide level2"><div id="tbl-conditional-equivalences" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-conditional-equivalences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9: Laws with <span class="math inline">\(\Rightarrow\)</span> and <span class="math inline">\(\Leftrightarrow\)</span>, for <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>
+Table&nbsp;9: Laws that rewrite <span class="math inline">\(\Rightarrow\)</span> with <span class="math inline">\(\neg\)</span>, <span class="math inline">\(\lor\)</span>, and <span class="math inline">\(\land\)</span>, for <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>
 </figcaption><div aria-describedby="tbl-conditional-equivalences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
@@ -1472,19 +1476,36 @@ Table&nbsp;9: Laws with <span class="math inline">\(\Rightarrow\)</span> and <sp
 <td style="text-align: left;"><span class="math inline">\(\neg (P \Rightarrow Q) \equiv (P \land \neg Q)\)</span></td>
 <td style="text-align: left;"><a href="#/thm-negate-conditional" class="quarto-xref">Theorem&nbsp;8</a></td>
 </tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><div id="tbl-contrapositive-biconditional" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-contrapositive-biconditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: More laws with <span class="math inline">\(\Rightarrow\)</span> and <span class="math inline">\(\Leftrightarrow\)</span>, for <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>
+</figcaption><div aria-describedby="tbl-contrapositive-biconditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Equivalences</th>
+<th style="text-align: left;">Shown in</th>
+</tr></thead>
+<tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="../chapters/contrapositive-contradiction.html#def-contrapositive">Contrapositive</a></td>
 <td style="text-align: left;"><span class="math inline">\((P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)\)</span></td>
 <td style="text-align: left;">
-<a href="../chapters/contrapositive-contradiction.html#thm-contrapositive">the contrapositive theorem</a> <!-- check-forward-crossrefs: allow: this summary points to where each law is shown -->
+<a href="../chapters/contrapositive-contradiction.html#thm-contrapositive">contrapositive theorem</a> <!-- check-forward-crossrefs: allow: this summary points to where each law is shown -->
 </td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">
-<a href="../chapters/propositional-logic.html#def-biconditional">Biconditional</a> as two conditionals</td>
+<a href="../chapters/propositional-logic.html#def-biconditional">Biconditional</a> as two <a href="../chapters/propositional-logic.html#def-implication">conditionals</a>
+</td>
 <td style="text-align: left;"><span class="math inline">\((P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))\)</span></td>
 <td style="text-align: left;">
-<a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">the biconditional theorem</a> <!-- check-forward-crossrefs: allow: this summary table points to where each law is shown -->
+<a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">biconditional theorem</a> <!-- check-forward-crossrefs: allow: this summary table points to where each law is shown -->
 </td>
 </tr>
 </tbody>
