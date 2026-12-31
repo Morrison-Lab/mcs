@@ -1,0 +1,24 @@
+:::{#exm-derivation-chain-steps}
+#### The steps of a derivation, checked
+<!-- no-figure: the table of checks is the display -->
+
+The steps of the [derivation](#def-derivation) in @exm-derivation are $=$, $\ge$, and $>$,
+so [the theorem on derivations](#thm-derivation-chain) says that its first line is greater than its last.
+The table checks both claims at three values of $x$.
+
+```{r}
+#| label: derivation-chain-steps
+#| code-fold: true
+with(
+  lines,
+  data.frame(
+    x = x,
+    equal = line_0 == line_1,
+    geq = line_1 >= line_2,
+    greater = line_2 > line_3,
+    first_last = line_0 > line_3
+  )
+)
+```
+
+:::
