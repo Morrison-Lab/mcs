@@ -1,15 +1,15 @@
 ::: {#thm-proof-entails}
 #### The assumptions of a proof entail what it proves
 
-Suppose that $Q$ has a [proof](#def-proof) from assumptions $\dsn{P}$,
-that every [axiom](#def-axiom) in the proof is true,
-and that the [statements](#def-proposition) each of its rules starts from
-[logically entail](#def-logical-entailment) the statement that the rule gives.
-Then $\dsn{P}$ logically entail $Q$:
+Suppose that $Q$ has a [proof](#def-proof) from assumptions $\dsn{P}$, where
+
+- each [axiom](#def-axiom), [definition](#def-definition), and earlier [result](#def-result) in it is true, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
+- each rule gives a true [statement](#def-proposition) whenever it starts from true ones, and
+- $Q$ mentions no object that the proof names along the way.
+
+Then the assumptions [logically entail](#def-logical-entailment) what the proof proves:
 
 $$\dsn{P} \models Q.$$ {#eq-proof-entails}
-
-In particular, if $Q$ has a proof from no assumptions, then $Q$ is true.
 
 :::
 
@@ -19,11 +19,11 @@ In particular, if $Q$ has a proof from no assumptions, then $Q$ is true.
 #### Choose values that make the assumptions true
 
 Choose any values for the variables that make all of $\dsn{P}$ true.
-For each object that the [proof](#def-proof) names, such as $k$ in "$n = 2 k + 1$ for some [integer](#def-integers) $k$",
-choose a value that makes its [statement](#def-proposition) true.
+Each variable keeps its value through the whole [proof](#def-proof).
 
-We show that every statement in the proof is then true, from the first to the last.
-The last statement is $Q$, so $Q$ is true.
+We show that every [statement](#def-proposition) in the proof is then true, from the first to the last.
+The last statement is $Q$, which mentions only the variables,
+so $Q$ is true for the chosen values.
 
 :::
 
@@ -32,12 +32,15 @@ The last statement is $Q$, so $Q$ is true.
 ::: proof
 #### Each statement in the proof is true
 
-Suppose that $\dsn{P}$ and every earlier [statement](#def-proposition) are true.
+Suppose that every earlier [statement](#def-proposition) in the [proof](#def-proof) is true.
 
 - An assumption is true by the choice of values.
-- An [axiom](#def-axiom) is true, and a [definition](#def-definition) is true by what its term means.
-- A proved [result](#def-result) is true, by this same reasoning about its own [proof](#def-proof). <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
-- A consequence of true statements is true, since they [entail](#def-logical-entailment) it.
+- An [axiom](#def-axiom), a [definition](#def-definition), or an earlier [result](#def-result) is true,
+  as we supposed. <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
+- A consequence of earlier statements is true,
+  since each rule gives a true statement from true ones.
+  If the rule names an object, such as $k$ in "$n = 2 k + 1$ for some [integer](#def-integers) $k$",
+  give that object a value that makes the new statement true.
 
 :::
 
@@ -47,13 +50,12 @@ Suppose that $\dsn{P}$ and every earlier [statement](#def-proposition) are true.
 #### A temporary assumption still gives a true implication
 
 One kind of [statement](#def-proposition) remains:
-[$A \Rightarrow B$](#def-implication), after a shorter [proof](#def-proof) of $B$ that also assumes $A$.
-Suppose that $\dsn{P}$ and every earlier statement are true.
+[$A \Rightarrow B$](#def-implication), after an inner [proof](#def-proof) of $B$ from $A$ and the earlier statements.
+Suppose that every earlier statement is true.
 
-- If $A$ is true, then so is every statement in the shorter proof, by the same reasoning.
-  Its last statement is $B$, so $A \Rightarrow B$ is true.
+- If $A$ is true, then so is everything that the inner proof assumes.
+  By the same reasoning, its last statement, $B$, is true,
+  and so is $A \Rightarrow B$.
 - If $A$ is false, then [$A \Rightarrow B$](#def-implies) is true.
-
-Variables that only the shorter proof uses may take any values.
 
 :::
