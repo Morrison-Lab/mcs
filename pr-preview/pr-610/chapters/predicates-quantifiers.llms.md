@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-31 01:52:41 (PST)
+Last modified: 2026-12-31 02:29:29 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -347,7 +347,7 @@ flowchart TB
 >
 > If $P \Rightarrow Q$ were false whenever $P$ is false, as [Exercise 14](#exr-false-premise-for-all) supposes, $\forall x, (P(x) \Rightarrow Q(x))$ would be false whenever the [domain](#def-domain-of-discourse) has an [element](../chapters/sets.llms.md#def-element) where $P(x)$ is false, no matter how $Q$ relates to $P$.
 >
-> By [Remark 7](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implication) about a variable means such a universal [statement](../chapters/propositional-logic.llms.md#def-proposition), which is true only if the conditional is true for every $x$, including each $x$ where $P(x)$ is false. Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
+> By [Remark 7](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implication) about a variable means such a universal [statement](../chapters/propositional-logic.llms.md#def-proposition). Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
 
 > **NOTE:**
 >
@@ -527,7 +527,7 @@ flowchart TB
 >
 > **Exercise 23 (Sentences about order on the shelf)**  
 >
-> Let the variables range over the five tokens, and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$ on the shelf of [Example 7](#exm-token-shelf). In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Consider these two sentences, with the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world):
+> Let $x$ and $y$ range over the five tokens of [Example 7](#exm-token-shelf), and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world):
 >
 > - $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
 > - $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
