@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-31 10:07:28 (PST)
+Last modified: 2026-12-31 11:13:47 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -479,7 +479,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 13 (The length of `'(7 2 9)`)** In Racket, the definition of length ([Definition 7](#def-list-length)) is
+> **Example 13 (The length of `'(7 2 9)`)**  
+>
+> This Racket [function](../chapters/functions.llms.md#def-function) computes the [length of a list](#def-list-length):
 >
 > ``` racket
 > (define (len L)
@@ -488,7 +490,7 @@ flowchart TB
 >       (+ 1 (len (rest L)))))
 > ```
 >
-> where [`(empty? L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29 "empty? in the Racket documentation") tests whether `L` is the empty list. Replacing each call with the recursive rule:
+> Here [`(empty? L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29 "empty? in the Racket documentation") tests whether `L` is the empty [list](#def-list). Replacing each call with the recursive rule:
 >
 > ``` text
 > (len '(7 2 9))
@@ -510,7 +512,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 8 (Appending two lists)** The **append** ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ of two [lists](#def-list) $L$ and $M$ is the list of the [elements](../chapters/sets.llms.md#def-element) of $L$ followed by the elements of $M$. It is defined recursively on $L$. Appending $M$ to the empty list gives
+> **Definition 8 (Appending two lists)** The **append** ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ of two [lists](#def-list) $L$ and $M$ is the list of the [elements](../chapters/sets.llms.md#def-element) of $L$ followed by the elements of $M$. Two equations define it, one for each part of the [definition](../chapters/direct-proof.llms.md#def-definition) of a list. Appending $M$ to the empty list gives
 >
 > $${\operatorname{app}\mathopen{}\left(\mathtt{empty}, M\right)\mathclose{}} \stackrel{\text{def}}{=}M,
 > \tag{3}$$
@@ -522,7 +524,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 14 (Appending `'(1 2)` and `'(3)`)** In Racket, the definition of append ([Definition 8](#def-append)) is
+> **Example 14 (Appending `'(1 2)` and `'(3)`)**  
+>
+> This Racket [function](../chapters/functions.llms.md#def-function) computes the [append](#def-append) of two [lists](#def-list):
 >
 > ``` racket
 > (define (app L M)
@@ -622,13 +626,23 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 16 (`pal` is recursive)** The algorithm `pal` of [Exercise 6](#exr-palindrome-trace) is recursive ([Definition 9](#def-recursive-algorithm)). On a string of $n \ge 2$ symbols whose first and last symbols match, it calls itself on the string without those two symbols, which has $n - 2$ symbols, and returns what that call returns.
+> *Remark 3* (A recursive definition is not a program). A [recursive definition](#def-recursive-definition) says what the value of a [function](../chapters/functions.llms.md#def-function) is at each [input](../chapters/functions.llms.md#def-argument). A [recursive algorithm](#def-recursive-algorithm) says how to compute that value. The two can look alike, because an [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) can follow a [definition](../chapters/direct-proof.llms.md#def-definition) line by line. A program, such as a Racket function, is code that a computer runs, so it is not a definition.
+
+> **NOTE:**
+>
+> **Example 16 (The definition of append and a program that computes it)**  
+>
+> The equations in [Definition 8](#def-append) say which [list](#def-list) the [append](#def-append) of two lists is. The Racket [function](../chapters/functions.llms.md#def-function) `app` in [Example 14](#exm-append) is a program that computes that list. It builds a new cell for each [element](../chapters/sets.llms.md#def-element) of `L` and reuses the cells of `M` ([Example 15](#exm-append-cells)). The [definition](../chapters/direct-proof.llms.md#def-definition) says nothing about cells, so a program that also copied the cells of `M` would compute the same function.
+
+> **NOTE:**
+>
+> **Example 17 (`pal` is recursive)** The algorithm `pal` of [Exercise 6](#exr-palindrome-trace) is recursive ([Definition 9](#def-recursive-algorithm)). On a string of $n \ge 2$ symbols whose first and last symbols match, it calls itself on the string without those two symbols, which has $n - 2$ symbols, and returns what that call returns.
 >
 > It answers directly in two cases: when $n \le 1$, since the empty string and a single symbol read the same backward, and when the first and last symbols differ. For example, `pal(recur)` finds that the first and last symbols are both `r`, and calls `pal(ecu)`. That call finds `e` and `u`, which differ, and returns false, so `pal(recur)` returns false.
 
 > **NOTE:**
 >
-> **Example 17 (The calls of `pal` on two strings)** [Figure 6](#fig-palindrome-calls) draws the calls of `pal` in [Solution 6](#sol-palindrome-trace) and [Example 16](#exm-palindrome-recursive). In [Figure 6 (a)](#fig-palindrome-calls-1), each call strips a matching pair of symbols, until `pal(v)` answers true by the [base case](#def-recursive-algorithm). In [Figure 6 (b)](#fig-palindrome-calls-2), `pal(ecu)` answers false, since `e` and `u` differ. Each earlier call returns the same value as the call it made.
+> **Example 18 (The calls of `pal` on two strings)** [Figure 6](#fig-palindrome-calls) draws the calls of `pal` in [Solution 6](#sol-palindrome-trace) and [Example 17](#exm-palindrome-recursive). In [Figure 6 (a)](#fig-palindrome-calls-1), each call strips a matching pair of symbols, until `pal(v)` answers true by the [base case](#def-recursive-algorithm). In [Figure 6 (b)](#fig-palindrome-calls-2), `pal(ecu)` answers false, since `e` and `u` differ. Each earlier call returns the same value as the call it made.
 >
 > [![Three boxes in a row, labeled pal(level), pal(eve) and pal(v). An arrow labeled calls points from each box to the next one. The last box, pal(v), is shaded as a call that answers directly. Arrows below the boxes point left, and each is labeled returns true.](recursion_files/figure-html/fig-palindrome-calls-1.png)](recursion_files/figure-html/fig-palindrome-calls-1.png "Figure 6 (a): pal(level)")
 >
@@ -682,11 +696,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (Existence of $\gcd(a, b)$). Every [integer](../chapters/sets.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ [\[1, Theorem 4.2.1(b)\]](#ref-koltun2008cs103x), so $a$ and $b$ have [finitely many](../chapters/cardinality.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case [\[1, Sec. 4.3\]](#ref-koltun2008cs103x).
+> *Remark 4* (Existence of $\gcd(a, b)$). Every [integer](../chapters/sets.llms.md#def-integers) is [divisible](../chapters/divisibility.llms.md#def-divides) by 1, so 1 is a [common divisor](#def-common-divisor) of any two integers. If $a \ne 0$, every divisor $d$ of $a$ has $\mathopen{}\left|d\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}$ [\[1, Theorem 4.2.1(b)\]](#ref-koltun2008cs103x), so $a$ and $b$ have [finitely many](../chapters/cardinality.llms.md#def-finite-set) common divisors, and the largest of them is the [greatest common divisor](#def-gcd) $\gcd(a, b)$. The same holds when $b \ne 0$. When $a = b = 0$, every integer [divides](../chapters/divisibility.llms.md#def-divides) both, so no common divisor is largest, which is why the definition of $\gcd(a, b)$ leaves out that case [\[1, Sec. 4.3\]](#ref-koltun2008cs103x).
 
 > **NOTE:**
 >
-> **Example 18 (Three greatest common divisors)**  
+> **Example 19 (Three greatest common divisors)**  
 >
 > - The [greatest common divisor](#def-gcd) $\gcd(12, 18)$ is 6, by [Exercise 7](#exr-common-divisors).
 > - $\gcd(9, 0) = 9$: every [integer](../chapters/sets.llms.md#def-integers) [divides](../chapters/divisibility.llms.md#def-divides) 0, since $0 = d \cdot 0$, so the [common divisors](#def-common-divisor) of 9 and 0 are the divisors of 9, and the largest divisor of 9 is 9.
@@ -764,7 +778,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 19 (The calls of Euclid’s algorithm on 252 and 198)** [Figure 7](#fig-euclid-calls) draws [Euclid’s algorithm](#def-euclids-algorithm) on the pairs of [Solution 8](#sol-euclid-trace). Each call passes the second number and the [remainder](../chapters/divisibility.llms.md#def-remainder) to the next call, until $\gcd(18, 0)$ answers 18 by the [base case](#def-recursive-algorithm). Every earlier call returns that same 18, since the recursive rule adds nothing to it. The arrow left of the first box is the final answer.
+> **Example 20 (Euclid’s algorithm is not the definition of the greatest common divisor)**  
+>
+> The [definition](../chapters/direct-proof.llms.md#def-definition) of the [greatest common divisor](#def-gcd) has no recursion: it asks for the largest [common divisor](#def-common-divisor) of two numbers. [Euclid’s algorithm](#def-euclids-algorithm) finds that divisor with recursion. Its recursive rule is not part of the definition, so we had to prove in [Lemma 1](#lem-gcd-remainder) that the rule is right.
+>
+> On two [positive integers](../chapters/sets.llms.md#def-positive-integer), another [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) returns the same value with no recursion. It tests every [integer](../chapters/sets.llms.md#def-integers) from 1 to the smaller of the two, and returns the largest one that [divides](../chapters/divisibility.llms.md#def-divides) both.
+
+> **NOTE:**
+>
+> **Example 21 (The calls of Euclid’s algorithm on 252 and 198)** [Figure 7](#fig-euclid-calls) draws [Euclid’s algorithm](#def-euclids-algorithm) on the pairs of [Solution 8](#sol-euclid-trace). Each call passes the second number and the [remainder](../chapters/divisibility.llms.md#def-remainder) to the next call, until $\gcd(18, 0)$ answers 18 by the [base case](#def-recursive-algorithm). Every earlier call returns that same 18, since the recursive rule adds nothing to it. The arrow left of the first box is the final answer.
 >
 > [![Five boxes in a row, labeled gcd(252, 198), gcd(198, 54), gcd(54, 36), gcd(36, 18) and gcd(18, 0). An arrow labeled calls points from each box to the next one on its right. The last box, gcd(18, 0), is shaded as the base case. Arrows below the boxes point left, and each is labeled returns 18.](recursion_files/figure-html/fig-euclid-calls-1.png)](recursion_files/figure-html/fig-euclid-calls-1.png "Figure 7: The calls that compute \gcd(252, 198), and what each returns.")
 >
@@ -785,7 +807,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 20 (Euclid’s algorithm in Racket)**  
+> **Example 22 (Euclid’s algorithm in Racket)**  
 >
 > [Definition 12](#def-euclids-algorithm) becomes a Racket [function](../chapters/functions.llms.md#def-function) line by line:
 >
@@ -983,13 +1005,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 21 (6 has no inverse modulo 9)**  
+> **Example 23 (6 has no inverse modulo 9)**  
 >
 > Since 3 [divides](../chapters/divisibility.llms.md#def-divides) both 6 and 9, $\gcd(6, 9) = 3$, so by [Theorem 2](#thm-modular-inverse), 6 has no [inverse modulo 9](#def-modular-inverse). Checking every $x$ from 0 to 8 agrees: the [remainders](../chapters/divisibility.llms.md#def-remainder) of $6 x$ modulo 9 are 0, 6, 3, 0, 6, 3, 0, 6 and 3, and none of them is 1.
 
 > **NOTE:**
 >
-> **Example 22 (Inverses modulo** $n$ in Racket)  
+> **Example 24 (Inverses modulo** $n$ in Racket)  
 >
 > The proof of [Theorem 1](#thm-bezout) is recursive, like [Definition 12](#def-euclids-algorithm): it finds $s$ and $t$ for the pair $b$, $r$, then returns $u = t$ and $v = s - t q$ for the pair $a$, $b$. The Racket [function](../chapters/functions.llms.md#def-function) `bezout` follows it, returning a [list](#def-list) of $\gcd(a, b)$, $u$ and $v$:
 >
@@ -1020,7 +1042,7 @@ flowchart TB
 > ; #f
 > ```
 >
-> The first answer matches [Solution 10](#sol-inverse-search), and the second [Example 21](#exm-no-inverse).
+> The first answer matches [Solution 10](#sol-inverse-search), and the second [Example 23](#exm-no-inverse).
 
 # 7 Proofs about recursive definitions
 
@@ -1076,7 +1098,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 23 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 15](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)) integer.
+> **Example 25 (Every element of** $S$ is odd) Let $S$ be the set of [Exercise 3](#exr-odd-set). It is a recursively defined set ([Definition 2](#def-recursive-set)), with base case $1 \in S$ and recursive rule that if $x \in S$, then $x + 2 \in S$ and $3x \in S$. We use structural induction ([Definition 15](#def-structural-induction)) to show that every element of $S$ is a positive odd ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)) integer.
 >
 > **Base case.** The base case names 1, and $1 = 2 \cdot 0 + 1$ is positive and odd.
 >
@@ -1093,7 +1115,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Why structural induction works). Every element of a recursively defined set ([Definition 2](#def-recursive-set)) comes from the base case by applying the recursive rule some number $k \ge 0$ of times. Let $Q(k)$ be the claim that every element built with $k$ applications of the rule has the property $P$. Strong induction ([Definition: Proof by strong induction](../chapters/induction.llms.md#def-strong-induction)) on $k$ proves $Q(k)$ for every $k \ge 0$:
+> *Remark 5* (Why structural induction works). Every element of a recursively defined set ([Definition 2](#def-recursive-set)) comes from the base case by applying the recursive rule some number $k \ge 0$ of times. Let $Q(k)$ be the claim that every element built with $k$ applications of the rule has the property $P$. Strong induction ([Definition: Proof by strong induction](../chapters/induction.llms.md#def-strong-induction)) on $k$ proves $Q(k)$ for every $k \ge 0$:
 >
 > - an element built with 0 applications is named by the base case, so it has $P$ by the base case of [Definition 15](#def-structural-induction);
 > - an element built with $k \ge 1$ applications comes, by its last application, from elements built with fewer applications, which have $P$ by the strong induction hypothesis, so it has $P$ by the inductive step.
