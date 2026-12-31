@@ -3,21 +3,20 @@
 
 <!-- no-figure: the output is six numbers; nothing to plot -->
 
-R's `exp()` and `plogis()`, the [logistic function](https://en.wikipedia.org/wiki/Logistic_function),
-apply to a vector entry by entry.
+R's `exp()` computes the exponential,
+and `plogis()` computes the [logistic function](https://en.wikipedia.org/wiki/Logistic_function) $\expit$.
+Both apply to a vector entry by entry.
 This code evaluates both at the vector $\vx$ of @exm-elementwise-function:
 
 ```{r}
 #| label: elementwise-function
 #| code-fold: show
 x <- c(-1, 0, 2)
-exp_x <- exp(x)
-expit_x <- plogis(x)
-exp_x
-expit_x
+exp(x)
+plogis(x)
 ```
 
-So $\operatorname{exp}^{\odot}(\vx) \approx$ (`{r} paste(round(exp_x, 4), collapse = ", ")`)
-and $\expit^{\odot}(\vx) \approx$ (`{r} paste(round(expit_x, 4), collapse = ", ")`).
+So $\expt^{\odot}(\vx) \approx$ (`{r} paste(round(exp(x), 4), collapse = ", ")`)
+and $\expit^{\odot}(\vx) \approx$ (`{r} paste(round(plogis(x), 4), collapse = ", ")`).
 
 :::
