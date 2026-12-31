@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2026-12-30 15:35:22 (PST)
+Last modified: 2026-12-30 16:53:18 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -167,7 +167,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 1 (A subset of a subset is a subset )** If a [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$, and $B$ is a subset of a set $C$, then $A$ is a subset of $C$:
+> **Exercise 4 (Squares, rectangles, and quadrilaterals)** Every square is a rectangle, and every rectangle is a quadrilateral.
+>
+> Using only these two facts and the idea of a [subset](../chapters/subsets.llms.md#def-subset), why is every square a quadrilateral?
+
+> **NOTE:**
+>
+> *Solution 4*. The first fact says that the [set](../chapters/sets.llms.md#def-set) of squares is a [subset](../chapters/subsets.llms.md#def-subset) of the set of rectangles, and the second says that the set of rectangles is a subset of the set of quadrilaterals. Take any square. It is a rectangle, by the first fact, so it is a quadrilateral, by the second. So the set of squares is a subset of the set of quadrilaterals. This reasoning never uses what the three shapes are, so it works for any three sets, as the next [theorem](../chapters/direct-proof.llms.md#def-theorem) states.
+
+> **NOTE:**
+>
+> **Theorem 1 (A subset of a subset is a subset)** If a [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$, and $B$ is a subset of a set $C$, then $A$ is a subset of $C$:
 >
 > $$\mathopen{}\left((A \subseteq B) \land (B \subseteq C)\right)\mathclose{} \Rightarrow (A \subseteq C) \tag{1}$$
 
@@ -229,13 +239,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (Absorbing an intersection)** Let $A$ and $B$ be sets. Prove that $A \cup (A \cap B) = A$ ([Definition: Union](../chapters/set-operations.llms.md#def-union), [Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
+> **Exercise 5 (Absorbing an intersection)** Let $A$ and $B$ be sets. Prove that $A \cup (A \cap B) = A$ ([Definition: Union](../chapters/set-operations.llms.md#def-union), [Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
 >
 > Hint: prove that each side is a subset of the other.
 
 > **NOTE:**
 >
-> *Solution 4*. $A \cup (A \cap B) \subseteq A$. Let $x \in A \cup (A \cap B)$. Then $x \in A$ or $x \in A \cap B$. In the first case, $x \in A$. In the second case, $x \in A$ and $x \in B$, so again $x \in A$. Either way, $x \in A$ ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
+> *Solution 5*. $A \cup (A \cap B) \subseteq A$. Let $x \in A \cup (A \cap B)$. Then $x \in A$ or $x \in A \cap B$. In the first case, $x \in A$. In the second case, $x \in A$ and $x \in B$, so again $x \in A$. Either way, $x \in A$ ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
 >
 > $A \subseteq A \cup (A \cap B)$. Let $x \in A$. Then “$x \in A$ or $x \in A \cap B$” is true, since its first part is true ([Definition: Or](../chapters/propositional-logic.llms.md#def-or)), so $x \in A \cup (A \cap B)$.
 >
@@ -288,7 +298,19 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A subset is its own intersection )** A [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$ [if and only if](../chapters/propositional-logic.llms.md#def-iff) the [intersection](../chapters/set-operations.llms.md#def-intersection) of $A$ and $B$ is [equal](../chapters/sets.llms.md#def-set-equality) to $A$:
+> **Exercise 6 (Testing for a subset with an intersection)** Let $B$ be the [set](../chapters/sets.llms.md#def-set) of vowels a, e, i, o, and u. Let $A$ be the set of letters of the word *aloe*, and let $D$ be the set of letters of the word *eau*.
+>
+> Judging by the [intersections](../chapters/set-operations.llms.md#def-intersection) $A \cap B$ and $D \cap B$, which of $A$ and $D$ is a [subset](../chapters/subsets.llms.md#def-subset) of $B$?
+
+> **NOTE:**
+>
+> *Solution 6*. The [intersection](../chapters/set-operations.llms.md#def-intersection) $A \cap B$ holds a, o, and e, but not l, since l is not a vowel. The intersection $D \cap B$ holds e, a, and u, which is all of $D$.
+>
+> So $D$ is a [subset](../chapters/subsets.llms.md#def-subset) of $B$, and $A$ is not, since l is in $A$ and not in $B$. Intersecting $D$ with $B$ removes no letter of $D$, because each one is already a vowel. Intersecting $A$ with $B$ removes l, the letter of $A$ that is not in $B$. So a [set](../chapters/sets.llms.md#def-set) is a subset of $B$ exactly when its intersection with $B$ is the whole set, as the next [theorem](../chapters/direct-proof.llms.md#def-theorem) states.
+
+> **NOTE:**
+>
+> **Theorem 3 (A subset is its own intersection)** A [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$ [if and only if](../chapters/propositional-logic.llms.md#def-iff) the [intersection](../chapters/set-operations.llms.md#def-intersection) of $A$ and $B$ is [equal](../chapters/sets.llms.md#def-set-equality) to $A$:
 >
 > $$(A \subseteq B) \Leftrightarrow (A \cap B = A) \tag{3}$$
 
@@ -353,13 +375,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 5 (Compare two descriptions of the complement of a union)** Let $S$ be a [set](../chapters/sets.llms.md#def-set), let $I$ be a nonempty set of indices, and let $A_i$ be a [subset](../chapters/subsets.llms.md#def-subset) of $S$ for each $i \in I$. The left-hand side below is the [complement](../chapters/set-operations.llms.md#def-complement) in $S$ of the [union](../chapters/set-operations.llms.md#def-union) of the sets $A_i$, and the right-hand side is the [intersection](../chapters/set-operations.llms.md#def-intersection) of their complements.
+> **Exercise 7 (Compare two descriptions of the complement of a union)** Let $S$ be a [set](../chapters/sets.llms.md#def-set), let $I$ be a nonempty set of indices, and let $A_i$ be a [subset](../chapters/subsets.llms.md#def-subset) of $S$ for each $i \in I$. The left-hand side below is the [complement](../chapters/set-operations.llms.md#def-complement) in $S$ of the [union](../chapters/set-operations.llms.md#def-union) of the sets $A_i$, and the right-hand side is the [intersection](../chapters/set-operations.llms.md#def-intersection) of their complements.
 >
 > Decide whether $S \setminus \bigcup_{i \in I} A_i = \bigcap_{i \in I} (S \setminus A_i)$, by comparing the [elements](../chapters/sets.llms.md#def-element) of the two sides.
 
 > **NOTE:**
 >
-> *Solution 5*. Yes, the two sides are [equal](../chapters/sets.llms.md#def-set-equality). An [element](../chapters/sets.llms.md#def-element) $x$ is in $S \setminus \bigcup_{i \in I} A_i$ when $x \in S$ and $x$ is in none of the [sets](../chapters/sets.llms.md#def-set) $A_i$ ([set difference](../chapters/set-operations.llms.md#def-set-difference) and [union](../chapters/set-operations.llms.md#def-union)). Both conditions hold exactly when $x \in S \setminus A_i$ for every $i \in I$, which says $x \in \bigcap_{i \in I} (S \setminus A_i)$ ([intersection](../chapters/set-operations.llms.md#def-intersection)). The two sides have the same elements.
+> *Solution 7*. Yes, the two sides are [equal](../chapters/sets.llms.md#def-set-equality). An [element](../chapters/sets.llms.md#def-element) $x$ is in $S \setminus \bigcup_{i \in I} A_i$ when $x \in S$ and $x$ is in none of the [sets](../chapters/sets.llms.md#def-set) $A_i$ ([set difference](../chapters/set-operations.llms.md#def-set-difference) and [union](../chapters/set-operations.llms.md#def-union)). Both conditions hold exactly when $x \in S \setminus A_i$ for every $i \in I$, which says $x \in \bigcap_{i \in I} (S \setminus A_i)$ ([intersection](../chapters/set-operations.llms.md#def-intersection)). The two sides have the same elements.
 
 > **NOTE:**
 >
@@ -631,7 +653,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 6 (Two ways to write one line)** Let $L$ and $M$ be the [sets](../chapters/sets.llms.md#def-set)
+> **Exercise 8 (Two ways to write one line)** Let $L$ and $M$ be the [sets](../chapters/sets.llms.md#def-set)
 >
 > $$L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}},
 > \qquad
@@ -644,7 +666,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 6*. ($\subseteq$) Let $q\in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q= (t, 2t+ 1)$ for some $t\in \mathbb{R}$. So $q$ is in the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$, and its second entry is $1$ more than twice its first, so $q\in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
+> *Solution 8*. ($\subseteq$) Let $q\in L$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $q= (t, 2t+ 1)$ for some $t\in \mathbb{R}$. So $q$ is in the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product) $\mathbb{R}\times \mathbb{R}$, and its second entry is $1$ more than twice its first, so $q\in M$ by the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder).
 >
 > ($\supseteq$) Let $(x, y) \in M$. By the [definition of set-builder notation](../chapters/sets.llms.md#def-set-builder), $x$ and $y$ are [real numbers](../chapters/sets.llms.md#def-real-numbers) with $y= 2x+ 1$. At $t= x$, the rule $t\mapsto (t, 2t+ 1)$ gives $(x, 2x+ 1)$, which is $(x, y)$, since $y= 2x+ 1$. By the [definition of set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), $(x, y) \in L$.
 >
@@ -660,7 +682,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 15 (A line as the pairs that pass a test)** In [Exercise 6](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
+> **Example 15 (A line as the pairs that pass a test)** In [Exercise 8](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
 >
 > - $(1, 3) \in M$, since $2 \cdot 1 + 1 = 3$.
 > - $(1, 1) \notin M$, since $2 \cdot 1 + 1 = 3 \ne 1$.
@@ -711,7 +733,7 @@ Figure 6: The line $y= 2x+ 1$ of [Example 15](#exm-implicit-description), with
 
 > **NOTE:**
 >
-> **Example 16 (A line as the pairs that a rule builds)** In [Exercise 6](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 15](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 7](#fig-generative-description) show:
+> **Example 16 (A line as the pairs that a rule builds)** In [Exercise 8](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 15](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 7](#fig-generative-description) show:
 >
 > | $t$          |    $-1$    |   $0$    |   $1$    |   $2$    |
 > |:-------------|:----------:|:--------:|:--------:|:--------:|
@@ -764,17 +786,17 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 5* (Defining a set with one description). Many [sets](../chapters/sets.llms.md#def-set) have both an [implicit description](#def-implicit-description) and a [generative description](#def-generative-description), and [Exercise 6](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
+> *Remark 5* (Defining a set with one description). Many [sets](../chapters/sets.llms.md#def-set) have both an [implicit description](#def-implicit-description) and a [generative description](#def-generative-description), and [Exercise 8](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
 
 # 5 Disproving a claim about sets
 
 > **NOTE:**
 >
-> **Exercise 7 (Regrouping differences)** Show that the claim “for all sets $A$, $B$ and $C$, ${A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}$” is false ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)).
+> **Exercise 9 (Regrouping differences)** Show that the claim “for all sets $A$, $B$ and $C$, ${A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}$” is false ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)).
 
 > **NOTE:**
 >
-> *Solution 7*. A counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) is one choice of $A$, $B$ and $C$ for which the two sides differ. Let $A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}$. Then
+> *Solution 9*. A counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) is one choice of $A$, $B$ and $C$ for which the two sides differ. Let $A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}$. Then
 >
 > $$\begin{aligned}
 > {A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}}
@@ -941,13 +963,13 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> **Exercise 8 (The power set of an intersection)** Let $A$ and $B$ be sets. [Remark 9](#rem-assume-prove-membership) and [Remark 10](#rem-assume-prove-relations) unpack each side one layer at a time.
+> **Exercise 10 (The power set of an intersection)** Let $A$ and $B$ be sets. [Remark 9](#rem-assume-prove-membership) and [Remark 10](#rem-assume-prove-relations) unpack each side one layer at a time.
 >
 > Prove that ${\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}} = {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$ ([Definition: Power set](../chapters/subsets.llms.md#def-power-set), [Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
 
 > **NOTE:**
 >
-> *Solution 8*. By [Theorem 2](#thm-double-inclusion), the two [sets](../chapters/sets.llms.md#def-set) are equal once each is shown to be a [subset](../chapters/subsets.llms.md#def-subset) of the other.
+> *Solution 10*. By [Theorem 2](#thm-double-inclusion), the two [sets](../chapters/sets.llms.md#def-set) are equal once each is shown to be a [subset](../chapters/subsets.llms.md#def-subset) of the other.
 >
 > First, let $S \in {\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}}$, so $S \subseteq A \cap B$. To show $S \subseteq A$, let $x \in S$. Then $x \in A \cap B$, so $x \in A$. Since $x$ was arbitrary, $S \subseteq A$, which means $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$. The same [argument](../chapters/rules-of-inference.llms.md#def-logical-argument), keeping $x \in B$ instead, shows $S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$. So $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$.
 >

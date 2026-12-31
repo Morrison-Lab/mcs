@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-30 15:35:22 (PST)
+Last modified: 2026-12-30 16:53:18 (PST)
 
 > **NOTE:**
 >
@@ -219,7 +219,19 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 2 (The empty set is a subset of every set )** The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) $A$:
+> **Exercise 3 (Subsets that every set has)** Let $A = {\mathopen{}\left\{2, 3, 5\right\}\mathclose{}}$.
+>
+> Which two [subsets](#def-subset) of $A$ would still be subsets of $A$ whatever [elements](../chapters/sets.llms.md#def-element) $A$ had?
+
+> **NOTE:**
+>
+> *Solution 3*. $A$ has eight [subsets](#def-subset): $\emptyset$, ${\mathopen{}\left\{2\right\}\mathclose{}}$, ${\mathopen{}\left\{3\right\}\mathclose{}}$, ${\mathopen{}\left\{5\right\}\mathclose{}}$, ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 5\right\}\mathclose{}}$, and ${\mathopen{}\left\{2, 3, 5\right\}\mathclose{}}$.
+>
+> Six of them name particular [elements](../chapters/sets.llms.md#def-element) of $A$, so they stop being subsets if $A$ loses those elements. The other two do not depend on which elements $A$ has. The [empty set](../chapters/sets.llms.md#def-empty-set) $\emptyset$ has no element outside $A$, because it has no element at all. The [set](../chapters/sets.llms.md#def-set) $A$ itself has every one of its elements in $A$. So every set has the empty set and itself as subsets, as the next two [theorems](../chapters/direct-proof.llms.md#def-theorem) state.
+
+> **NOTE:**
+>
+> **Theorem 2 (The empty set is a subset of every set)** The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) $A$:
 >
 > $$\emptyset \subseteq A \tag{1}$$
 
@@ -239,13 +251,13 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Exercise 3 (Lamps that could be on)** A traffic signal has three lamps: red, yellow, and green. Each lamp is on or off, and a fault can leave any of them on at the same time, or none.
+> **Exercise 4 (Lamps that could be on)** A traffic signal has three lamps: red, yellow, and green. Each lamp is on or off, and a fault can leave any of them on at the same time, or none.
 >
 > Which [sets](../chapters/sets.llms.md#def-set) of lamps could be on?
 
 > **NOTE:**
 >
-> *Solution 3*. [Denote](../chapters/expressions-algorithms.llms.md#def-denotes) the red, yellow, and green lamps by $r$, $y$, and $g$. There are eight [sets](../chapters/sets.llms.md#def-set): $$\emptyset, \quad
+> *Solution 4*. [Denote](../chapters/expressions-algorithms.llms.md#def-denotes) the red, yellow, and green lamps by $r$, $y$, and $g$. There are eight [sets](../chapters/sets.llms.md#def-set): $$\emptyset, \quad
 > {\mathopen{}\left\{r\right\}\mathclose{}}, \quad {\mathopen{}\left\{y\right\}\mathclose{}}, \quad {\mathopen{}\left\{g\right\}\mathclose{}}, \quad
 > {\mathopen{}\left\{r, y\right\}\mathclose{}}, \quad {\mathopen{}\left\{r, g\right\}\mathclose{}}, \quad {\mathopen{}\left\{y, g\right\}\mathclose{}}, \quad
 > {\mathopen{}\left\{r, y, g\right\}\mathclose{}}.
@@ -291,7 +303,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Exercise 4 (Is the collection containing the empty set equal to the empty set?)** The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$, written in [roster notation](../chapters/sets.llms.md#def-roster-notation), lists one element, the [empty set](../chapters/sets.llms.md#def-empty-set) $\emptyset$. Collections whose elements include $\emptyset$ come up often, since every [power set](#def-power-set) contains $\emptyset$.
+> **Exercise 5 (Is the collection containing the empty set equal to the empty set?)** The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$, written in [roster notation](../chapters/sets.llms.md#def-roster-notation), lists one element, the [empty set](../chapters/sets.llms.md#def-empty-set) $\emptyset$. Collections whose elements include $\emptyset$ come up often, since every [power set](#def-power-set) contains $\emptyset$.
 >
 > Is ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ equal to $\emptyset$?
 >
@@ -301,7 +313,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> *Solution 4*. No: ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ is not equal to $\emptyset$. The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has one element, the [empty set](../chapters/sets.llms.md#def-empty-set). The empty set has no elements. The two [sets](../chapters/sets.llms.md#def-set) do not have the same elements, so they are not equal.
+> *Solution 5*. No: ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ is not equal to $\emptyset$. The [collection](#def-collection) ${\mathopen{}\left\{\emptyset\right\}\mathclose{}}$ has one element, the [empty set](../chapters/sets.llms.md#def-empty-set). The empty set has no elements. The two [sets](../chapters/sets.llms.md#def-set) do not have the same elements, so they are not equal.
 
 > **NOTE:**
 >
@@ -349,13 +361,13 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Exercise 5 (A family of sets of multiples)** Take the [index set](#def-index-set) $I = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}$. For each $i \in I$, let $M_i$ be the [set](../chapters/sets.llms.md#def-set) of multiples of $i$ from $1$ to $12$.
+> **Exercise 6 (A family of sets of multiples)** Take the [index set](#def-index-set) $I = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}$. For each $i \in I$, let $M_i$ be the [set](../chapters/sets.llms.md#def-set) of multiples of $i$ from $1$ to $12$.
 >
 > Which sets of this [indexed family](#def-indexed-family) contain $8$?
 
 > **NOTE:**
 >
-> *Solution 5*. $M_2$ and $M_4$. The [indexed family](#def-indexed-family) has one [set](../chapters/sets.llms.md#def-set) for each [index](#def-index-set):
+> *Solution 6*. $M_2$ and $M_4$. The [indexed family](#def-indexed-family) has one [set](../chapters/sets.llms.md#def-set) for each [index](#def-index-set):
 >
 > - $M_2 = {\mathopen{}\left\{2, 4, 6, 8, 10, 12\right\}\mathclose{}}$;
 > - $M_3 = {\mathopen{}\left\{3, 6, 9, 12\right\}\mathclose{}}$;
@@ -365,7 +377,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Exercise 6 (Frozen yogurt toppings)** A frozen yogurt shop has five toppings: sprinkles, fudge, granola, berries and nuts. A customer picks two toppings and may pick the same topping twice. The order does not matter: sprinkles then fudge is the same choice as fudge then sprinkles. Counting such choices is a first step toward counting the subsets of a set.
+> **Exercise 7 (Frozen yogurt toppings)** A frozen yogurt shop has five toppings: sprinkles, fudge, granola, berries and nuts. A customer picks two toppings and may pick the same topping twice. The order does not matter: sprinkles then fudge is the same choice as fudge then sprinkles. Counting such choices is a first step toward counting the subsets of a set.
 >
 > > **TIP:**
 > >
@@ -375,7 +387,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> *Solution 6*. There are $15$ choices.
+> *Solution 7*. There are $15$ choices.
 >
 > Each choice is a set of one or two toppings, so count the choices of two different toppings and the choices of one topping separately.
 >
@@ -418,23 +430,23 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > **Example 14 (Pairs from three and from five elements)**  
 >
-> By [Theorem 4](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 12](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 6](#sol-toppings).
+> By [Theorem 4](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 12](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 7](#sol-toppings).
 
 > **NOTE:**
 >
-> **Exercise 7 (Choosing two elements with repeats allowed)** Let $S$ be a set with $N$ elements. Choose two elements of $S$, where the same element may be chosen twice and the order does not matter. The five-topping choices of [Exercise 6](#exr-toppings) are the case $N = 5$, and the same count arises whenever two items are drawn from $N$ kinds with repeats allowed.
+> **Exercise 8 (Choosing two elements with repeats allowed)** Let $S$ be a set with $N$ elements. Choose two elements of $S$, where the same element may be chosen twice and the order does not matter. The five-topping choices of [Exercise 7](#exr-toppings) are the case $N = 5$, and the same count arises whenever two items are drawn from $N$ kinds with repeats allowed.
 >
 > > **TIP:**
 > >
-> > Split the choices by whether the two elements differ, as in [Solution 6](#sol-toppings), and count the first kind with the [binomial coefficient](#def-binomial-coefficient) and [Theorem 4](#thm-binomial-two).
+> > Split the choices by whether the two elements differ, as in [Solution 7](#sol-toppings), and count the first kind with the [binomial coefficient](#def-binomial-coefficient) and [Theorem 4](#thm-binomial-two).
 >
 > Compute the number of different choices as a formula in $N$.
 
 > **NOTE:**
 >
-> *Solution 7*. There are $\frac{N(N + 1)}{2}$ choices, which is ${\binom{N + 1}{2}}$.
+> *Solution 8*. There are $\frac{N(N + 1)}{2}$ choices, which is ${\binom{N + 1}{2}}$.
 >
-> As in [Solution 6](#sol-toppings), each choice is a set ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, and the set has one of two forms.
+> As in [Solution 7](#sol-toppings), each choice is a set ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, and the set has one of two forms.
 >
 > - **Two different elements.** These are the $2$-element subsets of $S$, and there are ${\binom{N}{2}} = \frac{N(N - 1)}{2}$ of them by [Theorem 4](#thm-binomial-two).
 > - **The same element twice.** These are the sets ${\mathopen{}\left\{a\right\}\mathclose{}}$ with $a \in S$, and there are $N$ of them.
@@ -457,7 +469,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 > && \text{taking } n = N + 1 \text{ in the theorem}
 > \end{aligned}$$
 >
-> The last line applies [Theorem 4](#thm-binomial-two) with $n = N + 1$. For the five toppings, $N = 5$ gives $\frac{5 \cdot 6}{2} = 15$ choices, as in [Solution 6](#sol-toppings).
+> The last line applies [Theorem 4](#thm-binomial-two) with $n = N + 1$. For the five toppings, $N = 5$ gives $\frac{5 \cdot 6}{2} = 15$ choices, as in [Solution 7](#sol-toppings).
 
 # Definitions on this page
 

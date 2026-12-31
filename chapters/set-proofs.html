@@ -209,6 +209,94 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
+}
 div.callout-objectives.callout {
   border-left-color: #5D4037;
 }
@@ -223,6 +311,16 @@ div.callout-objectives.callout-style-default .callout-icon::before, div.callout-
   content: '\f140' !important;
   background-image: none;
 }
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -232,56 +330,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -302,54 +350,6 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1046,7 +1046,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-30 15:35:22 (PST)</p>
+      <p class="date">Last modified: 2026-12-30 16:53:18 (PST)</p>
     </div>
   </div>
   
@@ -1326,6 +1326,37 @@ So <span class="math inline">\(A \subseteq B\)</span>.</div>
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-subset-chain" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Squares, rectangles, and quadrilaterals)</strong></span> Every square is a rectangle, and every rectangle is a quadrilateral.</p>
+<p>Using only these two facts and the idea of a <a href="../chapters/subsets.html#def-subset">subset</a>, why is every square a quadrilateral?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-subset-chain" class="quarto-xref">Solution&nbsp;4</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-subset-chain" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>The first fact says that the <a href="../chapters/sets.html#def-set">set</a> of squares is a <a href="../chapters/subsets.html#def-subset">subset</a> of the set of rectangles, <!-- check-term-links: allow: squares here are shapes, not the square of a number --> and the second says that the set of rectangles is a subset of the set of quadrilaterals. Take any square. It is a rectangle, by the first fact, so it is a quadrilateral, by the second. So the set of squares is a subset of the set of quadrilaterals. <!-- check-term-links: allow: squares here are shapes, not the square of a number --> This reasoning never uses what the three shapes are, so it works for any three sets, as the next <a href="../chapters/direct-proof.html#def-theorem">theorem</a> states.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="callout callout-style-simple callout-lem no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1333,14 +1364,14 @@ So <span class="math inline">\(A \subseteq B\)</span>.</div>
 </div>
 <div class="callout-body-container">
 <div id="thm-subset-transitive" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A subset of a subset is a subset <!-- check-exercise-before-result: allow -->)</strong></span> If a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(A\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of a set <span class="math inline">\(B\)</span>, and <span class="math inline">\(B\)</span> is a subset of a set <span class="math inline">\(C\)</span>, then <span class="math inline">\(A\)</span> is a subset of <span class="math inline">\(C\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (A subset of a subset is a subset)</strong></span> If a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(A\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of a set <span class="math inline">\(B\)</span>, and <span class="math inline">\(B\)</span> is a subset of a set <span class="math inline">\(C\)</span>, then <span class="math inline">\(A\)</span> is a subset of <span class="math inline">\(C\)</span>:</p>
 <p><span id="eq-subset-transitive"><span class="math display">\[\mathopen{}\left((A \subseteq B) \land (B \subseteq C)\right)\mathclose{} \Rightarrow (A \subseteq C) \tag{1}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1349,7 +1380,7 @@ So <span class="math inline">\(A \subseteq B\)</span>.</div>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose <span class="math inline">\(A \subseteq B\)</span> and <span class="math inline">\(B \subseteq C\)</span>, and let <span class="math inline">\(a \in A\)</span>. Since <span class="math inline">\(A \subseteq B\)</span>, <span class="math inline">\(a \in B\)</span> (<a href="../chapters/subsets.html#def-subset">Definition: Subset</a>). Since <span class="math inline">\(B \subseteq C\)</span>, <span class="math inline">\(a \in C\)</span>. So every element of <span class="math inline">\(A\)</span> is in <span class="math inline">\(C\)</span>, and <span class="math inline">\(A \subseteq C\)</span>.</p>
@@ -1441,26 +1472,26 @@ Figure&nbsp;1: <span class="math inline">\(D\)</span> inside the square, inside 
 </div>
 <div class="callout-body-container">
 <div id="exr-set-absorption" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Absorbing an intersection)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. Prove that <span class="math inline">\(A \cup (A \cap B) = A\)</span> (<a href="../chapters/set-operations.html#def-union">Definition: Union</a>, <a href="../chapters/set-operations.html#def-intersection">Definition: Intersection</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Absorbing an intersection)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. Prove that <span class="math inline">\(A \cup (A \cap B) = A\)</span> (<a href="../chapters/set-operations.html#def-union">Definition: Union</a>, <a href="../chapters/set-operations.html#def-intersection">Definition: Intersection</a>).</p>
 <p>Hint: prove that each side is a subset of the other.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-set-absorption" class="quarto-xref">Solution&nbsp;4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-set-absorption" class="quarto-xref">Solution&nbsp;5</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-set-absorption" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><strong><span class="math inline">\(A \cup (A \cap B) \subseteq A\)</span>.</strong> Let <span class="math inline">\(x \in A \cup (A \cap B)\)</span>. Then <span class="math inline">\(x \in A\)</span> or <span class="math inline">\(x \in A \cap B\)</span>. In the first case, <span class="math inline">\(x \in A\)</span>. In the second case, <span class="math inline">\(x \in A\)</span> and <span class="math inline">\(x \in B\)</span>, so again <span class="math inline">\(x \in A\)</span>. Either way, <span class="math inline">\(x \in A\)</span> (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><strong><span class="math inline">\(A \cup (A \cap B) \subseteq A\)</span>.</strong> Let <span class="math inline">\(x \in A \cup (A \cap B)\)</span>. Then <span class="math inline">\(x \in A\)</span> or <span class="math inline">\(x \in A \cap B\)</span>. In the first case, <span class="math inline">\(x \in A\)</span>. In the second case, <span class="math inline">\(x \in A\)</span> and <span class="math inline">\(x \in B\)</span>, so again <span class="math inline">\(x \in A\)</span>. Either way, <span class="math inline">\(x \in A\)</span> (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
 <p><strong><span class="math inline">\(A \subseteq A \cup (A \cap B)\)</span>.</strong> Let <span class="math inline">\(x \in A\)</span>. Then “<span class="math inline">\(x \in A\)</span> or <span class="math inline">\(x \in A \cap B\)</span>” is true, since its first part is true (<a href="../chapters/propositional-logic.html#def-or">Definition: Or</a>), so <span class="math inline">\(x \in A \cup (A \cap B)\)</span>.</p>
 <p>Each side is a subset of the other, so an element is in one side exactly when it is in the other, and the two <a href="../chapters/sets.html#def-set">sets</a> are <a href="../chapters/sets.html#def-set-equality">equal</a>.</p>
 </div>
@@ -1481,7 +1512,7 @@ Figure&nbsp;1: <span class="math inline">\(D\)</span> inside the square, inside 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1490,7 +1521,7 @@ Figure&nbsp;1: <span class="math inline">\(D\)</span> inside the square, inside 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="../chapters/sets.html#def-set-equality">Definition: Set equality</a>, <span class="math inline">\(A = B\)</span> means that <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> have the same <a href="../chapters/sets.html#def-element">elements</a>. <!-- removed-content-ok: the old first sentence is split in two, so that the membership notation cites def-element (mcs#379) --> In the notation of <a href="../chapters/sets.html#def-element">Definition: Element</a>, every <span class="math inline">\(x\)</span> has <span class="math inline">\((x \in A) \Leftrightarrow (x \in B)\)</span>. By <a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">Theorem: A biconditional is two conditionals</a>, that biconditional is the same as “<span class="math inline">\(x \in A \Rightarrow x \in B\)</span>, and <span class="math inline">\(x \in B \Rightarrow x \in A\)</span>”. A conjunction is true for every <span class="math inline">\(x\)</span> exactly when each of its two parts is true for every <span class="math inline">\(x\)</span>. The first conditional, for every <span class="math inline">\(x\)</span>, is <span class="math inline">\(A \subseteq B\)</span> (<a href="../chapters/subsets.html#def-subset">Definition: Subset</a>), and the second, for every <span class="math inline">\(x\)</span>, is <span class="math inline">\(B \subseteq A\)</span>.</p>
@@ -1500,7 +1531,7 @@ Figure&nbsp;1: <span class="math inline">\(D\)</span> inside the square, inside 
 </div>
 <div id="watch-proving-equalities-of-sets-using-the-element" class="watch-anchor">
 <div class="callout callout-style-default callout-videos callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1509,7 +1540,7 @@ Figure&nbsp;1: <span class="math inline">\(D\)</span> inside the square, inside 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Trefor Bazett proves that two sets are equal by the element method in <a href="https://www.youtube.com/watch?v=oSV4qwO_kNY">Proving equalities of sets using the element method</a> (3 min) <span class="citation" data-cites="bazettdiscrete"><a href="#ref-bazettdiscrete" role="doc-biblioref">[1]</a></span>.</p>
 <p>Luvreet Sangha proves that two sets are equal in <a href="https://www.youtube.com/watch?v=7JMrmmm3p50">2.2.5 Prove Two Sets are Equal</a> (10 min) <span class="citation" data-cites="sangha2024discrete"><a href="#ref-sangha2024discrete" role="doc-biblioref">[2]</a></span>.</p>
@@ -1556,6 +1587,38 @@ So <span class="math inline">\(A = B\)</span>.</div>
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-intersection-test" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Testing for a subset with an intersection)</strong></span> Let <span class="math inline">\(B\)</span> be the <a href="../chapters/sets.html#def-set">set</a> of vowels a, e, i, o, and u. Let <span class="math inline">\(A\)</span> be the set of letters of the word <em>aloe</em>, and let <span class="math inline">\(D\)</span> be the set of letters of the word <em>eau</em>.</p>
+<p>Judging by the <a href="../chapters/set-operations.html#def-intersection">intersections</a> <span class="math inline">\(A \cap B\)</span> and <span class="math inline">\(D \cap B\)</span>, which of <span class="math inline">\(A\)</span> and <span class="math inline">\(D\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of <span class="math inline">\(B\)</span>?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-intersection-test" class="quarto-xref">Solution&nbsp;6</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-intersection-test" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>The <a href="../chapters/set-operations.html#def-intersection">intersection</a> <span class="math inline">\(A \cap B\)</span> holds a, o, and e, but not l, since l is not a vowel. The intersection <span class="math inline">\(D \cap B\)</span> holds e, a, and u, which is all of <span class="math inline">\(D\)</span>.</p>
+<p>So <span class="math inline">\(D\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of <span class="math inline">\(B\)</span>, and <span class="math inline">\(A\)</span> is not, since l is in <span class="math inline">\(A\)</span> and not in <span class="math inline">\(B\)</span>. Intersecting <span class="math inline">\(D\)</span> with <span class="math inline">\(B\)</span> removes no letter of <span class="math inline">\(D\)</span>, because each one is already a vowel. Intersecting <span class="math inline">\(A\)</span> with <span class="math inline">\(B\)</span> removes l, the letter of <span class="math inline">\(A\)</span> that is not in <span class="math inline">\(B\)</span>. So a <a href="../chapters/sets.html#def-set">set</a> is a subset of <span class="math inline">\(B\)</span> exactly when its intersection with <span class="math inline">\(B\)</span> is the whole set, as the next <a href="../chapters/direct-proof.html#def-theorem">theorem</a> states.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="callout callout-style-simple callout-lem no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1563,14 +1626,14 @@ So <span class="math inline">\(A = B\)</span>.</div>
 </div>
 <div class="callout-body-container">
 <div id="thm-subset-intersection" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (A subset is its own intersection <!-- check-exercise-before-result: allow -->)</strong></span> A <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(A\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of a set <span class="math inline">\(B\)</span> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> the <a href="../chapters/set-operations.html#def-intersection">intersection</a> of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> is <a href="../chapters/sets.html#def-set-equality">equal</a> to <span class="math inline">\(A\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 3 (A subset is its own intersection)</strong></span> A <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(A\)</span> is a <a href="../chapters/subsets.html#def-subset">subset</a> of a set <span class="math inline">\(B\)</span> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> the <a href="../chapters/set-operations.html#def-intersection">intersection</a> of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> is <a href="../chapters/sets.html#def-set-equality">equal</a> to <span class="math inline">\(A\)</span>:</p>
 <p><span id="eq-subset-intersection"><span class="math display">\[(A \subseteq B) \Leftrightarrow (A \cap B = A) \tag{3}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1579,7 +1642,7 @@ So <span class="math inline">\(A = B\)</span>.</div>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>(<span class="math inline">\(\Rightarrow\)</span>) Suppose <span class="math inline">\(A \subseteq B\)</span>. We show <span class="math inline">\(A \cap B = A\)</span> with <a href="#thm-double-inclusion" class="quarto-xref">Theorem&nbsp;2</a>. If <span class="math inline">\(x \in A \cap B\)</span>, then <span class="math inline">\(x \in A\)</span> (<a href="../chapters/set-operations.html#def-intersection">Definition: Intersection</a>). If <span class="math inline">\(x \in A\)</span>, then <span class="math inline">\(x \in B\)</span>, since <span class="math inline">\(A \subseteq B\)</span>, so <span class="math inline">\(x \in A \cap B\)</span>.</p>
@@ -1684,26 +1747,26 @@ Figure&nbsp;2: <span class="math inline">\(A \cap B\)</span> shaded for <span cl
 </div>
 <div class="callout-body-container">
 <div id="exr-de-morgan" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Compare two descriptions of the complement of a union)</strong></span> Let <span class="math inline">\(S\)</span> be a <a href="../chapters/sets.html#def-set">set</a>, let <span class="math inline">\(I\)</span> be a nonempty set of indices, and let <span class="math inline">\(A_i\)</span> be a <a href="../chapters/subsets.html#def-subset">subset</a> of <span class="math inline">\(S\)</span> for each <span class="math inline">\(i \in I\)</span>. The left-hand side below is the <a href="../chapters/set-operations.html#def-complement">complement</a> in <span class="math inline">\(S\)</span> of the <a href="../chapters/set-operations.html#def-union">union</a> of the sets <span class="math inline">\(A_i\)</span>, and the right-hand side is the <a href="../chapters/set-operations.html#def-intersection">intersection</a> of their complements.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Compare two descriptions of the complement of a union)</strong></span> Let <span class="math inline">\(S\)</span> be a <a href="../chapters/sets.html#def-set">set</a>, let <span class="math inline">\(I\)</span> be a nonempty set of indices, and let <span class="math inline">\(A_i\)</span> be a <a href="../chapters/subsets.html#def-subset">subset</a> of <span class="math inline">\(S\)</span> for each <span class="math inline">\(i \in I\)</span>. The left-hand side below is the <a href="../chapters/set-operations.html#def-complement">complement</a> in <span class="math inline">\(S\)</span> of the <a href="../chapters/set-operations.html#def-union">union</a> of the sets <span class="math inline">\(A_i\)</span>, and the right-hand side is the <a href="../chapters/set-operations.html#def-intersection">intersection</a> of their complements.</p>
 <p>Decide whether <span class="math inline">\(S \setminus \bigcup_{i \in I} A_i = \bigcap_{i \in I} (S \setminus A_i)\)</span>, by comparing the <a href="../chapters/sets.html#def-element">elements</a> of the two sides.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-de-morgan" class="quarto-xref">Solution&nbsp;5</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-de-morgan" class="quarto-xref">Solution&nbsp;7</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-de-morgan" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Yes, the two sides are <a href="../chapters/sets.html#def-set-equality">equal</a>. An <a href="../chapters/sets.html#def-element">element</a> <span class="math inline">\(x\)</span> is in <span class="math inline">\(S \setminus \bigcup_{i \in I} A_i\)</span> when <span class="math inline">\(x \in S\)</span> and <span class="math inline">\(x\)</span> is in none of the <a href="../chapters/sets.html#def-set">sets</a> <span class="math inline">\(A_i\)</span> (<a href="../chapters/set-operations.html#def-set-difference">set difference</a> and <a href="../chapters/set-operations.html#def-union">union</a>). Both conditions hold exactly when <span class="math inline">\(x \in S \setminus A_i\)</span> for every <span class="math inline">\(i \in I\)</span>, which says <span class="math inline">\(x \in \bigcap_{i \in I} (S \setminus A_i)\)</span> (<a href="../chapters/set-operations.html#def-intersection">intersection</a>). The two sides have the same elements.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>Yes, the two sides are <a href="../chapters/sets.html#def-set-equality">equal</a>. An <a href="../chapters/sets.html#def-element">element</a> <span class="math inline">\(x\)</span> is in <span class="math inline">\(S \setminus \bigcup_{i \in I} A_i\)</span> when <span class="math inline">\(x \in S\)</span> and <span class="math inline">\(x\)</span> is in none of the <a href="../chapters/sets.html#def-set">sets</a> <span class="math inline">\(A_i\)</span> (<a href="../chapters/set-operations.html#def-set-difference">set difference</a> and <a href="../chapters/set-operations.html#def-union">union</a>). Both conditions hold exactly when <span class="math inline">\(x \in S \setminus A_i\)</span> for every <span class="math inline">\(i \in I\)</span>, which says <span class="math inline">\(x \in \bigcap_{i \in I} (S \setminus A_i)\)</span> (<a href="../chapters/set-operations.html#def-intersection">intersection</a>). The two sides have the same elements.</p>
 </div>
 </div>
 </div>
@@ -1725,7 +1788,7 @@ S \setminus \bigcup_{i \in I} A_i = \bigcap_{i \in I} (S \setminus A_i)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1734,7 +1797,7 @@ S \setminus \bigcup_{i \in I} A_i = \bigcap_{i \in I} (S \setminus A_i)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Two <a href="../chapters/sets.html#def-set">sets</a> are <a href="../chapters/sets.html#def-set-equality">equal</a> when they have the same <a href="../chapters/sets.html#def-element">elements</a>, so it is enough to show that an element <span class="math inline">\(x\)</span> is in the left-hand side <a href="../chapters/propositional-logic.html#def-necessary-sufficient">if and only if</a> (<span class="math inline">\(\iff\)</span>) it is in the right-hand side. Each step applies the definition named at its right: set difference (<a href="../chapters/set-operations.html#def-set-difference">Definition: Set difference</a>), union (<a href="../chapters/set-operations.html#def-union">Definition: Union</a>) or intersection (<a href="../chapters/set-operations.html#def-intersection">Definition: Intersection</a>).</p>
@@ -1886,7 +1949,7 @@ S \setminus \bigcap_{i \in I} A_i = \bigcup_{i \in I} (S \setminus A_i)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1895,7 +1958,7 @@ S \setminus \bigcap_{i \in I} A_i = \bigcup_{i \in I} (S \setminus A_i)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>As in the proof of <a href="#thm-de-morgan">De Morgan’s law for a union</a>, it is enough to show that an element <span class="math inline">\(x\)</span> is in the left-hand side <a href="../chapters/propositional-logic.html#def-necessary-sufficient">if and only if</a> (<span class="math inline">\(\iff\)</span>) it is in the right-hand side. Each step applies the definition named at its right: set difference (<a href="../chapters/set-operations.html#def-set-difference">Definition: Set difference</a>), intersection (<a href="../chapters/set-operations.html#def-intersection">Definition: Intersection</a>) or union (<a href="../chapters/set-operations.html#def-union">Definition: Union</a>).</p>
@@ -2183,7 +2246,7 @@ Table&nbsp;1: <a href="#def-membership-table">Membership table</a> for <span cla
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2192,7 +2255,7 @@ Table&nbsp;1: <a href="#def-membership-table">Membership table</a> for <span cla
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose <span class="math inline">\(A \times C = B \times C\)</span>. Since <span class="math inline">\(C \ne \emptyset\)</span>, there is some <span class="math inline">\(c \in C\)</span> (<a href="../chapters/sets.html#def-empty-set">Definition: Empty set</a>).</p>
@@ -2275,7 +2338,7 @@ Figure&nbsp;5: The six pairs of <span class="math inline">\(A \times C\)</span>,
 </div>
 <div class="callout-body-container">
 <div id="exr-line-two-ways" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Two ways to write one line)</strong></span> Let <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span> be the <a href="../chapters/sets.html#def-set">sets</a></p>
+<p><span class="theorem-title"><strong>Exercise 8 (Two ways to write one line)</strong></span> Let <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span> be the <a href="../chapters/sets.html#def-set">sets</a></p>
 <p><span id="eq-line-two-ways"><span class="math display">\[
 L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}},
 \qquad
@@ -2288,19 +2351,19 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-line-two-ways" class="quarto-xref">Solution&nbsp;6</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-line-two-ways" class="quarto-xref">Solution&nbsp;8</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-line-two-ways" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(q\in L\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\(q= (t, 2t+ 1)\)</span> for some <span class="math inline">\(t\in \mathbb{R}\)</span>. So <span class="math inline">\(q\)</span> is in the <a href="../chapters/cartesian-products.html#def-cartesian-product">Cartesian product</a> <span class="math inline">\(\mathbb{R}\times \mathbb{R}\)</span>, and its second entry is <span class="math inline">\(1\)</span> more than twice its first, so <span class="math inline">\(q\in M\)</span> by the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>.</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>(<span class="math inline">\(\subseteq\)</span>) Let <span class="math inline">\(q\in L\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\(q= (t, 2t+ 1)\)</span> for some <span class="math inline">\(t\in \mathbb{R}\)</span>. So <span class="math inline">\(q\)</span> is in the <a href="../chapters/cartesian-products.html#def-cartesian-product">Cartesian product</a> <span class="math inline">\(\mathbb{R}\times \mathbb{R}\)</span>, and its second entry is <span class="math inline">\(1\)</span> more than twice its first, so <span class="math inline">\(q\in M\)</span> by the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>.</p>
 <p>(<span class="math inline">\(\supseteq\)</span>) Let <span class="math inline">\((x, y) \in M\)</span>. By the <a href="../chapters/sets.html#def-set-builder">definition of set-builder notation</a>, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are <a href="../chapters/sets.html#def-real-numbers">real numbers</a> with <span class="math inline">\(y= 2x+ 1\)</span>. At <span class="math inline">\(t= x\)</span>, the rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> gives <span class="math inline">\((x, 2x+ 1)\)</span>, which is <span class="math inline">\((x, y)\)</span>, since <span class="math inline">\(y= 2x+ 1\)</span>. By the <a href="../chapters/sets.html#def-set-builder-expression">definition of set-builder notation with an expression</a>, <span class="math inline">\((x, y) \in L\)</span>.</p>
 <p>Each <a href="../chapters/sets.html#def-set">set</a> is a <a href="../chapters/subsets.html#def-subset">subset</a> of the other, so <a href="#thm-double-inclusion">the two sets are equal</a>.</p>
 </div>
@@ -2329,7 +2392,7 @@ M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\m
 </div>
 <div class="callout-body-container">
 <div id="exm-implicit-description" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (A line as the pairs that pass a test)</strong></span> In <a href="#exr-line-two-ways" class="quarto-xref">Exercise&nbsp;6</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}\)</span> is an <a href="#def-implicit-description">implicit description</a> of a line in the plane, with known set <span class="math inline">\(A= \mathbb{R}\times \mathbb{R}\)</span> and test “<span class="math inline">\(y= 2x+ 1\)</span>”.</p>
+<p><span class="theorem-title"><strong>Example 15 (A line as the pairs that pass a test)</strong></span> In <a href="#exr-line-two-ways" class="quarto-xref">Exercise&nbsp;8</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}\)</span> is an <a href="#def-implicit-description">implicit description</a> of a line in the plane, with known set <span class="math inline">\(A= \mathbb{R}\times \mathbb{R}\)</span> and test “<span class="math inline">\(y= 2x+ 1\)</span>”.</p>
 <ul>
 <li>
 <span class="math inline">\((1, 3) \in M\)</span>, since <span class="math inline">\(2 \cdot 1 + 1 = 3\)</span>.</li>
@@ -2404,7 +2467,7 @@ Figure&nbsp;6: The line <span class="math inline">\(y= 2x+ 1\)</span> of <a href
 </div>
 <div class="callout-body-container">
 <div id="exm-generative-description" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (A line as the pairs that a rule builds)</strong></span> In <a href="#exr-line-two-ways" class="quarto-xref">Exercise&nbsp;6</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}\)</span> is a <a href="#def-generative-description">generative description</a> of the same line as <a href="#exm-implicit-description" class="quarto-xref">Example&nbsp;15</a>, with rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> and parameter set <span class="math inline">\(T= \mathbb{R}\)</span>. Each <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(t\)</span> builds one point of the line, as this table and <a href="#fig-generative-description" class="quarto-xref">Figure&nbsp;7</a> show:</p>
+<p><span class="theorem-title"><strong>Example 16 (A line as the pairs that a rule builds)</strong></span> In <a href="#exr-line-two-ways" class="quarto-xref">Exercise&nbsp;8</a>, the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}\)</span> is a <a href="#def-generative-description">generative description</a> of the same line as <a href="#exm-implicit-description" class="quarto-xref">Example&nbsp;15</a>, with rule <span class="math inline">\(t\mapsto (t, 2t+ 1)\)</span> and parameter set <span class="math inline">\(T= \mathbb{R}\)</span>. Each <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(t\)</span> builds one point of the line, as this table and <a href="#fig-generative-description" class="quarto-xref">Figure&nbsp;7</a> show:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -2501,7 +2564,7 @@ Figure&nbsp;7: The four points of the line that the rule <span class="math inlin
 </div>
 <div class="callout-body-container">
 <div id="rem-description-definition" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Defining a set with one description). </span>Many <a href="../chapters/sets.html#def-set">sets</a> have both an <a href="#def-implicit-description">implicit description</a> and a <a href="#def-generative-description">generative description</a>, and <a href="#exr-line-two-ways" class="quarto-xref">Exercise&nbsp;6</a> shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a <a href="../chapters/direct-proof.html#def-theorem">theorem</a> with a proof.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Defining a set with one description). </span>Many <a href="../chapters/sets.html#def-set">sets</a> have both an <a href="#def-implicit-description">implicit description</a> and a <a href="#def-generative-description">generative description</a>, and <a href="#exr-line-two-ways" class="quarto-xref">Exercise&nbsp;8</a> shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a <a href="../chapters/direct-proof.html#def-theorem">theorem</a> with a proof.</p>
 </div>
 </div>
 </div>
@@ -2515,25 +2578,25 @@ Figure&nbsp;7: The four points of the line that the rule <span class="math inlin
 </div>
 <div class="callout-body-container">
 <div id="exr-difference-regroup" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Regrouping differences)</strong></span> Show that the claim “for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, <span class="math inline">\({A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}\)</span>” is false (<a href="../chapters/set-operations.html#def-set-difference">Definition: Set difference</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Regrouping differences)</strong></span> Show that the claim “for all sets <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, <span class="math inline">\({A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}} = {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}\)</span>” is false (<a href="../chapters/set-operations.html#def-set-difference">Definition: Set difference</a>).</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-difference-regroup" class="quarto-xref">Solution&nbsp;7</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-difference-regroup" class="quarto-xref">Solution&nbsp;9</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-difference-regroup" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>A counterexample (<a href="../chapters/predicates-quantifiers.html#def-counterexample">Definition: Counterexample</a>) is one choice of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> for which the two sides differ. Let <span class="math inline">\(A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>. Then</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span>A counterexample (<a href="../chapters/predicates-quantifiers.html#def-counterexample">Definition: Counterexample</a>) is one choice of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> for which the two sides differ. Let <span class="math inline">\(A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>. Then</p>
 <p><span id="eqn-8ba2b553" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}}
@@ -2904,26 +2967,26 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div class="callout-body-container">
 <div id="exr-power-set-intersection" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (The power set of an intersection)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. <a href="#rem-assume-prove-membership" class="quarto-xref">Remark&nbsp;9</a> and <a href="#rem-assume-prove-relations" class="quarto-xref">Remark&nbsp;10</a> unpack each side one layer at a time.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (The power set of an intersection)</strong></span> Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be sets. <a href="#rem-assume-prove-membership" class="quarto-xref">Remark&nbsp;9</a> and <a href="#rem-assume-prove-relations" class="quarto-xref">Remark&nbsp;10</a> unpack each side one layer at a time.</p>
 <p>Prove that <span class="math inline">\({\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}} = {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}\)</span> (<a href="../chapters/subsets.html#def-power-set">Definition: Power set</a>, <a href="../chapters/set-operations.html#def-intersection">Definition: Intersection</a>).</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-power-set-intersection" class="quarto-xref">Solution&nbsp;8</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-power-set-intersection" class="quarto-xref">Solution&nbsp;10</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-power-set-intersection" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>By <a href="#thm-double-inclusion" class="quarto-xref">Theorem&nbsp;2</a>, the two <a href="../chapters/sets.html#def-set">sets</a> are equal once each is shown to be a <a href="../chapters/subsets.html#def-subset">subset</a> of the other.</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>By <a href="#thm-double-inclusion" class="quarto-xref">Theorem&nbsp;2</a>, the two <a href="../chapters/sets.html#def-set">sets</a> are equal once each is shown to be a <a href="../chapters/subsets.html#def-subset">subset</a> of the other.</p>
 <p>First, let <span class="math inline">\(S \in {\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}}\)</span>, so <span class="math inline">\(S \subseteq A \cap B\)</span>. To show <span class="math inline">\(S \subseteq A\)</span>, let <span class="math inline">\(x \in S\)</span>. Then <span class="math inline">\(x \in A \cap B\)</span>, so <span class="math inline">\(x \in A\)</span>. Since <span class="math inline">\(x\)</span> was arbitrary, <span class="math inline">\(S \subseteq A\)</span>, which means <span class="math inline">\(S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}\)</span>. The same <a href="../chapters/rules-of-inference.html#def-logical-argument">argument</a>, keeping <span class="math inline">\(x \in B\)</span> instead, shows <span class="math inline">\(S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}\)</span>. So <span class="math inline">\(S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}\)</span>.</p>
 <p>Next, let <span class="math inline">\(S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}\)</span>, so <span class="math inline">\(S \subseteq A\)</span> and <span class="math inline">\(S \subseteq B\)</span>. To show <span class="math inline">\(S \subseteq A \cap B\)</span>, let <span class="math inline">\(x \in S\)</span>. Since <span class="math inline">\(S \subseteq A\)</span>, <span class="math inline">\(x \in A\)</span>, and since <span class="math inline">\(S \subseteq B\)</span>, <span class="math inline">\(x \in B\)</span>. So <span class="math inline">\(x \in A \cap B\)</span>. Since <span class="math inline">\(x\)</span> was arbitrary, <span class="math inline">\(S \subseteq A \cap B\)</span>, which means <span class="math inline">\(S \in {\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}}\)</span>. So <span class="math inline">\({\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}} = {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}\)</span>.</p>
 </div>
@@ -2932,7 +2995,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div id="read-set-proofs" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2941,7 +3004,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse show">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers <a href="../chapters/direct-proof.html#def-proof">proofs</a> about <a href="../chapters/sets.html#def-set">sets</a>, including <a href="../chapters/subsets.html#def-subset">subset</a> and set-equality proofs, in Chapter 8.</li>
@@ -2955,7 +3018,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div id="read-sets" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2964,7 +3027,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse show">
+<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -2980,7 +3043,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div id="read-sets-more" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2989,7 +3052,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -3002,7 +3065,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div id="read-sets-courses" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3011,7 +3074,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -3111,7 +3174,7 @@ Figure&nbsp;8: <span class="math inline">\(B\)</span>, <span class="math inline"
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-generative-description":"chapters/_subfiles/set-proofs/_generative-description_def.qmd","def-implicit-description":"chapters/_subfiles/set-proofs/_implicit-description_def.qmd","def-membership-table":"chapters/_subfiles/set-proofs/_membership-table_def.qmd","exm-cartesian-cancel":"chapters/_subfiles/set-proofs/_cartesian-cancel_exm.qmd","exm-cartesian-grid":"chapters/_subfiles/set-proofs/_cartesian-grid_exm.qmd","exm-de-morgan":"_subfiles/sets/_de-morgan_exm.qmd","exm-de-morgan-intersection":"_subfiles/sets/_de-morgan-intersection_exm.qmd","exm-de-morgan-intersection-venn":"chapters/_subfiles/set-proofs/_de-morgan-intersection-venn_exm.qmd","exm-de-morgan-venn":"chapters/_subfiles/set-proofs/_de-morgan-venn_exm.qmd","exm-generative-description":"chapters/_subfiles/set-proofs/_generative-description_exm.qmd","exm-implicit-description":"chapters/_subfiles/set-proofs/_implicit-description_exm.qmd","exm-membership":"chapters/_subfiles/set-proofs/_membership_exm.qmd","exm-membership-table":"chapters/_subfiles/set-proofs/_membership-table_exm.qmd","exm-odd-forms":"chapters/_subfiles/set-proofs/_odd-forms_exm.qmd","exm-power-set-monotone":"chapters/_subfiles/set-proofs/_power-set-monotone_exm.qmd","exm-power-set-monotone-instance":"chapters/_subfiles/set-proofs/_power-set-monotone-instance_exm.qmd","exm-power-set-monotone-proof":"chapters/_subfiles/set-proofs/_power-set-monotone-proof_exm.qmd","exm-subset-chain-plot":"chapters/_subfiles/set-proofs/_subset-chain-plot_exm.qmd","exm-subset-contrapositive":"chapters/_subfiles/set-proofs/_subset-contrapositive_exm.qmd","exm-subset-intersection":"chapters/_subfiles/set-proofs/_subset-intersection_exm.qmd","exm-subset-intersection-venn":"chapters/_subfiles/set-proofs/_subset-intersection-venn_exm.qmd","exm-subset-transitive":"chapters/_subfiles/set-proofs/_subset-transitive_exm.qmd","exm-union-cancel":"chapters/_subfiles/set-proofs/_union-cancel_exm.qmd","exm-union-cancel-venn":"chapters/_subfiles/set-proofs/_union-cancel-venn_exm.qmd","exr-de-morgan":"_subfiles/sets/_de-morgan_exr.qmd","exr-difference-regroup":"chapters/_subfiles/set-proofs/_difference-regroup_exr.qmd","exr-disk-square":"chapters/_subfiles/set-proofs/_disk-square_exr.qmd","exr-filter-order":"chapters/_subfiles/set-proofs/_filter-order_exr.qmd","exr-line-two-ways":"chapters/_subfiles/set-proofs/_line-two-ways_exr.qmd","exr-power-set-intersection":"chapters/_subfiles/set-proofs/_power-set-intersection_exr.qmd","exr-set-absorption":"chapters/_subfiles/set-proofs/_set-absorption_exr.qmd","exr-three-k-plus-two":"chapters/_subfiles/set-proofs/_three-k-plus-two_exr.qmd","fig-generative-description":"chapters/_subfiles/set-proofs/_generative-description_fig.qmd","fig-implicit-description":"chapters/_subfiles/set-proofs/_implicit-description_fig.qmd","obj-set-proofs":"chapters/_subfiles/set-proofs/_set-proofs_objectives.qmd","read-set-proofs":"chapters/_subfiles/set-proofs/_set-proofs_reading.qmd","read-sets":"chapters/_subfiles/sets/_sets_reading.qmd","read-sets-courses":"chapters/_subfiles/sets/_sets-courses_reading.qmd","read-sets-more":"chapters/_subfiles/sets/_sets-more_reading.qmd","rem-assume-prove":"chapters/_subfiles/set-proofs/_assume-prove_rem.qmd","rem-assume-prove-choice":"chapters/_subfiles/set-proofs/_assume-prove-choice_rem.qmd","rem-assume-prove-membership":"chapters/_subfiles/set-proofs/_assume-prove-membership_rem.qmd","rem-assume-prove-negations":"chapters/_subfiles/set-proofs/_assume-prove-negations_rem.qmd","rem-assume-prove-relations":"chapters/_subfiles/set-proofs/_assume-prove-relations_rem.qmd","rem-description-choice":"chapters/_subfiles/set-proofs/_description-choice_rem.qmd","rem-description-definition":"chapters/_subfiles/set-proofs/_description-definition_rem.qmd","rem-double-inclusion":"chapters/_subfiles/set-proofs/_double-inclusion_rem.qmd","rem-membership":"chapters/_subfiles/set-proofs/_membership_rem.qmd","rem-set-counterexample":"chapters/_subfiles/set-proofs/_set-counterexample_rem.qmd","rem-set-theory-game":"chapters/_subfiles/set-proofs/_set-theory-game_rem.qmd","rem-subset-template":"chapters/_subfiles/set-proofs/_subset-template_rem.qmd","sol-de-morgan":"_subfiles/sets/_de-morgan_sol.qmd","sol-difference-regroup":"chapters/_subfiles/set-proofs/_difference-regroup_sol.qmd","sol-disk-square":"chapters/_subfiles/set-proofs/_disk-square_sol.qmd","sol-filter-order":"chapters/_subfiles/set-proofs/_filter-order_sol.qmd","sol-line-two-ways":"chapters/_subfiles/set-proofs/_line-two-ways_sol.qmd","sol-power-set-intersection":"chapters/_subfiles/set-proofs/_power-set-intersection_sol.qmd","sol-set-absorption":"chapters/_subfiles/set-proofs/_set-absorption_sol.qmd","sol-three-k-plus-two":"chapters/_subfiles/set-proofs/_three-k-plus-two_sol.qmd","thm-cartesian-cancel":"chapters/_subfiles/set-proofs/_cartesian-cancel_thm.qmd","thm-de-morgan":"_subfiles/sets/_de-morgan_thm.qmd","thm-de-morgan-intersection":"_subfiles/sets/_de-morgan-intersection_thm.qmd","thm-double-inclusion":"chapters/_subfiles/set-proofs/_double-inclusion_thm.qmd","thm-subset-intersection":"chapters/_subfiles/set-proofs/_subset-intersection_thm.qmd","thm-subset-transitive":"chapters/_subfiles/set-proofs/_subset-transitive_thm.qmd"},"page":"chapters/set-proofs.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-generative-description":"chapters/_subfiles/set-proofs/_generative-description_def.qmd","def-implicit-description":"chapters/_subfiles/set-proofs/_implicit-description_def.qmd","def-membership-table":"chapters/_subfiles/set-proofs/_membership-table_def.qmd","exm-cartesian-cancel":"chapters/_subfiles/set-proofs/_cartesian-cancel_exm.qmd","exm-cartesian-grid":"chapters/_subfiles/set-proofs/_cartesian-grid_exm.qmd","exm-de-morgan":"_subfiles/sets/_de-morgan_exm.qmd","exm-de-morgan-intersection":"_subfiles/sets/_de-morgan-intersection_exm.qmd","exm-de-morgan-intersection-venn":"chapters/_subfiles/set-proofs/_de-morgan-intersection-venn_exm.qmd","exm-de-morgan-venn":"chapters/_subfiles/set-proofs/_de-morgan-venn_exm.qmd","exm-generative-description":"chapters/_subfiles/set-proofs/_generative-description_exm.qmd","exm-implicit-description":"chapters/_subfiles/set-proofs/_implicit-description_exm.qmd","exm-membership":"chapters/_subfiles/set-proofs/_membership_exm.qmd","exm-membership-table":"chapters/_subfiles/set-proofs/_membership-table_exm.qmd","exm-odd-forms":"chapters/_subfiles/set-proofs/_odd-forms_exm.qmd","exm-power-set-monotone":"chapters/_subfiles/set-proofs/_power-set-monotone_exm.qmd","exm-power-set-monotone-instance":"chapters/_subfiles/set-proofs/_power-set-monotone-instance_exm.qmd","exm-power-set-monotone-proof":"chapters/_subfiles/set-proofs/_power-set-monotone-proof_exm.qmd","exm-subset-chain-plot":"chapters/_subfiles/set-proofs/_subset-chain-plot_exm.qmd","exm-subset-contrapositive":"chapters/_subfiles/set-proofs/_subset-contrapositive_exm.qmd","exm-subset-intersection":"chapters/_subfiles/set-proofs/_subset-intersection_exm.qmd","exm-subset-intersection-venn":"chapters/_subfiles/set-proofs/_subset-intersection-venn_exm.qmd","exm-subset-transitive":"chapters/_subfiles/set-proofs/_subset-transitive_exm.qmd","exm-union-cancel":"chapters/_subfiles/set-proofs/_union-cancel_exm.qmd","exm-union-cancel-venn":"chapters/_subfiles/set-proofs/_union-cancel-venn_exm.qmd","exr-de-morgan":"_subfiles/sets/_de-morgan_exr.qmd","exr-difference-regroup":"chapters/_subfiles/set-proofs/_difference-regroup_exr.qmd","exr-disk-square":"chapters/_subfiles/set-proofs/_disk-square_exr.qmd","exr-filter-order":"chapters/_subfiles/set-proofs/_filter-order_exr.qmd","exr-intersection-test":"chapters/_subfiles/set-proofs/_intersection-test_exr.qmd","exr-line-two-ways":"chapters/_subfiles/set-proofs/_line-two-ways_exr.qmd","exr-power-set-intersection":"chapters/_subfiles/set-proofs/_power-set-intersection_exr.qmd","exr-set-absorption":"chapters/_subfiles/set-proofs/_set-absorption_exr.qmd","exr-subset-chain":"chapters/_subfiles/set-proofs/_subset-chain_exr.qmd","exr-three-k-plus-two":"chapters/_subfiles/set-proofs/_three-k-plus-two_exr.qmd","fig-generative-description":"chapters/_subfiles/set-proofs/_generative-description_fig.qmd","fig-implicit-description":"chapters/_subfiles/set-proofs/_implicit-description_fig.qmd","obj-set-proofs":"chapters/_subfiles/set-proofs/_set-proofs_objectives.qmd","read-set-proofs":"chapters/_subfiles/set-proofs/_set-proofs_reading.qmd","read-sets":"chapters/_subfiles/sets/_sets_reading.qmd","read-sets-courses":"chapters/_subfiles/sets/_sets-courses_reading.qmd","read-sets-more":"chapters/_subfiles/sets/_sets-more_reading.qmd","rem-assume-prove":"chapters/_subfiles/set-proofs/_assume-prove_rem.qmd","rem-assume-prove-choice":"chapters/_subfiles/set-proofs/_assume-prove-choice_rem.qmd","rem-assume-prove-membership":"chapters/_subfiles/set-proofs/_assume-prove-membership_rem.qmd","rem-assume-prove-negations":"chapters/_subfiles/set-proofs/_assume-prove-negations_rem.qmd","rem-assume-prove-relations":"chapters/_subfiles/set-proofs/_assume-prove-relations_rem.qmd","rem-description-choice":"chapters/_subfiles/set-proofs/_description-choice_rem.qmd","rem-description-definition":"chapters/_subfiles/set-proofs/_description-definition_rem.qmd","rem-double-inclusion":"chapters/_subfiles/set-proofs/_double-inclusion_rem.qmd","rem-membership":"chapters/_subfiles/set-proofs/_membership_rem.qmd","rem-set-counterexample":"chapters/_subfiles/set-proofs/_set-counterexample_rem.qmd","rem-set-theory-game":"chapters/_subfiles/set-proofs/_set-theory-game_rem.qmd","rem-subset-template":"chapters/_subfiles/set-proofs/_subset-template_rem.qmd","sol-de-morgan":"_subfiles/sets/_de-morgan_sol.qmd","sol-difference-regroup":"chapters/_subfiles/set-proofs/_difference-regroup_sol.qmd","sol-disk-square":"chapters/_subfiles/set-proofs/_disk-square_sol.qmd","sol-filter-order":"chapters/_subfiles/set-proofs/_filter-order_sol.qmd","sol-intersection-test":"chapters/_subfiles/set-proofs/_intersection-test_sol.qmd","sol-line-two-ways":"chapters/_subfiles/set-proofs/_line-two-ways_sol.qmd","sol-power-set-intersection":"chapters/_subfiles/set-proofs/_power-set-intersection_sol.qmd","sol-set-absorption":"chapters/_subfiles/set-proofs/_set-absorption_sol.qmd","sol-subset-chain":"chapters/_subfiles/set-proofs/_subset-chain_sol.qmd","sol-three-k-plus-two":"chapters/_subfiles/set-proofs/_three-k-plus-two_sol.qmd","thm-cartesian-cancel":"chapters/_subfiles/set-proofs/_cartesian-cancel_thm.qmd","thm-de-morgan":"_subfiles/sets/_de-morgan_thm.qmd","thm-de-morgan-intersection":"_subfiles/sets/_de-morgan-intersection_thm.qmd","thm-double-inclusion":"chapters/_subfiles/set-proofs/_double-inclusion_thm.qmd","thm-subset-intersection":"chapters/_subfiles/set-proofs/_subset-intersection_thm.qmd","thm-subset-transitive":"chapters/_subfiles/set-proofs/_subset-transitive_thm.qmd"},"page":"chapters/set-proofs.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -4794,230 +4857,246 @@ document.addEventListener("DOMContentLoaded", function () {
 <span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-transitive_thm.qmd &gt;}}</span>
+<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-chain_exr.qmd &gt;}}</span>
 <span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-transitive_exm.qmd &gt;}}</span>
+<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-chain_sol.qmd &gt;}}</span>
 <span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-chain-plot_exm.qmd &gt;}}</span>
+<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-transitive_thm.qmd &gt;}}</span>
 <span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proving set equality {#sec-set-equality}</span></span>
+<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-absorption_exr.qmd &gt;}}</span>
+<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-transitive_exm.qmd &gt;}}</span>
 <span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-absorption_sol.qmd &gt;}}</span>
+<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-chain-plot_exm.qmd &gt;}}</span>
 <span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proving set equality {#sec-set-equality}</span></span>
 <span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_double-inclusion_thm.qmd &gt;}}</span>
+<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-absorption_exr.qmd &gt;}}</span>
 <span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-equality_videos.qmd &gt;}}</span>
+<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-absorption_sol.qmd &gt;}}</span>
 <span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_double-inclusion_rem.qmd &gt;}}</span>
+<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_double-inclusion_thm.qmd &gt;}}</span>
 <span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_odd-forms_exm.qmd &gt;}}</span>
+<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-equality_videos.qmd &gt;}}</span>
 <span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-intersection_thm.qmd &gt;}}</span>
+<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_double-inclusion_rem.qmd &gt;}}</span>
 <span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-intersection_exm.qmd &gt;}}</span>
+<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_odd-forms_exm.qmd &gt;}}</span>
 <span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-intersection-venn_exm.qmd &gt;}}</span>
+<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_intersection-test_exr.qmd &gt;}}</span>
 <span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_exr.qmd &gt;}}</span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_intersection-test_sol.qmd &gt;}}</span>
 <span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_sol.qmd &gt;}}</span>
+<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-intersection_thm.qmd &gt;}}</span>
 <span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_thm.qmd &gt;}}</span>
+<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-intersection_exm.qmd &gt;}}</span>
 <span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_exm.qmd &gt;}}</span>
+<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_subset-intersection-venn_exm.qmd &gt;}}</span>
 <span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_de-morgan-venn_exm.qmd &gt;}}</span>
+<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_exr.qmd &gt;}}</span>
 <span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan-intersection_thm.qmd &gt;}}</span>
+<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_sol.qmd &gt;}}</span>
 <span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan-intersection_exm.qmd &gt;}}</span>
+<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_thm.qmd &gt;}}</span>
 <span id="cb9-171"><a href="#cb9-171" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-172"><a href="#cb9-172" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-173"><a href="#cb9-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_de-morgan-intersection-venn_exm.qmd &gt;}}</span>
+<span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan_exm.qmd &gt;}}</span>
 <span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_membership-table_def.qmd &gt;}}</span>
+<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_de-morgan-venn_exm.qmd &gt;}}</span>
 <span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-180"><a href="#cb9-180" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_membership-table_exm.qmd &gt;}}</span>
+<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan-intersection_thm.qmd &gt;}}</span>
 <span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_cartesian-cancel_thm.qmd &gt;}}</span>
+<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../_subfiles/sets/_de-morgan-intersection_exm.qmd &gt;}}</span>
 <span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_cartesian-cancel_exm.qmd &gt;}}</span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_de-morgan-intersection-venn_exm.qmd &gt;}}</span>
 <span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_cartesian-grid_exm.qmd &gt;}}</span>
+<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_membership-table_def.qmd &gt;}}</span>
 <span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a><span class="fu"># Implicit and generative descriptions {#sec-implicit-generative}</span></span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_line-two-ways_exr.qmd &gt;}}</span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_membership-table_exm.qmd &gt;}}</span>
 <span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_line-two-ways_sol.qmd &gt;}}</span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_cartesian-cancel_thm.qmd &gt;}}</span>
 <span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_implicit-description_def.qmd &gt;}}</span>
+<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_cartesian-cancel_exm.qmd &gt;}}</span>
 <span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_implicit-description_exm.qmd &gt;}}</span>
+<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_cartesian-grid_exm.qmd &gt;}}</span>
 <span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a><span class="fu"># Implicit and generative descriptions {#sec-implicit-generative}</span></span>
 <span id="cb9-213"><a href="#cb9-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_implicit-description_fig.qmd &gt;}}</span>
+<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_line-two-ways_exr.qmd &gt;}}</span>
 <span id="cb9-215"><a href="#cb9-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_generative-description_def.qmd &gt;}}</span>
-<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_generative-description_exm.qmd &gt;}}</span>
-<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_generative-description_fig.qmd &gt;}}</span>
-<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_line-two-ways_sol.qmd &gt;}}</span>
+<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_implicit-description_def.qmd &gt;}}</span>
+<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_implicit-description_exm.qmd &gt;}}</span>
+<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_implicit-description_fig.qmd &gt;}}</span>
 <span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_description-choice_rem.qmd &gt;}}</span>
-<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_description-definition_rem.qmd &gt;}}</span>
-<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a><span class="fu"># Disproving a claim about sets {#sec-set-disproof}</span></span>
-<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_difference-regroup_exr.qmd &gt;}}</span>
-<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_difference-regroup_sol.qmd &gt;}}</span>
+<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_generative-description_def.qmd &gt;}}</span>
+<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_generative-description_exm.qmd &gt;}}</span>
+<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_generative-description_fig.qmd &gt;}}</span>
+<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-counterexample_rem.qmd &gt;}}</span>
+<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_description-choice_rem.qmd &gt;}}</span>
 <span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-250"><a href="#cb9-250" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-251"><a href="#cb9-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-252"><a href="#cb9-252" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_union-cancel_exm.qmd &gt;}}</span>
+<span id="cb9-252"><a href="#cb9-252" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_description-definition_rem.qmd &gt;}}</span>
 <span id="cb9-253"><a href="#cb9-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a><span class="fu"># Disproving a claim about sets {#sec-set-disproof}</span></span>
 <span id="cb9-255"><a href="#cb9-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_union-cancel-venn_exm.qmd &gt;}}</span>
+<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_difference-regroup_exr.qmd &gt;}}</span>
 <span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-theory-game_rem.qmd &gt;}}</span>
+<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_difference-regroup_sol.qmd &gt;}}</span>
 <span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a><span class="fu"># Using and proving set statements {#sec-assume-prove}</span></span>
+<span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-263"><a href="#cb9-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-264"><a href="#cb9-264" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove_rem.qmd &gt;}}</span>
+<span id="cb9-264"><a href="#cb9-264" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-counterexample_rem.qmd &gt;}}</span>
 <span id="cb9-265"><a href="#cb9-265" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-266"><a href="#cb9-266" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-267"><a href="#cb9-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-268"><a href="#cb9-268" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-membership_rem.qmd &gt;}}</span>
+<span id="cb9-268"><a href="#cb9-268" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_union-cancel_exm.qmd &gt;}}</span>
 <span id="cb9-269"><a href="#cb9-269" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-270"><a href="#cb9-270" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-271"><a href="#cb9-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-272"><a href="#cb9-272" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-relations_rem.qmd &gt;}}</span>
+<span id="cb9-272"><a href="#cb9-272" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_union-cancel-venn_exm.qmd &gt;}}</span>
 <span id="cb9-273"><a href="#cb9-273" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-274"><a href="#cb9-274" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-275"><a href="#cb9-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-276"><a href="#cb9-276" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-negations_rem.qmd &gt;}}</span>
+<span id="cb9-276"><a href="#cb9-276" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-theory-game_rem.qmd &gt;}}</span>
 <span id="cb9-277"><a href="#cb9-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-278"><a href="#cb9-278" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-278"><a href="#cb9-278" aria-hidden="true" tabindex="-1"></a><span class="fu"># Using and proving set statements {#sec-assume-prove}</span></span>
 <span id="cb9-279"><a href="#cb9-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-280"><a href="#cb9-280" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-choice_rem.qmd &gt;}}</span>
+<span id="cb9-280"><a href="#cb9-280" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove_rem.qmd &gt;}}</span>
 <span id="cb9-281"><a href="#cb9-281" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-282"><a href="#cb9-282" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-283"><a href="#cb9-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-284"><a href="#cb9-284" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-monotone_exm.qmd &gt;}}</span>
+<span id="cb9-284"><a href="#cb9-284" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-membership_rem.qmd &gt;}}</span>
 <span id="cb9-285"><a href="#cb9-285" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-286"><a href="#cb9-286" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-287"><a href="#cb9-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-288"><a href="#cb9-288" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-monotone-proof_exm.qmd &gt;}}</span>
+<span id="cb9-288"><a href="#cb9-288" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-relations_rem.qmd &gt;}}</span>
 <span id="cb9-289"><a href="#cb9-289" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-290"><a href="#cb9-290" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-291"><a href="#cb9-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-292"><a href="#cb9-292" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-monotone-instance_exm.qmd &gt;}}</span>
+<span id="cb9-292"><a href="#cb9-292" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-negations_rem.qmd &gt;}}</span>
 <span id="cb9-293"><a href="#cb9-293" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-294"><a href="#cb9-294" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-295"><a href="#cb9-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-296"><a href="#cb9-296" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-intersection_exr.qmd &gt;}}</span>
+<span id="cb9-296"><a href="#cb9-296" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_assume-prove-choice_rem.qmd &gt;}}</span>
 <span id="cb9-297"><a href="#cb9-297" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-298"><a href="#cb9-298" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-299"><a href="#cb9-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-300"><a href="#cb9-300" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-intersection_sol.qmd &gt;}}</span>
+<span id="cb9-300"><a href="#cb9-300" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-monotone_exm.qmd &gt;}}</span>
 <span id="cb9-301"><a href="#cb9-301" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-302"><a href="#cb9-302" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-303"><a href="#cb9-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-304"><a href="#cb9-304" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-proofs_reading.qmd &gt;}}</span>
+<span id="cb9-304"><a href="#cb9-304" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-monotone-proof_exm.qmd &gt;}}</span>
 <span id="cb9-305"><a href="#cb9-305" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-306"><a href="#cb9-306" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-307"><a href="#cb9-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-308"><a href="#cb9-308" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets_reading.qmd &gt;}}</span>
+<span id="cb9-308"><a href="#cb9-308" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-monotone-instance_exm.qmd &gt;}}</span>
 <span id="cb9-309"><a href="#cb9-309" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-310"><a href="#cb9-310" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-311"><a href="#cb9-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-312"><a href="#cb9-312" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets-more_reading.qmd &gt;}}</span>
+<span id="cb9-312"><a href="#cb9-312" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-intersection_exr.qmd &gt;}}</span>
 <span id="cb9-313"><a href="#cb9-313" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-314"><a href="#cb9-314" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-315"><a href="#cb9-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-316"><a href="#cb9-316" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets-courses_reading.qmd &gt;}}</span>
+<span id="cb9-316"><a href="#cb9-316" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_power-set-intersection_sol.qmd &gt;}}</span>
 <span id="cb9-317"><a href="#cb9-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-318"><a href="#cb9-318" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb9-318"><a href="#cb9-318" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-319"><a href="#cb9-319" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-320"><a href="#cb9-320" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb9-321"><a href="#cb9-321" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb9-320"><a href="#cb9-320" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/set-proofs/_set-proofs_reading.qmd &gt;}}</span>
+<span id="cb9-321"><a href="#cb9-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-322"><a href="#cb9-322" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-323"><a href="#cb9-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-324"><a href="#cb9-324" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets_reading.qmd &gt;}}</span>
+<span id="cb9-325"><a href="#cb9-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-326"><a href="#cb9-326" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-327"><a href="#cb9-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-328"><a href="#cb9-328" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets-more_reading.qmd &gt;}}</span>
+<span id="cb9-329"><a href="#cb9-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-330"><a href="#cb9-330" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-331"><a href="#cb9-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-332"><a href="#cb9-332" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/sets/_sets-courses_reading.qmd &gt;}}</span>
+<span id="cb9-333"><a href="#cb9-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-334"><a href="#cb9-334" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb9-335"><a href="#cb9-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-336"><a href="#cb9-336" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb9-337"><a href="#cb9-337" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
