@@ -1,14 +1,16 @@
 :::{#exm-floor-graph}
 #### The graph of the floor function
 
-The [graph](#def-graph) of the [floor](#def-floor) [function](#def-function) $\floor{x}$ is a staircase:
+The [graph](#def-graph) of the [floor](#def-floor) [function](#def-function) $\floor{x}$ is a staircase (@fig-floor-graph):
 each step starts at an [integer](#def-integers), with a filled dot,
 and stops before the next integer, at an open dot.
+
+::: {#fig-floor-graph}
 
 ```{r}
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
-#| fig-height: 2.8
+#| fig-height: 2.4
 #| message: false
 #| warning: false
 #| fig-alt: >-
@@ -31,5 +33,9 @@ floor_plot <- ggplot2::ggplot(steps) +
 
 floor_plot
 ```
+
+The [floor](#def-floor) [function](#def-function) from $-3$ to $3$.
+
+:::
 
 :::
