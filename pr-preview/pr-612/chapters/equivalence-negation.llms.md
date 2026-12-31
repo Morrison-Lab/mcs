@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2026-12-31 09:42:55 (PST)
+Last modified: 2026-12-31 09:57:10 (PST)
 
 > **NOTE:**
 >
@@ -241,7 +241,7 @@ Last modified: 2026-12-31 09:42:55 (PST)
 > | F | F | T | F | F | F | T | F |
 > | F | F | F | F | F | F | F | F |
 >
-> Table 2: The rows where $A$ is false.
+> Table 2: [Truth table](../chapters/propositional-logic.llms.md#def-truth-table) of $A \lor (B \land C)$ and $(A \lor B) \land (A \lor C)$: the rows where $A$ is false
 
 > **NOTE:**
 >
@@ -587,7 +587,7 @@ Last modified: 2026-12-31 09:42:55 (PST)
 
 > **NOTE:**
 >
-> *Proof* (“And” written with NAND). The reason “not” means [Equation 4](#eq-nand-not-proof), with $P \uparrow Q$ in place of $P$:
+> *Proof* (“And” written with NAND). The first step is [Equation 4](#eq-nand-not-proof) with $P \uparrow Q$ in place of $P$:
 >
 > $$\begin{aligned}
 > (P \uparrow Q) \uparrow (P \uparrow Q)
@@ -602,7 +602,7 @@ Last modified: 2026-12-31 09:42:55 (PST)
 
 > **NOTE:**
 >
-> *Proof* (“Or” written with NAND). The reason “not” means [Equation 4](#eq-nand-not-proof), and “De Morgan” means [Theorem 6](#thm-de-morgan-logic):
+> *Proof* (“Or” written with NAND). The first step uses [Equation 4](#eq-nand-not-proof) twice, and the third step uses [Theorem 6](#thm-de-morgan-logic):
 >
 > $$\begin{aligned}
 > (P \uparrow P) \uparrow (Q \uparrow Q)
@@ -772,7 +772,7 @@ Last modified: 2026-12-31 09:42:55 (PST)
 
 # 5 Summary of logical equivalences
 
-The tables in this section collect the [logical equivalences](#def-logically-equivalent) used most often in [proofs](../chapters/direct-proof.llms.md#def-proof), with the names most sources give them [\[1\]](#ref-wikipedia_logical_equivalence). The last column of each table names the [result](../chapters/direct-proof.llms.md#def-result) or exercise on these pages that shows each equivalence. A row with no result there can be checked with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as [Definition 1](#def-logically-equivalent) describes and [Exercise 2](#exr-absorption) does for the first absorption law.
+[Table 5](#tbl-logical-equivalences) and the tables after it collect the [logical equivalences](#def-logically-equivalent) used most often in [proofs](../chapters/direct-proof.llms.md#def-proof), with the names most sources give them [\[1\]](#ref-wikipedia_logical_equivalence). The last column of each table names the [result](../chapters/direct-proof.llms.md#def-result) or exercise on these pages that shows each equivalence. A row with no result there can be checked with a [truth table](../chapters/propositional-logic.llms.md#def-truth-table), as [Definition 1](#def-logically-equivalent) describes and [Exercise 2](#exr-absorption) does for the first absorption law.
 
 | Name | Equivalences | Shown in |
 |:---|:---|:---|
@@ -808,8 +808,8 @@ Table 8: Laws with $\land$ and $\lor$, for three [propositions](../chapters/pro
 |:---|:---|:---|
 | [Conditional](../chapters/propositional-logic.llms.md#def-implication) as a disjunction | $(P \Rightarrow Q) \equiv (\neg P \lor Q)$ | [Corollary 1](#cor-conditional-as-or) |
 | Negated conditional | $\neg (P \Rightarrow Q) \equiv (P \land \neg Q)$ | [Theorem 8](#thm-negate-conditional) |
-| [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [its theorem](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
-| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [its theorem](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
+| [Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) | $(P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)$ | [the contrapositive theorem](../chapters/contrapositive-contradiction.llms.md#thm-contrapositive) |
+| [Biconditional](../chapters/propositional-logic.llms.md#def-biconditional) as two conditionals | $(P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))$ | [the biconditional theorem](../chapters/iff-existence-disproof.llms.md#thm-biconditional-split) |
 
 Table 9: Laws with $\Rightarrow$ and $\Leftrightarrow$, for [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$
 

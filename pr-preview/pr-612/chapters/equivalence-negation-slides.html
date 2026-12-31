@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:42:55 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:57:10 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -710,7 +710,7 @@ Table&nbsp;1: The <a href="../chapters/propositional-logic.html#def-truth-table"
 <p><span class="proof-title"><em>Solution 5</em>. </span>Yes: “or” distributes over “and”. <span class="math inline">\(A \lor (B \land C)\)</span> and <span class="math inline">\((A \lor B) \land (A \lor C)\)</span> are true where <span class="math inline">\(A\)</span> is true. Where <span class="math inline">\(A\)</span> is false, their columns of the <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> agree:</p>
 <div id="tbl-or-distributes" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-or-distributes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: The rows where <span class="math inline">\(A\)</span> is false.
+Table&nbsp;2: <a href="../chapters/propositional-logic.html#def-truth-table">Truth table</a> of <span class="math inline">\(A \lor (B \land C)\)</span> and <span class="math inline">\((A \lor B) \land (A \lor C)\)</span>: the rows where <span class="math inline">\(A\)</span> is false
 </figcaption><div aria-describedby="tbl-or-distributes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
@@ -1145,7 +1145,7 @@ P \uparrow P
 \tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em> (“And” written with NAND). </span>The reason “not” means <a href="#/eq-nand-not-proof" class="quarto-xref">Equation&nbsp;4</a>, with <span class="math inline">\(P \uparrow Q\)</span> in place of <span class="math inline">\(P\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em> (“And” written with NAND). </span>The first step is <a href="#/eq-nand-not-proof" class="quarto-xref">Equation&nbsp;4</a> with <span class="math inline">\(P \uparrow Q\)</span> in place of <span class="math inline">\(P\)</span>:</p>
 <p><span id="eq-nand-and-proof"><span class="math display">\[
 \begin{aligned}
 (P \uparrow Q) \uparrow (P \uparrow Q)
@@ -1159,7 +1159,7 @@ P \uparrow P
 \tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em> (“Or” written with NAND). </span>The reason “not” means <a href="#/eq-nand-not-proof" class="quarto-xref">Equation&nbsp;4</a>, and “De Morgan” means <a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;6</a>:</p>
+<p><span class="proof-title"><em>Proof</em> (“Or” written with NAND). </span>The first step uses <a href="#/eq-nand-not-proof" class="quarto-xref">Equation&nbsp;4</a> twice, and the third step uses <a href="#/thm-de-morgan-logic" class="quarto-xref">Theorem&nbsp;6</a>:</p>
 <p><span id="eq-nand-or-proof"><span class="math display">\[
 \begin{aligned}
 (P \uparrow P) \uparrow (Q \uparrow Q)
@@ -1305,7 +1305,7 @@ P \Rightarrow Q
 </section></section><section><section id="sec-logical-equivalences-summary" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Summary of logical equivalences</h1>
 
-</section><section class="slide level2"><p>The tables in this section collect the <a href="#/def-logically-equivalent">logical equivalences</a> used most often in <a href="../chapters/direct-proof.html#def-proof">proofs</a>, <!-- check-forward-crossrefs: allow: the everyday meaning is enough here --> with the names most sources give them <span class="citation" data-cites="wikipedia_logical_equivalence"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The last column of each table names the <a href="../chapters/direct-proof.html#def-result">result</a> or exercise on these pages that shows each equivalence. <!-- check-forward-crossrefs: allow: the everyday meaning is enough here --> A row with no result there can be checked with a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, as <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a> describes and <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a> does for the first absorption law.</p>
+</section><section class="slide level2"><p><a href="#/tbl-logical-equivalences" class="quarto-xref">Table&nbsp;5</a> and the tables after it collect the <a href="#/def-logically-equivalent">logical equivalences</a> used most often in <a href="../chapters/direct-proof.html#def-proof">proofs</a>, <!-- check-forward-crossrefs: allow: the everyday meaning is enough here --> with the names most sources give them <span class="citation" data-cites="wikipedia_logical_equivalence"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The last column of each table names the <a href="../chapters/direct-proof.html#def-result">result</a> or exercise on these pages that shows each equivalence. <!-- check-forward-crossrefs: allow: the everyday meaning is enough here --> A row with no result there can be checked with a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a>, as <a href="#/def-logically-equivalent" class="quarto-xref">Definition&nbsp;1</a> describes and <a href="#/exr-absorption" class="quarto-xref">Exercise&nbsp;2</a> does for the first absorption law.</p>
 </section><section class="slide level2"><div id="tbl-logical-equivalences" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logical-equivalences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;5: Laws for one <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(P\)</span>, a <a href="#/def-tautology">tautology</a> <span class="math inline">\(T\)</span>, and a <a href="#/def-contradiction">contradiction</a> <span class="math inline">\(F\)</span>
@@ -1476,7 +1476,7 @@ Table&nbsp;9: Laws with <span class="math inline">\(\Rightarrow\)</span> and <sp
 <td style="text-align: left;"><a href="../chapters/contrapositive-contradiction.html#def-contrapositive">Contrapositive</a></td>
 <td style="text-align: left;"><span class="math inline">\((P \Rightarrow Q) \equiv (\neg Q \Rightarrow \neg P)\)</span></td>
 <td style="text-align: left;">
-<a href="../chapters/contrapositive-contradiction.html#thm-contrapositive">its theorem</a> <!-- check-forward-crossrefs: allow: this summary points to where each law is shown -->
+<a href="../chapters/contrapositive-contradiction.html#thm-contrapositive">the contrapositive theorem</a> <!-- check-forward-crossrefs: allow: this summary points to where each law is shown -->
 </td>
 </tr>
 <tr class="even">
@@ -1484,7 +1484,7 @@ Table&nbsp;9: Laws with <span class="math inline">\(\Rightarrow\)</span> and <sp
 <a href="../chapters/propositional-logic.html#def-biconditional">Biconditional</a> as two conditionals</td>
 <td style="text-align: left;"><span class="math inline">\((P \Leftrightarrow Q) \equiv ((P \Rightarrow Q) \land (Q \Rightarrow P))\)</span></td>
 <td style="text-align: left;">
-<a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">its theorem</a> <!-- check-forward-crossrefs: allow: this summary table points to where each law is shown -->
+<a href="../chapters/iff-existence-disproof.html#thm-biconditional-split">the biconditional theorem</a> <!-- check-forward-crossrefs: allow: this summary table points to where each law is shown -->
 </td>
 </tr>
 </tbody>
