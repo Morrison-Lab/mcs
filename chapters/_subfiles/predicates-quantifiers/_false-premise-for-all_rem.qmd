@@ -2,16 +2,20 @@
 #### A false hypothesis makes an implication true
 <!-- one-point-remark-ok: the first paragraph shows the problem that the second explains -->
 
-The changed rule of @exr-false-premise-for-all would do the same to every [statement](#def-proposition) of the form
-$\forall x, (P(x) \Rightarrow Q(x))$
-whose [domain](#def-domain-of-discourse) has an [element](#def-element) where $P(x)$ is false:
-the statement would be false no matter how $Q$ relates to $P$.
+If $P \Rightarrow Q$ were false whenever $P$ is false,
+as @exr-false-premise-for-all supposes,
+$\forall x, (P(x) \Rightarrow Q(x))$ would be false
+whenever the [domain](#def-domain-of-discourse) has an [element](#def-element) where $P(x)$ is false,
+no matter how $Q$ relates to $P$.
 
 By @rem-implied-for-all,
-a [conditional](#def-implication) about a variable means such a universal statement,
-which is true only if the conditional is true for every $x$,
+a [conditional](#def-implication) about a variable means such a universal [statement](#def-proposition),
+which is true only if
+the conditional is true for every $x$,
 including each $x$ where $P(x)$ is false.
-Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true:
+Making $P \Rightarrow Q$ true
+when $P$ is false
+is what lets those statements be true:
 an $x$ with $P(x)$ false is not a case the statement is about.
 
 :::
