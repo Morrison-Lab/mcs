@@ -1,5 +1,6 @@
 ::: {#thm-inference-rules}
-#### Common rules of inference <!-- check-exercise-before-result: allow: a summary of the rules; each rule has its own theorem and proof later on this page -->
+#### Six common argument forms are rules of inference <!-- check-exercise-before-result: allow: a summary of the rules; each rule has its own theorem and proof later on this page -->
+<!-- check-result-titles: allow-statement: the statement is a table of six rules, which no one display restates -->
 
 For [propositions](#def-proposition) $P$ and $Q$,
 each row of @tbl-inference-rules is a [rule of inference](#def-rule-of-inference):
@@ -26,25 +27,35 @@ The premises and the conclusion of six common [rules of inference](#def-rule-of-
 
 ::: proof
 
-For each rule, suppose every [premise](#def-premise) is true, and show that the [conclusion](#def-conclusion) is true.
+For each rule, suppose every [premise](#def-premise) is true,
+and show that the [conclusion](#def-conclusion) is true.
 
 - **Modus ponens.**
-  $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false (@def-implies).
-  $P$ is true and $P \Rightarrow Q$ is true, so $Q$ is not false.
+  By the definition of [implies](#def-implies), $P \Rightarrow Q$ is false
+  only when $P$ is true and $Q$ is false.
+  $P$ is true and $P \Rightarrow Q$ is true,
+  so $Q$ is not false.
 - **Modus tollens.**
-  $\neg Q$ is true, so $Q$ is false (@def-not).
+  $\neg Q$ is true,
+  so $Q$ is false, by the definition of [not](#def-not).
   If $P$ were true, $P \Rightarrow Q$ would be false,
-  so $P$ is false and $\neg P$ is true.
+  so $P$ is false,
+  and $\neg P$ is true.
 - **Disjunctive syllogism.**
-  $\neg P$ is true, so $P$ is false.
-  $P \lor Q$ is true only if $P$ or $Q$ is true (@def-or),
+  $\neg P$ is true,
+  so $P$ is false.
+  By the definition of [or](#def-or), $P \lor Q$ is true
+  only if $P$ or $Q$ is true,
   so $Q$ is true.
 - **Simplification.**
-  $P \land Q$ is true only if both $P$ and $Q$ are true (@def-and),
+  By the definition of [and](#def-and), $P \land Q$ is true
+  only if both $P$ and $Q$ are true,
   so $P$ is true.
 - **Conjunction rule.** <!-- check-term-links: allow: the name of a rule of inference, not the connective -->
-  $P$ and $Q$ are both true, so $P \land Q$ is true (@def-and).
+  $P$ and $Q$ are both true,
+  so $P \land Q$ is true, by the definition of [and](#def-and).
 - **Addition rule.**
-  $P$ is true, so $P \lor Q$ is true (@def-or).
+  $P$ is true,
+  so $P \lor Q$ is true, by the definition of [or](#def-or).
 
 :::
