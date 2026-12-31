@@ -8,8 +8,10 @@ A **temporary assumption** of a [proof](#def-proof)
 is a [statement](#def-proposition) $A$ that the proof assumes
 only to prove an [implication](#def-implication) $A \Rightarrow B$
 [@pelletier_natural_deduction].
-The part that assumes $A$, called an inner proof, may also use the statements before it, and it ends with $B$.
-After that part, the rest of the proof may use $A \Rightarrow B$,
-but no statement of the inner proof.
+The proof of $B$ from $A$, called an inner proof, is separate from the outer proof,
+but may use the earlier statements there.
+The outer proof gets only $A \Rightarrow B$ from it,
+and may not use $A$ or $B$ by itself.
+Each variable in $A \Rightarrow B$ keeps the value that it has in the outer proof.
 
 :::
