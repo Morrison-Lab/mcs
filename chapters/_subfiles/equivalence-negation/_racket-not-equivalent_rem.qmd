@@ -1,9 +1,9 @@
 ::: {#rem-racket-not-equivalent}
-#### A failed equivalence in Racket
+#### Racket can show that two propositions are not equivalent
 <!-- one-point-remark-ok: the last line reads the value of the loop -->
 
-The loop of @rem-racket-equivalence can also show that two [propositions](#def-proposition) are not [logically equivalent](#def-logically-equivalent).
-With a new body, it compares the two propositions of @exr-not-and:
+The loop of @rem-racket-equivalence tests whether two [propositions](#def-proposition) are [logically equivalent](#def-logically-equivalent).
+With a new body, the loop compares the two propositions of @exr-not-and:
 
 ```{racket}
 #| code-fold: false
@@ -12,6 +12,7 @@ With a new body, it compares the two propositions of @exr-not-and:
   (equal? (not (and p q)) (and (not p) (not q))))
 ```
 
-The value `#f` agrees with @exr-not-and.
+The value `#f` says that they differ in some row,
+so they are not equivalent.
 
 :::

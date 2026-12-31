@@ -1,13 +1,12 @@
 ::: {#sol-palindrome}
 
-The [negation](#def-not) of "every $s$ has a $t$ that makes $s t$ a palindrome" is <!-- check-term-links: allow: the exercise defines palindromes -->
-equivalent, by [negating the "for all"](#thm-negate-quantifiers), to
+First, [negate the "for all"](#thm-negate-quantifiers):
 
 $$
-\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}),
+\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 $$ {#eq-palindrome-outer}
 
-and, by [negating the "there exists"](#thm-negate-existential), to
+Then [negate the "there exists"](#thm-negate-existential) inside:
 
 $$
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
