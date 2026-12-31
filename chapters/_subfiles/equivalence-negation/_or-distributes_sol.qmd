@@ -1,19 +1,22 @@
 ::: {#sol-or-distributes}
 
+Yes: "or" distributes over "and".
+$A \lor (B \land C)$ and $(A \lor B) \land (A \lor C)$ are true
+where $A$ is true.
+Where $A$ is false,
+their columns of the [truth table](#def-truth-table) agree:
+
+::: {#tbl-or-distributes}
+
 | $A$ | $B$ | $C$ | $B \land C$ | $A \lor (B \land C)$ | $A \lor B$ | $A \lor C$ | $(A \lor B) \land (A \lor C)$ |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| T | T | T | T | T | T | T | T |
-| T | T | F | F | T | T | T | T |
-| T | F | T | F | T | T | T | T |
-| T | F | F | F | T | T | T | T |
+|:-:|:-:|:-:|:----:|:--------:|:----:|:----:|:--------------:|
 | F | T | T | T | T | T | T | T |
 | F | T | F | F | F | T | F | F |
 | F | F | T | F | F | F | T | F |
 | F | F | F | F | F | F | F | F |
 
-Yes: the fifth and last columns match in every row.
-Addition does not distribute over multiplication in arithmetic:
-$1 + 2 \cdot 3 = 7$, but $(1 + 2)(1 + 3) = 12$.
-But "or" distributes over "and".
+[Truth table](#def-truth-table) of $A \lor (B \land C)$ and $(A \lor B) \land (A \lor C)$: the rows where $A$ is false
+
+:::
 
 :::

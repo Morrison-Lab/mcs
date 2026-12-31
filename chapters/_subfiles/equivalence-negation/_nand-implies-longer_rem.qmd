@@ -1,0 +1,11 @@
+::: {#rem-nand-implies-longer}
+#### A longer way to write a conditional with NAND
+
+There is more than one way to write $P \Rightarrow Q$ with [NAND](#def-nand) alone.
+Writing it as $\neg P \lor Q$ and applying @thm-nand-universal line by line gives
+$((P \uparrow P) \uparrow (P \uparrow P)) \uparrow (Q \uparrow Q)$.
+This longer [proposition](#def-proposition) is equivalent to $P \Rightarrow Q$,
+but it uses five $\uparrow$,
+and the answer of @sol-nand-implies uses two.
+
+:::

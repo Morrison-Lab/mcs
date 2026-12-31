@@ -1,20 +1,17 @@
 ::: {#sol-palindrome}
 
-Push the negation inward, from the outside in.
-First, by @thm-negate-quantifiers, the negation has the truth value of
+First, [negate the "for all"](#thm-negate-quantifiers):
+
 $$
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
-$$
-For each word $s$, @thm-negate-existential says that
-$\neg (\exists t \in W,\ s t \text{ is a palindrome})$
-has the truth value of
-$\forall t \in W,\ s t \text{ is not a palindrome}$.
-These have the same truth value for every $s$,
-so the $\exists s$ propositions built from them do too (@def-existential-quantifier),
-and the negation has the truth value of
+$$ {#eq-palindrome-outer}
+
+Then [negate the "there exists"](#thm-negate-existential) inside:
+
 $$
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
-$$
-In English: some word cannot be made into a palindrome by adding letters at its end.
+$$ {#eq-palindrome-negation}
+
+In English: some word cannot be made into a palindrome by adding letters at its end. <!-- check-term-links: allow: the exercise defines palindromes -->
 
 :::
