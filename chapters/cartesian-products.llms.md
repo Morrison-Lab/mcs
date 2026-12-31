@@ -6,7 +6,7 @@ Ordered pairs, tuples and Cartesian products
 
 Published
 
-Last modified: 2026-12-31 09:34:05 (PST)
+Last modified: 2026-12-31 09:56:53 (PST)
 
 > **NOTE:**
 >

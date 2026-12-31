@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2026-12-31 09:34:05 (PST)
+Last modified: 2026-12-31 09:56:53 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -510,7 +510,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 8 (Appending two lists)** The **append** ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ of two [lists](#def-list) $L$ and $M$, the list of the elements of $L$ followed by the elements of $M$, is defined recursively on $L$. Appending $M$ to the empty list gives
+> **Definition 8 (Appending two lists)** The **append** ${\operatorname{app}\mathopen{}\left(L, M\right)\mathclose{}}$ of two [lists](#def-list) $L$ and $M$ is the list of the [elements](../chapters/sets.llms.md#def-element) of $L$ followed by the elements of $M$. It is defined recursively on $L$. Appending $M$ to the empty list gives
 >
 > $${\operatorname{app}\mathopen{}\left(\mathtt{empty}, M\right)\mathclose{}} \stackrel{\text{def}}{=}M,
 > \tag{3}$$
