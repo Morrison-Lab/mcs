@@ -86,11 +86,17 @@ We show $\relates{T_j}{E_0}{E_j}$ by [induction](#def-proof-by-induction) on $j$
 ::: proof
 #### The three parts of the theorem
 
-By [induction](#def-proof-by-induction), $\relates{T_n}{E_0}{E_n}$. <!-- check-forward-crossrefs: allow: a later page teaches induction, which this proof needs -->
+By [induction](#def-proof-by-induction), $\relates{T_n}{E_0}{E_n}$, <!-- check-forward-crossrefs: allow: a later page teaches induction, which this proof needs -->
+where $T_n$ is $<$ if any step is $<$,
+otherwise $\le$ if any step is $\le$,
+and otherwise $=$.
 
-1. If every step is $=$, then $E_0 = E_n$, because $T_n$ is $=$.
-2. If every step is $=$ or $\le$, then $E_0 \le E_n$, because $T_n$ is $=$ or $\le$.
-3. If every step is $=$, $\le$, or $<$, and some step is $<$, then $E_0 < E_n$, because $T_n$ is $<$.
+1. If every step is $=$, then $E_0 = E_n$,
+   because $T_n$ is $=$.
+2. If every step is $=$ or $\le$, then $E_0 \le E_n$,
+   because $T_n$ is $=$ or $\le$.
+3. If every step is $=$, $\le$, or $<$, and some step is $<$, then $E_0 < E_n$,
+   because $T_n$ is $<$.
 
 Reversing each [inequality](#def-inequality) gives the [proof](#def-proof) for $\ge$ and $>$.
 
