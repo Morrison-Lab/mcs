@@ -1,15 +1,12 @@
 ::: {#rem-negation-procedure}
 #### Pushing a negation inward
 
-To negate a proposition built with $\neg$, $\land$, $\lor$, $\Rightarrow$ and quantifiers,
+To negate a [proposition](#def-proposition) built with $\neg$, $\land$, $\lor$, $\Rightarrow$, and [quantifiers](#def-quantifier),
 move the $\neg$ inward one step at a time:
 
-- across a quantifier, with @thm-negate-quantifiers or @thm-negate-existential, which swap $\forall$ and $\exists$;
-- across $\land$ or $\lor$, with De Morgan's laws (@thm-de-morgan-logic, @thm-de-morgan-disjunction);
-- across $\Rightarrow$, with @thm-negate-conditional;
-- across another $\neg$, with double negation (@thm-double-negation).
-
-Stop when every $\neg$ sits in front of a proposition with no connective or quantifier inside it.
-The result is easier to read and to check than a $\neg$ in front of the whole proposition.
+- across a quantifier, swap $\forall$ and $\exists$ (@thm-negate-quantifiers, @thm-negate-existential);
+- across $\land$ or $\lor$, use De Morgan's laws (@thm-de-morgan-logic, @thm-de-morgan-disjunction);
+- across $\Rightarrow$, use @thm-negate-conditional;
+- across another $\neg$, use @thm-double-negation.
 
 :::

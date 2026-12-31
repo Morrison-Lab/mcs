@@ -1,0 +1,16 @@
+::: {#rem-racket-not-equivalent}
+#### A failed equivalence in Racket
+
+The loop of @rem-racket-equivalence can also show that two statements are not [logically equivalent](#def-logically-equivalent).
+With a new body, it compares the two statements of @exr-not-and:
+
+```{racket}
+#| code-fold: false
+(for*/and ([p '(#t #f)]
+           [q '(#t #f)])
+  (equal? (not (and p q)) (and (not p) (not q))))
+```
+
+This result agrees with @exr-not-and.
+
+:::

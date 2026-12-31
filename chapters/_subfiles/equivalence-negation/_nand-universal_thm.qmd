@@ -14,15 +14,13 @@ $$ {#eq-nand-universal}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
+#### Not
 
-Each step gives its reason at its right:
-"substitution" is @thm-substitution-logic, replacing a part by an equivalent part,
-"De Morgan" is @thm-de-morgan-logic,
-and "not" is the first line of @eq-nand-universal.
-
-**Not.**
-$P \land P$ has the truth value of $P$ in each row of a [truth table](#def-truth-table), so
+$P \land P$ has the truth value of $P$ in each row of a [truth table](#def-truth-table).
+So $P \land P$ can be replaced by $P$ (@thm-substitution-logic):
 
 $$
 \ba
@@ -30,12 +28,18 @@ P \uparrow P
 &\equiv \neg (P \land P)
 && \text{(NAND)} \\
 &\equiv \neg P
-&& \text{(substitution)}
+&& \text{(replacing } P \land P \text{)}
 \ea
 $$ {#eq-nand-not-proof}
 
-**And.**
-By the line for not, with $P \uparrow Q$ in place of $P$:
+:::
+
+{{< slidebreak >}}
+
+::: proof
+#### And
+
+By @eq-nand-not-proof, with $P \uparrow Q$ in place of $P$:
 
 $$
 \ba
@@ -49,7 +53,14 @@ $$
 \ea
 $$ {#eq-nand-and-proof}
 
-**Or.**
+:::
+
+{{< slidebreak >}}
+
+::: proof
+#### Or
+
+"Not" is @eq-nand-not-proof, and "De Morgan" is @thm-de-morgan-logic:
 
 $$
 \ba

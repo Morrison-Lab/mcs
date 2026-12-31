@@ -1,17 +1,11 @@
 ::: {#sol-palindrome}
 
 Push the negation inward, from the outside in.
-First, by @thm-negate-quantifiers, the negation has the truth value of
+By @thm-negate-quantifiers, the negation has the truth value of
 $$
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 $$
-For each word $s$, @thm-negate-existential says that
-$\neg (\exists t \in W,\ s t \text{ is a palindrome})$
-has the truth value of
-$\forall t \in W,\ s t \text{ is not a palindrome}$.
-These have the same truth value for every $s$,
-so the $\exists s$ propositions built from them do too (@def-existential-quantifier),
-and the negation has the truth value of
+By @thm-negate-existential, that has the truth value of
 $$
 \exists s \in W,\ \forall t \in W,\ s t \text{ is not a palindrome}.
 $$
