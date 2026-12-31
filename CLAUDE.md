@@ -52,7 +52,7 @@ Authoritative style guides:
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
   Pin updates: run `lake update` in `lean/` and commit `lake-manifest.json`
-- `chapters/<topic>.qmd` --- one page per topic, a spine of headings, slide breaks and includes.
+- `chapters/<topic>.qmd` --- one page per topic, a spine of headings, slide breaks, and includes.
   The sidebar sections group the pages into chapters of these notes (called modules until [mcs#598](https://github.com/Morrison-Lab/mcs/issues/598), as in ifp and dsc),
   and each wedge of the Dependency Tree is one of these chapters.
   Call a file under `chapters/` a page in reader-facing text and in reviews.
