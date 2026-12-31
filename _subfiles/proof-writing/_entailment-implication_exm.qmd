@@ -1,22 +1,13 @@
 ::: {#exm-entailment-implication}
-#### Entailment with and without a tautology
+#### An entailment that comes from a tautology
 <!-- no-figure: the example compares the forms of propositions, which a picture would not show -->
 
-By @thm-entailment-implication, both of these [entailments](#def-logical-entailment) hold
-because an [implication](#def-implication) has no exception:
-
-- **The form rules out an exception.**
-  For [propositions](#def-proposition) $P$ and $Q$,
-  $P \land Q$ [entails](#def-logical-entailment) $P$.
-  $(P \land Q) \Rightarrow P$ is true in every row of its [truth table](#def-truth-table),
-  so it is a [tautology](#def-tautology).
-- **The meaning of the symbols rules out an exception.**
-  "$x > 2$" entails "$x > 1$" (@exm-implies-variable).
-  The form $P \Rightarrow Q$ alone does not guarantee this entailment,
-  because its truth table has a false row, where $P$ is true and $Q$ is false.
-  Every number greater than $2$ is greater than $1$,
-  so no value of $x$ reaches that row.
-
-So the second entailment holds although $P \Rightarrow Q$ is not a tautology.
+For [propositions](#def-proposition) $P$ and $Q$,
+$P \land Q$ [entails](#def-logical-entailment) $P$.
+The [implication](#def-implication) $(P \land Q) \Rightarrow P$ is true in every row of its [truth table](#def-truth-table),
+so the implication is a [tautology](#def-tautology).
+The form of the implication alone rules out an exception,
+so $P \land Q$ entails $P$,
+as [the theorem on entailment as implication](#thm-entailment-implication) says.
 
 :::
