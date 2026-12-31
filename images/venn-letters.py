@@ -4,6 +4,7 @@ import sys
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "venn-letters"
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle
 
@@ -34,5 +35,7 @@ for x, letters in ((2.8, ["L", "O"]), (5.0, ["G", "I", "C"]), (7.2, ["M", "A"]))
     for y, letter in zip(ys, letters):
         ax.text(x, y, letter, ha="center", va="center", fontsize=13)
 
-fig.savefig(out, bbox_inches="tight", facecolor="white")
+fig.savefig(
+    out, bbox_inches="tight", facecolor="white", metadata={"Date": None}
+)
 print("wrote", out)
