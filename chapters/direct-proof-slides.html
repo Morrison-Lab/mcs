@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 12:23:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 12:38:54 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -917,7 +917,7 @@ c = b k = (a j) k = a (j k).
 <p><strong>Case 2: <span class="math inline">\(n\)</span> is odd.</strong> By the <a href="../chapters/sets.html#def-odd">definition of odd</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span class="math inline">\(n + 1 = 2 (k + 1)\)</span>, so <span class="math inline">\(n (n + 1)\)</span> is <span class="math inline">\(2\)</span> times the integer <span class="math inline">\(n (k + 1)\)</span>.</p>
 <p>In each case, <span class="math inline">\(n^2 + n\)</span> is <span class="math inline">\(2\)</span> times <a href="../chapters/divisibility.html#rem-integer-closure">an integer</a>, so <span class="math inline">\(n^2 + n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>.</p>
 </div>
-</section><section class="slide level2"><p><a href="#/fig-consecutive-product" class="quarto-xref">Figure&nbsp;1</a> plots <span class="math inline">\(n^2 + n\)</span> for the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-4\)</span> to <span class="math inline">\(4\)</span>, with each bar colored by the case of that proof that covers it.</p>
+</section><section class="slide level2"><p><a href="#/fig-consecutive-product" class="quarto-xref">Figure&nbsp;1</a> plots <span class="math inline">\(n^2 + n\)</span> for the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-4\)</span> to <span class="math inline">\(4\)</span>, with each bar colored by the case of that <a href="#/def-proof">proof</a> that covers it.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="sc">-</span><span class="dv">4</span><span class="sc">:</span><span class="dv">4</span>)</span>
 <span id="cb3-2"><a aria-label="2"></a>values<span class="sc">$</span>product <span class="ot">&lt;-</span> values<span class="sc">$</span>n<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> values<span class="sc">$</span>n</span>
 <span id="cb3-3"><a aria-label="3"></a>values<span class="sc">$</span>case <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(values<span class="sc">$</span>n <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"n even"</span>, <span class="st">"n odd"</span>)</span>
@@ -1006,43 +1006,65 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a> closes its proof chapter with <a href="https://icsatkcc.github.io/DM4CS/section5_4-proof-review.html">a review of methods of proof</a> in Section 5.4.</li>
 </ul>
 </div>
-</section><section class="slide level2"><div id="read-proofs" class="reading" title="Going further">
+</section><section class="slide level2"><div id="read-proofs" class="reading" title="Going further: formal proofs and the Lean proof assistant">
 <ul>
 <li>
-<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> treats proofs as <a href="#/def-formal-proof">formal proofs</a> in <a href="#/def-propositional-logic">propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a>.</li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> treats <a href="#/def-proof">proofs</a> as <a href="#/def-formal-proof">formal proofs</a> in <a href="#/def-propositional-logic">propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a>.</li>
+<li>
+<a href="https://lean-lang.org">Lean</a> is a programming language and proof assistant, in which a computer checks every step of a formal proof. Its official tutorial, <a href="https://lean-lang.org/theorem_proving_in_lean4/"><em>Theorem Proving in Lean 4</em></a>, teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, teaches Lean as a programming language, for readers who already program.</li>
 </ul>
-<p>Proof assistants, in which a computer checks every step of a <a href="#/def-formal-proof">formal proof</a>:</p>
+</div>
+</section><section class="slide level2"><div id="read-mathlib" class="reading" title="Going further: a library of proofs in Lean">
 <ul>
-<li>
-<a href="https://lean-lang.org">Lean</a> is a programming language and proof assistant. Its official tutorial, <a href="https://lean-lang.org/theorem_proving_in_lean4/"><em>Theorem Proving in Lean 4</em></a>, teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, teaches Lean as a programming language, for readers who already program.</li>
 <li>
 <a href="https://leanprover-community.github.io/">Mathlib</a> is the Lean community’s library of formalized mathematics, from logic and sets to analysis and probability, with <a href="https://leanprover-community.github.io/mathlib4_docs">searchable documentation</a> and <a href="https://github.com/leanprover-community/mathlib4">source code</a>. The community’s textbook <a href="https://leanprover-community.github.io/mathematics_in_lean/"><em>Mathematics in Lean</em></a> teaches how to prove theorems with Mathlib.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-lean-books" class="reading" title="Going further: books that teach proofs with Lean">
+<ul>
 <li>Daniel Velleman’s <a href="https://djvelleman.github.io/HTPIwL/"><em>How To Prove It with Lean</em></a>, free online, works the proofs of <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> in Lean, from logic and sets to relations, functions, induction and number theory.</li>
 <li>Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s <a href="https://leanprover-community.github.io/logic_and_proof/"><em>Logic and Proof</em></a>, free online, teaches <a href="#/def-propositional-logic">propositional logic</a>, <a href="#/def-first-order-logic">first-order logic</a>, sets, relations, functions and induction, first on paper and then in Lean.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-lean-books-more" class="reading" title="Going further: more books with a proof assistant">
+<ul>
 <li>Heather Macbeth’s <a href="https://hrmacbeth.github.io/math2001/"><em>The Mechanics of Proof</em></a>, free online, teaches proof writing in Lean, from calculations through parity, divisibility, induction, functions, sets and relations.</li>
 <li>Prabhakar Ragde’s <a href="https://cs.uwaterloo.ca/~plragde/flaneries/LACI/"><em>Logic and Computation Intertwined</em></a>, free online, has the reader build a small proof assistant in <a href="https://racket-lang.org/">Racket</a>, the language of the course labs.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-isabelle" class="reading" title="Going further: another proof assistant">
+<ul>
 <li>Lean is not the only proof assistant. <a href="https://isabelle.in.tum.de">Isabelle</a> is another, with a simpler type system than Lean’s. In <a href="https://lawrencecpaulson.github.io/2026/04/23/Why_not_Lean.html">“Why not just use Lean?”</a> (2026), <!-- check-avoided-words: allow --> Lawrence Paulson, one of Isabelle’s authors, traces computer-checked mathematics back to the 1960s, decades before Lean, and argues for proofs written for people to read. It is one author’s opinion, written for researchers who choose a proof assistant. Read it for its history, and skip the parts on type theory.</li>
 </ul>
-<p>Optional free browser games in which you prove theorems in Lean, with nothing to install, on the same server as the <a href="https://adam.math.hhu.de/g/leanprover-community/nng4">Natural Number Game</a>:</p>
+</div>
+</section><section class="slide level2"><div id="read-lean-games" class="reading" title="Going further: proof games">
+<p>Several optional, free browser games ask you to prove <a href="#/def-theorem">theorems</a> in Lean, with nothing to install. They run on the same server as the <a href="https://adam.math.hhu.de/g/leanprover-community/nng4">Natural Number Game</a>.</p>
 <ul>
 <li>
 <a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> by the author of the book <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> covers the <a href="../chapters/set-operations.html#def-union">union</a>, <a href="../chapters/set-operations.html#def-intersection">intersection</a> and <a href="../chapters/set-operations.html#def-complement">complement</a> of <a href="../chapters/sets.html#def-set">sets</a>.</li>
 <li>
 <a href="https://adam.math.hhu.de/g/trequetrum/lean4game-logic">A Lean Intro to Logic</a> teaches constructive logic by introducing and eliminating each <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a>, first with terms and then with tactics.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-lean-games-more" class="reading" title="Going further: more proof games">
+<p>These optional, free <a href="https://adam.math.hhu.de/">games</a> also teach <a href="#/def-proof">proofs</a> in Lean.</p>
+<ul>
 <li>
-<a href="https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game">Knights And Knaves Game</a> poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean while you solve them.</li>
+<a href="https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game">Knights And Knaves Game</a> poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean as you go.</li>
 <li>
 <a href="https://adam.math.hhu.de/g/emilyriehl/reintroductiontoproofs">Reintroduction to Proofs</a> by Emily Riehl is an introduction to proofs in dependent type theory. Its <a href="https://adam.math.hhu.de/g/emilyriehl/verbosereintroductiontoproofs">Verbose Lean edition</a> has the same levels, with the proofs written in controlled English.</li>
 <li>
-<a href="https://adam.math.hhu.de/g/k88-b/numbertheorygame">Number Theory Game</a> covers divisibility and modular arithmetic, which the notes treat under <a href="../chapters/divisibility.html#def-divides">divisibility</a> and <a href="../chapters/divisibility.html#def-congruence">congruence</a>.</li>
+<a href="https://adam.math.hhu.de/g/k88-b/numbertheorygame">Number Theory Game</a> covers <a href="../chapters/divisibility.html#def-divides">divisibility</a> and modular arithmetic, which these notes treat under <a href="../chapters/divisibility.html#def-congruence">congruence</a>.</li>
 </ul>
-<p>Free course materials on formal logic:</p>
+</div>
+</section><section class="slide level2"><div id="read-logic-courses" class="reading" title="Going further: free course materials on formal logic">
 <ul>
 <li>Thomas Icard’s <a href="https://web.stanford.edu/~icard/phil150">Phil 150/250, Mathematical Logic course notes</a> (Stanford) review sets, relations and functions, then cover propositional, modal and first-order logic.</li>
 <li>John Wilcox’s <a href="http://web.archive.org/web/20260919135840/https://www.johnwilcox.org/logic.html">logic handouts (archived copy)</a> supplement the same Stanford course, with a handout per week on the syntax and semantics of propositional and first-order logic, natural deduction and metalogic.</li>
 <li>Eric Pacuit’s <a href="https://cs.stanford.edu/~epacuit/classes/phil151winter09.html">Phil 151: First Order Logic</a> (Stanford, Winter 2009) posts a syllabus, a modal logic study guide and problem sets.</li>
 </ul>
-<p>Courses at Western Washington University:</p>
+</div>
+</section><section class="slide level2"><div id="read-wwu-logic" class="reading" title="Going further: logic courses at Western Washington University">
 <ul>
 <li>
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=166946">PHIL 201, Logic I</a> builds a symbolic language and a <a href="#/def-formal-proof">formal proof</a> system, and uses them to assess arguments. <!-- check-term-links: allow: arguments in the logical sense, not the argument of a function -->
@@ -1050,8 +1072,16 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <li>
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164752">PHIL 202, Logic II</a> extends PHIL 201 to natural deduction with <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a>, <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, relations, and identity. <!-- check-term-links: allow: identity is the logical equality relation, not an identity function -->
 </li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-math-302" class="reading" title="Going further: MATH 302 at Western Washington University">
+<ul>
 <li>
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164348">MATH 302, Introduction to Proofs Via Number Theory</a> teaches proof writing through the properties of <a href="../chapters/sets.html#def-integers">integers</a>, <a href="../chapters/contrapositive-contradiction.html#def-prime">prime numbers</a>, the Euclidean <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>, and congruences. Amites Sarkar’s <a href="https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf">Winter 2025 syllabus</a> describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-math-309" class="reading" title="Going further: MATH 309 at Western Washington University">
+<ul>
 <li>
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=165293">MATH 309, Introduction to Proof in Discrete Mathematics</a> teaches proof writing through logic, sets, functions, <a href="../chapters/functions.html#def-sequence">sequences</a>, counting, and graph theory. Its <a href="https://morrison-lab.github.io/swc/course/MATH-309.html">course explorer page</a> lists its past offerings, and Branko Ćurgus’s <a href="https://faculty.curgus.wwu.edu/Courses/309_201910/309.html">Winter 2019 course site</a> posts its daily topics and exercise lists.</li>
 </ul>

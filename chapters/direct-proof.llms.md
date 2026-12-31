@@ -16,7 +16,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-31 12:23:03 (PST)
+Last modified: 2026-12-31 12:38:54 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -633,7 +633,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 >
 > In each case, $n^2 + n$ is $2$ times [an integer](../chapters/divisibility.llms.md#rem-integer-closure), so $n^2 + n$ is [even](../chapters/sets.llms.md#def-even-odd).
 
-[Figure 1](#fig-consecutive-product) plots $n^2 + n$ for the [integers](../chapters/sets.llms.md#def-integers) from $-4$ to $4$, with each bar colored by the case of that proof that covers it.
+[Figure 1](#fig-consecutive-product) plots $n^2 + n$ for the [integers](../chapters/sets.llms.md#def-integers) from $-4$ to $4$, with each bar colored by the case of that [proof](#def-proof) that covers it.
 
 Show code
 
@@ -725,37 +725,59 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> - Barker-Plummer et al. [\[18\]](#ref-barkerplummer2011language) treats proofs as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
+> - Barker-Plummer et al. [\[18\]](#ref-barkerplummer2011language) treats [proofs](#def-proof) as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
+> - [Lean](https://lean-lang.org) is a programming language and proof assistant, in which a computer checks every step of a formal proof. Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), teaches Lean as a programming language, for readers who already program.
+
+> **NOTE:**
 >
-> Proof assistants, in which a computer checks every step of a [formal proof](#def-formal-proof):
->
-> - [Lean](https://lean-lang.org) is a programming language and proof assistant. Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), teaches Lean as a programming language, for readers who already program.
 > - [Mathlib](https://leanprover-community.github.io/) is the Lean community’s library of formalized mathematics, from logic and sets to analysis and probability, with [searchable documentation](https://leanprover-community.github.io/mathlib4_docs) and [source code](https://github.com/leanprover-community/mathlib4). The community’s textbook [*Mathematics in Lean*](https://leanprover-community.github.io/mathematics_in_lean/) teaches how to prove theorems with Mathlib.
+
+> **NOTE:**
+>
 > - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[17\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
 > - Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s [*Logic and Proof*](https://leanprover-community.github.io/logic_and_proof/), free online, teaches [propositional logic](#def-propositional-logic), [first-order logic](#def-first-order-logic), sets, relations, functions and induction, first on paper and then in Lean.
+
+> **NOTE:**
+>
 > - Heather Macbeth’s [*The Mechanics of Proof*](https://hrmacbeth.github.io/math2001/), free online, teaches proof writing in Lean, from calculations through parity, divisibility, induction, functions, sets and relations.
 > - Prabhakar Ragde’s [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/), free online, has the reader build a small proof assistant in [Racket](https://racket-lang.org/), the language of the course labs.
-> - Lean is not the only proof assistant. [Isabelle](https://isabelle.in.tum.de) is another, with a simpler type system than Lean’s. In [“Why not just use Lean?”](https://lawrencecpaulson.github.io/2026/04/23/Why_not_Lean.html) (2026), Lawrence Paulson, one of Isabelle’s authors, traces computer-checked mathematics back to the 1960s, decades before Lean, and argues for proofs written for people to read. It is one author’s opinion, written for researchers who choose a proof assistant. Read it for its history, and skip the parts on type theory.
+
+> **NOTE:**
 >
-> Optional free browser games in which you prove theorems in Lean, with nothing to install, on the same server as the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4):
+> - Lean is not the only proof assistant. [Isabelle](https://isabelle.in.tum.de) is another, with a simpler type system than Lean’s. In [“Why not just use Lean?”](https://lawrencecpaulson.github.io/2026/04/23/Why_not_Lean.html) (2026), Lawrence Paulson, one of Isabelle’s authors, traces computer-checked mathematics back to the 1960s, decades before Lean, and argues for proofs written for people to read. It is one author’s opinion, written for researchers who choose a proof assistant. Read it for its history, and skip the parts on type theory.
+
+> **NOTE:**
+>
+> Several optional, free browser games ask you to prove [theorems](#def-theorem) in Lean, with nothing to install. They run on the same server as the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4).
 >
 > - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[17\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
 > - [A Lean Intro to Logic](https://adam.math.hhu.de/g/trequetrum/lean4game-logic) teaches constructive logic by introducing and eliminating each [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective), first with terms and then with tactics.
-> - [Knights And Knaves Game](https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game) poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean while you solve them.
-> - [Reintroduction to Proofs](https://adam.math.hhu.de/g/emilyriehl/reintroductiontoproofs) by Emily Riehl is an introduction to proofs in dependent type theory. Its [Verbose Lean edition](https://adam.math.hhu.de/g/emilyriehl/verbosereintroductiontoproofs) has the same levels, with the proofs written in controlled English.
-> - [Number Theory Game](https://adam.math.hhu.de/g/k88-b/numbertheorygame) covers divisibility and modular arithmetic, which the notes treat under [divisibility](../chapters/divisibility.llms.md#def-divides) and [congruence](../chapters/divisibility.llms.md#def-congruence).
+
+> **NOTE:**
 >
-> Free course materials on formal logic:
+> These optional, free [games](https://adam.math.hhu.de/) also teach [proofs](#def-proof) in Lean.
+>
+> - [Knights And Knaves Game](https://adam.math.hhu.de/g/jadabouhawili/knightsandknaves-lean4game) poses logic puzzles about people who always tell the truth or always lie, and teaches the basics of Lean as you go.
+> - [Reintroduction to Proofs](https://adam.math.hhu.de/g/emilyriehl/reintroductiontoproofs) by Emily Riehl is an introduction to proofs in dependent type theory. Its [Verbose Lean edition](https://adam.math.hhu.de/g/emilyriehl/verbosereintroductiontoproofs) has the same levels, with the proofs written in controlled English.
+> - [Number Theory Game](https://adam.math.hhu.de/g/k88-b/numbertheorygame) covers [divisibility](../chapters/divisibility.llms.md#def-divides) and modular arithmetic, which these notes treat under [congruence](../chapters/divisibility.llms.md#def-congruence).
+
+> **NOTE:**
 >
 > - Thomas Icard’s [Phil 150/250, Mathematical Logic course notes](https://web.stanford.edu/~icard/phil150) (Stanford) review sets, relations and functions, then cover propositional, modal and first-order logic.
 > - John Wilcox’s [logic handouts (archived copy)](http://web.archive.org/web/20260919135840/https://www.johnwilcox.org/logic.html) supplement the same Stanford course, with a handout per week on the syntax and semantics of propositional and first-order logic, natural deduction and metalogic.
 > - Eric Pacuit’s [Phil 151: First Order Logic](https://cs.stanford.edu/~epacuit/classes/phil151winter09.html) (Stanford, Winter 2009) posts a syllabus, a modal logic study guide and problem sets.
->
-> Courses at Western Washington University:
+
+> **NOTE:**
 >
 > - [PHIL 201, Logic I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166946) builds a symbolic language and a [formal proof](#def-formal-proof) system, and uses them to assess arguments.
 > - [PHIL 202, Logic II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164752) extends PHIL 201 to natural deduction with [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier), [predicates](../chapters/propositional-logic.llms.md#def-predicate), relations, and identity.
+
+> **NOTE:**
+>
 > - [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](../chapters/sets.llms.md#def-integers), [prime numbers](../chapters/contrapositive-contradiction.llms.md#def-prime), the Euclidean [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), and congruences. Amites Sarkar’s [Winter 2025 syllabus](https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf) describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.
+
+> **NOTE:**
+>
 > - [MATH 309, Introduction to Proof in Discrete Mathematics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165293) teaches proof writing through logic, sets, functions, [sequences](../chapters/functions.llms.md#def-sequence), counting, and graph theory. Its [course explorer page](https://morrison-lab.github.io/swc/course/MATH-309.html) lists its past offerings, and Branko Ćurgus’s [Winter 2019 course site](https://faculty.curgus.wwu.edu/Courses/309_201910/309.html) posts its daily topics and exercise lists.
 
 > **NOTE:**
