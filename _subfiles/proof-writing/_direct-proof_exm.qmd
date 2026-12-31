@@ -1,11 +1,11 @@
 :::{#exm-direct-proof}
 #### The square of an odd integer is odd
 
-Claim: if $n$ is an [odd](#def-odd) [integer](#def-integers),
-then $n^2$ is odd.
+This example proves that if $n$ is an [odd integer](#def-odd),
+then so is $n^2$.
 
-Since $n$ is odd,
-there is an integer $k$ with $n = 2k + 1$.
+By the [definition of odd](#def-odd),
+there is an [integer](#def-integers) $k$ with $n = 2k + 1$.
 Then
 
 $$
@@ -17,36 +17,15 @@ n^2
 && \text{(square of a sum)}
 \\&= 4k^2 + 4k + 1
 && \text{(arithmetic)}
-\\&= 2(2k^2 + 2k) + 1
+\\&= 2(2k^2 + 2k) + 1.
 && \text{(distributive law, read from right to left)}
 \ea
-$$
+$$ {#eq-direct-proof-square}
 
-and $2k^2 + 2k$ is an integer,
-because adding or multiplying [integers](#def-integers) gives an integer.
-So $n^2 = 2 \cd (\text{an integer}) + 1$, which is the definition of odd.
-For example,
+The number $2k^2 + 2k$ is an integer,
+because adding or multiplying integers gives an integer,
+so $n^2$ is [odd](#def-odd).
 
-$$
-\begin{aligned}
-n &= 7 \\
-&= 2 \cd 3 + 1
-\end{aligned}
-$$
-
-gives
-
-$$
-\begin{aligned}
-n^2 &= 49 \\
-&= 2 \cd 24 + 1,
-\end{aligned}
-$$
-
-and $2 \cd 3^2 + 2 \cd 3 = 24$.
-
-The proof above that
-[the sum of two even integers is even](#exm-proof)
-is also a [direct proof](#def-direct-proof).
+<!-- no-figure: the derivation is the display -->
 
 :::
