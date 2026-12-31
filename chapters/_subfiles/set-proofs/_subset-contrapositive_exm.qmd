@@ -1,19 +1,20 @@
 ::: {#exm-subset-contrapositive}
-#### A subset proof by contrapositive
+#### Two numbers that add up to more than 2
 
-Claim: $\set{(x, y) \in \reals \times \reals : x + y > 2} \subseteq \set{(x, y) \in \reals \times \reals : x > 1 \text{ or } y > 1}$.
+<!-- no-figure: the example only restates a claim as its contrapositive -->
+
 If two numbers add up to more than 2, at least one of them is more than 1.
+As a claim about [sets](#def-set), that is $L \subseteq R$, where
 
-We use the contrapositive outline of @rem-subset-template.
-Suppose $p \notin \set{(x, y) \in \reals \times \reals : x > 1 \text{ or } y > 1}$.
-If $p$ is not a pair of real numbers, then $p$ is not in the left-hand set either,
-since every element of that set is a pair of real numbers.
-Otherwise $p = (a, b)$ with $a$ and $b$ real, and "$a > 1$ or $b > 1$" is false.
-By @thm-de-morgan-disjunction, $a > 1$ is false and $b > 1$ is false, that is, $a \le 1$ and $b \le 1$, so $a + b \le 1 + 1 = 2$.
-So $p \notin \set{(x, y) \in \reals \times \reals : x + y > 2}$.
-So the left-hand set is a subset of the right-hand set.
+$$
+\ba
+L &= \set{(x, y) \in \reals \times \reals : x + y > 2}, \\
+R &= \set{(x, y) \in \reals \times \reals : x > 1 \text{ or } y > 1}.
+\ea
+$$ {#eq-sum-more-than-two}
 
-The contrapositive turns the conclusion "$x > 1$ or $y > 1$", which does not say which number is large,
-into the hypothesis "$a \le 1$ and $b \le 1$", which says something about both.
+The [conclusion](#def-conclusion) "$x > 1$ or $y > 1$" does not say which number is large.
+Its [negation](#def-not), "$x \le 1$ and $y \le 1$", says something about both,
+so we use the [contrapositive](#def-contrapositive) outline of @rem-subset-template-contrapositive.
 
 :::

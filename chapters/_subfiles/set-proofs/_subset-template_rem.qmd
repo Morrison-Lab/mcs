@@ -1,24 +1,17 @@
 ::: {#rem-subset-template}
-#### The shape of a subset proof
+#### The shape of a direct subset proof
 
-By @def-subset, $A \subseteq B$ means the conditional
+<!-- one-point-remark-ok: one outline and how its object is chosen -->
+
+By the [definition of a subset](#def-subset), $A \subseteq B$ means that the [conditional](#def-implication)
 "if $a \in A$, then $a \in B$" is true for every $a$.
-So a proof of $A \subseteq B$ is a proof of that conditional,
-either directly (@def-direct-proof):
+So a [direct proof](#def-direct-proof) of $A \subseteq B$ has this shape:
 
 > | Suppose $a \in A$.
 > | $\vdots$
 > | Therefore $a \in B$.
 > | So $A \subseteq B$.
 
-or by contrapositive (@def-proof-by-contrapositive):
-
-> | Suppose $a \notin B$.
-> | $\vdots$
-> | Therefore $a \notin A$.
-> | So $A \subseteq B$.
-
-The element $a$ is arbitrary: the proof may use only that $a \in A$ (or that $a \notin B$),
-nothing else about it.
+The [element](#def-element) $a$ is arbitrary: the [proof](#def-proof) may use only that $a \in A$.
 
 :::

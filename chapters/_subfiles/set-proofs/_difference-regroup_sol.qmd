@@ -1,28 +1,29 @@
 ::: {#sol-difference-regroup}
 
-A counterexample (@def-counterexample) is one choice of $A$, $B$ and $C$ for which the two sides differ.
-Let $A = B = C = \set{1}$.
-Then
+<!-- restated-ok: one counterexample to one claim, not a general result -->
+
+A [counterexample](#def-counterexample) is one choice of the three [sets](#def-set) for which the two sides differ.
+Let all three be $\set{1}$:
 
 $$
 \ba
 \setdiff{A}{\paren{\setdiff{B}{C}}}
 &= \setdiff{\set{1}}{\paren{\setdiff{\set{1}}{\set{1}}}}
+&& \text{(substitute)}
 \\&= \setdiff{\set{1}}{\emptyset}
+&& \text{(inner difference)}
 \\&= \set{1},
-\ea
-$$
-
-while
-
-$$
-\ba
+&& \text{(nothing is removed)}
+\\
 \setdiff{\paren{\setdiff{A}{B}}}{C}
 &= \setdiff{\paren{\setdiff{\set{1}}{\set{1}}}}{\set{1}}
+&& \text{(substitute)}
 \\&= \setdiff{\emptyset}{\set{1}}
+&& \text{(inner difference)}
 \\&= \emptyset.
+&& \text{(nothing to remove)}
 \ea
-$$
+$$ {#eq-difference-regroup}
 
 The two sides differ, so the claim is false.
 

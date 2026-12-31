@@ -1,26 +1,18 @@
 ::: {#exm-odd-forms}
 #### Two kinds of odd number
 
-Claim:
-$\set{4k + 1 : k \in \mathbb{Z}} \cup \set{4k + 3 : k \in \mathbb{Z}} = \set{2m + 1 : m \in \mathbb{Z}}$.
+<!-- no-figure: algebra on integers; nothing to plot -->
 
-($\subseteq$)
-Let $x$ be in the left-hand side.
-If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$.
-If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$.
-Both $2k$ and $2k + 1$ are integers (@rem-integer-closure),
-so either way $x$ is in the right-hand side.
+Let $F = \set{4k + 1 : k \in \bbZ} \cup \set{4k + 3 : k \in \bbZ}$
+and $O = \set{2m + 1 : m \in \bbZ}$, the [set](#def-set) of [odd](#def-odd) numbers.
+We claim that $F = O$, and prove $F \subseteq O$ first.
 
-($\supseteq$)
-Let $x = 2m + 1$ for some integer $m$.
-The integer $m$ is even or odd (@rem-integer-closure).
+Let $x \in F$.
 
-- If $m$ is even, then $m = 2j$ for some integer $j$ (@def-even-odd),
-  so $x = 2(2j) + 1 = 4j + 1$, and $x \in \set{4k + 1 : k \in \mathbb{Z}}$.
-- If $m$ is odd, then $m = 2j + 1$ for some integer $j$ (@def-odd),
-  so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in \set{4k + 3 : k \in \mathbb{Z}}$.
+- If $x = 4k + 1$ for some [integer](#def-integers) $k$, then $x = 2(2k) + 1$.
+- If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$.
 
-Either way, $x$ is in the left-hand side.
-So the two sets are equal (@thm-double-inclusion).
+The multipliers of 2 [are integers](#rem-integer-closure),
+so either way $x \in O$.
 
 :::
