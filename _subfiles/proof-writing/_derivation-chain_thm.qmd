@@ -17,56 +17,6 @@ The same holds with "at least" ($\ge$) and "greater than" ($>$) in place of "at 
 {{< slidebreak >}}
 
 ::: proof
-#### A rule for two steps in a row
-
-This [proof](#def-proof) of [the theorem on derivations](#thm-derivation-chain) uses a rule about two steps.
-For numbers $a$, $b$, and $c$, suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$,
-where $R$ and $S$ are each one of $=$, $\le$, and $<$.
-Then $\relates{T}{a}{c}$, where $T$ is
-
-- $<$ if $R$ or $S$ is $<$;
-- otherwise $\le$ if $R$ or $S$ is $\le$;
-- otherwise $=$.
-
-:::
-
-{{< slidebreak >}}
-
-::: proof
-#### The rule holds when a step is an equality
-
-Suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$.
-
-- If $R$ and $S$ are both $=$, then $a = c$ ([equalities are transitive](@mds:thm-equal-trans)).
-- If exactly one of $R$ and $S$ is $=$, replace $b$ by the equal [expression](#def-expression)
-  in the other [relation](#def-relation) ([substitution](@mds:thm-substitution)).
-  This substitution gives the other relation between $a$ and $c$.
-
-:::
-
-{{< slidebreak >}}
-
-::: proof
-#### The rule holds when both steps are inequalities
-
-Suppose that $\relates{R}{a}{b}$ and $\relates{S}{b}{c}$,
-where $R$ and $S$ are each $\le$ or $<$.
-Here $\le$ means $<$ or $=$ ([strict](@mds:def-strict-inequality) and [non-strict inequalities](@mds:def-non-strict-inequality)). <!-- check-forward-crossrefs: allow: the sentence says what the sign means; the links are further reading -->
-
-- If $a = b$ or $b = c$,
-  the rule for a step that is an equality applies.
-- Otherwise $a < b$ and $b < c$,
-  so $a < c$,
-  because $<$ is transitive on the [real numbers](#def-real-numbers).
-
-So $a < c$ if $R$ or $S$ is $<$,
-and $a \le c$ otherwise.
-
-:::
-
-{{< slidebreak >}}
-
-::: proof
 #### Extend the rule to the whole derivation
 
 For the first $j$ steps of the [derivation](#def-derivation) $E_0, \ldots, E_n$,
@@ -77,7 +27,7 @@ We show $\relates{T_j}{E_0}{E_j}$ by [induction](#def-proof-by-induction) on $j$
 
 - For $j = 0$, $T_0$ is $=$, and $E_0$ equals itself.
 - If $\relates{T_j}{E_0}{E_j}$,
-  then the step from $E_j$ to $E_{j+1}$ and the rule for two steps give $\relates{T_{j+1}}{E_0}{E_{j+1}}$.
+  then the step from $E_j$ to $E_{j+1}$ and [the rule for two steps](#lem-two-steps) give $\relates{T_{j+1}}{E_0}{E_{j+1}}$.
 
 :::
 
