@@ -52,18 +52,22 @@ Authoritative style guides:
 - `lean/` --- a Lake project of Verbose Lean 4 proofs that CI compiles (`.github/workflows/check-lean.yml`).
   It is a check beside the prose proofs, and no page shows it.
   Pin updates: run `lake update` in `lean/` and commit `lake-manifest.json`
-- `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
-  its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
+- `chapters/<topic>.qmd` --- one page per topic, a spine of headings, slide breaks, and includes.
+  The sidebar sections group the pages into chapters of these notes (called modules until [mcs#598](https://github.com/Morrison-Lab/mcs/issues/598), as in ifp and dsc),
+  and each wedge of the Dependency Tree is one of these chapters.
+  Call a file under `chapters/` a page in reader-facing text and in reviews.
+  The folder keeps its name, because page addresses are an interface.
+  Each page's units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
   (`chapters/functions.qmd` and `chapters/expressions-algorithms.qmd` are the exceptions:
   they have no units of their own and include only shared `_subfiles/` files;
   `functional-programming`, `relations`, `graphs`, `automata` and `trees` are redirects to fp and dsc)
 - `_subfiles/<topic>/` --- the shared basics moved here from `mds` (Morrison-Lab/mcs#60):
   logic and proof writing, sets, functions, induction, growth rates and the rest.
   The relation-property subfiles moved on to dsc, the only site that showed them.
-  The chapters include them (Morrison-Lab/mcs#246).
-  The old top-level reference pages (`sets.qmd`, `functions.qmd` and the rest) are now stubs that point to the chapters;
+  The pages under `chapters/` include them (Morrison-Lab/mcs#246).
+  The old top-level reference pages (`sets.qmd`, `functions.qmd`, and the rest) are now stubs that point to the pages under `chapters/`;
   keep them, since other sites link to their URLs and `anchor-landing.html` forwards those links by id
-  They are named `_<stem>_<type>.qmd`, like the chapter subfiles (`_big-o_def.qmd`).
+  They are named `_<stem>_<type>.qmd`, like the subfiles under `chapters/_subfiles/` (`_big-o_def.qmd`).
   They began as verbatim copies of the `mds` files, which are named `_<type>-<stem>.qmd`;
   the rename changed no content, so every `#id` survives
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
@@ -110,7 +114,7 @@ Authoritative style guides:
   Without it, every node link on the tree pointed at a missing page, as [mcs#390](https://github.com/Morrison-Lab/mcs/issues/390) reports.
   The preview workflow runs gha's `check_dependency_links.py` on the rendered site, read from gha's `v3` tag rather than copied here, and fails on a node link whose page or anchor the render lacks
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- [the knitr engine that runs `{racket}` chunks](https://github.com/Morrison-Lab/mcs/issues/131).
-  knitr and Quarto have no Racket engine, so a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include, to register it.
+  knitr and Quarto have no Racket engine, so a page with racket chunks includes `_racket-setup.qmd` once, after the macros include, to register it.
   [Vendored from `Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt/issues/257) by `.github/workflows/sync-site-scaffolding.yml`;
   do not edit them here, edit them in qwt.
   Each chunk runs in a fresh `racket` process that first replays the page's earlier racket chunks silently,
@@ -118,7 +122,7 @@ Authoritative style guides:
   the page then shows the value of each top-level form as the Racket REPL prints it, prefixed with `;`.
   A chunk that raises an error stops the render unless it sets `#| error: true`;
   `.lintr.R` registers the engine name too, because lintr lints a chunk with an engine knitr does not know as R
-- `_extensions/Morrison-Lab/course-notes/` --- HTML only: adds a "WWU courses" note to the end of a chapter page,
+- `_extensions/Morrison-Lab/course-notes/` --- HTML only: adds a "WWU courses" note to the end of a page under `chapters/`,
   listing the courses whose topics link to the page's topics
   (from [`Morrison-Lab/course-notes`](https://github.com/Morrison-Lab/course-notes), which ifp and dsc vendor too;
   update it with `quarto add Morrison-Lab/course-notes`, not by hand).
@@ -170,7 +174,7 @@ Key points:
 - **Local preview**: `quarto preview` (live reload).
   Full build: `quarto render`.
   When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
-- **Racket**: rendering a chapter with `{racket}` chunks needs `racket` on `PATH`
+- **Racket**: rendering a page with `{racket}` chunks needs `racket` on `PATH`
   (Debian/Ubuntu: `apt-get install racket`; the preview, publish and Copilot setup workflows install it).
   Write Racket code that a page shows as a `{racket}` chunk, not a plain `racket` fence,
   and show what it returns through the chunk's output rather than typing the value in the prose.
