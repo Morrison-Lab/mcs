@@ -1,0 +1,13 @@
+::: {#rem-doubling-step}
+#### Checking values cannot prove the pattern
+
+The doubling step of @sol-flag-combinations goes from any number $n$ of options to $n + 1$.
+That suggests that $n$ options have $2^n$ combinations for every [positive integer](#def-positive-integer) $n$.
+Checking more values of $n$ cannot show that for every $n$.
+A program with 64 options has $2^{64}$ combinations,
+more than anyone could write out.
+A [proof by induction](#def-proof-by-induction) turns the doubling step,
+together with the case $n = 1$,
+into a [proof](#def-proof) for every $n$.
+
+:::

@@ -1,0 +1,27 @@
+:::{#exm-induction-sum-algebra}
+#### Terms that go up by 3: reaching the goal
+
+The last line of @eq-induction-sum-step equals the right side of $P(n)$:
+
+$$
+\ba
+& \frac{(n-1)(3n - 2)}{2} + (3n - 1)
+\\
+&= \frac{(n-1)(3n - 2) + 2(3n - 1)}{2}
+&& \text{(common denominator)}
+\\
+&= \frac{(3n^2 - 5n + 2) + (6n - 2)}{2}
+&& \text{(distributive law)}
+\\
+&= \frac{3n^2 + n}{2}
+&& \text{(combine like terms)}
+\\
+&= \frac{n(3n + 1)}{2}.
+&& \text{(factor out } n \text{)}
+\ea
+$$ {#eq-induction-sum-algebra}
+
+So $P(n)$ holds, and [induction](#def-proof-by-induction) proves the claim of @exm-induction-sum.
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::

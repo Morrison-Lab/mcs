@@ -1,0 +1,34 @@
+:::{#exm-strong-induction-step}
+#### The Fibonacci bound: the step
+
+Continuing from @exm-strong-induction,
+let $n \ge 3$, and suppose $P(k)$ holds for every [integer](#def-integers) $k \ge 1$ with $k < n$.
+Then $F_{n-1} < 2^{n-1}$ and $F_{n-2} < 2^{n-2}$,
+since $n - 1$ and $n - 2$ are both such $k$.
+Therefore
+
+$$
+\ba
+F_n
+&= F_{n-1} + F_{n-2}
+&& \text{(definition of } F_n \text{, since } n \ge 3 \text{)}
+\\
+&< 2^{n-1} + 2^{n-2}
+&& \text{(strong induction hypothesis, twice)}
+\\
+&< 2^{n-1} + 2^{n-1}
+&& \text{(} 2^{n-2} < 2^{n-1} \text{)}
+\\
+&= 2 \cdot 2^{n-1}
+&& \text{(} a + a = 2a \text{)}
+\\
+&= 2^n,
+&& \text{(} 2 \cdot 2^{n-1} = 2^n \text{)}
+\ea
+$$ {#eq-fibonacci-bound-step}
+
+which is $P(n)$.
+So [strong induction](#def-strong-induction) proves $F_n < 2^n$ for every [positive integer](#def-positive-integer) $n$.
+
+<!-- no-figure: an induction proof; the inequalities are the display -->
+:::

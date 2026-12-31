@@ -1,0 +1,23 @@
+:::{#exm-induction-sum-base}
+#### Terms that go up by 3: the base case
+
+The [base case](#def-proof-by-induction) for @exm-induction-sum is $P(1)$,
+which is @eq-induction-sum with $n = 1$.
+The sum on its left side has one term, $3 \cdot 1 - 1$, which is $2$.
+Its right side is
+
+$$
+\ba
+\frac{1\,(3 \cdot 1 + 1)}{2}
+&= \frac{4}{2}
+&& \text{(} 3 \cdot 1 + 1 = 4 \text{)}
+\\
+&= 2.
+&& \text{(} \tfrac{4}{2} = 2 \text{)}
+\ea
+$$ {#eq-induction-sum-base-right}
+
+So $P(1)$ holds.
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::

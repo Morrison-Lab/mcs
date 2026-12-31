@@ -1,0 +1,26 @@
+:::{#exm-induction-sum-hypothesis}
+#### Terms that go up by 3: using the hypothesis
+
+Let $n \ge 2$ be an [integer](#def-integers),
+and suppose $P(n - 1)$ from @exm-induction-sum,
+where $3(n-1) + 1 = 3n - 2$:
+
+$$
+\sumto{i}{n-1} (3i - 1) = \frac{(n-1)(3n - 2)}{2}.
+$$ {#eq-induction-sum-hypothesis}
+
+Then
+
+$$
+\ba
+\sumin (3i - 1)
+&= \sumto{i}{n-1} (3i - 1) + (3n - 1)
+&& \text{(split off the last term)}
+\\
+&= \frac{(n-1)(3n - 2)}{2} + (3n - 1).
+&& \text{(induction hypothesis)}
+\ea
+$$ {#eq-induction-sum-step}
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::

@@ -1,0 +1,14 @@
+::: {#rem-hypothesis-assumes-claim}
+#### A common mistake: the hypothesis assumes the whole claim
+
+"Assume that $P(n)$ holds for every $n$" assumes what the [proof](#def-proof) is meant to show.
+Instead let $k \ge n_0$ be an [integer](#def-integers),
+where $n_0$ is the first $n$ the claim covers,
+and assume $P(k)$ for that $k$ only.
+
+For the same reason, $P(n)$ should not say "for every $n$" inside it:
+$n$ is the variable that the claim ranges over, <!-- check-term-links: allow: "ranges" is a verb here, not the range of a function -->
+and the [inductive step](#def-proof-by-induction) fixes one value $k$ of it.
+
+<!-- one-point-remark-ok: both paragraphs are the same mistake, a claim for every n in the wrong place -->
+:::

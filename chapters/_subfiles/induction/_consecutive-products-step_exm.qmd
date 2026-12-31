@@ -1,0 +1,21 @@
+::: {#exm-consecutive-products-step}
+#### A sum of products of neighbors: the inductive step
+
+To prove the goal of @exm-consecutive-products-goal, start from its left side:
+
+$$
+\ba
+& 1 \cdot 2 + \cdots + k(k + 1) + (k + 1)(k + 2)
+\\&= \frac{k(k + 1)(k + 2)}{3} + (k + 1)(k + 2)
+&& \text{(induction hypothesis)}
+\\&= \frac{k(k + 1)(k + 2) + 3(k + 1)(k + 2)}{3}
+&& \text{(common denominator)}
+\\&= \frac{(k + 1)(k + 2)(k + 3)}{3}.
+&& \text{(factor out } (k + 1)(k + 2) \text{)}
+\ea
+$$ {#eq-consecutive-products-step}
+
+So the goal $P(k + 1)$ holds, and [induction](#def-proof-by-induction) proves the claim.
+
+<!-- no-figure: an induction proof; the sums are the display -->
+:::
