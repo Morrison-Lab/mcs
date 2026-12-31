@@ -3,8 +3,8 @@
 <!-- no-figure: the table of checks is the display -->
 
 The steps of the [derivation](#def-derivation) in @exm-derivation are $=$, $\ge$, and $>$,
-so [the theorem on derivations](#thm-derivation-chain) says that its first line is greater than its last.
-The table checks both claims at three values of $x$.
+so [the theorem on derivations](#thm-derivation-chain) says that line 0 is greater than line 3.
+The table checks each step, and then the theorem's claim.
 
 ```{r}
 #| label: derivation-chain-steps
@@ -13,10 +13,10 @@ with(
   lines,
   data.frame(
     x = x,
-    equal = line_0 == line_1,
-    geq = line_1 >= line_2,
-    greater = line_2 > line_3,
-    first_last = line_0 > line_3
+    step_1 = line_0 == line_1,
+    step_2 = line_1 >= line_2,
+    step_3 = line_2 > line_3,
+    claim = line_0 > line_3
   )
 )
 ```
