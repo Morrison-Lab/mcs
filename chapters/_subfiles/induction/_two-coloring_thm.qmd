@@ -1,0 +1,56 @@
+::: {#thm-two-coloring}
+#### Two colors are enough for the regions between lines
+<!-- check-result-titles: allow-statement: the claim is about regions and colors, and has no formula -->
+
+Let $n$ be a [non-negative integer](#def-nonnegative-integers).
+However $n$ different lines are drawn in the plane,
+each region that they cut the plane into can be given one of two colors
+so that no two regions that share a side have the same color.
+Two regions that meet only at a point do not share a side.
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+We use [induction](#def-proof-by-induction), following @rem-induction-template with $n_0 = 0$.
+Let $P(n)$ be the [statement](#def-proposition) that the regions made by any $n$ different lines can be colored in this way.
+
+**[Base case](#def-proof-by-induction).**
+With $0$ lines the whole plane is one region, so either color works.
+
+**Inductive step.**
+Let $k \ge 0$ be an [integer](#def-integers), and suppose $P(k)$.
+Take any $k + 1$ different lines, and choose one of them, $L$.
+Remove $L$.
+By the [induction hypothesis](#def-proof-by-induction) $P(k)$,
+the regions made by the other $k$ lines can be colored so that no two regions that share a side have the same color.
+
+Now put $L$ back.
+It cuts some regions in two, and each piece keeps the color of the region it came from.
+Then swap the two colors everywhere on one side of $L$, and leave the other side alone.
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="continued"}
+
+Let two regions share a side.
+That side lies on one of the $k + 1$ lines.
+
+- **The side lies on $L$.**
+  The two regions are pieces of the same old region, on opposite sides of $L$.
+  They had the same color, and exactly one of them was swapped,
+  so now their colors differ.
+- **The side lies on another line.**
+  The two regions are on the same side of $L$,
+  and they come from two old regions that share a side, so their colors differed.
+  Either both were swapped or neither was,
+  so their colors still differ.
+
+So $P(k + 1)$ holds,
+and by [induction](#def-proof-by-induction) $P(n)$ holds for every [non-negative integer](#def-nonnegative-integers) $n$.
+
+:::

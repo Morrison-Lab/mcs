@@ -1,0 +1,81 @@
+::: {#sol-recolor-third-line}
+
+In @exr-recolor-third-line, the line $L$ cuts three of the four regions in two.
+The two pieces of a cut region share a side on $L$, and they have the same color.
+To fix the coloring, swap blue and orange everywhere on one side of $L$, as in @fig-recolor-third-line.
+The two pieces of each cut region then have different colors.
+Regions that share a side on one of the first two lines still have different colors,
+because both of them were swapped or neither was.
+
+::: {#fig-recolor-third-line}
+
+```{r}
+#| label: recolor-third-line-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.7
+#| fig-alt: >-
+#|   Three square panels. In the first, two crossing lines make four
+#|   regions, colored blue and orange so that neighbors differ. In the
+#|   second, a dashed third line cuts three of the regions in two, and
+#|   the two pieces of each one have the same color. In the third, the
+#|   colors above the dashed line are swapped, and all seven regions
+#|   differ from their neighbors.
+
+steps <- c("1. Without the line", "2. Put the line back", "3. Swap above it")
+cells <- seq(-0.995, 0.995, by = 0.01)
+plane <- expand.grid(x = cells, y = cells, step = steps)
+
+above_first <- plane$y > 0.8 * plane$x + 0.1
+above_second <- plane$y > -1.2 * plane$x + 0.1
+above_third <- plane$y > 0.15 * plane$x - 0.4
+swapped <- plane$step == steps[3] & above_third
+plane$color <- xor(xor(above_first, above_second), swapped)
+
+two_lines <- data.frame(slope = c(0.8, -1.2), intercept = c(0.1, 0.1))
+third_line <- data.frame(slope = 0.15, intercept = -0.4, step = steps[2:3])
+
+two_coloring_plot <- ggplot2::ggplot(plane) +
+  ggplot2::geom_raster(ggplot2::aes(x = x, y = y, fill = color)) +
+  ggplot2::geom_abline(
+    data = two_lines,
+    ggplot2::aes(slope = slope, intercept = intercept)
+  ) +
+  ggplot2::geom_abline(
+    data = third_line,
+    ggplot2::aes(slope = slope, intercept = intercept),
+    linetype = "dashed", linewidth = 0.9
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(step)) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "#9AD0F0", "TRUE" = "#F0B840"), guide = "none"
+  ) +
+  ggplot2::coord_equal(expand = FALSE) +
+  ggplot2::theme_void(base_size = 11) +
+  ggplot2::theme(
+    panel.spacing = ggplot2::unit(1, "lines"),
+    strip.text = ggplot2::element_text(margin = ggplot2::margin(b = 4))
+  )
+
+two_coloring_plot
+```
+
+Coloring the regions that three lines make.
+Blue and orange are the two colors, and the dashed line is the third line, $L$.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: recolor-third-line-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
