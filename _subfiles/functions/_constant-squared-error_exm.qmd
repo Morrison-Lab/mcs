@@ -1,0 +1,18 @@
+:::{#exm-constant-squared-error}
+#### Constants of a squared error
+
+<!-- no-figure: the point is which symbols are arguments; a plot of the error would not show it -->
+
+Fit a line with intercept $\intcoef$ and slope $\coef{1}$ to $n$ points
+$(\predvar_1, \outvar_1), \ldots, (\predvar_n, \outvar_n)$.
+The [squared error](https://en.wikipedia.org/wiki/Residual_sum_of_squares) is the [function](#def-function)
+
+$$
+\lossf{\intcoef, \coef{1}} = \sumin (\outvar_i - (\intcoef + \coef{1} \predvar_i))^2.
+$$ {#eq-squared-error-constants}
+
+- Its [arguments](#def-argument) are $\intcoef$ and $\coef{1}$,
+  so they are not [constants](#def-constant) of $\loss$.
+- The data and their count $n$ are constants of $\loss$.
+
+:::
