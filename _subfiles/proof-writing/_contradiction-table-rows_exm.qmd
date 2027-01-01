@@ -1,0 +1,12 @@
+:::{#exm-contradiction-table-rows}
+#### Counting rows in the table for a proof by contradiction
+
+<!-- no-figure: @exm-proof-by-contradiction-truth-table prints the table that this example counts -->
+
+@thm-proof-by-contradiction assumes that $\neg P \Rightarrow Q$ is true and that $Q$ is false.
+Both hold in `{r} sum(tt$hypotheses_hold)` of the `{r} nrow(tt)` rows
+of the table in @exm-proof-by-contradiction-truth-table,
+and in `{r} sum(tt$hypotheses_hold & tt$P)` of them $P$ is true.
+So $P$ is true in every row where both assumptions hold.
+
+:::

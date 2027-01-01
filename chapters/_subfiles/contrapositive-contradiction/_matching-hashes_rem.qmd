@@ -1,0 +1,15 @@
+::: {#rem-matching-hashes}
+#### Matching hashes do not prove that two files are the same
+
+<!-- one-point-remark-ok: one fact and the reason that downloads can still be checked -->
+
+"If two files have the same hash, then they have the same bytes" is the [converse](#def-converse)
+of "if two files have the same bytes, then they have the same hash",
+not its [contrapositive](#def-contrapositive). <!-- check-forward-crossrefs: allow: a warm-up that motivates the section defining the term -->
+A [conditional](#def-implication) can be true when its converse is false.
+
+Checking a download relies on a separate fact about SHA-256:
+no practical method is known for finding two different files with the same hash
+(SHA-256 is [collision resistant](https://en.wikipedia.org/wiki/Collision_resistance)).
+
+:::

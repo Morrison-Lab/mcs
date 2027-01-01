@@ -11,13 +11,5 @@ so the bytes cannot be the same.
 That step uses the [contrapositive](#def-contrapositive) of the [conditional](#def-implication), <!-- check-forward-crossrefs: allow: a warm-up that motivates the section defining the term -->
 "if the hashes differ, then the bytes differ",
 which is true whenever the conditional is.
-The [Proof by contrapositive](#sec-proof-by-contrapositive) section below builds on that fact.
-
-Matching hashes would not prove that the files are the same in the same way.
-"Same hash, so same bytes" is the [converse](#def-converse) of the conditional,
-not its contrapositive.
-Checking a download relies on a separate fact about SHA-256:
-no practical method is known for finding two different files with the same hash
-(SHA-256 is [collision resistant](https://en.wikipedia.org/wiki/Collision_resistance)).
 
 :::
