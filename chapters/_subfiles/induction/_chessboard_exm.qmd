@@ -1,0 +1,54 @@
+::: {#exm-chessboard}
+#### A chessboard
+
+A chessboard has $7$ vertical and $7$ horizontal lines inside it.
+Extended in both directions, they are $14$ different lines that cut the plane into $8 \cdot 8 = 64$ regions.
+[Two colors are enough](#thm-two-coloring) for these regions,
+and the usual pattern of the board, in @fig-chessboard, is one such coloring.
+
+::: {#fig-chessboard}
+
+```{r}
+#| label: chessboard-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.7
+#| fig-alt: >-
+#|   An 8 by 8 grid of cells, colored blue and orange in turn, so that
+#|   cells that share a side have different colors.
+
+cells <- expand.grid(column = 1:8, row = 1:8)
+cells$color <- (cells$column + cells$row) %% 2 == 0
+
+chessboard_plot <- ggplot2::ggplot(cells) +
+  ggplot2::aes(x = column, y = row, fill = color) +
+  ggplot2::geom_tile() +
+  ggplot2::geom_vline(xintercept = 1:7 + 0.5) +
+  ggplot2::geom_hline(yintercept = 1:7 + 0.5) +
+  ggplot2::scale_fill_manual(
+    values = c("FALSE" = "#9AD0F0", "TRUE" = "#F0B840"), guide = "none"
+  ) +
+  ggplot2::coord_equal(expand = FALSE) +
+  ggplot2::theme_void()
+
+chessboard_plot
+```
+
+The $64$ regions of a chessboard, with blue and orange as the two colors.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: chessboard-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
