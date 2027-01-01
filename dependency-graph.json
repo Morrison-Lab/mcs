@@ -100,6 +100,10 @@
      "title": "Mathematical Induction"
     },
     {
+     "page": "induction-arbitrary-case",
+     "title": "Induction on Arbitrary Cases"
+    },
+    {
      "page": "loop-invariants",
      "title": "Loop Invariants"
     },
@@ -139,6 +143,16 @@
  "groupNoun": "chapter",
  "nodes": [
   {
+   "id": "mcs/asymptotic-notation#def-best-case",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-best-case",
+   "kind": "def",
+   "title": "Best-case running time",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "mcs/asymptotic-notation#def-big-o",
    "site": "mcs",
    "page": "asymptotic-notation",
@@ -176,7 +190,7 @@
    "kind": "def",
    "title": "Little-o (dominates)",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "mcs/asymptotic-notation#def-witness",
@@ -196,7 +210,7 @@
    "kind": "thm",
    "title": "L'H\u00f4pital's rule: if $F'(x) / G'(x) \\to L$, then $F(x) / G(x) \\to L$",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "mcs/asymptotic-notation#thm-limit-test",
@@ -206,7 +220,7 @@
    "kind": "thm",
    "title": "Limit test: a finite limit of $\\abs{f(n)} / \\abs{g(n)}$ makes $f(n) = O(g(n))$",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "mcs/asymptotic-notation#thm-sum-rule",
@@ -216,7 +230,7 @@
    "kind": "thm",
    "title": "Sums of big-O functions",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "mcs/cardinality#def-cardinality",
@@ -1437,6 +1451,16 @@
    "title": "Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "mcs/induction-arbitrary-case#thm-two-coloring",
+   "site": "mcs",
+   "page": "induction-arbitrary-case",
+   "div": "thm-two-coloring",
+   "kind": "thm",
+   "title": "Two colors are enough for the regions between lines",
+   "external": false,
+   "position": 0
   },
   {
    "id": "mcs/loop-invariants#def-correct-algorithm",
@@ -2951,6 +2975,18 @@
  ],
  "edges": [
   [
+   "mcs/asymptotic-notation#def-best-case",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/asymptotic-notation#def-best-case",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/asymptotic-notation#def-best-case",
+   "mcs/functions#def-function"
+  ],
+  [
    "mcs/asymptotic-notation#def-big-o",
    "mcs/functions#def-function"
   ],
@@ -4381,6 +4417,10 @@
   [
    "mcs/induction#thm-fundamental-arithmetic",
    "mcs/sets#def-integers"
+  ],
+  [
+   "mcs/induction-arbitrary-case#thm-two-coloring",
+   "mcs/sets#def-nonnegative-integers"
   ],
   [
    "mcs/loop-invariants#def-correct-algorithm",

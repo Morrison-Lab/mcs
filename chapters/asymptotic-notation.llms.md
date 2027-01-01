@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2026-12-31 14:27:46 (PST)
+Last modified: 2026-12-31 16:14:57 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -39,7 +39,9 @@ flowchart TB
 >
 > Kameron Decker Harris’s Fall 2026 lecture notes and the course calendar choose the topics of this chapter. Those notes name [recurrence relations](../chapters/recurrences-growth.llms.md#def-recurrence-relation) and order of growth as the topics after [recursive algorithms](../chapters/recursion.llms.md#def-recursive-algorithm). Recurrence relations are on the [Recurrence Relations](../chapters/recurrences-growth.llms.md) page, and common growth rates on the [Growth Rates](../chapters/growth-rates.llms.md) page.
 >
-> Everything on this page is new: the exercises, the examples, the [theorems](../chapters/direct-proof.llms.md#def-theorem), and their [proofs](../chapters/direct-proof.llms.md#def-proof). The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `pal` comes from an earlier chapter of these notes.
+> The distinction in [Remark 3](#rem-worst-case-bound) is adapted from the [Common Misunderstandings](https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/AnalMisunderstanding.html) page of the online textbook by OpenDSA Project Contributors [\[1\]](#ref-opendsa2026cs3), with new wording and a new example. The page is Copyright (c) 2012-2020 by the OpenDSA Project Contributors, and is distributed under an [MIT license](https://opendsa-server.cs.vt.edu/home/license).
+>
+> Everything else on this page is new: the exercises, the examples, the [theorems](../chapters/direct-proof.llms.md#def-theorem), and their [proofs](../chapters/direct-proof.llms.md#def-proof). The [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm) `pal` comes from an earlier chapter of these notes.
 
 > **NOTE:**
 >
@@ -69,11 +71,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-O](https://en.wikipedia.org/wiki/Big-O)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), [\[2, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
+> **Definition 1 (Big-O)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-O](https://en.wikipedia.org/wiki/Big-O)** of $g(n)$ [\[2\]](#ref-wikipedia_big_o_notation), [\[3, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = O(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most a fixed multiple $c$ of the absolute value of $g(n)$. The “there exist” is an [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier), and the “for every” is a [universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier).
 
 > **NOTE:**
 >
-> MIT’s 6.042J bounds sums and introduces asymptotic notation in [Lecture 13: Sums and Asymptotics](https://www.youtube.com/watch?v=X9eErxRjQEI) (84 min) [\[3\]](#ref-leighton2010mcs).
+> MIT’s 6.042J bounds sums and introduces asymptotic notation in [Lecture 13: Sums and Asymptotics](https://www.youtube.com/watch?v=X9eErxRjQEI) (84 min) [\[4\]](#ref-leighton2010mcs).
 
 > **NOTE:**
 >
@@ -282,11 +284,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (The equals sign in big-O notation is one-way). $O(g(n))$ stands for the set of functions that are big-O of $g(n)$ ([Definition 1](#def-big-o)), and $f(n) = O(g(n))$ says that $f$ belongs to that set. Cormen et al. [\[4, Sec. 3.1\]](#ref-cormen2009introduction) write $f(n) = O(g(n))$ to mean that $f(n)$ is a member of the set $O(g(n))$. So $n = O(n^2)$ is true. But $n^2 = O(n)$ is false, and the statement cannot be read from right to left.
+> *Remark 2* (The equals sign in big-O notation is one-way). $O(g(n))$ stands for the set of functions that are big-O of $g(n)$ ([Definition 1](#def-big-o)), and $f(n) = O(g(n))$ says that $f$ belongs to that set. Cormen et al. [\[5, Sec. 3.1\]](#ref-cormen2009introduction) write $f(n) = O(g(n))$ to mean that $f(n)$ is a member of the set $O(g(n))$. So $n = O(n^2)$ is true. But $n^2 = O(n)$ is false, and the statement cannot be read from right to left.
 
 > **NOTE:**
 >
-> **Definition 3 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Omega](https://en.wikipedia.org/wiki/Big_O_notation#Family_of_Bachmann%E2%80%93Landau_notations)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. As for big-O, such $c$ and $N$ are a pair of witnesses ([Definition 2](#def-witness)) for $f(n) = \Omega(g(n))$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 1](#def-big-o).
+> **Definition 3 (Big-Omega)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Omega](https://en.wikipedia.org/wiki/Big_O_notation#Family_of_Bachmann%E2%80%93Landau_notations)** of $g(n)$ [\[2\]](#ref-wikipedia_big_o_notation), written $f(n) = \Omega(g(n))$, when there exist a [real number](../chapters/sets.llms.md#def-real-numbers) $c > 0$ and a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \ge c \, |g(n)|.$$ In words, from some point $N$ on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at least a fixed positive multiple $c$ of the absolute value of $g(n)$. As for big-O, such $c$ and $N$ are a pair of witnesses ([Definition 2](#def-witness)) for $f(n) = \Omega(g(n))$. Dividing by $c$ shows that $f(n) = \Omega(g(n))$ exactly when $g(n) = O(f(n))$ in the sense of [Definition 1](#def-big-o).
 
 > **NOTE:**
 >
@@ -369,7 +371,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 4 (Big-Theta)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Theta](https://en.wikipedia.org/wiki/Big-Theta)** of $g(n)$ [\[1\]](#ref-wikipedia_big_o_notation), written $f(n) = \Theta(g(n))$, when both $f(n) = O(g(n))$ ([big-O](#def-big-o)) and $f(n) = \Omega(g(n))$ ([big-Omega](#def-big-omega)). In words, $f(n)$ and $g(n)$ are within fixed multiples of each other, from some point on.
+> **Definition 4 (Big-Theta)** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **[big-Theta](https://en.wikipedia.org/wiki/Big-Theta)** of $g(n)$ [\[2\]](#ref-wikipedia_big_o_notation), written $f(n) = \Theta(g(n))$, when both $f(n) = O(g(n))$ ([big-O](#def-big-o)) and $f(n) = \Omega(g(n))$ ([big-Omega](#def-big-omega)). In words, $f(n)$ and $g(n)$ are within fixed multiples of each other, from some point on.
 
 > **NOTE:**
 >
@@ -474,12 +476,71 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Little-o (dominates))** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **little-o** of $g(n)$ [\[2, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = o(g(n))$, when, for every [real number](../chapters/sets.llms.md#def-real-numbers) $\varepsilon> 0$, there exists a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le \varepsilon\, |g(n)|.
-> \tag{1}$$ In words, from some point on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most any fixed fraction $\varepsilon$ of the absolute value of $g(n)$, however small. When $f(n) = o(g(n))$, we also say that $g(n)$ **dominates** $f(n)$.
+> **Definition 5 (Best-case running time)** Fix, for an [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), the size of an [input](../chapters/functions.llms.md#def-argument) and what one step is ([Remark: The size of an input and a step](../chapters/recurrences-growth.llms.md#rem-size-step)). Let $s(x)$ be the number of steps that the algorithm takes on the input $x$. The **best-case running time** of the algorithm is the [function](../chapters/functions.llms.md#def-function) $B$ whose value $B(n)$ is the smallest number of steps that the algorithm takes on any input of size $n$ [\[6\]](#ref-wikipedia_best_worst_average_case):
+>
+> $$B(n) = \min {\mathopen{}\left\{s(x) : x \text{ is an input of size } n\right\}\mathclose{}}.
+> \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 14 (A cubic dominates a quadratic)**  
+> *Remark 3* (The worst case is not an upper bound).
+>
+> The [running time](../chapters/recurrences-growth.llms.md#def-running-time) $T(n)$ is the largest number of steps on any [input](../chapters/functions.llms.md#def-argument) of size $n$, so it is also called the worst-case running time. The worst case and an [upper bound](#def-big-o) answer different questions:
+>
+> - **Which [function](../chapters/functions.llms.md#def-function) are we measuring?** The worst case $T$ and the [best case](#def-best-case) $B$ are two functions of $n$.
+> - **What do we know about how fast that function grows?** [Big-O](#def-big-o) gives an upper bound, [big-Omega](#def-big-omega) gives a [lower bound](#def-big-omega), and [big-Theta](#def-big-theta) gives both.
+>
+> Each kind of bound can describe either function, so a lower bound on the worst case says nothing about the best case.
+
+> **NOTE:**
+>
+> **Example 14 (The best and worst cases of `pal`)** By [Example: The running time of `pal`](../chapters/recurrences-growth.llms.md#exm-pal-running-time), the worst case of `pal` is $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ calls. It has an [upper bound](#def-big-o), $T(n) = O(n)$, by [Example 1](#exm-pal-big-o). It also has a [lower bound](#def-big-omega), $T(n) = \Omega(n)$, because $\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1 > n / 2$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$. So $T(n) = \Theta(n)$.
+>
+> In the [best case](#def-best-case), `pal` returns without calling itself. It does so for every [string](../chapters/recursion.llms.md#def-string) with $n \le 1$, and for a string of any size $n \ge 2$ whose first and last symbols differ, such as `ab`. So $B(n) = 1$ for every $n$, and $B(n) = \Theta(1)$. The best case is not the smallest [input](../chapters/functions.llms.md#def-argument): there is a best case for each size $n$. [Figure 7](#fig-pal-best-case) plots both [functions](../chapters/functions.llms.md#def-function).
+>
+> [![Two sets of points over n from 1 to 12. The worst case T(n), in orange, rises by one at every even n, from 1 at n = 1 to 7 at n = 12. The best case B(n), in blue, stays at 1.](asymptotic-notation_files/figure-html/pal-best-case-plot-1.png)](asymptotic-notation_files/figure-html/pal-best-case-plot-1.png "Figure 7: The largest and smallest numbers of calls of pal on a string of n symbols.")
+>
+> Figure 7: The largest and smallest numbers of calls of `pal` on a [string](../chapters/recursion.llms.md#def-string) of $n$ symbols.
+>
+> Show code
+>
+> ``` downlit
+> sizes <- 1:12
+> cases <- rbind(
+>   data.frame(n = sizes, calls = sizes %/% 2 + 1, case = "Worst case, T(n)"),
+>   data.frame(n = sizes, calls = 1, case = "Best case, B(n)")
+> )
+> cases$case <- factor(cases$case, levels = unique(cases$case))
+>
+> best_case_plot <- ggplot2::ggplot(cases) +
+>   ggplot2::aes(x = n, y = calls, colour = case, shape = case) +
+>   ggplot2::geom_point(size = 2.5) +
+>   ggplot2::scale_colour_manual(
+>     values = c("Worst case, T(n)" = "#D55E00", "Best case, B(n)" = "#0072B2")
+>   ) +
+>   ggplot2::scale_x_continuous(
+>     breaks = seq(2, 12, by = 2) # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::scale_y_continuous(
+>     breaks = 1:7, # check-unexplained-choices: allow
+>     limits = c(0, 7)
+>   ) +
+>   ggplot2::labs(
+>     x = "Length of the string, n", y = "Calls", colour = NULL, shape = NULL
+>   ) +
+>   ggplot2::theme_minimal()
+>
+> best_case_plot
+> ```
+
+> **NOTE:**
+>
+> **Definition 6 (Little-o (dominates))** Let $f$ and $g$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). Then $f(n)$ is **little-o** of $g(n)$ [\[3, Sec. 0.3\]](#ref-arora2009computational), written $f(n) = o(g(n))$, when, for every [real number](../chapters/sets.llms.md#def-real-numbers) $\varepsilon> 0$, there exists a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N$ such that, for every integer $n \ge N$, $$|f(n)| \le \varepsilon\, |g(n)|.
+> \tag{2}$$ In words, from some point on, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $f(n)$ is at most any fixed fraction $\varepsilon$ of the absolute value of $g(n)$, however small. When $f(n) = o(g(n))$, we also say that $g(n)$ **dominates** $f(n)$.
+
+> **NOTE:**
+>
+> **Example 15 (A cubic dominates a quadratic)**  
 >
 > Let $f(n) = n^2$ and $g(n) = n^3$, and let $\varepsilon> 0$. Choose a [positive integer](../chapters/sets.llms.md#def-positive-integer) $N \ge 1 / \varepsilon$. For every integer $n \ge N$,
 >
@@ -500,17 +561,17 @@ flowchart TB
 > &= \varepsilon\, |g(n)|.
 > && \text{(} n^3 \ge 0 \text{)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
-> So for every $\varepsilon> 0$ there is such an $N$, and $n^2 = o(n^3)$ by [Definition 5](#def-little-o): $n^3$ dominates $n^2$.
+> So for every $\varepsilon> 0$ there is such an $N$, and $n^2 = o(n^3)$ by [Definition 6](#def-little-o): $n^3$ dominates $n^2$.
 
 > **NOTE:**
 >
-> **Example 15 (Plotting the ratio** $n^2 / n^3$) [Figure 7](#fig-cubic-dominates-quadratic-ratio) plots the ratio $n^2 / n^3 = 1 / n$ from [Example 14](#exm-cubic-dominates-quadratic). For $\varepsilon= 0.1$, the ratio is at most $0.1$ in the shaded region $n \ge 10$. A smaller $\varepsilon$ works with a larger $N$, as [little-o](#def-little-o) requires.
+> **Example 16 (Plotting the ratio** $n^2 / n^3$) [Figure 8](#fig-cubic-dominates-quadratic-ratio) plots the ratio $n^2 / n^3 = 1 / n$ from [Example 15](#exm-cubic-dominates-quadratic). For $\varepsilon= 0.1$, the ratio is at most $0.1$ in the shaded region $n \ge 10$. A smaller $\varepsilon$ works with a larger $N$, as [little-o](#def-little-o) requires.
 >
-> [![Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio starts at 1 and falls toward 0. A horizontal dashed line marks epsilon = 0.1, and from n = 10 on, in a shaded region, every point is at or below that line.](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png)](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png "Figure 7: The ratio 1 / n, with the line \varepsilon= 0.1 and the region n \ge 10 shaded.")
+> [![Points of the ratio n^2 / n^3 = 1/n for n from 1 to 30. The ratio starts at 1 and falls toward 0. A horizontal dashed line marks epsilon = 0.1, and from n = 10 on, in a shaded region, every point is at or below that line.](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png)](asymptotic-notation_files/figure-html/cubic-dominates-quadratic-ratio-plot-1.png "Figure 8: The ratio 1 / n, with the line \varepsilon= 0.1 and the region n \ge 10 shaded.")
 >
-> Figure 7: The ratio $1 / n$, with the line $\varepsilon= 0.1$ and the region $n \ge 10$ shaded.
+> Figure 8: The ratio $1 / n$, with the line $\varepsilon= 0.1$ and the region $n \ge 10$ shaded.
 >
 > Show code
 >
@@ -553,7 +614,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 2*. The triangle [inequality](../chapters/divisibility.llms.md#def-inequality) [\[5\]](#ref-wikipedia_triangle_inequality) says that $\mathopen{}\left|x + y\right|\mathclose{} \le \mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|y\right|\mathclose{}$ [for all](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) [real numbers](../chapters/sets.llms.md#def-real-numbers) $x$ and $y$. The larger of $N_1$ and $N_2$ is $7$, so for every [integer](../chapters/sets.llms.md#def-integers) $n \ge 7$ both given bounds hold:
+> *Solution 2*. The triangle [inequality](../chapters/divisibility.llms.md#def-inequality) [\[7\]](#ref-wikipedia_triangle_inequality) says that $\mathopen{}\left|x + y\right|\mathclose{} \le \mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|y\right|\mathclose{}$ [for all](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) [real numbers](../chapters/sets.llms.md#def-real-numbers) $x$ and $y$. The larger of $N_1$ and $N_2$ is $7$, so for every [integer](../chapters/sets.llms.md#def-integers) $n \ge 7$ both given bounds hold:
 >
 > $$\begin{aligned}
 > &\mathopen{}\left|f(n) + g(n)\right|\mathclose{}
@@ -563,7 +624,7 @@ flowchart TB
 > && \text{(both bounds)}
 > \\&\quad = 5 \mathopen{}\left|h(n)\right|\mathclose{},
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > and $c = 5$, $N = 7$ are [witnesses](#def-witness).
 
@@ -572,11 +633,11 @@ flowchart TB
 > **Theorem 1 (Sums of big-O functions)** Let $f$, $g$ and $h$ be [functions](../chapters/functions.llms.md#def-function) from the [positive integers](../chapters/sets.llms.md#def-positive-integer) to the [real numbers](../chapters/sets.llms.md#def-real-numbers). If $f(n)$ and $g(n)$ are both [big-O](#def-big-o) of $h(n)$, then so is their sum:
 >
 > $$f(n) + g(n) = O(h(n)).
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $c_1$, $N_1$ be witnesses ([Definition 2](#def-witness)) for $f(n) = O(h(n))$, and $c_2$, $N_2$ witnesses for $g(n) = O(h(n))$. Let $N$ be the larger of $N_1$ and $N_2$. The triangle inequality [\[5\]](#ref-wikipedia_triangle_inequality) says that $\mathopen{}\left|x + y\right|\mathclose{} \le \mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|y\right|\mathclose{}$ for all real numbers $x$ and $y$.
+> *Proof*. Let $c_1$, $N_1$ be witnesses ([Definition 2](#def-witness)) for $f(n) = O(h(n))$, and $c_2$, $N_2$ witnesses for $g(n) = O(h(n))$. Let $N$ be the larger of $N_1$ and $N_2$. The triangle inequality [\[7\]](#ref-wikipedia_triangle_inequality) says that $\mathopen{}\left|x + y\right|\mathclose{} \le \mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|y\right|\mathclose{}$ for all real numbers $x$ and $y$.
 
 > **NOTE:**
 >
@@ -590,7 +651,7 @@ flowchart TB
 > && \text{(both bounds)}
 > \\&\quad = (c_1 + c_2) \mathopen{}\left|h(n)\right|\mathclose{}.
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > So $c_1 + c_2$ and $N$ are witnesses for $f(n) + g(n) = O(h(n))$.
 
@@ -610,11 +671,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (How to disprove a big-O bound). The statement $f(n) = O(g(n))$ ([Definition 1](#def-big-o)) says that there exist $c > 0$ and $N$ such that every $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$. Its negation says that for every $c > 0$ and every $N$, some [integer](../chapters/sets.llms.md#def-integers) $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$, by the rules for negating the existential ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)) and universal ([Definition: Universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier)) quantifiers. So a disproof cannot pick $c$ and $N$: like [Solution 3](#sol-not-big-o), it takes any $c$ and $N$ and finds such an $n$, which depends on $c$ and $N$. Checking that the inequality fails for a few chosen $c$ and $N$ is not a disproof.
+> *Remark 4* (How to disprove a big-O bound). The statement $f(n) = O(g(n))$ ([Definition 1](#def-big-o)) says that there exist $c > 0$ and $N$ such that every $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$. Its negation says that for every $c > 0$ and every $N$, some [integer](../chapters/sets.llms.md#def-integers) $n \ge N$ has $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$, by the rules for negating the existential ([Definition: Existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier)) and universal ([Definition: Universal quantifier](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier)) quantifiers. So a disproof cannot pick $c$ and $N$: like [Solution 3](#sol-not-big-o), it takes any $c$ and $N$ and finds such an $n$, which depends on $c$ and $N$. Checking that the inequality fails for a few chosen $c$ and $N$ is not a disproof.
 
 > **NOTE:**
 >
-> *Remark 4* (Proving a bound with witnesses). To prove $f(n) = O(g(n))$ ([Definition 1](#def-big-o)), name a pair of witnesses ([Definition 2](#def-witness)) $c$ and $N$, then verify that $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$ for every integer $n \ge N$. [Example 5](#exm-big-o) does this. A proof of $f(n) = \Omega(g(n))$ ([Definition 3](#def-big-omega)) works the same way, with the inequality reversed. [Example 9](#exm-big-omega) does this. To disprove $f(n) = O(g(n))$, show that no pair of witnesses works: for every $c > 0$ and every $N$, find an integer $n \ge N$ with $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$. The solution to [Exercise 3](#exr-not-big-o) works one such disproof, and [Remark 3](#rem-disprove-big-o) explains why it cannot fix $c$ and $N$ in advance.
+> *Remark 5* (Proving a bound with witnesses). To prove $f(n) = O(g(n))$ ([Definition 1](#def-big-o)), name a pair of witnesses ([Definition 2](#def-witness)) $c$ and $N$, then verify that $\mathopen{}\left|f(n)\right|\mathclose{} \le c \mathopen{}\left|g(n)\right|\mathclose{}$ for every integer $n \ge N$. [Example 5](#exm-big-o) does this. A proof of $f(n) = \Omega(g(n))$ ([Definition 3](#def-big-omega)) works the same way, with the inequality reversed. [Example 9](#exm-big-omega) does this. To disprove $f(n) = O(g(n))$, show that no pair of witnesses works: for every $c > 0$ and every $N$, find an integer $n \ge N$ with $\mathopen{}\left|f(n)\right|\mathclose{} > c \mathopen{}\left|g(n)\right|\mathclose{}$. The solution to [Exercise 3](#exr-not-big-o) works one such disproof, and [Remark 4](#rem-disprove-big-o) explains why it cannot fix $c$ and $N$ in advance.
 
 > **NOTE:**
 >
@@ -623,11 +684,11 @@ flowchart TB
 > $$\mathopen{}\left(r(n) \to L \text{ for a real number } L\right)\mathclose{}
 > \implies
 > f(n) = O(g(n)).
-> \tag{6}$$
+> \tag{7}$$
 >
 > More precisely:
 >
-> 1.  If $r(n) \to L$ for a real number $L$, then $f(n) = O(g(n))$, as in [Equation 6](#eq-limit-test).
+> 1.  If $r(n) \to L$ for a real number $L$, then $f(n) = O(g(n))$, as in [Equation 7](#eq-limit-test).
 > 2.  If $r(n) \to L$ for a real number $L > 0$, then $f(n) = \Theta(g(n))$ ([Definition 4](#def-big-theta)).
 > 3.  If $r(n) \to 0$, then $f(n) = \Omega(g(n))$ ([Definition 3](#def-big-omega)) is false.
 > 4.  If $r(n) \to \infty$, meaning that for every real number $M$ there is an $N$ with $r(n) > M$ for every $n \ge N$, then $f(n) = O(g(n))$ is false.
@@ -643,26 +704,26 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (Limits are a shortcut, not a replacement). [Theorem 2](#thm-limit-test) turns a limit into witnesses ([Definition 2](#def-witness)). When the limit is easy to find, it saves choosing $c$ and $N$ by hand. It says nothing when the limit does not exist, and a bound can still hold then. For $f(n) = \mathopen{}\left(2 + (-1)^n\right)\mathclose{} n$ and $g(n) = n$, the ratio $\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}$ alternates between $1$ and $3$, so it has no limit. Yet $c = 3$, $N = 1$ are witnesses for $f(n) = O(n)$, and $c = 1$, $N = 1$ are witnesses for $f(n) = \Omega(n)$, so $f(n) = \Theta(n)$ ([Definition 4](#def-big-theta)). In such cases, the witness method ([Remark 4](#rem-witness-method)) settles the bound.
+> *Remark 6* (Limits are a shortcut, not a replacement). [Theorem 2](#thm-limit-test) turns a limit into witnesses ([Definition 2](#def-witness)). When the limit is easy to find, it saves choosing $c$ and $N$ by hand. It says nothing when the limit does not exist, and a bound can still hold then. For $f(n) = \mathopen{}\left(2 + (-1)^n\right)\mathclose{} n$ and $g(n) = n$, the ratio $\mathopen{}\left|f(n)\right|\mathclose{} / \mathopen{}\left|g(n)\right|\mathclose{}$ alternates between $1$ and $3$, so it has no limit. Yet $c = 3$, $N = 1$ are witnesses for $f(n) = O(n)$, and $c = 1$, $N = 1$ are witnesses for $f(n) = \Omega(n)$, so $f(n) = \Theta(n)$ ([Definition 4](#def-big-theta)). In such cases, the witness method ([Remark 5](#rem-witness-method)) settles the bound.
 
 > **NOTE:**
 >
-> **Theorem 3 (L’Hôpital’s rule: if** $F'(x) / G'(x) \to L$, then $F(x) / G(x) \to L$) Let $F$ and $G$ be [functions](../chapters/functions.llms.md#def-function) of a real variable $x$ that tend to infinity ($F(x) \to \infty$ and $G(x) \to \infty$) as $x \to \infty$. Suppose both are [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) from some point on, with $G'(x)$ nonzero ($G'(x) \ne 0$) there, and suppose $F'(x) / G'(x) \to L$ as $x \to \infty$ for a real number $L$. Then the ratio $F(x) / G(x)$ has the same limit [\[6\]](#ref-wikipedia_lhopitals_rule):
+> **Theorem 3 (L’Hôpital’s rule: if** $F'(x) / G'(x) \to L$, then $F(x) / G(x) \to L$) Let $F$ and $G$ be [functions](../chapters/functions.llms.md#def-function) of a real variable $x$ that tend to infinity ($F(x) \to \infty$ and $G(x) \to \infty$) as $x \to \infty$. Suppose both are [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) from some point on, with $G'(x)$ nonzero ($G'(x) \ne 0$) there, and suppose $F'(x) / G'(x) \to L$ as $x \to \infty$ for a real number $L$. Then the ratio $F(x) / G(x)$ has the same limit [\[8\]](#ref-wikipedia_lhopitals_rule):
 >
 > $$\frac{F'(x)}{G'(x)} \to L
 > \implies
 > \frac{F(x)}{G(x)} \to L.
-> \tag{7}$$
+> \tag{8}$$
 >
 > In particular, the values at the positive integers have that limit too: $F(n) / G(n) \to L$ as $n \to \infty$.
 
 > **NOTE:**
 >
-> *Proof*. The proof uses the mean value theorem from calculus, so these notes omit it. Wikipedia contributors [\[6\]](#ref-wikipedia_lhopitals_rule) gives one.
+> *Proof*. The proof uses the mean value theorem from calculus, so these notes omit it. Wikipedia contributors [\[8\]](#ref-wikipedia_lhopitals_rule) gives one.
 
 > **NOTE:**
 >
-> **Example 16 (Comparing** $\ln n$ with $n$ by a limit)  
+> **Example 17 (Comparing** $\ln n$ with $n$ by a limit)  
 >
 > To find the limit in [Theorem 2](#thm-limit-test), we can replace $n$ with a real variable $x$ and use [Theorem 3](#thm-lhopital). Let $f(n) = \ln n$ and $g(n) = n$, with $F(x) = \ln x$ and $G(x) = x$ for $x \ge 1$. Both $F(x)$ and $G(x)$ tend to $\infty$ as $x \to \infty$. Their derivatives give
 >
@@ -674,17 +735,17 @@ flowchart TB
 > &= \frac{1}{x},
 > && \text{(dividing by } 1 \text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > which tends to $0$ as $x \to \infty$. By [Theorem 3](#thm-lhopital), $\ln n / n \to 0$. Then part 1 of [Theorem 2](#thm-limit-test) gives $\ln n = O(n)$, and part 3 shows that $\ln n = \Omega(n)$ is false.
 
 > **NOTE:**
 >
-> **Example 17 (Plotting the ratio** $\ln x / x$) [Figure 8](#fig-log-linear-ratio) plots the ratio $\ln x / x$ from [Example 16](#exm-log-linear-limit) for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$. The ratio rises to a largest value of about $0.37$ and then falls toward $0$, as the limit in [Example 16](#exm-log-linear-limit) says it must.
+> **Example 18 (Plotting the ratio** $\ln x / x$) [Figure 9](#fig-log-linear-ratio) plots the ratio $\ln x / x$ from [Example 17](#exm-log-linear-limit) for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$. The ratio rises to a largest value of about $0.37$ and then falls toward $0$, as the limit in [Example 17](#exm-log-linear-limit) says it must.
 >
-> [![A curve of the ratio ln x / x for x from 1 to 100. It starts at 0, rises to a peak of about 0.37 at x = e, about 2.72, and then falls slowly toward 0, reaching about 0.05 at x = 100.](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png)](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png "Figure 8: The ratio \ln x / x for x \in \mathopen{}\left[1, 100\right]\mathclose{}, which tends to 0.")
+> [![A curve of the ratio ln x / x for x from 1 to 100. It starts at 0, rises to a peak of about 0.37 at x = e, about 2.72, and then falls slowly toward 0, reaching about 0.05 at x = 100.](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png)](asymptotic-notation_files/figure-html/log-linear-ratio-plot-1.png "Figure 9: The ratio \ln x / x for x \in \mathopen{}\left[1, 100\right]\mathclose{}, which tends to 0.")
 >
-> Figure 8: The ratio $\ln x / x$ for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$, which tends to $0$.
+> Figure 9: The ratio $\ln x / x$ for $x \in \mathopen{}\left[1, 100\right]\mathclose{}$, which tends to $0$.
 >
 > Show code
 >
@@ -724,31 +785,40 @@ flowchart TB
 - [Definition 2 (Witnesses)](#def-witness)
 - [Definition 3 (Big-Omega)](#def-big-omega)
 - [Definition 4 (Big-Theta)](#def-big-theta)
-- [Definition 5 (Little-o (dominates))](#def-little-o)
+- [Definition 5 (Best-case running time)](#def-best-case)
+- [Definition 6 (Little-o (dominates))](#def-little-o)
 
 # References
 
 \[1\]
 
-Wikipedia contributors, “Big O notation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Big_O_notation>
+OpenDSA Project Contributors, “CS3 data structures & algorithms.” 2026. Available: <https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/>
 
 \[2\]
 
-S. Arora and B. Barak, *Computational complexity: A modern approach*. Cambridge University Press, 2009. doi: [10.1017/CBO9780511804090](https://doi.org/10.1017/CBO9780511804090).
+Wikipedia contributors, “Big O notation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Big_O_notation>
 
 \[3\]
 
-T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 2010: Video lectures.” MIT OpenCourseWare, 2010. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>
+S. Arora and B. Barak, *Computational complexity: A modern approach*. Cambridge University Press, 2009. doi: [10.1017/CBO9780511804090](https://doi.org/10.1017/CBO9780511804090).
 
 \[4\]
 
-T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, *Introduction to algorithms*, 3rd ed. MIT Press, 2009.
+T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 2010: Video lectures.” MIT OpenCourseWare, 2010. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>
 
 \[5\]
 
-Wikipedia contributors, “Triangle inequality — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Triangle_inequality>
+T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, *Introduction to algorithms*, 3rd ed. MIT Press, 2009.
 
 \[6\]
+
+Wikipedia contributors, “Best, worst and average case — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Best,_worst_and_average_case>
+
+\[7\]
+
+Wikipedia contributors, “Triangle inequality — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Triangle_inequality>
+
+\[8\]
 
 Wikipedia contributors, “L’Hôpital’s rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule>
 
