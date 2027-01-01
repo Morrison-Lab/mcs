@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:24:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 16:19:50 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -826,6 +826,11 @@ Figure&nbsp;6: The <a href="../chapters/functions.html#def-function">functions</
 </ul>
 <p>Other powers of <span class="math inline">\(n\)</span> fit between <span class="math inline">\(n\)</span> and <span class="math inline">\(2^n\)</span>. For <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> <span class="math inline">\(a \le b\)</span>, <span class="math inline">\(n^a \le n^b\)</span> for every <a href="../chapters/sets.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, so <span class="math inline">\(n^a = O(n^b)\)</span>. Every power <span class="math inline">\(n^a\)</span> is also <span class="math inline">\(O(2^n)\)</span>, though the witness <span class="math inline">\(N\)</span> grows with <span class="math inline">\(a\)</span>: for example, <span class="math inline">\(n^4 \le 2^n\)</span> holds for every <span class="math inline">\(n \ge 16\)</span>, where <span class="math inline">\(16^4 = 65536 = 2^{16}\)</span>, but not for <span class="math inline">\(n = 15\)</span>, since <span class="math inline">\(15^4 = 50625 &gt; 32768 = 2^{15}\)</span>. We do not prove the general statement here.</p>
 </div>
+</section><section class="slide level2"><div id="read-growth-order-practice" class="reading" title="Practice ordering growth rates">
+<ul>
+<li>The <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Exercises/AlgAnal/GrowthRatesPRO.html">Growth Rates Ordering Exercise</a> in the free online textbook by <span class="citation" data-cites="opendsa2026cs3">OpenDSA Project Contributors <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> gives you six <a href="../chapters/functions.html#def-function">functions</a> to put in order of growth. It has hints, and it checks your answer. Some of its functions, such as <span class="math inline">\(\sqrt{n} \log n\)</span> and <span class="math inline">\(2^{\sqrt{n}}\)</span>, are not in <a href="#/rem-growth-chain" class="quarto-xref">Remark&nbsp;3</a>. To compare two of them, use the <a href="../chapters/asymptotic-notation.html#thm-limit-test">limit test</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="sec-loop-steps" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Counting the steps of loops</h1>
 
@@ -952,6 +957,11 @@ Figure&nbsp;7: The step count <span class="math inline">\(f(n) = n + n^2\)</span
 <div id="ref-wikipedia_factorial" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Factorial — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Factorial">https://en.wikipedia.org/wiki/Factorial</a>
+</div>
+</div>
+<div id="ref-opendsa2026cs3" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">OpenDSA Project Contributors, <span>“<span>CS3</span> data structures &amp; algorithms.”</span> 2026. Available: <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/">https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/</a>
 </div>
 </div>
 </div>

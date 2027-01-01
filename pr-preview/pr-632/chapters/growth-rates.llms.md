@@ -16,7 +16,7 @@ Combining bounds, common growth rates, and counting the steps of loops
 
 Published
 
-Last modified: 2026-12-31 14:24:10 (PST)
+Last modified: 2026-12-31 16:19:50 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -496,6 +496,10 @@ flowchart TB
 >
 > Other powers of $n$ fit between $n$ and $2^n$. For [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) $a \le b$, $n^a \le n^b$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$, so $n^a = O(n^b)$. Every power $n^a$ is also $O(2^n)$, though the witness $N$ grows with $a$: for example, $n^4 \le 2^n$ holds for every $n \ge 16$, where $16^4 = 65536 = 2^{16}$, but not for $n = 15$, since $15^4 = 50625 > 32768 = 2^{15}$. We do not prove the general statement here.
 
+> **NOTE:**
+>
+> - The [Growth Rates Ordering Exercise](https://opendsa-server.cs.vt.edu/OpenDSA/Exercises/AlgAnal/GrowthRatesPRO.html) in the free online textbook by OpenDSA Project Contributors [\[4\]](#ref-opendsa2026cs3) gives you six [functions](../chapters/functions.llms.md#def-function) to put in order of growth. It has hints, and it checks your answer. Some of its functions, such as $\sqrt{n} \log n$ and $2^{\sqrt{n}}$, are not in [Remark 3](#rem-growth-chain). To compare two of them, use the [limit test](../chapters/asymptotic-notation.llms.md#thm-limit-test).
+
 # 3 Counting the steps of loops
 
 > **NOTE:**
@@ -679,5 +683,9 @@ Wiktionary contributors, “Factorial — Wiktionary, the free dictionary.” 20
 \[3\]
 
 Wikipedia contributors, “Factorial — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Factorial>
+
+\[4\]
+
+OpenDSA Project Contributors, “CS3 data structures & algorithms.” 2026. Available: <https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/>
 
 Back to top
