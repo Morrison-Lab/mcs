@@ -16,7 +16,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-31 18:43:18 (PST)
+Last modified: 2026-12-31 19:04:35 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -627,42 +627,38 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Definition 13 (Propositional logic)** **[Propositional logic](https://en.wiktionary.org/wiki/propositional_logic)** [\[14\]](#ref-wikipedia_propositional_calculus) is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built from basic propositions $P, Q, R, \ldots$ using only the [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective). Whether such propositions entail one another depends only on the truth values of the basic propositions, not on what the basic propositions say.
+> *Remark 15* (Entailment in propositional logic). [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) studies whether [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P_1, \ldots, P_n$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) a proposition $Q$. The variables are the basic propositions that $P_1, \ldots, P_n$ and $Q$ are built from, and each of them takes the value true or false. Make a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) with a row for every choice of those values, and a column for each of $P_1, \ldots, P_n$ and for $Q$. The answer is yes [exactly when](../chapters/propositional-logic.llms.md#def-iff) $Q$ is true in every row where all of $P_1, \ldots, P_n$ are true. So the answer does not depend on what the basic propositions say.
 
 > **NOTE:**
 >
-> **Example 22 (**$P$ and $P \Rightarrow Q$ entail $Q$) Suppose $P$ is true and $P \Rightarrow Q$ is true. If $Q$ were false, then $P \Rightarrow Q$ would have a true $P$ and a false $Q$, so $P \Rightarrow Q$ would be false, which contradicts the assumption. So $Q$ is true. This holds whatever $P$ and $Q$ say, so $P$ and $P \Rightarrow Q$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q$.
+> **Example 22 (**$P$ and $P \Rightarrow Q$ entail $Q$)  
+>
+> In [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), suppose $P$ is true and $P \Rightarrow Q$ is true. If $Q$ were false, then $P \Rightarrow Q$ would have a true $P$ and a false $Q$, so $P \Rightarrow Q$ would be false, which contradicts the assumption. So $Q$ is true. This holds whatever $P$ and $Q$ say, so $P$ and $P \Rightarrow Q$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q$.
 
 > **NOTE:**
 >
-> **Definition 14 (First-order logic)**  
->
-> **First-order logic** is the study of [logical entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) among [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](#def-propositional-logic), but also using the following [\[15\]](#ref-wiktionary_first-order_logic), [\[16\]](#ref-wikipedia_first_order_logic):
->
-> - variables $x, y, \ldots$ that stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set);
-> - [predicates](../chapters/propositional-logic.llms.md#def-predicate) of one or more of those variables, such as $P(x)$ or $x < y$;
-> - [functions](../chapters/functions.llms.md#def-function) of them, such as $x + y$;
-> - equality between them;
-> - [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) $\forall$ and $\exists$ over them.
+> *Remark 16* (Entailment in first-order logic). [First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) studies whether [propositions](../chapters/propositional-logic.llms.md#def-proposition) or [predicates](../chapters/propositional-logic.llms.md#def-predicate) $P_1, \ldots, P_n$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) a proposition or predicate $Q$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table) cannot always settle that question, because a variable can stand for any of the infinitely many [integers](../chapters/sets.llms.md#def-integers). A table with a row for every choice of values would then never end. A [proof](#def-proof) of $Q$ from assumptions $P_1, \ldots, P_n$ covers every choice of values at once, because [its assumptions entail what it proves](#thm-proof-entails).
 
 > **NOTE:**
 >
-> **Example 23 (From “for all” to one element)** Let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the elements of a [set](../chapters/sets.llms.md#def-set) $S$, and let $a \in S$. The [propositions](../chapters/propositional-logic.llms.md#def-proposition) $\forall x \in S, P(x)$ and $a \in S$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) $P(a)$: if $P(x)$ is true for every element $x$ of $S$, then it is true for the element $a$. For example, $\forall x \in \mathbb{Z}, x^2 \ge 0$ entails $3^2 \ge 0$. [Propositional logic](#def-propositional-logic) alone cannot express this entailment, because it has no way to refer to the elements of $S$.
+> **Example 23 (From “for all” to one element)**  
+>
+> In [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic), let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) $S$, and let $a \in S$. The [propositions](../chapters/propositional-logic.llms.md#def-proposition) $\forall x \in S, P(x)$ and $a \in S$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) $P(a)$: if $P(x)$ is true for every element $x$ of $S$, then it is true for the element $a$. For example, $\forall x \in \mathbb{Z}, x^2 \ge 0$ logically entails $3^2 \ge 0$. [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) alone cannot express this [entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment), because it has no way to refer to the elements of $S$.
 
 > **NOTE:**
 >
-> *Remark 15* (Why “first order”). The variables of [first-order logic](#def-first-order-logic) stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
+> *Remark 17* (Why “first order”). The variables of [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
 >
 > - [Second-order logic](https://en.wikipedia.org/wiki/Second-order_logic) adds variables for predicates, and quantifiers over them.
 > - [Higher-order logic](https://plato.stanford.edu/entries/logic-higher-order/) adds variables for predicates about predicates, and so on up.
 
 > **NOTE:**
 >
-> *Remark 16* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$: if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](#def-first-order-logic) can only state it as a schema: one separate [axiom](#def-axiom) for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
+> *Remark 18* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$: if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) can only state it as a schema: one separate [axiom](#def-axiom) for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
 
 > **NOTE:**
 >
-> **Definition 15 (Formal proof)** A **[formal proof](https://en.wikipedia.org/wiki/Formal_proof)** [\[17\]](#ref-wikipedia_formal_proof) is a [proof](#def-proof) written in propositional logic ([Definition 13](#def-propositional-logic)) or first-order logic ([Definition 14](#def-first-order-logic)) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its [propositions](../chapters/propositional-logic.llms.md#def-proposition) say.
+> **Definition 13 (Formal proof)** A **[formal proof](https://en.wikipedia.org/wiki/Formal_proof)** [\[14\]](#ref-wikipedia_formal_proof) is a [proof](#def-proof) written in propositional logic ([Definition: Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic)) or first-order logic ([Definition: First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic)) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its [propositions](../chapters/propositional-logic.llms.md#def-proposition) say.
 
 > **NOTE:**
 >
@@ -674,26 +670,26 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 17* (Other logics). [Propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic) are not the only logics. [Modal](#rem-modal-logic), [temporal](#rem-temporal-logic), [epistemic, dynamic](#rem-epistemic-dynamic-logic), and [intuitionistic](#rem-intuitionistic-logic) logic each add to or change one of them, and each has uses in [computer science](../index.llms.md#def-computer-science). This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.
+> *Remark 19* (Other logics). [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) and [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) are not the only logics. [Modal](#rem-modal-logic), [temporal](#rem-temporal-logic), [epistemic, dynamic](#rem-epistemic-dynamic-logic), and [intuitionistic](#rem-intuitionistic-logic) logic each add to or change one of them, and each has uses in [computer science](../index.llms.md#def-computer-science). This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.
 
 > **NOTE:**
 >
-> *Remark 18* (Modal logic: necessarily and possibly). [Modal logic](https://plato.stanford.edu/entries/logic-modal/) adds two operators to [propositional logic](#def-propositional-logic): $\Box p$, read “necessarily $p$”, and $\Diamond p$, read “possibly $p$”. The name comes from the *mode* in which a [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read $\Box$ in other ways.
+> *Remark 20* (Modal logic: necessarily and possibly). [Modal logic](https://plato.stanford.edu/entries/logic-modal/) adds two operators to [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic): $\Box p$, read “necessarily $p$”, and $\Diamond p$, read “possibly $p$”. The name comes from the *mode* in which a [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read $\Box$ in other ways.
 
 > **NOTE:**
 >
-> *Remark 19* (Temporal logic: truth over time). [Temporal logic](https://plato.stanford.edu/entries/logic-temporal/) is a modal logic that reads the operators $\Box$ and $\Diamond$ as [statements](../chapters/propositional-logic.llms.md#def-proposition) about time, such as “$p$ is true from now on” and “$p$ will be true at some point”. [Model checking](https://en.wikipedia.org/wiki/Model_checking) tools state what a program or circuit must do in [linear temporal logic](https://en.wikipedia.org/wiki/Linear_temporal_logic), such as “every request is answered at some point”, and check that statement in every state the system can reach.
+> *Remark 21* (Temporal logic: truth over time). [Temporal logic](https://plato.stanford.edu/entries/logic-temporal/) is a modal logic that reads the operators $\Box$ and $\Diamond$ as [statements](../chapters/propositional-logic.llms.md#def-proposition) about time, such as “$p$ is true from now on” and “$p$ will be true at some point”. [Model checking](https://en.wikipedia.org/wiki/Model_checking) tools state what a program or circuit must do in [linear temporal logic](https://en.wikipedia.org/wiki/Linear_temporal_logic), such as “every request is answered at some point”, and check that statement in every state the system can reach.
 
 > **NOTE:**
 >
-> *Remark 20* (Epistemic and dynamic logic: knowledge and programs). Two more [modal logics](#rem-modal-logic) replace “necessarily” with other readings.
+> *Remark 22* (Epistemic and dynamic logic: knowledge and programs). Two more [modal logics](#rem-modal-logic) replace “necessarily” with other readings.
 >
 > - [Epistemic logic](https://plato.stanford.edu/entries/logic-epistemic/) reads $\Box p$ as “the agent knows $p$”. It is used to reason about what each computer in a network knows about the others.
 > - [Dynamic logic](https://plato.stanford.edu/entries/logic-dynamic/) gives one operator to each program $\alpha$: $[\alpha] p$ says that $p$ is true after every run of $\alpha$ that halts. It is used to prove that programs meet their specifications.
 
 > **NOTE:**
 >
-> *Remark 21* (Intuitionistic logic: proofs that build what they claim). [Intuitionistic logic](https://plato.stanford.edu/entries/logic-intuitionistic/) is not a modal logic. It drops the law of the excluded middle, the [tautology](../chapters/equivalence-negation.llms.md#def-tautology) $p \lor (\neg p)$, so a [proof](#def-proof) that some $x$ exists must name or build that $x$. A later chapter calls such a proof a [constructive proof](../chapters/iff-existence-disproof.llms.md#def-constructive-proof). The [Curry–Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence) matches its proofs with programs and its [propositions](../chapters/propositional-logic.llms.md#def-proposition) with the types of those programs, which ties it to the [functional programming](https://morrison-lab.github.io/ifp/) part of this course.
+> *Remark 23* (Intuitionistic logic: proofs that build what they claim). [Intuitionistic logic](https://plato.stanford.edu/entries/logic-intuitionistic/) is not a modal logic. It drops the law of the excluded middle, the [tautology](../chapters/equivalence-negation.llms.md#def-tautology) $p \lor (\neg p)$, so a [proof](#def-proof) that some $x$ exists must name or build that $x$. A later chapter calls such a proof a [constructive proof](../chapters/iff-existence-disproof.llms.md#def-constructive-proof). The [Curry–Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence) matches its proofs with programs and its [propositions](../chapters/propositional-logic.llms.md#def-proposition) with the types of those programs, which ties it to the [functional programming](https://morrison-lab.github.io/ifp/) part of this course.
 
 # 4 Proof by cases
 
@@ -755,9 +751,9 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> **Definition 16 (Proof by cases, proof by exhaustion)**  
+> **Definition 14 (Proof by cases, proof by exhaustion)**  
 >
-> A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[18\]](#ref-wiktionary_proof_by_exhaustion), [\[19\]](#ref-wikipedia_proof_by_exhaustion).
+> A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[15\]](#ref-wiktionary_proof_by_exhaustion), [\[16\]](#ref-wikipedia_proof_by_exhaustion).
 
 > **NOTE:**
 >
@@ -767,7 +763,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> **Example 25 (Two cases)** [Solution 7](#sol-consecutive-product) is a proof by cases ([Definition 16](#def-proof-by-cases)): every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so its two cases cover every integer $n$.
+> **Example 25 (Two cases)** [Solution 7](#sol-consecutive-product) is a proof by cases ([Definition 14](#def-proof-by-cases)): every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so its two cases cover every integer $n$.
 
 > **NOTE:**
 >
@@ -793,12 +789,12 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> *Remark 22* (Without loss of generality). [Solution 8](#sol-max-min) is a proof by cases ([Definition 16](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
+> *Remark 24* (Without loss of generality). [Solution 8](#sol-max-min) is a proof by cases ([Definition 14](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
 
 > **NOTE:**
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.
-> - Velleman [\[20\]](#ref-velleman2019prove) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
+> - Velleman [\[17\]](#ref-velleman2019prove) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
 > - Daniel Solow’s [*How to Read and Do Proofs*](https://faculty.weatherhead.case.edu/dxs8/htradp.html) (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.
 
 > **NOTE:**
@@ -809,7 +805,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> - Barker-Plummer et al. [\[21\]](#ref-barkerplummer2011language) treats [proofs](#def-proof) as [formal proofs](#def-formal-proof) in [propositional logic](#def-propositional-logic) and [first-order logic](#def-first-order-logic).
+> - Barker-Plummer et al. [\[18\]](#ref-barkerplummer2011language) treats [proofs](#def-proof) as [formal proofs](#def-formal-proof) in [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) and [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic).
 > - [Lean](https://lean-lang.org) is a programming language and proof assistant, in which a computer checks every step of a formal proof. Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), teaches Lean as a programming language, for readers who already program.
 
 > **NOTE:**
@@ -818,8 +814,8 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[20\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
-> - Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s [*Logic and Proof*](https://leanprover-community.github.io/logic_and_proof/), free online, teaches [propositional logic](#def-propositional-logic), [first-order logic](#def-first-order-logic), sets, relations, functions and induction, first on paper and then in Lean.
+> - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[17\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
+> - Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s [*Logic and Proof*](https://leanprover-community.github.io/logic_and_proof/), free online, teaches [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic), sets, relations, functions and induction, first on paper and then in Lean.
 
 > **NOTE:**
 >
@@ -834,7 +830,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 >
 > Several optional, free browser games ask you to prove [theorems](#def-theorem) in Lean, with nothing to install. They run on the same server as the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4).
 >
-> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[20\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
+> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[17\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
 > - [A Lean Intro to Logic](https://adam.math.hhu.de/g/trequetrum/lean4game-logic) teaches constructive logic by introducing and eliminating each [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective), first with terms and then with tactics.
 
 > **NOTE:**
@@ -901,10 +897,8 @@ flowchart TB
 - [Definition 10 (Equivalent definitions)](#def-equivalent-definitions)
 - [Definition 11 (Conjecture)](#def-conjecture)
 - [Definition 12 (Direct proof)](#def-direct-proof)
-- [Definition 13 (Propositional logic)](#def-propositional-logic)
-- [Definition 14 (First-order logic)](#def-first-order-logic)
-- [Definition 15 (Formal proof)](#def-formal-proof)
-- [Definition 16 (Proof by cases, proof by exhaustion)](#def-proof-by-cases)
+- [Definition 13 (Formal proof)](#def-formal-proof)
+- [Definition 14 (Proof by cases, proof by exhaustion)](#def-proof-by-cases)
 
 # References
 
@@ -962,33 +956,21 @@ T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 20
 
 \[14\]
 
-Wikipedia contributors, “Propositional calculus — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propositional_calculus>
+Wikipedia contributors, “Formal proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Formal_proof>
 
 \[15\]
 
-Wiktionary contributors, “First-order logic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/first-order_logic>
+Wiktionary contributors, “Proof by exhaustion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof_by_exhaustion>
 
 \[16\]
 
-Wikipedia contributors, “First-order logic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/First-order_logic>
+Wikipedia contributors, “Proof by exhaustion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_exhaustion>
 
 \[17\]
 
-Wikipedia contributors, “Formal proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Formal_proof>
-
-\[18\]
-
-Wiktionary contributors, “Proof by exhaustion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof_by_exhaustion>
-
-\[19\]
-
-Wikipedia contributors, “Proof by exhaustion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_exhaustion>
-
-\[20\]
-
 D. J. Velleman, *How to prove it: A structured approach*, 3rd ed. Cambridge University Press, 2019. doi: [10.1017/9781108539890](https://doi.org/10.1017/9781108539890).
 
-\[21\]
+\[18\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 

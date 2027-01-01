@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2026-12-31 18:43:18 (PST)
+Last modified: 2026-12-31 19:04:35 (PST)
 
 > **NOTE:**
 >
@@ -31,7 +31,7 @@ Last modified: 2026-12-31 18:43:18 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. Yes. “$P$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q$” is false only when $P$ is true and $Q$ is false, so if $P \Rightarrow Q$ and $P$ are both true, $Q$ is true.
+> *Solution 1*. Yes. “$P$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q$” is false when $P$ is true and $Q$ is false, so if $P \Rightarrow Q$ and $P$ are both true, $Q$ is true.
 
 > **NOTE:**
 >
@@ -292,7 +292,7 @@ Last modified: 2026-12-31 18:43:18 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is false only when $P$ is true and $Q$ is false. Both [premises](#def-premise) are true, so $P$ is true and $P \Rightarrow Q$ is true. So $Q$ is not false, and the [conclusion](#def-conclusion) $Q$ is true.
+> *Proof*. By [the definition of implies](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is false when $P$ is true and $Q$ is false. Both [premises](#def-premise) are true, so $P$ is true and $P \Rightarrow Q$ is true. So $Q$ is not false, and the [conclusion](#def-conclusion) $Q$ is true.
 
 [Figure 1](#fig-modus-ponens-table) checks modus ponens row by row, as [logical entailment](#def-logical-entailment) requires.
 

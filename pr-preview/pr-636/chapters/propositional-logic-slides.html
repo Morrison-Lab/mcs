@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 18:43:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 19:04:35 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -376,7 +376,7 @@
 <p><span class="proof-title"><em>Solution 1</em>. </span>Yes. For this user, <code>is_admin</code> is true, <code>is_owner</code> is false, and <code>is_locked</code> is true. Python groups the condition as <code>is_admin or (is_owner and (not is_locked))</code>. The part in parentheses is false, because <code>is_owner</code> is false. But <code>is_admin</code> is true, so the whole condition is true, and the locked administrator may edit.</p>
 </div>
 </section><section class="slide level2"><div id="rem-python-grouping" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The same pieces, grouped differently). </span>A programmer who meant “an administrator or the owner, as long as the account is not locked” needed <code>(is_admin or is_owner) and not is_locked</code>, which is false for the user in <a href="#/exr-python-access" class="quarto-xref">Exercise&nbsp;1</a>. That code and the exercise’s line of Python are built from the same three true-or-false pieces, or <a href="#/def-proposition">propositions</a>. They differ only in how the pieces are grouped. <a href="../chapters/direct-proof.html#def-propositional-logic">Propositional logic</a> names those pieces and the ways of combining them <!-- check-forward-crossrefs: allow: this opening exercise previews the chapter, and the Direct Proof page defines propositional logic --> (see the <a href="#/sec-connectives">Logical connectives</a> section below). It computes the <a href="#/def-truth-value">truth value</a> of a combination from the truth values of its pieces, <!-- check-forward-crossrefs: allow: this opening exercise previews the chapter, as the line before it says --> as a <a href="#/def-truth-table">truth table</a> lists them. <!-- check-term-links: allow: lists here is the verb, not the data structure --> <!-- check-forward-crossrefs: allow: this opening exercise previews the chapter's truth tables --></p>
+<p><span class="proof-title"><em>Remark 1</em> (The same pieces, grouped differently). </span>A programmer who meant “an administrator or the owner, as long as the account is not locked” needed <code>(is_admin or is_owner) and not is_locked</code>, which is false for the user in <a href="#/exr-python-access" class="quarto-xref">Exercise&nbsp;1</a>. That code and the exercise’s line of Python are built from the same three true-or-false pieces, or <a href="#/def-proposition">propositions</a>. They differ only in how the pieces are grouped. <a href="#/def-propositional-logic">Propositional logic</a> names those pieces and the ways of combining them <!-- check-forward-crossrefs: allow: this opening exercise previews the chapter, which defines propositional logic after the connectives --> (see the <a href="#/sec-connectives">Logical connectives</a> section below). It computes the <a href="#/def-truth-value">truth value</a> of a combination from the truth values of its pieces, <!-- check-forward-crossrefs: allow: this opening exercise previews the chapter, as the line before it says --> as a <a href="#/def-truth-table">truth table</a> lists them. <!-- check-term-links: allow: lists here is the verb, not the data structure --> <!-- check-forward-crossrefs: allow: this opening exercise previews the chapter's truth tables --></p>
 </div>
 </section><section><section id="sec-propositions" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Propositions</h1>
@@ -694,6 +694,17 @@
 <p>Trefor Bazett builds the truth tables of not, and, and or in <a href="https://www.youtube.com/watch?v=7mulE-zramc">Intro to Truth Tables</a> (6 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 <p>Luvreet Sangha defines negation, conjunction and disjunction in <a href="https://www.youtube.com/watch?v=1yl4roytEFs">1.1.2 Negation, Conjunction, Disjunction</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
 </div>
+</section><section class="slide level2"><div id="def-propositional-logic" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Propositional logic)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a field of study, with no formula of its own -->
+<p><strong>Propositional logic</strong> is the study of <a href="#/def-proposition">propositions</a> built from basic propositions <span class="math inline">\(P, Q, R, \ldots\)</span> using only the <a href="#/def-logical-connective">logical connectives</a>. It studies how the <a href="#/def-truth-value">truth value</a> of such a proposition depends on the truth values of the basic propositions, not on what the basic propositions say <span class="citation" data-cites="wiktionary_propositional_logic wikipedia_propositional_calculus"><a href="#/references" role="doc-biblioref" onclick="">[23]</a>, <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-propositional-logic-pieces" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (An access rule, and a statement about every integer)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is about how two sentences are built from words, so it has no data or quantity to plot -->
+<p>Let <span class="math inline">\(A\)</span> be “the user is an administrator”, <span class="math inline">\(O\)</span> be “the user is the owner”, and <span class="math inline">\(L\)</span> be “the account is locked”. If <span class="math inline">\(A\)</span> and <span class="math inline">\(L\)</span> are true and <span class="math inline">\(O\)</span> is false, then the corrected access rule from <a href="#/rem-python-grouping" class="quarto-xref">Remark&nbsp;1</a>, <span class="math inline">\((A \lor O) \land \neg L\)</span>, is false. Put any other three <a href="#/def-proposition">propositions</a> with the same <a href="#/def-truth-value">truth values</a> in place of <span class="math inline">\(A\)</span>, <span class="math inline">\(O\)</span>, and <span class="math inline">\(L\)</span>, and the rule is still false.</p>
+<p>In contrast, “<span class="math inline">\(n^2 \ge 0\)</span> for every <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>” is not built from simpler propositions with <a href="#/def-logical-connective">connectives</a>. <a href="#/def-propositional-logic">Propositional logic</a> treats it as one basic proposition.</p>
+</div>
 </section><section id="sec-evaluating" class="slide level2" data-number="2.1"><h2>
 <span class="header-section-number">2.1</span> Evaluating compound propositions</h2>
 <div id="exr-evaluate-or-and" class="theorem exercise">
@@ -736,12 +747,12 @@
 <p><span class="proof-title"><em>Solution 9</em>. </span>Each of <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> and <span class="math inline">\(R\)</span> is either true or false, independently of the other two, so there are <span class="math inline">\(2 \times 2 \times 2 = 2^3 = 8\)</span> choices. With <span class="math inline">\(n\)</span> propositions there are <span class="math inline">\(2^n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-truth-table" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Truth table)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 10 (Truth table)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a truth table is a table, which the example after it shows -->
-<p>A <strong>truth table</strong> for a <a href="#/def-proposition">proposition</a> built from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="#/def-logical-connective">logical connectives</a> is a table that has one row for each of the <span class="math inline">\(2^n\)</span> combinations of <a href="#/def-truth-value">truth values</a> of <span class="math inline">\(P_1, \ldots, P_n\)</span>, and gives the truth value of the proposition in each row <span class="citation" data-cites="wiktionary_truth_table wikipedia_truth_table"><a href="#/references" role="doc-biblioref" onclick="">[23]</a>, <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>.</p>
+<p>A <strong>truth table</strong> for a <a href="#/def-proposition">proposition</a> built from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P_1, \ldots, P_n\)</span> with <a href="#/def-logical-connective">logical connectives</a> is a table that has one row for each of the <span class="math inline">\(2^n\)</span> combinations of <a href="#/def-truth-value">truth values</a> of <span class="math inline">\(P_1, \ldots, P_n\)</span>, and gives the truth value of the proposition in each row <span class="citation" data-cites="wiktionary_truth_table wikipedia_truth_table"><a href="#/references" role="doc-biblioref" onclick="">[25]</a>, <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-truth-table" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (A truth table for <span class="math inline">\(P \Rightarrow Q\)</span>)</strong></span> The <a href="#/def-proposition">proposition</a> <span class="math inline">\(P \Rightarrow Q\)</span> is built from two <a href="#/def-proposition">propositions</a>, so its <a href="#/def-truth-table">truth table</a> has <span class="math inline">\(2^2 = 4\)</span> rows. By the definition of <a href="#/def-implies">implies</a>, <span class="math inline">\(P \Rightarrow Q\)</span> is false only in the row where <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false:</p>
+<p><span class="theorem-title"><strong>Example 12 (A truth table for <span class="math inline">\(P \Rightarrow Q\)</span>)</strong></span> The <a href="#/def-proposition">proposition</a> <span class="math inline">\(P \Rightarrow Q\)</span> is built from two <a href="#/def-proposition">propositions</a>, so its <a href="#/def-truth-table">truth table</a> has <span class="math inline">\(2^2 = 4\)</span> rows. By the definition of <a href="#/def-implies">implies</a>, <span class="math inline">\(P \Rightarrow Q\)</span> is false only in the row where <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false:</p>
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;"><span class="math inline">\(P\)</span></th>
@@ -773,7 +784,7 @@
 </table>
 </div>
 </section><section class="slide level2"><div id="exr-truth-table-not-and" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (A truth table with three propositions)</strong></span> Make a truth table (<a href="#/def-truth-table" class="quarto-xref">Definition&nbsp;9</a>) for <span class="math inline">\(\neg (P \land Q) \lor R\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (A truth table with three propositions)</strong></span> Make a truth table (<a href="#/def-truth-table" class="quarto-xref">Definition&nbsp;10</a>) for <span class="math inline">\(\neg (P \land Q) \lor R\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -936,9 +947,9 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-implies" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Implies)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 11 (Implies)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a connective is defined by its truth values, which the sentence gives -->
-<p><strong>Implies</strong> is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Rightarrow Q\)</span> (“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”, or “<span class="math inline">\(P\)</span> implies <span class="math inline">\(Q\)</span>”), which is false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, and true otherwise <span class="citation" data-cites="wiktionary_implies wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[25]</a>, <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>. Many textbooks use <span class="math inline">\(P \rightarrow Q\)</span> instead.</p>
+<p><strong>Implies</strong> is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Rightarrow Q\)</span> (“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”, or “<span class="math inline">\(P\)</span> implies <span class="math inline">\(Q\)</span>”), which is false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, and true otherwise <span class="citation" data-cites="wiktionary_implies wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[27]</a>, <a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>. Many textbooks use <span class="math inline">\(P \rightarrow Q\)</span> instead.</p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p><a href="#/def-implies">“Implies”</a> names the <a href="#/def-logical-connective">connective</a>. We also need a name for the whole sentence that it builds.</p>
 <style type="text/css">
@@ -952,9 +963,9 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-implication" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Implication, conditional)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 12 (Implication, conditional)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: names a kind of proposition by its form, which has no symbol of its own -->
-<p>An <strong>implication</strong>, also called a <strong>conditional</strong>, is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Rightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions or <a href="#/def-predicate">predicates</a> <span class="citation" data-cites="wiktionary_implication wiktionary_conditional"><a href="#/references" role="doc-biblioref" onclick="">[27]</a>, <a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-implies">“implies”</a> builds it from them.</p>
+<p>An <strong>implication</strong>, also called a <strong>conditional</strong>, is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Rightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions or <a href="#/def-predicate">predicates</a> <span class="citation" data-cites="wiktionary_implication wiktionary_conditional"><a href="#/references" role="doc-biblioref" onclick="">[29]</a>, <a href="#/references" role="doc-biblioref" onclick="">[30]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-implies">“implies”</a> builds it from them.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett explains when an if-then statement is true in <a href="https://www.youtube.com/watch?v=F3544ZyO-eU">Conditional Statements: if p then q</a> (7 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
@@ -973,17 +984,17 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-implication-premise" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Premise of an implication, hypothesis, antecedent)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 13 (Premise of an implication, hypothesis, antecedent)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: this is a part of one implication; #def-premise is a part of a logical argument -->
 <!-- def-prose-ok: names a part of a formula, which has no symbol of its own -->
-<p>The <strong>premise</strong> of an <a href="#/def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span>, also called the <strong>hypothesis</strong> or the <strong>antecedent</strong>, is the <a href="#/def-proposition">proposition</a> or <a href="#/def-predicate">predicate</a> <span class="math inline">\(P\)</span> <span class="citation" data-cites="wiktionary_hypothesis wiktionary_antecedent wikipedia_antecedent_logic wikipedia_hypothesis"><a href="#/references" role="doc-biblioref" onclick="">[29]</a>, <a href="#/references" role="doc-biblioref" onclick="">[30]</a>, <a href="#/references" role="doc-biblioref" onclick="">[31]</a>, <a href="#/references" role="doc-biblioref" onclick="">[32]</a></span>.</p>
+<p>The <strong>premise</strong> of an <a href="#/def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span>, also called the <strong>hypothesis</strong> or the <strong>antecedent</strong>, is the <a href="#/def-proposition">proposition</a> or <a href="#/def-predicate">predicate</a> <span class="math inline">\(P\)</span> <span class="citation" data-cites="wiktionary_hypothesis wiktionary_antecedent wikipedia_antecedent_logic wikipedia_hypothesis"><a href="#/references" role="doc-biblioref" onclick="">[31]</a>, <a href="#/references" role="doc-biblioref" onclick="">[32]</a>, <a href="#/references" role="doc-biblioref" onclick="">[33]</a>, <a href="#/references" role="doc-biblioref" onclick="">[34]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-implication-conclusion" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Conclusion of an implication, consequent)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 14 (Conclusion of an implication, consequent)</strong></span> &nbsp;</p>
 <!-- no-figure: names a part of a written formula, which a picture cannot show -->
 <!-- local-definition-ok: this is a part of one implication; #def-conclusion is a part of a logical argument -->
 <!-- def-prose-ok: names a part of a formula, which has no symbol of its own -->
-<p>The <strong>conclusion</strong> of an <a href="#/def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span>, also called the <strong>consequent</strong>, is the <a href="#/def-proposition">proposition</a> or <a href="#/def-predicate">predicate</a> <span class="math inline">\(Q\)</span> <span class="citation" data-cites="wiktionary_consequent wikipedia_consequent"><a href="#/references" role="doc-biblioref" onclick="">[33]</a>, <a href="#/references" role="doc-biblioref" onclick="">[34]</a></span>.</p>
+<p>The <strong>conclusion</strong> of an <a href="#/def-implication">implication</a> <span class="math inline">\(P \Rightarrow Q\)</span>, also called the <strong>consequent</strong>, is the <a href="#/def-proposition">proposition</a> or <a href="#/def-predicate">predicate</a> <span class="math inline">\(Q\)</span> <span class="citation" data-cites="wiktionary_consequent wikipedia_consequent"><a href="#/references" role="doc-biblioref" onclick="">[35]</a>, <a href="#/references" role="doc-biblioref" onclick="">[36]</a></span>.</p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>With both parts named, we can find the truth value of an “if, then” sentence by checking one part at a time.</p>
 <style type="text/css">
@@ -997,7 +1008,7 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="exm-implies" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Implications with a true and a false premise)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Implications with a true and a false premise)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the truth values of three propositions, which a picture would not show -->
 <p>By the definition of <a href="#/def-implies">implies</a>, the truth value of each <a href="#/def-implication">implication</a> depends only on whether its <a href="#/def-implication-premise">premise</a> and its <a href="#/def-implication-conclusion">conclusion</a> are true:</p>
 <ul>
@@ -1050,21 +1061,21 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-vacuously-true-implication" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Vacuously true implication)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 15 (Vacuously true implication)</strong></span> &nbsp;</p>
 <!-- no-figure: names implications by the truth value of one part, which a picture would not show -->
 <!-- local-definition-ok: this is about one implication with a false premise; #def-vacuous-truth is about "every element of A" for an empty A -->
 <!-- def-prose-ok: names implications by the truth value of their premise, which the sentence gives -->
-<p>An <a href="#/def-implication">implication</a> is <strong>vacuously true</strong> when its <a href="#/def-implication-premise">premise</a> is false <span class="citation" data-cites="wiktionary_vacuous_truth wikipedia_vacuous_truth"><a href="#/references" role="doc-biblioref" onclick="">[35]</a>, <a href="#/references" role="doc-biblioref" onclick="">[36]</a></span>.</p>
+<p>An <a href="#/def-implication">implication</a> is <strong>vacuously true</strong> when its <a href="#/def-implication-premise">premise</a> is false <span class="citation" data-cites="wiktionary_vacuous_truth wikipedia_vacuous_truth"><a href="#/references" role="doc-biblioref" onclick="">[37]</a>, <a href="#/references" role="doc-biblioref" onclick="">[38]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-vacuously-true-implication" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Two vacuously true implications about 7)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (Two vacuously true implications about 7)</strong></span> &nbsp;</p>
 <!-- no-figure: the example names the false premise of two implications, which a picture would not show -->
 <p>The <a href="#/def-implication">implications</a> in <a href="#/exr-false-premise" class="quarto-xref">Exercise&nbsp;12</a> and <a href="#/exr-false-premise-true-conclusion" class="quarto-xref">Exercise&nbsp;13</a> are both <a href="#/def-vacuously-true-implication">vacuously true</a>, because their shared <a href="#/def-implication-premise">premise</a>, “<span class="math inline">\(7\)</span> is even”, is false. “If <span class="math inline">\(7\)</span> is less than <span class="math inline">\(8\)</span>, then <span class="math inline">\(7\)</span> is less than <span class="math inline">\(9\)</span>” is true but not vacuously true, because its premise is true.</p>
 </div>
 </section><section class="slide level2"><div id="rem-reading-implies" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (Reading an implication). </span>A <a href="#/def-vacuously-true-implication">vacuously true implication</a> can sound strange. Three habits help:</p>
 <ul>
-<li>Apply the definition (<a href="#/def-implies" class="quarto-xref">Definition&nbsp;10</a>) rather than intuition about the sentence.</li>
+<li>Apply the definition (<a href="#/def-implies" class="quarto-xref">Definition&nbsp;11</a>) rather than intuition about the sentence.</li>
 <li>Read <span class="math inline">\(P \Rightarrow Q\)</span> as a promise, as in <a href="#/exr-broken-promise" class="quarto-xref">Exercise&nbsp;11</a>.</li>
 <li>Look at the cases where <span class="math inline">\(P\)</span> is true; they are the only cases where <span class="math inline">\(P \Rightarrow Q\)</span> can be false.</li>
 </ul>
@@ -1081,13 +1092,13 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="def-implication-predicates" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Implication between predicates)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 16 (Implication between predicates)</strong></span> &nbsp;</p>
 <!-- no-figure: gives the truth value of a sentence, which a picture would not show -->
 <!-- def-prose-ok: defined by its truth values, which the sentence gives -->
 <p>For <a href="#/def-predicate">predicates</a> <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> about a variable <span class="math inline">\(x\)</span>, the <strong>implication between predicates</strong> <span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> is the <a href="#/def-proposition">proposition</a> that is false when at least one value of <span class="math inline">\(x\)</span> makes <span class="math inline">\(P(x)\)</span> true and <span class="math inline">\(Q(x)\)</span> false, and true otherwise <span class="citation" data-cites="hammack2018book"><a href="#/references" role="doc-biblioref" onclick="">[15, Sec. 2.8]</a></span>. When a <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a> is written in front, as in <span class="math inline">\(\exists x, (P(x) \Rightarrow Q(x))\)</span>, <!-- check-forward-crossrefs: allow: quantifiers are defined on the next page --> the quantifier says which values of <span class="math inline">\(x\)</span> count, and <span class="math inline">\(P(x) \Rightarrow Q(x)\)</span> has the truth value that <a href="#/def-implies">“implies”</a> gives it at each one.</p>
 </div>
 </section><section class="slide level2"><div id="exm-implies-variable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Implications about a variable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 15 (Implications about a variable)</strong></span> &nbsp;</p>
 <!-- no-figure: the example gives the reason for two truth values, which a picture would not show -->
 <p>Let <span class="math inline">\(x\)</span> be a <a href="../chapters/sets.html#def-real-numbers">real number</a>. Each item is an <a href="#/def-implication-predicates">implication between predicates</a> about <span class="math inline">\(x\)</span>:</p>
 <ul>
@@ -1107,13 +1118,13 @@
 <p>Swapping the premise and the conclusion of a true implication can give a false one.</p>
 </div>
 </section><section class="slide level2"><div id="def-converse" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Converse)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/converse">converse</a></strong> <span class="citation" data-cites="wikipedia_converse_logic"><a href="#/references" role="doc-biblioref" onclick="">[37]</a></span> of the <a href="#/def-proposition">proposition</a> <a href="#/def-implies">“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”</a> is the proposition “if <span class="math inline">\(Q\)</span>, then <span class="math inline">\(P\)</span>”.</p>
+<p><span class="theorem-title"><strong>Definition 17 (Converse)</strong></span> The <strong><a href="https://en.wiktionary.org/wiki/converse">converse</a></strong> <span class="citation" data-cites="wikipedia_converse_logic"><a href="#/references" role="doc-biblioref" onclick="">[39]</a></span> of the <a href="#/def-proposition">proposition</a> <a href="#/def-implies">“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”</a> is the proposition “if <span class="math inline">\(Q\)</span>, then <span class="math inline">\(P\)</span>”.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett forms the converse and the inverse of a conditional in <a href="https://www.youtube.com/watch?v=BNhp6LXncI0">The converse and inverse of a conditional statement</a> (5 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-multiple-of-four" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Every multiple of <span class="math inline">\(4\)</span> is even)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 16 (Every multiple of <span class="math inline">\(4\)</span> is even)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a one-line calculation -->
 <p>For an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, call <span class="math inline">\(n\)</span> a multiple of <span class="math inline">\(4\)</span> if <span class="math inline">\(n = 4k\)</span> for some integer <span class="math inline">\(k\)</span>. “If <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true:</p>
 <p><span id="eq-multiple-of-four-even"><span class="math display">\[
@@ -1125,9 +1136,9 @@ n &amp;= 4k \\
 <p>Since <span class="math inline">\(2k\)</span> is an integer, <span class="math inline">\(n\)</span> is even.</p>
 </div>
 </section><section class="slide level2"><div id="exm-converse" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (A true proposition with a false converse)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 17 (A true proposition with a false converse)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the wording of two sentences -->
-<p>For an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, as <a href="#/exm-multiple-of-four" class="quarto-xref">Example&nbsp;15</a> shows. Its <a href="#/def-converse">converse</a>, “if <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>”, is false. The integer <span class="math inline">\(n = 2\)</span> is a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a>: <!-- check-forward-crossrefs: allow: the sentences after it show what makes n = 2 a counterexample --> <span class="math inline">\(2\)</span> is even, but <span class="math inline">\(2 = 4k\)</span> only for <span class="math inline">\(k = \frac{1}{2}\)</span>, which is not an integer.</p>
+<p>For an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, as <a href="#/exm-multiple-of-four" class="quarto-xref">Example&nbsp;16</a> shows. Its <a href="#/def-converse">converse</a>, “if <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>”, is false. The integer <span class="math inline">\(n = 2\)</span> is a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a>: <!-- check-forward-crossrefs: allow: the sentences after it show what makes n = 2 a counterexample --> <span class="math inline">\(2\)</span> is even, but <span class="math inline">\(2 = 4k\)</span> only for <span class="math inline">\(k = \frac{1}{2}\)</span>, which is not an integer.</p>
 <p>So a <a href="#/def-proposition">proposition</a> can be true while its converse is false.</p>
 </div>
 </section><section id="sec-conditionals-english" class="slide level2" data-number="3.2"><h2>
@@ -1137,7 +1148,7 @@ n &amp;= 4k \\
 </div>
 </section><section class="slide level2"><div id="sol-only-if" class="proof solution">
 <p><span class="proof-title"><em>Solution 15</em>. </span>“If I go to class, then I am healthy.”</p>
-<p>The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse (<a href="#/def-converse" class="quarto-xref">Definition&nbsp;16</a>), and a healthy person may still skip class.</p>
+<p>The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse (<a href="#/def-converse" class="quarto-xref">Definition&nbsp;17</a>), and a healthy person may still skip class.</p>
 <p>In general, “<span class="math inline">\(P\)</span> only if <span class="math inline">\(Q\)</span>” means <span class="math inline">\(P \Rightarrow Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-conditional-phrasings" class="proof remark">
@@ -1167,37 +1178,37 @@ n &amp;= 4k \\
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-english-if" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (“If” says more in English than <span class="math inline">\(\Rightarrow\)</span> says). </span>In everyday English, “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” suggests that <span class="math inline">\(P\)</span> is a reason for <span class="math inline">\(Q\)</span> <span class="citation" data-cites="fleck2013building"><a href="#/references" role="doc-biblioref" onclick="">[38, Sec. 2.4]</a></span>. The <a href="#/def-logical-connective">connective</a> <a href="#/def-implies">“implies”</a> makes no such claim: only the truth values of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> matter. So an <a href="#/def-implication">implication</a> can be true, because its <a href="#/def-implication-premise">premise</a> is false or its <a href="#/def-implication-conclusion">conclusion</a> is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use <span class="math inline">\(\Rightarrow\)</span> to explain the English “if” <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>. In these notes, “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” always means <span class="math inline">\(P \Rightarrow Q\)</span>.</p>
+<p><span class="proof-title"><em>Remark 8</em> (“If” says more in English than <span class="math inline">\(\Rightarrow\)</span> says). </span>In everyday English, “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” suggests that <span class="math inline">\(P\)</span> is a reason for <span class="math inline">\(Q\)</span> <span class="citation" data-cites="fleck2013building"><a href="#/references" role="doc-biblioref" onclick="">[40, Sec. 2.4]</a></span>. The <a href="#/def-logical-connective">connective</a> <a href="#/def-implies">“implies”</a> makes no such claim: only the truth values of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> matter. So an <a href="#/def-implication">implication</a> can be true, because its <a href="#/def-implication-premise">premise</a> is false or its <a href="#/def-implication-conclusion">conclusion</a> is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use <span class="math inline">\(\Rightarrow\)</span> to explain the English “if” <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>. In these notes, “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” always means <span class="math inline">\(P \Rightarrow Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-paradox-material-implication" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Paradox of material implication)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 18 (Paradox of material implication)</strong></span> &nbsp;</p>
 <!-- no-figure: names implications by how their English translations sound, which a picture would not show -->
 <!-- def-prose-ok: depends on how an English sentence sounds, which has no symbolic form -->
-<p>A <strong>paradox of material implication</strong> is a true <a href="#/def-implication">implication</a> that seems false when it is translated into English with “if” <span class="citation" data-cites="wikipedia_paradoxes_material_implication"><a href="#/references" role="doc-biblioref" onclick="">[39]</a></span>.</p>
+<p>A <strong>paradox of material implication</strong> is a true <a href="#/def-implication">implication</a> that seems false when it is translated into English with “if” <span class="citation" data-cites="wikipedia_paradoxes_material_implication"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-english-if" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (True implications that sound false in English)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 18 (True implications that sound false in English)</strong></span> &nbsp;</p>
 <!-- no-figure: the example gives the reasons for two truth values, which a picture would not show -->
-<p>Both of these sentences are <a href="#/def-paradox-material-implication">paradoxes of material implication</a>. English speakers usually reject them <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>, but each is true as an <a href="#/def-implication">implication</a>:</p>
+<p>Both of these sentences are <a href="#/def-paradox-material-implication">paradoxes of material implication</a>. English speakers usually reject them <span class="citation" data-cites="wikipedia_material_conditional"><a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>, but each is true as an <a href="#/def-implication">implication</a>:</p>
 <ul>
 <li>“If 8 is <a href="../chapters/sets.html#def-odd">odd</a>, then 3 is <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a>” is <a href="#/def-vacuously-true-implication">vacuously true</a> <!-- check-forward-crossrefs: allow: familiar terms, defined formally on a later page --> because its <a href="#/def-implication-premise">premise</a> is false.</li>
 <li>“If I have a penny in my pocket, then Paris is in France” is true because its <a href="#/def-implication-conclusion">conclusion</a> is true, whether or not I have a penny.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-if-as-rule" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (A rule is not broken while its premise is false). </span>The definition of <a href="#/def-implies">“implies”</a> suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the <a href="#/def-implication">implication</a> should count as true when its <a href="#/def-implication-premise">premise</a> is false <span class="citation" data-cites="lehman2015mathematics"><a href="#/references" role="doc-biblioref" onclick="">[40, Sec. 3.1.2]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 9</em> (A rule is not broken while its premise is false). </span>The definition of <a href="#/def-implies">“implies”</a> suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the <a href="#/def-implication">implication</a> should count as true when its <a href="#/def-implication-premise">premise</a> is false <span class="citation" data-cites="lehman2015mathematics"><a href="#/references" role="doc-biblioref" onclick="">[42, Sec. 3.1.2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-sufficient-condition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (Sufficient condition)</strong></span> When the <a href="#/def-proposition">proposition</a> <a href="#/def-implies">“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”</a> is true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/sufficient_condition">sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span> for <span class="math inline">\(Q\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 19 (Sufficient condition)</strong></span> When the <a href="#/def-proposition">proposition</a> <a href="#/def-implies">“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”</a> is true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/sufficient_condition">sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[43]</a></span> for <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-sufficient-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (A sufficient condition)</strong></span> For a real number <span class="math inline">\(x\)</span>, “if <span class="math inline">\(x &gt; 5\)</span>, then <span class="math inline">\(x &gt; 2\)</span>” is true, because a number greater than <span class="math inline">\(5\)</span> is greater than <span class="math inline">\(2\)</span>. So <span class="math inline">\(x &gt; 5\)</span> is a sufficient condition for <span class="math inline">\(x &gt; 2\)</span>: knowing that <span class="math inline">\(x = 6\)</span> satisfies <span class="math inline">\(x &gt; 5\)</span> is enough to conclude that <span class="math inline">\(6 &gt; 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 19 (A sufficient condition)</strong></span> For a real number <span class="math inline">\(x\)</span>, “if <span class="math inline">\(x &gt; 5\)</span>, then <span class="math inline">\(x &gt; 2\)</span>” is true, because a number greater than <span class="math inline">\(5\)</span> is greater than <span class="math inline">\(2\)</span>. So <span class="math inline">\(x &gt; 5\)</span> is a sufficient condition for <span class="math inline">\(x &gt; 2\)</span>: knowing that <span class="math inline">\(x = 6\)</span> satisfies <span class="math inline">\(x &gt; 5\)</span> is enough to conclude that <span class="math inline">\(6 &gt; 2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-necessary-condition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Necessary condition)</strong></span> When the <a href="#/def-proposition">proposition</a> <a href="#/def-implies">“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”</a> is true, <span class="math inline">\(Q\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/necessary_condition">necessary condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span> for <span class="math inline">\(P\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 20 (Necessary condition)</strong></span> When the <a href="#/def-proposition">proposition</a> <a href="#/def-implies">“if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”</a> is true, <span class="math inline">\(Q\)</span> is a <strong><a href="https://en.wiktionary.org/wiki/necessary_condition">necessary condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[43]</a></span> for <span class="math inline">\(P\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-necessary-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (A necessary condition)</strong></span> For an integer <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(6\)</span>, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(3\)</span>” is true, because <span class="math inline">\(6k = 3 \cdot(2k)\)</span> for every integer <span class="math inline">\(k\)</span>. So being a multiple of <span class="math inline">\(3\)</span> is a necessary condition for being a multiple of <span class="math inline">\(6\)</span>: <span class="math inline">\(12 = 6 \cdot 2\)</span> is a multiple of <span class="math inline">\(6\)</span>, and it is also a multiple of <span class="math inline">\(3\)</span>, since <span class="math inline">\(12 = 3 \cdot 4\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 20 (A necessary condition)</strong></span> For an integer <span class="math inline">\(n\)</span>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(6\)</span>, then <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(3\)</span>” is true, because <span class="math inline">\(6k = 3 \cdot(2k)\)</span> for every integer <span class="math inline">\(k\)</span>. So being a multiple of <span class="math inline">\(3\)</span> is a necessary condition for being a multiple of <span class="math inline">\(6\)</span>: <span class="math inline">\(12 = 6 \cdot 2\)</span> is a multiple of <span class="math inline">\(6\)</span>, and it is also a multiple of <span class="math inline">\(3\)</span>, since <span class="math inline">\(12 = 3 \cdot 4\)</span>.</p>
 </div>
 </section></section><section><section id="sec-biconditionals" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Biconditionals</h1>
@@ -1214,21 +1225,21 @@ n &amp;= 4k \\
 <p>So “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>” says that <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q \Rightarrow P\)</span> are both true.</p>
 </div>
 </section><section class="slide level2"><div id="def-iff" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 20 (If and only if, iff)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 21 (If and only if, iff)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a connective is defined by its truth values, which the sentence gives -->
-<p><strong>If and only if</strong>, also called <strong>iff</strong>, is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Leftrightarrow Q\)</span> (“<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”), which is true when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> have the same truth value, and false otherwise <span class="citation" data-cites="wiktionary_if_and_only_if wiktionary_iff wikipedia_logical_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[42]</a>, <a href="#/references" role="doc-biblioref" onclick="">[43]</a>, <a href="#/references" role="doc-biblioref" onclick="">[44]</a></span>. Many textbooks use <span class="math inline">\(P \leftrightarrow Q\)</span> instead.</p>
+<p><strong>If and only if</strong>, also called <strong>iff</strong>, is the <a href="#/def-logical-connective">logical connective</a> that builds from <a href="#/def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> the proposition <span class="math inline">\(P \Leftrightarrow Q\)</span> (“<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”), which is true when <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> have the same truth value, and false otherwise <span class="citation" data-cites="wiktionary_if_and_only_if wiktionary_iff wikipedia_logical_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[44]</a>, <a href="#/references" role="doc-biblioref" onclick="">[45]</a>, <a href="#/references" role="doc-biblioref" onclick="">[46]</a></span>. Many textbooks use <span class="math inline">\(P \leftrightarrow Q\)</span> instead.</p>
 </div>
 </section><section class="slide level2"><div id="def-biconditional" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 21 (Biconditional)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 22 (Biconditional)</strong></span> &nbsp;</p>
 <!-- no-figure: names a kind of proposition by its written form, which a picture cannot show -->
 <!-- def-prose-ok: names a kind of proposition by its form, which has no symbol of its own -->
-<p>A <strong>biconditional</strong> is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Leftrightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions <span class="citation" data-cites="wiktionary_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[45]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-iff">“if and only if”</a> builds it from them.</p>
+<p>A <strong>biconditional</strong> is a <a href="#/def-proposition">proposition</a> of the form <span class="math inline">\(P \Leftrightarrow Q\)</span>, where <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are propositions <span class="citation" data-cites="wiktionary_biconditional"><a href="#/references" role="doc-biblioref" onclick="">[47]</a></span>. The <a href="#/def-logical-connective">logical connective</a> <a href="#/def-iff">“if and only if”</a> builds it from them.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett explains if and only if in <a href="https://www.youtube.com/watch?v=oHijygNdx_8">Biconditional Statements</a> (3 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-iff" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (“If and only if” with equal and different truth values)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 21 (“If and only if” with equal and different truth values)</strong></span> &nbsp;</p>
 <!-- no-figure: each item compares two truth values, which the text states -->
 <p>By the definition of <a href="#/def-iff">if and only if</a>, the truth value of each <a href="#/def-biconditional">biconditional</a> depends only on whether its two sides have the same truth value:</p>
 <ul>
@@ -1241,15 +1252,15 @@ n &amp;= 4k \\
 </ul>
 </div>
 </section><section class="slide level2"><div id="def-necessary-sufficient" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 22 (Necessary and sufficient condition)</strong></span> When both “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” and its converse (<a href="#/def-converse" class="quarto-xref">Definition&nbsp;16</a>) are true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition">necessary and sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[41]</a></span> for <span class="math inline">\(Q\)</span> (<a href="#/def-sufficient-condition" class="quarto-xref">Definition&nbsp;18</a>, <a href="#/def-necessary-condition" class="quarto-xref">Definition&nbsp;19</a>), written “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”.</p>
+<p><span class="theorem-title"><strong>Definition 23 (Necessary and sufficient condition)</strong></span> When both “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” and its converse (<a href="#/def-converse" class="quarto-xref">Definition&nbsp;17</a>) are true, <span class="math inline">\(P\)</span> is a <strong><a href="https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition">necessary and sufficient condition</a></strong> <span class="citation" data-cites="wikipedia_necessity_and_sufficiency"><a href="#/references" role="doc-biblioref" onclick="">[43]</a></span> for <span class="math inline">\(Q\)</span> (<a href="#/def-sufficient-condition" class="quarto-xref">Definition&nbsp;19</a>, <a href="#/def-necessary-condition" class="quarto-xref">Definition&nbsp;20</a>), written “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>”.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett translates necessary and sufficient into conditionals in <a href="https://www.youtube.com/watch?v=KCMGWRoPuMY">Necessary and Sufficient Conditions</a> (8 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-necessary-sufficient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (Necessary but not sufficient)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 22 (Necessary but not sufficient)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the wording of two conditions -->
-<p>By <a href="#/exm-multiple-of-four" class="quarto-xref">Example&nbsp;15</a>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, so:</p>
+<p>By <a href="#/exm-multiple-of-four" class="quarto-xref">Example&nbsp;16</a>, “if <span class="math inline">\(n\)</span> is a multiple of <span class="math inline">\(4\)</span>, then <span class="math inline">\(n\)</span> is even” is true, so:</p>
 <ul>
 <li>being a multiple of <span class="math inline">\(4\)</span> is a <a href="#/def-sufficient-condition">sufficient condition</a> for <span class="math inline">\(n\)</span> to be even;</li>
 <li>being even is a <a href="#/def-necessary-condition">necessary condition</a> for <span class="math inline">\(n\)</span> to be a multiple of <span class="math inline">\(4\)</span>.</li>
@@ -1293,16 +1304,16 @@ n &amp;= 4k \\
 </tr>
 </tbody>
 </table>
-<p>By <a href="#/def-iff" class="quarto-xref">Definition&nbsp;20</a>, the biconditional is true exactly when its two sides have the same truth value. When <span class="math inline">\(n = 5\)</span>, both sides are false, so the biconditional is true.</p>
+<p>By <a href="#/def-iff" class="quarto-xref">Definition&nbsp;21</a>, the biconditional is true exactly when its two sides have the same truth value. When <span class="math inline">\(n = 5\)</span>, both sides are false, so the biconditional is true.</p>
 </div>
 </section><section class="slide level2"><div id="def-biconditional-predicates" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 23 (Biconditional between predicates)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 24 (Biconditional between predicates)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the definition gives the truth value of a formula, which it states in words -->
 <!-- no-figure: the definition is about truth values, and its example settles each item with arithmetic -->
 <p>For <a href="#/def-predicate">predicates</a> <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> about a variable <span class="math inline">\(x\)</span>, the <strong>biconditional between predicates</strong> <span class="math inline">\(P(x) \Leftrightarrow Q(x)\)</span> is the <a href="#/def-proposition">proposition</a> that is false when at least one value of <span class="math inline">\(x\)</span> gives <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> different truth values, and true otherwise <span class="citation" data-cites="hammack2018book"><a href="#/references" role="doc-biblioref" onclick="">[15, Secs. 2.4, 2.8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-iff-variable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (Biconditionals about a variable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 23 (Biconditionals about a variable)</strong></span> &nbsp;</p>
 <!-- no-figure: each item is settled by one inequality, which the text states -->
 <p>Let <span class="math inline">\(x\)</span> be a <a href="../chapters/sets.html#def-real-numbers">real number</a>. Each item is a <a href="#/def-biconditional-predicates">biconditional between predicates</a> about <span class="math inline">\(x\)</span>:</p>
 <ul>
@@ -1329,7 +1340,7 @@ n &amp;= 4k \\
 </div>
 </section><section class="slide level2"><div id="read-propositional-logic-online" class="reading" title="Another take, continued">
 <ul>
-<li>Michael Genesereth’s <a href="https://www.coursera.org/learn/logic-introduction"><em>Introduction to Logic</em></a>, an online course from Stanford on Coursera, covers <a href="../chapters/direct-proof.html#def-propositional-logic">propositional logic</a> and then relational logic. Its <a href="https://www.youtube.com/watch?v=vk4xLZv1V2w">introductory video</a> describes what the course covers.</li>
+<li>Michael Genesereth’s <a href="https://www.coursera.org/learn/logic-introduction"><em>Introduction to Logic</em></a>, an online course from Stanford on Coursera, covers <a href="#/def-propositional-logic">propositional logic</a> and then relational logic. Its <a href="https://www.youtube.com/watch?v=vk4xLZv1V2w">introductory video</a> describes what the course covers.</li>
 <li>Miller’s <a href="https://icsatkcc.github.io/DM4CS/dm4cs.html"><em>Discrete Mathematics for Computer Science</em></a>, a free book that remixes Levasseur and Doerr’s <a href="https://discretemath.org/"><em>Applied Discrete Structures</em></a> with other open texts, covers <a href="#/def-proposition">propositions</a>, <a href="https://icsatkcc.github.io/DM4CS/section4_2-truth-tables.html">truth tables</a>, equivalence, and the <a href="https://icsatkcc.github.io/DM4CS/section4_4-logic-laws.html">laws of logic</a> in Sections 4.1 to 4.4.</li>
 </ul>
 </div>
@@ -1446,118 +1457,128 @@ n &amp;= 4k \\
 <div class="csl-right-inline">Wikipedia contributors, <span>“Logical disjunction — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logical_disjunction">https://en.wikipedia.org/wiki/Logical_disjunction</a>
 </div>
 </div>
-<div id="ref-wiktionary_truth_table" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_propositional_logic" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[23] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Propositional logic — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/propositional_logic">https://en.wiktionary.org/wiki/propositional_logic</a>
+</div>
+</div>
+<div id="ref-wikipedia_propositional_calculus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[24] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Propositional calculus — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Propositional_calculus">https://en.wikipedia.org/wiki/Propositional_calculus</a>
+</div>
+</div>
+<div id="ref-wiktionary_truth_table" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[25] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Truth table — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/truth_table">https://en.wiktionary.org/wiki/truth_table</a>
 </div>
 </div>
 <div id="ref-wikipedia_truth_table" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[26] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Truth table — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Truth_table">https://en.wikipedia.org/wiki/Truth_table</a>
 </div>
 </div>
 <div id="ref-wiktionary_implies" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div>
+<div class="csl-left-margin">[27] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Implies — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/implies">https://en.wiktionary.org/wiki/implies</a>
 </div>
 </div>
 <div id="ref-wikipedia_material_conditional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div>
+<div class="csl-left-margin">[28] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Material conditional — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Material_conditional">https://en.wikipedia.org/wiki/Material_conditional</a>
 </div>
 </div>
 <div id="ref-wiktionary_implication" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[27] </div>
+<div class="csl-left-margin">[29] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Implication — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/implication">https://en.wiktionary.org/wiki/implication</a>
 </div>
 </div>
 <div id="ref-wiktionary_conditional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[28] </div>
+<div class="csl-left-margin">[30] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Conditional — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/conditional">https://en.wiktionary.org/wiki/conditional</a>
 </div>
 </div>
 <div id="ref-wiktionary_hypothesis" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[29] </div>
+<div class="csl-left-margin">[31] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Hypothesis — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/hypothesis">https://en.wiktionary.org/wiki/hypothesis</a>
 </div>
 </div>
 <div id="ref-wiktionary_antecedent" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[30] </div>
+<div class="csl-left-margin">[32] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Antecedent — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/antecedent">https://en.wiktionary.org/wiki/antecedent</a>
 </div>
 </div>
 <div id="ref-wikipedia_antecedent_logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[31] </div>
+<div class="csl-left-margin">[33] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Antecedent (logic) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Antecedent_(logic)">https://en.wikipedia.org/wiki/Antecedent_(logic)</a>
 </div>
 </div>
 <div id="ref-wikipedia_hypothesis" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[32] </div>
+<div class="csl-left-margin">[34] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Hypothesis — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hypothesis">https://en.wikipedia.org/wiki/Hypothesis</a>
 </div>
 </div>
 <div id="ref-wiktionary_consequent" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[33] </div>
+<div class="csl-left-margin">[35] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Consequent — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/consequent">https://en.wiktionary.org/wiki/consequent</a>
 </div>
 </div>
 <div id="ref-wikipedia_consequent" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[34] </div>
+<div class="csl-left-margin">[36] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Consequent — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Consequent">https://en.wikipedia.org/wiki/Consequent</a>
 </div>
 </div>
 <div id="ref-wiktionary_vacuous_truth" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[35] </div>
+<div class="csl-left-margin">[37] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Vacuous truth — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/vacuous_truth">https://en.wiktionary.org/wiki/vacuous_truth</a>
 </div>
 </div>
 <div id="ref-wikipedia_vacuous_truth" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[36] </div>
+<div class="csl-left-margin">[38] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Vacuous truth — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Vacuous_truth">https://en.wikipedia.org/wiki/Vacuous_truth</a>
 </div>
 </div>
 <div id="ref-wikipedia_converse_logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[37] </div>
+<div class="csl-left-margin">[39] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Converse (logic) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Converse_(logic)">https://en.wikipedia.org/wiki/Converse_(logic)</a>
 </div>
 </div>
 <div id="ref-fleck2013building" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[38] </div>
+<div class="csl-left-margin">[40] </div>
 <div class="csl-right-inline">M. M. Fleck, <span>“Building blocks for theoretical computer science.”</span> 2013. Available: <a href="https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html">https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html</a>
 </div>
 </div>
 <div id="ref-wikipedia_paradoxes_material_implication" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[39] </div>
+<div class="csl-left-margin">[41] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Paradoxes of material implication — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Paradoxes_of_material_implication">https://en.wikipedia.org/wiki/Paradoxes_of_material_implication</a>
 </div>
 </div>
 <div id="ref-lehman2015mathematics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[40] </div>
+<div class="csl-left-margin">[42] </div>
 <div class="csl-right-inline">E. Lehman, F. T. Leighton, and A. R. Meyer, <span>“Mathematics for computer science.”</span> 2015. Available: <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/</a>
 </div>
 </div>
 <div id="ref-wikipedia_necessity_and_sufficiency" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[41] </div>
+<div class="csl-left-margin">[43] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Necessity and sufficiency — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Necessity_and_sufficiency">https://en.wikipedia.org/wiki/Necessity_and_sufficiency</a>
 </div>
 </div>
 <div id="ref-wiktionary_if_and_only_if" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[42] </div>
+<div class="csl-left-margin">[44] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“If and only if — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/if_and_only_if">https://en.wiktionary.org/wiki/if_and_only_if</a>
 </div>
 </div>
 <div id="ref-wiktionary_iff" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[43] </div>
+<div class="csl-left-margin">[45] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Iff — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/iff">https://en.wiktionary.org/wiki/iff</a>
 </div>
 </div>
 <div id="ref-wikipedia_logical_biconditional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[44] </div>
+<div class="csl-left-margin">[46] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Logical biconditional — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logical_biconditional">https://en.wikipedia.org/wiki/Logical_biconditional</a>
 </div>
 </div>
 <div id="ref-wiktionary_biconditional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[45] </div>
+<div class="csl-left-margin">[47] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Biconditional — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/biconditional">https://en.wiktionary.org/wiki/biconditional</a>
 </div>
 </div>
