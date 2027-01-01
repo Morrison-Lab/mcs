@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 17:04:33 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:59:31 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -422,12 +422,10 @@
 <p>A <strong>proof</strong> of <span class="math inline">\(Q\)</span> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span> is a finite list of <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> or <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> that ends with <span class="math inline">\(Q\)</span> <!-- check-term-links: allow: the everyday words, defined formally on later pages --> <span class="citation" data-cites="wiktionary_proof openlogic_derivation"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. With no assumptions named, a proof uses none. Each <a href="../chapters/propositional-logic.html#def-proposition">statement</a> is</p>
 <ul>
 <li>one of the assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>,</li>
-<li>an <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a previously proved <a href="#/def-result">result</a>, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof, as the words "previously proved" say -->
-</li>
+<li>an <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a proposition proved earlier,</li>
 <li>a consequence of earlier statements, by one rule of logic or algebra, or</li>
 <li>
-<a href="../chapters/propositional-logic.html#def-implication"><span class="math inline">\(A \Rightarrow B\)</span></a>, after a proof of <span class="math inline">\(B\)</span> from <a href="#/def-temporary-assumption"><span class="math inline">\(A\)</span></a> and earlier statements. <!-- check-forward-crossrefs: allow: the next definition names this kind of assumption -->
-</li>
+<a href="../chapters/propositional-logic.html#def-implication"><span class="math inline">\(A \Rightarrow B\)</span></a>, after a proof of <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> and earlier statements.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-proof-odd-linear" class="theorem example">
@@ -494,8 +492,7 @@ a + b
 </section><section class="slide level2"><div id="thm-proof-entails" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The assumptions of a proof entail what it proves)</strong></span> Suppose that <span class="math inline">\(Q\)</span> has a <a href="#/def-proof">proof</a> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>, where</p>
 <ul>
-<li>each <a href="#/def-axiom">axiom</a>, <a href="#/def-definition">definition</a>, and earlier <a href="#/def-result">result</a> it uses is true, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
-</li>
+<li>each <a href="#/def-axiom">axiom</a>, <a href="#/def-definition">definition</a>, and previously proved <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> it uses is true,</li>
 <li>each rule gives a <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical consequence</a> of the <a href="../chapters/propositional-logic.html#def-proposition">statements</a> it starts from, and</li>
 <li>each variable has one value in the whole proof.</li>
 </ul>
@@ -510,8 +507,7 @@ a + b
 <p><span class="proof-title"><em>Proof</em> (Each statement in the proof is true). </span>Suppose that every earlier <a href="../chapters/propositional-logic.html#def-proposition">statement</a> in the <a href="#/def-proof">proof</a> is true.</p>
 <ul>
 <li>An assumption is true by the choice of values.</li>
-<li>An <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or an earlier <a href="#/def-result">result</a> is true, as we supposed. <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
-</li>
+<li>An <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> proved earlier is true, as we supposed.</li>
 <li>A consequence of earlier statements by a rule is true, since those statements are true and <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> it.</li>
 </ul>
 </div>
@@ -935,33 +931,24 @@ c = b k = (a j) k = a (j k).
 </section></section><section><section id="sec-formal-logic" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Formal logic</h1>
 
-</section><section class="slide level2"><div id="def-propositional-logic" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Propositional logic)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/propositional_logic">Propositional logic</a></strong> <span class="citation" data-cites="wikipedia_propositional_calculus"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built from basic propositions <span class="math inline">\(P, Q, R, \ldots\)</span> using only the <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>. Whether such propositions entail one another depends only on the truth values of the basic propositions, <!-- check-term-links: allow --> not on what the basic propositions say.</p>
+</section><section class="slide level2"><div id="rem-propositional-entailment" class="proof remark">
+<p><span class="proof-title"><em>Remark 15</em> (Entailment in propositional logic). </span><a href="../chapters/propositional-logic.html#def-propositional-logic">Propositional logic</a> studies whether <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P_1, \ldots, P_n\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> a proposition <span class="math inline">\(Q\)</span>. The variables are the basic propositions that <span class="math inline">\(P_1, \ldots, P_n\)</span> and <span class="math inline">\(Q\)</span> are built from, and each of them takes the value true or false. Make a <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> with a row for every choice of those values, and a column for each of <span class="math inline">\(P_1, \ldots, P_n\)</span> and for <span class="math inline">\(Q\)</span>. The answer is yes <a href="../chapters/propositional-logic.html#def-iff">exactly when</a> <span class="math inline">\(Q\)</span> is true in every row where all of <span class="math inline">\(P_1, \ldots, P_n\)</span> are true. So the answer does not depend on what the basic propositions say.</p>
 </div>
 </section><section class="slide level2"><div id="exm-propositional-logic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (<span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> entail <span class="math inline">\(Q\)</span>)</strong></span> Suppose <span class="math inline">\(P\)</span> is true and <span class="math inline">\(P \Rightarrow Q\)</span> is true. If <span class="math inline">\(Q\)</span> were false, then <span class="math inline">\(P \Rightarrow Q\)</span> would have a true <span class="math inline">\(P\)</span> and a false <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P \Rightarrow Q\)</span> would be false, which contradicts the assumption. So <span class="math inline">\(Q\)</span> is true. This holds whatever <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> say, so <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(Q\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 22 (<span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> entail <span class="math inline">\(Q\)</span>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a short argument in words about two truth values, with no data or quantity to plot -->
+<p>In <a href="../chapters/propositional-logic.html#def-propositional-logic">propositional logic</a>, suppose <span class="math inline">\(P\)</span> is true and <span class="math inline">\(P \Rightarrow Q\)</span> is true. If <span class="math inline">\(Q\)</span> were false, then <span class="math inline">\(P \Rightarrow Q\)</span> would have a true <span class="math inline">\(P\)</span> and a false <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P \Rightarrow Q\)</span> would be false, which contradicts the assumption. So <span class="math inline">\(Q\)</span> is true. This holds whatever <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> say, so <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(Q\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-first-order-logic" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (First-order logic)</strong></span> &nbsp;</p>
-<!-- def-prose-ok: a field of study, with no formula of its own -->
-<p><strong>First-order logic</strong> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built as in <a href="#/def-propositional-logic">propositional logic</a>, but also using the following <span class="citation" data-cites="wiktionary_first-order_logic wikipedia_first_order_logic"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>:</p>
-<ul>
-<li>variables <span class="math inline">\(x, y, \ldots\)</span> that stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>; <!-- check-forward-crossrefs: allow: the everyday words, defined formally on the Sets page -->
-</li>
-<li>
-<a href="../chapters/propositional-logic.html#def-predicate">predicates</a> of one or more of those variables, such as <span class="math inline">\(P(x)\)</span> or <span class="math inline">\(x &lt; y\)</span>;</li>
-<li>
-<a href="../chapters/functions.html#def-function">functions</a> of them, such as <span class="math inline">\(x + y\)</span>;</li>
-<li>equality between them;</li>
-<li>
-<a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> <span class="math inline">\(\forall\)</span> and <span class="math inline">\(\exists\)</span> over them.</li>
-</ul>
+</section><section class="slide level2"><div id="rem-first-order-entailment" class="proof remark">
+<p><span class="proof-title"><em>Remark 16</em> (Entailment in first-order logic). </span><a href="../chapters/predicates-quantifiers.html#def-first-order-logic">First-order logic</a> studies whether <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> or <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> <span class="math inline">\(P_1, \ldots, P_n\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> a proposition or predicate <span class="math inline">\(Q\)</span>. A <a href="../chapters/propositional-logic.html#def-truth-table">truth table</a> cannot always settle that question, because a variable can stand for any of the infinitely many <a href="../chapters/sets.html#def-integers">integers</a>. A table with a row for every choice of values would then never end. A <a href="#/def-proof">proof</a> of <span class="math inline">\(Q\)</span> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span> covers every choice of values at once, because <a href="#/thm-proof-entails">its assumptions entail what it proves</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-first-order-logic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (From “for all” to one element)</strong></span> Let <span class="math inline">\(P(x)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the elements of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>, and let <span class="math inline">\(a \in S\)</span>. The <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(a \in S\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(P(a)\)</span>: if <span class="math inline">\(P(x)\)</span> is true for every element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span>, then it is true for the element <span class="math inline">\(a\)</span>. For example, <span class="math inline">\(\forall x \in \mathbb{Z}, x^2 \ge 0\)</span> entails <span class="math inline">\(3^2 \ge 0\)</span>. <a href="#/def-propositional-logic">Propositional logic</a> alone cannot express this entailment, because it has no way to refer to the elements of <span class="math inline">\(S\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 23 (From “for all” to one element)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a step of reasoning, so it has no data or quantity to plot -->
+<p>In <a href="../chapters/predicates-quantifiers.html#def-first-order-logic">first-order logic</a>, let <span class="math inline">\(P(x)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>, and let <span class="math inline">\(a \in S\)</span>. The <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(a \in S\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(P(a)\)</span>: if <span class="math inline">\(P(x)\)</span> is true for every element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span>, then it is true for the element <span class="math inline">\(a\)</span>. For example, <span class="math inline">\(\forall x \in \mathbb{Z}, x^2 \ge 0\)</span> logically entails <span class="math inline">\(3^2 \ge 0\)</span>. <a href="../chapters/propositional-logic.html#def-propositional-logic">Propositional logic</a> alone cannot express this <a href="../chapters/rules-of-inference.html#def-logical-entailment">entailment</a>, because it has no way to refer to the elements of <span class="math inline">\(S\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-first-order-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 15</em> (Why “first order”). </span>The variables of <a href="#/def-first-order-logic">first-order logic</a> stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
+<p><span class="proof-title"><em>Remark 17</em> (Why “first order”). </span>The variables of <a href="../chapters/predicates-quantifiers.html#def-first-order-logic">first-order logic</a> stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
 <ul>
 <li>
 <a href="https://en.wikipedia.org/wiki/Second-order_logic">Second-order logic</a> adds variables for predicates, and quantifiers over them.</li>
@@ -970,10 +957,10 @@ c = b k = (a j) k = a (j k).
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-induction-second-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 16</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span>: if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="#/def-first-order-logic">First-order logic</a> can only state it as a schema: one separate <a href="#/def-axiom">axiom</a> for each predicate that a formula can write down. <!-- check-term-links: allow: a formula of first-order logic, which these notes do not define --> Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
+<p><span class="proof-title"><em>Remark 18</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span>: if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="../chapters/predicates-quantifiers.html#def-first-order-logic">First-order logic</a> can only state it as a schema: one separate <a href="#/def-axiom">axiom</a> for each predicate that a formula can write down. <!-- check-term-links: allow: a formula of first-order logic, which these notes do not define --> Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
 </div>
 </section><section class="slide level2"><div id="def-formal-proof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Formal proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Formal_proof">formal proof</a></strong> <span class="citation" data-cites="wikipedia_formal_proof"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> is a <a href="#/def-proof">proof</a> written in propositional logic (<a href="#/def-propositional-logic" class="quarto-xref">Definition&nbsp;13</a>) or first-order logic (<a href="#/def-first-order-logic" class="quarto-xref">Definition&nbsp;14</a>) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> say.</p>
+<p><span class="theorem-title"><strong>Definition 13 (Formal proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Formal_proof">formal proof</a></strong> <span class="citation" data-cites="wikipedia_formal_proof"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is a <a href="#/def-proof">proof</a> written in propositional logic (<a href="../chapters/propositional-logic.html#def-propositional-logic">Definition: Propositional logic</a>) or first-order logic (<a href="../chapters/predicates-quantifiers.html#def-first-order-logic">Definition: First-order logic</a>) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> say.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exm-formal-proof" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (A three-step formal proof)</strong></span> Suppose the allowed rules include “from <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>, conclude <span class="math inline">\(Q\)</span>”. Then this is a <a href="#/def-formal-proof">formal proof</a> of <span class="math inline">\(Q\)</span> from the assumptions <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>:</p>
@@ -987,16 +974,16 @@ c = b k = (a j) k = a (j k).
 </ol>
 </div>
 </section><section class="slide level2"><div id="rem-other-logics" class="proof remark">
-<p><span class="proof-title"><em>Remark 17</em> (Other logics). </span><a href="#/def-propositional-logic">Propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a> are not the only logics. <a href="#/rem-modal-logic">Modal</a>, <a href="#/rem-temporal-logic">temporal</a>, <a href="#/rem-epistemic-dynamic-logic">epistemic, dynamic</a>, and <a href="#/rem-intuitionistic-logic">intuitionistic</a> logic each add to or change one of them, and each has uses in <a href="../index.html#def-computer-science">computer science</a>. This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.</p>
+<p><span class="proof-title"><em>Remark 19</em> (Other logics). </span><a href="../chapters/propositional-logic.html#def-propositional-logic">Propositional logic</a> and <a href="../chapters/predicates-quantifiers.html#def-first-order-logic">first-order logic</a> are not the only logics. <a href="#/rem-modal-logic">Modal</a>, <a href="#/rem-temporal-logic">temporal</a>, <a href="#/rem-epistemic-dynamic-logic">epistemic, dynamic</a>, and <a href="#/rem-intuitionistic-logic">intuitionistic</a> logic each add to or change one of them, and each has uses in <a href="../index.html#def-computer-science">computer science</a>. This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.</p>
 </div>
 </section><section class="slide level2"><div id="rem-modal-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 18</em> (Modal logic: necessarily and possibly). </span><a href="https://plato.stanford.edu/entries/logic-modal/">Modal logic</a> adds two operators to <a href="#/def-propositional-logic">propositional logic</a>: <!-- check-term-links: allow: operators of modal logic --> <span class="math inline">\(\Box p\)</span>, read “necessarily <span class="math inline">\(p\)</span>”, and <span class="math inline">\(\Diamond p\)</span>, read “possibly <span class="math inline">\(p\)</span>”. The name comes from the <em>mode</em> in which a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read <span class="math inline">\(\Box\)</span> in other ways.</p>
+<p><span class="proof-title"><em>Remark 20</em> (Modal logic: necessarily and possibly). </span><a href="https://plato.stanford.edu/entries/logic-modal/">Modal logic</a> adds two operators to <a href="../chapters/propositional-logic.html#def-propositional-logic">propositional logic</a>: <!-- check-term-links: allow: operators of modal logic --> <span class="math inline">\(\Box p\)</span>, read “necessarily <span class="math inline">\(p\)</span>”, and <span class="math inline">\(\Diamond p\)</span>, read “possibly <span class="math inline">\(p\)</span>”. The name comes from the <em>mode</em> in which a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read <span class="math inline">\(\Box\)</span> in other ways.</p>
 </div>
 </section><section class="slide level2"><div id="rem-temporal-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 19</em> (Temporal logic: truth over time). </span><a href="https://plato.stanford.edu/entries/logic-temporal/">Temporal logic</a> is a modal logic that reads the operators <span class="math inline">\(\Box\)</span> and <span class="math inline">\(\Diamond\)</span> as <a href="../chapters/propositional-logic.html#def-proposition">statements</a> about time, <!-- check-term-links: allow: operators of modal logic --> such as “<span class="math inline">\(p\)</span> is true from now on” and “<span class="math inline">\(p\)</span> will be true at some point”. <a href="https://en.wikipedia.org/wiki/Model_checking">Model checking</a> tools state what a program or circuit must do in <a href="https://en.wikipedia.org/wiki/Linear_temporal_logic">linear temporal logic</a>, such as “every request is answered at some point”, and check that statement in every state the system can reach.</p>
+<p><span class="proof-title"><em>Remark 21</em> (Temporal logic: truth over time). </span><a href="https://plato.stanford.edu/entries/logic-temporal/">Temporal logic</a> is a modal logic that reads the operators <span class="math inline">\(\Box\)</span> and <span class="math inline">\(\Diamond\)</span> as <a href="../chapters/propositional-logic.html#def-proposition">statements</a> about time, <!-- check-term-links: allow: operators of modal logic --> such as “<span class="math inline">\(p\)</span> is true from now on” and “<span class="math inline">\(p\)</span> will be true at some point”. <a href="https://en.wikipedia.org/wiki/Model_checking">Model checking</a> tools state what a program or circuit must do in <a href="https://en.wikipedia.org/wiki/Linear_temporal_logic">linear temporal logic</a>, such as “every request is answered at some point”, and check that statement in every state the system can reach.</p>
 </div>
 </section><section class="slide level2"><div id="rem-epistemic-dynamic-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 20</em> (Epistemic and dynamic logic: knowledge and programs). </span>Two more <a href="#/rem-modal-logic">modal logics</a> replace “necessarily” with other readings.</p>
+<p><span class="proof-title"><em>Remark 22</em> (Epistemic and dynamic logic: knowledge and programs). </span>Two more <a href="#/rem-modal-logic">modal logics</a> replace “necessarily” with other readings.</p>
 <ul>
 <li>
 <a href="https://plato.stanford.edu/entries/logic-epistemic/">Epistemic logic</a> reads <span class="math inline">\(\Box p\)</span> as “the agent knows <span class="math inline">\(p\)</span>”. It is used to reason about what each computer in a network knows about the others.</li>
@@ -1005,7 +992,7 @@ c = b k = (a j) k = a (j k).
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-intuitionistic-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 21</em> (Intuitionistic logic: proofs that build what they claim). </span><a href="https://plato.stanford.edu/entries/logic-intuitionistic/">Intuitionistic logic</a> is not a modal logic. It drops the law of the excluded middle, the <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a> <span class="math inline">\(p \lor (\neg p)\)</span>, so a <a href="#/def-proof">proof</a> that some <span class="math inline">\(x\)</span> exists must name or build that <span class="math inline">\(x\)</span>. A later chapter calls such a proof a <a href="../chapters/iff-existence-disproof.html#def-constructive-proof">constructive proof</a>. The <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard correspondence</a> matches its proofs with programs and its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> with the types of those programs, which ties it to the <a href="https://morrison-lab.github.io/ifp/">functional programming</a> part of this course.</p>
+<p><span class="proof-title"><em>Remark 23</em> (Intuitionistic logic: proofs that build what they claim). </span><a href="https://plato.stanford.edu/entries/logic-intuitionistic/">Intuitionistic logic</a> is not a modal logic. It drops the law of the excluded middle, the <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a> <span class="math inline">\(p \lor (\neg p)\)</span>, so a <a href="#/def-proof">proof</a> that some <span class="math inline">\(x\)</span> exists must name or build that <span class="math inline">\(x\)</span>. A later chapter calls such a proof a <a href="../chapters/iff-existence-disproof.html#def-constructive-proof">constructive proof</a>. The <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard correspondence</a> matches its proofs with programs and its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> with the types of those programs, which ties it to the <a href="https://morrison-lab.github.io/ifp/">functional programming</a> part of this course.</p>
 </div>
 </section></section><section><section id="sec-proof-by-cases" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Proof by cases</h1>
@@ -1076,16 +1063,16 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </figure>
 </div>
 </section><section class="slide level2"><div id="def-proof-by-cases" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Proof by cases, proof by exhaustion)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 14 (Proof by cases, proof by exhaustion)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a kind of proof, with no formula of its own -->
-<p>A <strong>proof by cases</strong>, also called a <strong>proof by exhaustion</strong>, of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> is a <a href="#/def-proof">proof</a> that lists <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(C_1, \ldots, C_k\)</span>, <!-- check-term-links: allow: the verb, not a list --> the <em>cases</em>, shows that at least one of them is true, and proves <span class="math inline">\(C_i \Rightarrow Q\)</span> for each <span class="math inline">\(i\)</span> <span class="citation" data-cites="wiktionary_proof_by_exhaustion wikipedia_proof_by_exhaustion"><a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
+<p>A <strong>proof by cases</strong>, also called a <strong>proof by exhaustion</strong>, of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> is a <a href="#/def-proof">proof</a> that lists <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(C_1, \ldots, C_k\)</span>, <!-- check-term-links: allow: the verb, not a list --> the <em>cases</em>, shows that at least one of them is true, and proves <span class="math inline">\(C_i \Rightarrow Q\)</span> for each <span class="math inline">\(i\)</span> <span class="citation" data-cites="wiktionary_proof_by_exhaustion wikipedia_proof_by_exhaustion"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Trefor Bazett splits a proof into cases in <a href="https://www.youtube.com/watch?v=2A-EaY78bwc">Proof by Division Into Cases</a> (6 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
 <p>Luvreet Sangha writes proofs by cases in <a href="https://www.youtube.com/watch?v=2Xc6px4AsVU">1.8.1 Proof by Cases</a> (9 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-cases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;16</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 25 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;14</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-proof-by-cases" class="theorem example">
@@ -1106,13 +1093,13 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-wlog" class="proof remark">
-<p><span class="proof-title"><em>Remark 22</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;8</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;16</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
+<p><span class="proof-title"><em>Remark 24</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;8</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;14</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
 </div>
 </section><section class="slide level2"><div id="read-direct-proof" class="reading" title="Another take">
 <ul>
 <li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.</li>
 <li>
-<span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> is a structured introduction to proof techniques such as <a href="#/def-direct-proof">direct proof</a>, <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, and induction.</li>
+<span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> is a structured introduction to proof techniques such as <a href="#/def-direct-proof">direct proof</a>, <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, and induction.</li>
 <li>Daniel Solow’s <a href="https://faculty.weatherhead.case.edu/dxs8/htradp.html"><em>How to Read and Do Proofs</em></a> (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.</li>
 </ul>
 </div>
@@ -1126,7 +1113,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </section><section class="slide level2"><div id="read-proofs" class="reading" title="Going further: formal proofs and the Lean proof assistant">
 <ul>
 <li>
-<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span> treats <a href="#/def-proof">proofs</a> as <a href="#/def-formal-proof">formal proofs</a> in <a href="#/def-propositional-logic">propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a>.</li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> treats <a href="#/def-proof">proofs</a> as <a href="#/def-formal-proof">formal proofs</a> in <a href="../chapters/propositional-logic.html#def-propositional-logic">propositional logic</a> and <a href="../chapters/predicates-quantifiers.html#def-first-order-logic">first-order logic</a>.</li>
 <li>
 <a href="https://lean-lang.org">Lean</a> is a programming language and proof assistant, in which a computer checks every step of a formal proof. Its official tutorial, <a href="https://lean-lang.org/theorem_proving_in_lean4/"><em>Theorem Proving in Lean 4</em></a>, teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, teaches Lean as a programming language, for readers who already program.</li>
 </ul>
@@ -1139,8 +1126,8 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </div>
 </section><section class="slide level2"><div id="read-lean-books" class="reading" title="Going further: books that teach proofs with Lean">
 <ul>
-<li>Daniel Velleman’s <a href="https://djvelleman.github.io/HTPIwL/"><em>How To Prove It with Lean</em></a>, free online, works the proofs of <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> in Lean, from logic and sets to relations, functions, induction and number theory.</li>
-<li>Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s <a href="https://leanprover-community.github.io/logic_and_proof/"><em>Logic and Proof</em></a>, free online, teaches <a href="#/def-propositional-logic">propositional logic</a>, <a href="#/def-first-order-logic">first-order logic</a>, sets, relations, functions and induction, first on paper and then in Lean.</li>
+<li>Daniel Velleman’s <a href="https://djvelleman.github.io/HTPIwL/"><em>How To Prove It with Lean</em></a>, free online, works the proofs of <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> in Lean, from logic and sets to relations, functions, induction and number theory.</li>
+<li>Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s <a href="https://leanprover-community.github.io/logic_and_proof/"><em>Logic and Proof</em></a>, free online, teaches <a href="../chapters/propositional-logic.html#def-propositional-logic">propositional logic</a>, <a href="../chapters/predicates-quantifiers.html#def-first-order-logic">first-order logic</a>, sets, relations, functions and induction, first on paper and then in Lean.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="read-lean-books-more" class="reading" title="Going further: more books with a proof assistant">
@@ -1158,7 +1145,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <p>Several optional, free browser games ask you to prove <a href="#/def-theorem">theorems</a> in Lean, with nothing to install. They run on the same server as the <a href="https://adam.math.hhu.de/g/leanprover-community/nng4">Natural Number Game</a>.</p>
 <ul>
 <li>
-<a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> by the author of the book <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> covers the <a href="../chapters/set-operations.html#def-union">union</a>, <a href="../chapters/set-operations.html#def-intersection">intersection</a> and <a href="../chapters/set-operations.html#def-complement">complement</a> of <a href="../chapters/sets.html#def-set">sets</a>.</li>
+<a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> by the author of the book <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> covers the <a href="../chapters/set-operations.html#def-union">union</a>, <a href="../chapters/set-operations.html#def-intersection">intersection</a> and <a href="../chapters/set-operations.html#def-complement">complement</a> of <a href="../chapters/sets.html#def-set">sets</a>.</li>
 <li>
 <a href="https://adam.math.hhu.de/g/trequetrum/lean4game-logic">A Lean Intro to Logic</a> teaches constructive logic by introducing and eliminating each <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a>, first with terms and then with tactics.</li>
 </ul>
@@ -1272,42 +1259,27 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <span class="nocase">T. Leighton and M. van Dijk</span>, <span>“6.042J mathematics for computer science, fall 2010: Video lectures.”</span> MIT OpenCourseWare, 2010. Available: <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/</a>
 </div>
 </div>
-<div id="ref-wikipedia_propositional_calculus" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Propositional calculus — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Propositional_calculus">https://en.wikipedia.org/wiki/Propositional_calculus</a>
-</div>
-</div>
-<div id="ref-wiktionary_first-order_logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
-<div class="csl-right-inline">Wiktionary contributors, <span>“First-order logic — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/first-order_logic">https://en.wiktionary.org/wiki/first-order_logic</a>
-</div>
-</div>
-<div id="ref-wikipedia_first_order_logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“First-order logic — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/First-order_logic">https://en.wikipedia.org/wiki/First-order_logic</a>
-</div>
-</div>
 <div id="ref-wikipedia_formal_proof" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Formal proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Formal_proof">https://en.wikipedia.org/wiki/Formal_proof</a>
 </div>
 </div>
 <div id="ref-wiktionary_proof_by_exhaustion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Proof by exhaustion — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/proof_by_exhaustion">https://en.wiktionary.org/wiki/proof_by_exhaustion</a>
 </div>
 </div>
 <div id="ref-wikipedia_proof_by_exhaustion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Proof by exhaustion — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Proof_by_exhaustion">https://en.wikipedia.org/wiki/Proof_by_exhaustion</a>
 </div>
 </div>
 <div id="ref-velleman2019prove" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">D. J. Velleman, <em>How to prove it: A structured approach</em>, 3rd ed. Cambridge University Press, 2019. doi: <a href="https://doi.org/10.1017/9781108539890">10.1017/9781108539890</a>.</div>
 </div>
 <div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">D. Barker-Plummer, J. Barwise, and J. Etchemendy, <em>Language, proof and logic</em>, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>
 </div>
 </div>

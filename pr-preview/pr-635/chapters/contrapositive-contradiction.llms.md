@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2026-12-31 17:04:33 (PST)
+Last modified: 2026-12-31 23:59:31 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -265,7 +265,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. By [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies), $\neg P \Rightarrow Q$ is false only when $\neg P$ is true and $Q$ is false. Here $Q$ is false, and $\neg P \Rightarrow Q$ is true, so $\neg P$ is not true. Then $\neg P$ is false. Since $\neg P$ is true whenever $P$ is false, $P$ must be true.
+> *Proof*. By [the definition of implies](../chapters/propositional-logic.llms.md#def-implies), $\neg P \Rightarrow Q$ is false when $\neg P$ is true and $Q$ is false. Here $Q$ is false, and $\neg P \Rightarrow Q$ is true, so $\neg P$ is not true. Then $\neg P$ is false. Since $\neg P$ is true whenever $P$ is false, $P$ must be true.
 
 > **NOTE:**
 >

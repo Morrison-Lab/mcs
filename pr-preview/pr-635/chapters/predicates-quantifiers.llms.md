@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2026-12-31 17:04:33 (PST)
+Last modified: 2026-12-31 23:59:31 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -236,6 +236,26 @@ flowchart TB
 >
 > Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) [\[6\]](#ref-bazettdiscrete).
 
+> **NOTE:**
+>
+> **Definition 5 (First-order logic)**  
+>
+> **First-order logic** is the study of [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), but also using the following [\[8\]](#ref-wiktionary_first-order_logic), [\[9\]](#ref-wikipedia_first_order_logic):
+>
+> - variables $x, y, \ldots$ that stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set);
+> - [predicates](../chapters/propositional-logic.llms.md#def-predicate) of those variables, such as $P(x)$ or $x < y$;
+> - [functions](../chapters/functions.llms.md#def-function) of those variables, such as $x + y$;
+> - equality, such as $x + y = z$;
+> - [quantifiers](#def-quantifier) $\forall$ and $\exists$ over those variables.
+
+> **NOTE:**
+>
+> **Example 5 (Looking inside a statement about every integer)**  
+>
+> [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) treats “$n^2 \ge 0$ for every [integer](../chapters/sets.llms.md#def-integers) $n$” as one basic [proposition](../chapters/propositional-logic.llms.md#def-proposition). [First-order logic](#def-first-order-logic) writes it as $\forall n \in \mathbb{Z}, n^2 \ge 0$, which has a variable $n$, a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $n^2 \ge 0$, and a [quantifier](#def-quantifier) $\forall$.
+>
+> The [truth value](../chapters/propositional-logic.llms.md#def-truth-value) of such a proposition can depend on the [set](../chapters/sets.llms.md#def-set) whose members the variable stands for. For example, $\exists x \in S, x^2 = 2$ is false when $S$ is the set of integers, and true when $S$ is the set of [real numbers](../chapters/sets.llms.md#def-real-numbers), because $x$ can be $\sqrt{2}$.
+
 # 3 Counterexamples
 
 > **NOTE:**
@@ -262,7 +282,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[8\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
+> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[10\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
 
 > **NOTE:**
 >
@@ -270,7 +290,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (A counterexample)** The proposition “for every integer $n$, $n + n > n$” is false. The integer $n = 0$ is a counterexample: $0 + 0 = 0$, and $0 > 0$ is false. The proposition is true for some integers, such as $n = 3$, since $3 + 3 = 6 > 3$, but one counterexample is enough to make it false.
+> **Example 6 (A counterexample)** The proposition “for every integer $n$, $n + n > n$” is false. The integer $n = 0$ is a counterexample: $0 + 0 = 0$, and $0 > 0$ is false. The proposition is true for some integers, such as $n = 3$, since $3 + 3 = 6 > 3$, but one counterexample is enough to make it false.
 
 > **NOTE:**
 >
@@ -357,7 +377,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Three students and their courses)**  
+> **Example 7 (Three students and their courses)**  
 >
 > [Table 1](#tbl-enrollment) gives the courses that three students take.
 >
@@ -373,7 +393,7 @@ flowchart TB
 >
 > **Exercise 15 (Who takes what)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
-> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
+> With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
 > $$\forall s, \exists c, E(s, c) \tag{2}$$
 
@@ -385,7 +405,7 @@ flowchart TB
 >
 > **Exercise 16 (A course everyone takes)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
-> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
+> With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
 > $$\exists c, \forall s, E(s, c) \tag{3}$$
 
@@ -399,7 +419,7 @@ flowchart TB
 >
 > **Exercise 17 (Every course has a student)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
-> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
+> With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
 > $$\forall c, \exists s, E(s, c) \tag{4}$$
 
@@ -411,7 +431,7 @@ flowchart TB
 >
 > **Exercise 18 (A student who takes everything)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
-> With the students, courses, and $E(s, c)$ of [Example 6](#exm-enrollment), is this sentence true?
+> With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
 > $$\exists s, \forall c, E(s, c) \tag{5}$$
 
@@ -487,7 +507,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots, as [Figure 1](#fig-token-world) shows. The five tokens are the [domain of discourse](#def-domain-of-discourse) of each [predicate](../chapters/propositional-logic.llms.md#def-predicate) about them.
+> **Example 8 (Tokens on a shelf)** Five tokens sit on a shelf, one in each of five numbered slots, as [Figure 1](#fig-token-world) shows. The five tokens are the [domain of discourse](#def-domain-of-discourse) of each [predicate](../chapters/propositional-logic.llms.md#def-predicate) about them.
 >
 > [Table 2](#tbl-token-world) describes the same tokens.
 >
@@ -505,7 +525,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 22 (Sentences about shape and color)** Let the variables range over the five tokens on the shelf of [Example 7](#exm-token-shelf). $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. Consider these three sentences:
+> **Exercise 22 (Sentences about shape and color)** Let the variables range over the five tokens on the shelf of [Example 8](#exm-token-shelf). $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. Consider these three sentences:
 >
 > - $S_1$: $\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$
 > - $S_2$: $\exists x, (\text{Square}(x) \land \text{Red}(x))$
@@ -527,7 +547,7 @@ flowchart TB
 >
 > **Exercise 23 (Sentences about order on the shelf)**  
 >
-> Let $x$ and $y$ range over the five tokens of [Example 7](#exm-token-shelf), and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world):
+> Let $x$ and $y$ range over the five tokens of [Example 8](#exm-token-shelf), and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world):
 >
 > - $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
 > - $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
@@ -547,7 +567,7 @@ flowchart TB
 >
 > **Exercise 24 (Change one token)** Consider the sentences $S_1$ to $S_3$ of [Exercise 22](#exr-token-world) and $S_4$ and $S_5$ of [Exercise 23](#exr-token-world-order).
 >
-> Which change to the shape or the color of exactly one token on the shelf of [Example 7](#exm-token-shelf) makes all five sentences true?
+> Which change to the shape or the color of exactly one token on the shelf of [Example 8](#exm-token-shelf) makes all five sentences true?
 
 > **NOTE:**
 >
@@ -641,7 +661,8 @@ flowchart TB
 - [Definition 2 (Quantifier)](#def-quantifier)
 - [Definition 3 (Universal quantifier)](#def-universal-quantifier)
 - [Definition 4 (Existential quantifier)](#def-existential-quantifier)
-- [Definition 5 (Counterexample)](#def-counterexample)
+- [Definition 5 (First-order logic)](#def-first-order-logic)
+- [Definition 6 (Counterexample)](#def-counterexample)
 
 # References
 
@@ -674,6 +695,14 @@ T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, grap
 L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[8\]
+
+Wiktionary contributors, “First-order logic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/first-order_logic>
+
+\[9\]
+
+Wikipedia contributors, “First-order logic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/First-order_logic>
+
+\[10\]
 
 Wikipedia contributors, “Counterexample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Counterexample>
 
