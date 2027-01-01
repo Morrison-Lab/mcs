@@ -6,7 +6,7 @@ Predicates as sets: and, or, not and implication
 
 Published
 
-Last modified: 2026-12-31 23:59:31 (PST)
+Last modified: 2027-01-01 08:11:41 (PST)
 
 > **NOTE:**
 >
@@ -163,7 +163,7 @@ Last modified: 2026-12-31 23:59:31 (PST)
 >
 > The [domain](../chapters/predicates-quantifiers.llms.md#def-domain-of-discourse) of these three [predicates](../chapters/propositional-logic.llms.md#def-predicate) is the [set](../chapters/sets.llms.md#def-set) ${\mathbb{Z}_{> 0}}$ of [positive integers](../chapters/sets.llms.md#def-positive-integer):
 >
-> - $P(n)$: $n$ is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) and $n < 20$;
+> - $P(n)$: $n$ is [prime](../chapters/divisibility.llms.md#def-prime) and $n < 20$;
 > - $Q(n)$: $n$ is a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$;
 > - $R(n)$: $n$ [divides](../chapters/divisibility.llms.md#def-divides) $16$.
 >
@@ -173,7 +173,7 @@ Last modified: 2026-12-31 23:59:31 (PST)
 >
 > *Solution 3*. The [truth sets](#def-truth-set) are:
 >
-> - for $P(n)$, the [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) below $20$: ${\mathopen{}\left\{2, 3, 5, 7, 11, 13, 17, 19\right\}\mathclose{}}$;
+> - for $P(n)$, the [primes](../chapters/divisibility.llms.md#def-prime) below $20$: ${\mathopen{}\left\{2, 3, 5, 7, 11, 13, 17, 19\right\}\mathclose{}}$;
 > - for $Q(n)$, the powers of $2$: ${\mathopen{}\left\{1, 2, 4, 8, 16, 32, \ldots\right\}\mathclose{}}$;
 > - for $R(n)$, the positive divisors of $16 = 2^4$: ${\mathopen{}\left\{1, 2, 4, 8, 16\right\}\mathclose{}}$.
 
@@ -202,7 +202,7 @@ Last modified: 2026-12-31 23:59:31 (PST)
 > *Solution 5*. A [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) makes the first [predicate](../chapters/propositional-logic.llms.md#def-predicate) of an [implication](../chapters/propositional-logic.llms.md#def-implies) true and the second false, so it is in the [truth set](#def-truth-set) of the first but not of the second. Three numbers are enough:
 >
 > - $3$ is a counterexample to “$P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $Q(n)$” and to “$P(n)$ implies $R(n)$”;
-> - $1$, which is not [prime](../chapters/contrapositive-contradiction.llms.md#def-prime), is a counterexample to “$Q(n)$ implies $P(n)$” and to “$R(n)$ implies $P(n)$”;
+> - $1$, which is not [prime](../chapters/divisibility.llms.md#def-prime), is a counterexample to “$Q(n)$ implies $P(n)$” and to “$R(n)$ implies $P(n)$”;
 > - $32$ is a counterexample to “$Q(n)$ implies $R(n)$”.
 
 > **NOTE:**

@@ -7,9 +7,9 @@
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<script src="../site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-slide-room-0.19.5/slide-room.js"></script>
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.css" rel="stylesheet">
@@ -128,7 +128,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1ad5cecc85e472e0b19baef1d1bae938.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 23:59:31 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 08:11:41 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -851,7 +851,7 @@ m = n - 1.
 <p><span class="proof-title"><em>Remark 6</em> (Why the proof needs strong induction). </span>The proof of <a href="#/thm-chocolate" class="quarto-xref">Theorem&nbsp;2</a> uses <span class="math inline">\(P(a)\)</span> and <span class="math inline">\(P(b)\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> can be any sizes smaller than <span class="math inline">\(n\)</span>, not only <span class="math inline">\(n - 1\)</span>. Ordinary induction gives only <span class="math inline">\(P(n - 1)\)</span> in the step. Strong induction gives <span class="math inline">\(P(k)\)</span> for every <span class="math inline">\(k &lt; n\)</span>, which is what the proof needs.</p>
 </div>
 </section><section class="slide level2"><div id="exr-factor-360" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Splitting 360 two ways)</strong></span> Start once from <span class="math inline">\(360 = 8 \cdot 45\)</span> and once from <span class="math inline">\(360 = 12 \cdot 30\)</span>. Each time, split every factor that is not <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> into a product of two smaller factors above <span class="math inline">\(1\)</span>, and repeat until every factor is prime. Compare the lists of primes that the two starts give.</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Splitting 360 two ways)</strong></span> Start once from <span class="math inline">\(360 = 8 \cdot 45\)</span> and once from <span class="math inline">\(360 = 12 \cdot 30\)</span>. Each time, split every factor that is not <a href="../chapters/divisibility.html#def-prime">prime</a> into a product of two smaller factors above <span class="math inline">\(1\)</span>, and repeat until every factor is prime. Compare the lists of primes that the two starts give.</p>
 </div>
 </section><section class="slide level2"><div id="sol-factor-360" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span>From <span class="math inline">\(360 = 8 \cdot 45\)</span>: <span class="math inline">\(8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2\)</span> and <span class="math inline">\(45 = 5 \cdot 9 = 5 \cdot 3 \cdot 3\)</span>, so</p>
@@ -865,14 +865,14 @@ m = n - 1.
 <p>Sorted from smallest to largest, both lists are <span class="math inline">\(2, 2, 2, 3, 3, 5\)</span>: three <span class="math inline">\(2\)</span>s, two <span class="math inline">\(3\)</span>s and one <span class="math inline">\(5\)</span>. Each split gives factors smaller than the number split, so the splitting has to stop. Different starts gave the same primes, the same number of times each.</p>
 </div>
 </section><section class="slide level2"><div id="def-prime-factorization" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Prime factorization)</strong></span> Let <span class="math inline">\(n \ge 2\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>. A <strong><a href="https://en.wiktionary.org/wiki/prime_factorization">prime factorization</a></strong> of <span class="math inline">\(n\)</span> is a list <span class="math inline">\(p_1, p_2, \ldots, p_k\)</span> of one or more <a href="../chapters/contrapositive-contradiction.html#def-prime">primes</a>, sorted so that <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span>, whose product is <span class="math inline">\(n\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Prime factorization)</strong></span> Let <span class="math inline">\(n \ge 2\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>. A <strong><a href="https://en.wiktionary.org/wiki/prime_factorization">prime factorization</a></strong> of <span class="math inline">\(n\)</span> is a list <span class="math inline">\(p_1, p_2, \ldots, p_k\)</span> of one or more <a href="../chapters/divisibility.html#def-prime">primes</a>, sorted so that <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span>, whose product is <span class="math inline">\(n\)</span>:</p>
 <p><span id="eq-prime-factorization"><span class="math display">\[
 n = p_1 p_2 \cdots p_k.
 \tag{21}\]</span></span></p>
 <p>A prime <span class="math inline">\(n\)</span> has the prime factorization <span class="math inline">\(n\)</span>, a list of one prime. In <a href="#/sol-factor-360" class="quarto-xref">Solution&nbsp;9</a>, both starts give the prime factorization <span class="math inline">\(2, 2, 2, 3, 3, 5\)</span> of <span class="math inline">\(360\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-fundamental-arithmetic" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)</strong></span> Every <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span> has a <a href="#/def-prime-factorization">prime factorization</a>, and only one <span class="citation" data-cites="wikipedia_fundamental_theorem_of_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>: there are <a href="../chapters/contrapositive-contradiction.html#def-prime">primes</a> <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span> with</p>
+<p><span class="theorem-title"><strong>Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)</strong></span> Every <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n \ge 2\)</span> has a <a href="#/def-prime-factorization">prime factorization</a>, and only one <span class="citation" data-cites="wikipedia_fundamental_theorem_of_arithmetic"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>: there are <a href="../chapters/divisibility.html#def-prime">primes</a> <span class="math inline">\(p_1 \le p_2 \le \cdots \le p_k\)</span> with</p>
 <p><span id="eq-fundamental-arithmetic"><span class="math display">\[
 n = p_1 p_2 \cdots p_k,
 \tag{22}\]</span></span></p>
@@ -883,11 +883,11 @@ n = p_1 p_2 \cdots p_k,
 <!-- no-figure: a few products of small numbers -->
 </div>
 </section><section class="slide level2"><div id="exr-one-not-prime" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12 (Counting <span class="math inline">\(1\)</span> as a prime)</strong></span> The definition of <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a> requires <span class="math inline">\(n \ge 2\)</span>, so <span class="math inline">\(1\)</span> is not prime. Suppose instead that <span class="math inline">\(1\)</span> counted as prime.</p>
+<p><span class="theorem-title"><strong>Exercise 12 (Counting <span class="math inline">\(1\)</span> as a prime)</strong></span> The definition of <a href="../chapters/divisibility.html#def-prime">prime</a> requires <span class="math inline">\(n \ge 2\)</span>, so <span class="math inline">\(1\)</span> is not prime. Suppose instead that <span class="math inline">\(1\)</span> counted as prime.</p>
 <p>Under that rule, which part of <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> would be false?</p>
 </div>
 </section><section class="slide level2"><div id="sol-one-not-prime" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>The uniqueness half of <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> would be false. With <span class="math inline">\(1\)</span> counted as <a href="../chapters/contrapositive-contradiction.html#def-prime">prime</a>, each of the following would be a <a href="#/def-prime-factorization">prime factorization</a> of <span class="math inline">\(6\)</span>:</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>The uniqueness half of <a href="#/thm-fundamental-arithmetic" class="quarto-xref">Theorem&nbsp;3</a> would be false. With <span class="math inline">\(1\)</span> counted as <a href="../chapters/divisibility.html#def-prime">prime</a>, each of the following would be a <a href="#/def-prime-factorization">prime factorization</a> of <span class="math inline">\(6\)</span>:</p>
 <ul>
 <li>
 <span class="math inline">\(2, 3\)</span>, since <span class="math inline">\(2 \cdot 3 = 6\)</span>;</li>

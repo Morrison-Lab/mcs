@@ -16,7 +16,7 @@ Solving recurrence relations, and the running times of recursive algorithms
 
 Published
 
-Last modified: 2026-12-31 23:59:31 (PST)
+Last modified: 2027-01-01 08:11:41 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -134,7 +134,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 2 (Closed form)** A **[closed form](https://en.wiktionary.org/wiki/closed_form)** [\[6\]](#ref-wikipedia_closed_form_expression) for a sequence $a_{n_0}, a_{n_0 + 1}, \ldots$ ([Definition: Sequence](../chapters/functions.llms.md#def-sequence)) is a formula for $a_n$ that uses only $n$ and fixed numbers, combined by a fixed number of operations such as addition, multiplication, powers and floors ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)), and that uses no other term of the sequence.
+> **Definition 2 (Closed form)** A **[closed form](https://en.wiktionary.org/wiki/closed_form)** [\[6\]](#ref-wikipedia_closed_form_expression) for a sequence $a_{n_0}, a_{n_0 + 1}, \ldots$ ([Definition: Sequence](../chapters/functions.llms.md#def-sequence)) is a formula for $a_n$ that uses only $n$ and fixed numbers, combined by a fixed number of operations such as addition, multiplication, powers and floors ([Definition: Floor](../chapters/functions.llms.md#def-floor)), and that uses no other term of the sequence.
 
 > **NOTE:**
 >
@@ -509,7 +509,7 @@ flowchart TB
 > \\&= T(n - 6) + 3,
 > \end{aligned}$$
 >
-> and in general $T(n) = T(n - 2k) + k$, as long as $n - 2k \ge 0$. To reach an initial term, take $k = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}$ ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)): then $n - 2k$ is 0 when $n$ is even and 1 when $n$ is odd, and either way $T(n - 2k) = 1$. So the guess is
+> and in general $T(n) = T(n - 2k) + k$, as long as $n - 2k \ge 0$. To reach an initial term, take $k = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}$ ([Definition: Floor](../chapters/functions.llms.md#def-floor)): then $n - 2k$ is 0 when $n$ is even and 1 when $n$ is odd, and either way $T(n - 2k) = 1$. So the guess is
 >
 > $$T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,$$
 >
@@ -517,7 +517,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Theorem 3 (A closed form for the running time of `pal`)** Let $T(0) = T(1) = 1$ and $T(n) = T(n - 2) + 1$ for every integer $n \ge 2$, as in [Example 11](#exm-pal-running-time). Then $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) for every non-negative integer ([Definition: Non-negative integers, natural numbers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
+> **Theorem 3 (A closed form for the running time of `pal`)** Let $T(0) = T(1) = 1$ and $T(n) = T(n - 2) + 1$ for every integer $n \ge 2$, as in [Example 11](#exm-pal-running-time). Then $T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1$ ([Definition: Floor](../chapters/functions.llms.md#def-floor)) for every non-negative integer ([Definition: Non-negative integers, natural numbers](../chapters/sets.llms.md#def-nonnegative-integers)) $n$.
 
 > **NOTE:**
 >

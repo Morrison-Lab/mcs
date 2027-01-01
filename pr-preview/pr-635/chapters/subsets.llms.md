@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-31 23:59:31 (PST)
+Last modified: 2027-01-01 08:11:41 (PST)
 
 > **NOTE:**
 >
@@ -184,18 +184,11 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Definition 11 (Extended non-negative real numbers)** The **[extended](https://en.wiktionary.org/wiki/extended) [non-negative real numbers](https://en.wikipedia.org/wiki/Non-negative_real_numbers)**, written $[0, \infty]$, are the non-negative real numbers together with an extra [element](../chapters/sets.llms.md#def-element) $\infty$ that is greater than every [real number](../chapters/sets.llms.md#def-real-numbers):
+> **Definition 11 (Extended non-negative real numbers)** The **extended non-negative real numbers**, denoted $[0, \infty]$, are the non-negative [real numbers](../chapters/sets.llms.md#def-real-numbers) together with an extra [element](../chapters/sets.llms.md#def-element) $\infty$, with $x < \infty$ for every real number $x$ [\[3\]](#ref-wikipedia_extended_real_number_line):
 >
 > $$[0, \infty] \stackrel{\text{def}}{=}[0, \infty) \cup {\mathopen{}\left\{\infty\right\}\mathclose{}}$$
 >
-> Addition extends to $[0, \infty]$ by setting
->
-> $$\begin{aligned}
-> x + \infty &= \infty + x \\
-> &= \infty
-> \end{aligned}$$
->
-> for every $x \in [0, \infty]$.
+> Addition extends to $[0, \infty]$: for every $x \in [0, \infty]$, both $x + \infty$ and $\infty + x$ are $\infty$.
 
 > **NOTE:**
 >
@@ -204,18 +197,6 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 > **NOTE:**
 >
 > **Example 5 (Adding with** $\infty$) In $[0, \infty]$, $2 + 3 = 5$ as usual, while $2 + \infty = \infty$ and $\infty + \infty = \infty$.
-
-> **NOTE:**
->
-> **Theorem 1 (The unit interval is not countable)** The interval $[0, 1]$ is not [countable](../chapters/cardinality.llms.md#def-countable-set).
-
-> **NOTE:**
->
-> *Proof*. The proof of [Theorem: The real numbers are not countable](../chapters/cardinality.llms.md#thm-reals-uncountable) works with $[0, 1]$ in place of $\mathbb{R}$. The interval $[0, 1]$ is not finite, since it contains the number $\frac{1}{n}$ for every positive integer $n$. The number $d$ that the proof builds has decimal places that are all $4$s and $5$s, so it has only one decimal expansion ([Remark: Numbers with only one decimal expansion](../chapters/cardinality.llms.md#rem-unique-expansion)), and $d \in [0.4, 0.6] \subseteq [0, 1]$. So no sequence of the numbers in $[0, 1]$ lists all of them.
-
-> **NOTE:**
->
-> *Remark 6* (Cantor’s diagonal argument). The proofs of [Theorem: The real numbers are not countable](../chapters/cardinality.llms.md#thm-reals-uncountable) and [Theorem 1](#thm-interval-uncountable) are Cantor’s diagonal argument [\[4\]](#ref-wikipedia_cantors_diagonal_argument). Given a list of numbers, each proof builds a number $d$ that differs from the $n$th number of the list in its $n$th decimal place, as the bold digits in [Example: The diagonal number for a list](../chapters/cardinality.llms.md#exm-reals-uncountable) show.
 
 > **NOTE:**
 >
@@ -231,7 +212,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 2 (The empty set is a subset of every set)** The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) $A$:
+> **Theorem 1 (The empty set is a subset of every set)** The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) $A$:
 >
 > $$\emptyset \subseteq A \tag{1}$$
 
@@ -241,7 +222,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 3 (Every set is a subset of itself )** Every [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](#def-subset) of itself:
+> **Theorem 2 (Every set is a subset of itself )** Every [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](#def-subset) of itself:
 >
 > $$A \subseteq A \tag{2}$$
 
@@ -267,15 +248,15 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Definition 12 (Power set)** The **[power set](https://en.wiktionary.org/wiki/power_set)** [\[5\]](#ref-wikipedia_power_set) of a [set](../chapters/sets.llms.md#def-set) $A$, written ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, is the set of all [subsets](#def-subset) of $A$:
+> **Definition 12 (Power set)** The **[power set](https://en.wiktionary.org/wiki/power_set)** [\[4\]](#ref-wikipedia_power_set) of a [set](../chapters/sets.llms.md#def-set) $A$, written ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, is the set of all [subsets](#def-subset) of $A$:
 >
 > $${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left\{S : S \subseteq A\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> Luvreet Sangha lists power sets and matches their elements with bit strings in [2.1.3 Power Set and Bit Strings](https://www.youtube.com/watch?v=f6XxP0zcRPY) (7 min) [\[6\]](#ref-sangha2024discrete).
+> Luvreet Sangha lists power sets and matches their elements with bit strings in [2.1.3 Power Set and Bit Strings](https://www.youtube.com/watch?v=f6XxP0zcRPY) (7 min) [\[5\]](#ref-sangha2024discrete).
 >
-> Trefor Bazett uses power sets to compare sizes of infinite sets in [Power Sets and the Cardinality of the Continuum](https://www.youtube.com/watch?v=-P1zMabaQi8) (15 min) [\[7\]](#ref-bazettdiscrete).
+> Trefor Bazett uses power sets to compare sizes of infinite sets in [Power Sets and the Cardinality of the Continuum](https://www.youtube.com/watch?v=-P1zMabaQi8) (15 min) [\[6\]](#ref-bazettdiscrete).
 
 > **NOTE:**
 >
@@ -285,11 +266,11 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > $${\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{0\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{0, 1\right\}\mathclose{}}\right\}\mathclose{}}$$
 >
-> It contains the [empty set](../chapters/sets.llms.md#def-empty-set), since the empty set is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) by [Theorem 2](#thm-empty-subset), and it contains ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ itself, by [Theorem 3](#thm-subset-reflexive). Its elements are [sets](../chapters/sets.llms.md#def-set): ${\mathopen{}\left\{0\right\}\mathclose{}} \in {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$, but $0 \notin {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$.
+> It contains the [empty set](../chapters/sets.llms.md#def-empty-set), since the empty set is a [subset](#def-subset) of every [set](../chapters/sets.llms.md#def-set) by [Theorem 1](#thm-empty-subset), and it contains ${\mathopen{}\left\{0, 1\right\}\mathclose{}}$ itself, by [Theorem 2](#thm-subset-reflexive). Its elements are [sets](../chapters/sets.llms.md#def-set): ${\mathopen{}\left\{0\right\}\mathclose{}} \in {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$, but $0 \notin {\mathcal{P}\mathopen{}\left({\mathopen{}\left\{0, 1\right\}\mathclose{}}\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 13 (Collection of sets, family of sets)** A **[collection of sets](https://en.wikipedia.org/wiki/Collection_of_sets)** (also called a **[family of sets](https://en.wikipedia.org/wiki/Family_of_sets)**) [\[8\]](#ref-wikipedia_family_of_sets) is a [set](../chapters/sets.llms.md#def-set) whose [elements](../chapters/sets.llms.md#def-element) are themselves sets.
+> **Definition 13 (Collection of sets, family of sets)** A **[collection of sets](https://en.wikipedia.org/wiki/Collection_of_sets)** (also called a **[family of sets](https://en.wikipedia.org/wiki/Family_of_sets)**) [\[7\]](#ref-wikipedia_family_of_sets) is a [set](../chapters/sets.llms.md#def-set) whose [elements](../chapters/sets.llms.md#def-element) are themselves sets.
 
 > **NOTE:**
 >
@@ -299,7 +280,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > $$C = {\mathopen{}\left\{{\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right\}\mathclose{}} \tag{4}$$
 >
-> is a [collection](#def-collection): each of its three elements is a [set](../chapters/sets.llms.md#def-set). It is not the [power set](#def-power-set) of any set, because every power set contains the [empty set](../chapters/sets.llms.md#def-empty-set) ([Theorem 2](#thm-empty-subset)), and $\emptyset \notin C$. Its elements are sets, but its elements’ elements are numbers: ${\mathopen{}\left\{1\right\}\mathclose{}} \in C$, but $1 \notin C$.
+> is a [collection](#def-collection): each of its three elements is a [set](../chapters/sets.llms.md#def-set). It is not the [power set](#def-power-set) of any set, because every power set contains the [empty set](../chapters/sets.llms.md#def-empty-set) ([Theorem 1](#thm-empty-subset)), and $\emptyset \notin C$. Its elements are sets, but its elements’ elements are numbers: ${\mathopen{}\left\{1\right\}\mathclose{}} \in C$, but $1 \notin C$.
 
 > **NOTE:**
 >
@@ -329,7 +310,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > **Example 8 (The power set of the empty set)**  
 >
-> The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of itself, by [Theorem 2](#thm-empty-subset). It has no other subset, because every other [set](../chapters/sets.llms.md#def-set) has an element, and that element is not in $\emptyset$. So the [power set](#def-power-set) of $\emptyset$ is
+> The [empty set](../chapters/sets.llms.md#def-empty-set) is a [subset](#def-subset) of itself, by [Theorem 1](#thm-empty-subset). It has no other subset, because every other [set](../chapters/sets.llms.md#def-set) has an element, and that element is not in $\emptyset$. So the [power set](#def-power-set) of $\emptyset$ is
 >
 > $${\mathcal{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = {\mathopen{}\left\{\emptyset\right\}\mathclose{}} \tag{6}$$
 >
@@ -345,7 +326,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Definition 15 (Index set)** An **[index set](https://en.wikipedia.org/wiki/Index_set)** [\[9\]](#ref-wikipedia_index_set) is a set whose elements are used as [labels](#def-label) for objects. Each element of the index set is called an index.
+> **Definition 15 (Index set)** An **[index set](https://en.wikipedia.org/wiki/Index_set)** [\[8\]](#ref-wikipedia_index_set) is a set whose elements are used as [labels](#def-label) for objects. Each element of the index set is called an index.
 
 > **NOTE:**
 >
@@ -353,7 +334,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Definition 16 (Indexed family)** An **[indexed family](https://en.wikipedia.org/wiki/Indexed_family)** [\[10\]](#ref-wikipedia_indexed_family) is a collection of objects, one for each element of a given [index set](#def-index-set). The object for the index $i$ is written $a_i$.
+> **Definition 16 (Indexed family)** An **[indexed family](https://en.wikipedia.org/wiki/Indexed_family)** [\[9\]](#ref-wikipedia_indexed_family) is a collection of objects, one for each element of a given [index set](#def-index-set). The object for the index $i$ is written $a_i$.
 
 > **NOTE:**
 >
@@ -387,12 +368,10 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> *Solution 7*. There are $15$ choices.
+> *Solution 7*. There are $15$ choices. Each choice is a [set](../chapters/sets.llms.md#def-set) of one or two toppings:
 >
-> Each choice is a set of one or two toppings, so count the choices of two different toppings and the choices of one topping separately.
->
-> - **Two different toppings.** There are $5$ choices for the first topping and $4$ for the second, so there are $5 \cdot 4 = 20$ [ordered pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) of different toppings. The sets ${\mathopen{}\left\{\text{sprinkles}, \text{fudge}\right\}\mathclose{}}$ and ${\mathopen{}\left\{\text{fudge}, \text{sprinkles}\right\}\mathclose{}}$ are equal, so each choice comes from exactly two ordered pairs. That leaves $20 / 2 = 10$ choices.
-> - **The same topping twice.** The choice is a set with one element, such as ${\mathopen{}\left\{\text{nuts}\right\}\mathclose{}}$, and there are $5$ of these.
+> - **Two different toppings.** With $5$ choices for the first topping and $4$ for the second, there are $5 \cdot 4 = 20$ ways to pick the two in order. Each choice comes from two of these ways, since ${\mathopen{}\left\{\text{nuts}, \text{fudge}\right\}\mathclose{}} = {\mathopen{}\left\{\text{fudge}, \text{nuts}\right\}\mathclose{}}$. That leaves $20 / 2 = 10$ choices.
+> - **The same topping twice.** The choice is a set with one [element](../chapters/sets.llms.md#def-element), such as ${\mathopen{}\left\{\text{nuts}\right\}\mathclose{}}$, and there are $5$ of these.
 >
 > In all, there are $10 + 5 = 15$ choices.
 
@@ -416,21 +395,21 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> **Theorem 4 (Choosing two elements)** For every integer $n \ge 0$, the [binomial coefficient](#def-binomial-coefficient) ${\binom{n}{2}}$ is half of $n$ times $n - 1$:
+> **Theorem 3 (Choosing two elements)** For every integer $n \ge 0$, the [binomial coefficient](#def-binomial-coefficient) ${\binom{n}{2}}$ is half of $n$ times $n - 1$:
 >
 > $${\binom{n}{2}} = \frac{n(n - 1)}{2}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $A$ be a [finite set](../chapters/cardinality.llms.md#def-finite-set) with $n$ elements. Count the [ordered pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) $(a, b)$ with $a \in A$, $b \in A$ and $a \neq b$. There are $n$ choices for $a$, and for each of them there are $n - 1$ choices for $b$, so there are $n(n - 1)$ such pairs.
+> *Proof* (Counting the choices of two in order). Let $A$ be a [set](../chapters/sets.llms.md#def-set) with $n$ [elements](../chapters/sets.llms.md#def-element). Then $A$ has ${\binom{n}{2}}$ [subsets](#def-subset) with $2$ elements. Count the [ordered pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) $(a, b)$ with $a \in A$, $b \in A$ and $a \neq b$. There are $n$ choices for $a$, and for each of them there are $n - 1$ choices for $b$, so there are $n(n - 1)$ choices of $(a, b)$.
 >
-> The [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ is a [subset](#def-subset) of $A$ with $2$ elements, and it equals ${\mathopen{}\left\{b, a\right\}\mathclose{}}$. So each $2$-element subset of $A$ comes from exactly two of these ordered pairs, namely $(a, b)$ and $(b, a)$. Hence $n(n - 1) = 2 {\binom{n}{2}}$, and dividing both sides by $2$ gives the claim.
+> The [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ is a subset of $A$ with $2$ elements, and it equals ${\mathopen{}\left\{b, a\right\}\mathclose{}}$. So each $2$-element subset of $A$ comes from exactly two of these ordered pairs, namely $(a, b)$ and $(b, a)$. Hence $n(n - 1) = 2 {\binom{n}{2}}$, and dividing both sides by $2$ gives the claim.
 
 > **NOTE:**
 >
 > **Example 14 (Pairs from three and from five elements)**  
 >
-> By [Theorem 4](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 12](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 7](#sol-toppings).
+> By [Theorem 3](#thm-binomial-two), ${\binom{3}{2}} = \frac{3 \cdot 2}{2} = 3$, which matches the three subsets listed in [Example 12](#exm-binomial-coefficient). Likewise ${\binom{5}{2}} = \frac{5 \cdot 4}{2} = 10$, the number of ways to pick two different toppings from five in [Solution 7](#sol-toppings).
 
 > **NOTE:**
 >
@@ -438,38 +417,53 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 >
 > > **TIP:**
 > >
-> > Split the choices by whether the two elements differ, as in [Solution 7](#sol-toppings), and count the first kind with the [binomial coefficient](#def-binomial-coefficient) and [Theorem 4](#thm-binomial-two).
+> > Split the choices by whether the two elements differ, as in [Solution 7](#sol-toppings), and count the first kind with the [binomial coefficient](#def-binomial-coefficient) and [Theorem 3](#thm-binomial-two).
 >
 > Compute the number of different choices as a formula in $N$.
 
 > **NOTE:**
 >
-> *Solution 8*. There are $\frac{N(N + 1)}{2}$ choices, which is ${\binom{N + 1}{2}}$.
+> *Solution 8*. There are ${\binom{N + 1}{2}}$ choices. As in [Solution 7](#sol-toppings), each choice is a [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, in one of two forms.
 >
-> As in [Solution 7](#sol-toppings), each choice is a set ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, and the set has one of two forms.
->
-> - **Two different elements.** These are the $2$-element subsets of $S$, and there are ${\binom{N}{2}} = \frac{N(N - 1)}{2}$ of them by [Theorem 4](#thm-binomial-two).
+> - **Two different [elements](../chapters/sets.llms.md#def-element).** These are the $2$-element [subsets](#def-subset) of $S$, and there are ${\binom{N}{2}} = \frac{N(N - 1)}{2}$ of them by [Theorem 3](#thm-binomial-two).
 > - **The same element twice.** These are the sets ${\mathopen{}\left\{a\right\}\mathclose{}}$ with $a \in S$, and there are $N$ of them.
 >
-> Adding the two counts, one operation per line:
+> The sum $\frac{N(N - 1)}{2} + N$ equals $\frac{N(N + 1)}{2}$, which is ${\binom{N + 1}{2}}$ by [Theorem 3](#thm-binomial-two) with $n = N + 1$.
+
+> **NOTE:**
+>
+> **Example 15 (Adding the two counts of choices with repeats)**  
+>
+> In a [set](../chapters/sets.llms.md#def-set) with $N$ [elements](../chapters/sets.llms.md#def-element), [Theorem 3](#thm-binomial-two) counts $\frac{N(N - 1)}{2}$ choices of two different elements. Another $N$ choices take one element twice. Their sum is the one that [Solution 8](#sol-pairs-with-repetition) uses:
 >
 > $$\begin{aligned}
 > \frac{N(N - 1)}{2} + N
 > &= \frac{N(N - 1)}{2} + \frac{2N}{2}
 > && \text{writing } N = \tfrac{2N}{2} \\
 > &= \frac{N(N - 1) + 2N}{2}
-> && \text{adding fractions with the same denominator} \\
-> &= \frac{N^2 - N + 2N}{2}
-> && \text{distributing } N \\
-> &= \frac{N^2 + N}{2}
-> && \text{combining } -N + 2N \\
-> &= \frac{N(N + 1)}{2}
+> && \text{adding the fractions} \\
+> &= \frac{N((N - 1) + 2)}{2}
 > && \text{factoring out } N \\
-> &= {\binom{N + 1}{2}}
-> && \text{taking } n = N + 1 \text{ in the theorem}
-> \end{aligned}$$
+> &= \frac{N(N + 1)}{2}
+> && \text{adding } -1 + 2
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
 >
-> The last line applies [Theorem 4](#thm-binomial-two) with $n = N + 1$. For the five toppings, $N = 5$ gives $\frac{5 \cdot 6}{2} = 15$ choices, as in [Solution 7](#sol-toppings).
+> **Example 16 (Checking the count on five toppings)**  
+>
+> Choosing two of $N$ [elements](../chapters/sets.llms.md#def-element), with repeats allowed and the order ignored, gives ${\binom{N + 1}{2}}$ choices, as [Solution 8](#sol-pairs-with-repetition) shows.
+>
+> For the five toppings of [Exercise 7](#exr-toppings), $N = 5$, and [Theorem 3](#thm-binomial-two) with $n = 6$ gives:
+>
+> $$\begin{aligned}
+> {\binom{6}{2}} &= \frac{6 \cdot 5}{2} \\
+> &= 15
+> \end{aligned}
+> \tag{8}$$
+>
+> [Solution 7](#sol-toppings) also counts $15$ choices.
 
 # Definitions on this page
 
@@ -507,29 +501,25 @@ Wikipedia contributors, “Extended real number line — Wikipedia, the free enc
 
 \[4\]
 
-Wikipedia contributors, “Cantor’s diagonal argument — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument>
+Wikipedia contributors, “Power set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Power_set>
 
 \[5\]
 
-Wikipedia contributors, “Power set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Power_set>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[6\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 
 \[7\]
 
-T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
+Wikipedia contributors, “Family of sets — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Family_of_sets>
 
 \[8\]
 
-Wikipedia contributors, “Family of sets — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Family_of_sets>
-
-\[9\]
-
 Wikipedia contributors, “Index set — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Index_set>
 
-\[10\]
+\[9\]
 
 Wikipedia contributors, “Indexed family — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Indexed_family>
 

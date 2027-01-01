@@ -7,9 +7,9 @@
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<script src="../site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-slide-room-0.19.5/slide-room.js"></script>
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.css" rel="stylesheet">
@@ -128,7 +128,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1ad5cecc85e472e0b19baef1d1bae938.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 23:59:31 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 08:11:41 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -894,7 +894,7 @@ Figure&nbsp;7: The step count <span class="math inline">\(f(n) = n + n^2\)</span
 <span id="cb3-6"><a aria-label="6"></a>        j := j - 1</span>
 <span id="cb3-7"><a aria-label="7"></a>    return i &gt;= j</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The test <code>s[i] = s[j]</code> is made only when <code>i &lt; j</code> is true. Let <span class="math inline">\(L(n)\)</span> be the largest number of passes through the body on a string of <span class="math inline">\(n\)</span> symbols. When <span class="math inline">\(n \le 1\)</span>, the guard is false at once, so <span class="math inline">\(L(0) = L(1) = 0\)</span>. When <span class="math inline">\(n \ge 2\)</span>, the most passes come when the first and last symbols match; after the first pass, the loop then runs exactly as it would on the string <span class="math inline">\(s[2..n-1]\)</span> of <span class="math inline">\(n - 2\)</span> symbols, with every index one larger. So <span class="math inline">\(L(n) = L(n - 2) + 1\)</span>, the same recurrence relation (<a href="../chapters/recurrences-growth.html#def-recurrence-relation">Definition: Recurrence relation</a>) as for <code>pal</code> in <a href="../chapters/recurrences-growth.html#exm-pal-running-time">Example: The running time of <code>pal</code></a>, with initial terms one smaller.</p>
-<p>So <span class="math inline">\(L(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), by strong induction (<a href="../chapters/induction.html#def-strong-induction">Definition: Proof by strong induction</a>) as in the proof of <a href="../chapters/recurrences-growth.html#thm-pal-running-time">Theorem: A closed form for the running time of <code>pal</code></a>: if <span class="math inline">\(n \le 1\)</span>, then <span class="math inline">\(L(n) = 0 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, and if <span class="math inline">\(n \ge 2\)</span> and the formula holds for <span class="math inline">\(n - 2\)</span>, then <span class="math inline">\(L(n) = \mathopen{}\left\lfloor(n - 2) / 2\right\rfloor\mathclose{} + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} - 1 + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>. The guard is tested once more than the body runs, <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> times, which is the number of calls of <code>pal</code> by <a href="../chapters/recurrences-growth.html#thm-pal-running-time">Theorem: A closed form for the running time of <code>pal</code></a>, and is <span class="math inline">\(O(n)\)</span> by <a href="../chapters/asymptotic-notation.html#exm-pal-big-o">Example: The running time of <code>pal</code> is <span class="math inline">\(O(n)\)</span></a>.</p>
+<p>So <span class="math inline">\(L(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span> (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>), by strong induction (<a href="../chapters/induction.html#def-strong-induction">Definition: Proof by strong induction</a>) as in the proof of <a href="../chapters/recurrences-growth.html#thm-pal-running-time">Theorem: A closed form for the running time of <code>pal</code></a>: if <span class="math inline">\(n \le 1\)</span>, then <span class="math inline">\(L(n) = 0 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, and if <span class="math inline">\(n \ge 2\)</span> and the formula holds for <span class="math inline">\(n - 2\)</span>, then <span class="math inline">\(L(n) = \mathopen{}\left\lfloor(n - 2) / 2\right\rfloor\mathclose{} + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} - 1 + 1 = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>. The guard is tested once more than the body runs, <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> times, which is the number of calls of <code>pal</code> by <a href="../chapters/recurrences-growth.html#thm-pal-running-time">Theorem: A closed form for the running time of <code>pal</code></a>, and is <span class="math inline">\(O(n)\)</span> by <a href="../chapters/asymptotic-notation.html#exm-pal-big-o">Example: The running time of <code>pal</code> is <span class="math inline">\(O(n)\)</span></a>.</p>
 <!-- no-figure: an algorithm and its recurrence; there are no data to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-root-passes" class="theorem example">
@@ -903,7 +903,7 @@ Figure&nbsp;7: The step count <span class="math inline">\(f(n) = n + n^2\)</span
 <li>
 <span class="math inline">\(f(n) \le \sqrt{n}\)</span>, so <span class="math inline">\(f(n) = O(\sqrt{n})\)</span> (<a href="../chapters/asymptotic-notation.html#def-big-o">Definition: Big-O</a>) with witnesses (<a href="../chapters/asymptotic-notation.html#def-witness">Definition: Witnesses</a>) <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(N = 1\)</span>.</li>
 <li>
-<span class="math inline">\(\sqrt{n} &lt; f(n) + 1\)</span> by the <a href="../chapters/loop-invariants.html#def-floor">definition of the floor</a>. For <span class="math inline">\(n \ge 1\)</span>, <span class="math inline">\(f(n) \ge 1\)</span>, so <span class="math inline">\(f(n) + 1 \le 2 f(n)\)</span>. Together, <span class="math inline">\(\sqrt{n} &lt; 2 f(n)\)</span>, so <span class="math inline">\(f(n) &gt; \frac{1}{2} \sqrt{n}\)</span>, and <span class="math inline">\(f(n) = \Omega(\sqrt{n})\)</span> (<a href="../chapters/asymptotic-notation.html#def-big-omega">Definition: Big-Omega</a>) with <span class="math inline">\(c = \frac{1}{2}\)</span>, <span class="math inline">\(N = 1\)</span>.</li>
+<span class="math inline">\(\sqrt{n} &lt; f(n) + 1\)</span> by the <a href="../chapters/functions.html#def-floor">definition of the floor</a>. For <span class="math inline">\(n \ge 1\)</span>, <span class="math inline">\(f(n) \ge 1\)</span>, so <span class="math inline">\(f(n) + 1 \le 2 f(n)\)</span>. Together, <span class="math inline">\(\sqrt{n} &lt; 2 f(n)\)</span>, so <span class="math inline">\(f(n) &gt; \frac{1}{2} \sqrt{n}\)</span>, and <span class="math inline">\(f(n) = \Omega(\sqrt{n})\)</span> (<a href="../chapters/asymptotic-notation.html#def-big-omega">Definition: Big-Omega</a>) with <span class="math inline">\(c = \frac{1}{2}\)</span>, <span class="math inline">\(N = 1\)</span>.</li>
 </ul>
 <p>So <span class="math inline">\(f(n) = \Theta(\sqrt{n})\)</span> (<a href="../chapters/asymptotic-notation.html#def-big-theta">Definition: Big-Theta</a>). The plot shows <span class="math inline">\(f(n)\)</span> between the two bounds for <span class="math inline">\(n\)</span> from 1 to 100.</p>
 <div class="cell">

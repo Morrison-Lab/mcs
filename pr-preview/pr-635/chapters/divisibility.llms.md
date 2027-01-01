@@ -6,17 +6,18 @@ Divisibility, congruence and binary representation
 
 Published
 
-Last modified: 2026-12-31 23:59:31 (PST)
+Last modified: 2027-01-01 08:11:41 (PST)
 
 > **NOTE:**
 >
-> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, Proofs Intro, Direct Proof”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The definition of “[divides](#def-divides)” and the observation that a definition’s “if” means “[if and only if](../chapters/propositional-logic.llms.md#def-iff)” come from those notes. The divisibility form of congruence modulo $n$, and the point that congruence is not the mod operator, come from the same authors’ “Contrapositive Proof” lecture notes. The exercises are new.
+> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Logic 4, [Proofs](../chapters/direct-proof.llms.md#def-proof) Intro, [Direct Proof](../chapters/direct-proof.llms.md#def-direct-proof)”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. The [definition](../chapters/direct-proof.llms.md#def-definition) of “[divides](#def-divides)” and the observation that a definition’s “if” means “[if and only if](../chapters/propositional-logic.llms.md#def-iff)” come from those notes. The [divisibility](#def-divides) form of [congruence modulo](#def-congruence) $n$, and the point that [congruence](#def-congruence) is not the mod operator, come from the same authors’ “[Contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) Proof” lecture notes. The definition and examples of a [prime number](#def-prime) come from their “[Proof by Contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)” lecture notes. The exercises are new.
 
 > **NOTE:**
 >
 > After this chapter, you can:
 >
-> - check from the definition whether one [integer](../chapters/sets.llms.md#def-integers) [divides](#def-divides) another;
+> - check from the [definition](../chapters/direct-proof.llms.md#def-definition) whether one [integer](../chapters/sets.llms.md#def-integers) [divides](#def-divides) another;
+> - check from the definition whether an integer is [prime](#def-prime);
 > - find the quotient and the [remainder](#def-remainder) of one integer divided by another, using the [quotient-remainder theorem](#thm-quotient-remainder);
 > - check whether two integers are [congruent modulo](#def-congruence) a [positive integer](../chapters/sets.llms.md#def-positive-integer), by [checking whether it divides their difference](#thm-congruence-divides).
 
@@ -73,11 +74,37 @@ Last modified: 2026-12-31 23:59:31 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Differences divisible by five)** For each integer $a$ in the list $23$, $38$, $50$, $-7$, compute $a - 8$, and decide whether $5 \mid (a - 8)$ ([Definition 2](#def-divides)).
+> **Definition 3 (Prime number)** An [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/sets.llms.md#def-positive-integer) other than $1$ and $n$ [divides](#def-divides) it [\[1\]](#ref-wikipedia_prime_number).
 
 > **NOTE:**
 >
-> *Solution 1*.
+> **Example 3 (Primes and non-primes)**  
+>
+> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](#def-divides) $7$, and no [integer](../chapters/sets.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
+> - $9$ is not prime, because $3$ divides $9$.
+> - $1$ is not prime, because the definition requires $n \ge 2$.
+
+> **NOTE:**
+>
+> **Exercise 1 (Allowing a fraction in the definition of divides)** The definition of [divides](#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/sets.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
+>
+> Under that rule, which integers would be [prime](#def-prime)?
+
+> **NOTE:**
+>
+> *Solution 1*. No [integer](../chapters/sets.llms.md#def-integers) would be [prime](#def-prime).
+>
+> Every integer $a \ne 0$ would [divide](#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
+>
+> Under that rule, “$a$ divides $b$” would say only that $a \ne 0$ or $b = 0$. Requiring $c$ to be an integer is what gives the definition of divides, and the definition of prime built on it, something to say.
+
+> **NOTE:**
+>
+> **Exercise 2 (Differences divisible by five)** For each integer $a$ in the list $23$, $38$, $50$, $-7$, compute $a - 8$, and decide whether $5 \mid (a - 8)$ ([Definition 2](#def-divides)).
+
+> **NOTE:**
+>
+> *Solution 2*.
 >
 > - $23 - 8 = 15 = 5 \cdot 3$, so $5 \mid (23 - 8)$.
 > - $38 - 8 = 30 = 5 \cdot 6$, so $5 \mid (38 - 8)$.
@@ -88,13 +115,13 @@ Last modified: 2026-12-31 23:59:31 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Cookies left over after filling boxes)** A baker has $53$ cookies and boxes that hold $12$ cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.
+> **Exercise 3 (Cookies left over after filling boxes)** A baker has $53$ cookies and boxes that hold $12$ cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.
 >
 > How many cookies are left?
 
 > **NOTE:**
 >
-> *Solution 2*. $5$ cookies are left. Four full boxes hold $4 \cdot 12 = 48$ cookies, and the other $5$ are too few for a fifth box: $$53 = 4 \cdot 12 + 5. \tag{1}$$
+> *Solution 3*. $5$ cookies are left. Four full boxes hold $4 \cdot 12 = 48$ cookies, and the other $5$ are too few for a fifth box: $$53 = 4 \cdot 12 + 5. \tag{1}$$
 >
 > [Theorem 1](#thm-quotient-remainder) says that dividing any [integer](../chapters/sets.llms.md#def-integers) by a [positive integer](../chapters/sets.llms.md#def-positive-integer) works this way. It gives one quotient, here the $4$ boxes, and one [remainder](#def-remainder), here the $5$ cookies left.
 
@@ -107,11 +134,11 @@ Last modified: 2026-12-31 23:59:31 (PST)
 > r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 > \tag{2}$$
 >
-> [\[1\]](#ref-wikipedia_euclidean_division).
+> [\[2\]](#ref-wikipedia_euclidean_division).
 
 > **NOTE:**
 >
-> **Definition 3 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ [\[1\]](#ref-wikipedia_euclidean_division), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 1](#thm-quotient-remainder):
+> **Definition 4 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ [\[2\]](#ref-wikipedia_euclidean_division), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 1](#thm-quotient-remainder):
 >
 > $${a \bmod n} \stackrel{\text{def}}{=}r
 > \tag{3}$$
@@ -120,40 +147,40 @@ Last modified: 2026-12-31 23:59:31 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (The remainder of a negative integer)** Find ${-17 \bmod 6}$, the [remainder of](#def-remainder) $-17$ modulo $6$.
+> **Exercise 4 (The remainder of a negative integer)** Find ${-17 \bmod 6}$, the [remainder of](#def-remainder) $-17$ modulo $6$.
 
 > **NOTE:**
 >
-> *Solution 3*. ${-17 \bmod 6} = 1$, because $-17 = (-3) \cdot 6 + 1$ and $1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}$.
+> *Solution 4*. ${-17 \bmod 6} = 1$, because $-17 = (-3) \cdot 6 + 1$ and $1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}$.
 >
 > Writing $-17 = (-2) \cdot 6 + (-5)$ does not give the [remainder](#def-remainder), because $-5 < 0$.
 
 > **NOTE:**
 >
-> **Example 3 (Remainders modulo** $5$)  
+> **Example 4 (Remainders modulo** $5$)  
 >
 > - $17 = 3 \cdot 5 + 2$ and $2 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}$, so ${17 \bmod 5} = 2$ ([remainder](#def-remainder)).
 > - $-7 = (-2) \cdot 5 + 3$ and $3 \in {\mathopen{}\left\{0, 1, \ldots, 4\right\}\mathclose{}}$, so ${-7 \bmod 5} = 3$. Writing $-7 = (-1) \cdot 5 + (-2)$ does not give the remainder, because $-2 < 0$.
 
 > **NOTE:**
 >
-> **Exercise 4 (Dates that fall on the same weekday)** January 5, 2027 is a Tuesday. Weekdays repeat every $7$ days.
+> **Exercise 5 (Dates that fall on the same weekday)** January 5, 2027 is a Tuesday. Weekdays repeat every $7$ days.
 >
 > Which of the dates January 12, January 20, and January 26 are also Tuesdays?
 
 > **NOTE:**
 >
-> *Solution 4*. January 12 and January 26. They come $7$ and $21$ days after January 5, and $7$ and $21$ are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.
+> *Solution 5*. January 12 and January 26. They come $7$ and $21$ days after January 5, and $7$ and $21$ are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.
 >
 > Dividing by $7$ gives the same answer. The days $5$, $12$, and $26$ all have [remainder](#def-remainder) $5$ modulo $7$, but $20 = 2 \cdot 7 + 6$ does not. Weekdays repeat every $7$ days, so two dates in one month fall on the same weekday exactly when their day numbers have the same remainder modulo $7$. Two such [integers](../chapters/sets.llms.md#def-integers) are called [congruent modulo](#def-congruence) $7$.
 
 > **NOTE:**
 >
-> **Definition 4 (Congruence modulo** $n$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). We say that $a$ is **congruent to** $b$ modulo $n$, written $a \equiv b \pmod{n}$, if $a$ and $b$ have the same [remainder](#def-remainder) modulo $n$, that is, if ${a \bmod n} = {b \bmod n}$ [\[2\]](#ref-wikipedia_modular_arithmetic). When $a$ is not congruent to $b$ modulo $n$, we write $a \not\equiv b \pmod{n}$.
+> **Definition 5 (Congruence modulo** $n$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). We say that $a$ is **congruent to** $b$ modulo $n$, written $a \equiv b \pmod{n}$, if $a$ and $b$ have the same [remainder](#def-remainder) modulo $n$, that is, if ${a \bmod n} = {b \bmod n}$ [\[3\]](#ref-wikipedia_modular_arithmetic). When $a$ is not congruent to $b$ modulo $n$, we write $a \not\equiv b \pmod{n}$.
 
 > **NOTE:**
 >
-> **Example 4 (Clock arithmetic)**  
+> **Example 5 (Clock arithmetic)**  
 >
 > - $17$ is [congruent to](#def-congruence) $5$ modulo $12$, $17 \equiv 5 \pmod{12}$, because $17 = 1 \cdot 12 + 5$ and $5 = 0 \cdot 12 + 5$, so ${17 \bmod 12} = 5 = {5 \bmod 12}$ ([remainder](#def-remainder)). On a 12-hour clock, hour 17 is 5 o’clock.
 > - $17 \not\equiv 4 \pmod{12}$, because ${17 \bmod 12} = 5$ and ${4 \bmod 12} = 4$.
@@ -189,13 +216,13 @@ ggplot2::ggplot(
   ggplot2::theme(panel.grid = ggplot2::element_blank())
 ```
 
-[![A grid of the integers from -10 to 19 in six rows and five columns. Each row holds five consecutive integers, from -10 to -6 in the bottom row up to 15 to 19 in the top row. The column is the remainder modulo 5, from 0 on the left to 4 on the right, and the row is the quotient, from -2 at the bottom to 3 at the top. The integer 17 sits in the top row, in the column for remainder 2, and -7 sits in the bottom row, in the column for remainder 3; both are highlighted.](divisibility_files/figure-html/remainders-mod-five-plot-1.png)](divisibility_files/figure-html/remainders-mod-five-plot-1.png "Figure 1: Each of the integers from -10 to 19 sits in the row of its quotient on division by 5 and the column of its remainder. The two highlighted integers are the ones in Example 3: 17 has remainder 2, and -7 has remainder 3.")
+[![A grid of the integers from -10 to 19 in six rows and five columns. Each row holds five consecutive integers, from -10 to -6 in the bottom row up to 15 to 19 in the top row. The column is the remainder modulo 5, from 0 on the left to 4 on the right, and the row is the quotient, from -2 at the bottom to 3 at the top. The integer 17 sits in the top row, in the column for remainder 2, and -7 sits in the bottom row, in the column for remainder 3; both are highlighted.](divisibility_files/figure-html/remainders-mod-five-plot-1.png)](divisibility_files/figure-html/remainders-mod-five-plot-1.png "Figure 1: Each of the integers from -10 to 19 sits in the row of its quotient on division by 5 and the column of its remainder. The two highlighted integers are the ones in Example 4: 17 has remainder 2, and -7 has remainder 3.")
 
-Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-10$ to $19$ sits in the row of its quotient on division by $5$ and the column of its [remainder](#def-remainder). The two highlighted integers are the ones in [Example 3](#exm-remainder): $17$ has remainder $2$, and $-7$ has remainder $3$.
+Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-10$ to $19$ sits in the row of its quotient on division by $5$ and the column of its [remainder](#def-remainder). The two highlighted integers are the ones in [Example 4](#exm-remainder): $17$ has remainder $2$, and $-7$ has remainder $3$.
 
 > **NOTE:**
 >
-> **Theorem 2 (Two integers are congruent modulo** $n$ exactly when $n \mid (a - b)$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). Then $a$ is [congruent](#def-congruence) to $b$ modulo $n$ exactly when $n$ [divides](#def-divides) $a - b$ [\[2\]](#ref-wikipedia_modular_arithmetic):
+> **Theorem 2 (Two integers are congruent modulo** $n$ exactly when $n \mid (a - b)$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). Then $a$ is [congruent](#def-congruence) to $b$ modulo $n$ exactly when $n$ [divides](#def-divides) $a - b$ [\[3\]](#ref-wikipedia_modular_arithmetic):
 >
 > $$\mathopen{}\left(a \equiv b \pmod{n}\right)\mathclose{}
 > \iff
@@ -204,7 +231,7 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1](#thm-quotient-remainder), $a = q n + r$ and $b = q' n + r'$ for some integers $q$ and $q'$, where $r = {a \bmod n}$ and $r' = {b \bmod n}$ ([Definition 3](#def-remainder)), so $r$ and $r'$ are both in ${\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$.
+> *Proof*. By [Theorem 1](#thm-quotient-remainder), $a = q n + r$ and $b = q' n + r'$ for some integers $q$ and $q'$, where $r = {a \bmod n}$ and $r' = {b \bmod n}$ ([Definition 4](#def-remainder)), so $r$ and $r'$ are both in ${\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$.
 >
 > Suppose first that $a \equiv b \pmod{n}$, so $r = r'$ by the [definition of congruence](#def-congruence). Then
 >
@@ -238,17 +265,17 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Example 5 (Congruences to** $8$ modulo $5$) By [Solution 1](#sol-minus-eight) and [Theorem 2](#thm-congruence-divides), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
+> **Example 6 (Congruences to** $8$ modulo $5$) By [Solution 2](#sol-minus-eight) and [Theorem 2](#thm-congruence-divides), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
 
 > **NOTE:**
 >
-> **Exercise 5 (Integers congruent to** $4$ modulo $7$) Consider the [integers](../chapters/sets.llms.md#def-integers) $-3$, $11$, and $30$.
+> **Exercise 6 (Integers congruent to** $4$ modulo $7$) Consider the [integers](../chapters/sets.llms.md#def-integers) $-3$, $11$, and $30$.
 >
 > Which of them are [congruent to](#def-congruence) $4$ modulo $7$?
 
 > **NOTE:**
 >
-> *Solution 5*. $-3$ and $11$ are, but $30$ is not. By [Theorem 2](#thm-congruence-divides), it is enough to subtract $4$ from each [integer](../chapters/sets.llms.md#def-integers) and check whether $7$ [divides](#def-divides) what is left:
+> *Solution 6*. $-3$ and $11$ are, but $30$ is not. By [Theorem 2](#thm-congruence-divides), it is enough to subtract $4$ from each [integer](../chapters/sets.llms.md#def-integers) and check whether $7$ [divides](#def-divides) what is left:
 >
 > - $-3 - 4 = -7 = 7 \cdot(-1)$, so $-3 \equiv 4 \pmod{7}$.
 > - $11 - 4 = 7 = 7 \cdot 1$, so $11 \equiv 4 \pmod{7}$.
@@ -266,13 +293,13 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Exercise 6 (Weighing with powers of two)** A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.
+> **Exercise 7 (Weighing with powers of two)** A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.
 >
 > Which of the weights together weigh exactly 13 grams?
 
 > **NOTE:**
 >
-> *Solution 6*. Three weights work: 8, 4, and 1 grams, since $8 + 4 + 1 = 13$. Giving each weight a factor,
+> *Solution 7*. Three weights work: 8, 4, and 1 grams, since $8 + 4 + 1 = 13$. Giving each weight a factor,
 >
 > $$13 = 1 \cdot 8 + 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1.
 > \tag{7}$$
@@ -281,16 +308,16 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Definition 5 (Binary representation)**  
+> **Definition 6 (Binary representation)**  
 >
-> A **binary representation** of a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$ is a choice of digits from $d_k$ down to $d_0$ such that each digit is 1 or 0, the first digit $d_k$ is 1, and [Equation 8](#eq-binary-representation) holds [\[3\]](#ref-wikipedia_binary_number):
+> A **binary representation** of a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$ is a choice of digits from $d_k$ down to $d_0$ such that each digit is 1 or 0, the first digit $d_k$ is 1, and [Equation 8](#eq-binary-representation) holds [\[4\]](#ref-wikipedia_binary_number):
 >
 > $$n = d_k 2^k + \cdots + d_1 2 + d_0.
 > \tag{8}$$
 
 > **NOTE:**
 >
-> **Example 6 (The binary representation of 6)**  
+> **Example 7 (The binary representation of 6)**  
 >
 > The [binary representation](#def-binary-representation) of 6 is 110, because
 >
@@ -299,15 +326,15 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Definition 6 (Binary digit)**  
+> **Definition 7 (Binary digit)**  
 >
-> A **binary digit** is one of the digits 0 and 1 of a [binary representation](#def-binary-representation), whose digits are placed side by side: $d_k d_{k - 1} \cdots d_1 d_0$ [\[4\]](#ref-wiktionary_binary_digit).
+> A **binary digit** is one of the digits 0 and 1 of a [binary representation](#def-binary-representation), whose digits are placed side by side: $d_k d_{k - 1} \cdots d_1 d_0$ [\[5\]](#ref-wiktionary_binary_digit).
 
 > **NOTE:**
 >
-> **Example 7 (Finding the binary digits of 6 by division)**  
+> **Example 8 (Finding the binary digits of 6 by division)**  
 >
-> The [binary digits](#def-binary-digit) of 6 in [Example 6](#exm-binary-six) are the [remainders](#def-remainder) of repeated division by 2, read from the last division to the first:
+> The [binary digits](#def-binary-digit) of 6 in [Example 7](#exm-binary-six) are the [remainders](#def-remainder) of repeated division by 2, read from the last division to the first:
 >
 > $$\begin{aligned}
 > 6 &= 2 \cdot 3 + 0 && \text{(last digit 0)}
@@ -320,26 +347,31 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 - [Definition 1 (Inequality)](#def-inequality)
 - [Definition 2 (Divides)](#def-divides)
-- [Definition 3 (Remainder,](#def-remainder) ${a \bmod n}$)
-- [Definition 4 (Congruence modulo](#def-congruence) $n$)
-- [Definition 5 (Binary representation)](#def-binary-representation)
-- [Definition 6 (Binary digit)](#def-binary-digit)
+- [Definition 3 (Prime number)](#def-prime)
+- [Definition 4 (Remainder,](#def-remainder) ${a \bmod n}$)
+- [Definition 5 (Congruence modulo](#def-congruence) $n$)
+- [Definition 6 (Binary representation)](#def-binary-representation)
+- [Definition 7 (Binary digit)](#def-binary-digit)
 
 # References
 
 \[1\]
 
-Wikipedia contributors, “Euclidean division — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclidean_division>
+Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
 
 \[2\]
 
-Wikipedia contributors, “Modular arithmetic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Modular_arithmetic>
+Wikipedia contributors, “Euclidean division — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclidean_division>
 
 \[3\]
 
-Wikipedia contributors, “Binary number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_number>
+Wikipedia contributors, “Modular arithmetic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Modular_arithmetic>
 
 \[4\]
+
+Wikipedia contributors, “Binary number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_number>
+
+\[5\]
 
 Wiktionary contributors, “Binary digit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/binary_digit>
 

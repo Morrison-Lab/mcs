@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2026-12-31 23:59:31 (PST)
+Last modified: 2027-01-01 08:11:41 (PST)
 
 > **NOTE:**
 >
@@ -300,7 +300,7 @@ Figure 1: The squares of the [integers](../chapters/sets.llms.md#def-integers) 
 
 > **NOTE:**
 >
-> **Example 9 (A disproof)** Claim: every [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) is [odd](../chapters/sets.llms.md#def-odd).
+> **Example 9 (A disproof)** Claim: every [prime](../chapters/divisibility.llms.md#def-prime) is [odd](../chapters/sets.llms.md#def-odd).
 >
 > [Disproof](#def-disproof): the [integer](../chapters/sets.llms.md#def-integers) $2$ is prime, and $2$ is not odd, since $2 = 2k + 1$ would need $k = 1/2$, which is not an integer. So there is a prime that is not odd, which is the [negation](../chapters/propositional-logic.llms.md#def-not) of the claim.
 >
