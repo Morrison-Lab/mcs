@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 19:46:44 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:00:09 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -422,12 +422,10 @@
 <p>A <strong>proof</strong> of <span class="math inline">\(Q\)</span> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span> is a finite list of <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> or <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> that ends with <span class="math inline">\(Q\)</span> <!-- check-term-links: allow: the everyday words, defined formally on later pages --> <span class="citation" data-cites="wiktionary_proof openlogic_derivation"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. With no assumptions named, a proof uses none. Each <a href="../chapters/propositional-logic.html#def-proposition">statement</a> is</p>
 <ul>
 <li>one of the assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>,</li>
-<li>an <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a previously proved <a href="#/def-result">result</a>, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof, as the words "previously proved" say -->
-</li>
+<li>an <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a proposition proved earlier,</li>
 <li>a consequence of earlier statements, by one rule of logic or algebra, or</li>
 <li>
-<a href="../chapters/propositional-logic.html#def-implication"><span class="math inline">\(A \Rightarrow B\)</span></a>, after a proof of <span class="math inline">\(B\)</span> from <a href="#/def-temporary-assumption"><span class="math inline">\(A\)</span></a> and earlier statements. <!-- check-forward-crossrefs: allow: the next definition names this kind of assumption -->
-</li>
+<a href="../chapters/propositional-logic.html#def-implication"><span class="math inline">\(A \Rightarrow B\)</span></a>, after a proof of <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> and earlier statements.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-proof-odd-linear" class="theorem example">
@@ -494,8 +492,7 @@ a + b
 </section><section class="slide level2"><div id="thm-proof-entails" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The assumptions of a proof entail what it proves)</strong></span> Suppose that <span class="math inline">\(Q\)</span> has a <a href="#/def-proof">proof</a> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>, where</p>
 <ul>
-<li>each <a href="#/def-axiom">axiom</a>, <a href="#/def-definition">definition</a>, and earlier <a href="#/def-result">result</a> it uses is true, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
-</li>
+<li>each <a href="#/def-axiom">axiom</a>, <a href="#/def-definition">definition</a>, and previously proved <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> it uses is true,</li>
 <li>each rule gives a <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical consequence</a> of the <a href="../chapters/propositional-logic.html#def-proposition">statements</a> it starts from, and</li>
 <li>each variable has one value in the whole proof.</li>
 </ul>
@@ -510,8 +507,7 @@ a + b
 <p><span class="proof-title"><em>Proof</em> (Each statement in the proof is true). </span>Suppose that every earlier <a href="../chapters/propositional-logic.html#def-proposition">statement</a> in the <a href="#/def-proof">proof</a> is true.</p>
 <ul>
 <li>An assumption is true by the choice of values.</li>
-<li>An <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or an earlier <a href="#/def-result">result</a> is true, as we supposed. <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
-</li>
+<li>An <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> proved earlier is true, as we supposed.</li>
 <li>A consequence of earlier statements by a rule is true, since those statements are true and <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> it.</li>
 </ul>
 </div>

@@ -16,7 +16,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-31 19:46:44 (PST)
+Last modified: 2027-01-01 00:00:09 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -105,7 +105,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > A **proof** of $Q$ from assumptions $P_1, \ldots, P_n$ is a finite list of [propositions](../chapters/propositional-logic.llms.md#def-proposition) or [predicates](../chapters/propositional-logic.llms.md#def-predicate) that ends with $Q$ [\[3\]](#ref-wiktionary_proof), [\[4\]](#ref-openlogic_derivation). With no assumptions named, a proof uses none. Each [statement](../chapters/propositional-logic.llms.md#def-proposition) is
 >
 > - one of the assumptions $P_1, \ldots, P_n$,
-> - an [axiom](#def-axiom), a [definition](#def-definition), or a previously proved [result](#def-result),
+> - an [axiom](#def-axiom), a [definition](#def-definition), or a proposition proved earlier,
 > - a consequence of earlier statements, by one rule of logic or algebra, or
 > - $A \Rightarrow B$, after a proof of $B$ from $A$ and earlier statements.
 
@@ -180,7 +180,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 >
 > **Theorem 1 (The assumptions of a proof entail what it proves)** Suppose that $Q$ has a [proof](#def-proof) from assumptions $P_1, \ldots, P_n$, where
 >
-> - each [axiom](#def-axiom), [definition](#def-definition), and earlier [result](#def-result) it uses is true,
+> - each [axiom](#def-axiom), [definition](#def-definition), and previously proved [proposition](../chapters/propositional-logic.llms.md#def-proposition) it uses is true,
 > - each rule gives a [logical consequence](../chapters/rules-of-inference.llms.md#def-logical-entailment) of the [statements](../chapters/propositional-logic.llms.md#def-proposition) it starts from, and
 > - each variable has one value in the whole proof.
 >
@@ -199,7 +199,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > *Proof* (Each statement in the proof is true). Suppose that every earlier [statement](../chapters/propositional-logic.llms.md#def-proposition) in the [proof](#def-proof) is true.
 >
 > - An assumption is true by the choice of values.
-> - An [axiom](#def-axiom), a [definition](#def-definition), or an earlier [result](#def-result) is true, as we supposed.
+> - An [axiom](#def-axiom), a [definition](#def-definition), or a [proposition](../chapters/propositional-logic.llms.md#def-proposition) proved earlier is true, as we supposed.
 > - A consequence of earlier statements by a rule is true, since those statements are true and [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) it.
 
 > **NOTE:**
