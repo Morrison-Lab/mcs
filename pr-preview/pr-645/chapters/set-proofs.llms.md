@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2027-01-01 08:40:21 (PST)
+Last modified: 2027-01-01 09:07:51 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -967,7 +967,7 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 13* (Using and proving membership statements). Using a [statement](../chapters/propositional-logic.llms.md#def-proposition) that an object is an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) and showing it involve the same facts:
+> *Remark 13* (Using and proving membership statements). Using a [statement](../chapters/propositional-logic.llms.md#def-proposition) that an object is an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) and showing it involve the same facts, since a [definition](../chapters/direct-proof.llms.md#def-definition) works in both directions:
 >
 > | Fact | [Definition](../chapters/direct-proof.llms.md#def-definition) | Means |
 > |:---|:---|:---|
