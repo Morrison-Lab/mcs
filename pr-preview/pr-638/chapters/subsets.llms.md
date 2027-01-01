@@ -6,7 +6,7 @@ Subsets, intervals, power sets, indexed families and counting subsets
 
 Published
 
-Last modified: 2026-12-31 19:24:07 (PST)
+Last modified: 2026-12-31 19:46:44 (PST)
 
 > **NOTE:**
 >
@@ -435,7 +435,7 @@ Figure 1: The four [intervals](#def-interval) from $1$ to $2$ in [Example 4](#
 
 > **NOTE:**
 >
-> *Solution 8*. There are ${\binom{N + 1}{2}}$ choices. As in [Solution 7](#sol-toppings), each choice is a [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, and the set has one of two forms.
+> *Solution 8*. There are ${\binom{N + 1}{2}}$ choices. As in [Solution 7](#sol-toppings), each choice is a [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{a, b\right\}\mathclose{}}$ with $a, b \in S$, in one of two forms.
 >
 > - **Two different [elements](../chapters/sets.llms.md#def-element).** These are the $2$-element [subsets](#def-subset) of $S$, and there are ${\binom{N}{2}} = \frac{N(N - 1)}{2}$ of them by [Theorem 4](#thm-binomial-two).
 > - **The same element twice.** These are the sets ${\mathopen{}\left\{a\right\}\mathclose{}}$ with $a \in S$, and there are $N$ of them.
