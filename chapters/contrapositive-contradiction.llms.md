@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2027-01-01 02:38:11 (PST)
+Last modified: 2027-01-01 08:29:43 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -40,10 +40,12 @@ flowchart TB
 > - the fact that every [integer](../chapters/sets.llms.md#def-integers) above one has a [prime](../chapters/divisibility.llms.md#def-prime) divisor (the proof here is new);
 > - the [statement](../chapters/propositional-logic.llms.md#def-proposition) that $\sqrt{2}$ is [irrational](#def-irrational-numbers) (the proof here is different);
 > - Euclid’s proof that there are infinitely many primes.
+
+> **NOTE:**
 >
-> The sections follow the order of those notes, and the section on [choosing a method](#sec-choosing-method) is new. The exercises are new.
+> Harris’s lecture notes give the order of the sections, and the exercises and the section on [choosing a method](#sec-choosing-method) are new.
 >
-> The remark on a proof by contradiction that never uses its assumption follows the “contradiction sandwich” in Stanford CS103’s [Proofwriting Checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/proofwriting_checklist), with a new example and wording.
+> [The remark on an unused assumption](#rem-contradiction-sandwich) follows the “[contradiction](../chapters/equivalence-negation.llms.md#def-contradiction) sandwich” in Stanford CS103’s [Proofwriting Checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/proofwriting_checklist), with a new example and wording.
 
 > **NOTE:**
 >
@@ -63,9 +65,15 @@ flowchart TB
 >
 > *Solution 1*. Your file is not the file Ubuntu published. At least one of its bytes differs, because the download was cut short, corrupted or tampered with.
 >
-> The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the [contrapositive](#def-contrapositive) of the [conditional](../chapters/propositional-logic.llms.md#def-implication), “if the hashes differ, then the bytes differ”, which is true whenever the conditional is. The [Proof by contrapositive](#sec-proof-by-contrapositive) section below builds on that fact.
+> The reasoning goes backwards from the fact you know. You know “if the two files have the same bytes, then they have the same hash”. The hashes differ, so the bytes cannot be the same. That step uses the [contrapositive](#def-contrapositive) of the [conditional](../chapters/propositional-logic.llms.md#def-implication), “if the hashes differ, then the bytes differ”, which is true whenever the conditional is.
+
+> **NOTE:**
 >
-> Matching hashes would not prove that the files are the same in the same way. “Same hash, so same bytes” is the [converse](../chapters/propositional-logic.llms.md#def-converse) of the conditional, not its contrapositive. Checking a download relies on a separate fact about SHA-256: no practical method is known for finding two different files with the same hash (SHA-256 is [collision resistant](https://en.wikipedia.org/wiki/Collision_resistance)).
+> *Remark 1* (Matching hashes do not prove that two files are the same).
+>
+> “If two files have the same hash, then they have the same bytes” is the [converse](../chapters/propositional-logic.llms.md#def-converse) of “if two files have the same bytes, then they have the same hash”, not its [contrapositive](#def-contrapositive). A [conditional](../chapters/propositional-logic.llms.md#def-implication) can be true when its converse is false.
+>
+> Checking a download relies on a separate fact about SHA-256: no practical method is known for finding two different files with the same hash (SHA-256 is [collision resistant](https://en.wikipedia.org/wiki/Collision_resistance)).
 
 # 1 Proof by contrapositive
 
@@ -133,33 +141,73 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 4 (A product not divisible by** $5$) Claim: let $x$ and $y$ be integers. If $5 \nmid xy$, then $5 \nmid x$ and $5 \nmid y$.
+> **Example 4 (A product not divisible by** $5$)  
 >
-> A direct proof would start from $5 \nmid xy$, which says only that $xy$ is not $5$ times an integer, and gives no equation to work with. By [De Morgan’s law for a conjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-logic), the negation of “$5 \nmid x$ and $5 \nmid y$” is “$5 \mid x$ or $5 \mid y$”, so the contrapositive ([Definition 1](#def-contrapositive)) is “if $5 \mid x$ or $5 \mid y$, then $5 \mid xy$”. We prove it by cases ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
+> Claim: let $x$ and $y$ be [integers](../chapters/sets.llms.md#def-integers). If $5 \nmid xy$, then $5 \nmid x$ and $5 \nmid y$.
 >
-> **Case 1:** $5 \mid x$. Then $x = 5c$ for some integer $c$ ([Definition: Divides](../chapters/divisibility.llms.md#def-divides)), so
+> A [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) would start from $5 \nmid xy$, which says only that $xy$ is not $5$ times an integer, and gives no equation to work with. By [De Morgan’s law for a conjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-logic), the [negation](../chapters/propositional-logic.llms.md#def-not) of “$5 \nmid x$ and $5 \nmid y$” is “$5 \mid x$ or $5 \mid y$”, so the contrapositive ([Definition 1](#def-contrapositive)) is “if $5 \mid x$ or $5 \mid y$, then $5 \mid xy$”.
+>
+> The claim holds for $x = 3$ and $y = 7$, for example: they give $xy = 21$, which $5$ does not [divide](../chapters/divisibility.llms.md#def-divides), and indeed $5$ divides neither $3$ nor $7$.
+
+> **NOTE:**
+>
+> **Example 5 (A product with a factor** $x$ that $5$ divides)  
+>
+> The [contrapositive](#def-contrapositive) in [Example 4](#exm-five-product) says that $5 \mid xy$ whenever $x$ and $y$ are [integers](../chapters/sets.llms.md#def-integers) with $5 \mid x$ or $5 \mid y$. We use a [proof by cases](../chapters/direct-proof.llms.md#def-proof-by-cases).
+>
+> **Case 1:** $5$ [divides](../chapters/divisibility.llms.md#def-divides) $x$.
+>
+> Write $x = 5c$ with an integer $c$:
 >
 > $$\begin{aligned}
 > xy
 > &= (5c) y
 > && \text{(substitute } x = 5c \text{)}
-> \\&= 5 (c y),
+> \\&= 5 (c y).
 > && \text{(regroup the product)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
-> and $c y$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so $5 \mid xy$.
->
-> **Case 2:** $5 \mid y$. Then $y = 5d$ for some integer $d$, so $xy = x (5d) = 5 (x d)$, and $x d$ is an integer, so $5 \mid xy$.
->
-> In both cases $5 \mid xy$, which proves the contrapositive and so the claim ([Theorem 1](#thm-contrapositive)). For example, $x = 3$ and $y = 7$ give $xy = 21$, which $5$ does not divide, and indeed $5$ divides neither $3$ nor $7$.
+> The product $c y$ [is an integer](../chapters/divisibility.llms.md#rem-integer-closure), so $5 \mid xy$.
 
 > **NOTE:**
 >
-> **Example 5 (If** $x^2 + 3x < 0$, then $x < 0$) Claim: for every [real number](../chapters/sets.llms.md#def-real-numbers) $x$, if $x^2 + 3x < 0$, then $x < 0$.
+> **Example 6 (A product with a factor** $y$ that $5$ divides)  
+>
+> [Example 5](#exm-five-product-cases) shows that $5 \mid xy$ for [integers](../chapters/sets.llms.md#def-integers) $x$ and $y$ with $5 \mid x$.
+>
+> **Case 2:** $5$ [divides](../chapters/divisibility.llms.md#def-divides) $y$.
+>
+> Write $y = 5d$ with an integer $d$:
+>
+> $$\begin{aligned}
+> xy
+> &= x (5d)
+> && \text{(substitute } y = 5d \text{)}
+> \\&= 5 (x d).
+> && \text{(regroup the product)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The product $x d$ [is an integer](../chapters/divisibility.llms.md#rem-integer-closure), so $5 \mid xy$.
+>
+> So $5 \mid xy$ in both cases. That [statement](../chapters/propositional-logic.llms.md#def-proposition) is the [contrapositive](#def-contrapositive) of the claim in [Example 4](#exm-five-product), so [the claim holds](#thm-contrapositive).
+
+> **NOTE:**
+>
+> **Example 7 (If** $x^2 + 3x < 0$, then $x < 0$)  
+>
+> Claim: for every [real number](../chapters/sets.llms.md#def-real-numbers) $x$, if $x^2 + 3x < 0$, then $x < 0$.
 >
 > A [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) would have to start from the [inequality](../chapters/divisibility.llms.md#def-inequality) $x^2 + 3x < 0$, which says little about $x$ on its own. The contrapositive ([Definition 1](#def-contrapositive)) is “if $x \ge 0$, then $x^2 + 3x \ge 0$”, and its assumption is easier to use.
 >
-> Suppose $x \ge 0$. Then $x^2 = x \cdot x \ge 0$, because a product of two nonnegative numbers is nonnegative, and $3x \ge 0$, because $3 > 0$ and $x \ge 0$. So
+> The claim holds at $x = -1$, for example: $x^2 + 3x = -2 < 0$, and $x < 0$.
+
+> **NOTE:**
+>
+> **Example 8 (The proof that** $x \ge 0$ gives $x^2 + 3x \ge 0$)  
+>
+> We prove the [contrapositive](#def-contrapositive) from [Example 7](#exm-proof-by-contrapositive). Let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers), and suppose $x \ge 0$. A product of two nonnegative numbers is nonnegative. So $x^2 \ge 0$ and $3x \ge 0$. Therefore
 >
 > $$\begin{aligned}
 > x^2 + 3x
@@ -167,13 +215,14 @@ flowchart TB
 > && \text{(add the inequalities } x^2 \ge 0 \text{ and } 3x \ge 0 \text{)}
 > \\&= 0.
 > && \text{(arithmetic)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
-> That proves the contrapositive, so by [Theorem 1](#thm-contrapositive) the claim holds. For example, $x = -1$ gives $x^2 + 3x = 1 - 3 = -2 < 0$, and indeed $x < 0$.
+> That proves the contrapositive, so by [Theorem 1](#thm-contrapositive) the claim holds: if $x^2 + 3x < 0$, then $x < 0$.
 
 > **NOTE:**
 >
-> *Remark 1* (The shape of a proof by contrapositive). A proof by contrapositive ([Definition 2](#def-proof-by-contrapositive)) of “if $P$, then $Q$” has this shape:
+> *Remark 2* (The shape of a proof by contrapositive). A proof by contrapositive ([Definition 2](#def-proof-by-contrapositive)) of “if $P$, then $Q$” has this shape:
 >
 > > Suppose $\neg Q$.\
 > > $\vdots$\
@@ -241,7 +290,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (No integer is both even and odd)** Suppose, for contradiction, that some integer $n$ is both even and odd ([definition](../chapters/sets.llms.md#def-even-odd)). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$, and
+> **Example 9 (No integer is both even and odd)**  
+>
+> Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that some [integer](../chapters/sets.llms.md#def-integers) $n$ is both [even and odd](../chapters/sets.llms.md#def-even-odd). Then $n = 2j$ and $n = 2k + 1$ for some integers $j$ and $k$. The third line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive).
 >
 > $$\begin{aligned}
 > 2j &= 2k + 1
@@ -255,9 +306,14 @@ flowchart TB
 > \\
 > j - k &= \tfrac{1}{2}
 > && \text{(divide both sides by } 2 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4}$$
 >
-> The third line uses the [distributive law](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive). But $j - k$ is an integer, and $\frac{1}{2}$ is not, so the last line is false. So no integer is both even and odd. For example, $6 = 2 \cdot 3$ is even, and $6 = 2k + 1$ would need $k = 2.5$, which is not an integer.
+> But $j - k$ is an integer, and $\frac{1}{2}$ is not, so no integer is both even and odd.
+
+> **NOTE:**
+>
+> **Example 10 (The integer** $6$ is even and not odd) [Example 9](#exm-proof-by-contradiction) shows that no [integer](../chapters/sets.llms.md#def-integers) is both [even and odd](../chapters/sets.llms.md#def-even-odd). For example, $6 = 2 \cdot 3$ is even, and $6 = 2k + 1$ would need $k = 2.5$, which is not an integer.
 
 > **NOTE:**
 >
@@ -269,7 +325,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (A truth table for a proof by contradiction)** There are only four ways to assign truth values to $P$ and $Q$. The code lists them, with the truth value of $\neg P \Rightarrow Q$, and marks the rows where $\neg P \Rightarrow Q$ is true and $Q$ is false.
+> **Example 11 (A truth table for a proof by contradiction)**  
+>
+> Each row assigns [truth values](../chapters/propositional-logic.llms.md#def-truth-value) to $P$ and $Q$. The last column marks the rows where $\neg P \Rightarrow Q$ is true and $Q$ is false.
 >
 > ``` downlit
 > tt <- expand.grid(Q = c(TRUE, FALSE), P = c(TRUE, FALSE))
@@ -277,8 +335,12 @@ flowchart TB
 > tt$hypotheses_hold <- tt$not_P_implies_Q & !tt$Q
 > tt
 > ```
+
+> **NOTE:**
 >
-> The hypotheses of [Theorem 2](#thm-proof-by-contradiction) hold in 1 of the 4 rows, and in 1 of them $P$ is true. So whenever the hypotheses hold, $P$ is true.
+> **Example 12 (Counting rows in the table for a proof by contradiction)**  
+>
+> [Theorem 2](#thm-proof-by-contradiction) assumes that $\neg P \Rightarrow Q$ is true and that $Q$ is false. Both hold in 1 of the 4 rows of the table in [Example 11](#exm-proof-by-contradiction-truth-table), and in 1 of them $P$ is true. So $P$ is true in every row where both assumptions hold.
 
 > **NOTE:**
 >
@@ -301,33 +363,35 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (The six and nine proof, read through the theorem)** In [Solution 4](#sol-six-nine), $P$ is “there are no integers $m$ and $n$ with $6m + 9n = 1$”, and $C$ is “$3 \mid 1$”. The solution assumed $\neg P$, that such integers exist, and derived both $C$ and $\neg C$. That proves $\neg P \Rightarrow (C \land \neg C)$, so, by [Theorem 3](#thm-contradiction-works), it proves $P$.
+> **Example 13 (The six and nine proof, read through the theorem)** In [Solution 4](#sol-six-nine), $P$ is “there are no integers $m$ and $n$ with $6m + 9n = 1$”, and $C$ is “$3 \mid 1$”. The solution assumed $\neg P$, that such integers exist, and derived both $C$ and $\neg C$. That proves $\neg P \Rightarrow (C \land \neg C)$, so, by [Theorem 3](#thm-contradiction-works), it proves $P$.
 
 > **NOTE:**
 >
-> *Remark 2* (The shape of a proof by contradiction). A proof by contradiction ([Definition 3](#def-proof-by-contradiction)) of a proposition $P$ has this shape:
+> *Remark 3* (The shape of a proof by contradiction). A proof by contradiction ([Definition 3](#def-proof-by-contradiction)) of a proposition $P$ has this shape:
 >
 > > Suppose $\neg P$.\
 > > $\vdots$\
 > > Therefore $C$ and $\neg C$.
 >
-> Two things differ from a proof by contrapositive ([Remark 1](#rem-contrapositive-template)). $P$ need not be a conditional. And the proof does not know $C$ in advance: any proposition $C$ for which the argument derives both $C$ and $\neg C$ will do.
+> Two things differ from a proof by contrapositive ([Remark 2](#rem-contrapositive-template)). $P$ need not be a conditional. And the proof does not know $C$ in advance: any proposition $C$ for which the argument derives both $C$ and $\neg C$ will do.
 
 > **NOTE:**
 >
-> *Remark 3* (Proving a conditional by contradiction). To prove “if $P$, then $Q$” by contradiction, suppose its negation, which is “$P$ and $\neg Q$” ([Theorem: Negating a conditional](../chapters/equivalence-negation.llms.md#thm-negate-conditional)):
+> *Remark 4* (Proving a conditional by contradiction). To prove “if $P$, then $Q$” by contradiction, suppose its negation, which is “$P$ and $\neg Q$” ([Theorem: Negating a conditional](../chapters/equivalence-negation.llms.md#thm-negate-conditional)):
 >
 > > Suppose $P$ and $\neg Q$.\
 > > $\vdots$\
 > > Therefore $C$ and $\neg C$.
 >
-> A proof by contrapositive ([Remark 1](#rem-contrapositive-template)) assumes only $\neg Q$, and has the fixed goal $\neg P$. A proof by contradiction assumes both $P$ and $\neg Q$, and any contradiction will do.
+> A proof by contrapositive ([Remark 2](#rem-contrapositive-template)) assumes only $\neg Q$, and has the fixed goal $\neg P$. A proof by contradiction assumes both $P$ and $\neg Q$, and any contradiction will do.
 
 > **NOTE:**
 >
-> **Example 9 (A number plus its reciprocal)** Claim: let $x$ be a real number. If $x > 0$, then $x + \frac{1}{x} \ge 2$.
+> **Example 14 (A number plus its reciprocal)**  
 >
-> Suppose, for contradiction, that $x > 0$ and $x + \frac{1}{x} < 2$. Since $x > 0$, multiplying both sides by $x$ keeps the inequality, so
+> Claim: let $x$ be a [real number](../chapters/sets.llms.md#def-real-numbers). If $x > 0$, then $x + \frac{1}{x} \ge 2$.
+>
+> Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $x > 0$ and $x + \frac{1}{x} < 2$. Since $x > 0$, multiplying both sides by $x$ keeps the [inequality](../chapters/divisibility.llms.md#def-inequality), so
 >
 > $$\begin{aligned}
 > x^2 + 1
@@ -343,15 +407,27 @@ flowchart TB
 > && \text{(square of a difference)}
 > \end{aligned}$$
 >
-> Let $C$ be “$(x - 1)^2 \ge 0$”. $C$ is true, because a square of a real number is never negative, and the last line says $\neg C$. That is a contradiction, so the claim holds. The proof used $x > 0$ in the first step, and the contradiction it reached is not $x \le 0$. For example, $x = 4$ gives $4 + \frac{1}{4} = 4.25 \ge 2$.
+> But a square of a real number is never negative. That is a contradiction, so the claim holds.
 
 > **NOTE:**
 >
-> *Remark 4* (A proof by contradiction that never uses its assumption). Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](../chapters/sets.llms.md#def-even-odd) $n$ has an even square.
+> **Example 15 (Finding the contradiction in the proof about** $x + \frac{1}{x}$)  
 >
-> > Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $n$ is even and $n^2$ is [odd](../chapters/sets.llms.md#def-odd). Since $n$ is even, there is an [integer](../chapters/sets.llms.md#def-integers) $k$ with $n = 2k$. Then $n^2 = 4k^2 = 2 (2k^2)$, so $n^2$ is even. That contradicts the assumption that $n^2$ is odd.
+> The [proof by contradiction](#def-proof-by-contradiction) in [Example 14](#exm-number-plus-reciprocal) shows that $x + \frac{1}{x} \ge 2$ for every [real number](../chapters/sets.llms.md#def-real-numbers) $x > 0$.
 >
-> The middle two sentences never use the assumption that $n^2$ is odd. They are a [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) that $n^2$ is even, and the first and last sentences add nothing to it. When a proof by contradiction uses its assumption only to contradict the final line, delete the first and last lines, and keep the direct proof in between.
+> Let $C$ be “$(x - 1)^2 \ge 0$”. $C$ is true, because a square of a real number is never negative, and the [proof](../chapters/direct-proof.llms.md#def-proof) reaches $(x - 1)^2 < 0$, which is $\neg C$.
+>
+> The proof used $x > 0$ in the first step, and the [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction) it reached is not $x \le 0$. For example, $x = 4$ gives $4 + \frac{1}{4} = 4.25 \ge 2$.
+
+> **NOTE:**
+>
+> *Remark 5* (An unused assumption).
+>
+> Here is a [proof by contradiction](#def-proof-by-contradiction) that an [even integer](../chapters/sets.llms.md#def-even-odd) $n$ has an even square.
+>
+> > Suppose, for [contradiction](../chapters/equivalence-negation.llms.md#def-contradiction), that $n$ is even and $n^2$ is [odd](../chapters/sets.llms.md#def-odd). Since $n$ is even, $n = 2k$ for some [integer](../chapters/sets.llms.md#def-integers) $k$. Then $n^2 = 4k^2$ is $2 (2k^2)$, so $n^2$ is even. That contradicts the assumption that $n^2$ is odd.
+>
+> Only the last line uses the assumption that $n^2$ is odd. In such a [proof](../chapters/direct-proof.llms.md#def-proof), delete the first and last lines: the middle is a [direct proof](../chapters/direct-proof.llms.md#def-direct-proof).
 
 > **NOTE:**
 >
@@ -393,7 +469,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (Irrational numbers)**  
+> **Example 16 (Irrational numbers)**  
 >
 > - $\sqrt{2} = 1.41421\ldots$, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $2$, is [irrational](#def-irrational-numbers): no fraction of [integers](../chapters/sets.llms.md#def-integers) $\frac{a}{b}$ squares to $2$ [\[8\]](#ref-wikipedia_square_root_of_2).
 > - $\pi = 3.14159\ldots$ is irrational [\[9\]](#ref-wikipedia_proof_that_pi_is_irrational).
@@ -401,7 +477,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (Smallest elements). These notes use one more fact about the integers without proving it [\[10\]](#ref-wikipedia_well_ordering_principle):
+> *Remark 6* (Smallest elements). These notes use one more fact about the integers without proving it [\[10\]](#ref-wikipedia_well_ordering_principle):
 >
 > - every set of positive integers that has at least one element has a smallest element.
 >
@@ -413,7 +489,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. Suppose, for contradiction, that $\sqrt{2}$ is rational ([Definition: Rational numbers](../chapters/sets.llms.md#def-rational-numbers)). Then $\sqrt{2} = \frac{a}{b}$ for some integers $a$ and $b$ with $b \ne 0$. Since $\sqrt{2} > 0$, we can take $a$ and $b$ positive (if $b < 0$, replace $a$ and $b$ with $-a$ and $-b$). So the set of positive integers $b$ for which $\sqrt{2}\, b$ is an integer has an element, and by [Remark 5](#rem-well-ordering) it has a smallest element. Let $b$ be that smallest element, and let $a = \sqrt{2}\, b$, a positive integer.
+> *Proof*. Suppose, for contradiction, that $\sqrt{2}$ is rational ([Definition: Rational numbers](../chapters/sets.llms.md#def-rational-numbers)). Then $\sqrt{2} = \frac{a}{b}$ for some integers $a$ and $b$ with $b \ne 0$. Since $\sqrt{2} > 0$, we can take $a$ and $b$ positive (if $b < 0$, replace $a$ and $b$ with $-a$ and $-b$). So the set of positive integers $b$ for which $\sqrt{2}\, b$ is an integer has an element, and by [Remark 6](#rem-well-ordering) it has a smallest element. Let $b$ be that smallest element, and let $a = \sqrt{2}\, b$, a positive integer.
 >
 > By [Solution 6](#sol-sqrt-bounds), $b < a < 2b$, so $b' = a - b$ is an integer with $0 < b' < b$. Let $a' = 2b - a$, also an integer. Then
 >
@@ -435,7 +511,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (The step in the proof, on a fraction near** $\sqrt{2}$) The proof of [Theorem 4](#thm-sqrt-two) turns a fraction $\frac{a}{b}$ into $\frac{2b - a}{a - b}$. Applied to $\frac{7}{5} = 1.4$, whose square is $\frac{49}{25} = 1.96$, it gives $\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5$, whose square is $\frac{9}{4} = 2.25$. Neither fraction is exactly $\sqrt{2}$, and the step moved from denominator $5$ to the smaller denominator $2$. If some fraction were exactly $\sqrt{2}$, the step would give another fraction exactly equal to $\sqrt{2}$, with a smaller positive denominator, and a smallest positive denominator could not exist.
+> **Example 17 (The step in the proof, on a fraction near** $\sqrt{2}$) The proof of [Theorem 4](#thm-sqrt-two) turns a fraction $\frac{a}{b}$ into $\frac{2b - a}{a - b}$. Applied to $\frac{7}{5} = 1.4$, whose square is $\frac{49}{25} = 1.96$, it gives $\frac{10 - 7}{7 - 5} = \frac{3}{2} = 1.5$, whose square is $\frac{9}{4} = 2.25$. Neither fraction is exactly $\sqrt{2}$, and the step moved from denominator $5$ to the smaller denominator $2$. If some fraction were exactly $\sqrt{2}$, the step would give another fraction exactly equal to $\sqrt{2}$, with a smaller positive denominator, and a smallest positive denominator could not exist.
 
 # 4 Infinitely many primes
 
@@ -447,22 +523,42 @@ flowchart TB
 >
 > *Solution 7*.
 >
-> - $51 = 3 \cdot 17$, so $3$ divides $51$ ([Definition: Divides](../chapters/divisibility.llms.md#def-divides)).
-> - $57 = 3 \cdot 19$, so $3$ divides $57$.
-> - $53$ is not divisible by $2$, $3$, $5$ or $7$, because it lies strictly between two multiples of each: $2 \cdot 26 = 52 < 53 < 54 = 2 \cdot 27$, $3 \cdot 17 = 51 < 53 < 54 = 3 \cdot 18$, $5 \cdot 10 = 50 < 53 < 55 = 5 \cdot 11$, and $7 \cdot 7 = 49 < 53 < 56 = 7 \cdot 8$. A divisor $d$ of $53$ with $1 < d < 53$ would pair with $\frac{53}{d}$, and one of the two would be at most $7$, because $8 \cdot 8 = 64 > 53$. It would be one of $2, \ldots, 7$, and $4$ or $6$ would make $2$ a divisor too, since $2$ divides both ([Exercise: Divisors of divisors](../chapters/direct-proof.llms.md#exr-divides-transitive)). So $53$ has no positive divisors other than $1$ and $53$.
+> - $3$ [divides](../chapters/divisibility.llms.md#def-divides) $51$ and $57$, because $51 = 3 \cdot 17$ and $57 = 3 \cdot 19$.
+>
+> - $53$ is not [divisible by](../chapters/divisibility.llms.md#def-divides) $2$, $3$, $5$, or $7$, because it lies strictly between two multiples of each:
+>
+>   $$\begin{aligned}
+>   2 \cdot 26 &< 53 < 2 \cdot 27 &\quad 3 \cdot 17 &< 53 < 3 \cdot 18 \\
+>   5 \cdot 10 &< 53 < 5 \cdot 11 &\quad 7 \cdot 7 &< 53 < 7 \cdot 8
+>   \end{aligned}
+>   \tag{5}$$
+>
+> These four tests are enough to show that $53$ has no positive divisors other than $1$ and $53$.
+
+> **NOTE:**
+>
+> **Example 18 (Testing** $2$, $3$, $5$, and $7$ is enough for $53$)  
+>
+> [Solution 7](#sol-which-prime) shows that $53$ is not [divisible by](../chapters/divisibility.llms.md#def-divides) $2$, $3$, $5$, or $7$. Suppose that $53$ had a positive divisor $d$ other than $1$ and $53$.
+>
+> - Then $\frac{53}{d}$ would be a divisor too.
+> - One of $d$ and $\frac{53}{d}$ would be at most $7$, because $8 \cdot 8 = 64 > 53$, so it would be one of $2, \ldots, 7$.
+> - It could not be $4$ or $6$ either: $2$ [divides](../chapters/divisibility.llms.md#def-divides) both, so $2$ would divide $53$ ([Exercise: Divisors of divisors](../chapters/direct-proof.llms.md#exr-divides-transitive)).
+>
+> So $53$ has no positive divisors other than $1$ and $53$.
 
 > **NOTE:**
 >
 > **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$, some [prime](../chapters/divisibility.llms.md#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
 >
 > $$p \mid n.
-> \tag{1}$$
+> \tag{6}$$
 >
 > For example, $91$ is divisible by the primes $7$ and $13$, since $91 = 7 \cdot 13$.
 
 > **NOTE:**
 >
-> *Proof*. Let $n \ge 2$ be an integer, and let $D$ be the set of integers $d \ge 2$ with $d \mid n$. Since $n = n \cdot 1$, $n \mid n$, so $n$ is an element of $D$. So $D$ is a set of positive integers with at least one element, and by [Remark 5](#rem-well-ordering) it has a smallest element. Let $p$ be that smallest element.
+> *Proof*. Let $n \ge 2$ be an integer, and let $D$ be the set of integers $d \ge 2$ with $d \mid n$. Since $n = n \cdot 1$, $n \mid n$, so $n$ is an element of $D$. So $D$ is a set of positive integers with at least one element, and by [Remark 6](#rem-well-ordering) it has a smallest element. Let $p$ be that smallest element.
 >
 > Suppose, for contradiction, that $p$ is not prime. Then by [Definition: Prime number](../chapters/divisibility.llms.md#def-prime) some positive integer $c$ other than $1$ and $p$ divides $p$: $p = c k$ for some integer $k$. Since $p > 0$ and $c > 0$, $k > 0$, so $k \ge 1$ and $p = c k \ge c$. Since $c \ne 1$, $c \ge 2$. Since $c \ne p$, $c < p$. Since $c \mid p$ and $p \mid n$, [Solution](../chapters/direct-proof.llms.md#sol-divides-transitive) gives $c \mid n$, so $c$ is an element of $D$ that is smaller than $p$. That contradicts the choice of $p$ as the smallest element of $D$. So $p$ is prime, and $p \mid n$.
 
@@ -492,12 +588,12 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 12 (The number** $N$ in the proof) The proof of [Theorem 6](#thm-infinitely-many-primes) does not claim that $N$ is prime.
+> **Example 19 (The number** $N$ in the proof) The proof of [Theorem 6](#thm-infinitely-many-primes) does not claim that $N$ is prime.
 >
 > - From the list $2, 3, 5$, $N = 2 \cdot 3 \cdot 5 + 1 = 31$, which is prime.
 > - From the list $2, 3, 5, 7, 11, 13$, $N = 30030 + 1 = 30031 = 59 \cdot 509$, which is not prime. Its prime divisors $59$ and $509$ are not in the list, which is what the proof needs: every list of primes misses some prime.
 
-[Figure 1](#fig-euclid-numbers) takes the first $k$ [primes](../chapters/divisibility.llms.md#def-prime) for $k$ from $1$ to $6$, and forms $N$, their product plus $1$, as the proof of [Theorem 6](#thm-infinitely-many-primes) does.
+[Figure 1](#fig-euclid-numbers) takes the first $k$ [primes](../chapters/divisibility.llms.md#def-prime) for $k$ from $1$ to $6$, and forms $N$, their product plus $1$, as the [proof](../chapters/direct-proof.llms.md#def-proof) of [Theorem 6](#thm-infinitely-many-primes) does.
 
 Show code
 
@@ -556,10 +652,10 @@ Figure 1: For the first $k$ [primes](../chapters/divisibility.llms.md#def-prime
 
 > **NOTE:**
 >
-> *Remark 6* (Which method to try).
+> *Remark 7* (Which method to try).
 >
 > - Try a direct proof ([Definition: Direct proof](../chapters/direct-proof.llms.md#def-direct-proof)) first.
-> - Try the contrapositive ([Definition 2](#def-proof-by-contrapositive)) when $\neg Q$ is the easier assumption ([Remark 1](#rem-contrapositive-template)).
+> - Try the contrapositive ([Definition 2](#def-proof-by-contrapositive)) when $\neg Q$ is the easier assumption ([Remark 2](#rem-contrapositive-template)).
 > - Try contradiction ([Definition 3](#def-proof-by-contradiction)) when the proposition says that something does not exist or is not true, as in “no integers satisfy”, “is irrational” or “infinitely many”: its negation hands you an object to work with.
 
 > **NOTE:**
