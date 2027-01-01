@@ -1,0 +1,26 @@
+# Builds the prerequisite graph of the definitions and results
+# (tools/build_dependency_graph.py) and lists any cycle in the job log.
+# Report-only until the one known cycle is broken (mcs#634);
+# then remove `fail-on-cycle: false` so that a cycle fails the PR.
+name: Check Dependency Graph
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  # A newer push to the same PR cancels this run.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-dependency-graph.yml@v3
+    with:
+      fail-on-cycle: false
