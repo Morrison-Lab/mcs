@@ -100,6 +100,10 @@
      "title": "Mathematical Induction"
     },
     {
+     "page": "induction-arbitrary-case",
+     "title": "Induction on Arbitrary Cases"
+    },
+    {
      "page": "loop-invariants",
      "title": "Loop Invariants"
     },
@@ -139,6 +143,16 @@
  "groupNoun": "chapter",
  "nodes": [
   {
+   "id": "mcs/asymptotic-notation#def-best-case",
+   "site": "mcs",
+   "page": "asymptotic-notation",
+   "div": "def-best-case",
+   "kind": "def",
+   "title": "Best-case running time",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "mcs/asymptotic-notation#def-big-o",
    "site": "mcs",
    "page": "asymptotic-notation",
@@ -176,7 +190,7 @@
    "kind": "def",
    "title": "Little-o (dominates)",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "mcs/asymptotic-notation#def-witness",
@@ -196,7 +210,7 @@
    "kind": "thm",
    "title": "L'H\u00f4pital's rule: if $F'(x) / G'(x) \\to L$, then $F(x) / G(x) \\to L$",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "mcs/asymptotic-notation#thm-limit-test",
@@ -206,7 +220,7 @@
    "kind": "thm",
    "title": "Limit test: a finite limit of $\\abs{f(n)} / \\abs{g(n)}$ makes $f(n) = O(g(n))$",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "mcs/asymptotic-notation#thm-sum-rule",
@@ -216,7 +230,7 @@
    "kind": "thm",
    "title": "Sums of big-O functions",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "mcs/cardinality#def-cardinality",
@@ -556,7 +570,7 @@
    "kind": "def",
    "title": "Conjecture",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "mcs/direct-proof#def-corollary",
@@ -566,7 +580,7 @@
    "kind": "def",
    "title": "Corollary",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "mcs/direct-proof#def-definition",
@@ -586,7 +600,7 @@
    "kind": "def",
    "title": "Derivation",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "mcs/direct-proof#def-direct-proof",
@@ -596,7 +610,7 @@
    "kind": "def",
    "title": "Direct proof",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "mcs/direct-proof#def-equivalent-definitions",
@@ -606,17 +620,7 @@
    "kind": "def",
    "title": "Equivalent definitions",
    "external": false,
-   "position": 10
-  },
-  {
-   "id": "mcs/direct-proof#def-first-order-logic",
-   "site": "mcs",
-   "page": "direct-proof",
-   "div": "def-first-order-logic",
-   "kind": "def",
-   "title": "First-order logic",
-   "external": false,
-   "position": 14
+   "position": 12
   },
   {
    "id": "mcs/direct-proof#def-formal-proof",
@@ -636,7 +640,7 @@
    "kind": "def",
    "title": "Lemma",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "mcs/direct-proof#def-proof",
@@ -659,16 +663,6 @@
    "position": 16
   },
   {
-   "id": "mcs/direct-proof#def-propositional-logic",
-   "site": "mcs",
-   "page": "direct-proof",
-   "div": "def-propositional-logic",
-   "kind": "def",
-   "title": "Propositional logic",
-   "external": false,
-   "position": 13
-  },
-  {
    "id": "mcs/direct-proof#def-result",
    "site": "mcs",
    "page": "direct-proof",
@@ -676,7 +670,17 @@
    "kind": "def",
    "title": "Result",
    "external": false,
-   "position": 6
+   "position": 8
+  },
+  {
+   "id": "mcs/direct-proof#def-temporary-assumption",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-temporary-assumption",
+   "kind": "def",
+   "title": "Temporary assumption",
+   "external": false,
+   "position": 3
   },
   {
    "id": "mcs/direct-proof#def-theorem",
@@ -686,7 +690,7 @@
    "kind": "def",
    "title": "Theorem",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "mcs/direct-proof#lem-two-steps",
@@ -696,7 +700,7 @@
    "kind": "lem",
    "title": "Two steps of a derivation give one relation",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "mcs/direct-proof#thm-derivation-chain",
@@ -706,7 +710,17 @@
    "kind": "thm",
    "title": "What a derivation shows",
    "external": false,
-   "position": 5
+   "position": 7
+  },
+  {
+   "id": "mcs/direct-proof#thm-proof-entails",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "thm-proof-entails",
+   "kind": "thm",
+   "title": "The assumptions of a proof entail what it proves",
+   "external": false,
+   "position": 4
   },
   {
    "id": "mcs/divisibility#def-binary-digit",
@@ -1459,6 +1473,16 @@
    "position": 5
   },
   {
+   "id": "mcs/induction-arbitrary-case#thm-two-coloring",
+   "site": "mcs",
+   "page": "induction-arbitrary-case",
+   "div": "thm-two-coloring",
+   "kind": "thm",
+   "title": "Two colors are enough for the regions between lines",
+   "external": false,
+   "position": 0
+  },
+  {
    "id": "mcs/loop-invariants#def-correct-algorithm",
    "site": "mcs",
    "page": "loop-invariants",
@@ -1546,7 +1570,7 @@
    "kind": "def",
    "title": "Counterexample",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "mcs/predicates-quantifiers#def-domain-of-discourse",
@@ -1567,6 +1591,16 @@
    "title": "Existential quantifier",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-first-order-logic",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-first-order-logic",
+   "kind": "def",
+   "title": "First-order logic",
+   "external": false,
+   "position": 4
   },
   {
    "id": "mcs/predicates-quantifiers#def-quantifier",
@@ -1596,7 +1630,7 @@
    "kind": "thm",
    "title": "An implication between predicates is a \"for all\" statement",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "mcs/propositional-logic#def-and",
@@ -1616,7 +1650,7 @@
    "kind": "def",
    "title": "Biconditional",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "mcs/propositional-logic#def-biconditional-predicates",
@@ -1626,7 +1660,7 @@
    "kind": "def",
    "title": "Biconditional between predicates",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "mcs/propositional-logic#def-converse",
@@ -1636,7 +1670,7 @@
    "kind": "def",
    "title": "Converse",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "mcs/propositional-logic#def-declarative-sentence",
@@ -1656,7 +1690,7 @@
    "kind": "def",
    "title": "If and only if, iff",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "mcs/propositional-logic#def-implication",
@@ -1666,7 +1700,7 @@
    "kind": "def",
    "title": "Implication, conditional",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "mcs/propositional-logic#def-implication-conclusion",
@@ -1676,7 +1710,7 @@
    "kind": "def",
    "title": "Conclusion of an implication, consequent",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "mcs/propositional-logic#def-implication-predicates",
@@ -1686,7 +1720,7 @@
    "kind": "def",
    "title": "Implication between predicates",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "mcs/propositional-logic#def-implication-premise",
@@ -1696,7 +1730,7 @@
    "kind": "def",
    "title": "Premise of an implication, hypothesis, antecedent",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "mcs/propositional-logic#def-implies",
@@ -1706,7 +1740,7 @@
    "kind": "def",
    "title": "Implies",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "mcs/propositional-logic#def-logical-connective",
@@ -1726,7 +1760,7 @@
    "kind": "def",
    "title": "Necessary condition",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "mcs/propositional-logic#def-necessary-sufficient",
@@ -1736,7 +1770,7 @@
    "kind": "def",
    "title": "Necessary and sufficient condition",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "mcs/propositional-logic#def-not",
@@ -1766,7 +1800,7 @@
    "kind": "def",
    "title": "Paradox of material implication",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "mcs/propositional-logic#def-predicate",
@@ -1789,6 +1823,16 @@
    "position": 1
   },
   {
+   "id": "mcs/propositional-logic#def-propositional-logic",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-propositional-logic",
+   "kind": "def",
+   "title": "Propositional logic",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "mcs/propositional-logic#def-sufficient-condition",
    "site": "mcs",
    "page": "propositional-logic",
@@ -1796,7 +1840,7 @@
    "kind": "def",
    "title": "Sufficient condition",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "mcs/propositional-logic#def-truth-table",
@@ -1806,7 +1850,7 @@
    "kind": "def",
    "title": "Truth table",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "mcs/propositional-logic#def-truth-value",
@@ -1826,7 +1870,7 @@
    "kind": "def",
    "title": "Vacuously true implication",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "mcs/recurrences-growth#def-closed-form",
@@ -2951,6 +2995,18 @@
  ],
  "edges": [
   [
+   "mcs/asymptotic-notation#def-best-case",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "mcs/asymptotic-notation#def-best-case",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "mcs/asymptotic-notation#def-best-case",
+   "mcs/functions#def-function"
+  ],
+  [
    "mcs/asymptotic-notation#def-big-o",
    "mcs/functions#def-function"
   ],
@@ -3173,6 +3229,10 @@
   [
    "mcs/contrapositive-contradiction#def-proof-by-contradiction",
    "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/contrapositive-contradiction#def-proof-by-contradiction",
+   "mcs/direct-proof#def-temporary-assumption"
   ],
   [
    "mcs/contrapositive-contradiction#def-proof-by-contradiction",
@@ -3547,52 +3607,20 @@
    "mcs/direct-proof#def-result"
   ],
   [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/direct-proof#def-propositional-logic"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/predicates-quantifiers#def-quantifier"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/propositional-logic#def-predicate"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/propositional-logic#def-proposition"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/rules-of-inference#def-logical-entailment"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/sets#def-element"
-  ],
-  [
-   "mcs/direct-proof#def-first-order-logic",
-   "mcs/sets#def-set"
-  ],
-  [
-   "mcs/direct-proof#def-formal-proof",
-   "mcs/direct-proof#def-first-order-logic"
-  ],
-  [
    "mcs/direct-proof#def-formal-proof",
    "mcs/direct-proof#def-proof"
   ],
   [
    "mcs/direct-proof#def-formal-proof",
-   "mcs/direct-proof#def-propositional-logic"
+   "mcs/predicates-quantifiers#def-first-order-logic"
   ],
   [
    "mcs/direct-proof#def-formal-proof",
    "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-formal-proof",
+   "mcs/propositional-logic#def-propositional-logic"
   ],
   [
    "mcs/direct-proof#def-lemma",
@@ -3608,6 +3636,14 @@
   ],
   [
    "mcs/direct-proof#def-proof",
+   "mcs/propositional-logic#def-implication"
+  ],
+  [
+   "mcs/direct-proof#def-proof",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/direct-proof#def-proof",
    "mcs/propositional-logic#def-proposition"
   ],
   [
@@ -3619,23 +3655,23 @@
    "mcs/propositional-logic#def-proposition"
   ],
   [
-   "mcs/direct-proof#def-propositional-logic",
-   "mcs/propositional-logic#def-logical-connective"
-  ],
-  [
-   "mcs/direct-proof#def-propositional-logic",
-   "mcs/propositional-logic#def-proposition"
-  ],
-  [
-   "mcs/direct-proof#def-propositional-logic",
-   "mcs/rules-of-inference#def-logical-entailment"
-  ],
-  [
    "mcs/direct-proof#def-result",
    "mcs/direct-proof#def-proof"
   ],
   [
    "mcs/direct-proof#def-result",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#def-temporary-assumption",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/direct-proof#def-temporary-assumption",
+   "mcs/propositional-logic#def-implication"
+  ],
+  [
+   "mcs/direct-proof#def-temporary-assumption",
    "mcs/propositional-logic#def-proposition"
   ],
   [
@@ -3653,6 +3689,26 @@
   [
    "mcs/direct-proof#thm-derivation-chain",
    "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "mcs/direct-proof#thm-proof-entails",
+   "mcs/direct-proof#def-axiom"
+  ],
+  [
+   "mcs/direct-proof#thm-proof-entails",
+   "mcs/direct-proof#def-definition"
+  ],
+  [
+   "mcs/direct-proof#thm-proof-entails",
+   "mcs/direct-proof#def-proof"
+  ],
+  [
+   "mcs/direct-proof#thm-proof-entails",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/direct-proof#thm-proof-entails",
+   "mcs/rules-of-inference#def-logical-entailment"
   ],
   [
    "mcs/divisibility#def-binary-digit",
@@ -4399,6 +4455,10 @@
    "mcs/sets#def-integers"
   ],
   [
+   "mcs/induction-arbitrary-case#thm-two-coloring",
+   "mcs/sets#def-nonnegative-integers"
+  ],
+  [
    "mcs/loop-invariants#def-correct-algorithm",
    "mcs/loop-invariants#def-postcondition"
   ],
@@ -4461,6 +4521,34 @@
   [
    "mcs/predicates-quantifiers#def-existential-quantifier",
    "mcs/predicates-quantifiers#def-quantifier"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/predicates-quantifiers#def-quantifier"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/propositional-logic#def-propositional-logic"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/sets#def-element"
+  ],
+  [
+   "mcs/predicates-quantifiers#def-first-order-logic",
+   "mcs/sets#def-set"
   ],
   [
    "mcs/predicates-quantifiers#def-quantifier",
@@ -4677,6 +4765,18 @@
   [
    "mcs/propositional-logic#def-proposition",
    "mcs/propositional-logic#def-declarative-sentence"
+  ],
+  [
+   "mcs/propositional-logic#def-propositional-logic",
+   "mcs/propositional-logic#def-logical-connective"
+  ],
+  [
+   "mcs/propositional-logic#def-propositional-logic",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
+   "mcs/propositional-logic#def-propositional-logic",
+   "mcs/propositional-logic#def-truth-value"
   ],
   [
    "mcs/propositional-logic#def-sufficient-condition",
