@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:14:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 16:35:31 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -417,23 +417,28 @@
 <!-- no-figure: the example names facts about integers; it has no data to plot -->
 </div>
 </section><section class="slide level2"><div id="def-proof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Proof)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/proof">proof</a></strong> <span class="citation" data-cites="wikipedia_mathematical_proof"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> of a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) is a finite list of statements that ends with that proposition, in which each statement is</p>
+<p><span class="theorem-title"><strong>Definition 3 (Proof)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a list of statements, with no formula of its own -->
+<p>A <strong>proof</strong> of <span class="math inline">\(Q\)</span> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span> is a finite list of <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> or <a href="../chapters/propositional-logic.html#def-predicate">predicates</a> that ends with <span class="math inline">\(Q\)</span> <!-- check-term-links: allow: the everyday words, defined formally on later pages --> <span class="citation" data-cites="wiktionary_proof openlogic_derivation"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. With no assumptions named, a proof uses none. Each <a href="../chapters/propositional-logic.html#def-proposition">statement</a> is</p>
 <ul>
-<li>an assumption,</li>
-<li>an axiom (<a href="#/def-axiom" class="quarto-xref">Definition&nbsp;2</a>),</li>
-<li>a definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>),</li>
-<li>a previously proved result, or</li>
-<li>a consequence of earlier statements in the list, by one rule of logic or algebra.</li>
+<li>one of the assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>,</li>
+<li>an <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or a previously proved <a href="#/def-result">result</a>, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof, as the words "previously proved" say -->
+</li>
+<li>a consequence of earlier statements, by one rule of logic or algebra, or</li>
+<li>
+<a href="../chapters/propositional-logic.html#def-implication"><span class="math inline">\(A \Rightarrow B\)</span></a>, after a proof of <span class="math inline">\(B\)</span> from <a href="#/def-temporary-assumption"><span class="math inline">\(A\)</span></a> and earlier statements. <!-- check-forward-crossrefs: allow: the next definition names this kind of assumption -->
+</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-proof-odd-linear" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>) of “<span class="math inline">\(3 n + 5\)</span> is even” in which “<span class="math inline">\(n\)</span> is an odd integer” is an assumption. Its statements are:</p>
+<p><span class="theorem-title"><strong>Example 2 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a <a href="#/def-proof">proof</a> of “<span class="math inline">\(3 n + 5\)</span> is even” from the assumption “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>”. Its <a href="../chapters/propositional-logic.html#def-proposition">statements</a> are the assumption and its consequences:</p>
 <ul>
 <li>the assumption: <span class="math inline">\(n\)</span> is an odd integer;</li>
-<li>a definition: <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>, by <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>;</li>
-<li>consequences by algebra: <span class="math inline">\(3 n + 5 = 6 k + 8 = 2 (3 k + 4)\)</span>;</li>
-<li>a definition: <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>, since <span class="math inline">\(3 k + 4\)</span> is an integer.</li>
+<li>by <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>: <span class="math inline">\(n = 2 k + 1\)</span> for some <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span>;</li>
+<li>by algebra: <span class="math inline">\(3 n + 5 = 6 k + 8\)</span>, which is <span class="math inline">\(2 (3 k + 4)\)</span>;</li>
+<li>by <a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>: <span class="math inline">\(3 n + 5\)</span> is even, since <span class="math inline">\(3 k + 4\)</span> is an integer.</li>
 </ul>
+<!-- no-figure: labels the statements of a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-proof" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The sum of two even integers is even)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be even integers (<a href="../chapters/sets.html#def-even-odd">definition</a>). Then <span class="math inline">\(a = 2j\)</span> and <span class="math inline">\(b = 2k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, and</p>
@@ -462,11 +467,123 @@ a + b
 \tag{1}\]</span></span></p>
 <p>So <span class="math inline">\(4 + 10\)</span> is <span class="math inline">\(2\)</span> times the <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(7\)</span>, as the proof says.</p>
 </div>
+</section><section class="slide level2"><div id="def-temporary-assumption" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Temporary assumption)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a role that a statement plays in a proof, with no formula of its own -->
+<!-- no-figure: a role that a statement plays in a proof; nothing to plot -->
+<!-- wiktionary-link: allow: a phrase of two everyday words, which Wiktionary does not list -->
+<p>A <strong>temporary assumption</strong> of a <a href="#/def-proof">proof</a> is a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> <span class="math inline">\(A\)</span> that the proof assumes only to prove an <a href="../chapters/propositional-logic.html#def-implication">implication</a> <span class="math inline">\(A \Rightarrow B\)</span> <span class="citation" data-cites="pelletier_natural_deduction"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. We call the proof of <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> an inner proof. It is separate from the outer proof. It may use the earlier statements of the outer proof. The outer proof gets only <span class="math inline">\(A \Rightarrow B\)</span> from it, and may not use <span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span> by itself. Each variable in <span class="math inline">\(A \Rightarrow B\)</span> keeps the value that it has in the outer proof.</p>
+</div>
+</section><section class="slide level2"><div id="exm-temporary-assumption" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Assume that <span class="math inline">\(n\)</span> is odd, then stop assuming it)</strong></span> &nbsp;</p>
+<!-- no-figure: adds one statement to a written proof; nothing to plot -->
+<p>Add one <a href="../chapters/propositional-logic.html#def-proposition">statement</a> after the <a href="#/def-proof">proof</a> in <a href="#/exm-proof-odd-linear" class="quarto-xref">Example&nbsp;2</a>:</p>
+<blockquote>
+<p>If <span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>, then <span class="math inline">\(3 n + 5\)</span> is even.</p>
+</blockquote>
+<p>The old proof is now an inner proof, and “<span class="math inline">\(n\)</span> is an odd integer” is its <a href="#/def-temporary-assumption">temporary assumption</a>. The outer proof has one statement, the <a href="../chapters/propositional-logic.html#def-implication">implication</a>, and no assumptions. Written proofs often leave this last statement out.</p>
+<p>The outer proof may not use “<span class="math inline">\(3 n + 5\)</span> is even” by itself. For <span class="math inline">\(n = 2\)</span>, the number <span class="math inline">\(3 \cdot 2 + 5 = 11\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>, although the implication holds for every <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-proof-entails" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A value that makes the conclusion false)</strong></span> <a href="#/exm-proof-odd-linear" class="quarto-xref">Example&nbsp;2</a> is a <a href="#/def-proof">proof</a> of “<span class="math inline">\(3 n + 5\)</span> is even” from the assumption “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>”. For <span class="math inline">\(n = 4\)</span>, though, <span class="math inline">\(3 \cdot 4 + 5 = 17\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<p>Explain why the value <span class="math inline">\(n = 4\)</span> does not show a mistake in the proof.</p>
+</div>
+</section><section class="slide level2"><div id="sol-proof-entails" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The number <span class="math inline">\(4\)</span> is not <a href="../chapters/sets.html#def-odd">odd</a>, so the assumption of the <a href="#/def-proof">proof</a> is false for <span class="math inline">\(n = 4\)</span>. The proof promises only that <span class="math inline">\(3 n + 5\)</span> is even for each value of <span class="math inline">\(n\)</span> that makes the assumption true.</p>
+</div>
+</section><section class="slide level2"><div id="thm-proof-entails" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (The assumptions of a proof entail what it proves)</strong></span> Suppose that <span class="math inline">\(Q\)</span> has a <a href="#/def-proof">proof</a> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>, where</p>
+<ul>
+<li>each <a href="#/def-axiom">axiom</a>, <a href="#/def-definition">definition</a>, and earlier <a href="#/def-result">result</a> it uses is true, <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
+</li>
+<li>each rule gives a <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical consequence</a> of the <a href="../chapters/propositional-logic.html#def-proposition">statements</a> it starts from, and</li>
+<li>each variable has one value in the whole proof.</li>
+</ul>
+<p>Then the assumptions <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> what the proof proves:</p>
+<p><span id="eq-proof-entails"><span class="math display">\[P_1, \ldots, P_n \models Q. \tag{2}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (Choose values that make the assumptions true). </span>Choose any values for the variables that make all of <span class="math inline">\(P_1, \ldots, P_n\)</span> true. Read every <a href="../chapters/propositional-logic.html#def-proposition">statement</a> in the <a href="#/def-proof">proof</a> at these values.</p>
+<p>We show that every statement in the proof is true, from the first to the last. The last statement is <span class="math inline">\(Q\)</span>, so <span class="math inline">\(Q\)</span> is true for the chosen values.</p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (Each statement in the proof is true). </span>Suppose that every earlier <a href="../chapters/propositional-logic.html#def-proposition">statement</a> in the <a href="#/def-proof">proof</a> is true.</p>
+<ul>
+<li>An assumption is true by the choice of values.</li>
+<li>An <a href="#/def-axiom">axiom</a>, a <a href="#/def-definition">definition</a>, or an earlier <a href="#/def-result">result</a> is true, as we supposed. <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof -->
+</li>
+<li>A consequence of earlier statements by a rule is true, since those statements are true and <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> it.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (A temporary assumption still gives a true implication). </span>One kind of <a href="../chapters/propositional-logic.html#def-proposition">statement</a> remains: <a href="../chapters/propositional-logic.html#def-implication"><span class="math inline">\(A \Rightarrow B\)</span></a>, after an inner <a href="#/def-proof">proof</a> of <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> and earlier statements. Suppose that every earlier statement is true.</p>
+<ul>
+<li>If <span class="math inline">\(A\)</span> is true, then so is everything that the inner proof assumes. By the same reasoning, its last statement, <span class="math inline">\(B\)</span>, is true, and so is <span class="math inline">\(A \Rightarrow B\)</span>.</li>
+<li>If <span class="math inline">\(A\)</span> is false, then <a href="../chapters/propositional-logic.html#def-implies"><span class="math inline">\(A \Rightarrow B\)</span></a> is true.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-proof-entails" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Entailment by the proof about <span class="math inline">\(3 n + 5\)</span>)</strong></span> &nbsp;</p>
+<!-- no-figure: the table shows the values -->
+<p>In the <a href="#/def-proof">proof</a> in <a href="#/exm-proof-odd-linear" class="quarto-xref">Example&nbsp;2</a>, each <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about <span class="math inline">\(k\)</span> means “for some <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span>”. So <a href="#/thm-proof-entails" class="quarto-xref">Theorem&nbsp;1</a> applies: “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>” <a href="../chapters/rules-of-inference.html#def-logical-entailment">entails</a> “<span class="math inline">\(3 n + 5\)</span> is even”. The number <span class="math inline">\(3 n + 5\)</span> is even in every column of <a href="#/tbl-proof-entails" class="quarto-xref">Table&nbsp;1</a> where <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<div id="tbl-proof-entails" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-proof-entails-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The assumption and the <a href="../chapters/rules-of-inference.html#def-conclusion">conclusion</a> for five values of <span class="math inline">\(n\)</span>
+</figcaption><div aria-describedby="tbl-proof-entails-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(5\)</span></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">
+<span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>
+</td>
+<td style="text-align: left;">true</td>
+<td style="text-align: left;">false</td>
+<td style="text-align: left;">true</td>
+<td style="text-align: left;">false</td>
+<td style="text-align: left;">true</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(3 n + 5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(11\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(14\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">
+<span class="math inline">\(3 n + 5\)</span> is even</td>
+<td style="text-align: left;">true</td>
+<td style="text-align: left;">false</td>
+<td style="text-align: left;">true</td>
+<td style="text-align: left;">false</td>
+<td style="text-align: left;">true</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-entailment-not-proof" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Entailment alone does not make a proof). </span></p>
+<!-- one-point-remark-ok: the first paragraph says where entailment comes from, and the second why it is not enough -->
+<p>The <a href="#/def-definition">definition</a> of a <a href="#/def-proof">proof</a> asks for a reason at each step. It does not mention <a href="../chapters/rules-of-inference.html#def-logical-entailment">entailment</a>, which <a href="#/thm-proof-entails" class="quarto-xref">Theorem&nbsp;1</a> then gives. Logic texts call that fact <a href="https://en.wikipedia.org/wiki/Soundness">soundness</a> <span class="citation" data-cites="openlogic_soundness"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p><a href="../chapters/rules-of-inference.html#def-logical-entailment">Entailment</a> says nothing about the steps. “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>” <a href="../chapters/rules-of-inference.html#def-logical-entailment">entails</a> “<span class="math inline">\(3 n + 5\)</span> is even”, but those two <a href="../chapters/propositional-logic.html#def-proposition">statements</a> alone are not a proof, because no one rule of logic or algebra leads from the first to the second.</p>
+</div>
 </section><section class="slide level2"><div id="def-derivation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Derivation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/derivation">derivation</a></strong> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>), or a part of one, written as a chain of expressions, one per line, in which each line is joined to the line before it by <span class="math inline">\(=\)</span> or by an inequality sign (<a href="../chapters/divisibility.html#def-inequality">Definition: Inequality</a>), and carries an annotation that names the reason that step holds: an assumption, a definition, a previously proved result, or a rule of algebra.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Derivation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/derivation">derivation</a></strong> is a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>), or a part of one, written as a chain of expressions, one per line, in which each line is joined to the line before it by <span class="math inline">\(=\)</span> or by an inequality sign (<a href="../chapters/divisibility.html#def-inequality">Definition: Inequality</a>), and carries an annotation that names the reason that step holds: an assumption, a definition, a previously proved result, or a rule of algebra.</p>
 </div>
 </section><section class="slide level2"><div id="exm-derivation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A derivation with equalities and inequalities)</strong></span> For every real number <span class="math inline">\(x\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 7 (A derivation with equalities and inequalities)</strong></span> For every real number <span class="math inline">\(x\)</span>:</p>
 <p><span id="eqn-162b5f91" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (x + 1)^2
@@ -486,7 +603,7 @@ a + b
 <p><span class="theorem-title"><strong>Lemma 1 (Two steps of a derivation give one relation <!-- check-exercise-before-result: allow: a step in the proof of the theorem that follows it --> <!-- check-example-placement: allow: the theorem after it applies it in its proof -->)</strong></span> Let <span class="math inline">\(R\)</span> and <span class="math inline">\(S\)</span> each be one of <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span>, and <span class="math inline">\(&lt;\)</span>. For <a href="../chapters/sets.html#def-real-numbers">real numbers</a> <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>:</p>
 <p><span id="eq-two-steps"><span class="math display">\[
 \mathopen{}\left({a} \mathrel{R} {b} \land {b} \mathrel{S} {c}\right)\mathclose{} \implies {a} \mathrel{T} {c}
-\tag{2}\]</span></span></p>
+\tag{3}\]</span></span></p>
 <p>Here <span class="math inline">\(T\)</span> is</p>
 <ul>
 <li>
@@ -511,7 +628,7 @@ a + b
 <p>In each case, <span class="math inline">\(a &lt; c\)</span> if <span class="math inline">\(R\)</span> or <span class="math inline">\(S\)</span> is <span class="math inline">\(&lt;\)</span>, and <span class="math inline">\(a \le c\)</span> otherwise.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="thm-derivation-chain" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (What a derivation shows)</strong></span> Consider a <a href="#/def-derivation">derivation</a> with <a href="../chapters/expressions-algorithms.html#def-expression">expressions</a> <span class="math inline">\(E_0, E_1, \ldots, E_n\)</span>, where each line <span class="math inline">\(E_j\)</span> is joined to the line <span class="math inline">\(E_{j-1}\)</span> before it by <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span> or <span class="math inline">\(&lt;\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 2 (What a derivation shows)</strong></span> Consider a <a href="#/def-derivation">derivation</a> with <a href="../chapters/expressions-algorithms.html#def-expression">expressions</a> <span class="math inline">\(E_0, E_1, \ldots, E_n\)</span>, where each line <span class="math inline">\(E_j\)</span> is joined to the line <span class="math inline">\(E_{j-1}\)</span> before it by <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span> or <span class="math inline">\(&lt;\)</span>.</p>
 <ol type="1">
 <li>If every step is <span class="math inline">\(=\)</span>, then <span class="math inline">\(E_0 = E_n\)</span>.</li>
 <li>If every step is <span class="math inline">\(=\)</span> or <span class="math inline">\(\le\)</span>, then <span class="math inline">\(E_0 \le E_n\)</span>.</li>
@@ -537,9 +654,9 @@ a + b
 <p>Reversing each <a href="../chapters/divisibility.html#def-inequality">inequality</a> gives the <a href="#/def-proof">proof</a> for <span class="math inline">\(\ge\)</span> and <span class="math inline">\(&gt;\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-derivation-chain" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (The lines of a derivation, as numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (The lines of a derivation, as numbers)</strong></span> &nbsp;</p>
 <!-- no-figure: the table of values is the display -->
-<p>The <a href="#/def-derivation">derivation</a> in <a href="#/exm-derivation" class="quarto-xref">Example&nbsp;5</a> has four lines, numbered from 0. The table gives the value of each line at three values of <span class="math inline">\(x\)</span>.</p>
+<p>The <a href="#/def-derivation">derivation</a> in <a href="#/exm-derivation" class="quarto-xref">Example&nbsp;7</a> has four lines, numbered from 0. The table gives the value of each line at three values of <span class="math inline">\(x\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>lines <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -560,10 +677,10 @@ a + b
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-derivation-chain-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The steps of a derivation, checked)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (The steps of a derivation, checked)</strong></span> &nbsp;</p>
 <!-- no-figure: the table of checks is the display -->
 <!-- The chunk uses `x` and `lines` from _derivation-chain_exm.qmd, so include that file first. -->
-<p>The steps of the <a href="#/def-derivation">derivation</a> in <a href="#/exm-derivation" class="quarto-xref">Example&nbsp;5</a> are <span class="math inline">\(=\)</span>, <span class="math inline">\(\ge\)</span>, and <span class="math inline">\(&gt;\)</span>, so <a href="#/thm-derivation-chain">the theorem on derivations</a> says that line 0 is greater than line 3. The table checks each step and that claim.</p>
+<p>The steps of the <a href="#/def-derivation">derivation</a> in <a href="#/exm-derivation" class="quarto-xref">Example&nbsp;7</a> are <span class="math inline">\(=\)</span>, <span class="math inline">\(\ge\)</span>, and <span class="math inline">\(&gt;\)</span>, so <a href="#/thm-derivation-chain">the theorem on derivations</a> says that line 0 is greater than line 3. The table checks each step and that claim.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">with</span>(</span>
 <span id="cb2-2"><a aria-label="2"></a>  lines,</span>
@@ -585,36 +702,36 @@ a + b
 </div>
 </div>
 </section><section class="slide level2"><div id="def-result" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Result)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/result">result</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>). These notes label each result by its role: as a theorem, a lemma, or a corollary, each defined next. <!-- check-term-links: allow --></p>
+<p><span class="theorem-title"><strong>Definition 6 (Result)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/result">result</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>). These notes label each result by its role: as a theorem, a lemma, or a corollary, each defined next. <!-- check-term-links: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exm-result" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A result and a false proposition)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (A result and a false proposition)</strong></span> &nbsp;</p>
 <!-- no-figure: two short propositions about integers; nothing to plot -->
 <p>“<span class="math inline">\(2 + 3 = 5\)</span>” is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has a proof, the computation of <span class="math inline">\(2 + 3\)</span>, so it is a result. “<span class="math inline">\(7\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>” is a proposition that is false, so it has no proof and is not a result.</p>
 </div>
 </section><section class="slide level2"><div id="rem-proposition-as-result" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (“Proposition” as a kind of result). </span>Some sources also call a result of moderate importance a “proposition”. In these notes, “proposition” always means a sentence that is true or false (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>), whether or not it has been proved.</p>
+<p><span class="proof-title"><em>Remark 3</em> (“Proposition” as a kind of result). </span>Some sources also call a result of moderate importance a “proposition”. In these notes, “proposition” always means a sentence that is true or false (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>), whether or not it has been proved.</p>
 </div>
 </section><section class="slide level2"><div id="def-theorem" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Theorem)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/theorem">theorem</a></strong> <span class="citation" data-cites="wikipedia_theorem"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) of interest in its own right.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Theorem)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/theorem">theorem</a></strong> <span class="citation" data-cites="wikipedia_theorem"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;6</a>) of interest in its own right.</p>
 </div>
 </section><section class="slide level2"><div id="exm-theorem-sum-evens" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A theorem)</strong></span> “The sum of two even integers is even” is a result: <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> proves it. It is of interest in its own right, since it applies whenever two even integers are added, as in <span class="math inline">\(2 + 4 = 6\)</span>, so it is a theorem.</p>
+<p><span class="theorem-title"><strong>Example 11 (A theorem)</strong></span> “The sum of two even integers is even” is a result: <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> proves it. It is of interest in its own right, since it applies whenever two even integers are added, as in <span class="math inline">\(2 + 4 = 6\)</span>, so it is a theorem.</p>
 </div>
 </section><section class="slide level2"><div id="def-lemma" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Lemma)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/lemma">lemma</a></strong> <span class="citation" data-cites="wikipedia_lemma_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) proved mainly as a step in the proof of another result.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Lemma)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/lemma">lemma</a></strong> <span class="citation" data-cites="wikipedia_lemma_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;6</a>) proved mainly as a step in the proof of another result.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lemma" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (A lemma in the proof of a larger result)</strong></span> To show that the sum of four even integers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(d\)</span> is even, write <span class="math inline">\(a + b + c + d = (a + b) + (c + d)\)</span>. By the result of <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(a + b\)</span> and <span class="math inline">\(c + d\)</span> are even, and applying that result again to these two sums shows that their sum is even. Here that result is proved mainly as a step in the proof of another result, so it serves as a lemma. For example, <span class="math inline">\(2 + 4 + 6 + 8 = (2 + 4) + (6 + 8) = 6 + 14 = 20\)</span>, which is even.</p>
+<p><span class="theorem-title"><strong>Example 12 (A lemma in the proof of a larger result)</strong></span> To show that the sum of four even integers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(d\)</span> is even, write <span class="math inline">\(a + b + c + d = (a + b) + (c + d)\)</span>. By the result of <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(a + b\)</span> and <span class="math inline">\(c + d\)</span> are even, and applying that result again to these two sums shows that their sum is even. Here that result is proved mainly as a step in the proof of another result, so it serves as a lemma. For example, <span class="math inline">\(2 + 4 + 6 + 8 = (2 + 4) + (6 + 8) = 6 + 14 = 20\)</span>, which is even.</p>
 </div>
 </section><section class="slide level2"><div id="def-corollary" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Corollary)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/corollary">corollary</a></strong> <span class="citation" data-cites="wikipedia_corollary"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) that follows from a theorem with little extra work.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Corollary)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/corollary">corollary</a></strong> <span class="citation" data-cites="wikipedia_corollary"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> is a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;6</a>) that follows from a theorem with little extra work.</p>
 </div>
 </section><section class="slide level2"><div id="exm-theorem" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (A corollary of a result)</strong></span> <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> proves the result “the sum of two even integers is even”. A corollary follows with little extra work: the sum of three even integers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> is even, because <span class="math inline">\(a + b + c = (a + b) + c\)</span>, <span class="math inline">\(a + b\)</span> is even by that result, and applying the result again to the even integers <span class="math inline">\(a + b\)</span> and <span class="math inline">\(c\)</span> shows that <span class="math inline">\((a + b) + c\)</span> is even.</p>
+<p><span class="theorem-title"><strong>Example 13 (A corollary of a result)</strong></span> <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> proves the result “the sum of two even integers is even”. A corollary follows with little extra work: the sum of three even integers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> is even, because <span class="math inline">\(a + b + c = (a + b) + c\)</span>, <span class="math inline">\(a + b\)</span> is even by that result, and applying the result again to the even integers <span class="math inline">\(a + b\)</span> and <span class="math inline">\(c\)</span> shows that <span class="math inline">\((a + b) + c\)</span> is even.</p>
 </div>
 </section><section class="slide level2"><div id="exm-theorem-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (The corollary about three even integers, with numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (The corollary about three even integers, with numbers)</strong></span> &nbsp;</p>
 <!-- no-figure: the arithmetic is the display -->
 <p>Take the <a href="../chapters/sets.html#def-even-odd">even integers</a> <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(6\)</span> in <a href="#/exm-theorem">the corollary about three even integers</a>:</p>
 <p><span id="eq-theorem-numbers"><span class="math display">\[
@@ -623,11 +740,11 @@ a + b
 &amp;= 6 + 6 \\
 &amp;= 12.
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>The sum <span class="math inline">\(2 + 4\)</span> is an even integer, <span class="math inline">\(6\)</span>. Then <span class="math inline">\(6 + 6\)</span> is a sum of two even integers, so its value, <span class="math inline">\(12\)</span>, is even.</p>
 </div>
 </section><section class="slide level2"><div id="exr-three-sentences" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/sets.html#def-integers">integers</a> has these three sentences on one page:</p>
+<p><span class="theorem-title"><strong>Exercise 4 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/sets.html#def-integers">integers</a> has these three sentences on one page:</p>
 <ul>
 <li>The product of two square numbers is a square number.</li>
 <li>The product of three square numbers is a square number.</li>
@@ -636,7 +753,7 @@ a + b
 <p>Classify each sentence as a <a href="#/def-definition">definition</a>, a <a href="#/def-theorem">theorem</a>, or a <a href="#/def-corollary">corollary</a> of that theorem.</p>
 </div>
 </section><section class="slide level2"><div id="sol-three-sentences" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <ul>
 <li>The third sentence is the <a href="#/def-definition">definition</a>: it says what “square number” means.</li>
 <li>The first is the <a href="#/def-theorem">theorem</a>, because it needs a proof from the definition. If <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> are <a href="../chapters/sets.html#def-integers">integers</a>, then the product of the square numbers <span class="math inline">\(j^2\)</span> and <span class="math inline">\(k^2\)</span> is <span class="math inline">\((j k)^2\)</span>, and <span class="math inline">\(j k\)</span> is an integer.</li>
@@ -644,49 +761,49 @@ a + b
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-results-reuse" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Results as shortcuts in later proofs). </span>A proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>) can cite a result that is already proved as one of its steps, instead of repeating that result’s proof. So each result works as a shortcut for later reasoning: <a href="#/exm-lemma" class="quarto-xref">Example&nbsp;10</a> and <a href="#/exm-theorem" class="quarto-xref">Example&nbsp;11</a> each use the result proved in <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> twice, without proving it again. This reuse is why results get names and numbers. It is not what makes a proposition a result; having a proof is (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>).</p>
+<p><span class="proof-title"><em>Remark 4</em> (Results as shortcuts in later proofs). </span>A proof (<a href="#/def-proof" class="quarto-xref">Definition&nbsp;3</a>) can cite a result that is already proved as one of its steps, instead of repeating that result’s proof. So each result works as a shortcut for later reasoning: <a href="#/exm-lemma" class="quarto-xref">Example&nbsp;12</a> and <a href="#/exm-theorem" class="quarto-xref">Example&nbsp;13</a> each use the result proved in <a href="#/exm-proof" class="quarto-xref">Example&nbsp;3</a> twice, without proving it again. This reuse is why results get names and numbers. It is not what makes a proposition a result; having a proof is (<a href="#/def-result" class="quarto-xref">Definition&nbsp;6</a>).</p>
 </div>
 </section><section class="slide level2"><div id="rem-definition-chosen" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Definitions are chosen, not proved). </span>A definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) fixes what a term means; it does not claim anything about objects that already have that name. So a definition has no proof and cannot be false, and it can only be chosen well or badly. A result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) is a proposition about terms that are already defined, and it needs a proof.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Definitions are chosen, not proved). </span>A definition (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) fixes what a term means; it does not claim anything about objects that already have that name. So a definition has no proof and cannot be false, and it can only be chosen well or badly. A result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;6</a>) is a proposition about terms that are already defined, and it needs a proof.</p>
 </div>
 </section><section class="slide level2"><div id="def-equivalent-definitions" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Equivalent definitions)</strong></span> Two definitions (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) of the same term are <strong><a href="https://en.wiktionary.org/wiki/equivalent">equivalent</a> <a href="https://en.wiktionary.org/wiki/definition">definitions</a></strong> if a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;5</a>) shows that they apply to exactly the same objects.</p>
+<p><span class="theorem-title"><strong>Definition 10 (Equivalent definitions)</strong></span> Two definitions (<a href="#/def-definition" class="quarto-xref">Definition&nbsp;1</a>) of the same term are <strong><a href="https://en.wiktionary.org/wiki/equivalent">equivalent</a> <a href="https://en.wiktionary.org/wiki/definition">definitions</a></strong> if a result (<a href="#/def-result" class="quarto-xref">Definition&nbsp;6</a>) shows that they apply to exactly the same objects.</p>
 </div>
 </section><section class="slide level2"><div id="exm-equivalent-definitions" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Two definitions of “implies”)</strong></span> <a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a> defines <span class="math inline">\(P \Rightarrow Q\)</span> as false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, and true otherwise. <a href="../chapters/equivalence-negation.html#cor-conditional-as-or">A conditional without the arrow</a> proves <span class="math inline">\((P \Rightarrow Q) \equiv (\neg P \lor Q)\)</span>, so defining <span class="math inline">\(P \Rightarrow Q\)</span> as <span class="math inline">\(\neg P \lor Q\)</span> would give an equivalent definition (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;9</a>).</p>
+<p><span class="theorem-title"><strong>Example 15 (Two definitions of “implies”)</strong></span> <a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a> defines <span class="math inline">\(P \Rightarrow Q\)</span> as false when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(Q\)</span> is false, and true otherwise. <a href="../chapters/equivalence-negation.html#cor-conditional-as-or">A conditional without the arrow</a> proves <span class="math inline">\((P \Rightarrow Q) \equiv (\neg P \lor Q)\)</span>, so defining <span class="math inline">\(P \Rightarrow Q\)</span> as <span class="math inline">\(\neg P \lor Q\)</span> would give an equivalent definition (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;10</a>).</p>
 <!-- no-figure: the example compares two logical forms; it has no data to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-equivalent-definitions-congruence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Two definitions of congruence)</strong></span> <a href="../chapters/divisibility.html#def-congruence">Definition: Congruence modulo <span class="math inline">\(n\)</span></a> defines <span class="math inline">\(a \equiv b \pmod{n}\)</span> by equal remainders: <span class="math inline">\({a \bmod n} = {b \bmod n}\)</span>. <a href="../chapters/divisibility.html#thm-congruence-divides">Theorem: Two integers are congruent modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n \mid (a - b)\)</span></a> proves that this holds exactly when <span class="math inline">\(n \mid (a - b)\)</span>, so defining congruence by “<span class="math inline">\(n\)</span> divides <span class="math inline">\(a - b\)</span>” would give an equivalent definition (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;9</a>). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.</p>
+<p><span class="theorem-title"><strong>Example 16 (Two definitions of congruence)</strong></span> <a href="../chapters/divisibility.html#def-congruence">Definition: Congruence modulo <span class="math inline">\(n\)</span></a> defines <span class="math inline">\(a \equiv b \pmod{n}\)</span> by equal remainders: <span class="math inline">\({a \bmod n} = {b \bmod n}\)</span>. <a href="../chapters/divisibility.html#thm-congruence-divides">Theorem: Two integers are congruent modulo <span class="math inline">\(n\)</span> exactly when <span class="math inline">\(n \mid (a - b)\)</span></a> proves that this holds exactly when <span class="math inline">\(n \mid (a - b)\)</span>, so defining congruence by “<span class="math inline">\(n\)</span> divides <span class="math inline">\(a - b\)</span>” would give an equivalent definition (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;10</a>). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.</p>
 <!-- no-figure: the example compares two definitions; it has no data to plot -->
 </div>
 </section><section class="slide level2"><div id="rem-equivalent-definitions-choice" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Which of several equivalent definitions these notes use). </span>When a term has equivalent definitions (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;9</a>), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In <a href="#/exm-equivalent-definitions" class="quarto-xref">Example&nbsp;13</a>, <a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a> follows the everyday “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”, which fails only when <span class="math inline">\(P\)</span> holds and <span class="math inline">\(Q\)</span> does not, so the form <span class="math inline">\(\neg P \lor Q\)</span> is stated as a corollary instead.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Which of several equivalent definitions these notes use). </span>When a term has equivalent definitions (<a href="#/def-equivalent-definitions" class="quarto-xref">Definition&nbsp;10</a>), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In <a href="#/exm-equivalent-definitions" class="quarto-xref">Example&nbsp;15</a>, <a href="../chapters/propositional-logic.html#def-implies">Definition: Implies</a> follows the everyday “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>”, which fails only when <span class="math inline">\(P\)</span> holds and <span class="math inline">\(Q\)</span> does not, so the form <span class="math inline">\(\neg P \lor Q\)</span> is stated as a corollary instead.</p>
 </div>
 </section><section class="slide level2"><div id="def-conjecture" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Conjecture)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/conjecture">conjecture</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has been stated as possibly true but has not been proved or disproved.</p>
+<p><span class="theorem-title"><strong>Definition 11 (Conjecture)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/conjecture">conjecture</a></strong> is a proposition (<a href="../chapters/propositional-logic.html#def-proposition">Definition: Proposition, statement</a>) that has been stated as possibly true but has not been proved or disproved.</p>
 </div>
 </section><section class="slide level2"><div id="exm-conjecture" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (The Collatz conjecture)</strong></span> The Collatz conjecture of <a href="../chapters/propositional-logic.html#exm-collatz">Example: A proposition whose truth value nobody knows</a> is a conjecture (<a href="#/def-conjecture" class="quarto-xref">Definition&nbsp;10</a>): nobody has proved it or found a positive integer that never reaches 1. If someone proves it, it becomes a theorem (<a href="#/def-theorem" class="quarto-xref">Definition&nbsp;6</a>).</p>
+<p><span class="theorem-title"><strong>Example 17 (The Collatz conjecture)</strong></span> The Collatz conjecture of <a href="../chapters/propositional-logic.html#exm-collatz">Example: A proposition whose truth value nobody knows</a> is a conjecture (<a href="#/def-conjecture" class="quarto-xref">Definition&nbsp;11</a>): nobody has proved it or found a positive integer that never reaches 1. If someone proves it, it becomes a theorem (<a href="#/def-theorem" class="quarto-xref">Definition&nbsp;7</a>).</p>
 <!-- no-figure: @exm-collatz-process plots the sequence -->
 </div>
 </section><section class="slide level2"><div id="def-direct-proof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Direct proof)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 12 (Direct proof)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a kind of proof, with no formula of its own -->
-<p>A <strong>direct proof</strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> is a <a href="#/def-proof">proof</a> that starts from the assumptions that <span class="math inline">\(Q\)</span> is stated under, if any, and reaches <span class="math inline">\(Q\)</span> through a chain of steps, each of which applies a definition, a previously proved <a href="#/def-result">result</a>, or one rule of logic or algebra to the assumptions or to earlier steps <span class="citation" data-cites="wikipedia_direct_proof"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. A direct proof never assumes that <span class="math inline">\(Q\)</span> is false. A <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a> does. <!-- check-forward-crossrefs: allow: a contrast with the kind of proof that a later page defines --></p>
+<p>A <strong>direct proof</strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> is a <a href="#/def-proof">proof</a> that starts from the assumptions that <span class="math inline">\(Q\)</span> is stated under, if any, and reaches <span class="math inline">\(Q\)</span> through a chain of steps, each of which applies a definition, a previously proved <a href="#/def-result">result</a>, or one rule of logic or algebra to the assumptions or to earlier steps <span class="citation" data-cites="wikipedia_direct_proof"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. A direct proof never assumes that <span class="math inline">\(Q\)</span> is false. A <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a> does. <!-- check-forward-crossrefs: allow: a contrast with the kind of proof that a later page defines --></p>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in <a href="https://www.youtube.com/watch?v=L74bnJWdHDo">How to Prove Math Theorems</a> (9 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
-<p>Trefor Bazett proves that the product of two even numbers is even, one step at a time in <a href="https://www.youtube.com/watch?v=oqTg3D_jZWo">Step-By-Step Guide to Proofs</a> (19 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
-<p>Luvreet Sangha writes a direct proof in <a href="https://www.youtube.com/watch?v=8rYJAhzssyI">1.7.2 Direct Proof</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
-<p>MIT’s 6.042J opens with propositions and proofs in <a href="https://www.youtube.com/watch?v=L3LMbpZIKhQ">Lecture 1: Introduction and Proofs</a> (44 min) <span class="citation" data-cites="leighton2010mcs"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
+<p>Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in <a href="https://www.youtube.com/watch?v=L74bnJWdHDo">How to Prove Math Theorems</a> (9 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+<p>Trefor Bazett proves that the product of two even numbers is even, one step at a time in <a href="https://www.youtube.com/watch?v=oqTg3D_jZWo">Step-By-Step Guide to Proofs</a> (19 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+<p>Luvreet Sangha writes a direct proof in <a href="https://www.youtube.com/watch?v=8rYJAhzssyI">1.7.2 Direct Proof</a> (11 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
+<p>MIT’s 6.042J opens with propositions and proofs in <a href="https://www.youtube.com/watch?v=L3LMbpZIKhQ">Lecture 1: Introduction and Proofs</a> (44 min) <span class="citation" data-cites="leighton2010mcs"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-odd-linear-direct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;11</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
+<p><span class="theorem-title"><strong>Example 18 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;12</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (The square of an odd integer is odd)</strong></span> This example proves that if <span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>, then so is <span class="math inline">\(n^2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 19 (The square of an odd integer is odd)</strong></span> This example proves that if <span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>, then so is <span class="math inline">\(n^2\)</span>.</p>
 <p>By the <a href="../chapters/sets.html#def-odd">definition of odd</a>, there is an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k + 1\)</span>. Then</p>
 <p><span id="eq-direct-proof-square"><span class="math display">\[
 \begin{aligned}
@@ -700,12 +817,12 @@ n^2
 \\&amp;= 2(2k^2 + 2k) + 1.
 &amp;&amp; \text{(distributive law, read from right to left)}
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>The number <span class="math inline">\(2k^2 + 2k\)</span> is an integer, because adding or multiplying integers gives an integer, so <span class="math inline">\(n^2\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
 <!-- no-figure: the derivation is the display -->
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof-numbers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The proof about an odd square, with numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 20 (The proof about an odd square, with numbers)</strong></span> &nbsp;</p>
 <!-- no-figure: the arithmetic is the display -->
 <p>Take <span class="math inline">\(n = 7\)</span> in <a href="#/exm-direct-proof">the proof that the square of an odd integer is odd</a>. Then <span class="math inline">\(k = 3\)</span>, because <span class="math inline">\(7 = 2 \cdot 3 + 1\)</span>. The proof says that <span class="math inline">\(n^2 = 2 (2k^2 + 2k) + 1\)</span>, and</p>
 <p><span id="eq-direct-proof-numbers"><span class="math display">\[
@@ -714,15 +831,15 @@ n^2
 &amp;= 49 \\
 &amp;= 7^2.
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof-sum-evens" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (An earlier proof that is direct)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 21 (An earlier proof that is direct)</strong></span> &nbsp;</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 <p><a href="#/exm-proof">The proof that the sum of two even integers is even</a> is a <a href="#/def-direct-proof">direct proof</a>: it assumes that <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are even, and it ends with “<span class="math inline">\(a + b\)</span> is even”.</p>
 </div>
 </section><section class="slide level2"><div id="rem-direct-proof-template" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (The shape of a direct proof). </span>A direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;11</a>) of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” has this shape:</p>
+<p><span class="proof-title"><em>Remark 7</em> (The shape of a direct proof). </span>A direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;12</a>) of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” has this shape:</p>
 <blockquote>
 <div class="line-block">Suppose <span class="math inline">\(P\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
 Therefore <span class="math inline">\(Q\)</span>.</div>
@@ -730,20 +847,20 @@ Therefore <span class="math inline">\(Q\)</span>.</div>
 <p>Write the first and last lines first, then fill in the middle, usually by replacing each defined term with its definition (<a href="../chapters/divisibility.html#rem-definitions-iff">Remark: A definition’s “if” means “if and only if”</a>).</p>
 </div>
 </section><section class="slide level2"><div id="rem-direct-proof-implication" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (A direct proof covers both truth values of the hypothesis). </span>A <a href="#/def-direct-proof">direct proof</a> of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” proves <span class="math inline">\(P \Rightarrow Q\)</span>:</p>
+<p><span class="proof-title"><em>Remark 8</em> (A direct proof covers both truth values of the hypothesis). </span>A <a href="#/def-direct-proof">direct proof</a> of “if <span class="math inline">\(P\)</span>, then <span class="math inline">\(Q\)</span>” proves <span class="math inline">\(P \Rightarrow Q\)</span>:</p>
 <ul>
 <li>when <span class="math inline">\(P\)</span> is true, the <a href="#/def-proof">proof</a> shows that <span class="math inline">\(Q\)</span> is true;</li>
 <li>when <span class="math inline">\(P\)</span> is false, <span class="math inline">\(P \Rightarrow Q\)</span> is true without any proof, by the <a href="../chapters/propositional-logic.html#def-implies">definition of “implies”</a>.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-direct-proof-arbitrary" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (A direct proof about every element starts from an arbitrary one). </span>When a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> is about <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">every</a> <a href="../chapters/sets.html#def-element">element</a> of a <a href="../chapters/sets.html#def-set">set</a>, as in “for every <a href="../chapters/sets.html#def-odd">odd integer</a> <span class="math inline">\(n\)</span>”, the <a href="#/def-proof">proof</a> starts from an arbitrary element: “Suppose <span class="math inline">\(n\)</span> is an odd integer.” Since the proof uses nothing else about <span class="math inline">\(n\)</span>, the same steps work for every odd integer.</p>
+<p><span class="proof-title"><em>Remark 9</em> (A direct proof about every element starts from an arbitrary one). </span>When a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> is about <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">every</a> <a href="../chapters/sets.html#def-element">element</a> of a <a href="../chapters/sets.html#def-set">set</a>, as in “for every <a href="../chapters/sets.html#def-odd">odd integer</a> <span class="math inline">\(n\)</span>”, the <a href="#/def-proof">proof</a> starts from an arbitrary element: “Suppose <span class="math inline">\(n\)</span> is an odd integer.” Since the proof uses nothing else about <span class="math inline">\(n\)</span>, the same steps work for every odd integer.</p>
 </div>
 </section><section class="slide level2"><div id="exr-divides-transitive" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-divides-transitive" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 5</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
 c = b k = (a j) k = a (j k).
 \]</span></span> Since <span class="math inline">\(j k\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(a \mid c\)</span>, by <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>.</p>
 </div>
@@ -751,7 +868,7 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">2</span> Writing proofs</h1>
 
 </section><section class="slide level2"><div id="rem-proof-goal" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (What a proof is for). </span>The goal of a <a href="#/def-proof">proof</a> is not just to convince yourself that a <a href="#/def-result">result</a> is true; it is to convince a <em>reader</em>, and to show them <em>why</em> it is true. Each principle in this section serves that goal.</p>
+<p><span class="proof-title"><em>Remark 10</em> (What a proof is for). </span>The goal of a <a href="#/def-proof">proof</a> is not just to convince yourself that a <a href="#/def-result">result</a> is true; it is to convince a <em>reader</em>, and to show them <em>why</em> it is true. Each principle in this section serves that goal.</p>
 </div>
 </section><section id="sec-dont-skip-steps" class="slide level2" data-number="2.1"><h2>
 <span class="header-section-number">2.1</span> Don’t skip steps</h2>
@@ -765,7 +882,7 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">2.2</span> Annotate each step</h2>
 <p>For each step, note the definition, <a href="#/def-theorem">theorem</a>, or algebraic rule that justifies it. A brief annotation to the right of the line is usually enough. Annotations make the proof checkable, and they teach the reader which tool to reach for next time.</p>
 </section><section class="slide level2 scrollable"><div id="exr-missing-reasons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
+<p><span class="theorem-title"><strong>Exercise 6 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
 <ol type="1">
 <li>Suppose <span class="math inline">\(a \mid b\)</span>.</li>
 <li>Then <span class="math inline">\(b = a k\)</span> for some integer <span class="math inline">\(k\)</span>.</li>
@@ -777,7 +894,7 @@ c = b k = (a j) k = a (j k).
 <!-- multipart-ok: the numbered list is the proof, not parts of the exercise --><p>Name the definition, the fact about integers, or the rule of algebra that justifies each step after the first.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-missing-reasons" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <ol start="2" type="1">
 <li>The definition of <a href="../chapters/divisibility.html#def-divides">divides</a>, applied to <span class="math inline">\(a \mid b\)</span>.</li>
 <li>Algebra: the first equality substitutes <span class="math inline">\(a k\)</span> for <span class="math inline">\(b\)</span>, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.</li>
@@ -792,25 +909,25 @@ c = b k = (a j) k = a (j k).
 </section><section id="sec-proofwriting-mistakes" class="slide level2" data-number="2.4"><h2>
 <span class="header-section-number">2.4</span> Avoid common mistakes</h2>
 <div id="rem-proofwriting-mistakes" class="proof remark">
-<p><span class="proof-title"><em>Remark 10</em> (Introduce each variable before using it). </span></p>
+<p><span class="proof-title"><em>Remark 11</em> (Introduce each variable before using it). </span></p>
 <!-- one-point-remark-ok: the second paragraph is the fix for the mistake in the first -->
 <p>“Since <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>, <span class="math inline">\(n = 2k\)</span>” breaks the <a href="#/sec-golden-rule">golden rule</a>, because it never says what <span class="math inline">\(k\)</span> is.</p>
 <p>Instead write “Since <span class="math inline">\(n\)</span> is even, there is an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>.”</p>
 </div>
 </section><section class="slide level2"><div id="rem-one-name-two-things" class="proof remark">
-<p><span class="proof-title"><em>Remark 11</em> (Give each thing its own name). </span></p>
+<p><span class="proof-title"><em>Remark 12</em> (Give each thing its own name). </span></p>
 <!-- one-point-remark-ok: the second paragraph is the fix for the mistake in the first -->
 <p>If <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> are both <a href="../chapters/sets.html#def-even-odd">even</a>, it is a mistake to write <span class="math inline">\(m = 2k\)</span> and <span class="math inline">\(n = 2k\)</span>, which says that <span class="math inline">\(m = n\)</span>. The reader must then guess which number <span class="math inline">\(k\)</span> stands for, so this breaks the <a href="#/sec-golden-rule">golden rule</a>.</p>
 <p>Instead write <span class="math inline">\(m = 2j\)</span> and <span class="math inline">\(n = 2k\)</span> for some <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-definition-restated" class="proof remark">
-<p><span class="proof-title"><em>Remark 12</em> (Use a definition instead of restating it). </span></p>
+<p><span class="proof-title"><em>Remark 13</em> (Use a definition instead of restating it). </span></p>
 <!-- one-point-remark-ok: the second paragraph is the fix for the mistake in the first -->
 <p>“Since <span class="math inline">\(n\)</span> is even, and an <a href="../chapters/sets.html#def-even-odd">even integer</a> is twice some <a href="../chapters/sets.html#def-integers">integer</a>, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>” makes a common mistake: it spends a clause on the <a href="#/def-definition">definition</a> itself. The reader knows the definition. The <a href="#/def-proof">proof</a> should show what the definition gives you here.</p>
 <p>Instead write “Since <span class="math inline">\(n\)</span> is even, there is an integer <span class="math inline">\(k\)</span> with <span class="math inline">\(n = 2k\)</span>,” and then compute with <span class="math inline">\(k\)</span>. <!-- hybrid-ok: the math is inside a quoted sentence of an example proof --></p>
 </div>
 </section><section class="slide level2"><div id="rem-connectives-in-words" class="proof remark">
-<p><span class="proof-title"><em>Remark 13</em> (Write logical connectives in words). </span></p>
+<p><span class="proof-title"><em>Remark 14</em> (Write logical connectives in words). </span></p>
 <!-- one-point-remark-ok: the second paragraph is the fix for the mistake in the first -->
 <p>“<span class="math inline">\(n\)</span> is even <span class="math inline">\(\land\)</span> <span class="math inline">\(m\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>” and “<span class="math inline">\(n\)</span> is even <span class="math inline">\(\implies\)</span> <span class="math inline">\(n^2\)</span> is even” make a common mistake: they mix symbols for <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a> into sentences.</p>
 <p>Instead write “and”, “or”, “not”, “<a href="../chapters/propositional-logic.html#def-implies">implies</a>”, and “for every” in words. The symbols belong in <a href="#/def-formal-proof">formal proofs</a>.</p>
@@ -819,15 +936,15 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">3</span> Formal logic</h1>
 
 </section><section class="slide level2"><div id="def-propositional-logic" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Propositional logic)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/propositional_logic">Propositional logic</a></strong> <span class="citation" data-cites="wikipedia_propositional_calculus"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built from basic propositions <span class="math inline">\(P, Q, R, \ldots\)</span> using only the <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>. Whether such propositions entail one another depends only on the truth values of the basic propositions, <!-- check-term-links: allow --> not on what the basic propositions say.</p>
+<p><span class="theorem-title"><strong>Definition 13 (Propositional logic)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/propositional_logic">Propositional logic</a></strong> <span class="citation" data-cites="wikipedia_propositional_calculus"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built from basic propositions <span class="math inline">\(P, Q, R, \ldots\)</span> using only the <a href="../chapters/propositional-logic.html#def-logical-connective">logical connectives</a>. Whether such propositions entail one another depends only on the truth values of the basic propositions, <!-- check-term-links: allow --> not on what the basic propositions say.</p>
 </div>
 </section><section class="slide level2"><div id="exm-propositional-logic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (<span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> entail <span class="math inline">\(Q\)</span>)</strong></span> Suppose <span class="math inline">\(P\)</span> is true and <span class="math inline">\(P \Rightarrow Q\)</span> is true. If <span class="math inline">\(Q\)</span> were false, then <span class="math inline">\(P \Rightarrow Q\)</span> would have a true <span class="math inline">\(P\)</span> and a false <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P \Rightarrow Q\)</span> would be false, which contradicts the assumption. So <span class="math inline">\(Q\)</span> is true. This holds whatever <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> say, so <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(Q\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 22 (<span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> entail <span class="math inline">\(Q\)</span>)</strong></span> Suppose <span class="math inline">\(P\)</span> is true and <span class="math inline">\(P \Rightarrow Q\)</span> is true. If <span class="math inline">\(Q\)</span> were false, then <span class="math inline">\(P \Rightarrow Q\)</span> would have a true <span class="math inline">\(P\)</span> and a false <span class="math inline">\(Q\)</span>, so <span class="math inline">\(P \Rightarrow Q\)</span> would be false, which contradicts the assumption. So <span class="math inline">\(Q\)</span> is true. This holds whatever <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> say, so <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(Q\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-first-order-logic" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (First-order logic)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 14 (First-order logic)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a field of study, with no formula of its own -->
-<p><strong>First-order logic</strong> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built as in <a href="#/def-propositional-logic">propositional logic</a>, but also using the following <span class="citation" data-cites="wiktionary_first-order_logic wikipedia_first_order_logic"><a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>:</p>
+<p><strong>First-order logic</strong> is the study of <a href="../chapters/rules-of-inference.html#def-logical-entailment">logical entailment</a> among <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> built as in <a href="#/def-propositional-logic">propositional logic</a>, but also using the following <span class="citation" data-cites="wiktionary_first-order_logic wikipedia_first_order_logic"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>:</p>
 <ul>
 <li>variables <span class="math inline">\(x, y, \ldots\)</span> that stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>; <!-- check-forward-crossrefs: allow: the everyday words, defined formally on the Sets page -->
 </li>
@@ -841,10 +958,10 @@ c = b k = (a j) k = a (j k).
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-first-order-logic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (From “for all” to one element)</strong></span> Let <span class="math inline">\(P(x)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the elements of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>, and let <span class="math inline">\(a \in S\)</span>. The <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(a \in S\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(P(a)\)</span>: if <span class="math inline">\(P(x)\)</span> is true for every element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span>, then it is true for the element <span class="math inline">\(a\)</span>. For example, <span class="math inline">\(\forall x \in \mathbb{Z}, x^2 \ge 0\)</span> entails <span class="math inline">\(3^2 \ge 0\)</span>. <a href="#/def-propositional-logic">Propositional logic</a> alone cannot express this entailment, because it has no way to refer to the elements of <span class="math inline">\(S\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 23 (From “for all” to one element)</strong></span> Let <span class="math inline">\(P(x)\)</span> be a <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> about the elements of a <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(S\)</span>, and let <span class="math inline">\(a \in S\)</span>. The <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(\forall x \in S, P(x)\)</span> and <span class="math inline">\(a \in S\)</span> <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> <span class="math inline">\(P(a)\)</span>: if <span class="math inline">\(P(x)\)</span> is true for every element <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span>, then it is true for the element <span class="math inline">\(a\)</span>. For example, <span class="math inline">\(\forall x \in \mathbb{Z}, x^2 \ge 0\)</span> entails <span class="math inline">\(3^2 \ge 0\)</span>. <a href="#/def-propositional-logic">Propositional logic</a> alone cannot express this entailment, because it has no way to refer to the elements of <span class="math inline">\(S\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-first-order-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 14</em> (Why “first order”). </span>The variables of <a href="#/def-first-order-logic">first-order logic</a> stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
+<p><span class="proof-title"><em>Remark 15</em> (Why “first order”). </span>The variables of <a href="#/def-first-order-logic">first-order logic</a> stand for <a href="../chapters/sets.html#def-element">elements</a> of a <a href="../chapters/sets.html#def-set">set</a>, so its <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifiers</a> range over those elements: <span class="math inline">\(\forall x\)</span> means “for every element <span class="math inline">\(x\)</span>”. First-order logic has no variables for <a href="../chapters/propositional-logic.html#def-predicate">predicates</a>, so it cannot say “for every predicate <span class="math inline">\(P\)</span>”. The “order” counts these levels: elements come first, and predicates about elements come second.</p>
 <ul>
 <li>
 <a href="https://en.wikipedia.org/wiki/Second-order_logic">Second-order logic</a> adds variables for predicates, and quantifiers over them.</li>
@@ -853,13 +970,13 @@ c = b k = (a j) k = a (j k).
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-induction-second-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 15</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span>: if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="#/def-first-order-logic">First-order logic</a> can only state it as a schema: one separate <a href="#/def-axiom">axiom</a> for each predicate that a formula can write down. <!-- check-term-links: allow: a formula of first-order logic, which these notes do not define --> Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
+<p><span class="proof-title"><em>Remark 16</em> (Induction as a second-order statement). </span><a href="../chapters/induction.html#def-proof-by-induction">Proof by induction</a>, <!-- check-forward-crossrefs: allow: the text says that a later chapter teaches it --> which a later chapter teaches, rests on a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> about every <a href="../chapters/propositional-logic.html#def-predicate">predicate</a> <span class="math inline">\(P\)</span> about the <a href="../chapters/sets.html#def-nonnegative-integers">nonnegative integers</a>, the numbers <span class="math inline">\(0, 1, 2, \ldots\)</span>: if <span class="math inline">\(P(0)\)</span> is true, and <span class="math inline">\(P(n)\)</span> <a href="../chapters/propositional-logic.html#def-implies">implies</a> <span class="math inline">\(P(n + 1)\)</span> for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>, then <span class="math inline">\(P(n)\)</span> is true for every <span class="math inline">\(n \in {\mathbb{Z}_{\geq 0}}\)</span>. That statement quantifies over <span class="math inline">\(P\)</span>, so it is a second-order statement. <a href="#/def-first-order-logic">First-order logic</a> can only state it as a schema: one separate <a href="#/def-axiom">axiom</a> for each predicate that a formula can write down. <!-- check-term-links: allow: a formula of first-order logic, which these notes do not define --> Proof assistants such as <a href="https://lean-lang.org">Lean</a> are built on a higher-order logic, so a Lean <a href="#/def-theorem">theorem</a> can quantify over predicates.</p>
 </div>
 </section><section class="slide level2"><div id="def-formal-proof" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Formal proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Formal_proof">formal proof</a></strong> <span class="citation" data-cites="wikipedia_formal_proof"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> is a <a href="#/def-proof">proof</a> written in propositional logic (<a href="#/def-propositional-logic" class="quarto-xref">Definition&nbsp;12</a>) or first-order logic (<a href="#/def-first-order-logic" class="quarto-xref">Definition&nbsp;13</a>) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> say.</p>
+<p><span class="theorem-title"><strong>Definition 15 (Formal proof)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Formal_proof">formal proof</a></strong> <span class="citation" data-cites="wikipedia_formal_proof"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> is a <a href="#/def-proof">proof</a> written in propositional logic (<a href="#/def-propositional-logic" class="quarto-xref">Definition&nbsp;13</a>) or first-order logic (<a href="#/def-first-order-logic" class="quarto-xref">Definition&nbsp;14</a>) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> say.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exm-formal-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (A three-step formal proof)</strong></span> Suppose the allowed rules include “from <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>, conclude <span class="math inline">\(Q\)</span>”. Then this is a <a href="#/def-formal-proof">formal proof</a> of <span class="math inline">\(Q\)</span> from the assumptions <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 24 (A three-step formal proof)</strong></span> Suppose the allowed rules include “from <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>, conclude <span class="math inline">\(Q\)</span>”. Then this is a <a href="#/def-formal-proof">formal proof</a> of <span class="math inline">\(Q\)</span> from the assumptions <span class="math inline">\(P\)</span> and <span class="math inline">\(P \Rightarrow Q\)</span>:</p>
 <ol type="1">
 <li>
 <span class="math inline">\(P\)</span> (assumption)</li>
@@ -870,16 +987,16 @@ c = b k = (a j) k = a (j k).
 </ol>
 </div>
 </section><section class="slide level2"><div id="rem-other-logics" class="proof remark">
-<p><span class="proof-title"><em>Remark 16</em> (Other logics). </span><a href="#/def-propositional-logic">Propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a> are not the only logics. <a href="#/rem-modal-logic">Modal</a>, <a href="#/rem-temporal-logic">temporal</a>, <a href="#/rem-epistemic-dynamic-logic">epistemic, dynamic</a>, and <a href="#/rem-intuitionistic-logic">intuitionistic</a> logic each add to or change one of them, and each has uses in <a href="../index.html#def-computer-science">computer science</a>. This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.</p>
+<p><span class="proof-title"><em>Remark 17</em> (Other logics). </span><a href="#/def-propositional-logic">Propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a> are not the only logics. <a href="#/rem-modal-logic">Modal</a>, <a href="#/rem-temporal-logic">temporal</a>, <a href="#/rem-epistemic-dynamic-logic">epistemic, dynamic</a>, and <a href="#/rem-intuitionistic-logic">intuitionistic</a> logic each add to or change one of them, and each has uses in <a href="../index.html#def-computer-science">computer science</a>. This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.</p>
 </div>
 </section><section class="slide level2"><div id="rem-modal-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 17</em> (Modal logic: necessarily and possibly). </span><a href="https://plato.stanford.edu/entries/logic-modal/">Modal logic</a> adds two operators to <a href="#/def-propositional-logic">propositional logic</a>: <!-- check-term-links: allow: operators of modal logic --> <span class="math inline">\(\Box p\)</span>, read “necessarily <span class="math inline">\(p\)</span>”, and <span class="math inline">\(\Diamond p\)</span>, read “possibly <span class="math inline">\(p\)</span>”. The name comes from the <em>mode</em> in which a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read <span class="math inline">\(\Box\)</span> in other ways.</p>
+<p><span class="proof-title"><em>Remark 18</em> (Modal logic: necessarily and possibly). </span><a href="https://plato.stanford.edu/entries/logic-modal/">Modal logic</a> adds two operators to <a href="#/def-propositional-logic">propositional logic</a>: <!-- check-term-links: allow: operators of modal logic --> <span class="math inline">\(\Box p\)</span>, read “necessarily <span class="math inline">\(p\)</span>”, and <span class="math inline">\(\Diamond p\)</span>, read “possibly <span class="math inline">\(p\)</span>”. The name comes from the <em>mode</em> in which a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read <span class="math inline">\(\Box\)</span> in other ways.</p>
 </div>
 </section><section class="slide level2"><div id="rem-temporal-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 18</em> (Temporal logic: truth over time). </span><a href="https://plato.stanford.edu/entries/logic-temporal/">Temporal logic</a> is a modal logic that reads the operators <span class="math inline">\(\Box\)</span> and <span class="math inline">\(\Diamond\)</span> as <a href="../chapters/propositional-logic.html#def-proposition">statements</a> about time, <!-- check-term-links: allow: operators of modal logic --> such as “<span class="math inline">\(p\)</span> is true from now on” and “<span class="math inline">\(p\)</span> will be true at some point”. <a href="https://en.wikipedia.org/wiki/Model_checking">Model checking</a> tools state what a program or circuit must do in <a href="https://en.wikipedia.org/wiki/Linear_temporal_logic">linear temporal logic</a>, such as “every request is answered at some point”, and check that statement in every state the system can reach.</p>
+<p><span class="proof-title"><em>Remark 19</em> (Temporal logic: truth over time). </span><a href="https://plato.stanford.edu/entries/logic-temporal/">Temporal logic</a> is a modal logic that reads the operators <span class="math inline">\(\Box\)</span> and <span class="math inline">\(\Diamond\)</span> as <a href="../chapters/propositional-logic.html#def-proposition">statements</a> about time, <!-- check-term-links: allow: operators of modal logic --> such as “<span class="math inline">\(p\)</span> is true from now on” and “<span class="math inline">\(p\)</span> will be true at some point”. <a href="https://en.wikipedia.org/wiki/Model_checking">Model checking</a> tools state what a program or circuit must do in <a href="https://en.wikipedia.org/wiki/Linear_temporal_logic">linear temporal logic</a>, such as “every request is answered at some point”, and check that statement in every state the system can reach.</p>
 </div>
 </section><section class="slide level2"><div id="rem-epistemic-dynamic-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 19</em> (Epistemic and dynamic logic: knowledge and programs). </span>Two more <a href="#/rem-modal-logic">modal logics</a> replace “necessarily” with other readings.</p>
+<p><span class="proof-title"><em>Remark 20</em> (Epistemic and dynamic logic: knowledge and programs). </span>Two more <a href="#/rem-modal-logic">modal logics</a> replace “necessarily” with other readings.</p>
 <ul>
 <li>
 <a href="https://plato.stanford.edu/entries/logic-epistemic/">Epistemic logic</a> reads <span class="math inline">\(\Box p\)</span> as “the agent knows <span class="math inline">\(p\)</span>”. It is used to reason about what each computer in a network knows about the others.</li>
@@ -888,13 +1005,13 @@ c = b k = (a j) k = a (j k).
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-intuitionistic-logic" class="proof remark">
-<p><span class="proof-title"><em>Remark 20</em> (Intuitionistic logic: proofs that build what they claim). </span><a href="https://plato.stanford.edu/entries/logic-intuitionistic/">Intuitionistic logic</a> is not a modal logic. It drops the law of the excluded middle, the <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a> <span class="math inline">\(p \lor (\neg p)\)</span>, so a <a href="#/def-proof">proof</a> that some <span class="math inline">\(x\)</span> exists must name or build that <span class="math inline">\(x\)</span>. A later chapter calls such a proof a <a href="../chapters/iff-existence-disproof.html#def-constructive-proof">constructive proof</a>. The <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard correspondence</a> matches its proofs with programs and its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> with the types of those programs, which ties it to the <a href="https://morrison-lab.github.io/ifp/">functional programming</a> part of this course.</p>
+<p><span class="proof-title"><em>Remark 21</em> (Intuitionistic logic: proofs that build what they claim). </span><a href="https://plato.stanford.edu/entries/logic-intuitionistic/">Intuitionistic logic</a> is not a modal logic. It drops the law of the excluded middle, the <a href="../chapters/equivalence-negation.html#def-tautology">tautology</a> <span class="math inline">\(p \lor (\neg p)\)</span>, so a <a href="#/def-proof">proof</a> that some <span class="math inline">\(x\)</span> exists must name or build that <span class="math inline">\(x\)</span>. A later chapter calls such a proof a <a href="../chapters/iff-existence-disproof.html#def-constructive-proof">constructive proof</a>. The <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard correspondence</a> matches its proofs with programs and its <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> with the types of those programs, which ties it to the <a href="https://morrison-lab.github.io/ifp/">functional programming</a> part of this course.</p>
 </div>
 </section></section><section><section id="sec-proof-by-cases" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Proof by cases</h1>
 
 </section><section class="slide level2"><div id="exr-consecutive-product" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -910,7 +1027,7 @@ c = b k = (a j) k = a (j k).
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-consecutive-product" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
 <!-- restated-ok: the page uses this solution only as an example of proof by cases; no later step cites its result -->
 <p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>. Then <span class="math inline">\(n^2 + n = n (n + 1)\)</span>. Every integer is <a href="../chapters/divisibility.html#rem-integer-closure">even or odd</a>, so one of these cases holds.</p>
 <p><strong>Case 1: <span class="math inline">\(n\)</span> is even.</strong> By the <a href="../chapters/sets.html#def-even-odd">definition of even</a>, <span class="math inline">\(n = 2 k\)</span> for some integer <span class="math inline">\(k\)</span>, so <span class="math inline">\(n (n + 1)\)</span> is <span class="math inline">\(2\)</span> times the integer <span class="math inline">\(k (n + 1)\)</span>.</p>
@@ -959,20 +1076,20 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </figure>
 </div>
 </section><section class="slide level2"><div id="def-proof-by-cases" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Proof by cases, proof by exhaustion)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 16 (Proof by cases, proof by exhaustion)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a kind of proof, with no formula of its own -->
-<p>A <strong>proof by cases</strong>, also called a <strong>proof by exhaustion</strong>, of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> is a <a href="#/def-proof">proof</a> that lists <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(C_1, \ldots, C_k\)</span>, <!-- check-term-links: allow: the verb, not a list --> the <em>cases</em>, shows that at least one of them is true, and proves <span class="math inline">\(C_i \Rightarrow Q\)</span> for each <span class="math inline">\(i\)</span> <span class="citation" data-cites="wiktionary_proof_by_exhaustion wikipedia_proof_by_exhaustion"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
+<p>A <strong>proof by cases</strong>, also called a <strong>proof by exhaustion</strong>, of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(Q\)</span> is a <a href="#/def-proof">proof</a> that lists <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(C_1, \ldots, C_k\)</span>, <!-- check-term-links: allow: the verb, not a list --> the <em>cases</em>, shows that at least one of them is true, and proves <span class="math inline">\(C_i \Rightarrow Q\)</span> for each <span class="math inline">\(i\)</span> <span class="citation" data-cites="wiktionary_proof_by_exhaustion wikipedia_proof_by_exhaustion"><a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Trefor Bazett splits a proof into cases in <a href="https://www.youtube.com/watch?v=2A-EaY78bwc">Proof by Division Into Cases</a> (6 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
-<p>Luvreet Sangha writes proofs by cases in <a href="https://www.youtube.com/watch?v=2Xc6px4AsVU">1.8.1 Proof by Cases</a> (9 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Trefor Bazett splits a proof into cases in <a href="https://www.youtube.com/watch?v=2A-EaY78bwc">Proof by Division Into Cases</a> (6 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+<p>Luvreet Sangha writes proofs by cases in <a href="https://www.youtube.com/watch?v=2Xc6px4AsVU">1.8.1 Proof by Cases</a> (9 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-cases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;6</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;15</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 25 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;16</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-proof-by-cases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (The square of a real number is nonnegative)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 26 (The square of a real number is nonnegative)</strong></span> &nbsp;</p>
 <!-- no-figure: a proof by cases in words; nothing to plot -->
 <p>Claim: for every <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span>, <span class="math inline">\(x^2 \ge 0\)</span>.</p>
 <p>Every real number <span class="math inline">\(x\)</span> satisfies <span class="math inline">\(x \ge 0\)</span> or <span class="math inline">\(x &lt; 0\)</span>, so these two cases cover every <span class="math inline">\(x\)</span>.</p>
@@ -981,21 +1098,21 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <p>In both cases, <span class="math inline">\(x^2 \ge 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-max-min" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-max-min" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
 \max(x, y) + \min(x, y) = y + x = x + y.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-wlog" class="proof remark">
-<p><span class="proof-title"><em>Remark 21</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;15</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
+<p><span class="proof-title"><em>Remark 22</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;8</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;16</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
 </div>
 </section><section class="slide level2"><div id="read-direct-proof" class="reading" title="Another take">
 <ul>
 <li>Richard Hammack’s <a href="https://richardhammack.github.io/BookOfProof/"><em>Book of Proof</em></a> covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.</li>
 <li>
-<span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> is a structured introduction to proof techniques such as <a href="#/def-direct-proof">direct proof</a>, <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, and induction.</li>
+<span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> is a structured introduction to proof techniques such as <a href="#/def-direct-proof">direct proof</a>, <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>, and induction.</li>
 <li>Daniel Solow’s <a href="https://faculty.weatherhead.case.edu/dxs8/htradp.html"><em>How to Read and Do Proofs</em></a> (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.</li>
 </ul>
 </div>
@@ -1009,7 +1126,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </section><section class="slide level2"><div id="read-proofs" class="reading" title="Going further: formal proofs and the Lean proof assistant">
 <ul>
 <li>
-<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> treats <a href="#/def-proof">proofs</a> as <a href="#/def-formal-proof">formal proofs</a> in <a href="#/def-propositional-logic">propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a>.</li>
+<span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span> treats <a href="#/def-proof">proofs</a> as <a href="#/def-formal-proof">formal proofs</a> in <a href="#/def-propositional-logic">propositional logic</a> and <a href="#/def-first-order-logic">first-order logic</a>.</li>
 <li>
 <a href="https://lean-lang.org">Lean</a> is a programming language and proof assistant, in which a computer checks every step of a formal proof. Its official tutorial, <a href="https://lean-lang.org/theorem_proving_in_lean4/"><em>Theorem Proving in Lean 4</em></a>, teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, teaches Lean as a programming language, for readers who already program.</li>
 </ul>
@@ -1022,7 +1139,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </div>
 </section><section class="slide level2"><div id="read-lean-books" class="reading" title="Going further: books that teach proofs with Lean">
 <ul>
-<li>Daniel Velleman’s <a href="https://djvelleman.github.io/HTPIwL/"><em>How To Prove It with Lean</em></a>, free online, works the proofs of <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> in Lean, from logic and sets to relations, functions, induction and number theory.</li>
+<li>Daniel Velleman’s <a href="https://djvelleman.github.io/HTPIwL/"><em>How To Prove It with Lean</em></a>, free online, works the proofs of <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> in Lean, from logic and sets to relations, functions, induction and number theory.</li>
 <li>Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s <a href="https://leanprover-community.github.io/logic_and_proof/"><em>Logic and Proof</em></a>, free online, teaches <a href="#/def-propositional-logic">propositional logic</a>, <a href="#/def-first-order-logic">first-order logic</a>, sets, relations, functions and induction, first on paper and then in Lean.</li>
 </ul>
 </div>
@@ -1041,7 +1158,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <p>Several optional, free browser games ask you to prove <a href="#/def-theorem">theorems</a> in Lean, with nothing to install. They run on the same server as the <a href="https://adam.math.hhu.de/g/leanprover-community/nng4">Natural Number Game</a>.</p>
 <ul>
 <li>
-<a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> by the author of the book <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> covers the <a href="../chapters/set-operations.html#def-union">union</a>, <a href="../chapters/set-operations.html#def-intersection">intersection</a> and <a href="../chapters/set-operations.html#def-complement">complement</a> of <a href="../chapters/sets.html#def-set">sets</a>.</li>
+<a href="https://adam.math.hhu.de/g/djvelleman/stg4">Set Theory Game</a> by the author of the book <span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> covers the <a href="../chapters/set-operations.html#def-union">union</a>, <a href="../chapters/set-operations.html#def-intersection">intersection</a> and <a href="../chapters/set-operations.html#def-complement">complement</a> of <a href="../chapters/sets.html#def-set">sets</a>.</li>
 <li>
 <a href="https://adam.math.hhu.de/g/trequetrum/lean4game-logic">A Lean Intro to Logic</a> teaches constructive logic by introducing and eliminating each <a href="../chapters/propositional-logic.html#def-logical-connective">logical connective</a>, first with terms and then with tactics.</li>
 </ul>
@@ -1099,83 +1216,98 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <div class="csl-right-inline">Wiktionary contributors, <span>“Definition — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/definition">https://en.wiktionary.org/wiki/definition</a>
 </div>
 </div>
-<div id="ref-wikipedia_mathematical_proof" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_proof" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Mathematical proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Mathematical_proof">https://en.wikipedia.org/wiki/Mathematical_proof</a>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Proof — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/proof">https://en.wiktionary.org/wiki/proof</a>
+</div>
+</div>
+<div id="ref-openlogic_derivation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Open Logic Project, <span>“Rules and derivations.”</span> The Open Logic Text, 2026. Available: <a href="https://github.com/OpenLogicProject/OpenLogic/blob/master/content/first-order-logic/axiomatic-deduction/rules-and-proofs.tex">https://github.com/OpenLogicProject/OpenLogic/blob/master/content/first-order-logic/axiomatic-deduction/rules-and-proofs.tex</a>
+</div>
+</div>
+<div id="ref-pelletier_natural_deduction" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">F. J. Pelletier and A. Hazen, <span>“Natural deduction systems in logic.”</span> The Stanford Encyclopedia of Philosophy, 2021. Available: <a href="https://plato.stanford.edu/entries/natural-deduction/">https://plato.stanford.edu/entries/natural-deduction/</a>
+</div>
+</div>
+<div id="ref-openlogic_soundness" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Open Logic Project, <span>“Soundness.”</span> The Open Logic Text, 2026. Available: <a href="https://github.com/OpenLogicProject/OpenLogic/blob/master/content/first-order-logic/axiomatic-deduction/soundness.tex">https://github.com/OpenLogicProject/OpenLogic/blob/master/content/first-order-logic/axiomatic-deduction/soundness.tex</a>
 </div>
 </div>
 <div id="ref-wikipedia_theorem" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Theorem">https://en.wikipedia.org/wiki/Theorem</a>
 </div>
 </div>
 <div id="ref-wikipedia_lemma_mathematics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Lemma (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Lemma_(mathematics)">https://en.wikipedia.org/wiki/Lemma_(mathematics)</a>
 </div>
 </div>
 <div id="ref-wikipedia_corollary" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Corollary — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Corollary">https://en.wikipedia.org/wiki/Corollary</a>
 </div>
 </div>
 <div id="ref-wikipedia_direct_proof" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Direct proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Direct_proof">https://en.wikipedia.org/wiki/Direct_proof</a>
 </div>
 </div>
 <div id="ref-bazettdiscrete" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">T. Bazett, <span>“Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).”</span> YouTube playlist. Available: <a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS">https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS</a>
 </div>
 </div>
 <div id="ref-sangha2024discrete" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">L. Sangha, <span>“Discrete math (full course), math 51, santa clara university.”</span> YouTube playlist, 2024. Available: <a href="https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw">https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw</a>
 </div>
 </div>
 <div id="ref-leighton2010mcs" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">
 <span class="nocase">T. Leighton and M. van Dijk</span>, <span>“6.042J mathematics for computer science, fall 2010: Video lectures.”</span> MIT OpenCourseWare, 2010. Available: <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/</a>
 </div>
 </div>
 <div id="ref-wikipedia_propositional_calculus" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Propositional calculus — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Propositional_calculus">https://en.wikipedia.org/wiki/Propositional_calculus</a>
 </div>
 </div>
 <div id="ref-wiktionary_first-order_logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“First-order logic — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/first-order_logic">https://en.wiktionary.org/wiki/first-order_logic</a>
 </div>
 </div>
 <div id="ref-wikipedia_first_order_logic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“First-order logic — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/First-order_logic">https://en.wikipedia.org/wiki/First-order_logic</a>
 </div>
 </div>
 <div id="ref-wikipedia_formal_proof" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Formal proof — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Formal_proof">https://en.wikipedia.org/wiki/Formal_proof</a>
 </div>
 </div>
 <div id="ref-wiktionary_proof_by_exhaustion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Proof by exhaustion — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/proof_by_exhaustion">https://en.wiktionary.org/wiki/proof_by_exhaustion</a>
 </div>
 </div>
 <div id="ref-wikipedia_proof_by_exhaustion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Proof by exhaustion — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Proof_by_exhaustion">https://en.wikipedia.org/wiki/Proof_by_exhaustion</a>
 </div>
 </div>
 <div id="ref-velleman2019prove" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">D. J. Velleman, <em>How to prove it: A structured approach</em>, 3rd ed. Cambridge University Press, 2019. doi: <a href="https://doi.org/10.1017/9781108539890">10.1017/9781108539890</a>.</div>
 </div>
 <div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">D. Barker-Plummer, J. Barwise, and J. Etchemendy, <em>Language, proof and logic</em>, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a>
 </div>
 </div>
