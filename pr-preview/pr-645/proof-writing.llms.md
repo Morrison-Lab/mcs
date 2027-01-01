@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:07:51 (PST)
+Last modified: 2027-01-01 09:27:37 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `proof-writing.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
