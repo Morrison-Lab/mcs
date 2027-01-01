@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:37:37 (PST)
+Last modified: 2027-01-01 02:38:11 (PST)
 
 This page’s definitions and results now live in the course chapters, with the same ids, so a link to one of them, such as `expressions-algorithms.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 
