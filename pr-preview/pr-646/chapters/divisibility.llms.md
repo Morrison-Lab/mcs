@@ -6,7 +6,7 @@ Divisibility, congruence and binary representation
 
 Published
 
-Last modified: 2027-01-01 10:00:23 (PST)
+Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
@@ -70,7 +70,7 @@ Last modified: 2027-01-01 10:00:23 (PST)
 
 > **NOTE:**
 >
-> TrevTutor [disproves](../chapters/iff-existence-disproof.llms.md#def-disproof) one claim about [divides](#def-divides) with a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) and proves two others directly in [Divisibility Examples](https://www.youtube.com/watch?v=uBI6ZHyFq_Y) (5 min) [\[1\]](#ref-trevtutordiscrete). Later pages define [disproof](../chapters/iff-existence-disproof.llms.md#def-disproof) and [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample).
+> TrevTutor [disproves](../chapters/iff-existence-disproof.llms.md#def-disproof) one claim about [divides](#def-divides) with a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) and proves two others directly in [Divisibility Examples](https://www.youtube.com/watch?v=uBI6ZHyFq_Y) (5 min) [\[1\]](#ref-trevtutordiscrete). A later page defines [disproof](../chapters/iff-existence-disproof.llms.md#def-disproof).
 
 > **NOTE:**
 >
