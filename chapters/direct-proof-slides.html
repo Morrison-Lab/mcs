@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 12:37:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 12:50:44 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -380,8 +380,25 @@
 </section><section><section id="sec-direct-proof" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Definitions, proofs, and results</h1>
 
+</section><section class="slide level2"><div id="exr-three-in-a-row" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Adding three integers in a row)</strong></span> Pick any three <a href="../chapters/sets.html#def-integers">integers</a> in a row, such as <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, and <span class="math inline">\(6\)</span>, and add them. Someone claims that the sum is always a multiple of <span class="math inline">\(3\)</span>.</p>
+<p>Can you find three integers in a row that break the claim?</p>
+</div>
+</section><section class="slide level2"><div id="sol-three-in-a-row" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>No three <a href="../chapters/sets.html#def-integers">integers</a> in a row break it. Call the first integer <span class="math inline">\(n\)</span>. Add the three integers:</p>
+<p><span id="eq-three-in-a-row"><span class="math display">\[
+\begin{aligned}
+n + (n + 1) + (n + 2)
+&amp;= (n + n + n) + (1 + 2) &amp;&amp; \text{(reorder the terms)}
+\\ &amp;= 3 n + 3 &amp;&amp; \text{(add like terms)}
+\\ &amp;= 3 (n + 1) &amp;&amp; \text{(factor out $3$)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>The sum is <span class="math inline">\(3\)</span> times an integer, so it is a multiple of <span class="math inline">\(3\)</span>.</p>
+<p>Examples alone could not settle the claim, because there are infinitely many integers to try.</p>
+</div>
 </section><section class="slide level2"><div id="exr-odd-linear" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (An odd input)</strong></span> Show that if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (An odd input)</strong></span> Show that if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -397,7 +414,7 @@
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-odd-linear" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 3</em>. </span>Suppose <span class="math inline">\(n\)</span> is an odd integer. By <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>, <span class="math inline">\(n = 2 k + 1\)</span> for some integer <span class="math inline">\(k\)</span>. Then <span id="eqn-b77c48a7" class="equation-anchor-auto"><span class="math display">\[
 3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).
 \]</span></span> Since <span class="math inline">\(3 k + 4\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(3 n + 5\)</span> is even, by <a href="../chapters/sets.html#def-even-odd">Definition: Even integer</a>.</p>
 </div>
@@ -429,7 +446,7 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-proof-odd-linear" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a <a href="#/def-proof">proof</a> of “<span class="math inline">\(3 n + 5\)</span> is even” from the assumption “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>”. Its <a href="../chapters/propositional-logic.html#def-proposition">statements</a> are the assumption and its consequences:</p>
+<p><span class="theorem-title"><strong>Example 2 (A proof, statement by statement)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;3</a> is a <a href="#/def-proof">proof</a> of “<span class="math inline">\(3 n + 5\)</span> is even” from the assumption “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>”. Its <a href="../chapters/propositional-logic.html#def-proposition">statements</a> are the assumption and its consequences:</p>
 <ul>
 <li>the assumption: <span class="math inline">\(n\)</span> is an odd integer;</li>
 <li>by <a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>: <span class="math inline">\(n = 2 k + 1\)</span> for some <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span>;</li>
@@ -462,7 +479,7 @@ a + b
 &amp;= 2 \cdot 7 \\
 &amp;= 14.
 \end{aligned}
-\tag{1}\]</span></span></p>
+\tag{2}\]</span></span></p>
 <p>So <span class="math inline">\(4 + 10\)</span> is <span class="math inline">\(2\)</span> times the <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(7\)</span>, as the proof says.</p>
 </div>
 </section><section class="slide level2"><div id="def-temporary-assumption" class="theorem definition">
@@ -483,11 +500,11 @@ a + b
 <p>The outer proof may not use “<span class="math inline">\(3 n + 5\)</span> is even” by itself. For <span class="math inline">\(n = 2\)</span>, the number <span class="math inline">\(3 \cdot 2 + 5 = 11\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>, although the implication holds for every <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-proof-entails" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (A value that makes the conclusion false)</strong></span> <a href="#/exm-proof-odd-linear" class="quarto-xref">Example&nbsp;2</a> is a <a href="#/def-proof">proof</a> of “<span class="math inline">\(3 n + 5\)</span> is even” from the assumption “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>”. For <span class="math inline">\(n = 4\)</span>, though, <span class="math inline">\(3 \cdot 4 + 5 = 17\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (A value that makes the conclusion false)</strong></span> <a href="#/exm-proof-odd-linear" class="quarto-xref">Example&nbsp;2</a> is a <a href="#/def-proof">proof</a> of “<span class="math inline">\(3 n + 5\)</span> is even” from the assumption “<span class="math inline">\(n\)</span> is an <a href="../chapters/sets.html#def-odd">odd integer</a>”. For <span class="math inline">\(n = 4\)</span>, though, <span class="math inline">\(3 \cdot 4 + 5 = 17\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
 <p>Explain why the value <span class="math inline">\(n = 4\)</span> does not show a mistake in the proof.</p>
 </div>
 </section><section class="slide level2"><div id="sol-proof-entails" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>The number <span class="math inline">\(4\)</span> is not <a href="../chapters/sets.html#def-odd">odd</a>, so the assumption of the <a href="#/def-proof">proof</a> is false for <span class="math inline">\(n = 4\)</span>. The proof promises only that <span class="math inline">\(3 n + 5\)</span> is even for each value of <span class="math inline">\(n\)</span> that makes the assumption true.</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>The number <span class="math inline">\(4\)</span> is not <a href="../chapters/sets.html#def-odd">odd</a>, so the assumption of the <a href="#/def-proof">proof</a> is false for <span class="math inline">\(n = 4\)</span>. The proof promises only that <span class="math inline">\(3 n + 5\)</span> is even for each value of <span class="math inline">\(n\)</span> that makes the assumption true.</p>
 </div>
 </section><section class="slide level2"><div id="thm-proof-entails" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The assumptions of a proof entail what it proves)</strong></span> Suppose that <span class="math inline">\(Q\)</span> has a <a href="#/def-proof">proof</a> from assumptions <span class="math inline">\(P_1, \ldots, P_n\)</span>, where</p>
@@ -497,7 +514,7 @@ a + b
 <li>each variable has one value in the whole proof.</li>
 </ul>
 <p>Then the assumptions <a href="../chapters/rules-of-inference.html#def-logical-entailment">logically entail</a> what the proof proves:</p>
-<p><span id="eq-proof-entails"><span class="math display">\[P_1, \ldots, P_n \models Q. \tag{2}\]</span></span></p>
+<p><span id="eq-proof-entails"><span class="math display">\[P_1, \ldots, P_n \models Q. \tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em> (Choose values that make the assumptions true). </span>Choose any values for the variables that make all of <span class="math inline">\(P_1, \ldots, P_n\)</span> true. Read every <a href="../chapters/propositional-logic.html#def-proposition">statement</a> in the <a href="#/def-proof">proof</a> at these values.</p>
@@ -599,7 +616,7 @@ Table&nbsp;1: The assumption and the <a href="../chapters/rules-of-inference.htm
 <p><span class="theorem-title"><strong>Lemma 1 (Two steps of a derivation give one relation <!-- check-exercise-before-result: allow: a step in the proof of the theorem that follows it --> <!-- check-example-placement: allow: the theorem after it applies it in its proof -->)</strong></span> Let <span class="math inline">\(R\)</span> and <span class="math inline">\(S\)</span> each be one of <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span>, and <span class="math inline">\(&lt;\)</span>. For <a href="../chapters/sets.html#def-real-numbers">real numbers</a> <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>:</p>
 <p><span id="eq-two-steps"><span class="math display">\[
 \mathopen{}\left({a} \mathrel{R} {b} \land {b} \mathrel{S} {c}\right)\mathclose{} \implies {a} \mathrel{T} {c}
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>Here <span class="math inline">\(T\)</span> is</p>
 <ul>
 <li>
@@ -736,11 +753,11 @@ Table&nbsp;1: The assumption and the <a href="../chapters/rules-of-inference.htm
 &amp;= 6 + 6 \\
 &amp;= 12.
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>The sum <span class="math inline">\(2 + 4\)</span> is an even integer, <span class="math inline">\(6\)</span>. Then <span class="math inline">\(6 + 6\)</span> is a sum of two even integers, so its value, <span class="math inline">\(12\)</span>, is even.</p>
 </div>
 </section><section class="slide level2"><div id="exr-three-sentences" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/sets.html#def-integers">integers</a> has these three sentences on one page:</p>
+<p><span class="theorem-title"><strong>Exercise 5 (A definition, a theorem, and a corollary)</strong></span> A textbook on <a href="../chapters/sets.html#def-integers">integers</a> has these three sentences on one page:</p>
 <ul>
 <li>The product of two square numbers is a square number.</li>
 <li>The product of three square numbers is a square number.</li>
@@ -749,7 +766,7 @@ Table&nbsp;1: The assumption and the <a href="../chapters/rules-of-inference.htm
 <p>Classify each sentence as a <a href="#/def-definition">definition</a>, a <a href="#/def-theorem">theorem</a>, or a <a href="#/def-corollary">corollary</a> of that theorem.</p>
 </div>
 </section><section class="slide level2"><div id="sol-three-sentences" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <ul>
 <li>The third sentence is the <a href="#/def-definition">definition</a>: it says what “square number” means.</li>
 <li>The first is the <a href="#/def-theorem">theorem</a>, because it needs a proof from the definition. If <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> are <a href="../chapters/sets.html#def-integers">integers</a>, then the product of the square numbers <span class="math inline">\(j^2\)</span> and <span class="math inline">\(k^2\)</span> is <span class="math inline">\((j k)^2\)</span>, and <span class="math inline">\(j k\)</span> is an integer.</li>
@@ -795,7 +812,7 @@ Table&nbsp;1: The assumption and the <a href="../chapters/rules-of-inference.htm
 <p>MIT’s 6.042J opens with propositions and proofs in <a href="https://www.youtube.com/watch?v=L3LMbpZIKhQ">Lecture 1: Introduction and Proofs</a> (44 min) <span class="citation" data-cites="leighton2010mcs"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-odd-linear-direct" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;2</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;12</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
+<p><span class="theorem-title"><strong>Example 18 (A direct proof)</strong></span> <a href="#/sol-odd-linear" class="quarto-xref">Solution&nbsp;3</a> is a direct proof (<a href="#/def-direct-proof" class="quarto-xref">Definition&nbsp;12</a>) of “if <span class="math inline">\(n\)</span> is an odd integer, then <span class="math inline">\(3 n + 5\)</span> is even”: it assumes <span class="math inline">\(P\)</span>, “<span class="math inline">\(n\)</span> is an odd integer”, and ends with <span class="math inline">\(Q\)</span>, “<span class="math inline">\(3 n + 5\)</span> is even”.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof" class="theorem example">
@@ -813,7 +830,7 @@ n^2
 \\&amp;= 2(2k^2 + 2k) + 1.
 &amp;&amp; \text{(distributive law, read from right to left)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>The number <span class="math inline">\(2k^2 + 2k\)</span> is an integer, because adding or multiplying integers gives an integer, so <span class="math inline">\(n^2\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
 <!-- no-figure: the derivation is the display -->
 </div>
@@ -827,7 +844,7 @@ n^2
 &amp;= 49 \\
 &amp;= 7^2.
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-direct-proof-sum-evens" class="theorem example">
 <p><span class="theorem-title"><strong>Example 21 (An earlier proof that is direct)</strong></span> &nbsp;</p>
@@ -852,11 +869,34 @@ Therefore <span class="math inline">\(Q\)</span>.</div>
 </section><section class="slide level2"><div id="rem-direct-proof-arbitrary" class="proof remark">
 <p><span class="proof-title"><em>Remark 9</em> (A direct proof about every element starts from an arbitrary one). </span>When a <a href="../chapters/propositional-logic.html#def-proposition">statement</a> is about <a href="../chapters/predicates-quantifiers.html#def-universal-quantifier">every</a> <a href="../chapters/sets.html#def-element">element</a> of a <a href="../chapters/sets.html#def-set">set</a>, as in “for every <a href="../chapters/sets.html#def-odd">odd integer</a> <span class="math inline">\(n\)</span>”, the <a href="#/def-proof">proof</a> starts from an arbitrary element: “Suppose <span class="math inline">\(n\)</span> is an odd integer.” Since the proof uses nothing else about <span class="math inline">\(n\)</span>, the same steps work for every odd integer.</p>
 </div>
+</section><section class="slide level2 scrollable"><div id="exr-first-line" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (The first line of a proof)</strong></span> &nbsp;</p>
+<!-- multipart-ok: the lettered lines are the options of one single-choice question -->
+<p>You want a <a href="#/def-direct-proof">direct proof</a> of this claim:</p>
+<blockquote>
+<p>For every <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(n\)</span>, if <span class="math inline">\(6 \mid n\)</span>, then <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>.</p>
+</blockquote>
+<p>Which is a good first line?</p>
+<ol type="a">
+<li>Let <span class="math inline">\(n = 12\)</span>.</li>
+<li>Suppose <span class="math inline">\(n\)</span> is an integer with <span class="math inline">\(6 \mid n\)</span>.</li>
+<li>Suppose <span class="math inline">\(n\)</span> is even.</li>
+<li>Suppose every multiple of <span class="math inline">\(6\)</span> is even.</li>
+</ol>
+</div>
+</section><section class="slide level2"><div id="sol-first-line" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>(b). A <a href="#/def-direct-proof">direct proof</a> supposes the “if” part about an arbitrary <span class="math inline">\(n\)</span>, and then shows the “then” part.</p>
+<ul>
+<li>Choice (a) is one example, so the <a href="#/def-proof">proof</a> would be about only <span class="math inline">\(12\)</span>.</li>
+<li>Choice (c) supposes the “then” part, which is what the proof has to show.</li>
+<li>Choice (d) supposes the whole claim.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="exr-divides-transitive" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Divisors of divisors)</strong></span> Let <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be integers. Prove that if <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>, then <span class="math inline">\(a \mid c\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-divides-transitive" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 7</em>. </span>Suppose <span class="math inline">\(a \mid b\)</span> and <span class="math inline">\(b \mid c\)</span>. By <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>, <span class="math inline">\(b = a j\)</span> and <span class="math inline">\(c = b k\)</span> for some integers <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>. Then <span id="eqn-4d838297" class="equation-anchor-auto"><span class="math display">\[
 c = b k = (a j) k = a (j k).
 \]</span></span> Since <span class="math inline">\(j k\)</span> is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), <span class="math inline">\(a \mid c\)</span>, by <a href="../chapters/divisibility.html#def-divides">Definition: Divides</a>.</p>
 </div>
@@ -878,7 +918,7 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">2.2</span> Annotate each step</h2>
 <p>For each step, note the definition, <a href="#/def-theorem">theorem</a>, or algebraic rule that justifies it. A brief annotation to the right of the line is usually enough. Annotations make the proof checkable, and they teach the reader which tool to reach for next time.</p>
 </section><section class="slide level2 scrollable"><div id="exr-missing-reasons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
+<p><span class="theorem-title"><strong>Exercise 8 (A proof with its reasons left out)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a>. Here is a proof that if <span class="math inline">\(a \mid b\)</span>, then <span class="math inline">\(a \mid 5b\)</span>:</p>
 <ol type="1">
 <li>Suppose <span class="math inline">\(a \mid b\)</span>.</li>
 <li>Then <span class="math inline">\(b = a k\)</span> for some integer <span class="math inline">\(k\)</span>.</li>
@@ -890,7 +930,7 @@ c = b k = (a j) k = a (j k).
 <!-- multipart-ok: the numbered list is the proof, not parts of the exercise --><p>Name the definition, the fact about integers, or the rule of algebra that justifies each step after the first.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-missing-reasons" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<p><span class="proof-title"><em>Solution 8</em>. </span></p>
 <ol start="2" type="1">
 <li>The definition of <a href="../chapters/divisibility.html#def-divides">divides</a>, applied to <span class="math inline">\(a \mid b\)</span>.</li>
 <li>Algebra: the first equality substitutes <span class="math inline">\(a k\)</span> for <span class="math inline">\(b\)</span>, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.</li>
@@ -998,7 +1038,7 @@ c = b k = (a j) k = a (j k).
 <span class="header-section-number">4</span> Proof by cases</h1>
 
 </section><section class="slide level2"><div id="exr-consecutive-product" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Even for every integer)</strong></span> Prove that <span class="math inline">\(n^2 + n\)</span> is even for every integer <span class="math inline">\(n\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1014,7 +1054,7 @@ c = b k = (a j) k = a (j k).
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-consecutive-product" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span></p>
+<p><span class="proof-title"><em>Solution 9</em>. </span></p>
 <!-- restated-ok: the page uses this solution only as an example of proof by cases; no later step cites its result -->
 <p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>. Then <span class="math inline">\(n^2 + n = n (n + 1)\)</span>. Every integer is <a href="../chapters/divisibility.html#rem-integer-closure">even or odd</a>, so one of these cases holds.</p>
 <p><strong>Case 1: <span class="math inline">\(n\)</span> is even.</strong> By the <a href="../chapters/sets.html#def-even-odd">definition of even</a>, <span class="math inline">\(n = 2 k\)</span> for some integer <span class="math inline">\(k\)</span>, so <span class="math inline">\(n (n + 1)\)</span> is <span class="math inline">\(2\)</span> times the integer <span class="math inline">\(k (n + 1)\)</span>.</p>
@@ -1072,7 +1112,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <p>Luvreet Sangha writes proofs by cases in <a href="https://www.youtube.com/watch?v=2Xc6px4AsVU">1.8.1 Proof by Cases</a> (9 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-cases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;7</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;14</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 25 (Two cases)</strong></span> <a href="#/sol-consecutive-product" class="quarto-xref">Solution&nbsp;9</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;14</a>): every integer is even or odd (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>), so its two cases cover every integer <span class="math inline">\(n\)</span>.</p>
 <!-- no-figure: a pointer to a written proof; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-proof-by-cases" class="theorem example">
@@ -1085,15 +1125,15 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 <p>In both cases, <span class="math inline">\(x^2 \ge 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-max-min" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Larger plus smaller)</strong></span> For real numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, let <span class="math inline">\(\max(x, y)\)</span> be the larger of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and <span class="math inline">\(\min(x, y)\)</span> the smaller (both equal <span class="math inline">\(x\)</span> when <span class="math inline">\(x = y\)</span>). Prove that <span class="math inline">\(\max(x, y) + \min(x, y) = x + y\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-max-min" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 10</em>. </span>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be real numbers. Either <span class="math inline">\(x \le y\)</span> or <span class="math inline">\(y \le x\)</span>. Both sides of the equation stay the same when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are swapped, so without loss of generality, suppose <span class="math inline">\(x \le y\)</span>. Then <span class="math inline">\(\max(x, y) = y\)</span> and <span class="math inline">\(\min(x, y) = x\)</span>, so <span id="eqn-effec967" class="equation-anchor-auto"><span class="math display">\[
 \max(x, y) + \min(x, y) = y + x = x + y.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-wlog" class="proof remark">
-<p><span class="proof-title"><em>Remark 24</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;8</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;14</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
+<p><span class="proof-title"><em>Remark 24</em> (Without loss of generality). </span><a href="#/sol-max-min" class="quarto-xref">Solution&nbsp;10</a> is a proof by cases (<a href="#/def-proof-by-cases" class="quarto-xref">Definition&nbsp;14</a>) with two cases, <span class="math inline">\(x \le y\)</span> and <span class="math inline">\(y \le x\)</span>. The proof of the second case is the proof of the first with the names <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped, which changes neither side of the equation. “Without loss of generality, suppose <span class="math inline">\(x \le y\)</span>” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.</p>
 </div>
 </section><section class="slide level2"><div id="read-direct-proof" class="reading" title="Another take">
 <ul>

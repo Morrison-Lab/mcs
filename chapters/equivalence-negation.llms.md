@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2027-01-01 12:37:56 (PST)
+Last modified: 2027-01-01 12:50:44 (PST)
 
 > **NOTE:**
 >
@@ -739,13 +739,34 @@ Last modified: 2027-01-01 12:37:56 (PST)
 
 > **NOTE:**
 >
-> **Exercise 11 (Completing a palindrome)** Let $W$ be the set of words made of the letters a and b, including the empty word, and write $s t$ for word $s$ followed by word $t$. A palindrome is a word that reads the same forwards and backwards, such as abba.
+> **Exercise 11 (No such file)**  
+>
+> Every file on a server is either public or private, and either encrypted or unencrypted.
+>
+> Which is the [negation](../chapters/propositional-logic.llms.md#def-not) of “some file is public and unencrypted”?
+>
+> 1.  Some file is private or encrypted.
+> 2.  Every file is private and encrypted.
+> 3.  Every file is private or encrypted.
+> 4.  Some file is private and encrypted.
+
+> **NOTE:**
+>
+> *Solution 11*. (c). The [negation](../chapters/propositional-logic.llms.md#def-not) of “some file is …” is “every file is not …”, and by [De Morgan’s law](#thm-de-morgan-logic) a file is not both public and unencrypted when it is private or encrypted.
+>
+> - Choice (a) keeps “some”, so it can be true while another file is public and unencrypted.
+> - Choice (b) asks too much: a server whose files are all public and encrypted makes the negation true and (b) false.
+> - Choice (d) makes both mistakes.
+
+> **NOTE:**
+>
+> **Exercise 12 (Completing a palindrome)** Let $W$ be the set of words made of the letters a and b, including the empty word, and write $s t$ for word $s$ followed by word $t$. A palindrome is a word that reads the same forwards and backwards, such as abba.
 >
 > Write the negation of $$\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}$$ without putting $\neg$ in front of a quantifier.
 
 > **NOTE:**
 >
-> *Solution 11*. First, [negate the “for all”](#thm-negate-quantifiers):
+> *Solution 12*. First, [negate the “for all”](#thm-negate-quantifiers):
 >
 > $$\exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 > \tag{8}$$
@@ -759,15 +780,15 @@ Last modified: 2027-01-01 12:37:56 (PST)
 
 > **NOTE:**
 >
-> *Remark 15* (Negating inside a quantifier). The second step of [Solution 11](#sol-palindrome) changes the part of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) after $\exists s \in W$. For each word $s$ in the [set](../chapters/sets.llms.md#def-set) $W$ of [Exercise 11](#exr-palindrome), [Theorem 11](#thm-negate-existential) says that $\neg (\exists t \in W,\ s t \text{ is a palindrome})$ and $\forall t \in W,\ s t \text{ is not a palindrome}$ have the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value). So the $\exists s$ propositions built from them have the same truth value too, by what the [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) $\exists$ says.
+> *Remark 15* (Negating inside a quantifier). The second step of [Solution 12](#sol-palindrome) changes the part of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) after $\exists s \in W$. For each word $s$ in the [set](../chapters/sets.llms.md#def-set) $W$ of [Exercise 12](#exr-palindrome), [Theorem 11](#thm-negate-existential) says that $\neg (\exists t \in W,\ s t \text{ is a palindrome})$ and $\forall t \in W,\ s t \text{ is not a palindrome}$ have the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value). So the $\exists s$ propositions built from them have the same truth value too, by what the [existential quantifier](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier) $\exists$ says.
 
 > **NOTE:**
 >
-> **Exercise 12 (Which one is true?)** Which is true: $\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}$, from [Exercise 11](#exr-palindrome), or its negation?
+> **Exercise 13 (Which one is true?)** Which is true: $\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}$, from [Exercise 12](#exr-palindrome), or its negation?
 
 > **NOTE:**
 >
-> *Solution 12*. The original is true, so its negation is false. For any word $s$, let $t$ be $s$ written backwards; then $s t$ reads the same backwards. For example, for $s = \text{aab}$, $t = \text{baa}$ and $s t = \text{aabbaa}$.
+> *Solution 13*. The original is true, so its negation is false. For any word $s$, let $t$ be $s$ written backwards; then $s t$ reads the same backwards. For example, for $s = \text{aab}$, $t = \text{baa}$ and $s t = \text{aabbaa}$.
 
 > **NOTE:**
 >

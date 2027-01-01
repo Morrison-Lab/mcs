@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 12:37:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 12:50:44 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -420,6 +420,27 @@
 </ul>
 <!-- no-figure: single divisibility facts -->
 </div>
+</section><section class="slide level2 scrollable"><div id="exr-divisor-fact" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A fact about divisors)</strong></span> &nbsp;</p>
+<!-- multipart-ok: the lettered lines are the options of one single-choice question -->
+<p>Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="../chapters/sets.html#def-integers">integers</a> with <span class="math inline">\(a \mid b\)</span>.</p>
+<p>Which must be true?</p>
+<ol type="a">
+<li><span class="math inline">\(a \mid 10 b\)</span></li>
+<li><span class="math inline">\(b \mid a\)</span></li>
+<li><span class="math inline">\(a \mid(b + 1)\)</span></li>
+<li><span class="math inline">\(a \le b\)</span></li>
+</ol>
+</div>
+</section><section class="slide level2"><div id="sol-divisor-fact" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>(a). Since <span class="math inline">\(a\)</span> <a href="#/def-divides">divides</a> <span class="math inline">\(b\)</span>, there is an <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(k\)</span> with <span class="math inline">\(b = a k\)</span>. Then <span class="math inline">\(10 b = a (10 k)\)</span>, so <span class="math inline">\(10 b\)</span> is <span class="math inline">\(a\)</span> times an integer.</p>
+<p>One <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a> rules out each of the others.</p>
+<ul>
+<li>Choice (b): <span class="math inline">\(2 \mid 4\)</span>, but <span class="math inline">\(4 \nmid 2\)</span>.</li>
+<li>Choice (c): <span class="math inline">\(2 \mid 4\)</span>, but <span class="math inline">\(2 \nmid 5\)</span>.</li>
+<li>Choice (d): <span class="math inline">\(3 \mid 0\)</span>, but <span class="math inline">\(3 &gt; 0\)</span>.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="rem-racket-divides" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Divisibility in Racket). </span>For a nonzero integer <code>a</code>, Racket’s <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder b a)</code></a> returns <code>0</code> exactly when <span class="math inline">\(a \mid b\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;2</a>), so <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder b a))</code></a> tests divisibility. <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 12 3))</code></a> returns <code>#t</code> and <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29" class="racket-doc-link" title="zero? in the Racket documentation"><code>(zero? (remainder 13 3))</code></a> returns <code>#f</code>, as in <a href="#/exm-divides" class="quarto-xref">Example&nbsp;2</a>. <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder 12 0)</code></a> raises an error, so a Racket test of <span class="math inline">\(a \mid b\)</span> has to handle <span class="math inline">\(a = 0\)</span> on its own.</p>
 </div>
@@ -439,19 +460,19 @@
 <!-- no-figure: three single numbers -->
 </div>
 </section><section class="slide level2"><div id="exr-divides-fraction" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Allowing a fraction in the definition of divides)</strong></span> The definition of <a href="#/def-divides">divides</a> asks for <span class="math inline">\(b = a c\)</span> with <span class="math inline">\(c\)</span> an <a href="../chapters/sets.html#def-integers">integer</a>. Suppose instead that <span class="math inline">\(c\)</span> could be any fraction, so that <span class="math inline">\(3\)</span> would divide <span class="math inline">\(7\)</span> because <span class="math inline">\(7 = 3 \cdot\frac{7}{3}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Allowing a fraction in the definition of divides)</strong></span> The definition of <a href="#/def-divides">divides</a> asks for <span class="math inline">\(b = a c\)</span> with <span class="math inline">\(c\)</span> an <a href="../chapters/sets.html#def-integers">integer</a>. Suppose instead that <span class="math inline">\(c\)</span> could be any fraction, so that <span class="math inline">\(3\)</span> would divide <span class="math inline">\(7\)</span> because <span class="math inline">\(7 = 3 \cdot\frac{7}{3}\)</span>.</p>
 <p>Under that rule, which integers would be <a href="#/def-prime">prime</a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-divides-fraction" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>No <a href="../chapters/sets.html#def-integers">integer</a> would be <a href="#/def-prime">prime</a>.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>No <a href="../chapters/sets.html#def-integers">integer</a> would be <a href="#/def-prime">prime</a>.</p>
 <p>Every integer <span class="math inline">\(a \ne 0\)</span> would <a href="#/def-divides">divide</a> <span class="math inline">\(7\)</span>, because <span class="math inline">\(7 = a \cdot\frac{7}{a}\)</span>. Only <span class="math inline">\(0\)</span> would not, because <span class="math inline">\(0 \cdot c = 0 \ne 7\)</span> for every <span class="math inline">\(c\)</span>. The same reasoning shows that every nonzero integer would divide every integer. So <span class="math inline">\(2\)</span> would divide every <span class="math inline">\(n \ge 3\)</span>, and <span class="math inline">\(3\)</span> would divide <span class="math inline">\(2\)</span>: every <span class="math inline">\(n \ge 2\)</span> would have a positive divisor other than <span class="math inline">\(1\)</span> and <span class="math inline">\(n\)</span>.</p>
 <p>Under that rule, “<span class="math inline">\(a\)</span> divides <span class="math inline">\(b\)</span>” would say only that <span class="math inline">\(a \ne 0\)</span> or <span class="math inline">\(b = 0\)</span>. Requiring <span class="math inline">\(c\)</span> to be an integer is what gives the definition of divides, and the definition of prime built on it, something to say.</p>
 </div>
 </section><section class="slide level2"><div id="exr-minus-eight" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;2</a>).</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Differences divisible by five)</strong></span> For each integer <span class="math inline">\(a\)</span> in the list <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(-7\)</span>, compute <span class="math inline">\(a - 8\)</span>, and decide whether <span class="math inline">\(5 \mid (a - 8)\)</span> (<a href="#/def-divides" class="quarto-xref">Definition&nbsp;2</a>).</p>
 </div>
 </section><section class="slide level2"><div id="sol-minus-eight" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <ul>
 <li>
 <span class="math inline">\(23 - 8 = 15 = 5 \cdot 3\)</span>, so <span class="math inline">\(5 \mid (23 - 8)\)</span>.</li>
@@ -467,11 +488,11 @@
 <span class="header-section-number">3</span> Congruence</h1>
 
 </section><section class="slide level2"><div id="exr-cookie-boxes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Cookies left over after filling boxes)</strong></span> A baker has <span class="math inline">\(53\)</span> cookies and boxes that hold <span class="math inline">\(12\)</span> cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Cookies left over after filling boxes)</strong></span> A baker has <span class="math inline">\(53\)</span> cookies and boxes that hold <span class="math inline">\(12\)</span> cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.</p>
 <p>How many cookies are left?</p>
 </div>
 </section><section class="slide level2"><div id="sol-cookie-boxes" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(5\)</span> cookies are left. Four full boxes hold <span class="math inline">\(4 \cdot 12 = 48\)</span> cookies, and the other <span class="math inline">\(5\)</span> are too few for a fifth box: <span id="eq-cookie-boxes"><span class="math display">\[53 = 4 \cdot 12 + 5. \tag{1}\]</span></span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\(5\)</span> cookies are left. Four full boxes hold <span class="math inline">\(4 \cdot 12 = 48\)</span> cookies, and the other <span class="math inline">\(5\)</span> are too few for a fifth box: <span id="eq-cookie-boxes"><span class="math display">\[53 = 4 \cdot 12 + 5. \tag{1}\]</span></span></p>
 <p><a href="#/thm-quotient-remainder" class="quarto-xref">Theorem&nbsp;1</a> says that dividing any <a href="../chapters/sets.html#def-integers">integer</a> by a <a href="../chapters/sets.html#def-positive-integer">positive integer</a> works this way. It gives one quotient, here the <span class="math inline">\(4\)</span> boxes, and one <a href="#/def-remainder">remainder</a>, here the <span class="math inline">\(5\)</span> cookies left.</p>
 </div>
 </section><section class="slide level2"><div id="thm-quotient-remainder" class="theorem">
@@ -491,10 +512,10 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 <p>That integer <span class="math inline">\(q\)</span> is called the quotient of <span class="math inline">\(a\)</span> divided by <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-negative-remainder" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The remainder of a negative integer)</strong></span> Find <span class="math inline">\({-17 \bmod 6}\)</span>, the <a href="#/def-remainder">remainder of <span class="math inline">\(-17\)</span> modulo <span class="math inline">\(6\)</span></a>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The remainder of a negative integer)</strong></span> Find <span class="math inline">\({-17 \bmod 6}\)</span>, the <a href="#/def-remainder">remainder of <span class="math inline">\(-17\)</span> modulo <span class="math inline">\(6\)</span></a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-negative-remainder" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\({-17 \bmod 6} = 1\)</span>, because <span class="math inline">\(-17 = (-3) \cdot 6 + 1\)</span> and <span class="math inline">\(1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\({-17 \bmod 6} = 1\)</span>, because <span class="math inline">\(-17 = (-3) \cdot 6 + 1\)</span> and <span class="math inline">\(1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}\)</span>.</p>
 <p>Writing <span class="math inline">\(-17 = (-2) \cdot 6 + (-5)\)</span> does not give the <a href="#/def-remainder">remainder</a>, because <span class="math inline">\(-5 &lt; 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-remainder" class="theorem example">
@@ -508,11 +529,11 @@ r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 <!-- no-figure: two single remainders -->
 </div>
 </section><section class="slide level2"><div id="exr-same-weekday" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Dates that fall on the same weekday)</strong></span> January 5, 2027 is a Tuesday. Weekdays repeat every <span class="math inline">\(7\)</span> days.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Dates that fall on the same weekday)</strong></span> January 5, 2027 is a Tuesday. Weekdays repeat every <span class="math inline">\(7\)</span> days.</p>
 <p>Which of the dates January 12, January 20, and January 26 are also Tuesdays?</p>
 </div>
 </section><section class="slide level2"><div id="sol-same-weekday" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>January 12 and January 26. They come <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> days after January 5, and <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>January 12 and January 26. They come <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> days after January 5, and <span class="math inline">\(7\)</span> and <span class="math inline">\(21\)</span> are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.</p>
 <p>Dividing by <span class="math inline">\(7\)</span> gives the same answer. The days <span class="math inline">\(5\)</span>, <span class="math inline">\(12\)</span>, and <span class="math inline">\(26\)</span> all have <a href="#/def-remainder">remainder <span class="math inline">\(5\)</span> modulo <span class="math inline">\(7\)</span></a>, but <span class="math inline">\(20 = 2 \cdot 7 + 6\)</span> does not. Weekdays repeat every <span class="math inline">\(7\)</span> days, so two dates in one month fall on the same weekday exactly when their day numbers have the same remainder modulo <span class="math inline">\(7\)</span>. Two such <a href="../chapters/sets.html#def-integers">integers</a> are called <a href="#/def-congruence">congruent modulo <span class="math inline">\(7\)</span></a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-congruence" class="theorem definition">
@@ -577,15 +598,15 @@ Figure&nbsp;1: Each of the <a href="../chapters/sets.html#def-integers">integers
 \tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-minus-eight-congruences" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;2</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 6 (Congruences to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>)</strong></span> By <a href="#/sol-minus-eight" class="quarto-xref">Solution&nbsp;3</a> and <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\(23\)</span>, <span class="math inline">\(38\)</span> and <span class="math inline">\(-7\)</span> are <a href="#/def-congruence">congruent</a> to <span class="math inline">\(8\)</span> modulo <span class="math inline">\(5\)</span>, <span class="math inline">\(23 \equiv 8 \pmod{5}\)</span>, <span class="math inline">\(38 \equiv 8 \pmod{5}\)</span> and <span class="math inline">\(-7 \equiv 8 \pmod{5}\)</span>, but <span class="math inline">\(50 \not\equiv 8 \pmod{5}\)</span>.</p>
 <!-- no-figure: four single congruences -->
 </div>
 </section><section class="slide level2"><div id="exr-congruent-to-four" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Integers congruent to <span class="math inline">\(4\)</span> modulo <span class="math inline">\(7\)</span>)</strong></span> Consider the <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(-3\)</span>, <span class="math inline">\(11\)</span>, and <span class="math inline">\(30\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Integers congruent to <span class="math inline">\(4\)</span> modulo <span class="math inline">\(7\)</span>)</strong></span> Consider the <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(-3\)</span>, <span class="math inline">\(11\)</span>, and <span class="math inline">\(30\)</span>.</p>
 <p>Which of them are <a href="#/def-congruence">congruent to <span class="math inline">\(4\)</span> modulo <span class="math inline">\(7\)</span></a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-congruent-to-four" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span><span class="math inline">\(-3\)</span> and <span class="math inline">\(11\)</span> are, but <span class="math inline">\(30\)</span> is not. By <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, it is enough to subtract <span class="math inline">\(4\)</span> from each <a href="../chapters/sets.html#def-integers">integer</a> and check whether <span class="math inline">\(7\)</span> <a href="#/def-divides">divides</a> what is left:</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span><span class="math inline">\(-3\)</span> and <span class="math inline">\(11\)</span> are, but <span class="math inline">\(30\)</span> is not. By <a href="#/thm-congruence-divides" class="quarto-xref">Theorem&nbsp;2</a>, it is enough to subtract <span class="math inline">\(4\)</span> from each <a href="../chapters/sets.html#def-integers">integer</a> and check whether <span class="math inline">\(7\)</span> <a href="#/def-divides">divides</a> what is left:</p>
 <ul>
 <li>
 <span class="math inline">\(-3 - 4 = -7 = 7 \cdot(-1)\)</span>, so <span class="math inline">\(-3 \equiv 4 \pmod{7}\)</span>.</li>
@@ -605,11 +626,11 @@ Figure&nbsp;1: Each of the <a href="../chapters/sets.html#def-integers">integers
 <span class="header-section-number">4</span> Binary representation</h1>
 
 </section><section class="slide level2"><div id="exr-balance-weights" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Weighing with powers of two)</strong></span> A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Weighing with powers of two)</strong></span> A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.</p>
 <p>Which of the weights together weigh exactly 13 grams?</p>
 </div>
 </section><section class="slide level2"><div id="sol-balance-weights" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Three weights work: 8, 4, and 1 grams, since <span class="math inline">\(8 + 4 + 1 = 13\)</span>. Giving each weight a factor,</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>Three weights work: 8, 4, and 1 grams, since <span class="math inline">\(8 + 4 + 1 = 13\)</span>. Giving each weight a factor,</p>
 <p><span id="eq-balance-weights"><span class="math display">\[
 13 = 1 \cdot 8 + 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1.
 \tag{5}\]</span></span></p>

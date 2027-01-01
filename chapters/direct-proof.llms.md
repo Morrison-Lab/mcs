@@ -16,7 +16,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2027-01-01 12:37:56 (PST)
+Last modified: 2027-01-01 12:50:44 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -70,7 +70,29 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Exercise 2 (An odd input)** Show that if $n$ is an odd integer, then $3 n + 5$ is even.
+> **Exercise 2 (Adding three integers in a row)** Pick any three [integers](../chapters/sets.llms.md#def-integers) in a row, such as $4$, $5$, and $6$, and add them. Someone claims that the sum is always a multiple of $3$.
+>
+> Can you find three integers in a row that break the claim?
+
+> **NOTE:**
+>
+> *Solution 2*. No three [integers](../chapters/sets.llms.md#def-integers) in a row break it. Call the first integer $n$. Add the three integers:
+>
+> $$\begin{aligned}
+> n + (n + 1) + (n + 2)
+> &= (n + n + n) + (1 + 2) && \text{(reorder the terms)}
+> \\ &= 3 n + 3 && \text{(add like terms)}
+> \\ &= 3 (n + 1) && \text{(factor out $3$)}
+> \end{aligned}
+> \tag{1}$$
+>
+> The sum is $3$ times an integer, so it is a multiple of $3$.
+>
+> Examples alone could not settle the claim, because there are infinitely many integers to try.
+
+> **NOTE:**
+>
+> **Exercise 3 (An odd input)** Show that if $n$ is an odd integer, then $3 n + 5$ is even.
 >
 > > **TIP:**
 > >
@@ -78,7 +100,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> *Solution 2*. Suppose $n$ is an odd integer. By [Definition: Odd integer](../chapters/sets.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$. Then $$3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).$$ Since $3 k + 4$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $3 n + 5$ is even, by [Definition: Even integer](../chapters/sets.llms.md#def-even-odd).
+> *Solution 3*. Suppose $n$ is an odd integer. By [Definition: Odd integer](../chapters/sets.llms.md#def-odd), $n = 2 k + 1$ for some integer $k$. Then $$3 n + 5 = 3 (2 k + 1) + 5 = 6 k + 3 + 5 = 6 k + 8 = 2 (3 k + 4).$$ Since $3 k + 4$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $3 n + 5$ is even, by [Definition: Even integer](../chapters/sets.llms.md#def-even-odd).
 
 > **NOTE:**
 >
@@ -111,7 +133,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Example 2 (A proof, statement by statement)** [Solution 2](#sol-odd-linear) is a [proof](#def-proof) of “$3 n + 5$ is even” from the assumption “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)”. Its [statements](../chapters/propositional-logic.llms.md#def-proposition) are the assumption and its consequences:
+> **Example 2 (A proof, statement by statement)** [Solution 3](#sol-odd-linear) is a [proof](#def-proof) of “$3 n + 5$ is even” from the assumption “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)”. Its [statements](../chapters/propositional-logic.llms.md#def-proposition) are the assumption and its consequences:
 >
 > - the assumption: $n$ is an odd integer;
 > - by [Definition: Odd integer](../chapters/sets.llms.md#def-odd): $n = 2 k + 1$ for some [integer](../chapters/sets.llms.md#def-integers) $k$;
@@ -144,7 +166,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > &= 2 \cdot 7 \\
 > &= 14.
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 >
 > So $4 + 10$ is $2$ times the [integer](../chapters/sets.llms.md#def-integers) $7$, as the proof says.
 
@@ -168,13 +190,13 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Exercise 3 (A value that makes the conclusion false)** [Example 2](#exm-proof-odd-linear) is a [proof](#def-proof) of “$3 n + 5$ is even” from the assumption “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)”. For $n = 4$, though, $3 \cdot 4 + 5 = 17$ is [odd](../chapters/sets.llms.md#def-odd).
+> **Exercise 4 (A value that makes the conclusion false)** [Example 2](#exm-proof-odd-linear) is a [proof](#def-proof) of “$3 n + 5$ is even” from the assumption “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)”. For $n = 4$, though, $3 \cdot 4 + 5 = 17$ is [odd](../chapters/sets.llms.md#def-odd).
 >
 > Explain why the value $n = 4$ does not show a mistake in the proof.
 
 > **NOTE:**
 >
-> *Solution 3*. The number $4$ is not [odd](../chapters/sets.llms.md#def-odd), so the assumption of the [proof](#def-proof) is false for $n = 4$. The proof promises only that $3 n + 5$ is even for each value of $n$ that makes the assumption true.
+> *Solution 4*. The number $4$ is not [odd](../chapters/sets.llms.md#def-odd), so the assumption of the [proof](#def-proof) is false for $n = 4$. The proof promises only that $3 n + 5$ is even for each value of $n$ that makes the assumption true.
 
 > **NOTE:**
 >
@@ -186,7 +208,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 >
 > Then the assumptions [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) what the proof proves:
 >
-> $$P_1, \ldots, P_n \models Q. \tag{2}$$
+> $$P_1, \ldots, P_n \models Q. \tag{3}$$
 
 > **NOTE:**
 >
@@ -258,7 +280,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > **Lemma 1 (Two steps of a derivation give one relation )** Let $R$ and $S$ each be one of $=$, $\le$, and $<$. For [real numbers](../chapters/sets.llms.md#def-real-numbers) $a$, $b$, and $c$:
 >
 > $$\mathopen{}\left({a} \mathrel{R} {b} \land {b} \mathrel{S} {c}\right)\mathclose{} \implies {a} \mathrel{T} {c}
-> \tag{3}$$
+> \tag{4}$$
 >
 > Here $T$ is
 >
@@ -399,13 +421,13 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > &= 6 + 6 \\
 > &= 12.
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > The sum $2 + 4$ is an even integer, $6$. Then $6 + 6$ is a sum of two even integers, so its value, $12$, is even.
 
 > **NOTE:**
 >
-> **Exercise 4 (A definition, a theorem, and a corollary)** A textbook on [integers](../chapters/sets.llms.md#def-integers) has these three sentences on one page:
+> **Exercise 5 (A definition, a theorem, and a corollary)** A textbook on [integers](../chapters/sets.llms.md#def-integers) has these three sentences on one page:
 >
 > - The product of two square numbers is a square number.
 > - The product of three square numbers is a square number.
@@ -415,7 +437,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 5*.
 >
 > - The third sentence is the [definition](#def-definition): it says what “square number” means.
 > - The first is the [theorem](#def-theorem), because it needs a proof from the definition. If $j$ and $k$ are [integers](../chapters/sets.llms.md#def-integers), then the product of the square numbers $j^2$ and $k^2$ is $(j k)^2$, and $j k$ is an integer.
@@ -471,7 +493,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Example 18 (A direct proof)** [Solution 2](#sol-odd-linear) is a direct proof ([Definition 12](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
+> **Example 18 (A direct proof)** [Solution 3](#sol-odd-linear) is a direct proof ([Definition 12](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
 
 > **NOTE:**
 >
@@ -490,7 +512,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > \\&= 2(2k^2 + 2k) + 1.
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > The number $2k^2 + 2k$ is an integer, because adding or multiplying integers gives an integer, so $n^2$ is [odd](../chapters/sets.llms.md#def-odd).
 
@@ -505,7 +527,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > &= 49 \\
 > &= 7^2.
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -536,11 +558,34 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Exercise 5 (Divisors of divisors)** Let $a$, $b$ and $c$ be integers. Prove that if $a \mid b$ and $b \mid c$, then $a \mid c$.
+> **Exercise 6 (The first line of a proof)**  
+>
+> You want a [direct proof](#def-direct-proof) of this claim:
+>
+> > For every [integer](../chapters/sets.llms.md#def-integers) $n$, if $6 \mid n$, then $n$ is [even](../chapters/sets.llms.md#def-even-odd).
+>
+> Which is a good first line?
+>
+> 1.  Let $n = 12$.
+> 2.  Suppose $n$ is an integer with $6 \mid n$.
+> 3.  Suppose $n$ is even.
+> 4.  Suppose every multiple of $6$ is even.
 
 > **NOTE:**
 >
-> *Solution 5*. Suppose $a \mid b$ and $b \mid c$. By [Definition: Divides](../chapters/divisibility.llms.md#def-divides), $b = a j$ and $c = b k$ for some integers $j$ and $k$. Then $$c = b k = (a j) k = a (j k).$$ Since $j k$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $a \mid c$, by [Definition: Divides](../chapters/divisibility.llms.md#def-divides).
+> *Solution 6*. (b). A [direct proof](#def-direct-proof) supposes the “if” part about an arbitrary $n$, and then shows the “then” part.
+>
+> - Choice (a) is one example, so the [proof](#def-proof) would be about only $12$.
+> - Choice (c) supposes the “then” part, which is what the proof has to show.
+> - Choice (d) supposes the whole claim.
+
+> **NOTE:**
+>
+> **Exercise 7 (Divisors of divisors)** Let $a$, $b$ and $c$ be integers. Prove that if $a \mid b$ and $b \mid c$, then $a \mid c$.
+
+> **NOTE:**
+>
+> *Solution 7*. Suppose $a \mid b$ and $b \mid c$. By [Definition: Divides](../chapters/divisibility.llms.md#def-divides), $b = a j$ and $c = b k$ for some integers $j$ and $k$. Then $$c = b k = (a j) k = a (j k).$$ Since $j k$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $a \mid c$, by [Definition: Divides](../chapters/divisibility.llms.md#def-divides).
 
 # 2 Writing proofs
 
@@ -564,7 +609,7 @@ For each step, note the definition, [theorem](#def-theorem), or algebraic rule t
 
 > **NOTE:**
 >
-> **Exercise 6 (A proof with its reasons left out)** Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers). Here is a proof that if $a \mid b$, then $a \mid 5b$:
+> **Exercise 8 (A proof with its reasons left out)** Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers). Here is a proof that if $a \mid b$, then $a \mid 5b$:
 >
 > 1.  Suppose $a \mid b$.
 > 2.  Then $b = a k$ for some integer $k$.
@@ -576,7 +621,7 @@ For each step, note the definition, [theorem](#def-theorem), or algebraic rule t
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 8*.
 >
 > 2.  The definition of [divides](../chapters/divisibility.llms.md#def-divides), applied to $a \mid b$.
 > 3.  Algebra: the first equality substitutes $a k$ for $b$, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.
@@ -695,7 +740,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> **Exercise 7 (Even for every integer)** Prove that $n^2 + n$ is even for every integer $n$.
+> **Exercise 9 (Even for every integer)** Prove that $n^2 + n$ is even for every integer $n$.
 >
 > > **TIP:**
 > >
@@ -703,7 +748,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 9*.
 >
 > Let $n$ be an [integer](../chapters/sets.llms.md#def-integers). Then $n^2 + n = n (n + 1)$. Every integer is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure), so one of these cases holds.
 >
@@ -763,7 +808,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> **Example 25 (Two cases)** [Solution 7](#sol-consecutive-product) is a proof by cases ([Definition 14](#def-proof-by-cases)): every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so its two cases cover every integer $n$.
+> **Example 25 (Two cases)** [Solution 9](#sol-consecutive-product) is a proof by cases ([Definition 14](#def-proof-by-cases)): every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so its two cases cover every integer $n$.
 
 > **NOTE:**
 >
@@ -781,15 +826,15 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> **Exercise 8 (Larger plus smaller)** For real numbers $x$ and $y$, let $\max(x, y)$ be the larger of $x$ and $y$ and $\min(x, y)$ the smaller (both equal $x$ when $x = y$). Prove that $\max(x, y) + \min(x, y) = x + y$.
+> **Exercise 10 (Larger plus smaller)** For real numbers $x$ and $y$, let $\max(x, y)$ be the larger of $x$ and $y$ and $\min(x, y)$ the smaller (both equal $x$ when $x = y$). Prove that $\max(x, y) + \min(x, y) = x + y$.
 
 > **NOTE:**
 >
-> *Solution 8*. Let $x$ and $y$ be real numbers. Either $x \le y$ or $y \le x$. Both sides of the equation stay the same when $x$ and $y$ are swapped, so without loss of generality, suppose $x \le y$. Then $\max(x, y) = y$ and $\min(x, y) = x$, so $$\max(x, y) + \min(x, y) = y + x = x + y.$$
+> *Solution 10*. Let $x$ and $y$ be real numbers. Either $x \le y$ or $y \le x$. Both sides of the equation stay the same when $x$ and $y$ are swapped, so without loss of generality, suppose $x \le y$. Then $\max(x, y) = y$ and $\min(x, y) = x$, so $$\max(x, y) + \min(x, y) = y + x = x + y.$$
 
 > **NOTE:**
 >
-> *Remark 24* (Without loss of generality). [Solution 8](#sol-max-min) is a proof by cases ([Definition 14](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
+> *Remark 24* (Without loss of generality). [Solution 10](#sol-max-min) is a proof by cases ([Definition 14](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
 
 > **NOTE:**
 >

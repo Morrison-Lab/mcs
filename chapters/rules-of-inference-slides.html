@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 12:37:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 12:50:44 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -710,6 +710,26 @@ Figure&nbsp;1: Each row is one choice of truth values for the <a href="../chapte
 <p>Trefor Bazett explains modus ponens and modus tollens in <a href="https://www.youtube.com/watch?v=NTSZMdGlo4g">Logical Arguments - Modus Ponens &amp; Modus Tollens</a> (9 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 <p>Trefor Bazett checks an argument for validity in <a href="https://www.youtube.com/watch?v=ON7yAw6W9VY">Analyzing an argument for validity</a> (2 min) <span class="citation" data-cites="bazettdiscrete"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
+</section><section class="slide level2 scrollable"><div id="exr-stale-log" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (The log and the commit)</strong></span> &nbsp;</p>
+<!-- multipart-ok: the lettered lines are the options of one single-choice question -->
+<p>Suppose that these three <a href="../chapters/propositional-logic.html#def-proposition">statements</a> are true. If the code was committed, then the tests passed. If the tests passed, then the log was updated. The log was not updated.</p>
+<p>Which must also be true?</p>
+<ol type="a">
+<li>The code was committed, but the tests failed.</li>
+<li>Nobody can tell whether the code was committed.</li>
+<li>The tests passed, but the log is broken.</li>
+<li>The code was not committed.</li>
+</ol>
+</div>
+</section><section class="slide level2"><div id="sol-stale-log" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>(d). The log was not updated, so the tests did not pass. The tests did not pass, so the code was not committed. Each step is <a href="#/thm-modus-tollens">modus tollens</a>.</p>
+<ul>
+<li>Choice (a) contradicts the first <a href="../chapters/propositional-logic.html#def-proposition">statement</a>.</li>
+<li>Choice (b) stops too early: the three statements do settle whether the code was committed.</li>
+<li>Choice (c) contradicts the second statement.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="thm-disjunctive-syllogism" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Disjunctive syllogism)</strong></span> For <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, this is a <a href="#/def-rule-of-inference">rule of inference</a>:</p>
 <p><span id="eqn-ab056150" class="equation-anchor-auto"><span class="math display">\[
@@ -806,7 +826,7 @@ Table&nbsp;2: Common <a href="#/def-rule-of-inference">rules of inference</a>, f
 </figure>
 </div>
 </section><section class="slide level2 scrollable"><div id="exr-where-is-sam" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Finding Sam)</strong></span> Suppose these three <a href="#/def-premise">premises</a> are true:</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Finding Sam)</strong></span> Suppose these three <a href="#/def-premise">premises</a> are true:</p>
 <ul>
 <li>“the car is gone”;</li>
 <li>“if the car is gone, then Sam is at the gym or at work”;</li>
@@ -820,7 +840,7 @@ Table&nbsp;2: Common <a href="#/def-rule-of-inference">rules of inference</a>, f
 <!-- multipart-ok: the numbered list is the argument, not parts of the exercise --><p>Name the <a href="#/def-rule-of-inference">rule of inference</a> that each step uses.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-where-is-sam" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span></p>
+<p><span class="proof-title"><em>Solution 10</em>. </span></p>
 <ol type="1">
 <li>
 <a href="#/thm-modus-ponens">Modus ponens</a>, from the first two <a href="#/def-premise">premises</a>.</li>
@@ -839,7 +859,7 @@ Table&nbsp;2: Common <a href="#/def-rule-of-inference">rules of inference</a>, f
 \tag{4}\]</span></span> is called denying the antecedent, since its second <a href="#/def-premise">premise</a> denies the <a href="../chapters/propositional-logic.html#def-implication-premise">antecedent</a> <span class="math inline">\(P\)</span> of <span class="math inline">\(P \Rightarrow Q\)</span>. It is not a <a href="#/def-rule-of-inference">rule of inference</a> either: it fails for the same values of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> as <a href="#/rem-fallacies">affirming the consequent</a>. It reads like <a href="#/thm-modus-tollens">modus tollens</a>, which is why it is a common mistake.</p>
 </div>
 </section><section class="slide level2"><div id="exr-tennis-court-rectangle" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (A tennis court is a rectangle)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 11 (A tennis court is a rectangle)</strong></span> &nbsp;</p>
 <blockquote>
 <p>If a shape is a square, then it is a rectangle. A tennis court is a rectangle. So a tennis court is a square.</p>
 </blockquote>
@@ -847,10 +867,10 @@ Table&nbsp;2: Common <a href="#/def-rule-of-inference">rules of inference</a>, f
 <p>Name the mistake in this <a href="#/def-logical-argument">argument</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-tennis-court-rectangle" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>The <a href="#/def-logical-argument">argument</a> <a href="#/rem-fallacies">affirms the consequent</a>. With <span class="math inline">\(P\)</span> as “a tennis court is a square” and <span class="math inline">\(Q\)</span> as “a tennis court is a rectangle”, it goes from <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q\)</span> to <span class="math inline">\(P\)</span>.</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>The <a href="#/def-logical-argument">argument</a> <a href="#/rem-fallacies">affirms the consequent</a>. With <span class="math inline">\(P\)</span> as “a tennis court is a square” and <span class="math inline">\(Q\)</span> as “a tennis court is a rectangle”, it goes from <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(Q\)</span> to <span class="math inline">\(P\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-tennis-court-square" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (A tennis court is not a square)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 12 (A tennis court is not a square)</strong></span> &nbsp;</p>
 <blockquote>
 <p>If a shape is a square, then it is a rectangle. A tennis court is not a square. So a tennis court is not a rectangle.</p>
 </blockquote>
@@ -858,7 +878,7 @@ Table&nbsp;2: Common <a href="#/def-rule-of-inference">rules of inference</a>, f
 <p>Name the mistake in this <a href="#/def-logical-argument">argument</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-tennis-court-square" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>The <a href="#/def-logical-argument">argument</a> <a href="#/rem-denying-the-antecedent">denies the antecedent</a>. With <span class="math inline">\(P\)</span> as “a tennis court is a square” and <span class="math inline">\(Q\)</span> as “a tennis court is a rectangle”, it goes from <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(\neg P\)</span> to <span class="math inline">\(\neg Q\)</span>.</p>
+<p><span class="proof-title"><em>Solution 12</em>. </span>The <a href="#/def-logical-argument">argument</a> <a href="#/rem-denying-the-antecedent">denies the antecedent</a>. With <span class="math inline">\(P\)</span> as “a tennis court is a square” and <span class="math inline">\(Q\)</span> as “a tennis court is a rectangle”, it goes from <span class="math inline">\(P \Rightarrow Q\)</span> and <span class="math inline">\(\neg P\)</span> to <span class="math inline">\(\neg Q\)</span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

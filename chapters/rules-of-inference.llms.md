@@ -6,7 +6,7 @@ What follows from what
 
 Published
 
-Last modified: 2027-01-01 12:37:56 (PST)
+Last modified: 2027-01-01 12:50:44 (PST)
 
 > **NOTE:**
 >
@@ -363,6 +363,27 @@ Figure 1: Each row is one choice of truth values for the [propositions](../chap
 
 > **NOTE:**
 >
+> **Exercise 9 (The log and the commit)**  
+>
+> Suppose that these three [statements](../chapters/propositional-logic.llms.md#def-proposition) are true. If the code was committed, then the tests passed. If the tests passed, then the log was updated. The log was not updated.
+>
+> Which must also be true?
+>
+> 1.  The code was committed, but the tests failed.
+> 2.  Nobody can tell whether the code was committed.
+> 3.  The tests passed, but the log is broken.
+> 4.  The code was not committed.
+
+> **NOTE:**
+>
+> *Solution 9*. (d). The log was not updated, so the tests did not pass. The tests did not pass, so the code was not committed. Each step is [modus tollens](#thm-modus-tollens).
+>
+> - Choice (a) contradicts the first [statement](../chapters/propositional-logic.llms.md#def-proposition).
+> - Choice (b) stops too early: the three statements do settle whether the code was committed.
+> - Choice (c) contradicts the second statement.
+
+> **NOTE:**
+>
 > **Theorem 4 (Disjunctive syllogism)** For [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P$ and $Q$, this is a [rule of inference](#def-rule-of-inference):
 >
 > $$\frac{P \lor Q, \quad \neg P}{Q}$$
@@ -428,7 +449,7 @@ Table 2: Common [rules of inference](#def-rule-of-inference), for [propositions
 
 > **NOTE:**
 >
-> **Exercise 9 (Finding Sam)** Suppose these three [premises](#def-premise) are true:
+> **Exercise 10 (Finding Sam)** Suppose these three [premises](#def-premise) are true:
 >
 > - “the car is gone”;
 > - “if the car is gone, then Sam is at the gym or at work”;
@@ -443,7 +464,7 @@ Table 2: Common [rules of inference](#def-rule-of-inference), for [propositions
 
 > **NOTE:**
 >
-> *Solution 9*.
+> *Solution 10*.
 >
 > 1.  [Modus ponens](#thm-modus-ponens), from the first two [premises](#def-premise).
 > 2.  [Disjunctive syllogism](#thm-disjunctive-syllogism), from step 1 and the third premise.
@@ -459,7 +480,7 @@ Table 2: Common [rules of inference](#def-rule-of-inference), for [propositions
 
 > **NOTE:**
 >
-> **Exercise 10 (A tennis court is a rectangle)**  
+> **Exercise 11 (A tennis court is a rectangle)**  
 >
 > > If a shape is a square, then it is a rectangle. A tennis court is a rectangle. So a tennis court is a square.
 >
@@ -469,11 +490,11 @@ Table 2: Common [rules of inference](#def-rule-of-inference), for [propositions
 
 > **NOTE:**
 >
-> *Solution 10*. The [argument](#def-logical-argument) [affirms the consequent](#rem-fallacies). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $Q$ to $P$.
+> *Solution 11*. The [argument](#def-logical-argument) [affirms the consequent](#rem-fallacies). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $Q$ to $P$.
 
 > **NOTE:**
 >
-> **Exercise 11 (A tennis court is not a square)**  
+> **Exercise 12 (A tennis court is not a square)**  
 >
 > > If a shape is a square, then it is a rectangle. A tennis court is not a square. So a tennis court is not a rectangle.
 >
@@ -483,7 +504,7 @@ Table 2: Common [rules of inference](#def-rule-of-inference), for [propositions
 
 > **NOTE:**
 >
-> *Solution 11*. The [argument](#def-logical-argument) [denies the antecedent](#rem-denying-the-antecedent). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $\neg P$ to $\neg Q$.
+> *Solution 12*. The [argument](#def-logical-argument) [denies the antecedent](#rem-denying-the-antecedent). With $P$ as “a tennis court is a square” and $Q$ as “a tennis court is a rectangle”, it goes from $P \Rightarrow Q$ and $\neg P$ to $\neg Q$.
 
 # Definitions on this page
 

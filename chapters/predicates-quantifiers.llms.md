@@ -6,7 +6,7 @@ For all, there exists, and the order they come in
 
 Published
 
-Last modified: 2027-01-01 12:37:56 (PST)
+Last modified: 2027-01-01 12:50:44 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -112,67 +112,88 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 4 (All prime)** Let $S = \{2, 3, 5, 7\}$. Is this sentence true?
+> **Exercise 4 (An island of truth-tellers and liars)**  
+>
+> Everyone on an island is either a truth-teller, whose every claim is true, or a liar, whose every claim is false. Several people live there, and one of them is Ana. Ana says, “Everyone on this island is a liar.”
+>
+> What can you conclude?
+>
+> 1.  Everyone on the island is a liar.
+> 2.  Everyone on the island is a truth-teller.
+> 3.  Ana is a liar, and at least one other person is a truth-teller.
+> 4.  Ana is a liar, and everyone else is a truth-teller.
+
+> **NOTE:**
+>
+> *Solution 4*. (c). If Ana told the truth, then everyone would be a liar, Ana included, so Ana would not be a truth-teller. So Ana is a liar, and what Ana says is false.
+>
+> “Everyone is a liar” is false when at least one person is not a liar. It does not take everyone else to be a truth-teller, so (d) claims too much. Choices (a) and (b) are impossible: choice (a) would make what Ana says true, and choice (b) would make Ana a truth-teller.
+>
+> Raymond Smullyan called puzzles of this kind “knights and knaves” [\[2\]](#ref-wikipedia_knights_and_knaves).
+
+> **NOTE:**
+>
+> **Exercise 5 (All prime)** Let $S = \{2, 3, 5, 7\}$. Is this sentence true?
 >
 > > Every element of $S$ is prime.
 
 > **NOTE:**
 >
-> *Solution 4*. True: $2$, $3$, $5$ and $7$ are all prime.
+> *Solution 5*. True: $2$, $3$, $5$ and $7$ are all prime.
 
 > **NOTE:**
 >
-> **Exercise 5 (All odd)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 4](#exr-finite-quantifiers), is this sentence true?
+> **Exercise 6 (All odd)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 5](#exr-finite-quantifiers), is this sentence true?
 >
 > > Every element of $S$ is odd.
 
 > **NOTE:**
 >
-> *Solution 5*. False: $2$ is not odd. One element that fails is enough.
+> *Solution 6*. False: $2$ is not odd. One element that fails is enough.
 
 > **NOTE:**
 >
-> **Exercise 6 (Some even)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 4](#exr-finite-quantifiers), is this sentence true?
+> **Exercise 7 (Some even)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 5](#exr-finite-quantifiers), is this sentence true?
 >
 > > Some element of $S$ is even.
 
 > **NOTE:**
 >
-> *Solution 6*. True: $2$ is even. One element that works is enough.
+> *Solution 7*. True: $2$ is even. One element that works is enough.
 
 > **NOTE:**
 >
-> **Exercise 7 (Some large)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 4](#exr-finite-quantifiers), is this sentence true?
+> **Exercise 8 (Some large)** With $S = \{2, 3, 5, 7\}$ as in [Exercise 5](#exr-finite-quantifiers), is this sentence true?
 >
 > > Some element of $S$ is greater than 10.
 
 > **NOTE:**
 >
-> *Solution 7*. False: none of $2$, $3$, $5$ and $7$ is greater than $10$.
+> *Solution 8*. False: none of $2$, $3$, $5$ and $7$ is greater than $10$.
 
 > **NOTE:**
 >
 > **Definition 2 (Quantifier)**  
 >
-> A **quantifier** is a symbol that turns a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ about the [elements](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$ into a [proposition](../chapters/propositional-logic.llms.md#def-proposition) [\[2\]](#ref-wiktionary_quantifier), [\[3\]](#ref-wikipedia_quantifier_logic). There are two, each defined next: the universal quantifier and the existential quantifier.
+> A **quantifier** is a symbol that turns a [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P(x)$ about the [elements](../chapters/sets.llms.md#def-element) $x$ of a [set](../chapters/sets.llms.md#def-set) $S$ into a [proposition](../chapters/propositional-logic.llms.md#def-proposition) [\[3\]](#ref-wiktionary_quantifier), [\[4\]](#ref-wikipedia_quantifier_logic). There are two, each defined next: the universal quantifier and the existential quantifier.
 
 > **NOTE:**
 >
-> **Definition 3 (Universal quantifier)** The **[universal quantifier](https://en.wiktionary.org/wiki/universal_quantifier)** [\[4\]](#ref-wikipedia_universal_quantification) “for all” is a quantifier ([Definition 2](#def-quantifier)): $\forall x \in S, P(x)$ (“for every $x$ in $S$, $P(x)$”) is true when $P(x)$ is true for every element $x$ of $S$, and false otherwise.
+> **Definition 3 (Universal quantifier)** The **[universal quantifier](https://en.wiktionary.org/wiki/universal_quantifier)** [\[5\]](#ref-wikipedia_universal_quantification) “for all” is a quantifier ([Definition 2](#def-quantifier)): $\forall x \in S, P(x)$ (“for every $x$ in $S$, $P(x)$”) is true when $P(x)$ is true for every element $x$ of $S$, and false otherwise.
 
 > **NOTE:**
 >
-> **Definition 4 (Existential quantifier)** The **[existential quantifier](https://en.wiktionary.org/wiki/existential_quantifier)** [\[5\]](#ref-wikipedia_existential_quantification) “there exists” is a quantifier ([Definition 2](#def-quantifier)): $\exists x \in S, P(x)$ (“there is an $x$ in $S$ such that $P(x)$”) is true when $P(x)$ is true for at least one element $x$ of $S$, and false otherwise.
+> **Definition 4 (Existential quantifier)** The **[existential quantifier](https://en.wiktionary.org/wiki/existential_quantifier)** [\[6\]](#ref-wikipedia_existential_quantification) “there exists” is a quantifier ([Definition 2](#def-quantifier)): $\exists x \in S, P(x)$ (“there is an $x$ in $S$ such that $P(x)$”) is true when $P(x)$ is true for at least one element $x$ of $S$, and false otherwise.
 
 > **NOTE:**
 >
-> Trefor Bazett introduces predicates and the sets that make them true in [Predicates and their Truth Sets](https://www.youtube.com/watch?v=9MPA_LUmmoo) (6 min) [\[6\]](#ref-bazettdiscrete).
+> Trefor Bazett introduces predicates and the sets that make them true in [Predicates and their Truth Sets](https://www.youtube.com/watch?v=9MPA_LUmmoo) (6 min) [\[7\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett introduces for all and there exists in [Universal and Existential Quantifiers](https://www.youtube.com/watch?v=GJpezCUMOxA) (10 min) [\[6\]](#ref-bazettdiscrete).
+> Trefor Bazett introduces for all and there exists in [Universal and Existential Quantifiers](https://www.youtube.com/watch?v=GJpezCUMOxA) (10 min) [\[7\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha defines the universal quantifier in [1.4.2 For All Quantifier](https://www.youtube.com/watch?v=oNbNyGnvYt8) (5 min) [\[7\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines the universal quantifier in [1.4.2 For All Quantifier](https://www.youtube.com/watch?v=oNbNyGnvYt8) (5 min) [\[8\]](#ref-sangha2024discrete).
 >
-> Luvreet Sangha defines the existential quantifier in [1.4.3 There Exists Quantifier](https://www.youtube.com/watch?v=bO0R8H6H0u4) (5 min) [\[7\]](#ref-sangha2024discrete).
+> Luvreet Sangha defines the existential quantifier in [1.4.3 There Exists Quantifier](https://www.youtube.com/watch?v=bO0R8H6H0u4) (5 min) [\[8\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
@@ -207,7 +228,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (Quantifiers in Racket). On a finite list, Racket computes the two quantifiers with [`andmap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29 "andmap in the Racket documentation") and [`ormap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29 "ormap in the Racket documentation"). Here they give the answers to [Exercise 5](#exr-finite-quantifiers-odd) and [Exercise 6](#exr-finite-quantifiers-even):
+> *Remark 4* (Quantifiers in Racket). On a finite list, Racket computes the two quantifiers with [`andmap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._andmap%29%29 "andmap in the Racket documentation") and [`ormap`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._ormap%29%29 "ormap in the Racket documentation"). Here they give the answers to [Exercise 6](#exr-finite-quantifiers-odd) and [Exercise 7](#exr-finite-quantifiers-even):
 >
 > ``` racket
 > (andmap odd? (list 2 3 5 7))
@@ -218,7 +239,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 8 (Nothing to check)** Let $\emptyset$ be the empty set, the set with no elements. What are the truth values of $\forall x \in \emptyset, x > 5$ and $\exists x \in \emptyset, x > 5$?
+> **Exercise 9 (Nothing to check)** Let $\emptyset$ be the empty set, the set with no elements. What are the truth values of $\forall x \in \emptyset, x > 5$ and $\exists x \in \emptyset, x > 5$?
 >
 > > **TIP:**
 > >
@@ -226,7 +247,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 8*. $\forall x \in \emptyset, x > 5$ is true. It would be false only if some element of $\emptyset$ were not greater than $5$, and $\emptyset$ has no elements.
+> *Solution 9*. $\forall x \in \emptyset, x > 5$ is true. It would be false only if some element of $\emptyset$ were not greater than $5$, and $\emptyset$ has no elements.
 >
 > $\exists x \in \emptyset, x > 5$ is false, since $\emptyset$ has no element at all, let alone one greater than $5$.
 >
@@ -234,13 +255,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) [\[6\]](#ref-bazettdiscrete).
+> Trefor Bazett explains why a statement about every element of the empty set is true in [The Empty Set & Vacuous Truth](https://www.youtube.com/watch?v=GqvX4Fi0jbM) (4 min) [\[7\]](#ref-bazettdiscrete).
 
 > **NOTE:**
 >
 > **Definition 5 (First-order logic)**  
 >
-> **First-order logic** is the study of [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), but also using the following [\[8\]](#ref-wiktionary_first-order_logic), [\[9\]](#ref-wikipedia_first_order_logic):
+> **First-order logic** is the study of [propositions](../chapters/propositional-logic.llms.md#def-proposition) built as in [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), but also using the following [\[9\]](#ref-wiktionary_first-order_logic), [\[10\]](#ref-wikipedia_first_order_logic):
 >
 > - variables $x, y, \ldots$ that stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set);
 > - [predicates](../chapters/propositional-logic.llms.md#def-predicate) of those variables, such as $P(x)$ or $x < y$;
@@ -260,15 +281,15 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 9 (A pattern that seems to hold)** Consider the claim “for every integer $n \ge 0$, $n^2 + n + 41$ is prime”. Check the claim for $n = 0, 1, 2, 3$.
+> **Exercise 10 (A pattern that seems to hold)** Consider the claim “for every integer $n \ge 0$, $n^2 + n + 41$ is prime”. Check the claim for $n = 0, 1, 2, 3$.
 
 > **NOTE:**
 >
-> *Solution 9*. The values are $41$, $43$, $47$ and $53$, which are all prime.
+> *Solution 10*. The values are $41$, $43$, $47$ and $53$, which are all prime.
 
 > **NOTE:**
 >
-> **Exercise 10 (A pattern that breaks)** Find an integer $n \ge 0$ for which the claim of [Exercise 9](#exr-euler-polynomial), “$n^2 + n + 41$ is prime”, fails.
+> **Exercise 11 (A pattern that breaks)** Find an integer $n \ge 0$ for which the claim of [Exercise 10](#exr-euler-polynomial), “$n^2 + n + 41$ is prime”, fails.
 >
 > > **TIP:**
 > >
@@ -276,17 +297,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 10*. Take $n = 41$: $41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43$, which is not prime. The value $n = 40$ also fails: $40^2 + 40 + 41 = 1681 = 41^2$.
+> *Solution 11*. Take $n = 41$: $41^2 + 41 + 41 = 41 \cdot (41 + 1 + 1) = 41 \cdot 43$, which is not prime. The value $n = 40$ also fails: $40^2 + 40 + 41 = 1681 = 41^2$.
 >
-> The claim held for every value checked in [Exercise 9](#exr-euler-polynomial), and it is still false: checking some cases cannot prove a universal claim.
+> The claim held for every value checked in [Exercise 10](#exr-euler-polynomial), and it is still false: checking some cases cannot prove a universal claim.
 
 > **NOTE:**
 >
-> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[10\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
+> **Definition 6 (Counterexample)** A **[counterexample](https://en.wiktionary.org/wiki/counterexample)** [\[11\]](#ref-wikipedia_counterexample) to a proposition of the form “for every $x$ in $A$, $P(x)$”, where $P(x)$ is a predicate ([Definition: Predicate, open sentence, propositional function](../chapters/propositional-logic.llms.md#def-predicate)), is an element $x$ of $A$ for which $P(x)$ is false. A single counterexample shows that the proposition is false.
 
 > **NOTE:**
 >
-> Trefor Bazett disproves universal statements with counterexamples in [Disproving implications with Counterexamples](https://www.youtube.com/watch?v=TcfVpnRRAvk) (8 min) [\[6\]](#ref-bazettdiscrete).
+> Trefor Bazett disproves universal statements with counterexamples in [Disproving implications with Counterexamples](https://www.youtube.com/watch?v=TcfVpnRRAvk) (8 min) [\[7\]](#ref-bazettdiscrete).
 
 > **NOTE:**
 >
@@ -314,27 +335,27 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 11 (A hidden “for all”)** Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let $L(s)$ be “$s$ has more than 3 characters” and $N(s)$ be “$s$ is not empty”, for strings $s$. Write the sentence in symbols, with its quantifier.
+> **Exercise 12 (A hidden “for all”)** Consider the sentence “if a string has more than 3 characters, then it is not empty”. Let $L(s)$ be “$s$ has more than 3 characters” and $N(s)$ be “$s$ is not empty”, for strings $s$. Write the sentence in symbols, with its quantifier.
 
 > **NOTE:**
 >
-> *Solution 11*. The sentence is about every string, so it is $\forall s, (L(s) \Rightarrow N(s))$.
+> *Solution 12*. The sentence is about every string, so it is $\forall s, (L(s) \Rightarrow N(s))$.
 
 > **NOTE:**
 >
-> **Exercise 12 (Is the hidden “for all” true?)** Is the sentence of [Exercise 11](#exr-implied-for-all), “if a string has more than 3 characters, then it is not empty”, true?
+> **Exercise 13 (Is the hidden “for all” true?)** Is the sentence of [Exercise 12](#exr-implied-for-all), “if a string has more than 3 characters, then it is not empty”, true?
 
 > **NOTE:**
 >
-> *Solution 12*. True: a string with more than 3 characters has at least 1 character, so it is not empty.
+> *Solution 13*. True: a string with more than 3 characters has at least 1 character, so it is not empty.
 
 > **NOTE:**
 >
-> **Exercise 13 (The converse of the hidden “for all”)** Is the [converse](../chapters/propositional-logic.llms.md#def-converse) of the sentence in [Exercise 11](#exr-implied-for-all) true?
+> **Exercise 14 (The converse of the hidden “for all”)** Is the [converse](../chapters/propositional-logic.llms.md#def-converse) of the sentence in [Exercise 12](#exr-implied-for-all) true?
 
 > **NOTE:**
 >
-> *Solution 13*. The converse is $\forall s, (N(s) \Rightarrow L(s))$: “if a string is not empty, then it has more than 3 characters”. It is false. The string `"ab"` is a counterexample: it is not empty, but it has only 2 characters.
+> *Solution 14*. The converse is $\forall s, (N(s) \Rightarrow L(s))$: “if a string is not empty, then it has more than 3 characters”. It is false. The string `"ab"` is a counterexample: it is not empty, but it has only 2 characters.
 
 > **NOTE:**
 >
@@ -353,25 +374,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 14 (Changing when implies is true)** By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is true whenever $P$ is false. Suppose instead that $P \Rightarrow Q$ were false whenever $P$ is false, with the rest of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table) unchanged. Consider the [statement](../chapters/propositional-logic.llms.md#def-proposition) from [Exercise 11](#exr-implied-for-all) about [strings](../chapters/recursion.llms.md#def-string), which a later page defines: “for every string $s$, if $s$ has more than 3 characters, then $s$ is not empty”.
+> **Exercise 15 (Changing when implies is true)** By the definition of [implies](../chapters/propositional-logic.llms.md#def-implies), $P \Rightarrow Q$ is true whenever $P$ is false. Suppose instead that $P \Rightarrow Q$ were false whenever $P$ is false, with the rest of its [truth table](../chapters/propositional-logic.llms.md#def-truth-table) unchanged. Consider the [statement](../chapters/propositional-logic.llms.md#def-proposition) from [Exercise 12](#exr-implied-for-all) about [strings](../chapters/recursion.llms.md#def-string), which a later page defines: “for every string $s$, if $s$ has more than 3 characters, then $s$ is not empty”.
 >
 > Under that rule, would this statement be true or false?
 
 > **NOTE:**
 >
-> *Solution 14*. The [statement](../chapters/propositional-logic.llms.md#def-proposition) “for every [string](../chapters/recursion.llms.md#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so if an [implication](../chapters/propositional-logic.llms.md#def-implication) were false whenever its [hypothesis](../chapters/propositional-logic.llms.md#def-implication-premise) is false, “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a [counterexample](#def-counterexample).
+> *Solution 15*. The [statement](../chapters/propositional-logic.llms.md#def-proposition) “for every [string](../chapters/recursion.llms.md#def-string) $s$, if $s$ has more than 3 characters, then $s$ is not empty” would be false. For the string “ab”, “ab has more than 3 characters” is false, so if an [implication](../chapters/propositional-logic.llms.md#def-implication) were false whenever its [hypothesis](../chapters/propositional-logic.llms.md#def-implication-premise) is false, “if ab has more than 3 characters, then ab is not empty” would be false, and “ab” would be a [counterexample](#def-counterexample).
 
 > **NOTE:**
 >
 > *Remark 8* (A false hypothesis makes an implication true).
 >
-> If $P \Rightarrow Q$ were false whenever $P$ is false, as [Exercise 14](#exr-false-premise-for-all) supposes, $\forall x, (P(x) \Rightarrow Q(x))$ would be false whenever the [domain](#def-domain-of-discourse) has an [element](../chapters/sets.llms.md#def-element) where $P(x)$ is false, no matter how $Q$ relates to $P$.
+> If $P \Rightarrow Q$ were false whenever $P$ is false, as [Exercise 15](#exr-false-premise-for-all) supposes, $\forall x, (P(x) \Rightarrow Q(x))$ would be false whenever the [domain](#def-domain-of-discourse) has an [element](../chapters/sets.llms.md#def-element) where $P(x)$ is false, no matter how $Q$ relates to $P$.
 >
 > By [Remark 7](#rem-implied-for-all), a [conditional](../chapters/propositional-logic.llms.md#def-implication) about a variable means such a universal [statement](../chapters/propositional-logic.llms.md#def-proposition). Making $P \Rightarrow Q$ true when $P$ is false is what lets those statements be true: an $x$ with $P(x)$ false is not a case the statement is about.
 
 > **NOTE:**
 >
-> Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) [\[6\]](#ref-bazettdiscrete).
+> Trefor Bazett reads statements that say every element with one property has another in [Universal Conditionals P(x) implies Q(x)](https://www.youtube.com/watch?v=4XrfeNIGUKM) (3 min) [\[7\]](#ref-bazettdiscrete).
 
 # 5 Nested quantifiers
 
@@ -391,7 +412,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 15 (Who takes what)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+> **Exercise 16 (Who takes what)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
 > With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
@@ -399,11 +420,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 15*. True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.
+> *Solution 16*. True: “every student takes some course”. Ana takes 201, Ben takes 241, and Cy takes 201.
 
 > **NOTE:**
 >
-> **Exercise 16 (A course everyone takes)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+> **Exercise 17 (A course everyone takes)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
 > With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
@@ -411,13 +432,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 16*. False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.
+> *Solution 17*. False: “some course is taken by every student”. Ben does not take 201, Cy does not take 241, and Ana does not take 247.
 >
-> This sentence and the one in [Exercise 15](#exr-enrollment) use the same quantifiers and the same predicate in a different order, and they have different truth values.
+> This sentence and the one in [Exercise 16](#exr-enrollment) use the same quantifiers and the same predicate in a different order, and they have different truth values.
 
 > **NOTE:**
 >
-> **Exercise 17 (Every course has a student)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+> **Exercise 18 (Every course has a student)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
 > With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
@@ -425,11 +446,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 17*. True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.
+> *Solution 18*. True: “every course has some student”. Ana takes 201 and 241, and Cy takes 247.
 
 > **NOTE:**
 >
-> **Exercise 18 (A student who takes everything)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
+> **Exercise 19 (A student who takes everything)** Ana takes 201 and 241, Ben takes 241, and Cy takes 201 and 247.
 >
 > With the students, courses, and $E(s, c)$ of [Example 7](#exm-enrollment), is this sentence true?
 >
@@ -437,23 +458,65 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 18*. False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.
+> *Solution 19*. False: “some student takes every course”. Ana does not take 247, Ben does not take 201, and Cy does not take 241.
 
 > **NOTE:**
 >
 > *Remark 9* (Order of quantifiers). Read nested quantifiers from left to right. In $\forall s, \exists c, E(s, c)$, the course $c$ is chosen after the student $s$, so it may depend on $s$. In $\exists c, \forall s, E(s, c)$, one course $c$ must work for every student.
 >
-> Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 15](#exr-enrollment) and [Exercise 16](#exr-enrollment-shared-course) show.
+> Swapping two quantifiers of the same kind does not change the meaning: $\forall x, \forall y, P(x, y)$ means the same as $\forall y, \forall x, P(x, y)$, and likewise for $\exists$. Swapping a $\forall$ and an $\exists$ can change it, as [Exercise 16](#exr-enrollment) and [Exercise 17](#exr-enrollment-shared-course) show.
 
 > **NOTE:**
 >
-> Luvreet Sangha introduces statements with more than one quantifier in [1.5.1 Intro to Nested Quantifiers](https://www.youtube.com/watch?v=ykBt9XMisXI) (11 min) [\[7\]](#ref-sangha2024discrete).
+> **Exercise 20 (Followers in an app)**  
 >
-> Luvreet Sangha turns nested quantifiers into words in [1.5.3 Converting Nested Quantifier Statement to Words](https://www.youtube.com/watch?v=TYDr8wiRvr8) (5 min) [\[7\]](#ref-sangha2024discrete).
+> Three people use an app. Ana follows Ben, Ben follows Cy, and Cy follows Ana. There are no other follows. Let $F(x, y)$ be “$x$ follows $y$”, where the [domain](#def-domain-of-discourse) is the [set](../chapters/sets.llms.md#def-set) of the three people.
+>
+> Which [statement](../chapters/propositional-logic.llms.md#def-proposition) is true?
+>
+> 1.  $\exists y, \forall x, F(x, y)$
+> 2.  $\exists x, \forall y, F(x, y)$
+> 3.  $\forall x, \forall y, F(x, y)$
+> 4.  $\forall x, \exists y, F(x, y)$
+
+> **NOTE:**
+>
+> *Solution 20*. (d). Everyone follows someone: Ana follows Ben, Ben follows Cy, and Cy follows Ana.
+>
+> - Choice (a) says that one person is followed by all three. It has the same [quantifiers](#def-quantifier) as (d) in the other order, and it is false because each person has one follower.
+> - Choice (b) says that one person follows all three.
+> - Choice (c) says that everyone follows everyone.
+
+> **NOTE:**
+>
+> Luvreet Sangha introduces statements with more than one quantifier in [1.5.1 Intro to Nested Quantifiers](https://www.youtube.com/watch?v=ykBt9XMisXI) (11 min) [\[8\]](#ref-sangha2024discrete).
+>
+> Luvreet Sangha turns nested quantifiers into words in [1.5.3 Converting Nested Quantifier Statement to Words](https://www.youtube.com/watch?v=TYDr8wiRvr8) (5 min) [\[8\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
 > *Remark 10* (“Every” goes with an implication, and “some” goes with a conjunction). “Every $P$ is a $Q$” translates to $\forall x, (P(x) \Rightarrow Q(x))$. The [implication](../chapters/propositional-logic.llms.md#def-implication) limits the claim to the values of $x$ that make $P(x)$ true. “Some $P$ is a $Q$” translates to $\exists x, (P(x) \land Q(x))$. It asks for one value of $x$ that has both properties.
+
+> **NOTE:**
+>
+> **Exercise 21 (Badges for interns)**  
+>
+> The [domain](#def-domain-of-discourse) is the [set](../chapters/sets.llms.md#def-set) of people in a building. Let $I(x)$ be “$x$ is an intern” and let $B(x)$ be “$x$ has a badge”.
+>
+> Which says “every intern has a badge”?
+>
+> 1.  $\forall x, (I(x) \Rightarrow B(x))$
+> 2.  $\forall x, (I(x) \land B(x))$
+> 3.  $\exists x, (I(x) \land B(x))$
+> 4.  $\forall x, (B(x) \Rightarrow I(x))$
+
+> **NOTE:**
+>
+> *Solution 21*. (a). Only an intern with no badge makes it false. People who are not interns make $I(x)$ false, so they cannot break it.
+>
+> - Choice (b) says that everyone in the building is an intern and has a badge.
+> - Choice (c) says that some intern has a badge.
+> - Choice (d) says that everyone with a badge is an intern, which is the [converse](../chapters/propositional-logic.llms.md#def-converse) inside the [quantifier](#def-quantifier).
 
 > **NOTE:**
 >
@@ -467,33 +530,33 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 19 (English to symbols)** Write this sentence in symbols, and say whether it is true.
+> **Exercise 22 (English to symbols)** Write this sentence in symbols, and say whether it is true.
 >
 > > Some integer $n$ satisfies $n^2 = 2n + 3$.
 
 > **NOTE:**
 >
-> *Solution 19*. $\exists n \in \mathbb{Z}, n^2 = 2n + 3$. True: $3^2 = 9 = 2 \cdot 3 + 3$.
+> *Solution 22*. $\exists n \in \mathbb{Z}, n^2 = 2n + 3$. True: $3^2 = 9 = 2 \cdot 3 + 3$.
 
 > **NOTE:**
 >
-> **Exercise 20 (English to symbols: no integer is both)** Write this sentence in symbols, and say whether it is true.
+> **Exercise 23 (English to symbols: no integer is both)** Write this sentence in symbols, and say whether it is true.
 >
 > > No integer is both positive and negative.
 
 > **NOTE:**
 >
-> *Solution 20*. $\forall n \in \mathbb{Z}, \neg ((n > 0) \land (n < 0))$. True: an integer greater than $0$ is not less than $0$.
+> *Solution 23*. $\forall n \in \mathbb{Z}, \neg ((n > 0) \land (n < 0))$. True: an integer greater than $0$ is not less than $0$.
 
 > **NOTE:**
 >
-> **Exercise 21 (English to symbols: a largest element)** Write this sentence in symbols, and say whether it is true.
+> **Exercise 24 (English to symbols: a largest element)** Write this sentence in symbols, and say whether it is true.
 >
 > > Every list of integers has a largest element.
 
 > **NOTE:**
 >
-> *Solution 21*. Let $\mathcal{L}$ be the set of lists of integers. The sentence says that each list $\ell$ has an element $m$ that is at least as large as every element $x$ of $\ell$:
+> *Solution 24*. Let $\mathcal{L}$ be the set of lists of integers. The sentence says that each list $\ell$ has an element $m$ that is at least as large as every element $x$ of $\ell$:
 >
 > $$\forall \ell \in \mathcal{L},\
 > \exists m \in \ell,\
@@ -525,7 +588,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 22 (Sentences about shape and color)** Let the variables range over the five tokens on the shelf of [Example 8](#exm-token-shelf). $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. Consider these three sentences:
+> **Exercise 25 (Sentences about shape and color)** Let the variables range over the five tokens on the shelf of [Example 8](#exm-token-shelf). $\text{Circle}(x)$, $\text{Square}(x)$ and $\text{Triangle}(x)$ say what shape $x$ has. $\text{Red}(x)$ and $\text{Blue}(x)$ say what color $x$ is. Consider these three sentences:
 >
 > - $S_1$: $\forall x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$
 > - $S_2$: $\exists x, (\text{Square}(x) \land \text{Red}(x))$
@@ -535,7 +598,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 22*.
+> *Solution 25*.
 >
 > Only $S_2$ is true.
 >
@@ -545,9 +608,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 23 (Sentences about order on the shelf)**  
+> **Exercise 26 (Sentences about order on the shelf)**  
 >
-> Let $x$ and $y$ range over the five tokens of [Example 8](#exm-token-shelf), and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world):
+> Let $x$ and $y$ range over the five tokens of [Example 8](#exm-token-shelf), and let $\text{Before}(x, y)$ say that $x$ sits in a lower-numbered slot than $y$. In slot order, the tokens are a red circle, a blue square, a red triangle, a blue circle, and a red square. Two sentences use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 25](#exr-token-world):
 >
 > - $S_4$: $\exists x, \forall y, ((x = y) \lor \text{Before}(x, y))$
 > - $S_5$: $\forall x, (\text{Blue}(x) \Rightarrow \exists y, (\text{Red}(y) \land \text{Before}(y, x)))$
@@ -556,7 +619,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 23*.
+> *Solution 26*.
 >
 > Both are true.
 >
@@ -565,13 +628,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 24 (Change one token)** Consider the sentences $S_1$ to $S_3$ of [Exercise 22](#exr-token-world) and $S_4$ and $S_5$ of [Exercise 23](#exr-token-world-order).
+> **Exercise 27 (Change one token)** Consider the sentences $S_1$ to $S_3$ of [Exercise 25](#exr-token-world) and $S_4$ and $S_5$ of [Exercise 26](#exr-token-world-order).
 >
 > Which change to the shape or the color of exactly one token on the shelf of [Example 8](#exm-token-shelf) makes all five sentences true?
 
 > **NOTE:**
 >
-> *Solution 24*.
+> *Solution 27*.
 >
 > Make $d$ a triangle, and keep it blue. No other single change works.
 >
@@ -581,11 +644,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 25 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 22](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
+> **Exercise 28 (Build a shelf)** Using the shapes, colors and predicates of [Exercise 25](#exr-token-world), describe a shelf of three tokens on which $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is true but $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is false.
 
 > **NOTE:**
 >
-> *Solution 25*.
+> *Solution 28*.
 >
 > One answer: a blue circle in slot 1, a red square in slot 2, and a blue triangle in slot 3.
 >
@@ -595,25 +658,25 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Exercise 26 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
+> **Exercise 29 (The other direction)** Is there a shelf on which $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ is true but $(\exists x, \text{Circle}(x)) \land (\exists x, \text{Red}(x))$ is false?
 
 > **NOTE:**
 >
-> *Solution 26*.
+> *Solution 29*.
 >
 > No. Suppose some token is a red circle. That token is a circle, so “some token is a circle” is true. It is also red, so “some token is red” is true.
 >
-> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 25](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
+> So on every shelf, “some token is a red circle” implies “some token is a circle and some token is red”. [Exercise 28](#exr-token-world-build) shows a shelf where the implication in the other direction fails.
 
 > **NOTE:**
 >
-> **Exercise 27 (A shelf with no circles)** Use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 22](#exr-token-world) on a shelf where every token is a blue square.
+> **Exercise 30 (A shelf with no circles)** Use the [predicates](../chapters/propositional-logic.llms.md#def-predicate) of [Exercise 25](#exr-token-world) on a shelf where every token is a blue square.
 >
 > Which of the formulas $\exists x, (\text{Circle}(x) \land \text{Red}(x))$ and $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true on that shelf?
 
 > **NOTE:**
 >
-> *Solution 27*.
+> *Solution 30*.
 >
 > Only $\exists x, (\text{Circle}(x) \Rightarrow \text{Red}(x))$ is true.
 >
@@ -625,7 +688,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 22](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
+> - Barker-Plummer, Barwise and Etchemendy’s [*Language, Proof and Logic*](https://www.gradegrinder.net/Products/lpl-index.html) (2nd edition, CSLI Publications) introduces quantifiers in Part II, with multiple quantifiers in Chapter 11. Its Tarski’s World program has students judge sentences in a world of blocks, as [Exercise 25](#exr-token-world) does with tokens on a shelf. The book is not free. Its software and Grade Grinder need a paid registration for each student, so it is optional reading.
 
 > **NOTE:**
 >
@@ -672,37 +735,41 @@ Microsoft, “Excel incorrectly assumes that the year 1900 is a leap year.” Mi
 
 \[2\]
 
-Wiktionary contributors, “Quantifier — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/quantifier>
+Wikipedia contributors, “Knights and knaves — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Knights_and_Knaves>
 
 \[3\]
 
-Wikipedia contributors, “Quantifier (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quantifier_(logic)>
+Wiktionary contributors, “Quantifier — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/quantifier>
 
 \[4\]
 
-Wikipedia contributors, “Universal quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Universal_quantification>
+Wikipedia contributors, “Quantifier (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quantifier_(logic)>
 
 \[5\]
 
-Wikipedia contributors, “Existential quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Existential_quantification>
+Wikipedia contributors, “Universal quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Universal_quantification>
 
 \[6\]
 
-T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
+Wikipedia contributors, “Existential quantification — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Existential_quantification>
 
 \[7\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 
 \[8\]
 
-Wiktionary contributors, “First-order logic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/first-order_logic>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[9\]
 
-Wikipedia contributors, “First-order logic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/First-order_logic>
+Wiktionary contributors, “First-order logic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/first-order_logic>
 
 \[10\]
+
+Wikipedia contributors, “First-order logic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/First-order_logic>
+
+\[11\]
 
 Wikipedia contributors, “Counterexample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Counterexample>
 
