@@ -1,17 +1,17 @@
 :::{#def-proof}
 #### Proof
+<!-- def-prose-ok: a list of statements, with no formula of its own -->
 
-A **[proof](https://en.wiktionary.org/wiki/proof)**
-[@wikipedia_mathematical_proof]
-of a proposition (@def-proposition)
-is a finite list of statements that ends with that proposition,
-in which each statement is
+A **proof**
+of $Q$ from assumptions $\dsn{P}$
+is a finite list of [propositions](#def-proposition) or [predicates](#def-predicate) that ends with $Q$ <!-- check-term-links: allow: the everyday words, defined formally on later pages -->
+[@wiktionary_proof; @openlogic_derivation].
+With no assumptions named, a proof uses none.
+Each [statement](#def-proposition) is
 
-- an assumption,
-- an axiom (@def-axiom),
-- a definition (@def-definition),
-- a previously proved result, or
-- a consequence of earlier statements in the list,
-  by one rule of logic or algebra.
+- one of the assumptions $\dsn{P}$,
+- an [axiom](#def-axiom), a [definition](#def-definition), or a previously proved [result](#def-result), <!-- check-forward-crossrefs: allow: a result is a proposition that already has a proof, as the words "previously proved" say -->
+- a consequence of earlier statements, by one rule of logic or algebra, or
+- [$A \Rightarrow B$](#def-implication), after a proof of $B$ from [$A$](#def-temporary-assumption) and earlier statements. <!-- check-forward-crossrefs: allow: the next definition names this kind of assumption -->
 
 :::
