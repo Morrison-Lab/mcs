@@ -6,7 +6,7 @@ Ordered pairs, tuples and Cartesian products
 
 Published
 
-Last modified: 2027-01-01 09:25:37 (PST)
+Last modified: 2027-01-01 11:58:01 (PST)
 
 > **NOTE:**
 >
@@ -143,13 +143,34 @@ Figure 1: Each point is one of the $36$ [ordered pairs](#def-ordered-pair) in t
 
 > **NOTE:**
 >
-> **Exercise 3 (The seats of a small theater)** A small theater has rows A, B, and C, and each row has seats 1 to 4. A ticket names a seat by its row and its number, such as $(\text{B}, 3)$.
+> **Exercise 3 (An element of a product)**  
+>
+> Which is an [element](../chapters/sets.llms.md#def-element) of the [Cartesian product](#def-cartesian-product) ${\mathopen{}\left\{1, 2\right\}\mathclose{}} \times {\mathopen{}\left\{2, 3\right\}\mathclose{}}$?
+>
+> 1.  ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$
+> 2.  $(3, 2)$
+> 3.  $(2, 2)$
+> 4.  $6$
+
+> **NOTE:**
+>
+> *Solution 3*. (c). The first entry $2$ is in ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and the second entry $2$ is in ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$.
+>
+> - Choice (a) is a [set](../chapters/sets.llms.md#def-set), not an [ordered pair](#def-ordered-pair).
+> - Choice (b) has its entries in the wrong order: $3 \notin {\mathopen{}\left\{1, 2\right\}\mathclose{}}$.
+> - Choice (d) multiplies numbers, but each [element](../chapters/sets.llms.md#def-element) of a product of two sets is an ordered pair.
+
+# 3 Sets written as products
+
+> **NOTE:**
+>
+> **Exercise 4 (The seats of a small theater)** A small theater has rows A, B, and C, and each row has seats 1 to 4. A ticket names a seat by its row and its number, such as $(\text{B}, 3)$.
 >
 > What [Cartesian product](#def-cartesian-product) is the [set](../chapters/sets.llms.md#def-set) of all the seats?
 
 > **NOTE:**
 >
-> *Solution 3*. The rows form one [set](../chapters/sets.llms.md#def-set) and the seat numbers form another, so the set of seats is
+> *Solution 4*. The rows form one [set](../chapters/sets.llms.md#def-set) and the seat numbers form another, so the set of seats is
 >
 > $${\mathopen{}\left\{\text{A}, \text{B}, \text{C}\right\}\mathclose{}} \times {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}.
 > \tag{2}$$
@@ -158,13 +179,13 @@ Figure 1: Each point is one of the $36$ [ordered pairs](#def-ordered-pair) in t
 
 > **NOTE:**
 >
-> **Exercise 4 (Two broken seats)** In the theater of [Exercise 3](#exr-theater-seats), exactly two seats are broken: $(\text{A}, 1)$ and $(\text{B}, 2)$.
+> **Exercise 5 (Two broken seats)** In the theater of [Exercise 4](#exr-theater-seats), exactly two seats are broken: $(\text{A}, 1)$ and $(\text{B}, 2)$.
 >
 > Explain why the [set](../chapters/sets.llms.md#def-set) of broken seats is not a [Cartesian product](#def-cartesian-product) $X \times Y$ of any two sets $X$ and $Y$.
 
 > **NOTE:**
 >
-> *Solution 4*. Suppose that the [set](../chapters/sets.llms.md#def-set) of broken seats were a [Cartesian product](#def-cartesian-product) $X \times Y$. Since $(\text{A}, 1)$ is in it, $\text{A} \in X$. Since $(\text{B}, 2)$ is in it, $2 \in Y$. Then $(\text{A}, 2)$ would be in $X \times Y$ too, but seat $(\text{A}, 2)$ is not broken.
+> *Solution 5*. Suppose that the [set](../chapters/sets.llms.md#def-set) of broken seats were a [Cartesian product](#def-cartesian-product) $X \times Y$. Since $(\text{A}, 1)$ is in it, $\text{A} \in X$. Since $(\text{B}, 2)$ is in it, $2 \in Y$. Then $(\text{A}, 2)$ would be in $X \times Y$ too, but seat $(\text{A}, 2)$ is not broken.
 >
 > A Cartesian product holds every choice of a first entry with every choice of a second entry.
 
@@ -180,13 +201,13 @@ Figure 1: Each point is one of the $36$ [ordered pairs](#def-ordered-pair) in t
 
 > **NOTE:**
 >
-> **Exercise 5 (The colors of a screen)** Computers often store the color of a dot on the screen as a $3$-[tuple](#def-tuple) $(r, g, b)$: the amounts of red, green, and blue light, in that order. Each amount is an [integer](../chapters/sets.llms.md#def-integers) from 0 to 255. For example, $(255, 0, 0)$ is pure red.
+> **Exercise 6 (The colors of a screen)** Computers often store the color of a dot on the screen as a $3$-[tuple](#def-tuple) $(r, g, b)$: the amounts of red, green, and blue light, in that order. Each amount is an [integer](../chapters/sets.llms.md#def-integers) from 0 to 255. For example, $(255, 0, 0)$ is pure red.
 >
 > What [Cartesian product](#def-cartesian-product-many) is the [set](../chapters/sets.llms.md#def-set) of all the colors?
 
 > **NOTE:**
 >
-> *Solution 5*. Let $S = {\mathopen{}\left\{0, 1, 2, \ldots, 255\right\}\mathclose{}}$ be the [set](../chapters/sets.llms.md#def-set) of amounts. Each of the three entries can be any [element](../chapters/sets.llms.md#def-element) of $S$, so the set of colors is
+> *Solution 6*. Let $S = {\mathopen{}\left\{0, 1, 2, \ldots, 255\right\}\mathclose{}}$ be the [set](../chapters/sets.llms.md#def-set) of amounts. Each of the three entries can be any [element](../chapters/sets.llms.md#def-element) of $S$, so the set of colors is
 >
 > $$S \times S \times S.
 > \tag{3}$$

@@ -6,7 +6,7 @@ Finite, countable and uncountable sets
 
 Published
 
-Last modified: 2027-01-01 09:25:37 (PST)
+Last modified: 2027-01-01 11:58:01 (PST)
 
 > **NOTE:**
 >
@@ -73,6 +73,27 @@ Last modified: 2027-01-01 09:25:37 (PST)
 >
 > *Solution 2*. $\mathopen{}\left|F\right|\mathclose{} = 3$. The [elements](../chapters/sets.llms.md#def-element) of $F$ are `notes` and the two subfolders, and each subfolder counts once, however many files it holds. The file `lab1` is not an element of $F$: it is an element of an element of $F$ ([Remark 2](#rem-sets-of-sets)).
 
+> **NOTE:**
+>
+> **Exercise 3 (Counting elements)**  
+>
+> Let $S = {\mathopen{}\left\{3, 5, 3, {\mathopen{}\left\{3, 5\right\}\mathclose{}}\right\}\mathclose{}}$.
+>
+> What is the [cardinality](#def-cardinality) ${\mathopen{}\left|S\right|\mathclose{}}$?
+>
+> 1.  $2$
+> 2.  $3$
+> 3.  $4$
+> 4.  $5$
+
+> **NOTE:**
+>
+> *Solution 3*. (b). The [elements](../chapters/sets.llms.md#def-element) of $S$ are $3$, $5$, and ${\mathopen{}\left\{3, 5\right\}\mathclose{}}$.
+>
+> - Choice (a) opens the inner [set](../chapters/sets.llms.md#def-set) and counts only $3$ and $5$.
+> - Choice (c) counts the repeated $3$ twice.
+> - Choice (d) counts every number that is written.
+
 # 2 Countable sets
 
 > **NOTE:**
@@ -101,13 +122,13 @@ Last modified: 2027-01-01 09:25:37 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Listing every odd integer)** Consider the [sequence](../chapters/functions.llms.md#def-sequence) $1, 3, 5, 7, \ldots$ of positive [odd integers](../chapters/sets.llms.md#def-odd). It never reaches $-1$, so some odd integer is missing from it.
+> **Exercise 4 (Listing every odd integer)** Consider the [sequence](../chapters/functions.llms.md#def-sequence) $1, 3, 5, 7, \ldots$ of positive [odd integers](../chapters/sets.llms.md#def-odd). It never reaches $-1$, so some odd integer is missing from it.
 >
 > Find a sequence of odd integers in which every odd integer appears.
 
 > **NOTE:**
 >
-> *Solution 3*. $1, -1, 3, -3, 5, -5, \ldots$ is one such [sequence](../chapters/functions.llms.md#def-sequence). It alternates between a positive [odd integer](../chapters/sets.llms.md#def-odd) and its negative, so each odd integer has a place in it: $7$ is the seventh term, and $-7$ is the eighth.
+> *Solution 4*. $1, -1, 3, -3, 5, -5, \ldots$ is one such [sequence](../chapters/functions.llms.md#def-sequence). It alternates between a positive [odd integer](../chapters/sets.llms.md#def-odd) and its negative, so each odd integer has a place in it: $7$ is the seventh term, and $-7$ is the eighth.
 >
 > So the [set](../chapters/sets.llms.md#def-set) of odd integers is [countable](#def-countable-set). It is not [finite](#def-finite-set), so it is [countably infinite](#def-countably-infinite). A sequence that starts with all the positive odd integers does not work, because it never gets to a negative one.
 
@@ -119,7 +140,7 @@ Last modified: 2027-01-01 09:25:37 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (A real number missing from a list)** Someone claims that the [sequence](../chapters/functions.llms.md#def-sequence) $r_1, r_2, r_3, \ldots$ contains every [real number](../chapters/sets.llms.md#def-real-numbers). It starts
+> **Exercise 5 (A real number missing from a list)** Someone claims that the [sequence](../chapters/functions.llms.md#def-sequence) $r_1, r_2, r_3, \ldots$ contains every [real number](../chapters/sets.llms.md#def-real-numbers). It starts
 >
 > $$\begin{aligned}
 > r_1 &= 0.250\ldots \\
@@ -132,7 +153,7 @@ Last modified: 2027-01-01 09:25:37 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. Write each $r_n$ as a decimal expansion, choosing one if it has two. Build a number between $0$ and $1$ whose $n$th decimal place is
+> *Solution 5*. Write each $r_n$ as a decimal expansion, choosing one if it has two. Build a number between $0$ and $1$ whose $n$th decimal place is
 >
 > - $5$, if that of $r_n$ is not $5$;
 > - $4$, if that of $r_n$ is $5$.
