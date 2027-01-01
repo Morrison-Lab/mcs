@@ -16,7 +16,7 @@ When two propositions say the same thing, and how to say the opposite
 
 Published
 
-Last modified: 2027-01-01 11:58:01 (PST)
+Last modified: 2027-01-01 12:37:56 (PST)
 
 > **NOTE:**
 >
