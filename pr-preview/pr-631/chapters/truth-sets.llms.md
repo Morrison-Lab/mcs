@@ -6,7 +6,7 @@ Predicates as sets: and, or, not and implication
 
 Published
 
-Last modified: 2026-12-31 14:18:52 (PST)
+Last modified: 2026-12-31 16:38:21 (PST)
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2026-12-31 14:18:52 (PST)
+Last modified: 2026-12-31 16:38:21 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -100,22 +100,23 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Definition 3 (Proof)** A **[proof](https://en.wiktionary.org/wiki/proof)** [\[3\]](#ref-wikipedia_mathematical_proof) of a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) is a finite list of statements that ends with that proposition, in which each statement is
+> **Definition 3 (Proof)**  
 >
-> - an assumption,
-> - an axiom ([Definition 2](#def-axiom)),
-> - a definition ([Definition 1](#def-definition)),
-> - a previously proved result, or
-> - a consequence of earlier statements in the list, by one rule of logic or algebra.
+> A **proof** of $Q$ from assumptions $P_1, \ldots, P_n$ is a finite list of [propositions](../chapters/propositional-logic.llms.md#def-proposition) or [predicates](../chapters/propositional-logic.llms.md#def-predicate) that ends with $Q$ [\[3\]](#ref-wiktionary_proof), [\[4\]](#ref-openlogic_derivation). With no assumptions named, a proof uses none. Each [statement](../chapters/propositional-logic.llms.md#def-proposition) is
+>
+> - one of the assumptions $P_1, \ldots, P_n$,
+> - an [axiom](#def-axiom), a [definition](#def-definition), or a previously proved [result](#def-result),
+> - a consequence of earlier statements, by one rule of logic or algebra, or
+> - $A \Rightarrow B$, after a proof of $B$ from $A$ and earlier statements.
 
 > **NOTE:**
 >
-> **Example 2 (A proof, statement by statement)** [Solution 2](#sol-odd-linear) is a proof ([Definition 3](#def-proof)) of “$3 n + 5$ is even” in which “$n$ is an odd integer” is an assumption. Its statements are:
+> **Example 2 (A proof, statement by statement)** [Solution 2](#sol-odd-linear) is a [proof](#def-proof) of “$3 n + 5$ is even” from the assumption “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)”. Its [statements](../chapters/propositional-logic.llms.md#def-proposition) are the assumption and its consequences:
 >
 > - the assumption: $n$ is an odd integer;
-> - a definition: $n = 2 k + 1$ for some integer $k$, by [Definition: Odd integer](../chapters/sets.llms.md#def-odd);
-> - consequences by algebra: $3 n + 5 = 6 k + 8 = 2 (3 k + 4)$;
-> - a definition: $3 n + 5$ is even, by [Definition: Even integer](../chapters/sets.llms.md#def-even-odd), since $3 k + 4$ is an integer.
+> - by [Definition: Odd integer](../chapters/sets.llms.md#def-odd): $n = 2 k + 1$ for some [integer](../chapters/sets.llms.md#def-integers) $k$;
+> - by algebra: $3 n + 5 = 6 k + 8$, which is $2 (3 k + 4)$;
+> - by [Definition: Even integer](../chapters/sets.llms.md#def-even-odd): $3 n + 5$ is even, since $3 k + 4$ is an integer.
 
 > **NOTE:**
 >
@@ -149,11 +150,94 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Definition 4 (Derivation)** A **[derivation](https://en.wiktionary.org/wiki/derivation)** is a proof ([Definition 3](#def-proof)), or a part of one, written as a chain of expressions, one per line, in which each line is joined to the line before it by $=$ or by an inequality sign ([Definition: Inequality](../chapters/divisibility.llms.md#def-inequality)), and carries an annotation that names the reason that step holds: an assumption, a definition, a previously proved result, or a rule of algebra.
+> **Definition 4 (Temporary assumption)**  
+>
+> A **temporary assumption** of a [proof](#def-proof) is a [statement](../chapters/propositional-logic.llms.md#def-proposition) $A$ that the proof assumes only to prove an [implication](../chapters/propositional-logic.llms.md#def-implication) $A \Rightarrow B$ [\[5\]](#ref-pelletier_natural_deduction). We call the proof of $B$ from $A$ an inner proof. It is separate from the outer proof. It may use the earlier statements of the outer proof. The outer proof gets only $A \Rightarrow B$ from it, and may not use $A$ or $B$ by itself. Each variable in $A \Rightarrow B$ keeps the value that it has in the outer proof.
 
 > **NOTE:**
 >
-> **Example 5 (A derivation with equalities and inequalities)** For every real number $x$:
+> **Example 5 (Assume that** $n$ is odd, then stop assuming it)  
+>
+> Add one [statement](../chapters/propositional-logic.llms.md#def-proposition) after the [proof](#def-proof) in [Example 2](#exm-proof-odd-linear):
+>
+> > If $n$ is an [odd integer](../chapters/sets.llms.md#def-odd), then $3 n + 5$ is even.
+>
+> The old proof is now an inner proof, and “$n$ is an odd integer” is its [temporary assumption](#def-temporary-assumption). The outer proof has one statement, the [implication](../chapters/propositional-logic.llms.md#def-implication), and no assumptions. Written proofs often leave this last statement out.
+>
+> The outer proof may not use “$3 n + 5$ is even” by itself. For $n = 2$, the number $3 \cdot 2 + 5 = 11$ is [odd](../chapters/sets.llms.md#def-odd), although the implication holds for every [integer](../chapters/sets.llms.md#def-integers) $n$.
+
+> **NOTE:**
+>
+> **Exercise 3 (A value that makes the conclusion false)** [Example 2](#exm-proof-odd-linear) is a [proof](#def-proof) of “$3 n + 5$ is even” from the assumption “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)”. For $n = 4$, though, $3 \cdot 4 + 5 = 17$ is [odd](../chapters/sets.llms.md#def-odd).
+>
+> Explain why the value $n = 4$ does not show a mistake in the proof.
+
+> **NOTE:**
+>
+> *Solution 3*. The number $4$ is not [odd](../chapters/sets.llms.md#def-odd), so the assumption of the [proof](#def-proof) is false for $n = 4$. The proof promises only that $3 n + 5$ is even for each value of $n$ that makes the assumption true.
+
+> **NOTE:**
+>
+> **Theorem 1 (The assumptions of a proof entail what it proves)** Suppose that $Q$ has a [proof](#def-proof) from assumptions $P_1, \ldots, P_n$, where
+>
+> - each [axiom](#def-axiom), [definition](#def-definition), and earlier [result](#def-result) it uses is true,
+> - each rule gives a [logical consequence](../chapters/rules-of-inference.llms.md#def-logical-entailment) of the [statements](../chapters/propositional-logic.llms.md#def-proposition) it starts from, and
+> - each variable has one value in the whole proof.
+>
+> Then the assumptions [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) what the proof proves:
+>
+> $$P_1, \ldots, P_n \models Q. \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof* (Choose values that make the assumptions true). Choose any values for the variables that make all of $P_1, \ldots, P_n$ true. Read every [statement](../chapters/propositional-logic.llms.md#def-proposition) in the [proof](#def-proof) at these values.
+>
+> We show that every statement in the proof is true, from the first to the last. The last statement is $Q$, so $Q$ is true for the chosen values.
+
+> **NOTE:**
+>
+> *Proof* (Each statement in the proof is true). Suppose that every earlier [statement](../chapters/propositional-logic.llms.md#def-proposition) in the [proof](#def-proof) is true.
+>
+> - An assumption is true by the choice of values.
+> - An [axiom](#def-axiom), a [definition](#def-definition), or an earlier [result](#def-result) is true, as we supposed.
+> - A consequence of earlier statements by a rule is true, since those statements are true and [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) it.
+
+> **NOTE:**
+>
+> *Proof* (A temporary assumption still gives a true implication). One kind of [statement](../chapters/propositional-logic.llms.md#def-proposition) remains: $A \Rightarrow B$, after an inner [proof](#def-proof) of $B$ from $A$ and earlier statements. Suppose that every earlier statement is true.
+>
+> - If $A$ is true, then so is everything that the inner proof assumes. By the same reasoning, its last statement, $B$, is true, and so is $A \Rightarrow B$.
+> - If $A$ is false, then $A \Rightarrow B$ is true.
+
+> **NOTE:**
+>
+> **Example 6 (Entailment by the proof about** $3 n + 5$)  
+>
+> In the [proof](#def-proof) in [Example 2](#exm-proof-odd-linear), each [statement](../chapters/propositional-logic.llms.md#def-proposition) about $k$ means “for some [integer](../chapters/sets.llms.md#def-integers) $k$”. So [Theorem 1](#thm-proof-entails) applies: “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)” [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$3 n + 5$ is even”. The number $3 n + 5$ is even in every column of [Table 1](#tbl-proof-entails) where $n$ is [odd](../chapters/sets.llms.md#def-odd).
+>
+> | $n$                                            | $1$  | $2$   | $3$  | $4$   | $5$  |
+> |:-----------------------------------------------|:-----|:------|:-----|:------|:-----|
+> | $n$ is [odd](../chapters/sets.llms.md#def-odd) | true | false | true | false | true |
+> | $3 n + 5$                                      | $8$  | $11$  | $14$ | $17$  | $20$ |
+> | $3 n + 5$ is even                              | true | false | true | false | true |
+>
+> Table 1: The assumption and the [conclusion](../chapters/rules-of-inference.llms.md#def-conclusion) for five values of $n$
+
+> **NOTE:**
+>
+> *Remark 2* (Entailment alone does not make a proof).
+>
+> The [definition](#def-definition) of a [proof](#def-proof) asks for a reason at each step. It does not mention [entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment), which [Theorem 1](#thm-proof-entails) then gives. Logic texts call that fact [soundness](https://en.wikipedia.org/wiki/Soundness) [\[6\]](#ref-openlogic_soundness).
+>
+> [Entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment) says nothing about the steps. “$n$ is an [odd integer](../chapters/sets.llms.md#def-odd)” [entails](../chapters/rules-of-inference.llms.md#def-logical-entailment) “$3 n + 5$ is even”, but those two [statements](../chapters/propositional-logic.llms.md#def-proposition) alone are not a proof, because no one rule of logic or algebra leads from the first to the second.
+
+> **NOTE:**
+>
+> **Definition 5 (Derivation)** A **[derivation](https://en.wiktionary.org/wiki/derivation)** is a proof ([Definition 3](#def-proof)), or a part of one, written as a chain of expressions, one per line, in which each line is joined to the line before it by $=$ or by an inequality sign ([Definition: Inequality](../chapters/divisibility.llms.md#def-inequality)), and carries an annotation that names the reason that step holds: an assumption, a definition, a previously proved result, or a rule of algebra.
+
+> **NOTE:**
+>
+> **Example 7 (A derivation with equalities and inequalities)** For every real number $x$:
 >
 > $$\begin{aligned}
 > (x + 1)^2
@@ -174,7 +258,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > **Lemma 1 (Two steps of a derivation give one relation )** Let $R$ and $S$ each be one of $=$, $\le$, and $<$. For [real numbers](../chapters/sets.llms.md#def-real-numbers) $a$, $b$, and $c$:
 >
 > $$\mathopen{}\left({a} \mathrel{R} {b} \land {b} \mathrel{S} {c}\right)\mathclose{} \implies {a} \mathrel{T} {c}
-> \tag{2}$$
+> \tag{3}$$
 >
 > Here $T$ is
 >
@@ -200,7 +284,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Theorem 1 (What a derivation shows)** Consider a [derivation](#def-derivation) with [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $E_0, E_1, \ldots, E_n$, where each line $E_j$ is joined to the line $E_{j-1}$ before it by $=$, $\le$ or $<$.
+> **Theorem 2 (What a derivation shows)** Consider a [derivation](#def-derivation) with [expressions](../chapters/expressions-algorithms.llms.md#def-expression) $E_0, E_1, \ldots, E_n$, where each line $E_j$ is joined to the line $E_{j-1}$ before it by $=$, $\le$ or $<$.
 >
 > 1.  If every step is $=$, then $E_0 = E_n$.
 > 2.  If every step is $=$ or $\le$, then $E_0 \le E_n$.
@@ -227,9 +311,9 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Example 6 (The lines of a derivation, as numbers)**  
+> **Example 8 (The lines of a derivation, as numbers)**  
 >
-> The [derivation](#def-derivation) in [Example 5](#exm-derivation) has four lines, numbered from 0. The table gives the value of each line at three values of $x$.
+> The [derivation](#def-derivation) in [Example 7](#exm-derivation) has four lines, numbered from 0. The table gives the value of each line at three values of $x$.
 >
 > Show code
 >
@@ -247,9 +331,9 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Example 7 (The steps of a derivation, checked)**  
+> **Example 9 (The steps of a derivation, checked)**  
 >
-> The steps of the [derivation](#def-derivation) in [Example 5](#exm-derivation) are $=$, $\ge$, and $>$, so [the theorem on derivations](#thm-derivation-chain) says that line 0 is greater than line 3. The table checks each step and that claim.
+> The steps of the [derivation](#def-derivation) in [Example 7](#exm-derivation) are $=$, $\ge$, and $>$, so [the theorem on derivations](#thm-derivation-chain) says that line 0 is greater than line 3. The table checks each step and that claim.
 >
 > Show code
 >
@@ -268,45 +352,45 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Definition 5 (Result)** A **[result](https://en.wiktionary.org/wiki/result)** is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof ([Definition 3](#def-proof)). These notes label each result by its role: as a theorem, a lemma, or a corollary, each defined next.
+> **Definition 6 (Result)** A **[result](https://en.wiktionary.org/wiki/result)** is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof ([Definition 3](#def-proof)). These notes label each result by its role: as a theorem, a lemma, or a corollary, each defined next.
 
 > **NOTE:**
 >
-> **Example 8 (A result and a false proposition)**  
+> **Example 10 (A result and a false proposition)**  
 >
 > “$2 + 3 = 5$” is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has a proof, the computation of $2 + 3$, so it is a result. “$7$ is [even](../chapters/sets.llms.md#def-even-odd)” is a proposition that is false, so it has no proof and is not a result.
 
 > **NOTE:**
 >
-> *Remark 2* (“Proposition” as a kind of result). Some sources also call a result of moderate importance a “proposition”. In these notes, “proposition” always means a sentence that is true or false ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)), whether or not it has been proved.
+> *Remark 3* (“Proposition” as a kind of result). Some sources also call a result of moderate importance a “proposition”. In these notes, “proposition” always means a sentence that is true or false ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)), whether or not it has been proved.
 
 > **NOTE:**
 >
-> **Definition 6 (Theorem)** A **[theorem](https://en.wiktionary.org/wiki/theorem)** [\[4\]](#ref-wikipedia_theorem) is a result ([Definition 5](#def-result)) of interest in its own right.
+> **Definition 7 (Theorem)** A **[theorem](https://en.wiktionary.org/wiki/theorem)** [\[7\]](#ref-wikipedia_theorem) is a result ([Definition 6](#def-result)) of interest in its own right.
 
 > **NOTE:**
 >
-> **Example 9 (A theorem)** “The sum of two even integers is even” is a result: [Example 3](#exm-proof) proves it. It is of interest in its own right, since it applies whenever two even integers are added, as in $2 + 4 = 6$, so it is a theorem.
+> **Example 11 (A theorem)** “The sum of two even integers is even” is a result: [Example 3](#exm-proof) proves it. It is of interest in its own right, since it applies whenever two even integers are added, as in $2 + 4 = 6$, so it is a theorem.
 
 > **NOTE:**
 >
-> **Definition 7 (Lemma)** A **[lemma](https://en.wiktionary.org/wiki/lemma)** [\[5\]](#ref-wikipedia_lemma_mathematics) is a result ([Definition 5](#def-result)) proved mainly as a step in the proof of another result.
+> **Definition 8 (Lemma)** A **[lemma](https://en.wiktionary.org/wiki/lemma)** [\[8\]](#ref-wikipedia_lemma_mathematics) is a result ([Definition 6](#def-result)) proved mainly as a step in the proof of another result.
 
 > **NOTE:**
 >
-> **Example 10 (A lemma in the proof of a larger result)** To show that the sum of four even integers $a$, $b$, $c$, and $d$ is even, write $a + b + c + d = (a + b) + (c + d)$. By the result of [Example 3](#exm-proof), $a + b$ and $c + d$ are even, and applying that result again to these two sums shows that their sum is even. Here that result is proved mainly as a step in the proof of another result, so it serves as a lemma. For example, $2 + 4 + 6 + 8 = (2 + 4) + (6 + 8) = 6 + 14 = 20$, which is even.
+> **Example 12 (A lemma in the proof of a larger result)** To show that the sum of four even integers $a$, $b$, $c$, and $d$ is even, write $a + b + c + d = (a + b) + (c + d)$. By the result of [Example 3](#exm-proof), $a + b$ and $c + d$ are even, and applying that result again to these two sums shows that their sum is even. Here that result is proved mainly as a step in the proof of another result, so it serves as a lemma. For example, $2 + 4 + 6 + 8 = (2 + 4) + (6 + 8) = 6 + 14 = 20$, which is even.
 
 > **NOTE:**
 >
-> **Definition 8 (Corollary)** A **[corollary](https://en.wiktionary.org/wiki/corollary)** [\[6\]](#ref-wikipedia_corollary) is a result ([Definition 5](#def-result)) that follows from a theorem with little extra work.
+> **Definition 9 (Corollary)** A **[corollary](https://en.wiktionary.org/wiki/corollary)** [\[9\]](#ref-wikipedia_corollary) is a result ([Definition 6](#def-result)) that follows from a theorem with little extra work.
 
 > **NOTE:**
 >
-> **Example 11 (A corollary of a result)** [Example 3](#exm-proof) proves the result “the sum of two even integers is even”. A corollary follows with little extra work: the sum of three even integers $a$, $b$, and $c$ is even, because $a + b + c = (a + b) + c$, $a + b$ is even by that result, and applying the result again to the even integers $a + b$ and $c$ shows that $(a + b) + c$ is even.
+> **Example 13 (A corollary of a result)** [Example 3](#exm-proof) proves the result “the sum of two even integers is even”. A corollary follows with little extra work: the sum of three even integers $a$, $b$, and $c$ is even, because $a + b + c = (a + b) + c$, $a + b$ is even by that result, and applying the result again to the even integers $a + b$ and $c$ shows that $(a + b) + c$ is even.
 
 > **NOTE:**
 >
-> **Example 12 (The corollary about three even integers, with numbers)**  
+> **Example 14 (The corollary about three even integers, with numbers)**  
 >
 > Take the [even integers](../chapters/sets.llms.md#def-even-odd) $2$, $4$, and $6$ in [the corollary about three even integers](#exm-theorem):
 >
@@ -315,13 +399,13 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > &= 6 + 6 \\
 > &= 12.
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > The sum $2 + 4$ is an even integer, $6$. Then $6 + 6$ is a sum of two even integers, so its value, $12$, is even.
 
 > **NOTE:**
 >
-> **Exercise 3 (A definition, a theorem, and a corollary)** A textbook on [integers](../chapters/sets.llms.md#def-integers) has these three sentences on one page:
+> **Exercise 4 (A definition, a theorem, and a corollary)** A textbook on [integers](../chapters/sets.llms.md#def-integers) has these three sentences on one page:
 >
 > - The product of two square numbers is a square number.
 > - The product of three square numbers is a square number.
@@ -331,7 +415,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*.
 >
 > - The third sentence is the [definition](#def-definition): it says what “square number” means.
 > - The first is the [theorem](#def-theorem), because it needs a proof from the definition. If $j$ and $k$ are [integers](../chapters/sets.llms.md#def-integers), then the product of the square numbers $j^2$ and $k^2$ is $(j k)^2$, and $j k$ is an integer.
@@ -339,59 +423,59 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> *Remark 3* (Results as shortcuts in later proofs). A proof ([Definition 3](#def-proof)) can cite a result that is already proved as one of its steps, instead of repeating that result’s proof. So each result works as a shortcut for later reasoning: [Example 10](#exm-lemma) and [Example 11](#exm-theorem) each use the result proved in [Example 3](#exm-proof) twice, without proving it again. This reuse is why results get names and numbers. It is not what makes a proposition a result; having a proof is ([Definition 5](#def-result)).
+> *Remark 4* (Results as shortcuts in later proofs). A proof ([Definition 3](#def-proof)) can cite a result that is already proved as one of its steps, instead of repeating that result’s proof. So each result works as a shortcut for later reasoning: [Example 12](#exm-lemma) and [Example 13](#exm-theorem) each use the result proved in [Example 3](#exm-proof) twice, without proving it again. This reuse is why results get names and numbers. It is not what makes a proposition a result; having a proof is ([Definition 6](#def-result)).
 
 > **NOTE:**
 >
-> *Remark 4* (Definitions are chosen, not proved). A definition ([Definition 1](#def-definition)) fixes what a term means; it does not claim anything about objects that already have that name. So a definition has no proof and cannot be false, and it can only be chosen well or badly. A result ([Definition 5](#def-result)) is a proposition about terms that are already defined, and it needs a proof.
+> *Remark 5* (Definitions are chosen, not proved). A definition ([Definition 1](#def-definition)) fixes what a term means; it does not claim anything about objects that already have that name. So a definition has no proof and cannot be false, and it can only be chosen well or badly. A result ([Definition 6](#def-result)) is a proposition about terms that are already defined, and it needs a proof.
 
 > **NOTE:**
 >
-> **Definition 9 (Equivalent definitions)** Two definitions ([Definition 1](#def-definition)) of the same term are **[equivalent](https://en.wiktionary.org/wiki/equivalent) [definitions](https://en.wiktionary.org/wiki/definition)** if a result ([Definition 5](#def-result)) shows that they apply to exactly the same objects.
+> **Definition 10 (Equivalent definitions)** Two definitions ([Definition 1](#def-definition)) of the same term are **[equivalent](https://en.wiktionary.org/wiki/equivalent) [definitions](https://en.wiktionary.org/wiki/definition)** if a result ([Definition 6](#def-result)) shows that they apply to exactly the same objects.
 
 > **NOTE:**
 >
-> **Example 13 (Two definitions of “implies”)** [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies) defines $P \Rightarrow Q$ as false when $P$ is true and $Q$ is false, and true otherwise. [A conditional without the arrow](../chapters/equivalence-negation.llms.md#cor-conditional-as-or) proves $(P \Rightarrow Q) \equiv (\neg P \lor Q)$, so defining $P \Rightarrow Q$ as $\neg P \lor Q$ would give an equivalent definition ([Definition 9](#def-equivalent-definitions)).
+> **Example 15 (Two definitions of “implies”)** [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies) defines $P \Rightarrow Q$ as false when $P$ is true and $Q$ is false, and true otherwise. [A conditional without the arrow](../chapters/equivalence-negation.llms.md#cor-conditional-as-or) proves $(P \Rightarrow Q) \equiv (\neg P \lor Q)$, so defining $P \Rightarrow Q$ as $\neg P \lor Q$ would give an equivalent definition ([Definition 10](#def-equivalent-definitions)).
 
 > **NOTE:**
 >
-> **Example 14 (Two definitions of congruence)** [Definition: Congruence modulo](../chapters/divisibility.llms.md#def-congruence) $n$ defines $a \equiv b \pmod{n}$ by equal remainders: ${a \bmod n} = {b \bmod n}$. [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$ proves that this holds exactly when $n \mid (a - b)$, so defining congruence by “$n$ divides $a - b$” would give an equivalent definition ([Definition 9](#def-equivalent-definitions)). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.
+> **Example 16 (Two definitions of congruence)** [Definition: Congruence modulo](../chapters/divisibility.llms.md#def-congruence) $n$ defines $a \equiv b \pmod{n}$ by equal remainders: ${a \bmod n} = {b \bmod n}$. [Theorem: Two integers are congruent modulo](../chapters/divisibility.llms.md#thm-congruence-divides) $n$ exactly when $n \mid (a - b)$ proves that this holds exactly when $n \mid (a - b)$, so defining congruence by “$n$ divides $a - b$” would give an equivalent definition ([Definition 10](#def-equivalent-definitions)). These notes define congruence by equal remainders, because “congruent” means “agreeing”, and state the divisibility form as a theorem.
 
 > **NOTE:**
 >
-> *Remark 5* (Which of several equivalent definitions these notes use). When a term has equivalent definitions ([Definition 9](#def-equivalent-definitions)), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In [Example 13](#exm-equivalent-definitions), [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies) follows the everyday “if $P$, then $Q$”, which fails only when $P$ holds and $Q$ does not, so the form $\neg P \lor Q$ is stated as a corollary instead.
+> *Remark 6* (Which of several equivalent definitions these notes use). When a term has equivalent definitions ([Definition 10](#def-equivalent-definitions)), these notes take the one closest to the term’s everyday meaning as its definition, and state each of the others as a result. In [Example 15](#exm-equivalent-definitions), [Definition: Implies](../chapters/propositional-logic.llms.md#def-implies) follows the everyday “if $P$, then $Q$”, which fails only when $P$ holds and $Q$ does not, so the form $\neg P \lor Q$ is stated as a corollary instead.
 
 > **NOTE:**
 >
-> **Definition 10 (Conjecture)** A **[conjecture](https://en.wiktionary.org/wiki/conjecture)** is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has been stated as possibly true but has not been proved or disproved.
+> **Definition 11 (Conjecture)** A **[conjecture](https://en.wiktionary.org/wiki/conjecture)** is a proposition ([Definition: Proposition, statement](../chapters/propositional-logic.llms.md#def-proposition)) that has been stated as possibly true but has not been proved or disproved.
 
 > **NOTE:**
 >
-> **Example 15 (The Collatz conjecture)** The Collatz conjecture of [Example: A proposition whose truth value nobody knows](../chapters/propositional-logic.llms.md#exm-collatz) is a conjecture ([Definition 10](#def-conjecture)): nobody has proved it or found a positive integer that never reaches 1. If someone proves it, it becomes a theorem ([Definition 6](#def-theorem)).
+> **Example 17 (The Collatz conjecture)** The Collatz conjecture of [Example: A proposition whose truth value nobody knows](../chapters/propositional-logic.llms.md#exm-collatz) is a conjecture ([Definition 11](#def-conjecture)): nobody has proved it or found a positive integer that never reaches 1. If someone proves it, it becomes a theorem ([Definition 7](#def-theorem)).
 
 > **NOTE:**
 >
-> **Definition 11 (Direct proof)**  
+> **Definition 12 (Direct proof)**  
 >
-> A **direct proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that starts from the assumptions that $Q$ is stated under, if any, and reaches $Q$ through a chain of steps, each of which applies a definition, a previously proved [result](#def-result), or one rule of logic or algebra to the assumptions or to earlier steps [\[7\]](#ref-wikipedia_direct_proof). A direct proof never assumes that $Q$ is false. A [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction) does.
+> A **direct proof** of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that starts from the assumptions that $Q$ is stated under, if any, and reaches $Q$ through a chain of steps, each of which applies a definition, a previously proved [result](#def-result), or one rule of logic or algebra to the assumptions or to earlier steps [\[10\]](#ref-wikipedia_direct_proof). A direct proof never assumes that $Q$ is false. A [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction) does.
 
 > **NOTE:**
 >
-> Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in [How to Prove Math Theorems](https://www.youtube.com/watch?v=L74bnJWdHDo) (9 min) [\[8\]](#ref-bazettdiscrete).
+> Trefor Bazett writes a first direct proof, that an even number plus an odd number is odd in [How to Prove Math Theorems](https://www.youtube.com/watch?v=L74bnJWdHDo) (9 min) [\[11\]](#ref-bazettdiscrete).
 >
-> Trefor Bazett proves that the product of two even numbers is even, one step at a time in [Step-By-Step Guide to Proofs](https://www.youtube.com/watch?v=oqTg3D_jZWo) (19 min) [\[8\]](#ref-bazettdiscrete).
+> Trefor Bazett proves that the product of two even numbers is even, one step at a time in [Step-By-Step Guide to Proofs](https://www.youtube.com/watch?v=oqTg3D_jZWo) (19 min) [\[11\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha writes a direct proof in [1.7.2 Direct Proof](https://www.youtube.com/watch?v=8rYJAhzssyI) (11 min) [\[9\]](#ref-sangha2024discrete).
+> Luvreet Sangha writes a direct proof in [1.7.2 Direct Proof](https://www.youtube.com/watch?v=8rYJAhzssyI) (11 min) [\[12\]](#ref-sangha2024discrete).
 >
-> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) [\[10\]](#ref-leighton2010mcs).
+> MIT’s 6.042J opens with propositions and proofs in [Lecture 1: Introduction and Proofs](https://www.youtube.com/watch?v=L3LMbpZIKhQ) (44 min) [\[13\]](#ref-leighton2010mcs).
 
 > **NOTE:**
 >
-> **Example 16 (A direct proof)** [Solution 2](#sol-odd-linear) is a direct proof ([Definition 11](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
+> **Example 18 (A direct proof)** [Solution 2](#sol-odd-linear) is a direct proof ([Definition 12](#def-direct-proof)) of “if $n$ is an odd integer, then $3 n + 5$ is even”: it assumes $P$, “$n$ is an odd integer”, and ends with $Q$, “$3 n + 5$ is even”.
 
 > **NOTE:**
 >
-> **Example 17 (The square of an odd integer is odd)** This example proves that if $n$ is an [odd integer](../chapters/sets.llms.md#def-odd), then so is $n^2$.
+> **Example 19 (The square of an odd integer is odd)** This example proves that if $n$ is an [odd integer](../chapters/sets.llms.md#def-odd), then so is $n^2$.
 >
 > By the [definition of odd](../chapters/sets.llms.md#def-odd), there is an [integer](../chapters/sets.llms.md#def-integers) $k$ with $n = 2k + 1$. Then
 >
@@ -406,13 +490,13 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > \\&= 2(2k^2 + 2k) + 1.
 > && \text{(distributive law, read from right to left)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > The number $2k^2 + 2k$ is an integer, because adding or multiplying integers gives an integer, so $n^2$ is [odd](../chapters/sets.llms.md#def-odd).
 
 > **NOTE:**
 >
-> **Example 18 (The proof about an odd square, with numbers)**  
+> **Example 20 (The proof about an odd square, with numbers)**  
 >
 > Take $n = 7$ in [the proof that the square of an odd integer is odd](#exm-direct-proof). Then $k = 3$, because $7 = 2 \cdot 3 + 1$. The proof says that $n^2 = 2 (2k^2 + 2k) + 1$, and
 >
@@ -421,17 +505,17 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 > &= 49 \\
 > &= 7^2.
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
-> **Example 19 (An earlier proof that is direct)**  
+> **Example 21 (An earlier proof that is direct)**  
 >
 > [The proof that the sum of two even integers is even](#exm-proof) is a [direct proof](#def-direct-proof): it assumes that $a$ and $b$ are even, and it ends with “$a + b$ is even”.
 
 > **NOTE:**
 >
-> *Remark 6* (The shape of a direct proof). A direct proof ([Definition 11](#def-direct-proof)) of “if $P$, then $Q$” has this shape:
+> *Remark 7* (The shape of a direct proof). A direct proof ([Definition 12](#def-direct-proof)) of “if $P$, then $Q$” has this shape:
 >
 > > Suppose $P$.\
 > > $\vdots$\
@@ -441,28 +525,28 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> *Remark 7* (A direct proof covers both truth values of the hypothesis). A [direct proof](#def-direct-proof) of “if $P$, then $Q$” proves $P \Rightarrow Q$:
+> *Remark 8* (A direct proof covers both truth values of the hypothesis). A [direct proof](#def-direct-proof) of “if $P$, then $Q$” proves $P \Rightarrow Q$:
 >
 > - when $P$ is true, the [proof](#def-proof) shows that $Q$ is true;
 > - when $P$ is false, $P \Rightarrow Q$ is true without any proof, by the [definition of “implies”](../chapters/propositional-logic.llms.md#def-implies).
 
 > **NOTE:**
 >
-> *Remark 8* (A direct proof about every element starts from an arbitrary one). When a [statement](../chapters/propositional-logic.llms.md#def-proposition) is about [every](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), as in “for every [odd integer](../chapters/sets.llms.md#def-odd) $n$”, the [proof](#def-proof) starts from an arbitrary element: “Suppose $n$ is an odd integer.” Since the proof uses nothing else about $n$, the same steps work for every odd integer.
+> *Remark 9* (A direct proof about every element starts from an arbitrary one). When a [statement](../chapters/propositional-logic.llms.md#def-proposition) is about [every](../chapters/predicates-quantifiers.llms.md#def-universal-quantifier) [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), as in “for every [odd integer](../chapters/sets.llms.md#def-odd) $n$”, the [proof](#def-proof) starts from an arbitrary element: “Suppose $n$ is an odd integer.” Since the proof uses nothing else about $n$, the same steps work for every odd integer.
 
 > **NOTE:**
 >
-> **Exercise 4 (Divisors of divisors)** Let $a$, $b$ and $c$ be integers. Prove that if $a \mid b$ and $b \mid c$, then $a \mid c$.
+> **Exercise 5 (Divisors of divisors)** Let $a$, $b$ and $c$ be integers. Prove that if $a \mid b$ and $b \mid c$, then $a \mid c$.
 
 > **NOTE:**
 >
-> *Solution 4*. Suppose $a \mid b$ and $b \mid c$. By [Definition: Divides](../chapters/divisibility.llms.md#def-divides), $b = a j$ and $c = b k$ for some integers $j$ and $k$. Then $$c = b k = (a j) k = a (j k).$$ Since $j k$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $a \mid c$, by [Definition: Divides](../chapters/divisibility.llms.md#def-divides).
+> *Solution 5*. Suppose $a \mid b$ and $b \mid c$. By [Definition: Divides](../chapters/divisibility.llms.md#def-divides), $b = a j$ and $c = b k$ for some integers $j$ and $k$. Then $$c = b k = (a j) k = a (j k).$$ Since $j k$ is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), $a \mid c$, by [Definition: Divides](../chapters/divisibility.llms.md#def-divides).
 
 # 2 Writing proofs
 
 > **NOTE:**
 >
-> *Remark 9* (What a proof is for). The goal of a [proof](#def-proof) is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle in this section serves that goal.
+> *Remark 10* (What a proof is for). The goal of a [proof](#def-proof) is not just to convince yourself that a [result](#def-result) is true; it is to convince a *reader*, and to show them *why* it is true. Each principle in this section serves that goal.
 
 ## 2.1 Don’t skip steps
 
@@ -480,7 +564,7 @@ For each step, note the definition, [theorem](#def-theorem), or algebraic rule t
 
 > **NOTE:**
 >
-> **Exercise 5 (A proof with its reasons left out)** Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers). Here is a proof that if $a \mid b$, then $a \mid 5b$:
+> **Exercise 6 (A proof with its reasons left out)** Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers). Here is a proof that if $a \mid b$, then $a \mid 5b$:
 >
 > 1.  Suppose $a \mid b$.
 > 2.  Then $b = a k$ for some integer $k$.
@@ -492,7 +576,7 @@ For each step, note the definition, [theorem](#def-theorem), or algebraic rule t
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 6*.
 >
 > 2.  The definition of [divides](../chapters/divisibility.llms.md#def-divides), applied to $a \mid b$.
 > 3.  Algebra: the first equality substitutes $a k$ for $b$, and the second reorders and regroups the product, which the commutative and associative laws of multiplication allow.
@@ -509,7 +593,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 10* (Introduce each variable before using it).
+> *Remark 11* (Introduce each variable before using it).
 >
 > “Since $n$ is [even](../chapters/sets.llms.md#def-even-odd), $n = 2k$” breaks the [golden rule](#sec-golden-rule), because it never says what $k$ is.
 >
@@ -517,7 +601,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 11* (Give each thing its own name).
+> *Remark 12* (Give each thing its own name).
 >
 > If $m$ and $n$ are both [even](../chapters/sets.llms.md#def-even-odd), it is a mistake to write $m = 2k$ and $n = 2k$, which says that $m = n$. The reader must then guess which number $k$ stands for, so this breaks the [golden rule](#sec-golden-rule).
 >
@@ -525,7 +609,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 12* (Use a definition instead of restating it).
+> *Remark 13* (Use a definition instead of restating it).
 >
 > “Since $n$ is even, and an [even integer](../chapters/sets.llms.md#def-even-odd) is twice some [integer](../chapters/sets.llms.md#def-integers), there is an integer $k$ with $n = 2k$” makes a common mistake: it spends a clause on the [definition](#def-definition) itself. The reader knows the definition. The [proof](#def-proof) should show what the definition gives you here.
 >
@@ -533,7 +617,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 13* (Write logical connectives in words).
+> *Remark 14* (Write logical connectives in words).
 >
 > “$n$ is even $\land$ $m$ is [odd](../chapters/sets.llms.md#def-odd)” and “$n$ is even $\implies$ $n^2$ is even” make a common mistake: they mix symbols for [logical connectives](../chapters/propositional-logic.llms.md#def-logical-connective) into sentences.
 >
@@ -543,42 +627,42 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 14* (Entailment in propositional logic). [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) studies whether [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P_1, \ldots, P_n$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) a proposition $Q$. The variables are the basic propositions that $P_1, \ldots, P_n$ and $Q$ are built from, and each of them takes the value true or false. Make a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) with a row for every choice of those values, and a column for each of $P_1, \ldots, P_n$ and for $Q$. The answer is yes [exactly when](../chapters/propositional-logic.llms.md#def-iff) $Q$ is true in every row where all of $P_1, \ldots, P_n$ are true. So the answer does not depend on what the basic propositions say.
+> *Remark 15* (Entailment in propositional logic). [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) studies whether [propositions](../chapters/propositional-logic.llms.md#def-proposition) $P_1, \ldots, P_n$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) a proposition $Q$. The variables are the basic propositions that $P_1, \ldots, P_n$ and $Q$ are built from, and each of them takes the value true or false. Make a [truth table](../chapters/propositional-logic.llms.md#def-truth-table) with a row for every choice of those values, and a column for each of $P_1, \ldots, P_n$ and for $Q$. The answer is yes [exactly when](../chapters/propositional-logic.llms.md#def-iff) $Q$ is true in every row where all of $P_1, \ldots, P_n$ are true. So the answer does not depend on what the basic propositions say.
 
 > **NOTE:**
 >
-> **Example 20 (**$P$ and $P \Rightarrow Q$ entail $Q$)  
+> **Example 22 (**$P$ and $P \Rightarrow Q$ entail $Q$)  
 >
 > In [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), suppose $P$ is true and $P \Rightarrow Q$ is true. If $Q$ were false, then $P \Rightarrow Q$ would have a true $P$ and a false $Q$, so $P \Rightarrow Q$ would be false, which contradicts the assumption. So $Q$ is true. This holds whatever $P$ and $Q$ say, so $P$ and $P \Rightarrow Q$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) $Q$.
 
 > **NOTE:**
 >
-> *Remark 15* (Entailment in first-order logic). [First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) studies whether [propositions](../chapters/propositional-logic.llms.md#def-proposition) or [predicates](../chapters/propositional-logic.llms.md#def-predicate) $P_1, \ldots, P_n$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) a proposition or predicate $Q$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table) cannot always settle that question, because a variable can stand for any of the infinitely many [integers](../chapters/sets.llms.md#def-integers). A table with a row for every choice of values would then never end. A [proof](#def-proof) can cover every choice of values at once.
+> *Remark 16* (Entailment in first-order logic). [First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) studies whether [propositions](../chapters/propositional-logic.llms.md#def-proposition) or [predicates](../chapters/propositional-logic.llms.md#def-predicate) $P_1, \ldots, P_n$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) a proposition or predicate $Q$. A [truth table](../chapters/propositional-logic.llms.md#def-truth-table) cannot always settle that question, because a variable can stand for any of the infinitely many [integers](../chapters/sets.llms.md#def-integers). A table with a row for every choice of values would then never end. A [proof](#def-proof) of $Q$ from assumptions $P_1, \ldots, P_n$ covers every choice of values at once, because [its assumptions entail what it proves](#thm-proof-entails).
 
 > **NOTE:**
 >
-> **Example 21 (From “for all” to one element)**  
+> **Example 23 (From “for all” to one element)**  
 >
 > In [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic), let $P(x)$ be a [predicate](../chapters/propositional-logic.llms.md#def-predicate) about the [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) $S$, and let $a \in S$. The [propositions](../chapters/propositional-logic.llms.md#def-proposition) $\forall x \in S, P(x)$ and $a \in S$ [logically entail](../chapters/rules-of-inference.llms.md#def-logical-entailment) $P(a)$: if $P(x)$ is true for every element $x$ of $S$, then it is true for the element $a$. For example, $\forall x \in \mathbb{Z}, x^2 \ge 0$ logically entails $3^2 \ge 0$. [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) alone cannot express this [entailment](../chapters/rules-of-inference.llms.md#def-logical-entailment), because it has no way to refer to the elements of $S$.
 
 > **NOTE:**
 >
-> *Remark 16* (Why “first order”). The variables of [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
+> *Remark 17* (Why “first order”). The variables of [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) stand for [elements](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), so its [quantifiers](../chapters/predicates-quantifiers.llms.md#def-quantifier) range over those elements: $\forall x$ means “for every element $x$”. First-order logic has no variables for [predicates](../chapters/propositional-logic.llms.md#def-predicate), so it cannot say “for every predicate $P$”. The “order” counts these levels: elements come first, and predicates about elements come second.
 >
 > - [Second-order logic](https://en.wikipedia.org/wiki/Second-order_logic) adds variables for predicates, and quantifiers over them.
 > - [Higher-order logic](https://plato.stanford.edu/entries/logic-higher-order/) adds variables for predicates about predicates, and so on up.
 
 > **NOTE:**
 >
-> *Remark 17* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$: if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) can only state it as a schema: one separate [axiom](#def-axiom) for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
+> *Remark 18* (Induction as a second-order statement). [Proof by induction](../chapters/induction.llms.md#def-proof-by-induction), which a later chapter teaches, rests on a [statement](../chapters/propositional-logic.llms.md#def-proposition) about every [predicate](../chapters/propositional-logic.llms.md#def-predicate) $P$ about the [nonnegative integers](../chapters/sets.llms.md#def-nonnegative-integers), the numbers $0, 1, 2, \ldots$: if $P(0)$ is true, and $P(n)$ [implies](../chapters/propositional-logic.llms.md#def-implies) $P(n + 1)$ for every $n \in {\mathbb{Z}_{\geq 0}}$, then $P(n)$ is true for every $n \in {\mathbb{Z}_{\geq 0}}$. That statement quantifies over $P$, so it is a second-order statement. [First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) can only state it as a schema: one separate [axiom](#def-axiom) for each predicate that a formula can write down. Proof assistants such as [Lean](https://lean-lang.org) are built on a higher-order logic, so a Lean [theorem](#def-theorem) can quantify over predicates.
 
 > **NOTE:**
 >
-> **Definition 12 (Formal proof)** A **[formal proof](https://en.wikipedia.org/wiki/Formal_proof)** [\[11\]](#ref-wikipedia_formal_proof) is a [proof](#def-proof) written in propositional logic ([Definition: Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic)) or first-order logic ([Definition: First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic)) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its [propositions](../chapters/propositional-logic.llms.md#def-proposition) say.
+> **Definition 13 (Formal proof)** A **[formal proof](https://en.wikipedia.org/wiki/Formal_proof)** [\[14\]](#ref-wikipedia_formal_proof) is a [proof](#def-proof) written in propositional logic ([Definition: Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic)) or first-order logic ([Definition: First-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic)) in which each step is an assumption or follows from earlier steps by one rule taken from a fixed list of allowed rules, so that checking the proof needs no understanding of what its [propositions](../chapters/propositional-logic.llms.md#def-proposition) say.
 
 > **NOTE:**
 >
-> **Example 22 (A three-step formal proof)** Suppose the allowed rules include “from $P$ and $P \Rightarrow Q$, conclude $Q$”. Then this is a [formal proof](#def-formal-proof) of $Q$ from the assumptions $P$ and $P \Rightarrow Q$:
+> **Example 24 (A three-step formal proof)** Suppose the allowed rules include “from $P$ and $P \Rightarrow Q$, conclude $Q$”. Then this is a [formal proof](#def-formal-proof) of $Q$ from the assumptions $P$ and $P \Rightarrow Q$:
 >
 > 1.  $P$ (assumption)
 > 2.  $P \Rightarrow Q$ (assumption)
@@ -586,32 +670,32 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Remark 18* (Other logics). [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) and [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) are not the only logics. [Modal](#rem-modal-logic), [temporal](#rem-temporal-logic), [epistemic, dynamic](#rem-epistemic-dynamic-logic), and [intuitionistic](#rem-intuitionistic-logic) logic each add to or change one of them, and each has uses in [computer science](../index.llms.md#def-computer-science). This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.
+> *Remark 19* (Other logics). [Propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) and [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic) are not the only logics. [Modal](#rem-modal-logic), [temporal](#rem-temporal-logic), [epistemic, dynamic](#rem-epistemic-dynamic-logic), and [intuitionistic](#rem-intuitionistic-logic) logic each add to or change one of them, and each has uses in [computer science](../index.llms.md#def-computer-science). This course does not teach these other logics. Each name links to a remark that says what the logic adds and where to read a free introduction.
 
 > **NOTE:**
 >
-> *Remark 19* (Modal logic: necessarily and possibly). [Modal logic](https://plato.stanford.edu/entries/logic-modal/) adds two operators to [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic): $\Box p$, read “necessarily $p$”, and $\Diamond p$, read “possibly $p$”. The name comes from the *mode* in which a [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read $\Box$ in other ways.
+> *Remark 20* (Modal logic: necessarily and possibly). [Modal logic](https://plato.stanford.edu/entries/logic-modal/) adds two operators to [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic): $\Box p$, read “necessarily $p$”, and $\Diamond p$, read “possibly $p$”. The name comes from the *mode* in which a [proposition](../chapters/propositional-logic.llms.md#def-proposition) is true: necessarily, or only possibly. Temporal, epistemic, and dynamic logic are modal logics that read $\Box$ in other ways.
 
 > **NOTE:**
 >
-> *Remark 20* (Temporal logic: truth over time). [Temporal logic](https://plato.stanford.edu/entries/logic-temporal/) is a modal logic that reads the operators $\Box$ and $\Diamond$ as [statements](../chapters/propositional-logic.llms.md#def-proposition) about time, such as “$p$ is true from now on” and “$p$ will be true at some point”. [Model checking](https://en.wikipedia.org/wiki/Model_checking) tools state what a program or circuit must do in [linear temporal logic](https://en.wikipedia.org/wiki/Linear_temporal_logic), such as “every request is answered at some point”, and check that statement in every state the system can reach.
+> *Remark 21* (Temporal logic: truth over time). [Temporal logic](https://plato.stanford.edu/entries/logic-temporal/) is a modal logic that reads the operators $\Box$ and $\Diamond$ as [statements](../chapters/propositional-logic.llms.md#def-proposition) about time, such as “$p$ is true from now on” and “$p$ will be true at some point”. [Model checking](https://en.wikipedia.org/wiki/Model_checking) tools state what a program or circuit must do in [linear temporal logic](https://en.wikipedia.org/wiki/Linear_temporal_logic), such as “every request is answered at some point”, and check that statement in every state the system can reach.
 
 > **NOTE:**
 >
-> *Remark 21* (Epistemic and dynamic logic: knowledge and programs). Two more [modal logics](#rem-modal-logic) replace “necessarily” with other readings.
+> *Remark 22* (Epistemic and dynamic logic: knowledge and programs). Two more [modal logics](#rem-modal-logic) replace “necessarily” with other readings.
 >
 > - [Epistemic logic](https://plato.stanford.edu/entries/logic-epistemic/) reads $\Box p$ as “the agent knows $p$”. It is used to reason about what each computer in a network knows about the others.
 > - [Dynamic logic](https://plato.stanford.edu/entries/logic-dynamic/) gives one operator to each program $\alpha$: $[\alpha] p$ says that $p$ is true after every run of $\alpha$ that halts. It is used to prove that programs meet their specifications.
 
 > **NOTE:**
 >
-> *Remark 22* (Intuitionistic logic: proofs that build what they claim). [Intuitionistic logic](https://plato.stanford.edu/entries/logic-intuitionistic/) is not a modal logic. It drops the law of the excluded middle, the [tautology](../chapters/equivalence-negation.llms.md#def-tautology) $p \lor (\neg p)$, so a [proof](#def-proof) that some $x$ exists must name or build that $x$. A later chapter calls such a proof a [constructive proof](../chapters/iff-existence-disproof.llms.md#def-constructive-proof). The [Curry–Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence) matches its proofs with programs and its [propositions](../chapters/propositional-logic.llms.md#def-proposition) with the types of those programs, which ties it to the [functional programming](https://morrison-lab.github.io/ifp/) part of this course.
+> *Remark 23* (Intuitionistic logic: proofs that build what they claim). [Intuitionistic logic](https://plato.stanford.edu/entries/logic-intuitionistic/) is not a modal logic. It drops the law of the excluded middle, the [tautology](../chapters/equivalence-negation.llms.md#def-tautology) $p \lor (\neg p)$, so a [proof](#def-proof) that some $x$ exists must name or build that $x$. A later chapter calls such a proof a [constructive proof](../chapters/iff-existence-disproof.llms.md#def-constructive-proof). The [Curry–Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence) matches its proofs with programs and its [propositions](../chapters/propositional-logic.llms.md#def-proposition) with the types of those programs, which ties it to the [functional programming](https://morrison-lab.github.io/ifp/) part of this course.
 
 # 4 Proof by cases
 
 > **NOTE:**
 >
-> **Exercise 6 (Even for every integer)** Prove that $n^2 + n$ is even for every integer $n$.
+> **Exercise 7 (Even for every integer)** Prove that $n^2 + n$ is even for every integer $n$.
 >
 > > **TIP:**
 > >
@@ -619,7 +703,7 @@ When you read someone else’s proof, you want to be able to follow every step w
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 7*.
 >
 > Let $n$ be an [integer](../chapters/sets.llms.md#def-integers). Then $n^2 + n = n (n + 1)$. Every integer is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure), so one of these cases holds.
 >
@@ -667,23 +751,23 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> **Definition 13 (Proof by cases, proof by exhaustion)**  
+> **Definition 14 (Proof by cases, proof by exhaustion)**  
 >
-> A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[12\]](#ref-wiktionary_proof_by_exhaustion), [\[13\]](#ref-wikipedia_proof_by_exhaustion).
+> A **proof by cases**, also called a **proof by exhaustion**, of a [proposition](../chapters/propositional-logic.llms.md#def-proposition) $Q$ is a [proof](#def-proof) that lists [propositions](../chapters/propositional-logic.llms.md#def-proposition) $C_1, \ldots, C_k$, the *cases*, shows that at least one of them is true, and proves $C_i \Rightarrow Q$ for each $i$ [\[15\]](#ref-wiktionary_proof_by_exhaustion), [\[16\]](#ref-wikipedia_proof_by_exhaustion).
 
 > **NOTE:**
 >
-> Trefor Bazett splits a proof into cases in [Proof by Division Into Cases](https://www.youtube.com/watch?v=2A-EaY78bwc) (6 min) [\[8\]](#ref-bazettdiscrete).
+> Trefor Bazett splits a proof into cases in [Proof by Division Into Cases](https://www.youtube.com/watch?v=2A-EaY78bwc) (6 min) [\[11\]](#ref-bazettdiscrete).
 >
-> Luvreet Sangha writes proofs by cases in [1.8.1 Proof by Cases](https://www.youtube.com/watch?v=2Xc6px4AsVU) (9 min) [\[9\]](#ref-sangha2024discrete).
+> Luvreet Sangha writes proofs by cases in [1.8.1 Proof by Cases](https://www.youtube.com/watch?v=2Xc6px4AsVU) (9 min) [\[12\]](#ref-sangha2024discrete).
 
 > **NOTE:**
 >
-> **Example 23 (Two cases)** [Solution 6](#sol-consecutive-product) is a proof by cases ([Definition 13](#def-proof-by-cases)): every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so its two cases cover every integer $n$.
+> **Example 25 (Two cases)** [Solution 7](#sol-consecutive-product) is a proof by cases ([Definition 14](#def-proof-by-cases)): every integer is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so its two cases cover every integer $n$.
 
 > **NOTE:**
 >
-> **Example 24 (The square of a real number is nonnegative)**  
+> **Example 26 (The square of a real number is nonnegative)**  
 >
 > Claim: for every [real number](../chapters/sets.llms.md#def-real-numbers) $x$, $x^2 \ge 0$.
 >
@@ -697,20 +781,20 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> **Exercise 7 (Larger plus smaller)** For real numbers $x$ and $y$, let $\max(x, y)$ be the larger of $x$ and $y$ and $\min(x, y)$ the smaller (both equal $x$ when $x = y$). Prove that $\max(x, y) + \min(x, y) = x + y$.
+> **Exercise 8 (Larger plus smaller)** For real numbers $x$ and $y$, let $\max(x, y)$ be the larger of $x$ and $y$ and $\min(x, y)$ the smaller (both equal $x$ when $x = y$). Prove that $\max(x, y) + \min(x, y) = x + y$.
 
 > **NOTE:**
 >
-> *Solution 7*. Let $x$ and $y$ be real numbers. Either $x \le y$ or $y \le x$. Both sides of the equation stay the same when $x$ and $y$ are swapped, so without loss of generality, suppose $x \le y$. Then $\max(x, y) = y$ and $\min(x, y) = x$, so $$\max(x, y) + \min(x, y) = y + x = x + y.$$
+> *Solution 8*. Let $x$ and $y$ be real numbers. Either $x \le y$ or $y \le x$. Both sides of the equation stay the same when $x$ and $y$ are swapped, so without loss of generality, suppose $x \le y$. Then $\max(x, y) = y$ and $\min(x, y) = x$, so $$\max(x, y) + \min(x, y) = y + x = x + y.$$
 
 > **NOTE:**
 >
-> *Remark 23* (Without loss of generality). [Solution 7](#sol-max-min) is a proof by cases ([Definition 13](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
+> *Remark 24* (Without loss of generality). [Solution 8](#sol-max-min) is a proof by cases ([Definition 14](#def-proof-by-cases)) with two cases, $x \le y$ and $y \le x$. The proof of the second case is the proof of the first with the names $x$ and $y$ swapped, which changes neither side of the equation. “Without loss of generality, suppose $x \le y$” says this, and writes out only the first case. Use it only when the other cases really are the same proof with names changed.
 
 > **NOTE:**
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers direct proof in Chapter 4, then proof by contrapositive and by contradiction in Chapters 5 and 6.
-> - Velleman [\[14\]](#ref-velleman2019prove) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
+> - Velleman [\[17\]](#ref-velleman2019prove) is a structured introduction to proof techniques such as [direct proof](#def-direct-proof), [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), and induction.
 > - Daniel Solow’s [*How to Read and Do Proofs*](https://faculty.weatherhead.case.edu/dxs8/htradp.html) (6th ed., Wiley, 2014) teaches how to start a proof you have not seen before: how to choose a technique from the form of the statement, and how to work forward from the hypothesis and backward from the conclusion.
 
 > **NOTE:**
@@ -721,7 +805,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> - Barker-Plummer et al. [\[15\]](#ref-barkerplummer2011language) treats [proofs](#def-proof) as [formal proofs](#def-formal-proof) in [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) and [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic).
+> - Barker-Plummer et al. [\[18\]](#ref-barkerplummer2011language) treats [proofs](#def-proof) as [formal proofs](#def-formal-proof) in [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic) and [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic).
 > - [Lean](https://lean-lang.org) is a programming language and proof assistant, in which a computer checks every step of a formal proof. Its official tutorial, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), teaches how to state and prove theorems in it. Its companion, David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), teaches Lean as a programming language, for readers who already program.
 
 > **NOTE:**
@@ -730,7 +814,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[14\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
+> - Daniel Velleman’s [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/), free online, works the proofs of Velleman [\[17\]](#ref-velleman2019prove) in Lean, from logic and sets to relations, functions, induction and number theory.
 > - Jeremy Avigad, Joseph Hua, Robert Lewis and Floris van Doorn’s [*Logic and Proof*](https://leanprover-community.github.io/logic_and_proof/), free online, teaches [propositional logic](../chapters/propositional-logic.llms.md#def-propositional-logic), [first-order logic](../chapters/predicates-quantifiers.llms.md#def-first-order-logic), sets, relations, functions and induction, first on paper and then in Lean.
 
 > **NOTE:**
@@ -746,7 +830,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 >
 > Several optional, free browser games ask you to prove [theorems](#def-theorem) in Lean, with nothing to install. They run on the same server as the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4).
 >
-> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[14\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
+> - [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) by the author of the book Velleman [\[17\]](#ref-velleman2019prove) covers the [union](../chapters/set-operations.llms.md#def-union), [intersection](../chapters/set-operations.llms.md#def-intersection) and [complement](../chapters/set-operations.llms.md#def-complement) of [sets](../chapters/sets.llms.md#def-set).
 > - [A Lean Intro to Logic](https://adam.math.hhu.de/g/trequetrum/lean4game-logic) teaches constructive logic by introducing and eliminating each [logical connective](../chapters/propositional-logic.llms.md#def-logical-connective), first with terms and then with tactics.
 
 > **NOTE:**
@@ -804,16 +888,17 @@ flowchart TB
 - [Definition 1 (Definition)](#def-definition)
 - [Definition 2 (Axiom)](#def-axiom)
 - [Definition 3 (Proof)](#def-proof)
-- [Definition 4 (Derivation)](#def-derivation)
-- [Definition 5 (Result)](#def-result)
-- [Definition 6 (Theorem)](#def-theorem)
-- [Definition 7 (Lemma)](#def-lemma)
-- [Definition 8 (Corollary)](#def-corollary)
-- [Definition 9 (Equivalent definitions)](#def-equivalent-definitions)
-- [Definition 10 (Conjecture)](#def-conjecture)
-- [Definition 11 (Direct proof)](#def-direct-proof)
-- [Definition 12 (Formal proof)](#def-formal-proof)
-- [Definition 13 (Proof by cases, proof by exhaustion)](#def-proof-by-cases)
+- [Definition 4 (Temporary assumption)](#def-temporary-assumption)
+- [Definition 5 (Derivation)](#def-derivation)
+- [Definition 6 (Result)](#def-result)
+- [Definition 7 (Theorem)](#def-theorem)
+- [Definition 8 (Lemma)](#def-lemma)
+- [Definition 9 (Corollary)](#def-corollary)
+- [Definition 10 (Equivalent definitions)](#def-equivalent-definitions)
+- [Definition 11 (Conjecture)](#def-conjecture)
+- [Definition 12 (Direct proof)](#def-direct-proof)
+- [Definition 13 (Formal proof)](#def-formal-proof)
+- [Definition 14 (Proof by cases, proof by exhaustion)](#def-proof-by-cases)
 
 # References
 
@@ -827,53 +912,65 @@ Wiktionary contributors, “Definition — Wiktionary, the free dictionary.” 2
 
 \[3\]
 
-Wikipedia contributors, “Mathematical proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mathematical_proof>
+Wiktionary contributors, “Proof — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof>
 
 \[4\]
 
-Wikipedia contributors, “Theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Theorem>
+Open Logic Project, “Rules and derivations.” The Open Logic Text, 2026. Available: <https://github.com/OpenLogicProject/OpenLogic/blob/master/content/first-order-logic/axiomatic-deduction/rules-and-proofs.tex>
 
 \[5\]
 
-Wikipedia contributors, “Lemma (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Lemma_(mathematics)>
+F. J. Pelletier and A. Hazen, “Natural deduction systems in logic.” The Stanford Encyclopedia of Philosophy, 2021. Available: <https://plato.stanford.edu/entries/natural-deduction/>
 
 \[6\]
 
-Wikipedia contributors, “Corollary — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Corollary>
+Open Logic Project, “Soundness.” The Open Logic Text, 2026. Available: <https://github.com/OpenLogicProject/OpenLogic/blob/master/content/first-order-logic/axiomatic-deduction/soundness.tex>
 
 \[7\]
 
-Wikipedia contributors, “Direct proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Direct_proof>
+Wikipedia contributors, “Theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Theorem>
 
 \[8\]
 
-T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
+Wikipedia contributors, “Lemma (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Lemma_(mathematics)>
 
 \[9\]
 
-L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
+Wikipedia contributors, “Corollary — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Corollary>
 
 \[10\]
 
-T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 2010: Video lectures.” MIT OpenCourseWare, 2010. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>
+Wikipedia contributors, “Direct proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Direct_proof>
 
 \[11\]
 
-Wikipedia contributors, “Formal proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Formal_proof>
+T. Bazett, “Discrete math (full course: Sets, logic, proofs, probability, graph theory, etc).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS>
 
 \[12\]
 
-Wiktionary contributors, “Proof by exhaustion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof_by_exhaustion>
+L. Sangha, “Discrete math (full course), math 51, santa clara university.” YouTube playlist, 2024. Available: <https://www.youtube.com/playlist?list=PLShth7hrtLHOsT1pv0cvxP00rq1m6vETw>
 
 \[13\]
 
-Wikipedia contributors, “Proof by exhaustion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_exhaustion>
+T. Leighton and M. van Dijk, “6.042J mathematics for computer science, fall 2010: Video lectures.” MIT OpenCourseWare, 2010. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/video_galleries/video-lectures/>
 
 \[14\]
 
-D. J. Velleman, *How to prove it: A structured approach*, 3rd ed. Cambridge University Press, 2019. doi: [10.1017/9781108539890](https://doi.org/10.1017/9781108539890).
+Wikipedia contributors, “Formal proof — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Formal_proof>
 
 \[15\]
+
+Wiktionary contributors, “Proof by exhaustion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/proof_by_exhaustion>
+
+\[16\]
+
+Wikipedia contributors, “Proof by exhaustion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Proof_by_exhaustion>
+
+\[17\]
+
+D. J. Velleman, *How to prove it: A structured approach*, 3rd ed. Cambridge University Press, 2019. doi: [10.1017/9781108539890](https://doi.org/10.1017/9781108539890).
+
+\[18\]
 
 D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 
