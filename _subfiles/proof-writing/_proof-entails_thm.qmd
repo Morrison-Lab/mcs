@@ -1,0 +1,62 @@
+::: {#thm-proof-entails}
+#### The assumptions of a proof entail what it proves
+
+Suppose that $Q$ has a [proof](#def-proof) from assumptions $\dsn{P}$,
+where
+
+- each [axiom](#def-axiom), [definition](#def-definition), and previously proved [proposition](#def-proposition) it uses is true,
+- each rule gives a [logical consequence](#def-logical-entailment) of the [statements](#def-proposition) it starts from, and
+- each variable has one value in the whole proof.
+
+Then the assumptions [logically entail](#def-logical-entailment) what the proof proves:
+
+$$\dsn{P} \models Q.$$ {#eq-proof-entails}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+#### Choose values that make the assumptions true
+
+Choose any values for the variables that make all of $\dsn{P}$ true.
+Read every [statement](#def-proposition) in the [proof](#def-proof) at these values.
+
+We show that every statement in the proof is true, from the first to the last.
+The last statement is $Q$,
+so $Q$ is true for the chosen values.
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+#### Each statement in the proof is true
+
+Suppose that every earlier [statement](#def-proposition) in the [proof](#def-proof) is true.
+
+- An assumption is true by the choice of values.
+- An [axiom](#def-axiom), a [definition](#def-definition), or a [proposition](#def-proposition) proved earlier is true,
+  as we supposed.
+- A consequence of earlier statements by a rule is true,
+  since those statements are true and [logically entail](#def-logical-entailment) it.
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+#### A temporary assumption still gives a true implication
+
+One kind of [statement](#def-proposition) remains:
+[$A \Rightarrow B$](#def-implication), after an inner [proof](#def-proof) of $B$ from $A$ and earlier statements.
+Suppose that every earlier statement is true.
+
+- If $A$ is true,
+  then so is everything that the inner proof assumes.
+  By the same reasoning, its last statement, $B$, is true,
+  and so is $A \Rightarrow B$.
+- If $A$ is false,
+  then [$A \Rightarrow B$](#def-implies) is true.
+
+:::

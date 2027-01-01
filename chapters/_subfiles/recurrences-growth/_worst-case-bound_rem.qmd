@@ -1,0 +1,18 @@
+::: {#rem-worst-case-bound}
+#### The worst case is not an upper bound
+<!-- one-point-remark-ok: the list separates the two questions that the title says are different -->
+
+The [running time](#def-running-time) $T(n)$ is the largest number of steps on any [input](#def-argument) of size $n$,
+so it is also called the worst-case running time.
+The worst case and an [upper bound](#def-big-o) answer different questions:
+
+- **Which [function](#def-function) are we measuring?**
+  The worst case $T$ and the [best case](#def-best-case) $B$ are two functions of $n$.
+- **What do we know about how fast that function grows?**
+  [Big-O](#def-big-o) gives an upper bound, [big-Omega](#def-big-omega) gives a [lower bound](#def-big-omega),
+  and [big-Theta](#def-big-theta) gives both.
+
+Each kind of bound can describe either function,
+so a lower bound on the worst case says nothing about the best case.
+
+:::

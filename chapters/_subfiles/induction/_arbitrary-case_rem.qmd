@@ -1,0 +1,16 @@
+::: {#rem-arbitrary-case}
+#### Start from an arbitrary case of the larger size
+<!-- one-point-remark-ok: the closing sentence says why the order of the steps matters -->
+
+When $P(n)$ is a claim about every object of size $n$,
+write the inductive step in this order:
+
+1. Take an arbitrary object of size $k + 1$.
+2. Remove a part, so that an object of size $k$ is left.
+3. Use the [induction hypothesis](#def-proof-by-induction) on what is left.
+4. Put the part back, and show that the claim holds for the whole object.
+
+A step that instead starts from an object of size $k$ and adds a part
+also has to show that every object of size $k + 1$ can be built in that way.
+
+:::
