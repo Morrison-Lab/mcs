@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:46:43 (PST)
+Last modified: 2027-01-01 10:23:41 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.
 

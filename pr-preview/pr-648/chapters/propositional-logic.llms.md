@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2027-01-01 09:46:43 (PST)
+Last modified: 2027-01-01 10:23:41 (PST)
 
 > **NOTE:**
 >
@@ -442,7 +442,7 @@ Many claims in math begin with “if”. Before we define that form, we ask when
 
 > **NOTE:**
 >
-> **Exercise 12 (Four cards and a rule)** Each of these four cards has a letter on one side and a number on the other. You see one side of each:
+> **Exercise 12 (Four cards and a rule)** Each of four cards has a letter on one side and a number on the other. You see one side of each:
 >
 > > **E**   **K**   **4**   **7**
 >
@@ -450,15 +450,15 @@ Many claims in math begin with “if”. Before we define that form, we ask when
 >
 > > If a card has a vowel on one side, then it has an [even](../chapters/sets.llms.md#def-even-odd) number on the other side.
 >
-> You want to find out whether the claim is true by turning over as few cards as you can. You must choose the cards before you turn any of them over.
+> You must choose your cards before you turn any over.
 >
-> Which cards must you turn over?
+> Which cards must you turn over to test the claim?
 
 > **NOTE:**
 >
-> *Solution 12*. Turn over E and $7$. Only a card with a vowel and an [odd](../chapters/sets.llms.md#def-even-odd) number breaks the rule. E is a vowel, so the number behind it could be odd. $7$ is odd, so the letter behind it could be a vowel.
+> *Solution 12*. Turn over E and $7$. Only a card with a vowel and an [odd](../chapters/sets.llms.md#def-even-odd) number breaks the rule. The number behind E could be odd, and the letter behind $7$ could be a vowel.
 >
-> The card that shows K cannot break the rule, because K is not a vowel. The card that shows $4$ cannot break it either, because $4$ is even: the rule does not say that a card with an even number has a vowel. Choosing E and $4$ is a common mistake, which reads the rule as if it also said that every card with an even number has a vowel.
+> The card that shows K cannot break the rule, because K is not a vowel. The card that shows $4$ cannot break it either, because $4$ is even: the rule does not say that a card with an even number has a vowel. Choosing E and $4$ is a mistake, because it reads the rule backward.
 >
 > Peter Wason wrote this kind of puzzle in 1966, and fewer than 1 in 10 of the people in his study solved it [\[27\]](#ref-wikipedia_wason_selection_task).
 
@@ -652,11 +652,9 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 >
 > **Exercise 18 (The laser cutter)**  
 >
-> A workshop has this rule:
+> A workshop has this rule: “You may use the laser cutter only if you passed the safety course.”
 >
-> > You may use the laser cutter only if you have passed the safety course.
->
-> Let $L$ be “you may use the laser cutter” and let $S$ be “you have passed the safety course”.
+> Let $L$ be “you may use it” and $S$ be “you passed the course”.
 >
 > Which says the same as the rule?
 >
@@ -669,9 +667,9 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 >
 > *Solution 18*. (c). The rule is broken only when someone may use the cutter and has not passed the course, which is the one case where $L \Rightarrow S$ is false.
 >
-> - Choice (a) is the [converse](#def-converse). It promises the cutter to everyone who passes, and the rule does not: the workshop may ask for more, such as a fee.
+> - Choice (a) is the [converse](#def-converse). It promises the cutter to everyone who passes, but the workshop may ask for more, such as a fee.
 > - Choice (b) makes that same promise in other words: it is false only when someone has passed the course and may not use the cutter.
-> - Choice (d) says that you have passed and may use the cutter, but the rule holds for people who have done neither.
+> - Choice (d) says that you have passed and may use the cutter, and the rule says neither.
 
 > **NOTE:**
 >
