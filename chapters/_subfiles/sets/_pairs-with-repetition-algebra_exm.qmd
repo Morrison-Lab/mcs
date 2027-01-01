@@ -1,0 +1,25 @@
+::: {#exm-pairs-with-repetition-algebra}
+#### Adding the two counts of choices with repeats
+
+<!-- no-figure: algebra on one formula; nothing to plot -->
+
+In a [set](#def-set) with $N$ [elements](#def-element),
+@thm-binomial-two counts $\frac{N(N - 1)}{2}$ choices of two different elements.
+Another $N$ choices take one element twice.
+Their sum is the one that @sol-pairs-with-repetition uses:
+
+$$
+\begin{aligned}
+\frac{N(N - 1)}{2} + N
+&= \frac{N(N - 1)}{2} + \frac{2N}{2}
+&& \text{writing } N = \tfrac{2N}{2} \\
+&= \frac{N(N - 1) + 2N}{2}
+&& \text{adding the fractions} \\
+&= \frac{N((N - 1) + 2)}{2}
+&& \text{factoring out } N \\
+&= \frac{N(N + 1)}{2}
+&& \text{adding } -1 + 2
+\end{aligned}
+$$ {#eq-pairs-with-repetition-algebra}
+
+:::

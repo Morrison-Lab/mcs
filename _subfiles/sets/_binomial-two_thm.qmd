@@ -8,15 +8,19 @@ $$\binomial{n}{2} = \frac{n(n - 1)}{2}$$
 
 :::
 
-::: proof
+{{< slidebreak >}}
 
-Let $A$ be a [finite set](#def-finite-set) with $n$ elements.
+::: proof
+#### Counting the choices of two in order
+
+Let $A$ be a [set](#def-set) with $n$ [elements](#def-element).
+Then $A$ has $\binomial{n}{2}$ [subsets](#def-subset) with $2$ elements.
 Count the [ordered pairs](#def-ordered-pair) $(a, b)$ with $a \in A$, $b \in A$ and $a \neq b$.
 There are $n$ choices for $a$,
 and for each of them there are $n - 1$ choices for $b$,
-so there are $n(n - 1)$ such pairs.
+so there are $n(n - 1)$ choices of $(a, b)$.
 
-The [set](#def-set) $\set{a, b}$ is a [subset](#def-subset) of $A$ with $2$ elements,
+The [set](#def-set) $\set{a, b}$ is a subset of $A$ with $2$ elements,
 and it equals $\set{b, a}$.
 So each $2$-element subset of $A$ comes from exactly two of these ordered pairs,
 namely $(a, b)$ and $(b, a)$.

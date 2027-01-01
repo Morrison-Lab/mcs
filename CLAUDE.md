@@ -159,7 +159,7 @@ Key points:
   Always leave a blank line before a markdown bullet list (especially in `.qmd` files).
 - **Code chunks**: HTML output folds code by default: `_quarto-website.yml` sets `code-fold: true` (with `code-tools: true`, so readers can show all code at once), as rme does.
   Keep the default when the *output* (plot, table) is the point and the code is incidental.
-  Set `#| code-fold: false` on tutorial code, short examples, code that is the main focus, and chunks where the console output is the main content.
+  Set `#| code-fold: show` on tutorial code, short examples, code that is the main focus, and chunks where the console output is the main content.
 - **R style**: respect `.lintr.R`.
   Run `lintr::lint_dir()` before declaring R changes done.
 - **Navigation**: `_quarto-website.yml` defines a docked sidebar because `page-navigation: true` builds its previous/next links from the sidebar.
@@ -183,6 +183,9 @@ Key points:
   Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`).
   Update the wordlist instead of disabling the check.
+  That check reads only `DESCRIPTION`, `man/`, `vignettes/`, and the Markdown files at the root.
+  `check-typos.yml` covers the pages: it flags known misspellings on the lines a pull request adds.
+  A word that it misreads goes in `_typos.toml`.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`).
   Fix the flagged source rather than relaxing the check.

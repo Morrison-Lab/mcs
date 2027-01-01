@@ -82,7 +82,8 @@ Review a derivation against it, not against the forward-reference rule.
 
 HTML output folds code by default: `_quarto-website.yml` sets `code-fold: true` (with `code-tools: true`, so readers can show all code at once), as rme does.
 This allows readers to focus on the narrative and results while still having the option to view the code if they want to.
-Set `#| code-fold: false` on a chunk when readers should see its code without clicking.
+Set `#| code-fold: show` on a chunk when readers should see its code without clicking.
+Never set `code-fold: false` on an executed chunk: `show` opens the code too and keeps the fold toggle, and [gha's `check-code-fold`](https://morrison-lab.github.io/gha/reference/check-code-fold.html) fails on `false`.
 
 **When to keep the default (folded):**
 
@@ -91,7 +92,7 @@ Set `#| code-fold: false` on a chunk when readers should see its code without cl
 - Long or complex code that would distract from the narrative
 - Code that generates output (plots, tables, results) that readers need to see
 
-**When to set `#| code-fold: false`:**
+**When to set `#| code-fold: show`:**
 
 - Tutorial code where readers need to learn the syntax
 - Short, simple examples that are part of the explanation
@@ -102,7 +103,7 @@ Set `#| code-fold: false` on a chunk when readers should see its code without cl
 
 ````markdown
 ```{{r}}
-#| code-fold: false
+#| code-fold: show
 
 x <- c(1, 2, 3)
 mean(x)
