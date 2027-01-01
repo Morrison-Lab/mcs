@@ -1,7 +1,6 @@
 # Builds the prerequisite graph of the definitions and results
-# (tools/build_dependency_graph.py) and lists any cycle in the job log.
-# Report-only until the one known cycle is broken (mcs#634);
-# then remove `fail-on-cycle: false` so that a cycle fails the PR.
+# (tools/build_dependency_graph.py) and fails on a cycle,
+# which is a set of definitions that depend on one another.
 name: Check Dependency Graph
 
 on:
@@ -22,5 +21,3 @@ jobs:
     permissions:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-dependency-graph.yml@v3
-    with:
-      fail-on-cycle: false
