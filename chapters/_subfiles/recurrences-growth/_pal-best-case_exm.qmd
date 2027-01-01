@@ -1,0 +1,75 @@
+::: {#exm-pal-best-case}
+#### The best and worst cases of `pal`
+
+By @exm-pal-running-time, the worst case of `pal` is $T(n) = \floor{n / 2} + 1$ calls.
+It has an [upper bound](#def-big-o), $T(n) = O(n)$, by @exm-pal-big-o.
+It also has a [lower bound](#def-big-omega), $T(n) = \Omega(n)$,
+because $\floor{n / 2} + 1 > n / 2$ for every [positive integer](#def-positive-integer) $n$.
+So $T(n) = \Theta(n)$.
+
+In the [best case](#def-best-case), `pal` returns without calling itself.
+It does so for every [string](#def-string) with $n \le 1$,
+and for a string of any size $n \ge 2$ whose first and last symbols differ, such as `ab`.
+So $B(n) = 1$ for every $n$, and $B(n) = \Theta(1)$.
+The best case is not the smallest [input](#def-argument):
+there is a best case for each size $n$.
+@fig-pal-best-case plots both [functions](#def-function).
+
+::: {#fig-pal-best-case}
+
+```{r}
+#| label: pal-best-case-plot
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two sets of points over n from 1 to 12. The worst case T(n), in
+#|   orange, rises by one at every even n, from 1 at n = 1 to 7 at
+#|   n = 12. The best case B(n), in blue, stays at 1.
+
+sizes <- 1:12
+cases <- rbind(
+  data.frame(n = sizes, calls = sizes %/% 2 + 1, case = "Worst case, T(n)"),
+  data.frame(n = sizes, calls = 1, case = "Best case, B(n)")
+)
+cases$case <- factor(cases$case, levels = unique(cases$case))
+
+best_case_plot <- ggplot2::ggplot(cases) +
+  ggplot2::aes(x = n, y = calls, colour = case, shape = case) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_colour_manual(
+    values = c("Worst case, T(n)" = "#D55E00", "Best case, B(n)" = "#0072B2")
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(2, 12, by = 2) # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    breaks = 1:7, # check-unexplained-choices: allow
+    limits = c(0, 7)
+  ) +
+  ggplot2::labs(
+    x = "Length of the string, n", y = "Calls", colour = NULL, shape = NULL
+  ) +
+  ggplot2::theme_minimal()
+
+best_case_plot
+```
+
+The largest and smallest numbers of calls of `pal` on a [string](#def-string) of $n$ symbols.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: pal-best-case-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

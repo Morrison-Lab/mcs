@@ -1,0 +1,13 @@
+::: {#def-best-case}
+#### Best-case running time
+
+Fix, for an [algorithm](#def-algorithm), the size of an [input](#def-argument) and what one step is (@rem-size-step).
+Let $s(x)$ be the number of steps that the algorithm takes on the input $x$.
+The **best-case running time** of the algorithm is the [function](#def-function) $B$
+whose value $B(n)$ is the smallest number of steps that the algorithm takes on any input of size $n$ [@wikipedia_best_worst_average_case]:
+
+$$
+B(n) = \min \set{s(x) : x \text{ is an input of size } n}.
+$$ {#eq-best-case}
+
+:::
