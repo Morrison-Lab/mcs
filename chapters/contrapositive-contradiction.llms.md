@@ -6,7 +6,7 @@ Proving a statement by way of its negation
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -31,14 +31,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Contrapositive Proof” and “Proof by Contradiction”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. These come from those notes:
+> Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “[Contrapositive](#def-contrapositive) [Proof](../chapters/direct-proof.llms.md#def-proof)” and “[Proof by Contradiction](#def-proof-by-contradiction)”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. These come from those notes:
 >
 > - the human and mammal illustration of a contrapositive;
-> - the example of a product not divisible by $5$;
-> - the truth table showing why a proof by contradiction works;
-> - the outlines of a proof by contrapositive, a proof by contradiction, and a proof of a conditional by contradiction;
-> - the definition and examples of a prime number, and the fact that every integer above one has a prime divisor (the proof here is new);
-> - the statement that $\sqrt{2}$ is irrational (the proof here is different);
+> - the example of a product not [divisible](../chapters/divisibility.llms.md#def-divides) by $5$;
+> - the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) showing why a proof by contradiction works;
+> - the outlines of a [proof by contrapositive](#def-proof-by-contrapositive), a proof by contradiction, and a proof of a [conditional](../chapters/propositional-logic.llms.md#def-implication) by [contradiction](#def-proof-by-contradiction);
+> - the fact that every [integer](../chapters/sets.llms.md#def-integers) above one has a [prime](../chapters/divisibility.llms.md#def-prime) divisor (the proof here is new);
+> - the [statement](../chapters/propositional-logic.llms.md#def-proposition) that $\sqrt{2}$ is [irrational](#def-irrational-numbers) (the proof here is different);
 > - Euclid’s proof that there are infinitely many primes.
 >
 > The sections follow the order of those notes, and the section on [choosing a method](#sec-choosing-method) is new. The exercises are new.
@@ -453,33 +453,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Prime number)** An [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/sets.llms.md#def-positive-integer) other than $1$ and $n$ [divides](../chapters/divisibility.llms.md#def-divides) it [\[11\]](#ref-wikipedia_prime_number).
-
-> **NOTE:**
->
-> **Example 12 (Primes and non-primes)**  
->
-> - $7$ is [prime](#def-prime): none of $2$, $3$, $4$, $5$ and $6$ [divides](../chapters/divisibility.llms.md#def-divides) $7$, and no [integer](../chapters/sets.llms.md#def-integers) above $7$ does, so its only positive divisors are $1$ and $7$. The primes below $15$ are $2$, $3$, $5$, $7$, $11$ and $13$.
-> - $9$ is not prime, because $3$ divides $9$.
-> - $1$ is not prime, because the definition requires $n \ge 2$.
-
-> **NOTE:**
->
-> **Exercise 8 (Allowing a fraction in the definition of divides)** The definition of [divides](../chapters/divisibility.llms.md#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/sets.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
->
-> Under that rule, which integers would be [prime](#def-prime)?
-
-> **NOTE:**
->
-> *Solution 8*. No [integer](../chapters/sets.llms.md#def-integers) would be [prime](#def-prime).
->
-> Every integer $a \ne 0$ would [divide](../chapters/divisibility.llms.md#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
->
-> Under that rule, “$a$ divides $b$” would say only that $a \ne 0$ or $b = 0$. Requiring $c$ to be an integer is what gives the definition of divides, and the definition of prime built on it, something to say.
-
-> **NOTE:**
->
-> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$, some [prime](#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
+> **Theorem 5 (Every integer above one has a prime divisor)** For every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$, some [prime](../chapters/divisibility.llms.md#def-prime) $p$ [divides](../chapters/divisibility.llms.md#def-divides) $n$:
 >
 > $$p \mid n.
 > \tag{1}$$
@@ -490,11 +464,11 @@ flowchart TB
 >
 > *Proof*. Let $n \ge 2$ be an integer, and let $D$ be the set of integers $d \ge 2$ with $d \mid n$. Since $n = n \cdot 1$, $n \mid n$, so $n$ is an element of $D$. So $D$ is a set of positive integers with at least one element, and by [Remark 5](#rem-well-ordering) it has a smallest element. Let $p$ be that smallest element.
 >
-> Suppose, for contradiction, that $p$ is not prime. Then by [Definition 5](#def-prime) some positive integer $c$ other than $1$ and $p$ divides $p$: $p = c k$ for some integer $k$. Since $p > 0$ and $c > 0$, $k > 0$, so $k \ge 1$ and $p = c k \ge c$. Since $c \ne 1$, $c \ge 2$. Since $c \ne p$, $c < p$. Since $c \mid p$ and $p \mid n$, [Solution](../chapters/direct-proof.llms.md#sol-divides-transitive) gives $c \mid n$, so $c$ is an element of $D$ that is smaller than $p$. That contradicts the choice of $p$ as the smallest element of $D$. So $p$ is prime, and $p \mid n$.
+> Suppose, for contradiction, that $p$ is not prime. Then by [Definition: Prime number](../chapters/divisibility.llms.md#def-prime) some positive integer $c$ other than $1$ and $p$ divides $p$: $p = c k$ for some integer $k$. Since $p > 0$ and $c > 0$, $k > 0$, so $k \ge 1$ and $p = c k \ge c$. Since $c \ne 1$, $c \ge 2$. Since $c \ne p$, $c < p$. Since $c \mid p$ and $p \mid n$, [Solution](../chapters/direct-proof.llms.md#sol-divides-transitive) gives $c \mid n$, so $c$ is an element of $D$ that is smaller than $p$. That contradicts the choice of $p$ as the smallest element of $D$. So $p$ is prime, and $p \mid n$.
 
 > **NOTE:**
 >
-> **Theorem 6 (There are infinitely many primes)** There are infinitely many prime numbers ([Definition 5](#def-prime)) [\[12\]](#ref-wikipedia_euclids_theorem).
+> **Theorem 6 (There are infinitely many primes)** There are infinitely many prime numbers ([Definition: Prime number](../chapters/divisibility.llms.md#def-prime)) [\[11\]](#ref-wikipedia_euclids_theorem).
 
 > **NOTE:**
 >
@@ -518,12 +492,12 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 13 (The number** $N$ in the proof) The proof of [Theorem 6](#thm-infinitely-many-primes) does not claim that $N$ is prime.
+> **Example 12 (The number** $N$ in the proof) The proof of [Theorem 6](#thm-infinitely-many-primes) does not claim that $N$ is prime.
 >
 > - From the list $2, 3, 5$, $N = 2 \cdot 3 \cdot 5 + 1 = 31$, which is prime.
 > - From the list $2, 3, 5, 7, 11, 13$, $N = 30030 + 1 = 30031 = 59 \cdot 509$, which is not prime. Its prime divisors $59$ and $509$ are not in the list, which is what the proof needs: every list of primes misses some prime.
 
-[Figure 1](#fig-euclid-numbers) takes the first $k$ [primes](#def-prime) for $k$ from $1$ to $6$, and forms $N$, their product plus $1$, as the proof of [Theorem 6](#thm-infinitely-many-primes) does.
+[Figure 1](#fig-euclid-numbers) takes the first $k$ [primes](../chapters/divisibility.llms.md#def-prime) for $k$ from $1$ to $6$, and forms $N$, their product plus $1$, as the proof of [Theorem 6](#thm-infinitely-many-primes) does.
 
 Show code
 
@@ -576,7 +550,7 @@ ggplot2::ggplot(
 
 [![A plot with one pair of points for the first k primes, for k from 1 to 6, on a logarithmic vertical axis. Blue points show the largest of those primes: 2, 3, 5, 7, 11 and 13. Orange points show the smallest prime dividing N, the product of those primes plus 1: 3, 7, 31, 211, 2311 and 59. Every orange point is above the blue point for the same list.](contrapositive-contradiction_files/figure-html/euclid-numbers-plot-1.png)](contrapositive-contradiction_files/figure-html/euclid-numbers-plot-1.png "Figure 1: For the first k primes, blue marks the largest of them, and orange marks the smallest prime that divides N. Each orange point lies above the blue one.")
 
-Figure 1: For the first $k$ [primes](#def-prime), blue marks the largest of them, and orange marks the smallest prime that [divides](../chapters/divisibility.llms.md#def-divides) $N$. Each orange point lies above the blue one.
+Figure 1: For the first $k$ [primes](../chapters/divisibility.llms.md#def-prime), blue marks the largest of them, and orange marks the smallest prime that [divides](../chapters/divisibility.llms.md#def-divides) $N$. Each orange point lies above the blue one.
 
 # 5 Choosing a method
 
@@ -591,7 +565,7 @@ Figure 1: For the first $k$ [primes](#def-prime), blue marks the largest of the
 > **NOTE:**
 >
 > - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proof by contrapositive](#def-proof-by-contrapositive) in Chapter 5 and [proof by contradiction](#def-proof-by-contradiction) in Chapter 6.
-> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/contradiction.html) covers proof by contradiction in Chapter 18, with the [proofs](../chapters/direct-proof.llms.md#def-proof) that $\sqrt{2}$ is [irrational](#def-irrational-numbers) (18.2) and that there are infinitely many [primes](#def-prime) (18.3).
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/contradiction.html) covers proof by contradiction in Chapter 18, with the [proofs](../chapters/direct-proof.llms.md#def-proof) that $\sqrt{2}$ is [irrational](#def-irrational-numbers) (18.2) and that there are infinitely many [primes](../chapters/divisibility.llms.md#def-prime) (18.3).
 
 > **NOTE:**
 >
@@ -620,7 +594,6 @@ flowchart TB
 - [Definition 2 (Proof by contrapositive)](#def-proof-by-contrapositive)
 - [Definition 3 (Proof by contradiction)](#def-proof-by-contradiction)
 - [Definition 4 (Irrational numbers)](#def-irrational-numbers)
-- [Definition 5 (Prime number)](#def-prime)
 
 # References
 
@@ -665,10 +638,6 @@ Wikipedia contributors, “Proof that pi is irrational — Wikipedia, the free e
 Wikipedia contributors, “Well-ordering principle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Well-ordering_principle>
 
 \[11\]
-
-Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
-
-\[12\]
 
 Wikipedia contributors, “Euclid’s theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclid%27s_theorem>
 

@@ -2,21 +2,11 @@
 
 Code
 
-- [Show All Code](javascript:void(0))
-
-- [Hide All Code](javascript:void(0))
-
-- 
-
-  ------------------------------------------------------------------------
-
-- [View Source](javascript:void(0))
-
 Proving that an algorithm with a loop is correct
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -123,66 +113,31 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 1 (Floor)** The **[floor](https://en.wiktionary.org/wiki/floor)** $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ of a [real number](../chapters/sets.llms.md#def-real-numbers) $x$ [\[2\]](#ref-wikipedia_floor_ceiling) is the largest [integer](../chapters/sets.llms.md#def-integers) that is at most $x$.
+> **Definition 1 (Precondition)** A **[precondition](https://en.wiktionary.org/wiki/precondition)** of an algorithm ([Definition: Algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)) is a condition on its input that the algorithm assumes is true when it starts.
 
 > **NOTE:**
 >
-> **Example 1 (Floors)**  
->
-> - $\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2$, by the [definition of the floor](#def-floor).
-> - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/sets.llms.md#def-integers).
-> - $\mathopen{}\left\lfloor-1.5\right\rfloor\mathclose{} = -2$, because $-2 \le -1.5 < -1$.
->
-> The [graph](../chapters/functions.llms.md#def-graph) of $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is a staircase: each step starts at an integer, with a filled dot, and stops before the next integer, at an open dot.
->
-> Show code
->
-> ``` downlit
-> # one step per integer k, from x = k to x = k + 1 at height k
-> k <- -3:2
-> steps <- tibble::tibble(x = k, xend = k + 1, y = k)
->
-> floor_plot <- ggplot2::ggplot(steps) +
->   ggplot2::geom_segment(ggplot2::aes(x = x, xend = xend, y = y, yend = y)) +
->   ggplot2::geom_point(ggplot2::aes(x = x, y = y), size = 2) +
->   ggplot2::geom_point(
->     ggplot2::aes(x = xend, y = y),
->     size = 2, shape = 21, fill = "white"
->   ) +
->   ggplot2::labs(x = "x", y = "floor of x")
->
-> floor_plot
-> ```
->
-> [![The graph of the floor function from -3 to 3. It is a staircase of horizontal steps one unit long. Each step starts with a filled dot at an integer k at height k and ends with an open dot at k + 1.](loop-invariants_files/figure-html/unnamed-chunk-1-1.png)](loop-invariants_files/figure-html/unnamed-chunk-1-1.png)
+> **Definition 2 (Postcondition)** A **[postcondition](https://en.wiktionary.org/wiki/postcondition)** of an algorithm is a condition on its input and its output that is required to be true when the algorithm stops, provided that its precondition ([Definition 1](#def-precondition)) was true when it started.
 
 > **NOTE:**
 >
-> **Definition 2 (Precondition)** A **[precondition](https://en.wiktionary.org/wiki/precondition)** of an algorithm ([Definition: Algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm)) is a condition on its input that the algorithm assumes is true when it starts.
-
-> **NOTE:**
->
-> **Definition 3 (Postcondition)** A **[postcondition](https://en.wiktionary.org/wiki/postcondition)** of an algorithm is a condition on its input and its output that is required to be true when the algorithm stops, provided that its precondition ([Definition 2](#def-precondition)) was true when it started.
-
-> **NOTE:**
->
-> **Example 2 (What `root` promises)** For `root` from [Exercise 2](#exr-root-trace), the precondition ([Definition 2](#def-precondition)) is
+> **Example 1 (What `root` promises)** For `root` from [Exercise 2](#exr-root-trace), the precondition ([Definition 1](#def-precondition)) is
 >
 > > $n$ is a non-negative integer,
 >
-> and the postcondition ([Definition 3](#def-postcondition)) is
+> and the postcondition ([Definition 2](#def-postcondition)) is
 >
 > > the returned value $r$ is a non-negative integer with $r^2 \le n < (r + 1)^2$.
 >
-> For a non-negative integer $r$, the two inequalities $r^2 \le n < (r + 1)^2$ say that $r \le \sqrt{n} < r + 1$, so the postcondition says that $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition 1](#def-floor)), the largest integer whose square is at most $n$. [Solution 2](#sol-root-trace) checks it for $n = 20$, where $r = 4$.
+> For a non-negative integer $r$, the two inequalities $r^2 \le n < (r + 1)^2$ say that $r \le \sqrt{n} < r + 1$, so the postcondition says that $r = \mathopen{}\left\lfloor\sqrt{n}\right\rfloor\mathclose{}$ ([Definition: Floor](../chapters/functions.llms.md#def-floor)), the largest integer whose square is at most $n$. [Solution 2](#sol-root-trace) checks it for $n = 20$, where $r = 4$.
 
 > **NOTE:**
 >
-> **Definition 4 (Correct algorithm)** An algorithm is **correct** for a given precondition ([Definition 2](#def-precondition)) and postcondition ([Definition 3](#def-postcondition)) if, for every input that satisfies the precondition, the algorithm stops, and the postcondition is true when it stops.
+> **Definition 3 (Correct algorithm)** An algorithm is **correct** for a given precondition ([Definition 1](#def-precondition)) and postcondition ([Definition 2](#def-postcondition)) if, for every input that satisfies the precondition, the algorithm stops, and the postcondition is true when it stops.
 
 > **NOTE:**
 >
-> **Example 3 (A version of `root` that is not correct)** Change `r := 0` in `root` to `r := 1`, and keep the rest. On the input $n = 0$, which satisfies the precondition of [Example 2](#exm-root-spec), the condition $(1 + 1)^2 \le 0$ is false at the first test, so the loop body never runs and the algorithm returns $r = 1$. But $1^2 = 1 > 0$, so the postcondition $r^2 \le n$ is false. One input is enough to show that this version is not correct ([Definition 4](#def-correct-algorithm)), even though it returns the right value for every $n \ge 1$.
+> **Example 2 (A version of `root` that is not correct)** Change `r := 0` in `root` to `r := 1`, and keep the rest. On the input $n = 0$, which satisfies the precondition of [Example 1](#exm-root-spec), the condition $(1 + 1)^2 \le 0$ is false at the first test, so the loop body never runs and the algorithm returns $r = 1$. But $1^2 = 1 > 0$, so the postcondition $r^2 \le n$ is false. One input is enough to show that this version is not correct ([Definition 3](#def-correct-algorithm)), even though it returns the right value for every $n \ge 1$.
 >
 > To show that an algorithm *is* correct, we need an argument that covers every input at once.
 
@@ -207,13 +162,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 5 (Guard of a loop)**  
+> **Definition 4 (Guard of a loop)**  
 >
-> The **guard** of a [`while` loop](#rem-pseudocode) is the [condition](../chapters/propositional-logic.llms.md#def-predicate) written after `while`: the loop tests it before each [pass](https://en.wikipedia.org/wiki/Iteration#Computing) through the [body](#rem-pseudocode), runs the body when it is true, and stops when it is false [\[3\]](#ref-wiktionary_guard), [\[4\]](#ref-wikipedia_guard_computer_science).
+> The **guard** of a [`while` loop](#rem-pseudocode) is the [condition](../chapters/propositional-logic.llms.md#def-predicate) written after `while`: the loop tests it before each [pass](https://en.wikipedia.org/wiki/Iteration#Computing) through the [body](#rem-pseudocode), runs the body when it is true, and stops when it is false [\[2\]](#ref-wiktionary_guard), [\[3\]](#ref-wikipedia_guard_computer_science).
 
 > **NOTE:**
 >
-> **Example 4 (The guard of a `for` loop)** The guard ([Definition 5](#def-loop-guard)) of `root` ([Exercise 2](#exr-root-trace)) is $(r + 1)^2 \le n$.
+> **Example 3 (The guard of a `for` loop)** The guard ([Definition 4](#def-loop-guard)) of `root` ([Exercise 2](#exr-root-trace)) is $(r + 1)^2 \le n$.
 >
 > A `for` loop is a `while` loop written more briefly. The loop on the left does the same thing as the loop on the right, provided the body changes neither `i` nor `b`:
 >
@@ -228,20 +183,20 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 6 (Loop invariant)** A **[loop invariant](https://en.wiktionary.org/wiki/loop_invariant)** of a loop is a statement about the loop’s variables that is true every time the loop’s guard ([Definition 5](#def-loop-guard)) is tested, before the first pass through the body and after each pass, for every input that satisfies the algorithm’s precondition ([Definition 2](#def-precondition)).
+> **Definition 5 (Loop invariant)** A **[loop invariant](https://en.wiktionary.org/wiki/loop_invariant)** of a loop is a statement about the loop’s variables that is true every time the loop’s guard ([Definition 4](#def-loop-guard)) is tested, before the first pass through the body and after each pass, for every input that satisfies the algorithm’s precondition ([Definition 1](#def-precondition)).
 
 > **NOTE:**
 >
-> **Example 5 (A statement that holds at every test of `root`)** In the run of `root(20)` in [Solution 2](#sol-root-trace), `r` takes the values 0, 1, 2, 3 and 4 at the five tests of the guard. The statement “$r^2 \le n$” is true at all five tests, as a loop invariant ([Definition 6](#def-loop-invariant)) must be, and [Solution 3](#sol-root-step) shows, for every $n$, that a pass through the body never turns it from true to false. The statement “$r < 4$”, by contrast, is true at the first four tests but false at the fifth, so it is not a loop invariant of `root`.
+> **Example 4 (A statement that holds at every test of `root`)** In the run of `root(20)` in [Solution 2](#sol-root-trace), `r` takes the values 0, 1, 2, 3 and 4 at the five tests of the guard. The statement “$r^2 \le n$” is true at all five tests, as a loop invariant ([Definition 5](#def-loop-invariant)) must be, and [Solution 3](#sol-root-step) shows, for every $n$, that a pass through the body never turns it from true to false. The statement “$r < 4$”, by contrast, is true at the first four tests but false at the fifth, so it is not a loop invariant of `root`.
 
 > **NOTE:**
 >
-> **Theorem 1 (The loop invariant theorem)** Let $I$ be a statement about the variables of a `while` loop whose guard ([Definition 5](#def-loop-guard)) is $G$. Suppose that
+> **Theorem 1 (The loop invariant theorem)** Let $I$ be a statement about the variables of a `while` loop whose guard ([Definition 4](#def-loop-guard)) is $G$. Suppose that
 >
 > 1.  $I$ is true at the first test of the guard, and
 > 2.  whenever $I$ and $G$ are both true at a test of the guard, $I$ is true at the next test.
 >
-> Then $I$ is a loop invariant ([Definition 6](#def-loop-invariant)) of the loop. In particular, if the loop stops, then $I$ is true and $G$ is false when it stops.
+> Then $I$ is a loop invariant ([Definition 5](#def-loop-invariant)) of the loop. In particular, if the loop stops, then $I$ is true and $G$ is false when it stops.
 
 > **NOTE:**
 >
@@ -259,7 +214,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (The three parts of a loop invariant proof). A proof that an algorithm with one loop is correct ([Definition 4](#def-correct-algorithm)) usually names a statement $I$ and shows three things.
+> *Remark 2* (The three parts of a loop invariant proof). A proof that an algorithm with one loop is correct ([Definition 3](#def-correct-algorithm)) usually names a statement $I$ and shows three things.
 >
 > **Initialization.** Assuming the precondition, $I$ is true at the first test of the guard.
 >
@@ -271,11 +226,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> Andy Guna proves a loop correct with a [loop invariant](#def-loop-invariant) in [Loop Invariants](https://www.youtube.com/watch?v=7_kiWYYLngQ) (11 min), from Carnegie Mellon’s course *Principles of Imperative Computation* [\[5\]](#ref-gunaloopinvariants).
+> Andy Guna proves a loop correct with a [loop invariant](#def-loop-invariant) in [Loop Invariants](https://www.youtube.com/watch?v=7_kiWYYLngQ) (11 min), from Carnegie Mellon’s course *Principles of Imperative Computation* [\[4\]](#ref-gunaloopinvariants).
 
 > **NOTE:**
 >
-> **Example 6 (`root` is correct)** We show that `root` ([Exercise 2](#exr-root-trace)) is correct ([Definition 4](#def-correct-algorithm)) for the precondition and postcondition of [Example 2](#exm-root-spec). Let $n$ be a non-negative integer, and let $I$ be the statement
+> **Example 5 (`root` is correct)** We show that `root` ([Exercise 2](#exr-root-trace)) is correct ([Definition 3](#def-correct-algorithm)) for the precondition and postcondition of [Example 1](#exm-root-spec). Let $n$ be a non-negative integer, and let $I$ be the statement
 >
 > > `r` is a non-negative integer and $r^2 \le n$.
 >
@@ -307,7 +262,7 @@ flowchart TB
 >     return c
 > ```
 >
-> Here `floor(x)` is the floor $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ ([Definition 1](#def-floor)) of $x$. Explain why the loop stops for every positive integer $n$.
+> Here `floor(x)` is the floor $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ ([Definition: Floor](../chapters/functions.llms.md#def-floor)) of $x$. Explain why the loop stops for every positive integer $n$.
 
 > **NOTE:**
 >
@@ -319,17 +274,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Definition 7 (Loop variant)** A **[loop variant](https://en.wikipedia.org/wiki/Loop_variant)** of a loop is an integer-valued expression in the loop’s variables that is at least 0 at every test of the loop’s guard ([Definition 5](#def-loop-guard)), and that is smaller after each pass through the body than it was before that pass, for every input that satisfies the algorithm’s precondition ([Definition 2](#def-precondition)).
+> **Definition 6 (Loop variant)** A **[loop variant](https://en.wikipedia.org/wiki/Loop_variant)** of a loop is an integer-valued expression in the loop’s variables that is at least 0 at every test of the loop’s guard ([Definition 4](#def-loop-guard)), and that is smaller after each pass through the body than it was before that pass, for every input that satisfies the algorithm’s precondition ([Definition 1](#def-precondition)).
 
 > **NOTE:**
 >
-> **Example 7 (Loop variants of `halvings` and `root`)** [Solution 4](#sol-halving-stops) shows that `k` is a loop variant ([Definition 7](#def-loop-variant)) of `halvings`: it is an integer that is at least 1, and so at least 0, at every test, and each pass through the body makes it smaller. A loop can have more than one loop variant: `k - 1` is another one, since it is at least 0 at every test and decreases by the same amount as `k`.
+> **Example 6 (Loop variants of `halvings` and `root`)** [Solution 4](#sol-halving-stops) shows that `k` is a loop variant ([Definition 6](#def-loop-variant)) of `halvings`: it is an integer that is at least 1, and so at least 0, at every test, and each pass through the body makes it smaller. A loop can have more than one loop variant: `k - 1` is another one, since it is at least 0 at every test and decreases by the same amount as `k`.
 >
-> The termination part of [Example 6](#exm-root-correct) is an argument about the loop variant $n - r$ of `root`. It is an integer, it is at least 0 at every test because $r \le n$ there, and each pass through the body increases `r` by 1, so it decreases $n - r$ by 1.
+> The termination part of [Example 5](#exm-root-correct) is an argument about the loop variant $n - r$ of `root`. It is an integer, it is at least 0 at every test because $r \le n$ there, and each pass through the body increases `r` by 1, so it decreases $n - r$ by 1.
 
 > **NOTE:**
 >
-> **Theorem 2 (A loop with a variant stops)** If a loop has a loop variant ([Definition 7](#def-loop-variant)) whose value at the first test of the guard is $v_0$, then the body runs at most $v_0$ times, and so the loop stops.
+> **Theorem 2 (A loop with a variant stops)** If a loop has a loop variant ([Definition 6](#def-loop-variant)) whose value at the first test of the guard is $v_0$, then the body runs at most $v_0$ times, and so the loop stops.
 
 > **NOTE:**
 >
@@ -347,7 +302,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (A countdown timer)** The algorithm `countdown` counts down a timer that starts at $x$ minutes and 0 seconds, one second per pass:
+> **Example 7 (A countdown timer)** The algorithm `countdown` counts down a timer that starts at $x$ minutes and 0 seconds, one second per pass:
 >
 > ``` text
 > procedure countdown(x)   // x is a non-negative integer
@@ -360,7 +315,7 @@ flowchart TB
 >             y := 59
 > ```
 >
-> Neither `x` nor `y` is a loop variant ([Definition 7](#def-loop-variant)): `x` stays the same while `y` counts down, and `y` jumps from 0 to 59 when `x` goes down. The total number of seconds left, $60x + y$, is one.
+> Neither `x` nor `y` is a loop variant ([Definition 6](#def-loop-variant)): `x` stays the same while `y` counts down, and `y` jumps from 0 to 59 when `x` goes down. The total number of seconds left, $60x + y$, is one.
 >
 > To see this, first let $I$ be the statement “`x` and `y` are integers with $x \ge 0$ and $0 \le y \le 59$”. At the first test, $x \ge 0$ and $y = 0$, so $I$ is true. Suppose $I$ and the guard are true at a test. If $y > 0$, the body replaces `y` with $y - 1$, which is between 0 and 58, and leaves `x` alone. Otherwise $y = 0$, so the guard says $x > 0$, and the body replaces `x` with $x - 1 \ge 0$ and `y` with 59. Either way $I$ is true at the next test, so by [Theorem 1](#thm-loop-invariant), $I$ is a loop invariant.
 >
@@ -387,7 +342,7 @@ flowchart TB
 >         n := 3 * n + 1
 > ```
 >
-> on a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$. Nobody knows whether it stops for every positive integer $n$: that is the Collatz [conjecture](../chapters/direct-proof.llms.md#def-conjecture) [\[6\]](#ref-wikipedia_collatz_conjecture). So nobody has found a loop variant ([Definition 7](#def-loop-variant)) for it, since [Theorem 2](#thm-variant-terminates) would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.
+> on a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$. Nobody knows whether it stops for every positive integer $n$: that is the Collatz [conjecture](../chapters/direct-proof.llms.md#def-conjecture) [\[5\]](#ref-wikipedia_collatz_conjecture). So nobody has found a loop variant ([Definition 6](#def-loop-variant)) for it, since [Theorem 2](#thm-variant-terminates) would then prove that it always stops. Termination is a separate claim from what an invariant gives, and it can be the hard part.
 
 # 4 Choosing a strong enough invariant
 
@@ -405,7 +360,7 @@ flowchart TB
 >         j := j - 1
 > ```
 >
-> Show that $i + j = n + 1$ is a loop invariant ([Definition 6](#def-loop-invariant)) of its loop.
+> Show that $i + j = n + 1$ is a loop invariant ([Definition 5](#def-loop-invariant)) of its loop.
 
 > **NOTE:**
 >
@@ -425,13 +380,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 4* (A true invariant can be too weak). The postcondition ([Definition 3](#def-postcondition)) of `reverse` is about the entries of `A`: writing `B[1..n]` for the array as it was before the loop, it says that $A[k] = B[n + 1 - k]$ for every $k$ with $1 \le k \le n$. The loop invariant $i + j = n + 1$ of [Solution 5](#sol-reverse-sum) is true, but it says nothing about `A`, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.
+> *Remark 4* (A true invariant can be too weak). The postcondition ([Definition 2](#def-postcondition)) of `reverse` is about the entries of `A`: writing `B[1..n]` for the array as it was before the loop, it says that $A[k] = B[n + 1 - k]$ for every $k$ with $1 \le k \le n$. The loop invariant $i + j = n + 1$ of [Solution 5](#sol-reverse-sum) is true, but it says nothing about `A`, so no amount of reasoning from it, and from the guard being false, can reach this postcondition.
 >
 > The invariant, together with the guard being false, has to imply the postcondition. Here the guard mentions only `i` and `j`, so the invariant itself has to say something about the entries of `A`. A good way to find one is to ask what the loop has finished so far, and what it has not touched yet, at a test partway through the loop.
 
 > **NOTE:**
 >
-> **Example 9 (`reverse` is correct)** Let `B[1..n]` be the array `A` as it was before the loop of [Exercise 5](#exr-reverse-sum). At a test partway through, the loop has swapped the entries outside positions $i$ to $j$, and has not touched the entries from $i$ to $j$. So let $I$ be the statement made of these three parts:
+> **Example 8 (`reverse` is correct)** Let `B[1..n]` be the array `A` as it was before the loop of [Exercise 5](#exr-reverse-sum). At a test partway through, the loop has swapped the entries outside positions $i$ to $j$, and has not touched the entries from $i$ to $j$. So let $I$ be the statement made of these three parts:
 >
 > - **(a)** $i + j = n + 1$ and $i \le j + 1$;
 > - **(b)** $A[k] = B[n + 1 - k]$ for every $k$ with $1 \le k < i$ or $j < k \le n$;
@@ -453,7 +408,7 @@ flowchart TB
 >
 > So $I$ is true at the next test.
 >
-> **Termination.** By [Theorem 1](#thm-loop-invariant), $I$ is true at every test. By (a), $i \le j + 1$, so $j - i + 1 \ge 0$ at every test, and each pass lowers $j - i + 1$ by 2. So $j - i + 1$ is a loop variant ([Definition 7](#def-loop-variant)), and by [Theorem 2](#thm-variant-terminates) the loop stops. When it stops, the guard is false, so $i \ge j$, and with (a), $i = j$ or $i = j + 1$. Now let $1 \le k \le n$.
+> **Termination.** By [Theorem 1](#thm-loop-invariant), $I$ is true at every test. By (a), $i \le j + 1$, so $j - i + 1 \ge 0$ at every test, and each pass lowers $j - i + 1$ by 2. So $j - i + 1$ is a loop variant ([Definition 6](#def-loop-variant)), and by [Theorem 2](#thm-variant-terminates) the loop stops. When it stops, the guard is false, so $i \ge j$, and with (a), $i = j$ or $i = j + 1$. Now let $1 \le k \le n$.
 >
 > - If $k < i$ or $k > j$, then $A[k] = B[n + 1 - k]$ by (b).
 > - Otherwise $i \le k \le j$, which can only happen when $i = j = k$. Then (a) gives $2k = n + 1$, so $k = n + 1 - k$, and (c) gives $A[k] = B[k] = B[n + 1 - k]$.
@@ -498,7 +453,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (A loop invariant for `power`)**  
+> **Example 9 (A loop invariant for `power`)**  
 >
 > Let $I$ be the [statement](../chapters/propositional-logic.llms.md#def-proposition) with two parts:
 >
@@ -509,9 +464,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (`power` keeps its invariant)**  
+> **Example 10 (`power` keeps its invariant)**  
 >
-> Suppose $I$ ([Example 10](#exm-power-invariant)) and the [guard](#def-loop-guard) $k > 0$ hold at a test. Let $q = \mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ and $r = k - 2q$. Then $r$ is 1 if $k$ is [odd](../chapters/sets.llms.md#def-odd), and 0 if $k$ is [even](../chapters/sets.llms.md#def-even-odd). The body changes `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
+> Suppose $I$ ([Example 9](#exm-power-invariant)) and the [guard](#def-loop-guard) $k > 0$ hold at a test. Let $q = \mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ and $r = k - 2q$. Then $r$ is 1 if $k$ is [odd](../chapters/sets.llms.md#def-odd), and 0 if $k$ is [even](../chapters/sets.llms.md#def-even-odd). The body changes `b`, `t`, and `k` to $b t^r$, $t^2$, and $q$, so the new product is
 >
 > $$b t^r \cdot \mathopen{}\left(t^2\right)\mathclose{}^q = b \cdot t^{2q + r}.
 > \tag{1}$$
@@ -520,9 +475,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 12 (`power` is correct)**  
+> **Example 11 (`power` is correct)**  
 >
-> The loop of `power` ([Exercise 6](#exr-power-trace)) stops. At every test `k` is a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), by part (a) of [Example 10](#exm-power-invariant). When $k > 0$, the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is less than $k$. So `k` is a [loop variant](#def-loop-variant), and by [Theorem 2](#thm-variant-terminates) the loop stops.
+> The loop of `power` ([Exercise 6](#exr-power-trace)) stops. At every test `k` is a [nonnegative integer](../chapters/sets.llms.md#def-nonnegative-integers), by part (a) of [Example 9](#exm-power-invariant). When $k > 0$, the new value $\mathopen{}\left\lfloor k / 2\right\rfloor\mathclose{}$ is less than $k$. So `k` is a [loop variant](#def-loop-variant), and by [Theorem 2](#thm-variant-terminates) the loop stops.
 >
 > When it stops, the [guard](#def-loop-guard) is false. Then $k = 0$, and part (b) gives
 >
@@ -570,17 +525,17 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (Proving a nested loop correct). A loop inside another loop gets its own loop invariant ([Definition 6](#def-loop-invariant)). The proof usually goes from the inside out:
+> *Remark 6* (Proving a nested loop correct). A loop inside another loop gets its own loop invariant ([Definition 5](#def-loop-invariant)). The proof usually goes from the inside out:
 >
 > 1.  prove the inner loop’s invariant, using the outer loop’s invariant at the test where the inner loop starts;
 > 2.  read off what the inner loop has done when it stops;
 > 3.  use that in the maintenance step of the outer loop’s invariant.
 >
-> Each `for` loop is a `while` loop ([Example 4](#exm-for-as-while)), so each invariant is a statement about the tests of that loop’s guard.
+> Each `for` loop is a `while` loop ([Example 3](#exm-for-as-while)), so each invariant is a statement about the tests of that loop’s guard.
 
 > **NOTE:**
 >
-> **Example 13 (`has_repeat` is correct)** In `has_repeat` ([Exercise 7](#exr-repeat-trace)), call a pair of positions $(p, q)$ a *match* if $1 \le p < q \le n$ and $A[p] = A[q]$. The postcondition is that `has_repeat` returns true if `A` has a match, and false if it has none. The algorithm never changes `A`. We follow [Remark 6](#rem-inner-first).
+> **Example 12 (`has_repeat` is correct)** In `has_repeat` ([Exercise 7](#exr-repeat-trace)), call a pair of positions $(p, q)$ a *match* if $1 \le p < q \le n$ and $A[p] = A[q]$. The postcondition is that `has_repeat` returns true if `A` has a match, and false if it has none. The algorithm never changes `A`. We follow [Remark 6](#rem-inner-first).
 >
 > **The inner loop.** Fix a pass of the outer loop with index $i$, where $1 \le i \le n - 1$, and suppose that, when the inner loop starts,
 >
@@ -594,7 +549,7 @@ flowchart TB
 >
 > - Maintenance: suppose $J$ and the guard $j \le n$ are true at a test. A match with $p < i$, or with $p = i$ and $q < j + 1$, is either one of the matches that $J$ describes or the pair $(i, j)$. If $A[i] = A[j]$, the body sets `found` to true, and $(i, j)$ is such a match. If not, `found` does not change, and $(i, j)$ is not a match. Either way, after `j` becomes $j + 1 \le n + 1$, $J$ is true at the next test.
 >
-> - Termination: by [Theorem 1](#thm-loop-invariant), $J$ is a loop invariant, so $n + 1 - j \ge 0$ at every test, and each pass lowers $n + 1 - j$ by 1. So $n + 1 - j$ is a loop variant ([Definition 7](#def-loop-variant)), and the inner loop stops ([Theorem 2](#thm-variant-terminates)). It stops when $j \le n$ is false, so, with $j \le n + 1$, $j = n + 1$. Every match has $q \le n < n + 1$, so, when the inner loop stops,
+> - Termination: by [Theorem 1](#thm-loop-invariant), $J$ is a loop invariant, so $n + 1 - j \ge 0$ at every test, and each pass lowers $n + 1 - j$ by 1. So $n + 1 - j$ is a loop variant ([Definition 6](#def-loop-variant)), and the inner loop stops ([Theorem 2](#thm-variant-terminates)). It stops when $j \le n$ is false, so, with $j \le n + 1$, $j = n + 1$. Every match has $q \le n < n + 1$, so, when the inner loop stops,
 >
 >   > `found` is true exactly when there is a match $(p, q)$ with $p < i$ or $p = i$, that is, with $p < i + 1$.
 >
@@ -624,13 +579,12 @@ flowchart TB
 
 # Definitions on this page
 
-- [Definition 1 (Floor)](#def-floor)
-- [Definition 2 (Precondition)](#def-precondition)
-- [Definition 3 (Postcondition)](#def-postcondition)
-- [Definition 4 (Correct algorithm)](#def-correct-algorithm)
-- [Definition 5 (Guard of a loop)](#def-loop-guard)
-- [Definition 6 (Loop invariant)](#def-loop-invariant)
-- [Definition 7 (Loop variant)](#def-loop-variant)
+- [Definition 1 (Precondition)](#def-precondition)
+- [Definition 2 (Postcondition)](#def-postcondition)
+- [Definition 3 (Correct algorithm)](#def-correct-algorithm)
+- [Definition 4 (Guard of a loop)](#def-loop-guard)
+- [Definition 5 (Loop invariant)](#def-loop-invariant)
+- [Definition 6 (Loop variant)](#def-loop-variant)
 
 # References
 
@@ -640,21 +594,17 @@ Wikipedia contributors, “Zune 30 — Wikipedia, the free encyclopedia.” 2026
 
 \[2\]
 
-Wikipedia contributors, “Floor and ceiling functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Floor_and_ceiling_functions>
+Wiktionary contributors, “Guard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/guard>
 
 \[3\]
 
-Wiktionary contributors, “Guard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/guard>
+Wikipedia contributors, “Guard (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Guard_(computer_science)>
 
 \[4\]
 
-Wikipedia contributors, “Guard (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Guard_(computer_science)>
-
-\[5\]
-
 A. Guna, “Loop invariants - principles of imperative computation (carnegie mellon university).” YouTube video. Available: <https://www.youtube.com/watch?v=7_kiWYYLngQ>
 
-\[6\]
+\[5\]
 
 Wikipedia contributors, “Collatz conjecture — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Collatz_conjecture>
 

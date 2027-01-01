@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.
 
@@ -18,7 +18,7 @@ Mathematical notation is not standardized. This section states the conventions t
 | $\sum$ | [sum](https://morrison-lab.github.io/mds/algebra-sums.html#sec-summation) | `\sum` |
 | $\prod$ | product | `\prod` |
 | $\therefore$ | [therefore](chapters/rules-of-inference.llms.md#def-logical-entailment), thus | `\therefore` |
-| $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ | [floor](chapters/loop-invariants.llms.md#def-floor) of $x$: largest [integer](chapters/sets.llms.md#def-integers) less than or equal to $x$ | `\lfloor x \rfloor` |
+| $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ | [floor](chapters/functions.llms.md#def-floor) of $x$: largest [integer](chapters/sets.llms.md#def-integers) less than or equal to $x$ | `\lfloor x \rfloor` |
 | ${\mathopen{}\left\lceil x\right\rceil\mathclose{}}$ | ceiling of $x$: smallest [integer](chapters/sets.llms.md#def-integers) greater than or equal to $x$ | `\lceil x \rceil` |
 | $\mathbb{1}_{A}(x)$, ${\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}$ | [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function): $1$ if condition holds, $0$ otherwise | `\indic{A}(x)`, `\indicp{P}` |
 

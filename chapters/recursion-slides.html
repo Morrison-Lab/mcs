@@ -129,7 +129,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1ad5cecc85e472e0b19baef1d1bae938.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:15:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:31:48 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -437,7 +437,7 @@ a_n = 2 a_{n-1} - 1
 </section><section class="slide level2"><div id="exm-floor-digit" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Removing the last digit)</strong></span> &nbsp;</p>
 <!-- no-figure: one arithmetic identity, with no data to plot -->
-<p>For a <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(n\)</span>, the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) <span class="math inline">\(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\)</span> is <span class="math inline">\(n\)</span> with its last decimal digit removed, such as <span class="math inline">\(\mathopen{}\left\lfloor 2026 / 10\right\rfloor\mathclose{} = \mathopen{}\left\lfloor 202.6\right\rfloor\mathclose{} = 202\)</span>.</p>
+<p>For a <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integer</a> <span class="math inline">\(n\)</span>, the floor (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>) <span class="math inline">\(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\)</span> is <span class="math inline">\(n\)</span> with its last decimal digit removed, such as <span class="math inline">\(\mathopen{}\left\lfloor 2026 / 10\right\rfloor\mathclose{} = \mathopen{}\left\lfloor 202.6\right\rfloor\mathclose{} = 202\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-digit-count" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Counting digits)</strong></span> &nbsp;</p>
@@ -450,7 +450,7 @@ d(n) =
 \\ 1 + d\mathopen{}\left(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\right)\mathclose{} &amp; \text{if } n \ge 10,
 \end{cases}
 \]</span></span></p>
-<p>where <span class="math inline">\(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\)</span> is the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(n / 10\)</span>, which is <span class="math inline">\(n\)</span> with its last decimal digit removed. The first line is the base case and the second is the recursive rule (<a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>). For <span class="math inline">\(n \ge 10\)</span>, the input <span class="math inline">\(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\)</span> is at least 1 and at most <span class="math inline">\(n / 10\)</span>, which is less than <span class="math inline">\(n\)</span>, so the recursive rule uses a smaller input, but usually not <span class="math inline">\(n - 1\)</span>. For example,</p>
+<p>where <span class="math inline">\(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\)</span> is the floor (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(n / 10\)</span>, which is <span class="math inline">\(n\)</span> with its last decimal digit removed. The first line is the base case and the second is the recursive rule (<a href="#/def-recursive-definition" class="quarto-xref">Definition&nbsp;1</a>). For <span class="math inline">\(n \ge 10\)</span>, the input <span class="math inline">\(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\)</span> is at least 1 and at most <span class="math inline">\(n / 10\)</span>, which is less than <span class="math inline">\(n\)</span>, so the recursive rule uses a smaller input, but usually not <span class="math inline">\(n - 1\)</span>. For example,</p>
 <p><span id="eqn-cbe6f97d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 d(2026)
@@ -595,7 +595,7 @@ Figure&nbsp;3: The string GAT, built from the empty string by the rule.
 <li>
 <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> returns <code>a</code> when <code>test</code> is true and <code>b</code> when it is false;</li>
 <li>
-<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._quotient%29%29" class="racket-doc-link" title="quotient in the Racket documentation"><code>(quotient n 2)</code></a> is <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, the floor (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(n / 2\)</span>;</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._quotient%29%29" class="racket-doc-link" title="quotient in the Racket documentation"><code>(quotient n 2)</code></a> is <span class="math inline">\(\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span>, the floor (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>) of <span class="math inline">\(n / 2\)</span>;</li>
 <li>
 <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29" class="racket-doc-link" title="remainder in the Racket documentation"><code>(remainder n 2)</code></a> is the remainder, 0 or 1, left after dividing <code>n</code> by 2;</li>
 <li>

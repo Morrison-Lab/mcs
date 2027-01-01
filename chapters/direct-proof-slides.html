@@ -128,7 +128,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1ad5cecc85e472e0b19baef1d1bae938.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:15:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:31:48 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -371,7 +371,7 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="exr-midpoint" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A safer middle index)</strong></span> The <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">binary search</a> in <a href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>’s standard library, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)"><code>Arrays.binarySearch</code></a>, used to compute the middle of a range with <code>mid = (low + high) / 2</code>. When <code>low</code> and <code>high</code> are both large, the sum <code>low + high</code> is larger than the largest <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"><code>int</code></a>, <span class="math inline">\(2^{31} - 1\)</span>. The sum then <a href="https://en.wikipedia.org/wiki/Integer_overflow">wraps around</a> to a negative number, and the search fails with an error <span class="citation" data-cites="bloch2006binarysearch"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The fix computes <code>mid = low + (high - low) / 2</code>. Here <code>/</code> divides and <a href="../chapters/loop-invariants.html#def-floor">rounds the result down</a> to an <a href="../chapters/sets.html#def-integers">integer</a>. Let <code>low</code> and <code>high</code> be <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> with <span class="math inline">\(\text{low} \le \text{high}\)</span>. Is <code>mid</code> always in the <a href="../chapters/subsets.html#def-closed-interval">interval</a> <span class="math inline">\([\text{low}, \text{high}]\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 1 (A safer middle index)</strong></span> The <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">binary search</a> in <a href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>’s standard library, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)"><code>Arrays.binarySearch</code></a>, used to compute the middle of a range with <code>mid = (low + high) / 2</code>. When <code>low</code> and <code>high</code> are both large, the sum <code>low + high</code> is larger than the largest <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"><code>int</code></a>, <span class="math inline">\(2^{31} - 1\)</span>. The sum then <a href="https://en.wikipedia.org/wiki/Integer_overflow">wraps around</a> to a negative number, and the search fails with an error <span class="citation" data-cites="bloch2006binarysearch"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The fix computes <code>mid = low + (high - low) / 2</code>. Here <code>/</code> divides and <a href="../chapters/functions.html#def-floor">rounds the result down</a> to an <a href="../chapters/sets.html#def-integers">integer</a>. Let <code>low</code> and <code>high</code> be <a href="../chapters/sets.html#def-nonnegative-integers">non-negative integers</a> with <span class="math inline">\(\text{low} \le \text{high}\)</span>. Is <code>mid</code> always in the <a href="../chapters/subsets.html#def-closed-interval">interval</a> <span class="math inline">\([\text{low}, \text{high}]\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-midpoint" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Yes. Let <span class="math inline">\(d = \text{high} - \text{low}\)</span>, so <span class="math inline">\(d \ge 0\)</span>. Dividing <span class="math inline">\(d\)</span> by 2 and rounding down gives an integer <span class="math inline">\(h\)</span> with <span class="math inline">\(h \in [0, d]\)</span>. Adding <code>low</code> to <span class="math inline">\(h\)</span> and to each end of that interval gives <span class="math inline">\(\text{low} + h \in [\text{low}, \text{low} + d]\)</span>. Here <span class="math inline">\(\text{low} + h\)</span> is <code>mid</code>, and <span class="math inline">\(\text{low} + d\)</span> is <code>high</code>. So <span class="math inline">\(\text{mid} \in [\text{low}, \text{high}]\)</span>.</p>
@@ -1181,7 +1181,7 @@ Figure&nbsp;1: Each bar is <span class="math inline">\(n^2 + n\)</span> for one 
 </section><section class="slide level2"><div id="read-math-302" class="reading" title="Going further: MATH 302 at Western Washington University">
 <ul>
 <li>
-<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164348">MATH 302, Introduction to Proofs Via Number Theory</a> teaches proof writing through the properties of <a href="../chapters/sets.html#def-integers">integers</a>, <a href="../chapters/contrapositive-contradiction.html#def-prime">prime numbers</a>, the Euclidean <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>, and congruences. Amites Sarkar’s <a href="https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf">Winter 2025 syllabus</a> describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.</li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164348">MATH 302, Introduction to Proofs Via Number Theory</a> teaches proof writing through the properties of <a href="../chapters/sets.html#def-integers">integers</a>, <a href="../chapters/divisibility.html#def-prime">prime numbers</a>, the Euclidean <a href="../chapters/expressions-algorithms.html#def-algorithm">algorithm</a>, and congruences. Amites Sarkar’s <a href="https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf">Winter 2025 syllabus</a> describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="read-math-309" class="reading" title="Going further: MATH 309 at Western Washington University">

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 # Welcome
 
@@ -18,7 +18,7 @@ This website collects the lecture notes for [CSCI 201](https://catalog.wwu.edu/s
 >
 > **Example 1 (Discrete and continuous questions)**  
 >
-> - “Is 91 [prime](chapters/contrapositive-contradiction.llms.md#def-prime)?” is a question of discrete mathematics, because it is about the integers, a countable set. It is not prime: $91 = 7 \cdot 13$.
+> - “Is 91 [prime](chapters/divisibility.llms.md#def-prime)?” is a question of discrete mathematics, because it is about the integers, a countable set. It is not prime: $91 = 7 \cdot 13$.
 > - “In how many orders can 3 people stand in line?” is a question of discrete mathematics, because the orders form a finite set.
 > - “How fast is a dropped ball falling 2 seconds after it is let go?” is a question of calculus, because it asks for the rate at which the ball’s height changes, and the height changes at every real-number time between 0 and 2, which form a set that is not countable.
 

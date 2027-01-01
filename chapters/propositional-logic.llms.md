@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 > **NOTE:**
 >
@@ -641,7 +641,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 >
 > Both of these sentences are [paradoxes of material implication](#def-paradox-material-implication). English speakers usually reject them [\[28\]](#ref-wikipedia_material_conditional), but each is true as an [implication](#def-implication):
 >
-> - “If 8 is [odd](../chapters/sets.llms.md#def-odd), then 3 is [prime](../chapters/contrapositive-contradiction.llms.md#def-prime)” is [vacuously true](#def-vacuously-true-implication) because its [premise](#def-implication-premise) is false.
+> - “If 8 is [odd](../chapters/sets.llms.md#def-odd), then 3 is [prime](../chapters/divisibility.llms.md#def-prime)” is [vacuously true](#def-vacuously-true-implication) because its [premise](#def-implication-premise) is false.
 > - “If I have a penny in my pocket, then Paris is in France” is true because its [conclusion](#def-implication-conclusion) is true, whether or not I have a penny.
 
 > **NOTE:**

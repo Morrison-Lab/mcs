@@ -6,7 +6,7 @@ Finite, countable and uncountable sets
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 > **NOTE:**
 >
@@ -186,6 +186,18 @@ Last modified: 2027-01-01 00:15:20 (PST)
 > Figure 1: The number $d$ differs from each $r_n$ in the $n$th decimal place.
 >
 > Since $d$ has only one decimal expansion ([Remark 3](#rem-unique-expansion)), it is not on the list, whatever numbers come after $r_4$.
+
+> **NOTE:**
+>
+> **Theorem 2 (The unit interval is not countable)** The [interval](../chapters/subsets.llms.md#def-interval) $[0, 1]$ is not [countable](#def-countable-set).
+
+> **NOTE:**
+>
+> *Proof*. The proof of [Theorem 1](#thm-reals-uncountable) works with $[0, 1]$ in place of $\mathbb{R}$. The interval $[0, 1]$ is not finite, since it contains the number $\frac{1}{n}$ for every positive integer $n$. The number $d$ that the proof builds has decimal places that are all $4$s and $5$s, so it has only one decimal expansion ([Remark 3](#rem-unique-expansion)), and $d \in [0.4, 0.6] \subseteq [0, 1]$. So no sequence of the numbers in $[0, 1]$ lists all of them.
+
+> **NOTE:**
+>
+> *Remark 4* (Cantor’s diagonal argument). The proofs of [Theorem 1](#thm-reals-uncountable) and [Theorem 2](#thm-interval-uncountable) are Cantor’s diagonal argument [\[7\]](#ref-wikipedia_cantors_diagonal_argument). Given a list of numbers, each proof builds a number $d$ that differs from the $n$th number of the list in its $n$th decimal place, as the bold digits in [Example 4](#exm-reals-uncountable) show.
 
 # Definitions on this page
 

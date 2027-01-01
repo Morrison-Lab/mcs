@@ -16,7 +16,7 @@ Recursive definitions, recursive programs and proofs about them
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science and green for Introduction to Functional Programming. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -133,7 +133,7 @@ flowchart TB
 >
 > **Example 2 (Removing the last digit)**  
 >
-> For a [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$, the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is $n$ with its last decimal digit removed, such as $\mathopen{}\left\lfloor 2026 / 10\right\rfloor\mathclose{} = \mathopen{}\left\lfloor 202.6\right\rfloor\mathclose{} = 202$.
+> For a [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$, the floor ([Definition: Floor](../chapters/functions.llms.md#def-floor)) $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is $n$ with its last decimal digit removed, such as $\mathopen{}\left\lfloor 2026 / 10\right\rfloor\mathclose{} = \mathopen{}\left\lfloor 202.6\right\rfloor\mathclose{} = 202$.
 
 > **NOTE:**
 >
@@ -147,7 +147,7 @@ flowchart TB
 > \\ 1 + d\mathopen{}\left(\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}\right)\mathclose{} & \text{if } n \ge 10,
 > \end{cases}$$
 >
-> where $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) of $n / 10$, which is $n$ with its last decimal digit removed. The first line is the base case and the second is the recursive rule ([Definition 1](#def-recursive-definition)). For $n \ge 10$, the input $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is at least 1 and at most $n / 10$, which is less than $n$, so the recursive rule uses a smaller input, but usually not $n - 1$. For example,
+> where $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is the floor ([Definition: Floor](../chapters/functions.llms.md#def-floor)) of $n / 10$, which is $n$ with its last decimal digit removed. The first line is the base case and the second is the recursive rule ([Definition 1](#def-recursive-definition)). For $n \ge 10$, the input $\mathopen{}\left\lfloor n / 10\right\rfloor\mathclose{}$ is at least 1 and at most $n / 10$, which is less than $n$, so the recursive rule uses a smaller input, but usually not $n - 1$. For example,
 >
 > $$\begin{aligned}
 > d(2026)
@@ -309,7 +309,7 @@ flowchart TB
 > Here
 >
 > - [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns `a` when `test` is true and `b` when it is false;
-> - [`(quotient n 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._quotient%29%29 "quotient in the Racket documentation") is $\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}$, the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) of $n / 2$;
+> - [`(quotient n 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._quotient%29%29 "quotient in the Racket documentation") is $\mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}$, the floor ([Definition: Floor](../chapters/functions.llms.md#def-floor)) of $n / 2$;
 > - [`(remainder n 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29 "remainder in the Racket documentation") is the remainder, 0 or 1, left after dividing `n` by 2;
 > - [`number->string`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._number-~3estring%29%29 "number->string in the Racket documentation") turns a number into the string of its digits;
 > - [`string-append`](https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29 "string-append in the Racket documentation") joins two strings into one.

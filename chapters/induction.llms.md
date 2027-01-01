@@ -6,7 +6,7 @@ Ordinary and strong induction
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -579,7 +579,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Exercise 11 (Splitting 360 two ways)** Start once from $360 = 8 \cdot 45$ and once from $360 = 12 \cdot 30$. Each time, split every factor that is not [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) into a product of two smaller factors above $1$, and repeat until every factor is prime. Compare the lists of primes that the two starts give.
+> **Exercise 11 (Splitting 360 two ways)** Start once from $360 = 8 \cdot 45$ and once from $360 = 12 \cdot 30$. Each time, split every factor that is not [prime](../chapters/divisibility.llms.md#def-prime) into a product of two smaller factors above $1$, and repeat until every factor is prime. Compare the lists of primes that the two starts give.
 
 > **NOTE:**
 >
@@ -597,7 +597,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/sets.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/contrapositive-contradiction.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
+> **Definition 3 (Prime factorization)** Let $n \ge 2$ be an [integer](../chapters/sets.llms.md#def-integers). A **[prime factorization](https://en.wiktionary.org/wiki/prime_factorization)** of $n$ is a list $p_1, p_2, \ldots, p_k$ of one or more [primes](../chapters/divisibility.llms.md#def-prime), sorted so that $p_1 \le p_2 \le \cdots \le p_k$, whose product is $n$:
 >
 > $$n = p_1 p_2 \cdots p_k.
 > \tag{21}$$
@@ -606,7 +606,7 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one [\[5\]](#ref-wikipedia_fundamental_theorem_of_arithmetic): there are [primes](../chapters/contrapositive-contradiction.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
+> **Theorem 3 (Fundamental theorem of arithmetic: every integer above one has exactly one prime factorization)** Every [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ has a [prime factorization](#def-prime-factorization), and only one [\[5\]](#ref-wikipedia_fundamental_theorem_of_arithmetic): there are [primes](../chapters/divisibility.llms.md#def-prime) $p_1 \le p_2 \le \cdots \le p_k$ with
 >
 > $$n = p_1 p_2 \cdots p_k,
 > \tag{22}$$
@@ -619,13 +619,13 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 >
 > If $n$ is prime, the list $n$ of one prime is a prime factorization of $n$.
 >
-> If $n$ is not prime, then by [Definition: Prime number](../chapters/contrapositive-contradiction.llms.md#def-prime) some positive integer $a$ other than $1$ and $n$ divides $n$: $n = a b$ for some integer $b$. Since $n > 0$ and $a > 0$, $b > 0$, so $b \ge 1$ and $n = a b \ge a$. Since $a \ne 1$, $a \ge 2$. Since $a \ne n$, $a < n$. Then $b = n / a > 1$, because $a < n$, and $b = n / a \le n / 2 < n$, because $a \ge 2$. So $a$ and $b$ are each in ${\mathopen{}\left\{2, \ldots, n - 1\right\}\mathclose{}}$. By the strong induction hypothesis, $a$ and $b$ each have a prime factorization. Put the two lists together and sort them. The result is a list of primes whose product is $a b = n$, a prime factorization of $n$.
+> If $n$ is not prime, then by [Definition: Prime number](../chapters/divisibility.llms.md#def-prime) some positive integer $a$ other than $1$ and $n$ divides $n$: $n = a b$ for some integer $b$. Since $n > 0$ and $a > 0$, $b > 0$, so $b \ge 1$ and $n = a b \ge a$. Since $a \ne 1$, $a \ge 2$. Since $a \ne n$, $a < n$. Then $b = n / a > 1$, because $a < n$, and $b = n / a \le n / 2 < n$, because $a \ge 2$. So $a$ and $b$ are each in ${\mathopen{}\left\{2, \ldots, n - 1\right\}\mathclose{}}$. By the strong induction hypothesis, $a$ and $b$ each have a prime factorization. Put the two lists together and sort them. The result is a list of primes whose product is $a b = n$, a prime factorization of $n$.
 >
 > *Uniqueness.* Call two prime factorizations different when they are not the same sorted list. Suppose, for contradiction, that some integer $n \ge 2$ has two different prime factorizations. By [Remark: Smallest elements](../chapters/contrapositive-contradiction.llms.md#rem-well-ordering) there is a smallest such $n$. Let $p_1, \ldots, p_k$ and $q_1, \ldots, q_l$ be two different prime factorizations of that smallest $n$.
 >
 > First, no prime is on both lists. Suppose a prime $p$ were on both. Removing one copy of $p$ from each list would leave two different lists, each with product $n / p$. A list of one or more primes has product at least $2$. So if either remaining list were empty, then $n / p = 1$, the other remaining list would be empty too, and the original lists would both be the single prime $p$. So $n / p \ge 2$, and $n / p$ would be an integer smaller than $n$ with two different prime factorizations.
 >
-> Second, $k \ge 2$ and $l \ge 2$. Suppose $k = 1$. Then $n = p_1$ is prime. The prime $q_1$ is a positive divisor of $n$ other than $1$, so $q_1 = n$ by [Definition: Prime number](../chapters/contrapositive-contradiction.llms.md#def-prime). Then $q_1 = p_1$ is a prime on both lists. The same argument with the lists swapped gives $l \ge 2$.
+> Second, $k \ge 2$ and $l \ge 2$. Suppose $k = 1$. Then $n = p_1$ is prime. The prime $q_1$ is a positive divisor of $n$ other than $1$, so $q_1 = n$ by [Definition: Prime number](../chapters/divisibility.llms.md#def-prime). Then $q_1 = p_1$ is a prime on both lists. The same argument with the lists swapped gives $l \ge 2$.
 >
 > So $p_1 \ne q_1$. If $p_1 > q_1$, swap the names of the two lists, so that $p_1 < q_1$. Let $Q = q_2 \cdots q_l$. It is a product of $l - 1 \ge 1$ primes, so $Q \ge 2$. Let
 >
@@ -666,13 +666,13 @@ Figure 1: The values of $n^2$ and $2^n$ for $n$ from $1$ to $7$, on a log scale
 
 > **NOTE:**
 >
-> **Exercise 12 (Counting** $1$ as a prime) The definition of [prime](../chapters/contrapositive-contradiction.llms.md#def-prime) requires $n \ge 2$, so $1$ is not prime. Suppose instead that $1$ counted as prime.
+> **Exercise 12 (Counting** $1$ as a prime) The definition of [prime](../chapters/divisibility.llms.md#def-prime) requires $n \ge 2$, so $1$ is not prime. Suppose instead that $1$ counted as prime.
 >
 > Under that rule, which part of [Theorem 3](#thm-fundamental-arithmetic) would be false?
 
 > **NOTE:**
 >
-> *Solution 10*. The uniqueness half of [Theorem 3](#thm-fundamental-arithmetic) would be false. With $1$ counted as [prime](../chapters/contrapositive-contradiction.llms.md#def-prime), each of the following would be a [prime factorization](#def-prime-factorization) of $6$:
+> *Solution 10*. The uniqueness half of [Theorem 3](#thm-fundamental-arithmetic) would be false. With $1$ counted as [prime](../chapters/divisibility.llms.md#def-prime), each of the following would be a [prime factorization](#def-prime-factorization) of $6$:
 >
 > - $2, 3$, since $2 \cdot 3 = 6$;
 > - $1, 2, 3$, since $1 \cdot 2 \cdot 3 = 6$;

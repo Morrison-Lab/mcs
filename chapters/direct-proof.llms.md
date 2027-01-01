@@ -16,7 +16,7 @@ How to write down what follows from what
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -58,7 +58,7 @@ The [proofs](#def-proof) on this page use definitions and rules from three earli
 
 > **NOTE:**
 >
-> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error [\[1\]](#ref-bloch2006binarysearch). The fix computes `mid = low + (high - low) / 2`. Here `/` divides and [rounds the result down](../chapters/loop-invariants.llms.md#def-floor) to an [integer](../chapters/sets.llms.md#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
+> **Exercise 1 (A safer middle index)** The [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm) in [Java](https://en.wikipedia.org/wiki/Java_(programming_language))’s standard library, [`Arrays.binarySearch`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)), used to compute the middle of a range with `mid = (low + high) / 2`. When `low` and `high` are both large, the sum `low + high` is larger than the largest [`int`](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html), $2^{31} - 1$. The sum then [wraps around](https://en.wikipedia.org/wiki/Integer_overflow) to a negative number, and the search fails with an error [\[1\]](#ref-bloch2006binarysearch). The fix computes `mid = low + (high - low) / 2`. Here `/` divides and [rounds the result down](../chapters/functions.llms.md#def-floor) to an [integer](../chapters/sets.llms.md#def-integers). Let `low` and `high` be [non-negative integers](../chapters/sets.llms.md#def-nonnegative-integers) with $\text{low} \le \text{high}$. Is `mid` always in the [interval](../chapters/subsets.llms.md#def-closed-interval) $[\text{low}, \text{high}]$?
 
 > **NOTE:**
 >
@@ -854,7 +854,7 @@ Figure 1: Each bar is $n^2 + n$ for one [integer](../chapters/sets.llms.md#def-
 
 > **NOTE:**
 >
-> - [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](../chapters/sets.llms.md#def-integers), [prime numbers](../chapters/contrapositive-contradiction.llms.md#def-prime), the Euclidean [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), and congruences. Amites Sarkar’s [Winter 2025 syllabus](https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf) describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.
+> - [MATH 302, Introduction to Proofs Via Number Theory](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164348) teaches proof writing through the properties of [integers](../chapters/sets.llms.md#def-integers), [prime numbers](../chapters/divisibility.llms.md#def-prime), the Euclidean [algorithm](../chapters/expressions-algorithms.llms.md#def-algorithm), and congruences. Amites Sarkar’s [Winter 2025 syllabus](https://faculty.sarkara.wwu.edu/302%28Winter2025%29syll.pdf) describes a version taught without a textbook, where students invent proofs of theorems on problem sheets and present them in class.
 
 > **NOTE:**
 >

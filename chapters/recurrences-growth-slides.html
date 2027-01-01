@@ -129,7 +129,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1ad5cecc85e472e0b19baef1d1bae938.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:15:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:31:48 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -435,7 +435,7 @@ b_n = 2 b_{n-1} + 2^n
 <p><span class="proof-title"><em>Remark 1</em> (The word “relation” in “recurrence relation”). </span>A <a href="#/def-recurrence-relation">recurrence relation</a> is an equation <span class="citation" data-cites="wiktionary_recurrence_relation"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. It is not a <a href="../chapters/sets.html#def-set">set</a> of <a href="../chapters/cartesian-products.html#def-ordered-pair">ordered pairs</a>, which is what a <a href="https://morrison-lab.github.io/dsc/chapters/relations.html#def-binary-relation" class="cross-site-xref">relation</a> from one set to another is. Here “relation” has its general sense of how two objects are associated <span class="citation" data-cites="wiktionary_relation"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>: the equation associates each term with the terms just before it.</p>
 </div>
 </section><section class="slide level2"><div id="def-closed-form" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Closed form)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/closed_form">closed form</a></strong> <span class="citation" data-cites="wikipedia_closed_form_expression"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> for a sequence <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> (<a href="../chapters/functions.html#def-sequence">Definition: Sequence</a>) is a formula for <span class="math inline">\(a_n\)</span> that uses only <span class="math inline">\(n\)</span> and fixed numbers, combined by a fixed number of operations such as addition, multiplication, powers and floors (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>), and that uses no other term of the sequence.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Closed form)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/closed_form">closed form</a></strong> <span class="citation" data-cites="wikipedia_closed_form_expression"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> for a sequence <span class="math inline">\(a_{n_0}, a_{n_0 + 1}, \ldots\)</span> (<a href="../chapters/functions.html#def-sequence">Definition: Sequence</a>) is a formula for <span class="math inline">\(a_n\)</span> that uses only <span class="math inline">\(n\)</span> and fixed numbers, combined by a fixed number of operations such as addition, multiplication, powers and floors (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>), and that uses no other term of the sequence.</p>
 </div>
 </section><section class="slide level2"><div id="exm-closed-form" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Closed forms and recurrence relations)</strong></span> The double-minus-one sequence of <a href="../chapters/recursion.html#exm-doubling-sequence">Example: The double-minus-one sequence, defined recursively</a> has the recurrence relation (<a href="#/def-recurrence-relation" class="quarto-xref">Definition&nbsp;1</a>) <span class="math inline">\(a_n = 2 a_{n-1} - 1\)</span>, which is not a closed form (<a href="#/def-closed-form" class="quarto-xref">Definition&nbsp;2</a>), since it uses the term <span class="math inline">\(a_{n-1}\)</span>. By <a href="../chapters/recursion.html#thm-doubling-closed">Theorem: A formula for the double-minus-one sequence</a>, <span class="math inline">\(a_n = 2^n + 1\)</span> is a closed form for the same sequence: it gives <span class="math inline">\(a_{50} = 2^{50} + 1\)</span> without finding <span class="math inline">\(a_1\)</span> through <span class="math inline">\(a_{49}\)</span> first.</p>
@@ -703,14 +703,14 @@ T(n)
 \\&amp;= T(n - 6) + 3,
 \end{aligned}
 \]</span></span></p>
-<p>and in general <span class="math inline">\(T(n) = T(n - 2k) + k\)</span>, as long as <span class="math inline">\(n - 2k \ge 0\)</span>. To reach an initial term, take <span class="math inline">\(k = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>): then <span class="math inline">\(n - 2k\)</span> is 0 when <span class="math inline">\(n\)</span> is even and 1 when <span class="math inline">\(n\)</span> is odd, and either way <span class="math inline">\(T(n - 2k) = 1\)</span>. So the guess is</p>
+<p>and in general <span class="math inline">\(T(n) = T(n - 2k) + k\)</span>, as long as <span class="math inline">\(n - 2k \ge 0\)</span>. To reach an initial term, take <span class="math inline">\(k = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{}\)</span> (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>): then <span class="math inline">\(n - 2k\)</span> is 0 when <span class="math inline">\(n\)</span> is even and 1 when <span class="math inline">\(n\)</span> is odd, and either way <span class="math inline">\(T(n - 2k) = 1\)</span>. So the guess is</p>
 <p><span id="eqn-4a03b508" class="equation-anchor-auto"><span class="math display">\[
 T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1,
 \]</span></span></p>
 <p>which gives <span class="math inline">\(T(8) = 5\)</span>, as in <a href="#/sol-pal-calls" class="quarto-xref">Solution&nbsp;5</a>. <a href="#/thm-pal-running-time" class="quarto-xref">Theorem&nbsp;3</a> proves it.</p>
 </div>
 </section><section class="slide level2"><div id="thm-pal-running-time" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (A closed form for the running time of <code>pal</code>)</strong></span> Let <span class="math inline">\(T(0) = T(1) = 1\)</span> and <span class="math inline">\(T(n) = T(n - 2) + 1\)</span> for every integer <span class="math inline">\(n \ge 2\)</span>, as in <a href="#/exm-pal-running-time" class="quarto-xref">Example&nbsp;11</a>. Then <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> (<a href="../chapters/loop-invariants.html#def-floor">Definition: Floor</a>) for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers, natural numbers</a>) <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3 (A closed form for the running time of <code>pal</code>)</strong></span> Let <span class="math inline">\(T(0) = T(1) = 1\)</span> and <span class="math inline">\(T(n) = T(n - 2) + 1\)</span> for every integer <span class="math inline">\(n \ge 2\)</span>, as in <a href="#/exm-pal-running-time" class="quarto-xref">Example&nbsp;11</a>. Then <span class="math inline">\(T(n) = \mathopen{}\left\lfloor n / 2\right\rfloor\mathclose{} + 1\)</span> (<a href="../chapters/functions.html#def-floor">Definition: Floor</a>) for every non-negative integer (<a href="../chapters/sets.html#def-nonnegative-integers">Definition: Non-negative integers, natural numbers</a>) <span class="math inline">\(n\)</span>.</p>
 </div>
 </section></section><section><section id="sec-two-calls" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Two recursive calls</h1>

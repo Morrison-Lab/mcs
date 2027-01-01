@@ -16,7 +16,7 @@ Big-O, big-Omega, big-Theta and little-o notation, and how to disprove a bound
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -667,7 +667,7 @@ flowchart TB
 >
 > We use proof by contradiction ([Definition: Proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)). Suppose $n \cdot 2^n = O(2^n)$, with witnesses ([Definition 2](#def-witness)) $c > 0$ and $N$. Then $n \cdot 2^n \le c \cdot 2^n$ for every [integer](../chapters/sets.llms.md#def-integers) $n \ge N$, and dividing by $2^n > 0$ gives $n \le c$ for every integer $n \ge N$.
 >
-> Let $n = N + \mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1$, where $\mathopen{}\left\lfloor c\right\rfloor\mathclose{}$ is the floor ([Definition: Floor](../chapters/loop-invariants.llms.md#def-floor)) of $c$. Then $n$ is an integer with $n \ge N$, so $n \le c$. But $\mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1 > c$ by the definition of the floor, and $N \ge 1$, so $n > c$. This is a contradiction, so $n \cdot 2^n = O(2^n)$ is false.
+> Let $n = N + \mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1$, where $\mathopen{}\left\lfloor c\right\rfloor\mathclose{}$ is the floor ([Definition: Floor](../chapters/functions.llms.md#def-floor)) of $c$. Then $n$ is an integer with $n \ge N$, so $n \le c$. But $\mathopen{}\left\lfloor c\right\rfloor\mathclose{} + 1 > c$ by the definition of the floor, and $N \ge 1$, so $n > c$. This is a contradiction, so $n \cdot 2^n = O(2^n)$ is false.
 
 > **NOTE:**
 >

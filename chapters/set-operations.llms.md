@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 > **NOTE:**
 >
@@ -120,16 +120,25 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Unions and intersections of many sets)**  
+> **Example 2 (Unions of many sets)**  
 >
-> - $$\begin{aligned}
+> - Three [sets](../chapters/sets.llms.md#def-set), one for each $i$ from $1$ to $3$:
+>
+>   $$\begin{aligned}
 >   \bigcup_{i=1}^{3} {\mathopen{}\left\{i, i + 1\right\}\mathclose{}} &= {\mathopen{}\left\{1, 2\right\}\mathclose{}} \cup {\mathopen{}\left\{2, 3\right\}\mathclose{}} \cup {\mathopen{}\left\{3, 4\right\}\mathclose{}} \\
 >   &= {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}.
->   \end{aligned}$$
+>   \end{aligned}
+>   \tag{1}$$
 >
-> - $\bigcup_{i=0}^{\infty} {\mathopen{}\left\{i\right\}\mathclose{}} = {\mathbb{Z}_{\geq 0}}$: each [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$ is in the [set](../chapters/sets.llms.md#def-set) ${\mathopen{}\left\{n\right\}\mathclose{}}$, and each set ${\mathopen{}\left\{i\right\}\mathclose{}}$ contains only the non-negative integer $i$.
+> - $\bigcup_{i=0}^{\infty} {\mathopen{}\left\{i\right\}\mathclose{}} = {\mathbb{Z}_{\geq 0}}$: each [non-negative integer](../chapters/sets.llms.md#def-nonnegative-integers) $n$ is in the set ${\mathopen{}\left\{n\right\}\mathclose{}}$, and each set ${\mathopen{}\left\{i\right\}\mathclose{}}$ contains only the non-negative integer $i$.
+
+> **NOTE:**
 >
-> - $\bigcap_{i=1}^{\infty} [0, 1/i] = {\mathopen{}\left\{0\right\}\mathclose{}}$: $0$ is in every interval $[0, 1/i]$; a number $x > 0$ is not in $[0, 1/i]$ once $i > 1/x$; and a number $x < 0$ is in none of them.
+> **Example 3 (Intersection of many intervals)** $\bigcap_{i=1}^{\infty} [0, 1/i] = {\mathopen{}\left\{0\right\}\mathclose{}}$, because $0$ is the only number in every [interval](../chapters/subsets.llms.md#def-interval) $[0, 1/i]$:
+>
+> - $0$ is in $[0, 1/i]$ for every [positive integer](../chapters/sets.llms.md#def-positive-integer) $i$.
+> - A number $x > 0$ is not in $[0, 1/i]$ once $i > 1/x$.
+> - A number $x < 0$ is in none of the intervals.
 
 > **NOTE:**
 >
@@ -144,7 +153,7 @@ Last modified: 2027-01-01 00:15:20 (PST)
 > &= {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}} \cup {\mathopen{}\left\{0, 2, 4\right\}\mathclose{}} \cup {\mathopen{}\left\{0, 3, 6\right\}\mathclose{}} \\
 > &= {\mathopen{}\left\{0, 1, 2, 3, 4, 6\right\}\mathclose{}}.
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 
 # 2 Complements and disjoint sets
 
@@ -184,7 +193,7 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (A universal set for the even integers)** For the [set](../chapters/sets.llms.md#def-set) of [even integers](../chapters/sets.llms.md#def-even-odd), the [universal set](#def-universal-set) might be the set of all [integers](../chapters/sets.llms.md#def-integers). Then the [complement](#def-complement) is the set of [odd integers](../chapters/sets.llms.md#def-odd) ([Figure 1](#fig-universal-set)).
+> **Example 4 (A universal set for the even integers)** For the [set](../chapters/sets.llms.md#def-set) of [even integers](../chapters/sets.llms.md#def-even-odd), the [universal set](#def-universal-set) might be the set of all [integers](../chapters/sets.llms.md#def-integers). Then the [complement](#def-complement) is the set of [odd integers](../chapters/sets.llms.md#def-odd) ([Figure 1](#fig-universal-set)).
 >
 > [![A shaded rectangle labeled with the set of all integers holds an unshaded circle labeled E. The even numbers -2, 0, 4 and 6 are inside the circle. The odd numbers -3, 1, 5 and 9 are outside it, in the shaded part, which is labeled as the complement of E.](set-operations_files/figure-html/universal-set-plot-1.png)](set-operations_files/figure-html/universal-set-plot-1.png "Figure 1: The even integers, E, in the universal set of all integers, with a few numbers written in. The shaded region is the complement, E^c.")
 >
@@ -192,13 +201,13 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (A universal set for the vowels)**  
+> **Example 5 (A universal set for the vowels)**  
 >
 > For the [set](../chapters/sets.llms.md#def-set) of vowels, the [universal set](#def-universal-set) might be the set of the 26 letters from A to Z. Then the [complement](#def-complement) is the set of consonants.
 
 > **NOTE:**
 >
-> **Example 5 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
+> **Example 6 (Complements of sets of die rolls)** Let $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ be the possible rolls of a die.
 >
 > - The complement of the even rolls $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ is $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, the odd rolls.
 > - The complement of $S$ itself is $S^c = \emptyset$, and the complement of $\emptyset$ is $\emptyset^c = S$.
@@ -213,16 +222,22 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Letters of two words)** Let $L$ be the set of letters in the word LOGIC, and $M$ the set of letters in the word MAGIC, inside the set $S$ of the 26 letters of the alphabet. [Figure 2](#fig-venn-letters) draws them.
+> **Example 7 (Letters of two words)** In [Figure 2](#fig-venn-letters), $L$ is the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, $M$ is the set of letters in the word MAGIC, and $S$ is the set of all 26 letters.
 >
 > [![A Venn diagram: inside a rectangle labelled S, circle L holds L and O, circle M holds M and A, and their shaded overlap holds G, I and C.](../images/venn-letters.png)](../images/venn-letters.png "Figure 2: The letters of LOGIC (L) and of MAGIC (M), with L \cap M shaded.")
 >
 > Figure 2: The letters of LOGIC ($L$) and of MAGIC ($M$), with $L \cap M$ shaded.
+
+> **NOTE:**
+>
+> **Example 8 (Reading the regions of a Venn diagram)**  
+>
+> In the [Venn diagram](#def-venn-diagram) of [Figure 2](#fig-venn-letters), $S$ is the [set](../chapters/sets.llms.md#def-set) of all 26 letters, $L$ holds those in LOGIC, and $M$ holds those in MAGIC.
 >
 > - The shaded region, inside both circles, is $L \cap M = {\mathopen{}\left\{\text{G}, \text{I}, \text{C}\right\}\mathclose{}}$.
 > - The part of circle $L$ outside circle $M$ is $L \setminus M = {\mathopen{}\left\{\text{L}, \text{O}\right\}\mathclose{}}$.
 > - Everything inside either circle is $L \cup M = {\mathopen{}\left\{\text{L}, \text{O}, \text{G}, \text{I}, \text{C}, \text{M}, \text{A}\right\}\mathclose{}}$.
-> - Everything in the rectangle outside circle $L$ is $L^c$, the 21 letters not in LOGIC.
+> - Everything in $S$ outside circle $L$ is $L^c$, the other 21 letters.
 
 > **NOTE:**
 >
@@ -271,7 +286,7 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Two disjoint sets of die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are disjoint: no roll is in both. The sets ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are not, because $2$ is in both.
+> **Example 9 (Two disjoint sets of die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are disjoint: no roll is in both. The sets ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ are not, because $2$ is in both.
 
 > **NOTE:**
 >
@@ -281,7 +296,7 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Low, middle and high die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are [pairwise disjoint](#def-pairwise-disjoint): no roll is in more than one of them. The sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$ are not, because $2$ is in both the first and the third.
+> **Example 10 (Low, middle and high die rolls)** For the die rolls $D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ ([sets of die rolls](../chapters/sets.llms.md#exm-set)), the sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ are [pairwise disjoint](#def-pairwise-disjoint): no roll is in more than one of them. The sets ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, ${\mathopen{}\left\{3, 4\right\}\mathclose{}}$ and ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$ are not, because $2$ is in both the first and the third.
 
 > **NOTE:**
 >
@@ -291,7 +306,7 @@ Last modified: 2027-01-01 00:15:20 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 6](#exm-venn-diagram), and let $C$ be the set of letters in the word COG. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 4](#fig-euler-letters) draws $C$ and $L$ both ways.
+> **Example 11 (A subset in each kind of diagram)** Let $L$ be the [set](../chapters/sets.llms.md#def-set) of letters in the word LOGIC, as in [Example 7](#exm-venn-diagram), and let $C$ be the set of letters in the word COG. Every letter of COG is in LOGIC, so $C \subseteq L$. [Figure 4](#fig-euler-letters) draws $C$ and $L$ both ways.
 >
 > [![A Venn diagram in a rectangle S with overlapping circles C and L. The overlap holds C, O and G, circle L outside C holds L and I, and the part of circle C outside L is shaded and holds no letter.](set-operations_files/figure-html/fig-euler-letters-1.png)](set-operations_files/figure-html/fig-euler-letters-1.png "Figure 4 (a): Venn diagram, with C \setminus L shaded")
 >
@@ -342,7 +357,7 @@ Last modified: 2027-01-01 00:15:20 (PST)
 > - The [Venn diagram](#def-venn-diagram) in [Figure 4 (a)](#fig-euler-letters-1) has a region for $C \setminus L$, the letters of COG that are not in LOGIC. That region is shaded, and it holds no letter: $C \setminus L = \emptyset$.
 > - The [Euler diagram](#def-euler-diagram) in [Figure 4 (b)](#fig-euler-letters-2) has no region for $C \setminus L$: it draws circle $C$ inside circle $L$, which shows $C \subseteq L$ at a glance.
 >
-> A diagram can be both kinds. In [Example 6](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 2](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 11](#def-euler-diagram) too.
+> A diagram can be both kinds. In [Example 7](#exm-venn-diagram), every region of the Venn diagram of $L$ and $M$ in [Figure 2](#fig-venn-letters) holds a letter, so no region is empty, and that diagram meets [Definition 11](#def-euler-diagram) too.
 
 # Definitions on this page
 

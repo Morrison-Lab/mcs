@@ -6,7 +6,7 @@ Elements, sets of numbers, and set-builder notation
 
 Published
 
-Last modified: 2027-01-01 00:15:20 (PST)
+Last modified: 2027-01-01 00:31:48 (PST)
 
 > **NOTE:**
 >
@@ -248,12 +248,21 @@ Figure 1: Three written [sets](#def-set) and the numbers they contain. The top 
 >
 > - Many sources start $\mathbb{N}$ at $1$ instead.
 > - To remove the ambiguity, some sources write $\mathbb{N}_1$ or $\mathbb{Z}^+$ for $\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$, and $\mathbb{N}_0$ or $\mathbb{Z}^{0+}$ for $\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$.
-> - The words vary too. “[Positive integers](#def-positive-integer)” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “[non-negative integers](#def-nonnegative-integers)” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous. “Whole numbers” usually includes $0$, but can also mean all of the [integers](#def-integers), negative ones included. “Counting numbers” usually starts at $1$, but some sources include $0$.
 > - Some older texts write $J$ for the [natural numbers](#def-nonnegative-integers).
 >
-> To avoid the ambiguity, these notes denote the [non-negative integers](#def-nonnegative-integers) by ${\mathbb{Z}_{\geq 0}}$ and say “[positive integer](#def-positive-integer)” when the numbers need to start at $1$.
+> These notes denote the [non-negative integers](#def-nonnegative-integers) by ${\mathbb{Z}_{\geq 0}}$, and say “[positive integer](#def-positive-integer)” for numbers that start at $1$.
 >
 > Source: [Wikipedia, “Natural number”, “Terminology and notation” and “Zero as natural number”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1388446538), which cites ISO 80000-2:2019 and the textbooks using each notation.
+
+> **NOTE:**
+>
+> Sources differ in the words they use:
+>
+> - “[Positive integers](#def-positive-integer)” ($\mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$) and “[non-negative integers](#def-nonnegative-integers)” ($\mathopen{}\left\{0, 1, 2, \ldots\right\}\mathclose{}$) are unambiguous.
+> - “Whole numbers” usually includes $0$, but can also mean all of the [integers](#def-integers), negative ones included.
+> - “Counting numbers” usually starts at $1$, but some sources include $0$.
+>
+> Source: [Wikipedia, “Natural number”, “Terminology and notation”](https://en.wikipedia.org/w/index.php?title=Natural_number&oldid=1388446538).
 
 > **NOTE:**
 >
