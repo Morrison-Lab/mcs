@@ -16,7 +16,7 @@ Membership, subsets and set equality
 
 Published
 
-Last modified: 2027-01-01 12:50:44 (PST)
+Last modified: 2027-01-01 21:54:38 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -47,16 +47,18 @@ flowchart TB
 >
 > Adapted from Kameron Decker Harris’s Fall 2026 lecture notes “Proofs Involving Sets”, which are typed transcriptions of Scott Wehrwein’s Spring 2025 handwritten lecture notes. It also follows their order: membership, [subsets](../chapters/subsets.llms.md#def-subset), then equality. These come from those notes:
 >
-> - what to show to prove that an element is in a set given in set-builder notation;
-> - the direct and contrapositive outlines of a subset proof;
-> - proving set equality by proving that each set is a subset of the other;
-> - the theorem that a nonempty factor cancels from both sides of an equation between Cartesian products, with the proof of its first half.
+> - what to show to prove that an [element](../chapters/sets.llms.md#def-element) is in a [set](../chapters/sets.llms.md#def-set) given in [set-builder notation](../chapters/sets.llms.md#def-set-builder);
+> - the direct and [contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) outlines of a subset [proof](../chapters/direct-proof.llms.md#def-proof);
+> - proving [set equality](../chapters/sets.llms.md#def-set-equality) by proving that each set is a subset of the other;
+> - the [theorem](../chapters/direct-proof.llms.md#def-theorem) that a nonempty factor cancels from both sides of an equation between [Cartesian products](../chapters/cartesian-products.llms.md#def-cartesian-product), with the proof of its first half.
 >
-> Everything else is new: the exercises, the other examples and theorems, the second half of that proof, the membership test for a set built with an expression, and the section on disproving a claim about sets.
+> The next note credits the tables. Everything else is new: the exercises, the other examples and theorems, the second half of that proof, the membership test for a set whose elements a rule builds, and the section on disproving a claim about sets.
+
+> **NOTE:**
 >
-> The use-and-show tables follow Stanford CS103’s [Guide to Proofs on Sets](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets), with new rows and wording.
+> The [use-and-show tables](#sec-assume-prove) follow Stanford CS103’s [Guide to Proofs on Sets](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets), with new rows and wording.
 >
-> The [membership table](#def-membership-table) method of [Example 12](#exm-membership-table) is adapted from Section 6.1, “Methods of Proof for Sets”, of [*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/dm4cs.html) by L.J. Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This adaptation is shared under the same license. The example proves the distributive law of [union](../chapters/set-operations.llms.md#def-union) over [intersection](../chapters/set-operations.llms.md#def-intersection), with a new table.
+> The [membership table](#def-membership-table) method of [Example 14](#exm-membership-table) is adapted from Section 6.1, “Methods of Proof for Sets”, of [*Discrete Mathematics for Computer Science: An open educational resource*](https://icsatkcc.github.io/DM4CS/dm4cs.html) by L.J. Miller (2019), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This adaptation is shared under the same license. The example proves the distributive law of [union](../chapters/set-operations.llms.md#def-union) over [intersection](../chapters/set-operations.llms.md#def-intersection), with a new table.
 
 > **NOTE:**
 >
@@ -98,7 +100,11 @@ flowchart TB
 > - for $S = {\mathopen{}\left\{x : P(x)\right\}\mathclose{}}$, the same notation with no set $A$ named, show that $P(a)$ is true;
 > - for $S = {\mathopen{}\left\{f(k) : k \in A\right\}\mathclose{}}$ ([Definition: Set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression)), find some $k \in A$ with $f(k) = a$.
 >
-> The last case is an existence proof, so it usually names the $k$ ([Definition: Constructive proof](../chapters/iff-existence-disproof.llms.md#def-constructive-proof)). To prove that $a \notin S$, prove the negation of the test, often by contradiction, as in [Solution 2](#sol-three-k-plus-two).
+> The last case is an existence proof, so it usually names the $k$ ([Definition: Constructive proof](../chapters/iff-existence-disproof.llms.md#def-constructive-proof)).
+
+> **NOTE:**
+>
+> *Remark 2* (Proving that an object is not in a set). To prove that $a$ is not an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) $S$, prove the [negation](../chapters/propositional-logic.llms.md#def-not) of the test in [Remark 1](#rem-membership). The [proof](../chapters/direct-proof.llms.md#def-proof) is often [by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction), as in [Solution 2](#sol-three-k-plus-two).
 
 > **NOTE:**
 >
@@ -135,21 +141,29 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (The shape of a subset proof). By [Definition: Subset](../chapters/subsets.llms.md#def-subset), $A \subseteq B$ means the conditional “if $a \in A$, then $a \in B$” is true for every $a$. So a proof of $A \subseteq B$ is a proof of that conditional, either directly ([Definition: Direct proof](../chapters/direct-proof.llms.md#def-direct-proof)):
+> *Remark 3* (The shape of a direct subset proof).
+>
+> By the [definition of a subset](../chapters/subsets.llms.md#def-subset), $A \subseteq B$ means that the [conditional](../chapters/propositional-logic.llms.md#def-implication) “if $a \in A$, then $a \in B$” is true for every $a$. So a [direct proof](../chapters/direct-proof.llms.md#def-direct-proof) of $A \subseteq B$ has this shape:
 >
 > > Suppose $a \in A$.\
 > > $\vdots$\
 > > Therefore $a \in B$.\
 > > So $A \subseteq B$.
 >
-> or by contrapositive ([Definition: Proof by contrapositive](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contrapositive)):
+> The [element](../chapters/sets.llms.md#def-element) $a$ is arbitrary: the [proof](../chapters/direct-proof.llms.md#def-proof) may use only that $a \in A$.
+
+> **NOTE:**
+>
+> *Remark 4* (The shape of a subset proof by contrapositive).
+>
+> A [proof by contrapositive](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contrapositive) of $A \subseteq B$ shows that every object outside $B$ is outside $A$:
 >
 > > Suppose $a \notin B$.\
 > > $\vdots$\
 > > Therefore $a \notin A$.\
 > > So $A \subseteq B$.
 >
-> The element $a$ is arbitrary: the proof may use only that $a \in A$ (or that $a \notin B$), nothing else about it.
+> The object $a$ is arbitrary: the [proof](../chapters/direct-proof.llms.md#def-proof) may use only that $a \notin B$.
 
 > **NOTE:**
 >
@@ -159,11 +173,28 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 2 (A subset proof by contrapositive)** Claim: ${\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y > 2\right\}\mathclose{}} \subseteq {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x > 1 \text{ or } y > 1\right\}\mathclose{}}$. If two numbers add up to more than 2, at least one of them is more than 1.
+> **Example 2 (Two numbers that add up to more than 2)**  
 >
-> We use the contrapositive outline of [Remark 2](#rem-subset-template). Suppose $p \notin {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x > 1 \text{ or } y > 1\right\}\mathclose{}}$. If $p$ is not a pair of real numbers, then $p$ is not in the left-hand set either, since every element of that set is a pair of real numbers. Otherwise $p = (a, b)$ with $a$ and $b$ real, and “$a > 1$ or $b > 1$” is false. By [Theorem: De Morgan’s law for a disjunction](../chapters/equivalence-negation.llms.md#thm-de-morgan-disjunction), $a > 1$ is false and $b > 1$ is false, that is, $a \le 1$ and $b \le 1$, so $a + b \le 1 + 1 = 2$. So $p \notin {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y > 2\right\}\mathclose{}}$. So the left-hand set is a subset of the right-hand set.
+> If two numbers add up to more than 2, at least one of them is more than 1. As a claim about [sets](../chapters/sets.llms.md#def-set), that is $L \subseteq R$, where
 >
-> The contrapositive turns the conclusion “$x > 1$ or $y > 1$”, which does not say which number is large, into the hypothesis “$a \le 1$ and $b \le 1$”, which says something about both.
+> $$\begin{aligned}
+> L &= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y > 2\right\}\mathclose{}}, \\
+> R &= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x > 1 \text{ or } y > 1\right\}\mathclose{}}.
+> \end{aligned}
+> \tag{1}$$
+>
+> The [conclusion](../chapters/rules-of-inference.llms.md#def-conclusion) “$x > 1$ or $y > 1$” does not say which number is large. Its [negation](../chapters/propositional-logic.llms.md#def-not), “$x \le 1$ and $y \le 1$”, says something about both, so we use the [contrapositive](../chapters/contrapositive-contradiction.llms.md#def-contrapositive) outline of [Remark 4](#rem-subset-template-contrapositive).
+
+> **NOTE:**
+>
+> **Example 3 (Numbers that add up to more than 2)**  
+>
+> In [Example 2](#exm-subset-contrapositive), the [set](../chapters/sets.llms.md#def-set) $L$ holds the [pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) of [real numbers](../chapters/sets.llms.md#def-real-numbers) that add up to more than 2, and $R$ the pairs with a number more than 1. To prove $L \subseteq R$ by [contrapositive](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contrapositive), suppose $p \notin R$.
+>
+> - If $p$ is not a pair of real numbers, then it is not in $L$.
+> - Otherwise $p$ is a pair $(a, b)$. Neither number is more than 1, by [De Morgan’s law](../chapters/equivalence-negation.llms.md#thm-de-morgan-disjunction). Then $a + b \le 1 + 1$, which is 2, so $p \notin L$.
+>
+> Either way $p \notin L$, so $L \subseteq R$.
 
 > **NOTE:**
 >
@@ -179,7 +210,7 @@ flowchart TB
 >
 > **Theorem 1 (A subset of a subset is a subset)** If a [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$, and $B$ is a subset of a set $C$, then $A$ is a subset of $C$:
 >
-> $$\mathopen{}\left((A \subseteq B) \land (B \subseteq C)\right)\mathclose{} \Rightarrow (A \subseteq C) \tag{1}$$
+> $$\mathopen{}\left((A \subseteq B) \land (B \subseteq C)\right)\mathclose{} \Rightarrow (A \subseteq C) \tag{2}$$
 
 > **NOTE:**
 >
@@ -187,11 +218,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 3 (A chain of subsets)** Let $D$ be the disk of [Exercise 3](#exr-disk-square), and let $H = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y \le 2\right\}\mathclose{}}$. [Solution 3](#sol-disk-square) shows that $D \subseteq [-1, 1] \times [-1, 1]$. Every point $(x, y)$ of $[-1, 1] \times [-1, 1]$ has $x \le 1$ and $y \le 1$, so $x + y \le 2$, and so $[-1, 1] \times [-1, 1] \subseteq H$. By [Theorem 1](#thm-subset-transitive), $D \subseteq H$.
+> **Example 4 (A chain of subsets)** Let $D$ be the disk of [Exercise 3](#exr-disk-square), and let $H = {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: x + y \le 2\right\}\mathclose{}}$. [Solution 3](#sol-disk-square) shows that $D \subseteq [-1, 1] \times [-1, 1]$. Every point $(x, y)$ of $[-1, 1] \times [-1, 1]$ has $x \le 1$ and $y \le 1$, so $x + y \le 2$, and so $[-1, 1] \times [-1, 1] \subseteq H$. By [Theorem 1](#thm-subset-transitive), $D \subseteq H$.
 
 > **NOTE:**
 >
-> **Example 4 (Picturing the chain of subsets)** [Figure 1](#fig-subset-chain) draws the three [sets](../chapters/sets.llms.md#def-set) of [Example 3](#exm-subset-transitive). The disk $D$ sits inside the square $[-1, 1] \times [-1, 1]$, and the square sits inside the shaded half-plane $H$. So $D$ sits inside $H$, as [Theorem 1](#thm-subset-transitive) says.
+> **Example 5 (Picturing the chain of subsets)** [Figure 1](#fig-subset-chain) draws the three [sets](../chapters/sets.llms.md#def-set) of [Example 4](#exm-subset-transitive). The disk $D$ sits inside the square $[-1, 1] \times [-1, 1]$, and the square sits inside the shaded half-plane $H$. So $D$ sits inside $H$, as [Theorem 1](#thm-subset-transitive) says.
 >
 > [![The plane from -2 to 2.5 on both axes. The half-plane H, the points on or below the line x + y = 2, is shaded. Inside it is the square from -1 to 1 on both axes, and inside the square is the unit disk D. The line x + y = 2 touches the square only at its corner (1, 1).](set-proofs_files/figure-html/subset-chain-plot-1.png)](set-proofs_files/figure-html/subset-chain-plot-1.png "Figure 1: D inside the square, inside the shaded half-plane H.")
 >
@@ -255,7 +286,7 @@ flowchart TB
 >
 > **Theorem 2 (Equal sets are subsets of each other)** Two [sets](../chapters/sets.llms.md#def-set) $A$ and $B$ are [equal](../chapters/sets.llms.md#def-set-equality) [if and only if](../chapters/propositional-logic.llms.md#def-iff) each is a [subset](../chapters/subsets.llms.md#def-subset) of the other:
 >
-> $$(A = B) \Leftrightarrow \mathopen{}\left((A \subseteq B) \land (B \subseteq A)\right)\mathclose{} \tag{2}$$
+> $$(A = B) \Leftrightarrow \mathopen{}\left((A \subseteq B) \land (B \subseteq A)\right)\mathclose{} \tag{3}$$
 
 > **NOTE:**
 >
@@ -269,32 +300,39 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 3* (The shape of a set equality proof). By [Theorem 2](#thm-double-inclusion), a proof of $A = B$ has two parts, each a subset proof ([Remark 2](#rem-subset-template)):
+> *Remark 5* (The shape of a set equality proof).
 >
-> > ($\subseteq$) Suppose $a \in A$.\
-> > $\vdots$\
-> > Therefore $a \in B$.\
-> > \
-> > ($\supseteq$) Suppose $a \in B$.\
-> > $\vdots$\
-> > Therefore $a \in A$.\
-> > \
+> A [proof](../chapters/direct-proof.llms.md#def-proof) of $A = B$ [has two parts](#thm-double-inclusion). Each part is a [subset](../chapters/subsets.llms.md#def-subset) proof, as in [Remark 3](#rem-subset-template):
+>
+> > ($\subseteq$) Suppose $a \in A$. … Therefore $a \in B$.\
+> > ($\supseteq$) Suppose $a \in B$. … Therefore $a \in A$.\
 > > So $A = B$.
 >
-> This is the “if and only if” outline of [Remark: The shape of an “if and only if” proof](../chapters/iff-existence-disproof.llms.md#rem-iff-template), applied to $a \in A$ and $a \in B$.
+> This is the “[if and only if](../chapters/propositional-logic.llms.md#def-iff)” outline of [Remark: The shape of an “if and only if” proof](../chapters/iff-existence-disproof.llms.md#rem-iff-template), applied to the [statements](../chapters/propositional-logic.llms.md#def-proposition) $a \in A$ and $a \in B$.
 
 > **NOTE:**
 >
-> **Example 5 (Two kinds of odd number)** Claim: ${\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}} = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}$.
+> **Example 6 (Two kinds of odd number)**  
 >
-> ($\subseteq$) Let $x$ be in the left-hand side. If $x = 4k + 1$ for some integer $k$, then $x = 2(2k) + 1$. If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$. Both $2k$ and $2k + 1$ are integers ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)), so either way $x$ is in the right-hand side.
+> Let $F = {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}} \cup {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$ and $O = {\mathopen{}\left\{2m + 1 : m \in \mathbb{Z}\right\}\mathclose{}}$, the [set](../chapters/sets.llms.md#def-set) of [odd](../chapters/sets.llms.md#def-odd) numbers. We claim that $F = O$, and prove $F \subseteq O$ first.
 >
-> ($\supseteq$) Let $x = 2m + 1$ for some integer $m$. The integer $m$ is even or odd ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)).
+> Let $x \in F$.
 >
-> - If $m$ is even, then $m = 2j$ for some integer $j$ ([Definition: Even integer](../chapters/sets.llms.md#def-even-odd)), so $x = 2(2j) + 1 = 4j + 1$, and $x \in {\mathopen{}\left\{4k + 1 : k \in \mathbb{Z}\right\}\mathclose{}}$.
-> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$ ([Definition: Odd integer](../chapters/sets.llms.md#def-odd)), so $x = 2(2j + 1) + 1 = 4j + 3$, and $x \in {\mathopen{}\left\{4k + 3 : k \in \mathbb{Z}\right\}\mathclose{}}$.
+> - If $x = 4k + 1$ for some [integer](../chapters/sets.llms.md#def-integers) $k$, then $x = 2(2k) + 1$.
+> - If $x = 4k + 3$ for some integer $k$, then $x = 2(2k + 1) + 1$.
 >
-> Either way, $x$ is in the left-hand side. So the two sets are equal ([Theorem 2](#thm-double-inclusion)).
+> The multipliers of 2 [are integers](../chapters/divisibility.llms.md#rem-integer-closure), so either way $x \in O$.
+
+> **NOTE:**
+>
+> **Example 7 (Every odd number is of one of the two kinds)**  
+>
+> [Example 6](#exm-odd-forms) shows $F \subseteq O$, where $F$ is the [set](../chapters/sets.llms.md#def-set) of the [integers](../chapters/sets.llms.md#def-integers) $4k + 1$ and $4k + 3$ for every integer $k$, and $O$ is the set of [odd](../chapters/sets.llms.md#def-odd) numbers. For $O \subseteq F$, let $x = 2m + 1$ for some integer $m$, which is [even or odd](../chapters/divisibility.llms.md#rem-integer-closure).
+>
+> - If $m$ is [even](../chapters/sets.llms.md#def-even-odd), then $m = 2j$ for some integer $j$, so $x = 2(2j) + 1$, which is $4j + 1$.
+> - If $m$ is odd, then $m = 2j + 1$ for some integer $j$, so $x = 2(2j + 1) + 1$, which is $4j + 3$.
+>
+> Either way $x \in F$, so $F = O$.
 
 > **NOTE:**
 >
@@ -312,7 +350,7 @@ flowchart TB
 >
 > **Theorem 3 (A subset is its own intersection)** A [set](../chapters/sets.llms.md#def-set) $A$ is a [subset](../chapters/subsets.llms.md#def-subset) of a set $B$ [if and only if](../chapters/propositional-logic.llms.md#def-iff) the [intersection](../chapters/set-operations.llms.md#def-intersection) of $A$ and $B$ is [equal](../chapters/sets.llms.md#def-set-equality) to $A$:
 >
-> $$(A \subseteq B) \Leftrightarrow (A \cap B = A) \tag{3}$$
+> $$(A \subseteq B) \Leftrightarrow (A \cap B = A) \tag{4}$$
 
 > **NOTE:**
 >
@@ -322,14 +360,14 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Intersecting with a larger set)** Let $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$.
+> **Example 8 (Intersecting with a larger set)** Let $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$.
 >
 > - ${\mathopen{}\left\{2, 4\right\}\mathclose{}} \subseteq B$, and ${\mathopen{}\left\{2, 4\right\}\mathclose{}} \cap B = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$, as [Theorem 3](#thm-subset-intersection) says.
 > - ${\mathopen{}\left\{2, 5\right\}\mathclose{}} \not\subseteq B$, since $5 \notin B$, and ${\mathopen{}\left\{2, 5\right\}\mathclose{}} \cap B = {\mathopen{}\left\{2\right\}\mathclose{}}$, which is not ${\mathopen{}\left\{2, 5\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 7 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 6](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In the [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. In the [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram) [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
+> **Example 9 (Picturing a subset’s intersection)** [Figure 2](#fig-subset-intersection-venn) draws the two [sets](../chapters/sets.llms.md#def-set) $A$ of [Example 8](#exm-subset-intersection) with $B = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$. In the [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) [Figure 2 (a)](#fig-subset-intersection-venn-1), $A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}$ lies inside $B$, so the shaded $A \cap B$ is all of $A$. In the [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram) [Figure 2 (b)](#fig-subset-intersection-venn-2), $A = {\mathopen{}\left\{2, 5\right\}\mathclose{}}$ sticks out of $B$, so $A \cap B$ misses the 5.
 >
 > [![An Euler diagram with circles A and B in a rectangle S. Circle A lies inside circle B; A holds 2 and 4, B outside A holds 1 and 3, and all of A is shaded as the intersection.](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png)](set-proofs_files/figure-html/fig-subset-intersection-venn-1.png "Figure 2 (a): A = {\mathopen{}\left\{2, 4\right\}\mathclose{}}")
 >
@@ -393,7 +431,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. Two [sets](../chapters/sets.llms.md#def-set) are [equal](../chapters/sets.llms.md#def-set-equality) when they have the same [elements](../chapters/sets.llms.md#def-element), so it is enough to show that an element $x$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side. Each step applies the definition named at its right: set difference ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)), union ([Definition: Union](../chapters/set-operations.llms.md#def-union)) or intersection ([Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
+> *Proof* (Proof of De Morgan’s law for a union). Let each $A_i$ be a [subset](../chapters/subsets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$, with one for each [index](../chapters/subsets.llms.md#def-index-set) in a nonempty set $I$. The first line puts an arbitrary object $x$ in the left side of the law, and the last line puts $x$ in the right side. Each step is an [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient), so the two sides have the same [elements](../chapters/sets.llms.md#def-element) and are [equal](../chapters/sets.llms.md#def-set-equality). Each step applies the [definition](../chapters/direct-proof.llms.md#def-definition) of [set difference](../chapters/set-operations.llms.md#def-set-difference), [union](../chapters/set-operations.llms.md#def-union), or [intersection](../chapters/set-operations.llms.md#def-intersection).
 >
 > $$\begin{aligned}
 > x \in S \setminus \bigcup_{i \in I} A_i
@@ -409,27 +447,23 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (De Morgan’s law for a union of die rolls)**  
+> **Example 10 (De Morgan’s law for a union of die rolls)**  
 >
 > In $S = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, let $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, as in [Example: Combining sets of die rolls](../chapters/set-operations.llms.md#exm-set-operations), so $A^c = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ and $B^c = {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}$. Then
 >
 > $$\begin{aligned}
 > (A \cup B)^c &= {\mathopen{}\left\{1, 2, 3, 4, 6\right\}\mathclose{}}^c \\
-> &= {\mathopen{}\left\{5\right\}\mathclose{}},
-> \end{aligned}$$
->
-> and
->
-> $$\begin{aligned}
+> &= {\mathopen{}\left\{5\right\}\mathclose{}}, \\
 > A^c \cap B^c &= {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}} \cap {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}} \\
 > &= {\mathopen{}\left\{5\right\}\mathclose{}},
-> \end{aligned}$$
+> \end{aligned}
+> \tag{5}$$
 >
 > as [De Morgan’s law for a union](#thm-de-morgan) says.
 
 > **NOTE:**
 >
-> **Example 9 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 8](#exm-de-morgan) in a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). [Figure 3 (b)](#fig-de-morgan-venn-2) and [Figure 3 (c)](#fig-de-morgan-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 3 (d)](#fig-de-morgan-venn-4) shades their [intersection](../chapters/set-operations.llms.md#def-intersection), the same region as $(A \cup B)^c$ in [Figure 3 (a)](#fig-de-morgan-venn-1).
+> **Example 11 (Picturing De Morgan’s law for a union)** [Figure 3](#fig-de-morgan-venn) draws the die faces of [Example 10](#exm-de-morgan) in a [Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram). [Figure 3 (b)](#fig-de-morgan-venn-2) and [Figure 3 (c)](#fig-de-morgan-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 3 (d)](#fig-de-morgan-venn-4) shades their [intersection](../chapters/set-operations.llms.md#def-intersection), the same region as $(A \cup B)^c$ in [Figure 3 (a)](#fig-de-morgan-venn-1).
 >
 > [![A Venn diagram: a rectangle S holding overlapping circles A and B. The faces 4 and 6 are in A only, 2 is in both circles, 1 and 3 are in B only, and 5 is outside both. Only the part outside both circles, which holds 5, is shaded.](set-proofs_files/figure-html/fig-de-morgan-venn-1.png)](set-proofs_files/figure-html/fig-de-morgan-venn-1.png "Figure 3 (a): (A \cup B)^c")
 >
@@ -447,7 +481,7 @@ flowchart TB
 >
 > \(d\) $A^c \cap B^c$
 >
-> Figure 3: The four sets of [Theorem 4](#thm-de-morgan) for the die faces of [Example 8](#exm-de-morgan).
+> Figure 3: The four sets of [Theorem 4](#thm-de-morgan) for the die faces of [Example 10](#exm-de-morgan).
 >
 > Show code
 >
@@ -486,7 +520,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Proof*. As in the proof of [De Morgan’s law for a union](#thm-de-morgan), it is enough to show that an element $x$ is in the left-hand side [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient) ($\iff$) it is in the right-hand side. Each step applies the definition named at its right: set difference ([Definition: Set difference](../chapters/set-operations.llms.md#def-set-difference)), intersection ([Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)) or union ([Definition: Union](../chapters/set-operations.llms.md#def-union)).
+> *Proof* (Proof of De Morgan’s law for an intersection). Let each $A_i$ be a [subset](../chapters/subsets.llms.md#def-subset) of a [set](../chapters/sets.llms.md#def-set) $S$, with one for each [index](../chapters/subsets.llms.md#def-index-set) in a nonempty set $I$. The first line puts an arbitrary object $x$ in the left side of the law, and the last line puts $x$ in the right side. Each step is an [if and only if](../chapters/propositional-logic.llms.md#def-necessary-sufficient), so the two sides have the same [elements](../chapters/sets.llms.md#def-element) and are [equal](../chapters/sets.llms.md#def-set-equality). Each step applies the [definition](../chapters/direct-proof.llms.md#def-definition) of [set difference](../chapters/set-operations.llms.md#def-set-difference), [union](../chapters/set-operations.llms.md#def-union), or [intersection](../chapters/set-operations.llms.md#def-intersection).
 >
 > $$\begin{aligned}
 > x \in S \setminus \bigcap_{i \in I} A_i
@@ -502,9 +536,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (De Morgan’s law for an intersection of die rolls)**  
+> **Example 12 (De Morgan’s law for an intersection of die rolls)**  
 >
-> With $S$, $A$ and $B$ as in [Example 8](#exm-de-morgan),
+> With $S$, $A$ and $B$ as in [Example 10](#exm-de-morgan),
 >
 > $$\begin{aligned}
 > (A \cap B)^c &= {\mathopen{}\left\{2\right\}\mathclose{}}^c \\
@@ -522,7 +556,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 10](#exm-de-morgan-intersection) the same way. [Figure 4 (b)](#fig-de-morgan-intersection-venn-2) and [Figure 4 (c)](#fig-de-morgan-intersection-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 4 (d)](#fig-de-morgan-intersection-venn-4) shades their [union](../chapters/set-operations.llms.md#def-union), the same region as $(A \cap B)^c$ in [Figure 4 (a)](#fig-de-morgan-intersection-venn-1).
+> **Example 13 (Picturing De Morgan’s law for an intersection)** [Figure 4](#fig-de-morgan-intersection-venn) draws the die faces of [Example 12](#exm-de-morgan-intersection) the same way. [Figure 4 (b)](#fig-de-morgan-intersection-venn-2) and [Figure 4 (c)](#fig-de-morgan-intersection-venn-3) shade the [complements](../chapters/set-operations.llms.md#def-complement) $A^c$ and $B^c$. [Figure 4 (d)](#fig-de-morgan-intersection-venn-4) shades their [union](../chapters/set-operations.llms.md#def-union), the same region as $(A \cap B)^c$ in [Figure 4 (a)](#fig-de-morgan-intersection-venn-1).
 >
 > [![A Venn diagram of the die faces: a rectangle S holding overlapping circles A and B, with 4 and 6 in A only, 2 in both, 1 and 3 in B only, and 5 outside both. Everything except the overlap of the circles, which holds 2, is shaded.](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-1.png)](set-proofs_files/figure-html/fig-de-morgan-intersection-venn-1.png "Figure 4 (a): (A \cap B)^c")
 >
@@ -540,7 +574,7 @@ flowchart TB
 >
 > \(d\) $A^c \cup B^c$
 >
-> Figure 4: The four sets of [Theorem 5](#thm-de-morgan-intersection) for the die faces of [Example 10](#exm-de-morgan-intersection).
+> Figure 4: The four sets of [Theorem 5](#thm-de-morgan-intersection) for the die faces of [Example 12](#exm-de-morgan-intersection).
 >
 > Show code
 >
@@ -577,24 +611,38 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 12 (A distributive law by membership table)**  
+> **Example 14 (A distributive law by membership table)**  
 >
-> To show $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ for [sets](../chapters/sets.llms.md#def-set) $A$, $B$, and $C$, fill in a [membership table](#def-membership-table) for $A$, $B$, and $C$. Each column after the first three follows from the columns it is built from, by the definitions of [union](../chapters/set-operations.llms.md#def-union) and [intersection](../chapters/set-operations.llms.md#def-intersection), as [Table 1](#tbl-membership-table-distributive) shows.
+> For [sets](../chapters/sets.llms.md#def-set) $A$, $B$, and $C$, let
 >
-> | $A$ | $B$ | $C$ | $B \cap C$ | $A \cup (B \cap C)$ | $A \cup B$ | $A \cup C$ | $(A \cup B) \cap (A \cup C)$ |
-> |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-> | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-> | 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 |
-> | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 1 |
-> | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
-> | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-> | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-> | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
-> | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+> $$\begin{aligned}
+> L &= A \cup (B \cap C), \\
+> R &= (A \cup B) \cap (A \cup C).
+> \end{aligned}
+> \tag{6}$$
 >
-> Table 1: [Membership table](#def-membership-table) for $A \cup (B \cap C)$ and $(A \cup B) \cap (A \cup C)$. A 1 means the [element](../chapters/sets.llms.md#def-element) is in the [set](../chapters/sets.llms.md#def-set) of that column, and a 0 means it is not.
+> To show that $L = R$, fill in [Table 1](#tbl-membership-table-distributive), a [membership table](#def-membership-table). Each column after those for the three sets follows from the columns it is built from, by the [definitions](../chapters/direct-proof.llms.md#def-definition) of [union](../chapters/set-operations.llms.md#def-union) and [intersection](../chapters/set-operations.llms.md#def-intersection).
+
+| $A$ | $B$ | $C$ | $B \cap C$ | $L$ | $A \cup B$ | $A \cup C$ | $R$ |
+|:---:|:---:|:---:|:----------:|:---:|:----------:|:----------:|:---:|
+|  1  |  1  |  1  |     1      |  1  |     1      |     1      |  1  |
+|  1  |  1  |  0  |     0      |  1  |     1      |     1      |  1  |
+|  1  |  0  |  1  |     0      |  1  |     1      |     1      |  1  |
+|  1  |  0  |  0  |     0      |  1  |     1      |     1      |  1  |
+|  0  |  1  |  1  |     1      |  1  |     1      |     1      |  1  |
+|  0  |  1  |  0  |     0      |  0  |     1      |     0      |  0  |
+|  0  |  0  |  1  |     0      |  0  |     0      |     1      |  0  |
+|  0  |  0  |  0  |     0      |  0  |     0      |     0      |  0  |
+
+Table 1: [Membership table](#def-membership-table) for $L = A \cup (B \cap C)$ and $R = (A \cup B) \cap (A \cup C)$. A 1 means the [element](../chapters/sets.llms.md#def-element) is in the [set](../chapters/sets.llms.md#def-set) of that column, and a 0 means it is not.
+
+> **NOTE:**
 >
-> The columns for $A \cup (B \cap C)$ and $(A \cup B) \cap (A \cup C)$ match in every row. So every [element](../chapters/sets.llms.md#def-element) is in both [sets](../chapters/sets.llms.md#def-set) or in neither, and the two sets are [equal](../chapters/sets.llms.md#def-set-equality). The table is the set version of the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) for the second law of [Theorem: Distributive laws for propositions](../chapters/equivalence-negation.llms.md#thm-distributive), with 1 for true and 0 for false.
+> **Example 15 (Reading the membership table)**  
+>
+> In [Table 1](#tbl-membership-table-distributive), the columns for $L = A \cup (B \cap C)$ and $R = (A \cup B) \cap (A \cup C)$ match in every row. So every [element](../chapters/sets.llms.md#def-element) is in both [sets](../chapters/sets.llms.md#def-set) or in neither, and the two sets are [equal](../chapters/sets.llms.md#def-set-equality).
+>
+> The [membership table](#def-membership-table) is the set version of the [truth table](../chapters/propositional-logic.llms.md#def-truth-table) for the second law of [Theorem: Distributive laws for propositions](../chapters/equivalence-negation.llms.md#thm-distributive), with 1 for true and 0 for false.
 
 > **NOTE:**
 >
@@ -612,13 +660,13 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 13 (Why** $C$ must not be empty) The condition $C \ne \emptyset$ in [Theorem 6](#thm-cartesian-cancel) is needed. Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{2\right\}\mathclose{}}$ and $C = \emptyset$. A pair in $A \times C$ would need a second entry in $C$, and $C$ has none, so $A \times C = \emptyset$, and likewise $B \times C = \emptyset$. So $A \times C = B \times C$, but $A \ne B$.
+> **Example 16 (Why** $C$ must not be empty) The condition $C \ne \emptyset$ in [Theorem 6](#thm-cartesian-cancel) is needed. Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{2\right\}\mathclose{}}$ and $C = \emptyset$. A pair in $A \times C$ would need a second entry in $C$, and $C$ has none, so $A \times C = \emptyset$, and likewise $B \times C = \emptyset$. So $A \times C = B \times C$, but $A \ne B$.
 >
 > The proof uses the condition in its first step, to find an element $c \in C$.
 
 > **NOTE:**
 >
-> **Example 14 (Reading** $A$ off $A \times C$) Let $A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ and $C = {\mathopen{}\left\{4, 5\right\}\mathclose{}}$. [Figure 5](#fig-cartesian-grid) plots each pair $(a, c)$ of $A \times C$ as a point. Each $a \in A$ gets a column of points, one for each $c \in C$. So the first entries of the points are exactly $A$, as the proof of [Theorem 6](#thm-cartesian-cancel) uses. When $C = \emptyset$, there are no points to read, as in [Example 13](#exm-cartesian-cancel).
+> **Example 17 (Reading** $A$ off $A \times C$) Let $A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ and $C = {\mathopen{}\left\{4, 5\right\}\mathclose{}}$. [Figure 5](#fig-cartesian-grid) plots each [pair](../chapters/cartesian-products.llms.md#def-ordered-pair) of $A \times C$ as a point. Each $a \in A$ gets a column of points, one for each $c \in C$. So the first entries of the points are exactly $A$, as the [proof](../chapters/direct-proof.llms.md#def-proof) of [Theorem 6](#thm-cartesian-cancel) uses. When $C = \emptyset$, there are no points to read, as in [Example 16](#exm-cartesian-cancel).
 >
 > [![Six points in a grid, with the first entry a from 1 to 3 across and the second entry c, 4 or 5, up. Each point is labeled with its pair, from (1, 4) to (3, 5). Each of the three columns, a = 1, 2 and 3, holds two points.](set-proofs_files/figure-html/cartesian-grid-plot-1.png)](set-proofs_files/figure-html/cartesian-grid-plot-1.png "Figure 5: The six pairs of A \times C, one column for each element of A.")
 >
@@ -658,7 +706,7 @@ flowchart TB
 > $$L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}},
 > \qquad
 > M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}
-> \tag{4}$$
+> \tag{7}$$
 >
 > ([Definition: Set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression), [Definition: Set-builder notation](../chapters/sets.llms.md#def-set-builder), [Definition: Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product)).
 >
@@ -678,11 +726,11 @@ flowchart TB
 >
 > An **implicit description**, also called a **constraint-based description**, of a [set](../chapters/sets.llms.md#def-set) $S$ is [set-builder notation](../chapters/sets.llms.md#def-set-builder) for $S$ that writes it as the [elements](../chapters/sets.llms.md#def-element) of a known set $A$ that pass a test ${P\mathopen{}\left(x\right)\mathclose{}}$ [\[6\]](#ref-wiktionary_implicit), [\[7\]](#ref-wiktionary_constraint), [\[8\]](#ref-wiktionary_based), [\[9\]](#ref-wiktionary_description):
 >
-> $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{5}$$
+> $$S= {\mathopen{}\left\{x\in A: {P\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{8}$$
 
 > **NOTE:**
 >
-> **Example 15 (A line as the pairs that pass a test)** In [Exercise 8](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
+> **Example 18 (A line as the pairs that pass a test)** In [Exercise 8](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $M= {\mathopen{}\left\{(x, y) \in \mathbb{R}\times \mathbb{R}: y= 2x+ 1\right\}\mathclose{}}$ is an [implicit description](#def-implicit-description) of a line in the plane, with known set $A= \mathbb{R}\times \mathbb{R}$ and test “$y= 2x+ 1$”.
 >
 > - $(1, 3) \in M$, since $2 \cdot 1 + 1 = 3$.
 > - $(1, 1) \notin M$, since $2 \cdot 1 + 1 = 3 \ne 1$.
@@ -721,25 +769,25 @@ implicit_plot <- ggplot2::ggplot() +
 implicit_plot
 ```
 
-[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-6-1.png)](set-proofs_files/figure-html/unnamed-chunk-6-1.png "Figure 6: The line y= 2x+ 1 of Example 15, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it.")
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. The point (1, 3) lies on the line and is marked as passing the test. The point (1, 1) lies below the line and is marked as failing it.](set-proofs_files/figure-html/unnamed-chunk-6-1.png)](set-proofs_files/figure-html/unnamed-chunk-6-1.png "Figure 6: The line y= 2x+ 1 of Example 18, with the pair (1, 3), which passes its test, and the pair (1, 1), which fails it.")
 
-Figure 6: The line $y= 2x+ 1$ of [Example 15](#exm-implicit-description), with the pair $(1, 3)$, which passes its test, and the pair $(1, 1)$, which fails it.
+Figure 6: The line $y= 2x+ 1$ of [Example 18](#exm-implicit-description), with the pair $(1, 3)$, which passes its test, and the pair $(1, 1)$, which fails it.
 
 > **NOTE:**
 >
 > **Definition 3 (Generative description, parametric description, explicit description)** A **generative description**, also called a **parametric description** or an **explicit description**, of a [set](../chapters/sets.llms.md#def-set) $S$ is [set-builder notation with an expression](../chapters/sets.llms.md#def-set-builder-expression) for $S$ that writes it as the objects that a rule ${f\mathopen{}\left(t\right)\mathclose{}}$ gives for the [elements](../chapters/sets.llms.md#def-element) $t$ of a set $T$ [\[9\]](#ref-wiktionary_description), [\[10\]](#ref-wiktionary_generative), [\[11\]](#ref-wiktionary_parametric), [\[12\]](#ref-wiktionary_explicit):
 >
-> $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{6}$$
+> $$S= {\mathopen{}\left\{{f\mathopen{}\left(t\right)\mathclose{}} : t\in T\right\}\mathclose{}}. \tag{9}$$
 
 > **NOTE:**
 >
-> **Example 16 (A line as the pairs that a rule builds)** In [Exercise 8](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 15](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 7](#fig-generative-description) show:
+> **Example 19 (A line as the pairs that a rule builds)** In [Exercise 8](#exr-line-two-ways), the [set](../chapters/sets.llms.md#def-set) $L= {\mathopen{}\left\{(t, 2t+ 1) : t\in \mathbb{R}\right\}\mathclose{}}$ is a [generative description](#def-generative-description) of the same line as [Example 18](#exm-implicit-description), with rule $t\mapsto (t, 2t+ 1)$ and parameter set $T= \mathbb{R}$. Each [real number](../chapters/sets.llms.md#def-real-numbers) $t$ builds one point of the line, as this table and [Figure 7](#fig-generative-description) show:
 >
 > | $t$          |    $-1$    |   $0$    |   $1$    |   $2$    |
 > |:-------------|:----------:|:--------:|:--------:|:--------:|
 > | $(t, 2t+ 1)$ | $(-1, -1)$ | $(0, 1)$ | $(1, 3)$ | $(2, 5)$ |
 >
-> The rule hands us as many elements of $L$ as we like, but to decide whether a given pair, such as $(1, 1)$, is in $L$, we have to find a $t$ that builds it, or show that none does ([Remark 1](#rem-membership)).
+> The rule builds as many [elements](../chapters/sets.llms.md#def-element) as we like, but to decide whether a given [pair](../chapters/cartesian-products.llms.md#def-ordered-pair), such as $(1, 1)$, is in $L$, we have to find a parameter that builds it, or [show that none does](#rem-non-membership).
 
 Show code
 
@@ -773,20 +821,20 @@ generative_plot <- ggplot2::ggplot() +
 generative_plot
 ```
 
-[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-7-1.png)](set-proofs_files/figure-html/unnamed-chunk-7-1.png "Figure 7: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example 16 builds, each labeled with the parameter t that builds it.")
+[![The line y = 2x + 1 in the plane, drawn for x from -2 to 3. Four points on it are marked and labeled with the parameter that builds them: t = -1 at (-1, -1), t = 0 at (0, 1), t = 1 at (1, 3), and t = 2 at (2, 5).](set-proofs_files/figure-html/unnamed-chunk-7-1.png)](set-proofs_files/figure-html/unnamed-chunk-7-1.png "Figure 7: The four points of the line that the rule t\mapsto (t, 2t+ 1) of Example 19 builds, each labeled with the parameter t that builds it.")
 
-Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [Example 16](#exm-generative-description) builds, each labeled with the parameter $t$ that builds it.
+Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [Example 19](#exm-generative-description) builds, each labeled with the parameter $t$ that builds it.
 
 > **NOTE:**
 >
-> *Remark 4* (Choosing between the two descriptions). The two descriptions of a [set](../chapters/sets.llms.md#def-set) suit different tasks.
+> *Remark 6* (Choosing between the two descriptions). The two descriptions of a [set](../chapters/sets.llms.md#def-set) suit different tasks.
 >
 > - **Testing membership:** an [implicit description](#def-implicit-description) gives a test to run on the candidate, while a [generative description](#def-generative-description) asks for a parameter that builds it, which is an existence proof ([Remark 1](#rem-membership)).
-> - **Listing or drawing elements:** a generative description builds an element from each parameter, as the table in [Example 16](#exm-generative-description) does, while an implicit description leaves us to search for elements that pass its test.
+> - **Listing or drawing elements:** a generative description builds an element from each parameter, as the table in [Example 19](#exm-generative-description) does, while an implicit description leaves us to search for elements that pass its test.
 
 > **NOTE:**
 >
-> *Remark 5* (Defining a set with one description). Many [sets](../chapters/sets.llms.md#def-set) have both an [implicit description](#def-implicit-description) and a [generative description](#def-generative-description), and [Exercise 8](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
+> *Remark 7* (Defining a set with one description). Many [sets](../chapters/sets.llms.md#def-set) have both an [implicit description](#def-implicit-description) and a [generative description](#def-generative-description), and [Exercise 8](#exr-line-two-ways) shows the work of proving that two descriptions give the same set. When notes define a set, they pick one description as the definition and state each other description as a [theorem](../chapters/direct-proof.llms.md#def-theorem) with a proof.
 
 # 5 Disproving a claim about sets
 
@@ -796,39 +844,44 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Solution 9*. A counterexample ([Definition: Counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample)) is one choice of $A$, $B$ and $C$ for which the two sides differ. Let $A = B = C = {\mathopen{}\left\{1\right\}\mathclose{}}$. Then
+> *Solution 9*.
+>
+> A [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) is one choice of the three [sets](../chapters/sets.llms.md#def-set) for which the two sides differ. Let $(A, B, C) = ({\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}})$:
 >
 > $$\begin{aligned}
 > {A \setminus \mathopen{}\left({B \setminus C}\right)\mathclose{}}
 > &= {{\mathopen{}\left\{1\right\}\mathclose{}} \setminus \mathopen{}\left({{\mathopen{}\left\{1\right\}\mathclose{}} \setminus {\mathopen{}\left\{1\right\}\mathclose{}}}\right)\mathclose{}}
+> && \text{(substitute)}
 > \\&= {{\mathopen{}\left\{1\right\}\mathclose{}} \setminus \emptyset}
+> && \text{(inner difference)}
 > \\&= {\mathopen{}\left\{1\right\}\mathclose{}},
-> \end{aligned}$$
->
-> while
->
-> $$\begin{aligned}
+> && \text{(nothing is removed)}
+> \\
 > {\mathopen{}\left({A \setminus B}\right)\mathclose{} \setminus C}
 > &= {\mathopen{}\left({{\mathopen{}\left\{1\right\}\mathclose{}} \setminus {\mathopen{}\left\{1\right\}\mathclose{}}}\right)\mathclose{} \setminus {\mathopen{}\left\{1\right\}\mathclose{}}}
+> && \text{(substitute)}
 > \\&= {\emptyset \setminus {\mathopen{}\left\{1\right\}\mathclose{}}}
+> && \text{(inner difference)}
 > \\&= \emptyset.
-> \end{aligned}$$
+> && \text{(nothing to remove)}
+> \end{aligned}
+> \tag{10}$$
 >
 > The two sides differ, so the claim is false.
 
 > **NOTE:**
 >
-> *Remark 6* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region. An [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) can leave out the region this search needs, so draw a Venn diagram for it.
+> *Remark 8* (Disproving a claim about all sets). A claim of the form “for all sets $A$, $B$, …, some equation holds” is disproved by one choice of sets for which it fails ([Definition: Disproof](../chapters/iff-existence-disproof.llms.md#def-disproof)). Small sets, such as $\emptyset$ and ${\mathopen{}\left\{1\right\}\mathclose{}}$, are a good place to look. A Venn diagram ([Definition: Venn diagram](../chapters/set-operations.llms.md#def-venn-diagram)) can suggest where to look: shade each side, find a region shaded on one side only, and put an element in that region. An [Euler diagram](../chapters/set-operations.llms.md#def-euler-diagram) can leave out the region this search needs, so draw a Venn diagram for it.
 
 > **NOTE:**
 >
-> **Example 17 (A union does not cancel)** Claim to disprove: for all sets $A$, $B$ and $C$, if $A \cup B = A \cup C$, then $B = C$.
+> **Example 20 (A union does not cancel)** Claim to disprove: for all sets $A$, $B$ and $C$, if $A \cup B = A \cup C$, then $B = C$.
 >
 > Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$, $B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $C = \emptyset$. Then $A \cup B = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $A \cup C = {\mathopen{}\left\{1\right\}\mathclose{}}$, so $A \cup B = A \cup C$, but $B \ne C$. So the claim is false.
 
 > **NOTE:**
 >
-> **Example 18 (Picturing the counterexample)** [Figure 8](#fig-union-cancel-venn) draws the [sets](../chapters/sets.llms.md#def-set) of [Example 17](#exm-union-cancel). [Figure 8 (a)](#fig-union-cancel-venn-1) and [Figure 8 (c)](#fig-union-cancel-venn-3) shade the operands $B$ and $C$: circle $B$ holds the [element](../chapters/sets.llms.md#def-element) 1, and circle $C$ holds nothing, so $B \ne C$. [Figure 8 (b)](#fig-union-cancel-venn-2) and [Figure 8 (d)](#fig-union-cancel-venn-4) shade the [unions](../chapters/set-operations.llms.md#def-union) with $A$. Each holds only the element 1, so $A \cup B = A \cup C$.
+> **Example 21 (Picturing the counterexample)** [Figure 8](#fig-union-cancel-venn) draws the [sets](../chapters/sets.llms.md#def-set) of [Example 20](#exm-union-cancel). [Figure 8 (a)](#fig-union-cancel-venn-1) and [Figure 8 (c)](#fig-union-cancel-venn-3) shade the operands: circle $B$ holds the [element](../chapters/sets.llms.md#def-element) 1, and circle $C$ holds nothing, so $B \ne C$. [Figure 8 (b)](#fig-union-cancel-venn-2) and [Figure 8 (d)](#fig-union-cancel-venn-4) shade the [unions](../chapters/set-operations.llms.md#def-union) with $A$. Each holds only 1, so $A \cup B = A \cup C$.
 >
 > [![A Venn diagram in a rectangle S with overlapping circles A and B and the element 1 in their overlap. Circle B is shaded.](set-proofs_files/figure-html/fig-union-cancel-venn-1.png)](set-proofs_files/figure-html/fig-union-cancel-venn-1.png "Figure 8 (a): B")
 >
@@ -885,39 +938,57 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 7* (Optional practice: the Set Theory Game). The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) is a free browser game in which you prove facts about sets in [Lean](https://lean-lang.org/), a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.
+> *Remark 9* (Optional practice: the Set Theory Game). The [Set Theory Game](https://adam.math.hhu.de/g/djvelleman/stg4) is a free browser game in which you prove facts about sets in [Lean](https://lean-lang.org/), a programming language that checks proofs. Like the Natural Number Game, you play it without installing anything, and it saves your progress only in your browser. It is optional practice, not an assignment.
+
+> **NOTE:**
 >
-> Each of its worlds matches part of these notes:
+> *Remark 10* (The first worlds of the Set Theory Game).
 >
-> - Subset World proves that [every set is a subset of itself](../chapters/subsets.llms.md#thm-subset-reflexive) and that [a subset of a subset is a subset](#thm-subset-transitive), using the definition of a [subset](../chapters/subsets.llms.md#def-subset).
-> - Complement World works with [complements](../chapters/set-operations.llms.md#def-complement), taken in a fixed universal set, and proves that $A \subseteq B$ if and only if $B^c \subseteq A^c$.
-> - Intersection World and Union World prove facts about [intersections](../chapters/set-operations.llms.md#def-intersection) and [unions](../chapters/set-operations.llms.md#def-union), such as $A \cap B = B \cap A$, each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
-> - Combination World proves [De Morgan’s law for a union](#thm-de-morgan), [De Morgan’s law for an intersection](#thm-de-morgan-intersection), and the distributive laws for $\cap$ and $\cup$.
-> - Family Intersection World, Family Union World and Family Combination World take the [intersection](../chapters/set-operations.llms.md#def-indexed-intersection) and the [union](../chapters/set-operations.llms.md#def-indexed-union) of a [family of sets](../chapters/subsets.llms.md#def-collection). The game takes them over the sets in a family $F$ rather than over an index set $I$; the result is the same set when $F = {\mathopen{}\left\{A_i : i \in I\right\}\mathclose{}}$.
+> The [Set Theory Game](#rem-set-theory-game) has worlds that match these notes:
+>
+> - [Subset](../chapters/subsets.llms.md#def-subset) World proves that [every set is a subset of itself](../chapters/subsets.llms.md#thm-subset-reflexive) and that [a subset of a subset is a subset](#thm-subset-transitive), using the [definition](../chapters/direct-proof.llms.md#def-definition) of a subset.
+> - [Complement](../chapters/set-operations.llms.md#def-complement) World proves, in a fixed [universal set](../chapters/set-operations.llms.md#def-universal-set), that $A \subseteq B$ [if and only if](../chapters/propositional-logic.llms.md#def-iff) $B^c \subseteq A^c$.
+> - [Intersection](../chapters/set-operations.llms.md#def-intersection) World and [Union](../chapters/set-operations.llms.md#def-union) World prove facts such as $A \cap B = B \cap A$, each equality by [showing that each side is a subset of the other](#thm-double-inclusion).
+
+> **NOTE:**
+>
+> *Remark 11* (The last worlds of the Set Theory Game).
+>
+> These worlds of the [Set Theory Game](#rem-set-theory-game) come after the ones on [intersections](../chapters/set-operations.llms.md#def-intersection) and [unions](../chapters/set-operations.llms.md#def-union):
+>
+> - Combination World proves [De Morgan’s law for a union](#thm-de-morgan), [De Morgan’s law for an intersection](#thm-de-morgan-intersection), and the set versions of the [distributive laws](../chapters/equivalence-negation.llms.md#thm-distributive).
+> - [Family](../chapters/subsets.llms.md#def-collection) Intersection World, Family Union World, and Family Combination World take the [intersection](../chapters/set-operations.llms.md#def-indexed-intersection) and the [union](../chapters/set-operations.llms.md#def-indexed-union) over the sets in a family rather than over an [index set](../chapters/subsets.llms.md#def-index-set) $I$. The two ways give the same answer when the family holds one set $A_i$ for each $i \in I$.
 
 # 6 Using and proving set statements
 
 > **NOTE:**
 >
-> *Remark 8* (Using and proving set statements). Every [statement](../chapters/propositional-logic.llms.md#def-proposition) about [sets](../chapters/sets.llms.md#def-set) plays one of two roles in a [proof](../chapters/direct-proof.llms.md#def-proof). A statement you already know, such as a hypothesis, is something you may *use*. A statement you are trying to reach is something you must *show*. Unpacking a statement’s definition tells you what it gives you in the first role and what it asks of you in the second.
+> *Remark 12* (Using and proving set statements). Every [statement](../chapters/propositional-logic.llms.md#def-proposition) about [sets](../chapters/sets.llms.md#def-set) plays one of two roles in a [proof](../chapters/direct-proof.llms.md#def-proof). A statement you already know, such as a hypothesis, is something you may *use*. A statement you are trying to reach is something you must *show*. Unpacking a statement’s definition tells you what it gives you in the first role and what it asks of you in the second.
 
 > **NOTE:**
 >
-> *Remark 9* (Using and proving membership statements). For a [statement](../chapters/propositional-logic.llms.md#def-proposition) that an object is an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set), the definition is read in both directions, so using the statement and showing it involve the same facts:
+> *Remark 13* (Using and proving membership statements). Using a [statement](../chapters/propositional-logic.llms.md#def-proposition) that an object is an [element](../chapters/sets.llms.md#def-element) of a [set](../chapters/sets.llms.md#def-set) and showing it involve the same facts, since a [definition](../chapters/direct-proof.llms.md#def-definition) works in both directions:
 >
-> | Statement | Definition | Means |
+> | Fact | [Definition](../chapters/direct-proof.llms.md#def-definition) | Means |
 > |:---|:---|:---|
-> | $x \in {\mathopen{}\left\{y \in U : P(y)\right\}\mathclose{}}$ | [set-builder notation](../chapters/sets.llms.md#def-set-builder) | $x \in U$ and $P(x)$ |
-> | $x \in A \cap B$ | [intersection](../chapters/set-operations.llms.md#def-intersection) | $x \in A$ and $x \in B$ |
-> | $x \in A \cup B$ | [union](../chapters/set-operations.llms.md#def-union) | $x \in A$ or $x \in B$ |
-> | $x \in A \setminus B$ | [difference](../chapters/set-operations.llms.md#def-set-difference) | $x \in A$ and $x \notin B$ |
+> | $x \in {\mathopen{}\left\{y \in U : P(y)\right\}\mathclose{}}$ | [set-builder](../chapters/sets.llms.md#def-set-builder) | $x \in U \text{ and } P(x)$ |
+> | $x \in A \cap B$ | [intersection](../chapters/set-operations.llms.md#def-intersection) | $x \in A \text{ and } x \in B$ |
+> | $x \in A \cup B$ | [union](../chapters/set-operations.llms.md#def-union) | $x \in A \text{ or } x \in B$ |
+> | $x \in A \setminus B$ | [difference](../chapters/set-operations.llms.md#def-set-difference) | $x \in A \text{ and } x \notin B$ |
 > | $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ | [power set](../chapters/subsets.llms.md#def-power-set) | $S \subseteq A$ |
 >
-> The union row is used and shown differently: knowing an “or” means writing a [proof by cases](../chapters/direct-proof.llms.md#def-proof-by-cases), while proving an “or” needs only one of its parts.
+> Table 2: What each membership fact means.
 
 > **NOTE:**
 >
-> *Remark 10* (Using and proving subset and equality statements). [Subset](../chapters/subsets.llms.md#def-subset) and equality [statements](../chapters/propositional-logic.llms.md#def-proposition) about two [sets](../chapters/sets.llms.md#def-set) play the same two roles ([Remark 8](#rem-assume-prove)) as membership statements ([Remark 9](#rem-assume-prove-membership)):
+> *Remark 14* (Using and proving membership in a union). A [statement](../chapters/propositional-logic.llms.md#def-proposition) $x \in A \cup B$ about a [union](../chapters/set-operations.llms.md#def-union) means “$x \in A$ or $x \in B$”, which you use and show in different ways:
+>
+> - to use it, write a [proof by cases](../chapters/direct-proof.llms.md#def-proof-by-cases);
+> - to show it, it is enough to show one of its parts.
+
+> **NOTE:**
+>
+> *Remark 15* (Using and proving subset and equality statements). [Subset](../chapters/subsets.llms.md#def-subset) and equality [statements](../chapters/propositional-logic.llms.md#def-proposition) about two [sets](../chapters/sets.llms.md#def-set) play [the same two roles](#rem-assume-prove):
 >
 > | Statement | When you know it, you may use | To prove it, show |
 > |:---|:---|:---|
@@ -926,7 +997,7 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 11* (Using and proving non-subset and not-equal statements). The [negations](../chapters/propositional-logic.llms.md#def-not) of those [statements](../chapters/propositional-logic.llms.md#def-proposition) unpack this way:
+> *Remark 16* (Using and proving non-subset and not-equal statements). The [negations](../chapters/propositional-logic.llms.md#def-not) of those [statements](../chapters/propositional-logic.llms.md#def-proposition) unpack this way:
 >
 > | Statement | When you know it, you may use | To prove it, show |
 > |:---|:---|:---|
@@ -935,35 +1006,35 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> *Remark 12* (Choosing the element). In [Remark 10](#rem-assume-prove-relations) and [Remark 11](#rem-assume-prove-negations), the two right-hand columns differ in who chooses the [element](../chapters/sets.llms.md#def-element):
+> *Remark 17* (Choosing the element). In [Remark 15](#rem-assume-prove-relations) and [Remark 16](#rem-assume-prove-negations), the two right-hand columns differ in who chooses the [element](../chapters/sets.llms.md#def-element):
 >
 > - **[Subset](../chapters/subsets.llms.md#def-subset) claims.** To prove one, you may not choose the element: it is arbitrary, and the proof may use only that it is in $A$. To use one you already know, you choose it: you apply the claim to whichever element of $A$ the proof needs.
 > - **Non-subset and not-equal claims.** For $\not\subseteq$ and $\neq$, the roles swap: to prove one, you choose a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample), and to use one, you get an element you did not choose.
 
 > **NOTE:**
 >
-> **Example 19 (Outlining a power-set proof)**  
+> **Example 22 (Outlining a power-set proof)**  
 >
 > Let $A$ and $B$ be [sets](../chapters/sets.llms.md#def-set) with $A \subseteq B$. To prove that the [power sets](../chapters/subsets.llms.md#def-power-set) satisfy ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \subseteq {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$, unpack the goal one layer at a time, from the outside in:
 >
-> - the [subset](../chapters/subsets.llms.md#def-subset) row of [Remark 10](#rem-assume-prove-relations) says to take an arbitrary $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ and show $S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$;
-> - the power-set row of [Remark 9](#rem-assume-prove-membership) turns the fact “$S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$” into $S \subseteq A$, and turns the goal “$S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$” into $S \subseteq B$.
+> - the [subset](../chapters/subsets.llms.md#def-subset) row of [Remark 15](#rem-assume-prove-relations) says to take an arbitrary $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ and show $S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$;
+> - the power-set row of [Remark 13](#rem-assume-prove-membership) turns the fact “$S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$” into $S \subseteq A$, and turns the goal “$S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$” into $S \subseteq B$.
 
 > **NOTE:**
 >
-> **Example 20 (Power sets keep the subset relation)**  
+> **Example 23 (Power sets keep the subset relation)**  
 >
-> The proof follows the outline in [Example 19](#exm-power-set-monotone). Let $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, so $S \subseteq A$. Then $S \subseteq A$ and $A \subseteq B$, so $S \subseteq B$ by [Theorem 1](#thm-subset-transitive). So $S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$. Since $S$ was an arbitrary [element](../chapters/sets.llms.md#def-element) of ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \subseteq {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$.
+> The proof follows the outline in [Example 22](#exm-power-set-monotone). Let $S \in {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, so $S \subseteq A$. Then $S \subseteq A$ and $A \subseteq B$, so $S \subseteq B$ by [Theorem 1](#thm-subset-transitive). So $S \in {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$. Since $S$ was an arbitrary [element](../chapters/sets.llms.md#def-element) of ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$, ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \subseteq {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 21 (Power sets of a set and a superset)**  
+> **Example 24 (Power sets of a set and a superset)**  
 >
-> Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, so $A \subseteq B$. Then ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}\right\}\mathclose{}}$ and ${\mathcal{P}\mathopen{}\left(B\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}\right\}\mathclose{}}$, so every [element](../chapters/sets.llms.md#def-element) of ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ is an element of ${\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$, as [Example 20](#exm-power-set-monotone-proof) shows in general.
+> Let $A = {\mathopen{}\left\{1\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, so $A \subseteq B$. Then ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}\right\}\mathclose{}}$ and ${\mathcal{P}\mathopen{}\left(B\right)\mathclose{}} = {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{1, 2\right\}\mathclose{}}\right\}\mathclose{}}$, so every [element](../chapters/sets.llms.md#def-element) of ${\mathcal{P}\mathopen{}\left(A\right)\mathclose{}}$ is an element of ${\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$, as [Example 23](#exm-power-set-monotone-proof) shows in general.
 
 > **NOTE:**
 >
-> **Exercise 10 (The power set of an intersection)** Let $A$ and $B$ be sets. [Remark 9](#rem-assume-prove-membership) and [Remark 10](#rem-assume-prove-relations) unpack each side one layer at a time.
+> **Exercise 10 (The power set of an intersection)** Let $A$ and $B$ be sets. [Remark 13](#rem-assume-prove-membership) and [Remark 15](#rem-assume-prove-relations) unpack each side one layer at a time.
 >
 > Prove that ${\mathcal{P}\mathopen{}\left(A \cap B\right)\mathclose{}} = {\mathcal{P}\mathopen{}\left(A\right)\mathclose{}} \cap {\mathcal{P}\mathopen{}\left(B\right)\mathclose{}}$ ([Definition: Power set](../chapters/subsets.llms.md#def-power-set), [Definition: Intersection](../chapters/set-operations.llms.md#def-intersection)).
 
@@ -977,10 +1048,10 @@ Figure 7: The four points of the line that the rule $t\mapsto (t, 2t+ 1)$ of [E
 
 > **NOTE:**
 >
-> - Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proofs](../chapters/direct-proof.llms.md#def-proof) about [sets](../chapters/sets.llms.md#def-set), including [subset](../chapters/subsets.llms.md#def-subset) and set-equality proofs, in Chapter 8.
-> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/sets.html) shows how to prove set inclusion in Section 5.10 of Chapter 5.
+> - Chapter 8 of Richard Hammack’s [*Book of Proof*](https://richardhammack.github.io/BookOfProof/) covers [proofs](../chapters/direct-proof.llms.md#def-proof) about [sets](../chapters/sets.llms.md#def-set), including [subset](../chapters/subsets.llms.md#def-subset) and [set-equality](../chapters/sets.llms.md#def-set-equality) proofs.
+> - Margaret Fleck’s [*Building Blocks for Theoretical Computer Science*](https://mfleck.cs.illinois.edu/building-blocks/version-1.4/sets.html) shows how to prove set inclusion in Section 5.10.
 > - Miller’s [*Discrete Mathematics for Computer Science*](https://icsatkcc.github.io/DM4CS/dm4cs.html) covers [methods of proof for sets](https://icsatkcc.github.io/DM4CS/section6_1-proof-methods-sets.html) and the laws of set theory in Sections 6.1 and 6.2.
-> - Stanford’s CS 103 posts a [Guide to Proofs on Sets](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets), with worked subset, equality, and [power-set](../chapters/subsets.llms.md#def-power-set) proofs and a table of what to assume and what to prove.
+> - Stanford’s CS 103 [Guide to Proofs on Sets](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets) has worked subset, equality, and [power-set](../chapters/subsets.llms.md#def-power-set) proofs, and a table of what to assume and prove.
 
 > **NOTE:**
 >
