@@ -16,23 +16,30 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Proofs Involving Sets",
+Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Proofs Involving Sets", <!-- check-term-links: allow: the title of the lecture notes -->
 which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.
 It also follows their order: membership, [subsets](#def-subset), then equality.
 These come from those notes:
 
-- what to show to prove that an element is in a set given in set-builder notation;
-- the direct and contrapositive outlines of a subset proof;
-- proving set equality by proving that each set is a subset of the other;
-- the theorem that a nonempty factor cancels from both sides of an equation between Cartesian products,
+- what to show to prove that an [element](#def-element) is in a [set](#def-set) given in [set-builder notation](#def-set-builder);
+- the direct and [contrapositive](#def-contrapositive) outlines of a subset [proof](#def-proof);
+- proving [set equality](#def-set-equality) by proving that each set is a subset of the other;
+- the [theorem](#def-theorem) that a nonempty factor cancels from both sides of an equation between [Cartesian products](#def-cartesian-product),
   with the proof of its first half.
 
+The next note credits the tables.
 Everything else is new:
 the exercises, the other examples and theorems, the second half of that proof,
-the membership test for a set built with an expression,
+the membership test for a set whose elements a rule builds,
 and the section on disproving a claim about sets.
+:::
 
-The use-and-show tables follow Stanford CS103's
+{{< slidebreak >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source of the tables
+
+The [use-and-show tables](#sec-assume-prove) follow Stanford CS103's
 [Guide to Proofs on Sets](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_proofs_on_sets),
 with new rows and wording.
 
@@ -71,6 +78,10 @@ The example proves the distributive law of [union](#def-union) over [intersectio
 
 {{< slidebreak >}}
 
+{{< include _subfiles/set-proofs/_non-membership_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/set-proofs/_membership_exm.qmd >}}
 
 # Proving a subset {#sec-subset-proofs}
@@ -87,11 +98,19 @@ The example proves the distributive law of [union](#def-union) over [intersectio
 
 {{< slidebreak >}}
 
+{{< include _subfiles/set-proofs/_subset-template-contrapositive_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/set-proofs/_subset-proofs_videos.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/set-proofs/_subset-contrapositive_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_subset-contrapositive-proof_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -136,6 +155,10 @@ The example proves the distributive law of [union](#def-union) over [intersectio
 {{< slidebreak >}}
 
 {{< include _subfiles/set-proofs/_odd-forms_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_odd-forms-converse_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -196,6 +219,14 @@ The example proves the distributive law of [union](#def-union) over [intersectio
 {{< slidebreak >}}
 
 {{< include _subfiles/set-proofs/_membership-table_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_membership-table-distributive_tbl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_membership-table-equal_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -275,6 +306,14 @@ The example proves the distributive law of [union](#def-union) over [intersectio
 
 {{< include _subfiles/set-proofs/_set-theory-game_rem.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_set-theory-game-first-worlds_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_set-theory-game-last-worlds_rem.qmd >}}
+
 # Using and proving set statements {#sec-assume-prove}
 
 {{< include _subfiles/set-proofs/_assume-prove_rem.qmd >}}
@@ -282,6 +321,10 @@ The example proves the distributive law of [union](#def-union) over [intersectio
 {{< slidebreak >}}
 
 {{< include _subfiles/set-proofs/_assume-prove-membership_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/set-proofs/_assume-prove-union_rem.qmd >}}
 
 {{< slidebreak >}}
 

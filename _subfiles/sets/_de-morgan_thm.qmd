@@ -15,14 +15,19 @@ this reads $\paren{\bigcup_{i \in I} A_i}^c = \bigcap_{i \in I} A_i^c$.
 
 :::
 
-::: proof
+{{< slidebreak >}}
 
-Two [sets](#def-set) are [equal](#def-set-equality) when they have the same [elements](#def-element),
-so it is enough to show that an element $x$ is in the left-hand side
-[if and only if](#def-necessary-sufficient) ($\iff$)
-it is in the right-hand side.
-Each step applies the definition named at its right:
-set difference (@def-set-difference), union (@def-union) or intersection (@def-intersection).
+::: proof
+#### Proof of De Morgan's law for a union
+
+Let each $A_i$ be a [subset](#def-subset) of a [set](#def-set) $S$,
+with one for each [index](#def-index-set) in a nonempty set $I$.
+The first line puts an arbitrary object $x$ in the left side of the law,
+and the last line puts $x$ in the right side.
+Each step is an [if and only if](#def-necessary-sufficient),
+so the two sides have the same [elements](#def-element) and are [equal](#def-set-equality).
+Each step applies the [definition](#def-definition) of
+[set difference](#def-set-difference), [union](#def-union), or [intersection](#def-intersection).
 
 $$
 \ba

@@ -1,20 +1,16 @@
 ::: {#rem-double-inclusion}
 #### The shape of a set equality proof
 
-By @thm-double-inclusion, a proof of $A = B$ has two parts,
-each a subset proof (@rem-subset-template):
+<!-- one-point-remark-ok: one outline and the logical form it has -->
 
-> | ($\subseteq$) Suppose $a \in A$.
-> | $\vdots$
-> | Therefore $a \in B$.
-> |
-> | ($\supseteq$) Suppose $a \in B$.
-> | $\vdots$
-> | Therefore $a \in A$.
-> |
+A [proof](#def-proof) of $A = B$ [has two parts](#thm-double-inclusion).
+Each part is a [subset](#def-subset) proof, as in @rem-subset-template:
+
+> | ($\subseteq$) Suppose $a \in A$. ... Therefore $a \in B$.
+> | ($\supseteq$) Suppose $a \in B$. ... Therefore $a \in A$.
 > | So $A = B$.
 
-This is the "if and only if" outline of @rem-iff-template,
-applied to $a \in A$ and $a \in B$.
+This is the "[if and only if](#def-iff)" outline of @rem-iff-template,
+applied to the [statements](#def-proposition) $a \in A$ and $a \in B$.
 
 :::
