@@ -16,7 +16,7 @@ Propositions, connectives, and conditionals
 
 Published
 
-Last modified: 2027-01-01 11:32:39 (PST)
+Last modified: 2027-01-01 21:56:10 (PST)
 
 > **NOTE:**
 >
@@ -390,7 +390,28 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 10 (A truth table with three propositions)** Make a truth table ([Definition 10](#def-truth-table)) for $\neg (P \land Q) \lor R$.
+> **Exercise 10 (Counting true rows)**  
+>
+> The [truth table](#def-truth-table) of $(P \lor Q) \land R$ has $8$ rows.
+>
+> In how many of them is $(P \lor Q) \land R$ true?
+>
+> 1.  $2$
+> 2.  $3$
+> 3.  $6$
+> 4.  $7$
+
+> **NOTE:**
+>
+> *Solution 10*. (b). $R$ must be true, and $P \lor Q$ must be true. $P \lor Q$ is true in $3$ of the $4$ rows where $R$ is true: all but the one where $P$ and $Q$ are both false.
+>
+> - Choice (a) misses the row where $P$ and $Q$ are both true, as if “or” meant “exactly one”.
+> - Choice (c) counts the rows where $P \lor Q$ is true and ignores $R$.
+> - Choice (d) counts the rows where at least one of $P$, $Q$, and $R$ is true.
+
+> **NOTE:**
+>
+> **Exercise 11 (A truth table with three propositions)** Make a truth table ([Definition 10](#def-truth-table)) for $\neg (P \land Q) \lor R$.
 >
 > > **TIP:**
 > >
@@ -398,7 +419,7 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> *Solution 10*.
+> *Solution 11*.
 >
 > | $P$ | $Q$ | $R$ | $P \land Q$ | $\neg (P \land Q)$ | $\neg (P \land Q) \lor R$ |
 > |:---:|:---:|:---:|:-----------:|:------------------:|:-------------------------:|
@@ -413,7 +434,7 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (The one false row). The [proposition](#def-proposition) of [Exercise 10](#exr-truth-table-not-and) is false in only one row of its table: $P$ and $Q$ true, and $R$ false. The fourth row of the table, with $P$ true and the other two false, is the case in [Exercise 8](#exr-evaluate-not-and).
+> *Remark 4* (The one false row). The [proposition](#def-proposition) of [Exercise 11](#exr-truth-table-not-and) is false in only one row of its table: $P$ and $Q$ true, and $R$ false. The fourth row of the table, with $P$ true and the other two false, is the case in [Exercise 8](#exr-evaluate-not-and).
 
 # 3 Conditionals
 
@@ -421,7 +442,29 @@ Many claims in math begin with “if”. Before we define that form, we ask when
 
 > **NOTE:**
 >
-> **Exercise 11 (When is a promise broken?)** A parent tells a child, “If you clean your room, then you get dessert.” In which of these four situations did the parent break the promise?
+> **Exercise 12 (Four cards and a rule)** Each of four cards has a letter on one side and a number on the other. You see one side of each:
+>
+> > **E**   **K**   **4**   **7**
+>
+> Someone claims that these cards follow a rule:
+>
+> > If a card has a vowel on one side, then it has an [even](../chapters/sets.llms.md#def-even-odd) number on the other side.
+>
+> You must choose your cards before you turn any over.
+>
+> Which cards must you turn over to test the claim?
+
+> **NOTE:**
+>
+> *Solution 12*. Turn over E and $7$. Only a card with a vowel and an [odd](../chapters/sets.llms.md#def-even-odd) number breaks the rule. The number behind E could be odd, and the letter behind $7$ could be a vowel.
+>
+> The card that shows K cannot break the rule, because K is not a vowel. The card that shows $4$ cannot break it either, because $4$ is even: the rule does not say that a card with an even number has a vowel. Choosing E and $4$ is a mistake, because it reads the rule backward.
+>
+> Peter Wason wrote this kind of puzzle in 1966, and fewer than 1 in 10 of the people in his study solved it [\[27\]](#ref-wikipedia_wason_selection_task).
+
+> **NOTE:**
+>
+> **Exercise 13 (When is a promise broken?)** A parent tells a child, “If you clean your room, then you get dessert.” In which of these four situations did the parent break the promise?
 >
 > | Room cleaned? | Dessert? |
 > |:-------------:|:--------:|
@@ -432,7 +475,7 @@ Many claims in math begin with “if”. Before we define that form, we ask when
 
 > **NOTE:**
 >
-> *Solution 11*. Only in the second row: the child cleaned the room and got no dessert.
+> *Solution 13*. Only in the second row: the child cleaned the room and got no dessert.
 >
 > When the room was not cleaned, the promise says nothing about dessert, so the parent kept it whether or not dessert came.
 >
@@ -444,7 +487,7 @@ Only one of the four situations breaks the promise. We now make that the rule fo
 >
 > **Definition 11 (Implies)**  
 >
-> **Implies** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”), which is false when $P$ is true and $Q$ is false, and true otherwise [\[27\]](#ref-wiktionary_implies), [\[28\]](#ref-wikipedia_material_conditional). Many textbooks use $P \rightarrow Q$ instead.
+> **Implies** is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Rightarrow Q$ (“if $P$, then $Q$”, or “$P$ implies $Q$”), which is false when $P$ is true and $Q$ is false, and true otherwise [\[28\]](#ref-wiktionary_implies), [\[29\]](#ref-wikipedia_material_conditional). Many textbooks use $P \rightarrow Q$ instead.
 
 [“Implies”](#def-implies) names the [connective](#def-logical-connective). We also need a name for the whole sentence that it builds.
 
@@ -452,7 +495,7 @@ Only one of the four situations breaks the promise. We now make that the rule fo
 >
 > **Definition 12 (Implication, conditional)**  
 >
-> An **implication**, also called a **conditional**, is a [proposition](#def-proposition) of the form $P \Rightarrow Q$, where $P$ and $Q$ are propositions or [predicates](#def-predicate) [\[29\]](#ref-wiktionary_implication), [\[30\]](#ref-wiktionary_conditional). The [logical connective](#def-logical-connective) [“implies”](#def-implies) builds it from them.
+> An **implication**, also called a **conditional**, is a [proposition](#def-proposition) of the form $P \Rightarrow Q$, where $P$ and $Q$ are propositions or [predicates](#def-predicate) [\[30\]](#ref-wiktionary_implication), [\[31\]](#ref-wiktionary_conditional). The [logical connective](#def-logical-connective) [“implies”](#def-implies) builds it from them.
 
 > **NOTE:**
 >
@@ -468,13 +511,13 @@ An [implication](#def-implication) has two parts. They play different roles, so 
 >
 > **Definition 13 (Premise of an implication, hypothesis, antecedent)**  
 >
-> The **premise** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **hypothesis** or the **antecedent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $P$ [\[31\]](#ref-wiktionary_hypothesis), [\[32\]](#ref-wiktionary_antecedent), [\[33\]](#ref-wikipedia_antecedent_logic), [\[34\]](#ref-wikipedia_hypothesis).
+> The **premise** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **hypothesis** or the **antecedent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $P$ [\[32\]](#ref-wiktionary_hypothesis), [\[33\]](#ref-wiktionary_antecedent), [\[34\]](#ref-wikipedia_antecedent_logic), [\[35\]](#ref-wikipedia_hypothesis).
 
 > **NOTE:**
 >
 > **Definition 14 (Conclusion of an implication, consequent)**  
 >
-> The **conclusion** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **consequent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $Q$ [\[35\]](#ref-wiktionary_consequent), [\[36\]](#ref-wikipedia_consequent).
+> The **conclusion** of an [implication](#def-implication) $P \Rightarrow Q$, also called the **consequent**, is the [proposition](#def-proposition) or [predicate](#def-predicate) $Q$ [\[36\]](#ref-wiktionary_consequent), [\[37\]](#ref-wikipedia_consequent).
 
 With both parts named, we can find the truth value of an “if, then” sentence by checking one part at a time.
 
@@ -488,48 +531,48 @@ With both parts named, we can find the truth value of an “if, then” sentence
 > - $(3 > 2) \Rightarrow (3 > 4)$ is false: the premise $3 > 2$ is true, but the conclusion $3 > 4$ is false.
 > - $(3 > 4) \Rightarrow (3 > 5)$ is true: the premise $3 > 4$ is false, so the implication is true whatever the conclusion.
 
-What does the definition of [implies](#def-implies) say when the [premise](#def-implication-premise) is false? [Exercise 12](#exr-false-premise) and [Exercise 13](#exr-false-premise-true-conclusion) practice that case.
+What does the definition of [implies](#def-implies) say when the [premise](#def-implication-premise) is false? [Exercise 14](#exr-false-premise) and [Exercise 15](#exr-false-premise-true-conclusion) practice that case.
 
 > **NOTE:**
 >
-> **Exercise 12 (A false premise)** Is this proposition true or false?
+> **Exercise 14 (A false premise)** Is this proposition true or false?
 >
 > > If $7$ is even, then $7$ is divisible by $4$.
 
 > **NOTE:**
 >
-> *Solution 12*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is divisible by $4$”, is false too, and that does not matter.
+> *Solution 14*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is divisible by $4$”, is false too, and that does not matter.
 
 > **NOTE:**
 >
-> **Exercise 13 (A false premise with a true conclusion)** Is this proposition true or false?
+> **Exercise 15 (A false premise with a true conclusion)** Is this proposition true or false?
 >
 > > If $7$ is even, then $7$ is odd.
 
 > **NOTE:**
 >
-> *Solution 13*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 12](#exr-false-premise), whose conclusion is false.
+> *Solution 15*. The proposition is true. The premise “$7$ is even” is false, so the [implication](#def-implication) is true whatever its conclusion says. Here the conclusion, “$7$ is odd”, is true, and that does not matter either: the answer is the same as in [Exercise 14](#exr-false-premise), whose conclusion is false.
 
-[Exercise 12](#exr-false-premise) and [Exercise 13](#exr-false-premise-true-conclusion) have the same false [premise](#def-implication-premise), and that settles both answers. It is [vacuous truth](../chapters/sets.llms.md#def-vacuous-truth) again, now for one [implication](#def-implication).
+[Exercise 14](#exr-false-premise) and [Exercise 15](#exr-false-premise-true-conclusion) have the same false [premise](#def-implication-premise), and that settles both answers. It is [vacuous truth](../chapters/sets.llms.md#def-vacuous-truth) again, now for one [implication](#def-implication).
 
 > **NOTE:**
 >
 > **Definition 15 (Vacuously true implication)**  
 >
-> An [implication](#def-implication) is **vacuously true** when its [premise](#def-implication-premise) is false [\[37\]](#ref-wiktionary_vacuous_truth), [\[38\]](#ref-wikipedia_vacuous_truth).
+> An [implication](#def-implication) is **vacuously true** when its [premise](#def-implication-premise) is false [\[38\]](#ref-wiktionary_vacuous_truth), [\[39\]](#ref-wikipedia_vacuous_truth).
 
 > **NOTE:**
 >
 > **Example 14 (Two vacuously true implications about 7)**  
 >
-> The [implications](#def-implication) in [Exercise 12](#exr-false-premise) and [Exercise 13](#exr-false-premise-true-conclusion) are both [vacuously true](#def-vacuously-true-implication), because their shared [premise](#def-implication-premise), “$7$ is even”, is false. “If $7$ is less than $8$, then $7$ is less than $9$” is true but not vacuously true, because its premise is true.
+> The [implications](#def-implication) in [Exercise 14](#exr-false-premise) and [Exercise 15](#exr-false-premise-true-conclusion) are both [vacuously true](#def-vacuously-true-implication), because their shared [premise](#def-implication-premise), “$7$ is even”, is false. “If $7$ is less than $8$, then $7$ is less than $9$” is true but not vacuously true, because its premise is true.
 
 > **NOTE:**
 >
 > *Remark 5* (Reading an implication). A [vacuously true implication](#def-vacuously-true-implication) can sound strange. Three habits help:
 >
 > - Apply the definition ([Definition 11](#def-implies)) rather than intuition about the sentence.
-> - Read $P \Rightarrow Q$ as a promise, as in [Exercise 11](#exr-broken-promise).
+> - Read $P \Rightarrow Q$ as a promise, as in [Exercise 13](#exr-broken-promise).
 > - Look at the cases where $P$ is true; they are the only cases where $P \Rightarrow Q$ can be false.
 
 So far, both parts of each [implication](#def-implication) were [propositions](#def-proposition). In math, the parts often contain a variable, so we need to say when such an implication is true.
@@ -553,17 +596,17 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Exercise 14 (Reverse an implication)** For all real numbers $x$ and $y$, “if $x = y$, then $x^2 = y^2$” is true. Is “if $x^2 = y^2$, then $x = y$” also true for all real numbers $x$ and $y$?
+> **Exercise 16 (Reverse an implication)** For all real numbers $x$ and $y$, “if $x = y$, then $x^2 = y^2$” is true. Is “if $x^2 = y^2$, then $x = y$” also true for all real numbers $x$ and $y$?
 
 > **NOTE:**
 >
-> *Solution 14*. No. Take $x = 1$ and $y = -1$. Then $x^2 = 1 = y^2$, so the premise is true, but $x \ne y$, so the conclusion is false.
+> *Solution 16*. No. Take $x = 1$ and $y = -1$. Then $x^2 = 1 = y^2$, so the premise is true, but $x \ne y$, so the conclusion is false.
 >
 > Swapping the premise and the conclusion of a true implication can give a false one.
 
 > **NOTE:**
 >
-> **Definition 17 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[39\]](#ref-wikipedia_converse_logic) of the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is the proposition “if $Q$, then $P$”.
+> **Definition 17 (Converse)** The **[converse](https://en.wiktionary.org/wiki/converse)** [\[40\]](#ref-wikipedia_converse_logic) of the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is the proposition “if $Q$, then $P$”.
 
 > **NOTE:**
 >
@@ -595,15 +638,38 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Exercise 15 (“Only if”)** Rewrite “I go to class only if I am healthy” in the form “if $P$, then $Q$”.
+> **Exercise 17 (“Only if”)** Rewrite “I go to class only if I am healthy” in the form “if $P$, then $Q$”.
 
 > **NOTE:**
 >
-> *Solution 15*. “If I go to class, then I am healthy.”
+> *Solution 17*. “If I go to class, then I am healthy.”
 >
 > The sentence says that going to class requires being healthy, so whenever I go to class, I am healthy. It does not say “if I am healthy, then I go to class”; that is its converse ([Definition 17](#def-converse)), and a healthy person may still skip class.
 >
 > In general, “$P$ only if $Q$” means $P \Rightarrow Q$.
+
+> **NOTE:**
+>
+> **Exercise 18 (The laser cutter)**  
+>
+> A workshop has this rule: “You may use the laser cutter only if you passed the safety course.”
+>
+> Let $L$ be “you may use it” and $S$ be “you passed the course”.
+>
+> Which says the same as the rule?
+>
+> 1.  $S \Rightarrow L$
+> 2.  $\neg L \Rightarrow \neg S$
+> 3.  $L \Rightarrow S$
+> 4.  $L \land S$
+
+> **NOTE:**
+>
+> *Solution 18*. (c). The rule is broken only when someone may use the cutter and has not passed the course, which is the one case where $L \Rightarrow S$ is false.
+>
+> - Choice (a) is the [converse](#def-converse). It promises the cutter to everyone who passes, but the workshop may ask for more, such as a fee.
+> - Choice (b) makes that same promise in other words: it is false only when someone has passed the course and may not use the cutter.
+> - Choice (d) says that you have passed and may use the cutter, and the rule says neither.
 
 > **NOTE:**
 >
@@ -627,30 +693,30 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> *Remark 8* (“If” says more in English than $\Rightarrow$ says). In everyday English, “if $P$, then $Q$” suggests that $P$ is a reason for $Q$ [\[40, Sec. 2.4\]](#ref-fleck2013building). The [connective](#def-logical-connective) [“implies”](#def-implies) makes no such claim: only the truth values of $P$ and $Q$ matter. So an [implication](#def-implication) can be true, because its [premise](#def-implication-premise) is false or its [conclusion](#def-implication-conclusion) is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use $\Rightarrow$ to explain the English “if” [\[28\]](#ref-wikipedia_material_conditional). In these notes, “if $P$, then $Q$” always means $P \Rightarrow Q$.
+> *Remark 8* (“If” says more in English than $\Rightarrow$ says). In everyday English, “if $P$, then $Q$” suggests that $P$ is a reason for $Q$ [\[41, Sec. 2.4\]](#ref-fleck2013building). The [connective](#def-logical-connective) [“implies”](#def-implies) makes no such claim: only the truth values of $P$ and $Q$ matter. So an [implication](#def-implication) can be true, because its [premise](#def-implication-premise) is false or its [conclusion](#def-implication-conclusion) is true, and still sound wrong in English. Partly because of such cases, recent work in formal semantics and the philosophy of language generally does not use $\Rightarrow$ to explain the English “if” [\[29\]](#ref-wikipedia_material_conditional). In these notes, “if $P$, then $Q$” always means $P \Rightarrow Q$.
 
 > **NOTE:**
 >
 > **Definition 18 (Paradox of material implication)**  
 >
-> A **paradox of material implication** is a true [implication](#def-implication) that seems false when it is translated into English with “if” [\[41\]](#ref-wikipedia_paradoxes_material_implication).
+> A **paradox of material implication** is a true [implication](#def-implication) that seems false when it is translated into English with “if” [\[42\]](#ref-wikipedia_paradoxes_material_implication).
 
 > **NOTE:**
 >
 > **Example 18 (True implications that sound false in English)**  
 >
-> Both of these sentences are [paradoxes of material implication](#def-paradox-material-implication). English speakers usually reject them [\[28\]](#ref-wikipedia_material_conditional), but each is true as an [implication](#def-implication):
+> Both of these sentences are [paradoxes of material implication](#def-paradox-material-implication). English speakers usually reject them [\[29\]](#ref-wikipedia_material_conditional), but each is true as an [implication](#def-implication):
 >
 > - “If 8 is [odd](../chapters/sets.llms.md#def-odd), then 3 is [prime](../chapters/divisibility.llms.md#def-prime)” is [vacuously true](#def-vacuously-true-implication) because its [premise](#def-implication-premise) is false.
 > - “If I have a penny in my pocket, then Paris is in France” is true because its [conclusion](#def-implication-conclusion) is true, whether or not I have a penny.
 
 > **NOTE:**
 >
-> *Remark 9* (A rule is not broken while its premise is false). The definition of [“implies”](#def-implies) suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the [implication](#def-implication) should count as true when its [premise](#def-implication-premise) is false [\[42, Sec. 3.1.2\]](#ref-lehman2015mathematics).
+> *Remark 9* (A rule is not broken while its premise is false). The definition of [“implies”](#def-implies) suits rules, such as “if the alarm rings, then the door unlocks”. A system that is built to follow this rule still follows it while the alarm is silent. So the [implication](#def-implication) should count as true when its [premise](#def-implication-premise) is false [\[43, Sec. 3.1.2\]](#ref-lehman2015mathematics).
 
 > **NOTE:**
 >
-> **Definition 19 (Sufficient condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[43\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
+> **Definition 19 (Sufficient condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $P$ is a **[sufficient condition](https://en.wiktionary.org/wiki/sufficient_condition)** [\[44\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$.
 
 > **NOTE:**
 >
@@ -658,7 +724,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 20 (Necessary condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[43\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
+> **Definition 20 (Necessary condition)** When the [proposition](#def-proposition) [“if](#def-implies) $P$, then $Q$” is true, $Q$ is a **[necessary condition](https://en.wiktionary.org/wiki/necessary_condition)** [\[44\]](#ref-wikipedia_necessity_and_sufficiency) for $P$.
 
 > **NOTE:**
 >
@@ -668,14 +734,14 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Exercise 16 (Split “if and only if”)** “$P$ if and only if $Q$” combines “$P$ if $Q$” and “$P$ only if $Q$”. Write each of the two halves as an implication.
+> **Exercise 19 (Split “if and only if”)** “$P$ if and only if $Q$” combines “$P$ if $Q$” and “$P$ only if $Q$”. Write each of the two halves as an implication.
 
 > **NOTE:**
 >
-> *Solution 16*.
+> *Solution 19*.
 >
 > - “$P$ if $Q$” is $Q \Rightarrow P$ ([Remark 6](#rem-conditional-phrasings)).
-> - “$P$ only if $Q$” is $P \Rightarrow Q$ ([Solution 15](#sol-only-if)).
+> - “$P$ only if $Q$” is $P \Rightarrow Q$ ([Solution 17](#sol-only-if)).
 >
 > So “$P$ if and only if $Q$” says that $P \Rightarrow Q$ and $Q \Rightarrow P$ are both true.
 
@@ -683,13 +749,13 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 >
 > **Definition 21 (If and only if, iff)**  
 >
-> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[44\]](#ref-wiktionary_if_and_only_if), [\[45\]](#ref-wiktionary_iff), [\[46\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
+> **If and only if**, also called **iff**, is the [logical connective](#def-logical-connective) that builds from [propositions](#def-proposition) $P$ and $Q$ the proposition $P \Leftrightarrow Q$ (“$P$ if and only if $Q$”), which is true when $P$ and $Q$ have the same truth value, and false otherwise [\[45\]](#ref-wiktionary_if_and_only_if), [\[46\]](#ref-wiktionary_iff), [\[47\]](#ref-wikipedia_logical_biconditional). Many textbooks use $P \leftrightarrow Q$ instead.
 
 > **NOTE:**
 >
 > **Definition 22 (Biconditional)**  
 >
-> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[47\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
+> A **biconditional** is a [proposition](#def-proposition) of the form $P \Leftrightarrow Q$, where $P$ and $Q$ are propositions [\[48\]](#ref-wiktionary_biconditional). The [logical connective](#def-logical-connective) [“if and only if”](#def-iff) builds it from them.
 
 > **NOTE:**
 >
@@ -707,7 +773,7 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Definition 23 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 17](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[43\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 19](#def-sufficient-condition), [Definition 20](#def-necessary-condition)), written “$P$ if and only if $Q$”.
+> **Definition 23 (Necessary and sufficient condition)** When both “if $P$, then $Q$” and its converse ([Definition 17](#def-converse)) are true, $P$ is a **[necessary and sufficient condition](https://en.wikipedia.org/wiki/Necessary_and_sufficient_condition)** [\[44\]](#ref-wikipedia_necessity_and_sufficiency) for $Q$ ([Definition 19](#def-sufficient-condition), [Definition 20](#def-necessary-condition)), written “$P$ if and only if $Q$”.
 
 > **NOTE:**
 >
@@ -726,13 +792,13 @@ So far, both parts of each [implication](#def-implication) were [propositions](#
 
 > **NOTE:**
 >
-> **Exercise 17 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/sets.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
+> **Exercise 20 (Check a biconditional)** Replacing $n$ by $6$, by $4$, and by $5$ in “$n$ is [even](../chapters/sets.llms.md#def-even-odd) [if and only if](#def-iff) $n$ is [divisible](../chapters/divisibility.llms.md#def-divides) by $3$” gives three [biconditionals](#def-biconditional) with no variable.
 >
 > Which of the three biconditionals are true?
 
 > **NOTE:**
 >
-> *Solution 17*.
+> *Solution 20*.
 >
 > | $n$ | $n$ is even | $n$ is divisible by $3$ | biconditional |
 > |:---:|:-----------:|:-----------------------:|:-------------:|
@@ -943,85 +1009,89 @@ Wikipedia contributors, “Truth table — Wikipedia, the free encyclopedia.” 
 
 \[27\]
 
-Wiktionary contributors, “Implies — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implies>
+Wikipedia contributors, “Wason selection task — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Wason_selection_task>
 
 \[28\]
 
-Wikipedia contributors, “Material conditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Material_conditional>
+Wiktionary contributors, “Implies — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implies>
 
 \[29\]
 
-Wiktionary contributors, “Implication — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implication>
+Wikipedia contributors, “Material conditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Material_conditional>
 
 \[30\]
 
-Wiktionary contributors, “Conditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/conditional>
+Wiktionary contributors, “Implication — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/implication>
 
 \[31\]
 
-Wiktionary contributors, “Hypothesis — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hypothesis>
+Wiktionary contributors, “Conditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/conditional>
 
 \[32\]
 
-Wiktionary contributors, “Antecedent — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/antecedent>
+Wiktionary contributors, “Hypothesis — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hypothesis>
 
 \[33\]
 
-Wikipedia contributors, “Antecedent (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Antecedent_(logic)>
+Wiktionary contributors, “Antecedent — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/antecedent>
 
 \[34\]
 
-Wikipedia contributors, “Hypothesis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hypothesis>
+Wikipedia contributors, “Antecedent (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Antecedent_(logic)>
 
 \[35\]
 
-Wiktionary contributors, “Consequent — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/consequent>
+Wikipedia contributors, “Hypothesis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hypothesis>
 
 \[36\]
 
-Wikipedia contributors, “Consequent — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Consequent>
+Wiktionary contributors, “Consequent — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/consequent>
 
 \[37\]
 
-Wiktionary contributors, “Vacuous truth — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/vacuous_truth>
+Wikipedia contributors, “Consequent — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Consequent>
 
 \[38\]
 
-Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
+Wiktionary contributors, “Vacuous truth — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/vacuous_truth>
 
 \[39\]
 
-Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Converse_(logic)>
+Wikipedia contributors, “Vacuous truth — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vacuous_truth>
 
 \[40\]
 
-M. M. Fleck, “Building blocks for theoretical computer science.” 2013. Available: <https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html>
+Wikipedia contributors, “Converse (logic) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Converse_(logic)>
 
 \[41\]
 
-Wikipedia contributors, “Paradoxes of material implication — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Paradoxes_of_material_implication>
+M. M. Fleck, “Building blocks for theoretical computer science.” 2013. Available: <https://mfleck.cs.illinois.edu/building-blocks/index-sp2020.html>
 
 \[42\]
 
-E. Lehman, F. T. Leighton, and A. R. Meyer, “Mathematics for computer science.” 2015. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/>
+Wikipedia contributors, “Paradoxes of material implication — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Paradoxes_of_material_implication>
 
 \[43\]
 
-Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
+E. Lehman, F. T. Leighton, and A. R. Meyer, “Mathematics for computer science.” 2015. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/>
 
 \[44\]
 
-Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
+Wikipedia contributors, “Necessity and sufficiency — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Necessity_and_sufficiency>
 
 \[45\]
 
-Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
+Wiktionary contributors, “If and only if — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/if_and_only_if>
 
 \[46\]
 
-Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+Wiktionary contributors, “Iff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/iff>
 
 \[47\]
+
+Wikipedia contributors, “Logical biconditional — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logical_biconditional>
+
+\[48\]
 
 Wiktionary contributors, “Biconditional — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/biconditional>
 

@@ -16,7 +16,7 @@ Union, intersection, difference and complement
 
 Published
 
-Last modified: 2027-01-01 11:32:39 (PST)
+Last modified: 2027-01-01 21:56:10 (PST)
 
 > **NOTE:**
 >
@@ -40,7 +40,17 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Keywords in two languages)** A code editor [highlights](https://en.wikipedia.org/wiki/Syntax_highlighting) the [keywords](https://en.wikipedia.org/wiki/Reserved_word) of [Python](https://en.wikipedia.org/wiki/Python_(programming_language)) and of [C](https://en.wikipedia.org/wiki/C_(programming_language)). These are the keywords each language uses for branches and loops:
+> **Exercise 1 (Students who have used both languages)** A class has $40$ students. A show of hands finds that $25$ have used Python and $18$ have used Java. A second show of hands finds that $6$ have used neither.
+>
+> How many have used both?
+
+> **NOTE:**
+>
+> *Solution 1*. $9$ students have used both. Of the $40$ students, $40 - 6 = 34$ have used at least one of the two. Adding $25 + 18 = 43$ counts each student who has used both twice, and $43 - 34 = 9$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Keywords in two languages)** A code editor [highlights](https://en.wikipedia.org/wiki/Syntax_highlighting) the [keywords](https://en.wikipedia.org/wiki/Reserved_word) of [Python](https://en.wikipedia.org/wiki/Python_(programming_language)) and of [C](https://en.wikipedia.org/wiki/C_(programming_language)). These are the keywords each language uses for branches and loops:
 >
 > - [Python](https://docs.python.org/3/reference/lexical_analysis.html#keywords): [`if`](https://docs.python.org/3/reference/compound_stmts.html#the-if-statement), [`elif`](https://docs.python.org/3/reference/compound_stmts.html#the-if-statement), [`else`](https://docs.python.org/3/reference/compound_stmts.html#the-if-statement), [`for`](https://docs.python.org/3/reference/compound_stmts.html#the-for-statement), [`while`](https://docs.python.org/3/reference/compound_stmts.html#the-while-statement), [`break`](https://docs.python.org/3/reference/simple_stmts.html#the-break-statement), [`continue`](https://docs.python.org/3/reference/simple_stmts.html#the-continue-statement), [`return`](https://docs.python.org/3/reference/simple_stmts.html#the-return-statement);
 > - [C](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) (section 6.4.1 of the C11 standard draft): [`if`](https://en.cppreference.com/w/c/keyword/if), [`else`](https://en.cppreference.com/w/c/keyword/else), [`switch`](https://en.cppreference.com/w/c/keyword/switch), [`case`](https://en.cppreference.com/w/c/keyword/case), [`default`](https://en.cppreference.com/w/c/keyword/default), [`for`](https://en.cppreference.com/w/c/keyword/for), [`while`](https://en.cppreference.com/w/c/keyword/while), [`do`](https://en.cppreference.com/w/c/keyword/do), [`break`](https://en.cppreference.com/w/c/keyword/break), [`continue`](https://en.cppreference.com/w/c/keyword/continue), [`return`](https://en.cppreference.com/w/c/keyword/return), [`goto`](https://en.cppreference.com/w/c/keyword/goto).
@@ -49,17 +59,17 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. Seven words are keywords in both languages: [`if`](https://en.cppreference.com/w/c/keyword/if), [`else`](https://en.cppreference.com/w/c/keyword/else), [`for`](https://en.cppreference.com/w/c/keyword/for), [`while`](https://en.cppreference.com/w/c/keyword/while), [`break`](https://en.cppreference.com/w/c/keyword/break), [`continue`](https://en.cppreference.com/w/c/keyword/continue), and [`return`](https://en.cppreference.com/w/c/keyword/return).
+> *Solution 2*. Seven words are keywords in both languages: [`if`](https://en.cppreference.com/w/c/keyword/if), [`else`](https://en.cppreference.com/w/c/keyword/else), [`for`](https://en.cppreference.com/w/c/keyword/for), [`while`](https://en.cppreference.com/w/c/keyword/while), [`break`](https://en.cppreference.com/w/c/keyword/break), [`continue`](https://en.cppreference.com/w/c/keyword/continue), and [`return`](https://en.cppreference.com/w/c/keyword/return).
 >
 > The answer does not depend on the order in which the words are listed. A word listed twice would still count once. A collection where only membership matters, and not order or repetition, is a [set](../chapters/sets.llms.md#def-set), defined on the [Sets](../chapters/sets.llms.md#sec-sets) page. The question asked for the words that belong to both sets, their [intersection](#def-intersection). Other questions about the editor ask for other combinations, such as the words in either list (the [union](#def-union)), or the words in the Python list but not in the C list (the [difference](#def-set-difference)). The rest of the [Set operations](#sec-set-operations) section defines all three.
 
 > **NOTE:**
 >
-> **Exercise 2 (Two sets from their overlap)** Find sets $A$ and $B$ whose common elements are exactly $2$ and $3$, and whose elements together are exactly $1$, $2$, $3$ and $4$.
+> **Exercise 3 (Two sets from their overlap)** Find sets $A$ and $B$ whose common elements are exactly $2$ and $3$, and whose elements together are exactly $1$, $2$, $3$ and $4$.
 
 > **NOTE:**
 >
-> *Solution 2*. $A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}$ work: the elements in both are $2$ and $3$, and the elements in one or the other are $1$, $2$, $3$ and $4$. So do $A = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 3\right\}\mathclose{}}$.
+> *Solution 3*. $A = {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 3, 4\right\}\mathclose{}}$ work: the elements in both are $2$ and $3$, and the elements in one or the other are $1$, $2$, $3$ and $4$. So do $A = {\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 3\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -91,13 +101,13 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (People who lost access to a file)** On Monday, the people who may open a file are $M = {\mathopen{}\left\{\text{Ana}, \text{Ben}, \text{Cy}, \text{Dee}\right\}\mathclose{}}$. On Tuesday, they are $T = {\mathopen{}\left\{\text{Ben}, \text{Dee}, \text{Eli}\right\}\mathclose{}}$.
+> **Exercise 4 (People who lost access to a file)** On Monday, the people who may open a file are $M = {\mathopen{}\left\{\text{Ana}, \text{Ben}, \text{Cy}, \text{Dee}\right\}\mathclose{}}$. On Tuesday, they are $T = {\mathopen{}\left\{\text{Ben}, \text{Dee}, \text{Eli}\right\}\mathclose{}}$.
 >
 > Who could open the file on Monday but not on Tuesday?
 
 > **NOTE:**
 >
-> *Solution 3*. Ana and Cy. They are the [elements](../chapters/sets.llms.md#def-element) of $M$ that are not in $T$, so they form the [set difference](#def-set-difference) $M \setminus T = {\mathopen{}\left\{\text{Ana}, \text{Cy}\right\}\mathclose{}}$.
+> *Solution 4*. Ana and Cy. They are the [elements](../chapters/sets.llms.md#def-element) of $M$ that are not in $T$, so they form the [set difference](#def-set-difference) $M \setminus T = {\mathopen{}\left\{\text{Ana}, \text{Cy}\right\}\mathclose{}}$.
 >
 > In the other order, $T \setminus M = {\mathopen{}\left\{\text{Eli}\right\}\mathclose{}}$, the one person who gained access.
 
@@ -142,13 +152,13 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (The union of a family of three sets)** For each $i \in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, let $A_i = {\mathopen{}\left\{0, i, 2i\right\}\mathclose{}}$.
+> **Exercise 5 (The union of a family of three sets)** For each $i \in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, let $A_i = {\mathopen{}\left\{0, i, 2i\right\}\mathclose{}}$.
 >
 > Find $\bigcup_{i=1}^{3} A_i$, the [union](#def-indexed-union) of the three [sets](../chapters/sets.llms.md#def-set).
 
 > **NOTE:**
 >
-> *Solution 4*. The [union](#def-indexed-union) holds every number that is in at least one of the three [sets](../chapters/sets.llms.md#def-set): $$\begin{aligned}
+> *Solution 5*. The [union](#def-indexed-union) holds every number that is in at least one of the three [sets](../chapters/sets.llms.md#def-set): $$\begin{aligned}
 > \bigcup_{i=1}^{3} A_i
 > &= {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}} \cup {\mathopen{}\left\{0, 2, 4\right\}\mathclose{}} \cup {\mathopen{}\left\{0, 3, 6\right\}\mathclose{}} \\
 > &= {\mathopen{}\left\{0, 1, 2, 3, 4, 6\right\}\mathclose{}}.
@@ -159,13 +169,13 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Questions skipped on a quiz)** A quiz has questions numbered from $1$ to $10$. Ana answers the questions in $A = {\mathopen{}\left\{1, 2, 4, 5, 7, 8, 10\right\}\mathclose{}}$.
+> **Exercise 6 (Questions skipped on a quiz)** A quiz has questions numbered from $1$ to $10$. Ana answers the questions in $A = {\mathopen{}\left\{1, 2, 4, 5, 7, 8, 10\right\}\mathclose{}}$.
 >
 > Which questions does Ana skip?
 
 > **NOTE:**
 >
-> *Solution 5*. Questions $3$, $6$, and $9$. Let $S = {\mathopen{}\left\{1, 2, \ldots, 10\right\}\mathclose{}}$ be the [set](../chapters/sets.llms.md#def-set) of all the questions. The skipped questions are the [complement](#def-complement) of $A$ in $S$: $A^c = {\mathopen{}\left\{3, 6, 9\right\}\mathclose{}}$.
+> *Solution 6*. Questions $3$, $6$, and $9$. Let $S = {\mathopen{}\left\{1, 2, \ldots, 10\right\}\mathclose{}}$ be the [set](../chapters/sets.llms.md#def-set) of all the questions. The skipped questions are the [complement](#def-complement) of $A$ in $S$: $A^c = {\mathopen{}\left\{3, 6, 9\right\}\mathclose{}}$.
 >
 > The answer depends on $S$ as well as on $A$. On a quiz with $12$ questions, the same answers would leave ${\mathopen{}\left\{3, 6, 9, 11, 12\right\}\mathclose{}}$.
 
@@ -241,7 +251,7 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (The region of a Venn diagram that holds** $9$)  
+> **Exercise 7 (The region of a Venn diagram that holds** $9$)  
 >
 > A [Venn diagram](#def-venn-diagram) has a circle for the [set](../chapters/sets.llms.md#def-set) $E$ of [even integers](../chapters/sets.llms.md#def-even-odd) and a circle for the set $T$ of multiples of $3$, inside a rectangle for $\mathbb{Z}$.
 >
@@ -249,7 +259,7 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 7*.
 >
 > $9$ is in circle $T$ and outside circle $E$, as [Figure 3](#fig-venn-region) shows:
 >
@@ -264,7 +274,28 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Bookings that clash)** Three groups book one room. Each booking is the [set](../chapters/sets.llms.md#def-set) of hours it uses:
+> **Exercise 8 (Messages that are neither)**  
+>
+> Let the [universal set](#def-universal-set) $U$ be the messages in an inbox. Let $S$ be the [set](../chapters/sets.llms.md#def-set) of messages that are spam, and let $R$ be the set of messages that you have read.
+>
+> Which set holds the messages that are neither spam nor read?
+>
+> 1.  ${S \setminus R}$
+> 2.  $S^c \cup R^c$
+> 3.  $S \cup R$
+> 4.  $S^c \cap R^c$
+
+> **NOTE:**
+>
+> *Solution 8*. (d). A message that is neither is not spam and is not read, so it is in both [complements](#def-complement).
+>
+> - Choice (a) holds the spam that you have not read.
+> - Choice (b) also holds unread spam and read messages that are not spam: it omits only the messages that are both.
+> - Choice (c) holds the messages that are spam, read or both, which are the ones to omit.
+
+> **NOTE:**
+>
+> **Exercise 9 (Bookings that clash)** Three groups book one room. Each booking is the [set](../chapters/sets.llms.md#def-set) of hours it uses:
 >
 > - $A = {\mathopen{}\left\{9, 10\right\}\mathclose{}}$;
 > - $B = {\mathopen{}\left\{11, 12\right\}\mathclose{}}$;
@@ -274,7 +305,7 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*. $B$ and $C$ clash, because both use hour $12$: $B \cap C = {\mathopen{}\left\{12\right\}\mathclose{}}$.
+> *Solution 9*. $B$ and $C$ clash, because both use hour $12$: $B \cap C = {\mathopen{}\left\{12\right\}\mathclose{}}$.
 >
 > The other two pairs share no hour: $A \cap B = \emptyset$ and $A \cap C = \emptyset$. Two [sets](../chapters/sets.llms.md#def-set) with no [element](../chapters/sets.llms.md#def-element) in common are [disjoint](#def-disjoint-sets). A schedule has no clash exactly when its bookings are [pairwise disjoint](#def-pairwise-disjoint).
 

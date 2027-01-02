@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 11:32:39 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 21:56:10 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -1274,14 +1274,34 @@ P \Rightarrow Q
 </section><section class="slide level2"><div id="rem-negation-stopping" class="proof remark">
 <p><span class="proof-title"><em>Remark 14</em> (Stop pushing a negation inward at the simplest propositions). </span>Repeat the steps of <a href="#/rem-negation-procedure" class="quarto-xref">Remark&nbsp;13</a> until every <span class="math inline">\(\neg\)</span> sits in front of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> with no <a href="../chapters/propositional-logic.html#def-logical-connective">connective</a> or <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a> inside it. The final proposition is easier to read and to check than the <a href="../chapters/propositional-logic.html#def-not">negation</a> you started with.</p>
 </div>
+</section><section class="slide level2 scrollable"><div id="exr-negate-some-file" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 11 (No such file)</strong></span> &nbsp;</p>
+<!-- multipart-ok: the lettered lines are the options of one single-choice question -->
+<p>Every file on a server is either public or private, and either encrypted or unencrypted.</p>
+<p>Which is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of “some file is public and unencrypted”?</p>
+<ol type="a">
+<li>Some file is private or encrypted.</li>
+<li>Every file is private and encrypted.</li>
+<li>Every file is private or encrypted.</li>
+<li>Some file is private and encrypted.</li>
+</ol>
+</div>
+</section><section class="slide level2"><div id="sol-negate-some-file" class="proof solution">
+<p><span class="proof-title"><em>Solution 11</em>. </span>(c). The <a href="../chapters/propositional-logic.html#def-not">negation</a> of “some file is …” is “every file is not …”, and by <a href="#/thm-de-morgan-logic">De Morgan’s law</a> a file is not both public and unencrypted when it is private or encrypted.</p>
+<ul>
+<li>Choice (a) keeps “some”, so it can be true while another file is public and unencrypted.</li>
+<li>Choice (b) asks too much: a server whose files are all public and encrypted makes the negation true and (b) false.</li>
+<li>Choice (d) makes both mistakes.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="exr-palindrome" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
+<p><span class="theorem-title"><strong>Exercise 12 (Completing a palindrome)</strong></span> Let <span class="math inline">\(W\)</span> be the set of words made of the letters a and b, including the empty word, and write <span class="math inline">\(s t\)</span> for word <span class="math inline">\(s\)</span> followed by word <span class="math inline">\(t\)</span>. A palindrome is a word that reads the same forwards and backwards, such as abba.</p>
 <p>Write the negation of <span id="eqn-1b47b1ad" class="equation-anchor-auto"><span class="math display">\[
 \forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}
 \]</span></span> without putting <span class="math inline">\(\neg\)</span> in front of a quantifier.</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>First, <a href="#/thm-negate-quantifiers">negate the “for all”</a>:</p>
+<p><span class="proof-title"><em>Solution 12</em>. </span>First, <a href="#/thm-negate-quantifiers">negate the “for all”</a>:</p>
 <p><span id="eq-palindrome-outer"><span class="math display">\[
 \exists s \in W,\ \neg (\exists t \in W,\ s t \text{ is a palindrome}).
 \tag{8}\]</span></span></p>
@@ -1292,13 +1312,13 @@ P \Rightarrow Q
 <p>In English: some word cannot be made into a palindrome by adding letters at its end. <!-- check-term-links: allow: the exercise defines palindromes --></p>
 </div>
 </section><section class="slide level2"><div id="rem-negate-inside-quantifier" class="proof remark">
-<p><span class="proof-title"><em>Remark 15</em> (Negating inside a quantifier). </span>The second step of <a href="#/sol-palindrome" class="quarto-xref">Solution&nbsp;11</a> changes the part of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> after <span class="math inline">\(\exists s \in W\)</span>. For each word <span class="math inline">\(s\)</span> in the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(W\)</span> of <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;11</a>, <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;11</a> says that <span class="math inline">\(\neg (\exists t \in W,\ s t \text{ is a palindrome})\)</span> and <span class="math inline">\(\forall t \in W,\ s t \text{ is not a palindrome}\)</span> have the same <a href="../chapters/propositional-logic.html#def-truth-value">truth value</a>. So the <span class="math inline">\(\exists s\)</span> propositions built from them have the same truth value too, by what the <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a> <span class="math inline">\(\exists\)</span> says.</p>
+<p><span class="proof-title"><em>Remark 15</em> (Negating inside a quantifier). </span>The second step of <a href="#/sol-palindrome" class="quarto-xref">Solution&nbsp;12</a> changes the part of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> after <span class="math inline">\(\exists s \in W\)</span>. For each word <span class="math inline">\(s\)</span> in the <a href="../chapters/sets.html#def-set">set</a> <span class="math inline">\(W\)</span> of <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;12</a>, <a href="#/thm-negate-existential" class="quarto-xref">Theorem&nbsp;11</a> says that <span class="math inline">\(\neg (\exists t \in W,\ s t \text{ is a palindrome})\)</span> and <span class="math inline">\(\forall t \in W,\ s t \text{ is not a palindrome}\)</span> have the same <a href="../chapters/propositional-logic.html#def-truth-value">truth value</a>. So the <span class="math inline">\(\exists s\)</span> propositions built from them have the same truth value too, by what the <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a> <span class="math inline">\(\exists\)</span> says.</p>
 </div>
 </section><section class="slide level2"><div id="exr-palindrome-truth" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;11</a>, or its negation?</p>
+<p><span class="theorem-title"><strong>Exercise 13 (Which one is true?)</strong></span> Which is true: <span class="math inline">\(\forall s \in W,\ \exists t \in W,\ s t \text{ is a palindrome}\)</span>, from <a href="#/exr-palindrome" class="quarto-xref">Exercise&nbsp;12</a>, or its negation?</p>
 </div>
 </section><section class="slide level2"><div id="sol-palindrome-truth" class="proof solution">
-<p><span class="proof-title"><em>Solution 12</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
+<p><span class="proof-title"><em>Solution 13</em>. </span>The original is true, so its negation is false. For any word <span class="math inline">\(s\)</span>, let <span class="math inline">\(t\)</span> be <span class="math inline">\(s\)</span> written backwards; then <span class="math inline">\(s t\)</span> reads the same backwards. For example, for <span class="math inline">\(s = \text{aab}\)</span>, <span class="math inline">\(t = \text{baa}\)</span> and <span class="math inline">\(s t = \text{aabbaa}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="read-equivalence-negation" class="reading" title="Another take">
 <ul>

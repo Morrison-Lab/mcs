@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:32:39 (PST)
+Last modified: 2027-01-01 21:56:10 (PST)
 
 This page’s [definitions](chapters/direct-proof.llms.md#def-definition) and [results](chapters/direct-proof.llms.md#def-result) now live in the course chapters, with the same ids, so a link to one of them, such as `functions.html#def-...`, opens the chapter that holds it: the site looks the id up in its anchor index and forwards the link.
 

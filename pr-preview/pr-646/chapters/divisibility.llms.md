@@ -6,7 +6,7 @@ Divisibility, congruence and binary representation
 
 Published
 
-Last modified: 2027-01-01 11:32:39 (PST)
+Last modified: 2027-01-01 21:56:10 (PST)
 
 > **NOTE:**
 >
@@ -74,6 +74,29 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
+> **Exercise 1 (A fact about divisors)**  
+>
+> Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers) with $a \mid b$.
+>
+> Which must be true?
+>
+> 1.  $a \mid 10 b$
+> 2.  $b \mid a$
+> 3.  $a \mid(b + 1)$
+> 4.  $a \le b$
+
+> **NOTE:**
+>
+> *Solution 1*. (a). Since $a$ [divides](#def-divides) $b$, there is an [integer](../chapters/sets.llms.md#def-integers) $k$ with $b = a k$. Then $10 b = a (10 k)$, so $10 b$ is $a$ times an integer.
+>
+> One [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) rules out each of the others.
+>
+> - Choice (b): $2 \mid 4$, but $4 \nmid 2$.
+> - Choice (c): $2 \mid 4$, but $2 \nmid 5$.
+> - Choice (d): $3 \mid 0$, but $3 > 0$.
+
+> **NOTE:**
+>
 > *Remark 3* (Divisibility in Racket). For a nonzero integer `a`, Racket’s [`(remainder b a)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29 "remainder in the Racket documentation") returns `0` exactly when $a \mid b$ ([Definition 2](#def-divides)), so [`(zero? (remainder b a))`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29 "zero? in the Racket documentation") tests divisibility. [`(zero? (remainder 12 3))`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29 "zero? in the Racket documentation") returns `#t` and [`(zero? (remainder 13 3))`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29 "zero? in the Racket documentation") returns `#f`, as in [Example 2](#exm-divides). [`(remainder 12 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._remainder%29%29 "remainder in the Racket documentation") raises an error, so a Racket test of $a \mid b$ has to handle $a = 0$ on its own.
 
 > **NOTE:**
@@ -90,13 +113,13 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Allowing a fraction in the definition of divides)** The definition of [divides](#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/sets.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
+> **Exercise 2 (Allowing a fraction in the definition of divides)** The definition of [divides](#def-divides) asks for $b = a c$ with $c$ an [integer](../chapters/sets.llms.md#def-integers). Suppose instead that $c$ could be any fraction, so that $3$ would divide $7$ because $7 = 3 \cdot\frac{7}{3}$.
 >
 > Under that rule, which integers would be [prime](#def-prime)?
 
 > **NOTE:**
 >
-> *Solution 1*. No [integer](../chapters/sets.llms.md#def-integers) would be [prime](#def-prime).
+> *Solution 2*. No [integer](../chapters/sets.llms.md#def-integers) would be [prime](#def-prime).
 >
 > Every integer $a \ne 0$ would [divide](#def-divides) $7$, because $7 = a \cdot\frac{7}{a}$. Only $0$ would not, because $0 \cdot c = 0 \ne 7$ for every $c$. The same reasoning shows that every nonzero integer would divide every integer. So $2$ would divide every $n \ge 3$, and $3$ would divide $2$: every $n \ge 2$ would have a positive divisor other than $1$ and $n$.
 >
@@ -104,11 +127,11 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Differences divisible by five)** For each integer $a$ in the list $23$, $38$, $50$, $-7$, compute $a - 8$, and decide whether $5 \mid (a - 8)$ ([Definition 2](#def-divides)).
+> **Exercise 3 (Differences divisible by five)** For each integer $a$ in the list $23$, $38$, $50$, $-7$, compute $a - 8$, and decide whether $5 \mid (a - 8)$ ([Definition 2](#def-divides)).
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 3*.
 >
 > - $23 - 8 = 15 = 5 \cdot 3$, so $5 \mid (23 - 8)$.
 > - $38 - 8 = 30 = 5 \cdot 6$, so $5 \mid (38 - 8)$.
@@ -119,13 +142,13 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Cookies left over after filling boxes)** A baker has $53$ cookies and boxes that hold $12$ cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.
+> **Exercise 4 (Cookies left over after filling boxes)** A baker has $53$ cookies and boxes that hold $12$ cookies each. The baker fills each box before starting the next one, and stops when the cookies left cannot fill another box.
 >
 > How many cookies are left?
 
 > **NOTE:**
 >
-> *Solution 3*. $5$ cookies are left. Four full boxes hold $4 \cdot 12 = 48$ cookies, and the other $5$ are too few for a fifth box: $$53 = 4 \cdot 12 + 5. \tag{1}$$
+> *Solution 4*. $5$ cookies are left. Four full boxes hold $4 \cdot 12 = 48$ cookies, and the other $5$ are too few for a fifth box: $$53 = 4 \cdot 12 + 5. \tag{1}$$
 >
 > [Theorem 1](#thm-quotient-remainder) says that dividing any [integer](../chapters/sets.llms.md#def-integers) by a [positive integer](../chapters/sets.llms.md#def-positive-integer) works this way. It gives one quotient, here the $4$ boxes, and one [remainder](#def-remainder), here the $5$ cookies left.
 
@@ -151,11 +174,11 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (The remainder of a negative integer)** Find ${-17 \bmod 6}$, the [remainder of](#def-remainder) $-17$ modulo $6$.
+> **Exercise 5 (The remainder of a negative integer)** Find ${-17 \bmod 6}$, the [remainder of](#def-remainder) $-17$ modulo $6$.
 
 > **NOTE:**
 >
-> *Solution 4*. ${-17 \bmod 6} = 1$, because $-17 = (-3) \cdot 6 + 1$ and $1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}$.
+> *Solution 5*. ${-17 \bmod 6} = 1$, because $-17 = (-3) \cdot 6 + 1$ and $1 \in {\mathopen{}\left\{0, 1, \ldots, 5\right\}\mathclose{}}$.
 >
 > Writing $-17 = (-2) \cdot 6 + (-5)$ does not give the [remainder](#def-remainder), because $-5 < 0$.
 
@@ -168,13 +191,13 @@ Last modified: 2027-01-01 11:32:39 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Dates that fall on the same weekday)** January 5, 2027 is a Tuesday. Weekdays repeat every $7$ days.
+> **Exercise 6 (Dates that fall on the same weekday)** January 5, 2027 is a Tuesday. Weekdays repeat every $7$ days.
 >
 > Which of the dates January 12, January 20, and January 26 are also Tuesdays?
 
 > **NOTE:**
 >
-> *Solution 5*. January 12 and January 26. They come $7$ and $21$ days after January 5, and $7$ and $21$ are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.
+> *Solution 6*. January 12 and January 26. They come $7$ and $21$ days after January 5, and $7$ and $21$ are whole numbers of weeks. January 20 is one day after a Tuesday, January 19, so it is a Wednesday.
 >
 > Dividing by $7$ gives the same answer. The days $5$, $12$, and $26$ all have [remainder](#def-remainder) $5$ modulo $7$, but $20 = 2 \cdot 7 + 6$ does not. Weekdays repeat every $7$ days, so two dates in one month fall on the same weekday exactly when their day numbers have the same remainder modulo $7$. Two such [integers](../chapters/sets.llms.md#def-integers) are called [congruent modulo](#def-congruence) $7$.
 
@@ -273,17 +296,17 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Example 6 (Congruences to** $8$ modulo $5$) By [Solution 2](#sol-minus-eight) and [Theorem 2](#thm-congruence-divides), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
+> **Example 6 (Congruences to** $8$ modulo $5$) By [Solution 3](#sol-minus-eight) and [Theorem 2](#thm-congruence-divides), $23$, $38$ and $-7$ are [congruent](#def-congruence) to $8$ modulo $5$, $23 \equiv 8 \pmod{5}$, $38 \equiv 8 \pmod{5}$ and $-7 \equiv 8 \pmod{5}$, but $50 \not\equiv 8 \pmod{5}$.
 
 > **NOTE:**
 >
-> **Exercise 6 (Integers congruent to** $4$ modulo $7$) Consider the [integers](../chapters/sets.llms.md#def-integers) $-3$, $11$, and $30$.
+> **Exercise 7 (Integers congruent to** $4$ modulo $7$) Consider the [integers](../chapters/sets.llms.md#def-integers) $-3$, $11$, and $30$.
 >
 > Which of them are [congruent to](#def-congruence) $4$ modulo $7$?
 
 > **NOTE:**
 >
-> *Solution 6*. $-3$ and $11$ are, but $30$ is not. By [Theorem 2](#thm-congruence-divides), it is enough to subtract $4$ from each [integer](../chapters/sets.llms.md#def-integers) and check whether $7$ [divides](#def-divides) what is left:
+> *Solution 7*. $-3$ and $11$ are, but $30$ is not. By [Theorem 2](#thm-congruence-divides), it is enough to subtract $4$ from each [integer](../chapters/sets.llms.md#def-integers) and check whether $7$ [divides](#def-divides) what is left:
 >
 > - $-3 - 4 = -7 = 7 \cdot(-1)$, so $-3 \equiv 4 \pmod{7}$.
 > - $11 - 4 = 7 = 7 \cdot 1$, so $11 \equiv 4 \pmod{7}$.
@@ -301,13 +324,13 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Exercise 7 (Weighing with powers of two)** A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.
+> **Exercise 8 (Weighing with powers of two)** A balance comes with four weights of 1, 2, 4, and 8 grams, one of each. Every weight used goes on the same pan.
 >
 > Which of the weights together weigh exactly 13 grams?
 
 > **NOTE:**
 >
-> *Solution 7*. Three weights work: 8, 4, and 1 grams, since $8 + 4 + 1 = 13$. Giving each weight a factor,
+> *Solution 8*. Three weights work: 8, 4, and 1 grams, since $8 + 4 + 1 = 13$. Giving each weight a factor,
 >
 > $$13 = 1 \cdot 8 + 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1.
 > \tag{7}$$

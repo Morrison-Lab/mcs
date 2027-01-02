@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:32:39 (PST)
+Last modified: 2027-01-01 21:56:10 (PST)
 
 # Welcome
 
@@ -49,6 +49,11 @@ The notes are available in multiple formats:
 - **PDF Handouts**: Each chapter can generate a PDF handout with `-handout.pdf` suffix
 - **DOCX Documents**: Each chapter can generate a Microsoft Word document with `.docx` extension
 
+# Further reading
+
+- Lehman et al. [\[1\]](#ref-lehman2015mathematics) is the free textbook of an MIT course that covers much of this site’s material. Its [2018 revision](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf) is released under the CC BY-SA 3.0 license. Its chapters cover [proofs](chapters/direct-proof.llms.md#def-proof), [induction](chapters/induction.llms.md#def-proof-by-induction), [sets](chapters/sets.llms.md#def-set), number theory, counting, and probability.
+- [Matthew Eichhorn’s 14 worksheets](https://maeichho.github.io/materials/cs2800/) for Cornell’s Discrete Structures course run from proof techniques to automata. Each one reviews its topic briefly and then gives exercises.
+
 # License
 
 The notes are released under the [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) license (CC BY-SA 4.0), and their code under the MIT License. The `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/mcs) says which covers what.
@@ -59,5 +64,9 @@ The notes are released under the [Creative Commons Attribution-ShareAlike 4.0 In
 - [Definition 2 (Computer science)](#def-computer-science)
 
 # References
+
+\[1\]
+
+E. Lehman, F. T. Leighton, and A. R. Meyer, “Mathematics for computer science.” 2015. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/>
 
 Back to top
