@@ -3,29 +3,26 @@
 
 Let $g : \reals \to \reals$ with $g(x) = x + 1$,
 and $f : \reals \to \reals$ with $f(x) = x^2$.
+The two [compositions](#def-composition) of $f$ and $g$ take different [values](#def-value) at 2:
 
-- $$
-  \begin{aligned}
-  (f \circ g)(2) &= f(g(2)) \\
-  &= f(3) \\
-  &= 9:
-  \end{aligned}
-  $$
+$$
+\ba
+(f \circ g)(2) &= f(g(2))
+&& \text{(definition of composition)}
+\\&= f(3)
+&& \text{(apply the inner function } g \text{)}
+\\&= 9,
+&& \text{(apply the outer function } f \text{)}
+\\
+(g \circ f)(2) &= g(f(2))
+&& \text{(definition of composition)}
+\\&= g(4)
+&& \text{(apply the inner function } f \text{)}
+\\&= 5.
+&& \text{(apply the outer function } g \text{)}
+\ea
+$$ {#eq-composition-order}
 
-  $g$ is the inner function, and $f$ is the outer function.
-- $$
-  \begin{aligned}
-  (g \circ f)(2) &= g(f(2)) \\
-  &= g(4) \\
-  &= 5:
-  \end{aligned}
-  $$
-
-  now $f$ is the inner function, and $g$ is the outer function.
-
-Since $9 \ne 5$, $f \circ g$ and $g \circ f$ are different functions.
-@fig-composition plots both [compositions](#def-composition).
-
-{{< include ../_subfiles/functions/_composition_fig.qmd >}}
+So $f \circ g \ne g \circ f$, as @fig-composition shows. <!-- check-forward-crossrefs: allow: the figure comes right after this example, on its own slide -->
 
 :::
