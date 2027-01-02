@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Functions, their domains, images, inverses and compositions, operations, and sequences
 
 Published
 
-Last modified: 2027-01-01 22:14:52 (PST)
+Last modified: 2027-01-01 22:31:25 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. A solid arrow joins two CSCI 201 topics in the order the notes teach them. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -102,13 +112,26 @@ flowchart TB
 >
 > **Example 4 (Intercept and slope are constants of a line)**  
 >
-> For the function $f(x) = \beta_{0}+ \beta_{1} x$, the symbol $x$ is the argument, and the intercept $\beta_{0}$ and the slope $\beta_{1}$ are constants of $f$: $f(1) = \beta_{0}+ \beta_{1}$ and $f(2) = \beta_{0}+ 2\beta_{1}$ use the same $\beta_{0}$ and $\beta_{1}$. The argument $x$ is not a constant of $f$, because it takes the value $1$ in $f(1)$ and $2$ in $f(2)$.
+> For the [function](#def-function) $f(x) = \beta_{0}+ \beta_{1} x$, the symbol $x$ is the [argument](#def-argument), and the intercept $\beta_{0}$ and the slope $\beta_{1}$ are [constants](#def-constant) of $f$: $f(1) = \beta_{0}+ \beta_{1}$ and $f(2) = \beta_{0}+ 2\beta_{1}$ use the same $\beta_{0}$ and $\beta_{1}$. The argument $x$ is not a constant of $f$, because it takes the [value](#def-value) $1$ in $f(1)$ and $2$ in $f(2)$.
+
+> **NOTE:**
 >
-> Whether a symbol is a constant depends on which symbols the function takes as arguments. Suppose we fit a line to some data points $(x_1, y_1), \ldots, (x_n, y_n)$. The squared error of the fit is the function
+> **Example 5 (Constants of a squared error)**  
 >
-> $${L\mathopen{}\left(\beta_{0}, \beta_{1}\right)\mathclose{}} = \sum_{i=1}^n(y_i - (\beta_{0}+ \beta_{1} x_i))^2 \tag{1}$$
+> Fit a line with intercept $\beta_{0}$ and slope $\beta_{1}$ to $n$ points $(x_1, y_1), \ldots, (x_n, y_n)$. The [squared error](https://en.wikipedia.org/wiki/Residual_sum_of_squares) is the [function](#def-function)
 >
-> whose arguments are $\beta_{0}$ and $\beta_{1}$. There $\beta_{0}$ and $\beta_{1}$ are not constants of $L$, and the data $x_1, \ldots, x_n$ and $y_1, \ldots, y_n$ are, as is their count $n$. The index $i$ is neither: the sum binds it, so it has no value outside the sum.
+> $${L\mathopen{}\left(\beta_{0}, \beta_{1}\right)\mathclose{}} = \sum_{i=1}^n(y_i - (\beta_{0}+ \beta_{1} x_i))^2.
+> \tag{1}$$
+>
+> - Its [arguments](#def-argument) are $\beta_{0}$ and $\beta_{1}$, so they are not [constants](#def-constant) of $L$.
+> - The data and their count $n$ are constants of $L$.
+
+> **NOTE:**
+>
+> *Remark 2* (The choice of arguments decides the constants).
+>
+> - Whether a symbol is a [constant](#def-constant) depends on which symbols the [function](#def-function) takes as [arguments](#def-argument). The intercept $\beta_{0}$ is a constant of the line in [Example 4](#exm-constant) and an argument of the error $L$ in [Example 5](#exm-constant-squared-error).
+> - The [index](https://en.wikipedia.org/wiki/Summation) $i$ of the sum in [Equation 1](#eq-squared-error-constants) is neither a constant nor an argument of $L$: the sum binds it, so it has no [value](#def-value) outside the sum.
 
 > **NOTE:**
 >
@@ -122,7 +145,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 2* (Program functions). Programming languages use the word “function” too, for a named piece of code that runs when it is applied to [arguments](#def-argument). Such a function need not be a [function](#def-function) in the sense above: it can change something outside itself, such as a variable or the screen, return different [values](#def-value) for the same arguments, or never return a value at all. [*Multilingual Functional Programming*](https://morrison-lab.github.io/ifp/chapters/writing-functions.html) defines a program function, and says when one computes a function in the sense above.
+> *Remark 3* (Program functions). Programming languages use the word “function” too, for a named piece of code that runs when it is applied to [arguments](#def-argument). Such a function need not be a [function](#def-function) in the sense above: it can change something outside itself, such as a variable or the screen, return different [values](#def-value) for the same arguments, or never return a value at all. [*Multilingual Functional Programming*](https://morrison-lab.github.io/ifp/chapters/writing-functions.html) defines a program function, and says when one computes a function in the sense above.
 
 > **NOTE:**
 >
@@ -130,47 +153,47 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 5 (The derivative as an operator)** Let $D$ [map](#rem-function-assigns) each differentiable function $f : \mathbb{R}\to \mathbb{R}$ to its derivative function $D f = f'$. Then $D$ is an operator, because its arguments and its values are functions. For example, $D$ maps $f(x) = x^2$ to the function $(D f)(x) = 2x$ ([Figure 1](#fig-derivative-operator)).
->
-> Show code
->
-> ``` downlit
-> x_grid <- seq(-2, 2, length.out = 201)
-> operator_data <- rbind(
->   data.frame(x = x_grid, value = x_grid^2, curve = "f(x) = x^2"),
->   data.frame(x = x_grid, value = 2 * x_grid, curve = "(D f)(x) = 2x")
-> )
->
-> derivative_operator_plot <- ggplot2::ggplot(
->   operator_data,
->   ggplot2::aes(x = x, y = value, colour = curve, linetype = curve)
-> ) +
->   ggplot2::geom_line() +
->   ggplot2::scale_colour_manual(
->     values = c("f(x) = x^2" = "#0072B2", "(D f)(x) = 2x" = "#D55E00")
->   ) +
->   ggplot2::scale_linetype_manual(
->     values = c("f(x) = x^2" = "solid", "(D f)(x) = 2x" = "dashed")
->   ) +
->   ggplot2::labs(x = "x", y = "Value", colour = NULL, linetype = NULL) +
->   ggplot2::theme_minimal()
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(derivative_operator_plot)
->   )
-> } else {
->   derivative_operator_plot
-> }
-> ```
->
-> Figure 1: The derivative operator $D$ of [Example 5](#exm-operator) maps the function $f(x) = x^2$ (solid) to the function $(D f)(x) = 2x$ (dashed): one whole function in, one whole function out.
+> **Example 6 (The derivative as an operator)** Let $D$ [map](#rem-function-assigns) each [differentiable](https://en.wikipedia.org/wiki/Differentiable_function) [function](#def-function) $f : \mathbb{R}\to \mathbb{R}$ to its derivative function $D f = f'$. Then $D$ is an [operator](#def-operator), because its [arguments](#def-argument) and its [values](#def-value) are functions. For example, $D$ maps $f(x) = x^2$ to the function $(D f)(x) = 2x$ ([Figure 1](#fig-derivative-operator)).
+
+Show code
+
+``` downlit
+x_grid <- seq(-2, 2, length.out = 201)
+operator_data <- rbind(
+  data.frame(x = x_grid, value = x_grid^2, curve = "f(x) = x^2"),
+  data.frame(x = x_grid, value = 2 * x_grid, curve = "(D f)(x) = 2x")
+)
+
+derivative_operator_plot <- ggplot2::ggplot(
+  operator_data,
+  ggplot2::aes(x = x, y = value, colour = curve, linetype = curve)
+) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(
+    values = c("f(x) = x^2" = "#0072B2", "(D f)(x) = 2x" = "#D55E00")
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c("f(x) = x^2" = "solid", "(D f)(x) = 2x" = "dashed")
+  ) +
+  ggplot2::labs(x = "x", y = "Value", colour = NULL, linetype = NULL) +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(derivative_operator_plot)
+  )
+} else {
+  derivative_operator_plot
+}
+```
+
+Figure 1: The derivative operator $D$ of [Example 6](#exm-operator) maps the function $f(x) = x^2$ (solid) to the function $(D f)(x) = 2x$ (dashed): one whole function in, one whole function out.
 
 > **NOTE:**
 >
-> *Remark 3* (Other uses of “operator”). Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the [linear operator](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-operator).
+> *Remark 4* (Other uses of “operator”). Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the [linear operator](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-operator).
 
 > **NOTE:**
 >
@@ -178,51 +201,58 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 6 (Evaluation, integration and expectation as functionals)**  
+> **Example 7 (Evaluation and integration as functionals)**  
 >
-> - Evaluation at $0$ [maps](#rem-function-assigns) each function $f : \mathbb{R}\to \mathbb{R}$ to the number $f(0)$.
-> - The definite integral maps each continuous function $f : [0, 1] \to \mathbb{R}$ to the number $\int_0^1 f(x)\,dx$. For $f(x) = x^2$, the value is $\frac{1}{3}$ ([Figure 2](#fig-functionals)).
-> - The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) maps each random variable, which is a function, to a real number, its population mean.
+> - Evaluation at $0$ [maps](#rem-function-assigns) each [function](#def-function) $f : \mathbb{R}\to \mathbb{R}$ to the number $f(0)$.
+> - The definite integral maps each continuous function $f : [0, 1] \to \mathbb{R}$ to the number $\int_0^1 f(x)\,dx$. For $f(x) = x^2$, the [value](#def-value) is $\frac{1}{3}$ ([Figure 2](#fig-functionals)).
+>
+> Each takes a function as its [argument](#def-argument) and returns a number, so each is a [functional](#def-functional). The derivative [operator](#def-operator) in [Example 6](#exm-operator) is not a functional, because its values are functions, not numbers.
+
+Show code
+
+``` downlit
+curve_data <- data.frame(x = seq(0, 1, length.out = 101))
+curve_data$value <- curve_data$x^2
+evaluation_point <- data.frame(x = 0, value = 0, label = "f(0) = 0")
+
+functionals_plot <- ggplot2::ggplot(
+  curve_data,
+  ggplot2::aes(x = x, y = value)
+) +
+  ggplot2::geom_area(fill = "#56B4E9", alpha = 0.4) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(data = evaluation_point, size = 3) +
+  ggplot2::geom_text(
+    data = evaluation_point,
+    ggplot2::aes(label = label),
+    nudge_x = 0.12,
+    nudge_y = 0.08
+  ) +
+  ggplot2::annotate("text", x = 0.75, y = 0.15, label = "area = 1/3") +
+  ggplot2::labs(x = "x", y = "f(x) = x^2") +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(functionals_plot)
+  )
+} else {
+  functionals_plot
+}
+```
+
+Figure 2: Two functionals from [Example 7](#exm-functional) applied to $f(x) = x^2$ on $[0, 1]$: evaluation at $0$ maps $f$ to the height $f(0) = 0$ of the marked point, and the definite integral maps $f$ to the shaded area $\frac{1}{3}$. Each maps the whole function to one number.
+
+> **NOTE:**
+>
+> **Example 8 (Expectation and summing as functionals)**  
+>
+> - The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [maps](#rem-function-assigns) each random variable to a [real number](../chapters/sets.llms.md#def-real-numbers), its population mean. A random variable is a [function](#def-function).
 > - Summing the entries maps each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$ to the number $\sum_{i=1}^n x_i$.
 >
-> Each takes a function or a vector as its argument and returns a number, so each is a functional. The derivative operator in [Example 5](#exm-operator) is not a functional, because its values are functions, not numbers.
->
-> Show code
->
-> ``` downlit
-> curve_data <- data.frame(x = seq(0, 1, length.out = 101))
-> curve_data$value <- curve_data$x^2
-> evaluation_point <- data.frame(x = 0, value = 0, label = "f(0) = 0")
->
-> functionals_plot <- ggplot2::ggplot(
->   curve_data,
->   ggplot2::aes(x = x, y = value)
-> ) +
->   ggplot2::geom_area(fill = "#56B4E9", alpha = 0.4) +
->   ggplot2::geom_line(colour = "#0072B2") +
->   ggplot2::geom_point(data = evaluation_point, size = 3) +
->   ggplot2::geom_text(
->     data = evaluation_point,
->     ggplot2::aes(label = label),
->     nudge_x = 0.12,
->     nudge_y = 0.08
->   ) +
->   ggplot2::annotate("text", x = 0.75, y = 0.15, label = "area = 1/3") +
->   ggplot2::labs(x = "x", y = "f(x) = x^2") +
->   ggplot2::theme_minimal()
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(functionals_plot)
->   )
-> } else {
->   functionals_plot
-> }
-> ```
->
-> Figure 2: Two functionals from [Example 6](#exm-functional) applied to $f(x) = x^2$ on $[0, 1]$: evaluation at $0$ maps $f$ to the height $f(0) = 0$ of the marked point, and the definite integral maps $f$ to the shaded area $\frac{1}{3}$. Each maps the whole function to one number.
+> The first takes a function as its [argument](#def-argument), and the second takes a vector. Each returns a number, so each is a [functional](#def-functional).
 
 > **NOTE:**
 >
@@ -249,34 +279,46 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 7 (The exponential and logistic functions applied to a vector)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(-1, 0, 2\right)\mathclose{}}^{\top}$. With $\operatorname{exp}(t) = e^t$ and the logistic function $\operatorname{expit}(t) = \frac{1}{1 + e^{-t}}$,
+> **Example 9 (The exponential and logistic functions applied to a vector)**  
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(-1, 0, 2\right)\mathclose{}}^{\top}$. With $\operatorname{exp}(t) = \text{e}^{t}$ and the [logistic function](https://en.wikipedia.org/wiki/Logistic_function) $\operatorname{expit}(t) = \frac{1}{1 + \text{e}^{-t}}$, their [elementwise](#def-elementwise-function) versions are
 >
 > $$\begin{aligned}
-> \operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\mathopen{}\left(e^{-1}, e^{0}, e^{2}\right)\mathclose{}}^{\top}, \\
+> \operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\mathopen{}\left(\text{e}^{-1}, \text{e}^{0}, \text{e}^{2}\right)\mathclose{}}^{\top}, \\
 > \operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\mathopen{}\left(\operatorname{expit}(-1), \operatorname{expit}(0), \operatorname{expit}(2)\right)\mathclose{}}^{\top}.
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
-> The code evaluates both, using R’s [`exp()`](https://rdrr.io/r/base/Log.html) and [`plogis()`](https://rdrr.io/r/stats/Logistic.html), which apply to a vector entry by entry.
->
-> ``` downlit
-> x <- c(-1, 0, 2)
-> exp_x <- exp(x)
-> expit_x <- plogis(x)
-> exp_x
-> #> [1] 0.3678794 1.0000000 7.3890561
-> expit_x
-> #> [1] 0.2689414 0.5000000 0.8807971
-> ```
->
-> So $\operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx$ (0.3679, 1, 7.3891) and $\operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx$ (0.2689, 0.5, 0.8808). Each entry of the output depends only on the entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the same position.
+> Each entry of the [output](#def-value) depends only on the entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the same position.
 
 > **NOTE:**
 >
-> *Remark 4* (Notation and software for elementwise application).
+> **Example 10 (Two elementwise functions in R)**  
 >
-> - The superscript $\odot$ keeps $f^{\odot}$ apart from $f$ itself. Where a function $f$ takes a whole vector as its argument, as in the multivariable calculus of [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html), $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ means $f$ evaluated at the vector, which is generally not the vector of its values at the entries.
+> R’s [`exp()`](https://rdrr.io/r/base/Log.html) computes the exponential, and [`plogis()`](https://rdrr.io/r/stats/Logistic.html) computes the [logistic function](https://en.wikipedia.org/wiki/Logistic_function) $\operatorname{expit}$. Both are applied [elementwise](#def-elementwise-function) to a vector. This code evaluates both at the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of [Example 9](#exm-elementwise-function):
+>
+> Show code
+>
+> ``` downlit
+> x <- c(-1, 0, 2)
+> exp(x)
+> #> [1] 0.3678794 1.0000000 7.3890561
+> plogis(x)
+> #> [1] 0.2689414 0.5000000 0.8807971
+> ```
+>
+> So $\operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx$ (0.3679, 1, 7.3891) and $\operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx$ (0.2689, 0.5, 0.8808).
+
+> **NOTE:**
+>
+> *Remark 5* (Notation for elementwise application).
+>
+> - The superscript $\odot$ keeps the [elementwise](#def-elementwise-function) $f^{\odot}$ apart from $f$ itself. Where a [function](#def-function) $f$ takes a whole vector as its [argument](#def-argument), as in the multivariable calculus of [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html), $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ means $f$ evaluated at the vector, which is generally not the vector of its [values](#def-value) at the entries.
 > - If $f$ has parameters, as in $f_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$, the same parameters are used at every entry.
-> - Software usually applies a scalar function to a vector this way, without a special symbol: R and NumPy evaluate `exp(x)` entry by entry. The matrix exponential of a square matrix is a different function from $\operatorname{exp}^{\odot}$.
+
+> **NOTE:**
+>
+> *Remark 6* (Elementwise application in software). Software usually applies a scalar [function](#def-function) to a vector entry by entry, without a special symbol: R and NumPy evaluate `exp(x)` this way. The matrix exponential of a square matrix is a different function from the [elementwise](#def-elementwise-function) exponential in [Example 9](#exm-elementwise-function).
 
 # 2 Domains, images and ranges
 
@@ -304,7 +346,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 8 (Relations on the real numbers)** $=$, $<$ and $\le$ are relations on $\mathbb{R}$. For $<$, the pair $(2, 5)$ is related, since $2 < 5$, but the pair $(5, 2)$ is not, since $5 < 2$ is false: the order of the pair matters.
+> **Example 11 (Relations on the real numbers)** $=$, $<$ and $\le$ are relations on $\mathbb{R}$. For $<$, the pair $(2, 5)$ is related, since $2 < 5$, but the pair $(5, 2)$ is not, since $5 < 2$ is false: the order of the pair matters.
 
 > **NOTE:**
 >
@@ -330,54 +372,54 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 9 (The graph of a function on three points)** Let $f : {\mathopen{}\left\{-1, 0, 2\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = a^2$. Then $f(-1) = 1$, $f(0) = 0$, and $f(2) = 4$, so the graph of $f$ is ${\mathopen{}\left\{(-1, 1), (0, 0), (2, 4)\right\}\mathclose{}}$. The pair $(1, 1)$ is not in the graph, because $1$ is not in the domain of $f$. [Figure 4](#fig-graph-three-points) plots the three pairs.
->
-> Show code
->
-> ``` downlit
-> graph_points <- data.frame(a = c(-1, 0, 2), value = c(-1, 0, 2)^2)
-> parabola <- data.frame(a = seq(-1.5, 2.5, length.out = 201))
-> parabola$value <- parabola$a^2
->
-> graph_three_points_plot <- ggplot2::ggplot() +
->   ggplot2::geom_line(
->     data = parabola,
->     ggplot2::aes(x = a, y = value),
->     colour = "grey80"
->   ) +
->   ggplot2::geom_point(
->     data = graph_points,
->     ggplot2::aes(x = a, y = value, colour = "in the graph"),
->     size = 3
->   ) +
->   ggplot2::geom_point(
->     data = data.frame(a = 1, value = 1),
->     ggplot2::aes(x = a, y = value, colour = "not in the graph"),
->     shape = 1,
->     size = 3,
->     stroke = 1.2
->   ) +
->   ggplot2::scale_colour_manual(
->     values = c("in the graph" = "#0072B2", "not in the graph" = "#D55E00")
->   ) +
->   ggplot2::scale_x_continuous(breaks = -1:2) +
->   ggplot2::labs(x = "Input, a", y = "Output, f(a) = a^2", colour = NULL) +
->   ggplot2::theme_minimal() +
->   ggplot2::theme(legend.position = "bottom")
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(graph_three_points_plot) |>
->       plotly::layout(legend = list(orientation = "h", y = -0.2))
->   )
-> } else {
->   graph_three_points_plot
-> }
-> ```
->
-> Figure 4: The [graph](#def-graph) of $f(a) = a^2$ on the [domain](#def-domain) ${\mathopen{}\left\{-1, 0, 2\right\}\mathclose{}}$. The pair $(1, 1)$ lies on the curve $y = a^2$ but not in the graph of $f$, because $1$ is not in the domain.
+> **Example 12 (The graph of a function on three points)** Let $f : {\mathopen{}\left\{-1, 0, 2\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = a^2$. Then $f(-1) = 1$, $f(0) = 0$, and $f(2) = 4$, so the [graph](#def-graph) of $f$ is ${\mathopen{}\left\{(-1, 1), (0, 0), (2, 4)\right\}\mathclose{}}$. The [pair](../chapters/cartesian-products.llms.md#def-ordered-pair) $(1, 1)$ is not in the graph, because $1$ is not in the [domain](#def-domain) of $f$. [Figure 4](#fig-graph-three-points) plots the three pairs.
+
+Show code
+
+``` downlit
+graph_points <- data.frame(a = c(-1, 0, 2), value = c(-1, 0, 2)^2)
+parabola <- data.frame(a = seq(-1.5, 2.5, length.out = 201))
+parabola$value <- parabola$a^2
+
+graph_three_points_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = parabola,
+    ggplot2::aes(x = a, y = value),
+    colour = "grey80"
+  ) +
+  ggplot2::geom_point(
+    data = graph_points,
+    ggplot2::aes(x = a, y = value, colour = "in the graph"),
+    size = 3
+  ) +
+  ggplot2::geom_point(
+    data = data.frame(a = 1, value = 1),
+    ggplot2::aes(x = a, y = value, colour = "not in the graph"),
+    shape = 1,
+    size = 3,
+    stroke = 1.2
+  ) +
+  ggplot2::scale_colour_manual(
+    values = c("in the graph" = "#0072B2", "not in the graph" = "#D55E00")
+  ) +
+  ggplot2::scale_x_continuous(breaks = -1:2) +
+  ggplot2::labs(x = "Input, a", y = "Output, f(a) = a^2", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(graph_three_points_plot) |>
+      plotly::layout(legend = list(orientation = "h", y = -0.2))
+  )
+} else {
+  graph_three_points_plot
+}
+```
+
+Figure 4: The [graph](#def-graph) of $f(a) = a^2$ on the [domain](#def-domain) ${\mathopen{}\left\{-1, 0, 2\right\}\mathclose{}}$. The pair $(1, 1)$ lies on the curve $y = a^2$ but not in the graph of $f$, because $1$ is not in the domain.
 
 > **NOTE:**
 >
@@ -391,48 +433,48 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 5* (The graph of a real function is a curve). For a function $f : \mathbb{R}\to \mathbb{R}$, the graph is a curve in the plane, with $a$ on the horizontal axis and $f(a)$ on the vertical axis. [Figure 5](#fig-graph-real-function) shows the curve for $f(a) = a^2$.
->
-> Show code
->
-> ``` downlit
-> curve_data <- data.frame(a = seq(-2.5, 2.5, length.out = 201))
-> curve_data$value <- curve_data$a^2
-> marked <- data.frame(a = c(-1, 0, 2), value = c(-1, 0, 2)^2)
-> marked$label <- sprintf("(%d, %d)", marked$a, marked$value)
->
-> graph_real_function_plot <- ggplot2::ggplot() +
->   ggplot2::geom_line(
->     data = curve_data,
->     ggplot2::aes(x = a, y = value),
->     colour = "#0072B2"
->   ) +
->   ggplot2::geom_point(
->     data = marked,
->     ggplot2::aes(x = a, y = value),
->     size = 3
->   ) +
->   ggplot2::geom_text(
->     data = marked,
->     ggplot2::aes(x = a, y = value, label = label),
->     nudge_x = 0.35,
->     nudge_y = 0.4
->   ) +
->   ggplot2::labs(x = "Input, a", y = "Output, f(a) = a^2") +
->   ggplot2::theme_minimal()
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(graph_real_function_plot)
->   )
-> } else {
->   graph_real_function_plot
-> }
-> ```
->
-> Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the whole curve $y = a^2$, shown here for $-2.5 \le a \le 2.5$. Each point of the curve is a pair $(a, f(a))$; the three pairs from [Example 9](#exm-graph) are marked.
+> *Remark 7* (The graph of a real function is a curve). For a [function](#def-function) $f : \mathbb{R}\to \mathbb{R}$, the [graph](#def-graph) is a curve in the plane, with $a$ on the horizontal axis and $f(a)$ on the vertical axis. [Figure 5](#fig-graph-real-function) shows the curve for $f(a) = a^2$.
+
+Show code
+
+``` downlit
+curve_data <- data.frame(a = seq(-2.5, 2.5, length.out = 201))
+curve_data$value <- curve_data$a^2
+marked <- data.frame(a = c(-1, 0, 2), value = c(-1, 0, 2)^2)
+marked$label <- sprintf("(%d, %d)", marked$a, marked$value)
+
+graph_real_function_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = curve_data,
+    ggplot2::aes(x = a, y = value),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = marked,
+    ggplot2::aes(x = a, y = value),
+    size = 3
+  ) +
+  ggplot2::geom_text(
+    data = marked,
+    ggplot2::aes(x = a, y = value, label = label),
+    nudge_x = 0.35,
+    nudge_y = 0.4
+  ) +
+  ggplot2::labs(x = "Input, a", y = "Output, f(a) = a^2") +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(graph_real_function_plot)
+  )
+} else {
+  graph_real_function_plot
+}
+```
+
+Figure 5: The [graph](#def-graph) of $f(a) = a^2$ on all of $\mathbb{R}$ is the whole curve $y = a^2$, shown here for $-2.5 \le a \le 2.5$. Each point of the curve is a pair $(a, f(a))$; the three pairs from [Example 12](#exm-graph) are marked.
 
 > **NOTE:**
 >
@@ -440,7 +482,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 10 (Floors)**  
+> **Example 13 (Floors)**  
 >
 > - $\mathopen{}\left\lfloor 2.7\right\rfloor\mathclose{} = 2$, by the [definition of the floor](#def-floor).
 > - $\mathopen{}\left\lfloor 3\right\rfloor\mathclose{} = 3$, because $3$ is already an [integer](../chapters/sets.llms.md#def-integers).
@@ -448,7 +490,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 11 (The graph of the floor function)** The [graph](#def-graph) of the [floor](#def-floor) [function](#def-function) $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is a staircase ([Figure 6](#fig-floor-graph)): each step starts at an [integer](../chapters/sets.llms.md#def-integers), with a filled dot, and stops before the next integer, at an open dot.
+> **Example 14 (The graph of the floor function)** The [graph](#def-graph) of the [floor](#def-floor) [function](#def-function) $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is a staircase ([Figure 6](#fig-floor-graph)): each step starts at an [integer](../chapters/sets.llms.md#def-integers), with a filled dot, and stops before the next integer, at an open dot.
 >
 > Show code
 >
@@ -475,20 +517,34 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 6* (What a function is fundamentally). [Definition 1](#def-function) takes the [graph](#def-graph) view: a [function](#def-function) is its graph, the [subset](../chapters/subsets.llms.md#def-subset) $G = {\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}}$ of $A \times B$. Authors define a function formally in one of two ways:
+> *Remark 8* (A function is its graph). [Definition 1](#def-function) takes the [graph](#def-graph) view [\[16, in Section 8, p. 30\]](#ref-halmos1974naive): a [function](#def-function) $f : A \to B$ is its graph, the [subset](../chapters/subsets.llms.md#def-subset) ${\mathopen{}\left\{(a, f(a)) : a \in A\right\}\mathclose{}}$ of $A \times B$.
 >
-> 1.  **As its graph**, as [Definition 1](#def-function) does [\[16, Sec. 8\]](#ref-halmos1974naive), p. 30. Under this convention, the [statement](../chapters/propositional-logic.llms.md#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$, and the [codomain](#def-codomain) $B$ is specified alongside the graph in the declaration $f : A \to B$.
-> 2.  **As a triple** $(A, B, G)$: the function consists of the domain $A$, the codomain $B$, and the graph $G \subseteq A \times B$. This explicit packaging retains the codomain $B$ as part of the function itself, distinguishing functions that have the same graph but different codomains (such as a function mapping into $\mathbb{R}$ versus into integers).
+> - The [statement](../chapters/propositional-logic.llms.md#def-proposition) $f(a) = b$ is notation for $(a, b) \in f$.
+> - The declaration $f : A \to B$ gives the [codomain](#def-codomain) $B$ alongside the graph.
+
+> **NOTE:**
 >
-> For example, the die-doubling function in [Example 1](#exm-function) has the graph of six ordered pairs ${\mathopen{}\left\{(1, 2), (2, 4), (3, 6), (4, 8), (5, 10), (6, 12)\right\}\mathclose{}}$.
+> **Example 15 (Doubling a die roll, as a set of pairs)**  
 >
-> This distinction clarifies what a function is and is not:
+> The [function](#def-function) $f$ of [Example 1](#exm-function) doubles a die roll. As a [set](../chapters/sets.llms.md#def-set) of [ordered pairs](../chapters/cartesian-products.llms.md#def-ordered-pair), it is
 >
-> - **Not an algebraic formula:** A function is not fundamentally an equation or algebraic expression. While many functions are specified by a formula (such as $f(x) = x^2$), many others cannot be written in closed form (such as empirical measurements or a lookup table), yet every function has a well-defined set of input-output pairs.
-> - **Not a curve:** A curve or plot is a geometric visualization of a function whose domain and codomain are subsets of $\mathbb{R}$, but functions can map between arbitrary sets (such as sets of words, matrices, or probability distributions).
-> - **Sets of pairs with unique first entries:** Any subset of $A \times B$ in which no two distinct pairs share the same first element defines a function from the set of those first elements to $B$.
+> $$f = {\mathopen{}\left\{(1, 2), (2, 4), (3, 6), (4, 8), (5, 10), (6, 12)\right\}\mathclose{}}.
+> \tag{4}$$
+
+> **NOTE:**
 >
-> In computer science, viewing a function as a set of key-value pairs corresponds directly to a **dictionary**, **lookup table**, or **hash map**.
+> *Remark 9* (A function as a triple). Some authors define a [function](#def-function) as a triple $(A, B, G)$: its [domain](#def-domain) $A$, its [codomain](#def-codomain) $B$, and its [graph](#def-graph) $G \subseteq A \times B$. Then the codomain is part of the function itself. This convention distinguishes functions that have the same graph but different codomains, such as a function into $\mathbb{R}$ and one into the [integers](../chapters/sets.llms.md#def-integers). [Definition 1](#def-function) takes the other convention, in which the function is the graph alone.
+
+> **NOTE:**
+>
+> *Remark 10* (A function need not be a formula or a curve).
+>
+> - Many [functions](#def-function) are given by a [formula](https://en.wikipedia.org/wiki/Formula), such as $f(x) = x^2$. Many others have no such formula, such as a table of measurements. Every function still has a well-defined [set](../chapters/sets.llms.md#def-set) of input-output [pairs](../chapters/cartesian-products.llms.md#def-ordered-pair).
+> - A curve pictures a function whose [domain](#def-domain) and [codomain](#def-codomain) are [subsets](../chapters/subsets.llms.md#def-subset) of $\mathbb{R}$. A function can go between any two sets, such as sets of words, matrices, or probability distributions.
+
+> **NOTE:**
+>
+> *Remark 11* (Pairs with different first entries make a function). For [sets](../chapters/sets.llms.md#def-set) $A$ and $B$, take any [subset](../chapters/subsets.llms.md#def-subset) of $A \times B$ in which no two distinct [pairs](../chapters/cartesian-products.llms.md#def-ordered-pair) share the same first entry. It is a [function](#def-function) to $B$ from the set of those first entries. In [computer science](../index.llms.md#def-computer-science), a program stores such key-value pairs in a [dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries), a [lookup table](https://en.wikipedia.org/wiki/Lookup_table), or a [hash map](https://en.wikipedia.org/wiki/Hash_table).
 
 > **NOTE:**
 >
@@ -498,9 +554,9 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 12 (Counting a word in *Hamlet* once)**  
+> **Example 16 (Counting a word in *Hamlet* once)**  
 >
-> Let $f$ be the [function](#def-function) that gives, for each word $w$, the number of times that $w$ appears in *Hamlet*. Computing $f(\text{crown})$ means reading the whole play. With [memoization](#def-memoization), the program then stores the [pair](../chapters/cartesian-products.llms.md#def-ordered-pair) $(\text{crown}, f(\text{crown}))$. The next time it needs $f(\text{crown})$, it looks up that pair and does not read the play again. At every moment, the stored pairs are a [subset](../chapters/subsets.llms.md#def-subset) of the [graph](#def-graph) of $f$, the [set](../chapters/sets.llms.md#def-set) of pairs in [Remark 6](#rem-function-as-set-of-pairs).
+> Let $f$ be the [function](#def-function) that gives, for each word $w$, the number of times that $w$ appears in *Hamlet*. Computing $f(\text{crown})$ means reading the whole play. With [memoization](#def-memoization), the program then stores the [pair](../chapters/cartesian-products.llms.md#def-ordered-pair) $(\text{crown}, f(\text{crown}))$. The next time it needs $f(\text{crown})$, it looks up that pair and does not read the play again. At every moment, the stored pairs are a [subset](../chapters/subsets.llms.md#def-subset) of the [graph](#def-graph) of $f$, the [set](../chapters/sets.llms.md#def-set) of pairs in [Remark 8](#rem-function-as-set-of-pairs).
 
 > **NOTE:**
 >
@@ -510,71 +566,71 @@ flowchart TB
 >
 > **Definition 15 (Image of a subset)** Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. The **image of a subset** $S$ under $f$ is the [set](../chapters/sets.llms.md#def-set) of the [images](#def-image) of its [elements](../chapters/sets.llms.md#def-element) [\[19\]](#ref-wikipedia_image_mathematics), [\[20\]](#ref-wiktionary_image), [\[21\]](#ref-wiktionary_subset):
 >
-> $$f(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{f(a) : a \in S\right\}\mathclose{}} \tag{3}$$
+> $$f(S) \stackrel{\text{def}}{=}{\mathopen{}\left\{f(a) : a \in S\right\}\mathclose{}} \tag{5}$$
 >
 > The image of $f$ itself is $f(A)$, the image of its whole [domain](#def-domain).
 
 > **NOTE:**
 >
-> *Remark 7* (Applying a function to a set). Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. In [Equation 3](#eq-image-of-subset), $f(S)$ means $f$ applied to each [element](../chapters/sets.llms.md#def-element) of $S$ in turn, not $f$ applied to the [set](../chapters/sets.llms.md#def-set) $S$ as a single element. The [image](#def-image-of-subset) $f(A)$ is the set of values that $f$ actually takes, which can be smaller than its [codomain](#def-codomain) $B$.
+> *Remark 12* (Applying a function to a set). Let $f : A \to B$ be a [function](#def-function) and $S$ a [subset](../chapters/subsets.llms.md#def-subset) of $A$. In [Equation 5](#eq-image-of-subset), $f(S)$ means $f$ applied to each [element](../chapters/sets.llms.md#def-element) of $S$ in turn, not $f$ applied to the [set](../chapters/sets.llms.md#def-set) $S$ as a single element. The [image](#def-image-of-subset) $f(A)$ is the set of values that $f$ actually takes, which can be smaller than its [codomain](#def-codomain) $B$.
 
 > **NOTE:**
 >
-> **Example 13 (Domain, codomain, and image of the doubled die roll)** For the function $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function):
+> **Example 17 (Domain, codomain, and image of the doubled die roll)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function):
 >
-> - the domain is ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$;
-> - the codomain is $\mathbb{R}$;
-> - the image is ${\mathopen{}\left\{2, 4, 6, 8, 10, 12\right\}\mathclose{}}$.
+> - the [domain](#def-domain) is ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$;
+> - the [codomain](#def-codomain) is $\mathbb{R}$;
+> - the [image](#def-image-of-subset) is ${\mathopen{}\left\{2, 4, 6, 8, 10, 12\right\}\mathclose{}}$.
 >
-> The image is a subset of the codomain, and here a much smaller one: most real numbers, such as $3$ and $-1$, are not values of $f$. [Figure 7](#fig-doubling-die) plots the [graph](#def-graph) of $f$ and marks its image on the vertical axis.
->
-> Show code
->
-> ``` downlit
-> rolls <- data.frame(roll = 1:6, double = 2 * (1:6))
->
-> doubling_die_plot <- ggplot2::ggplot(rolls) +
->   ggplot2::aes(x = roll, y = double) +
->   ggplot2::geom_segment(
->     ggplot2::aes(xend = 0, yend = double),
->     linetype = "dotted",
->     colour = "grey50"
->   ) +
->   ggplot2::geom_point(
->     ggplot2::aes(colour = "graph of f"),
->     size = 3
->   ) +
->   ggplot2::geom_point(
->     ggplot2::aes(x = 0, colour = "image of f"),
->     shape = 15,
->     size = 3
->   ) +
->   ggplot2::scale_x_continuous(breaks = 0:6, limits = c(0, 6)) +
->   ggplot2::scale_y_continuous(breaks = seq(0, 12, 2), limits = c(0, 12)) +
->   ggplot2::scale_colour_manual(
->     values = c("graph of f" = "#0072B2", "image of f" = "#D55E00")
->   ) +
->   ggplot2::labs(
->     x = "Input, a (the roll)",
->     y = "Output, f(a) = 2a",
->     colour = NULL
->   ) +
->   ggplot2::theme_minimal() +
->   ggplot2::theme(legend.position = "bottom")
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(doubling_die_plot) |>
->       plotly::layout(legend = list(orientation = "h", y = -0.2))
->   )
-> } else {
->   doubling_die_plot
-> }
-> ```
->
-> Figure 7: The [function](#def-function) $f(a) = 2a$ on the die rolls. The six points are the [graph](#def-graph) of $f$. The markers on the vertical axis are the [image](#def-image-of-subset) of $f$: only the multiples of $2$ from $2$ to $12$ are [values](#def-value) of $f$, though the [codomain](#def-codomain) is all of $\mathbb{R}$.
+> The codomain holds every [real number](../chapters/sets.llms.md#def-real-numbers), such as $3$ and $-1$, but the image holds only these six. [Figure 7](#fig-doubling-die) plots the [graph](#def-graph) of $f$ and marks its image on the vertical axis.
+
+Show code
+
+``` downlit
+rolls <- data.frame(roll = 1:6, double = 2 * (1:6))
+
+doubling_die_plot <- ggplot2::ggplot(rolls) +
+  ggplot2::aes(x = roll, y = double) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = 0, yend = double),
+    linetype = "dotted",
+    colour = "grey50"
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(colour = "graph of f"),
+    size = 3
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(x = 0, colour = "image of f"),
+    shape = 15,
+    size = 3
+  ) +
+  ggplot2::scale_x_continuous(breaks = 0:6, limits = c(0, 6)) +
+  ggplot2::scale_y_continuous(breaks = seq(0, 12, 2), limits = c(0, 12)) +
+  ggplot2::scale_colour_manual(
+    values = c("graph of f" = "#0072B2", "image of f" = "#D55E00")
+  ) +
+  ggplot2::labs(
+    x = "Input, a (the roll)",
+    y = "Output, f(a) = 2a",
+    colour = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(doubling_die_plot) |>
+      plotly::layout(legend = list(orientation = "h", y = -0.2))
+  )
+} else {
+  doubling_die_plot
+}
+```
+
+Figure 7: The [function](#def-function) $f(a) = 2a$ on the die rolls. The six points are the [graph](#def-graph) of $f$. The markers on the vertical axis are the [image](#def-image-of-subset) of $f$: only the multiples of $2$ from $2$ to $12$ are [values](#def-value) of $f$, though the [codomain](#def-codomain) is all of $\mathbb{R}$.
 
 > **NOTE:**
 >
@@ -584,7 +640,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Solution 6*. $12$ and $17$, the stored keys in bucket $2$. They are the [elements](../chapters/sets.llms.md#def-element) of the [preimage](#def-preimage) of ${\mathopen{}\left\{2\right\}\mathclose{}}$ under $h$: $${h^{-1}}({\mathopen{}\left\{2\right\}\mathclose{}}) = {\mathopen{}\left\{12, 17\right\}\mathclose{}}. \tag{4}$$
+> *Solution 6*. $12$ and $17$, the stored keys in bucket $2$. They are the [elements](../chapters/sets.llms.md#def-element) of the [preimage](#def-preimage) of ${\mathopen{}\left\{2\right\}\mathclose{}}$ under $h$: $${h^{-1}}({\mathopen{}\left\{2\right\}\mathclose{}}) = {\mathopen{}\left\{12, 17\right\}\mathclose{}}. \tag{6}$$
 
 > **NOTE:**
 >
@@ -594,62 +650,62 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 14 (The preimage of a set of doubled die rolls)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function), the [preimage](#def-preimage) of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, because $f(2) = 4$ and $f(3) = 6$. The preimage of ${\mathopen{}\left\{3\right\}\mathclose{}}$ is the [empty set](../chapters/sets.llms.md#def-empty-set), because $2a = 3$ has no solution among the die rolls. [Figure 8](#fig-preimage) shows both preimages on the [graph](#def-graph) of $f$.
->
-> Show code
->
-> ``` downlit
-> rolls <- data.frame(roll = 1:6, double = 2 * (1:6))
-> levels_shown <- data.frame(
->   height = c(3, 4, 6),
->   hits = c(
->     "preimage is empty",
->     "preimage contains a roll",
->     "preimage contains a roll"
->   )
-> )
->
-> preimage_plot <- ggplot2::ggplot() +
->   ggplot2::geom_hline(
->     data = levels_shown,
->     ggplot2::aes(yintercept = height, linetype = hits),
->     colour = "#D55E00"
->   ) +
->   ggplot2::geom_point(
->     data = rolls,
->     ggplot2::aes(x = roll, y = double),
->     size = 3,
->     colour = "#0072B2"
->   ) +
->   ggplot2::scale_x_continuous(breaks = 1:6) +
->   ggplot2::scale_y_continuous(breaks = c(2, 3, 4, 6, 8, 10, 12)) +
->   ggplot2::scale_linetype_manual(
->     values = c(
->       "preimage contains a roll" = "solid",
->       "preimage is empty" = "dashed"
->     )
->   ) +
->   ggplot2::labs(
->     x = "Input, a (the roll)",
->     y = "Output, f(a) = 2a",
->     linetype = NULL
->   ) +
->   ggplot2::theme_minimal() +
->   ggplot2::theme(legend.position = "bottom")
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(preimage_plot) |>
->       plotly::layout(legend = list(orientation = "h", y = -0.2))
->   )
-> } else {
->   preimage_plot
-> }
-> ```
->
-> Figure 8: The [preimage](#def-preimage) of a [set](../chapters/sets.llms.md#def-set) of [values](#def-value) is the set of rolls whose points lie at those heights. The heights $4$ and $6$ are reached at the rolls $2$ and $3$, so the preimage of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$. The height $3$ is reached by no roll, so its preimage is empty.
+> **Example 18 (The preimage of a set of doubled die rolls)** For the [function](#def-function) $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$ with $f(a) = 2a$ from [Example 1](#exm-function), the [preimage](#def-preimage) of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$, because $f(2) = 4$ and $f(3) = 6$. The preimage of ${\mathopen{}\left\{3\right\}\mathclose{}}$ is the [empty set](../chapters/sets.llms.md#def-empty-set), because $2a = 3$ has no solution among the die rolls. [Figure 8](#fig-preimage) shows both preimages on the [graph](#def-graph) of $f$.
+
+Show code
+
+``` downlit
+rolls <- data.frame(roll = 1:6, double = 2 * (1:6))
+levels_shown <- data.frame(
+  height = c(3, 4, 6),
+  hits = c(
+    "preimage is empty",
+    "preimage contains a roll",
+    "preimage contains a roll"
+  )
+)
+
+preimage_plot <- ggplot2::ggplot() +
+  ggplot2::geom_hline(
+    data = levels_shown,
+    ggplot2::aes(yintercept = height, linetype = hits),
+    colour = "#D55E00"
+  ) +
+  ggplot2::geom_point(
+    data = rolls,
+    ggplot2::aes(x = roll, y = double),
+    size = 3,
+    colour = "#0072B2"
+  ) +
+  ggplot2::scale_x_continuous(breaks = 1:6) +
+  ggplot2::scale_y_continuous(breaks = c(2, 3, 4, 6, 8, 10, 12)) +
+  ggplot2::scale_linetype_manual(
+    values = c(
+      "preimage contains a roll" = "solid",
+      "preimage is empty" = "dashed"
+    )
+  ) +
+  ggplot2::labs(
+    x = "Input, a (the roll)",
+    y = "Output, f(a) = 2a",
+    linetype = NULL
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(preimage_plot) |>
+      plotly::layout(legend = list(orientation = "h", y = -0.2))
+  )
+} else {
+  preimage_plot
+}
+```
+
+Figure 8: The [preimage](#def-preimage) of a [set](../chapters/sets.llms.md#def-set) of [values](#def-value) is the set of rolls whose points lie at those heights. The heights $4$ and $6$ are reached at the rolls $2$ and $3$, so the preimage of ${\mathopen{}\left\{4, 6\right\}\mathclose{}}$ is ${\mathopen{}\left\{2, 3\right\}\mathclose{}}$. The height $3$ is reached by no roll, so its preimage is empty.
 
 > **NOTE:**
 >
@@ -662,11 +718,11 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 15 (Two ranges of a squaring function)** For $f : \mathbb{R}\to \mathbb{R}$ with $f(a) = a^2$, “the range of $f$” could mean the image $[0, \infty)$ or the codomain $\mathbb{R}$. The image is always a subset of the codomain, because every value $f(a)$ lies in the codomain.
+> **Example 19 (Two ranges of a squaring function)** For $f : \mathbb{R}\to \mathbb{R}$ with $f(a) = a^2$, “the range of $f$” could mean the image $[0, \infty)$ or the codomain $\mathbb{R}$. The image is always a subset of the codomain, because every value $f(a)$ lies in the codomain.
 
 > **NOTE:**
 >
-> *Remark 8* (Image and range). Many sources call the [image](#def-image-of-subset) the “range”, but others use “range” for the [codomain](#def-codomain). [Definition 17](#def-range) gives the two meanings and the terms these notes use instead.
+> *Remark 13* (Image and range). Many sources call the [image](#def-image-of-subset) the “range”, but others use “range” for the [codomain](#def-codomain). [Definition 17](#def-range) gives the two meanings and the terms these notes use instead.
 
 # 3 Inverses and composition
 
@@ -693,110 +749,112 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 9* ($f^{-1}$ is not $1/f$). The $-1$ in $f^{-1}$ does not mean a reciprocal: $f^{-1}(b)$ is the input that $f$ [maps](#rem-function-assigns) to $b$, not $\frac{1}{f(b)}$. For example, with $f(x) = 2x$ on $\mathbb{R}$, $f^{-1}(4) = 2$, but $\frac{1}{f(4)} = \frac{1}{8}$.
+> *Remark 14* ($f^{-1}$ is not $1/f$). The $-1$ in $f^{-1}$ does not mean a reciprocal: $f^{-1}(b)$ is the input that $f$ [maps](#rem-function-assigns) to $b$, not $\frac{1}{f(b)}$. For example, with $f(x) = 2x$ on $\mathbb{R}$, $f^{-1}(4) = 2$, but $\frac{1}{f(4)} = \frac{1}{8}$.
 
 > **NOTE:**
 >
-> **Example 16 (An invertible function and a noninvertible function)**  
+> **Example 20 (An invertible function)** Let $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = 2x + 1$. Its [inverse function](#def-inverse-function) is ${f^{-1}}(y) = \frac{y - 1}{2}$. For example, $f(3) = 7$ and
 >
-> - Let $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = 2x + 1$. Its [inverse function](#def-inverse-function) is ${f^{-1}}(y) = \frac{y - 1}{2}$. For example, $f(3) = 7$ and
+> $$\begin{aligned}
+> {f^{-1}}(7) &= \frac{7 - 1}{2}
+> && \text{(rule for } {f^{-1}}\text{)}
+> \\&= 3.
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{7}$$
 >
->   $$\begin{aligned}
->   {f^{-1}}(7) &= \frac{7 - 1}{2} \\
->   &= 3.
->   \end{aligned}
->   \tag{5}$$
+> [Figure 9](#fig-inverse-function) shows the [graph](#def-graph) of ${f^{-1}}$ as the graph of $f$ reflected across the line $y = x$.
+
+Show code
+
+``` downlit
+x_f <- seq(-2, 4, length.out = 101)
+x_inverse <- seq(-3, 9, length.out = 101)
+lines_data <- data.frame(
+  x = c(x_f, x_inverse, x_inverse),
+  y = c(2 * x_f + 1, (x_inverse - 1) / 2, x_inverse),
+  curve = rep(
+    c("f", "inverse of f", "y = x"),
+    times = c(length(x_f), length(x_inverse), length(x_inverse))
+  )
+)
+marked <- data.frame(x = c(3, 7), y = c(7, 3))
+labels_data <- data.frame(
+  x = c(1.2, 7, 7.5),
+  y = c(5.2, 0.6, 8.2),
+  label = c("f", "inverse of f", "y = x")
+)
+
+inverse_function_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = lines_data,
+    ggplot2::aes(x = x, y = y, colour = curve, linetype = curve)
+  ) +
+  ggplot2::geom_point(data = marked, ggplot2::aes(x = x, y = y), size = 3) +
+  ggplot2::geom_text(
+    data = labels_data,
+    ggplot2::aes(x = x, y = y, label = label)
+  ) +
+  ggplot2::coord_fixed(xlim = c(-3, 9), ylim = c(-3, 9)) +
+  ggplot2::scale_colour_manual(
+    values = c("f" = "#0072B2", "inverse of f" = "#D55E00", "y = x" = "grey40")
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c("f" = "solid", "inverse of f" = "solid", "y = x" = "dashed")
+  ) +
+  ggplot2::labs(x = "Input, x", y = "Output, y") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "none")
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(inverse_function_plot)
+  )
+} else {
+  inverse_function_plot
+}
+```
+
+Figure 9: The [graph](#def-graph) of the [inverse function](#def-inverse-function) $f^{-1}$ of $f(x) = 2x + 1$ is the graph of $f$ reflected across the line $y = x$, so $(3, 7)$ becomes $(7, 3)$.
+
+> **NOTE:**
 >
-> - Let $h : \mathbb{R}\to \mathbb{R}$ with $h(x) = x^2$. Then $h(-2) = 4$ and $h(2) = 4$, so an inverse function would need ${h^{-1}}(4)$ to equal both $-2$ and $2$. So $h$ is not invertible.
->
-> [Figure 9](#fig-inverse-function) shows the [graph](#def-graph) of ${f^{-1}}$ as the graph of $f$ reflected across the line $y = x$, and [Figure 10](#fig-not-invertible) shows the line $y = 4$ meeting the graph of $h$ twice.
->
-> Show code
->
-> ``` downlit
-> x_f <- seq(-2, 4, length.out = 101)
-> x_inverse <- seq(-3, 9, length.out = 101)
-> lines_data <- data.frame(
->   x = c(x_f, x_inverse, x_inverse),
->   y = c(2 * x_f + 1, (x_inverse - 1) / 2, x_inverse),
->   curve = rep(
->     c("f", "inverse of f", "y = x"),
->     times = c(length(x_f), length(x_inverse), length(x_inverse))
->   )
-> )
-> marked <- data.frame(x = c(3, 7), y = c(7, 3))
-> labels_data <- data.frame(
->   x = c(1.2, 7, 7.5),
->   y = c(5.2, 0.6, 8.2),
->   label = c("f", "inverse of f", "y = x")
-> )
->
-> inverse_function_plot <- ggplot2::ggplot() +
->   ggplot2::geom_line(
->     data = lines_data,
->     ggplot2::aes(x = x, y = y, colour = curve, linetype = curve)
->   ) +
->   ggplot2::geom_point(data = marked, ggplot2::aes(x = x, y = y), size = 3) +
->   ggplot2::geom_text(
->     data = labels_data,
->     ggplot2::aes(x = x, y = y, label = label)
->   ) +
->   ggplot2::coord_fixed(xlim = c(-3, 9), ylim = c(-3, 9)) +
->   ggplot2::scale_colour_manual(
->     values = c("f" = "#0072B2", "inverse of f" = "#D55E00", "y = x" = "grey40")
->   ) +
->   ggplot2::scale_linetype_manual(
->     values = c("f" = "solid", "inverse of f" = "solid", "y = x" = "dashed")
->   ) +
->   ggplot2::labs(x = "Input, x", y = "Output, y") +
->   ggplot2::theme_minimal() +
->   ggplot2::theme(legend.position = "none")
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(inverse_function_plot)
->   )
-> } else {
->   inverse_function_plot
-> }
-> ```
->
-> Figure 9: The [graph](#def-graph) of the [inverse function](#def-inverse-function) $f^{-1}$ of $f(x) = 2x + 1$ is the graph of $f$ reflected across the line $y = x$, so $(3, 7)$ becomes $(7, 3)$.
->
-> Show code
->
-> ``` downlit
-> x_square <- seq(-3, 3, length.out = 101)
-> square_data <- data.frame(x = x_square, y = x_square^2)
-> marked <- data.frame(x = c(-2, 2), y = c(4, 4))
->
-> not_invertible_plot <- ggplot2::ggplot() +
->   ggplot2::geom_hline(yintercept = 4, colour = "grey40", linetype = "dotted") +
->   ggplot2::geom_line(
->     data = square_data,
->     ggplot2::aes(x = x, y = y),
->     colour = "#0072B2"
->   ) +
->   ggplot2::geom_point(data = marked, ggplot2::aes(x = x, y = y), size = 3) +
->   ggplot2::annotate("text", x = -2.8, y = 4.6, label = "y = 4") +
->   ggplot2::scale_x_continuous(breaks = -3:3) +
->   ggplot2::labs(x = "Input, x", y = "Output, h(x) = x^2") +
->   ggplot2::theme_minimal()
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(not_invertible_plot)
->   )
-> } else {
->   not_invertible_plot
-> }
-> ```
->
-> Figure 10: The horizontal line $y = 4$ meets the [graph](#def-graph) of $h(x) = x^2$ twice, at $x = -2$ and $x = 2$, so $h$ has no [inverse function](#def-inverse-function).
+> **Example 21 (A function that is not invertible)** Let $h : \mathbb{R}\to \mathbb{R}$ with $h(x) = x^2$. Then $h(-2) = 4$ and $h(2) = 4$, so an [inverse function](#def-inverse-function) would need ${h^{-1}}(4)$ to be both $-2$ and $2$. So $h$ is not [invertible](#def-inverse-function). [Figure 10](#fig-not-invertible) shows the line $y = 4$ meeting the [graph](#def-graph) of $h$ twice.
+
+Show code
+
+``` downlit
+x_square <- seq(-3, 3, length.out = 101)
+square_data <- data.frame(x = x_square, y = x_square^2)
+marked <- data.frame(x = c(-2, 2), y = c(4, 4))
+
+not_invertible_plot <- ggplot2::ggplot() +
+  ggplot2::geom_hline(yintercept = 4, colour = "grey40", linetype = "dotted") +
+  ggplot2::geom_line(
+    data = square_data,
+    ggplot2::aes(x = x, y = y),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(data = marked, ggplot2::aes(x = x, y = y), size = 3) +
+  ggplot2::annotate("text", x = -2.8, y = 4.6, label = "y = 4") +
+  ggplot2::scale_x_continuous(breaks = -3:3) +
+  ggplot2::labs(x = "Input, x", y = "Output, h(x) = x^2") +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(not_invertible_plot)
+  )
+} else {
+  not_invertible_plot
+}
+```
+
+Figure 10: The horizontal line $y = 4$ meets the [graph](#def-graph) of $h(x) = x^2$ twice, at $x = -2$ and $x = 2$, so $h$ has no [inverse function](#def-inverse-function).
 
 > **NOTE:**
 >
@@ -845,85 +903,86 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 17 (The order of composition matters)** Let $g : \mathbb{R}\to \mathbb{R}$ with $g(x) = x + 1$, and $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = x^2$.
+> **Example 22 (The order of composition matters)** Let $g : \mathbb{R}\to \mathbb{R}$ with $g(x) = x + 1$, and $f : \mathbb{R}\to \mathbb{R}$ with $f(x) = x^2$. The two [compositions](#def-composition) of $f$ and $g$ take different [values](#def-value) at 2:
 >
-> - $$\begin{aligned}
->   (f \circ g)(2) &= f(g(2)) \\
->   &= f(3) \\
->   &= 9:
->   \end{aligned}$$
+> $$\begin{aligned}
+> (f \circ g)(2) &= f(g(2))
+> && \text{(definition of composition)}
+> \\&= f(3)
+> && \text{(apply the inner function } g \text{)}
+> \\&= 9,
+> && \text{(apply the outer function } f \text{)}
+> \\
+> (g \circ f)(2) &= g(f(2))
+> && \text{(definition of composition)}
+> \\&= g(4)
+> && \text{(apply the inner function } f \text{)}
+> \\&= 5.
+> && \text{(apply the outer function } g \text{)}
+> \end{aligned}
+> \tag{8}$$
 >
->   $g$ is the inner function, and $f$ is the outer function.
->
-> - $$\begin{aligned}
->   (g \circ f)(2) &= g(f(2)) \\
->   &= g(4) \\
->   &= 5:
->   \end{aligned}$$
->
->   now $f$ is the inner function, and $g$ is the outer function.
->
-> Since $9 \ne 5$, $f \circ g$ and $g \circ f$ are different functions. [Figure 11](#fig-composition) plots both [compositions](#def-composition).
->
-> Show code
->
-> ``` downlit
-> x_grid <- seq(-3, 3, length.out = 241)
-> fg_label <- "f(g(x)) = (x + 1)^2"
-> gf_label <- "g(f(x)) = x^2 + 1"
-> compositions <- data.frame(
->   x = rep(x_grid, 2),
->   composition = rep(c(fg_label, gf_label), each = length(x_grid)),
->   value = c((x_grid + 1)^2, x_grid^2 + 1)
-> )
-> at_two <- data.frame(
->   x = 2,
->   composition = c(fg_label, gf_label),
->   value = c(9, 5)
-> )
->
-> composition_plot <- ggplot2::ggplot() +
->   ggplot2::geom_line(
->     data = compositions,
->     ggplot2::aes(x = x, y = value, colour = composition)
->   ) +
->   ggplot2::geom_point(
->     data = at_two,
->     ggplot2::aes(x = x, y = value, colour = composition),
->     size = 3
->   ) +
->   ggplot2::geom_text(
->     data = at_two,
->     ggplot2::aes(x = x, y = value, label = value),
->     nudge_x = -0.3,
->     nudge_y = 0.5
->   ) +
->   ggplot2::scale_colour_manual(values = c("#0072B2", "#D55E00")) +
->   ggplot2::labs(x = "Input, x", y = "Output, value", colour = NULL) +
->   ggplot2::theme_minimal() +
->   ggplot2::theme(legend.position = "bottom")
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(composition_plot) |>
->       plotly::layout(legend = list(orientation = "h", y = -0.2))
->   )
-> } else {
->   composition_plot
-> }
-> ```
->
-> Figure 11: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [Example 17](#exm-composition) are different [functions](#def-function). At $x = 2$ they take the [values](#def-value) $9$ and $5$.
+> So $f \circ g \ne g \circ f$, as [Figure 11](#fig-composition) shows.
+
+Show code
+
+``` downlit
+x_grid <- seq(-3, 3, length.out = 241)
+fg_label <- "f(g(x)) = (x + 1)^2"
+gf_label <- "g(f(x)) = x^2 + 1"
+compositions <- data.frame(
+  x = rep(x_grid, 2),
+  composition = rep(c(fg_label, gf_label), each = length(x_grid)),
+  value = c((x_grid + 1)^2, x_grid^2 + 1)
+)
+at_two <- data.frame(
+  x = 2,
+  composition = c(fg_label, gf_label),
+  value = c(9, 5)
+)
+
+composition_plot <- ggplot2::ggplot() +
+  ggplot2::geom_line(
+    data = compositions,
+    ggplot2::aes(x = x, y = value, colour = composition)
+  ) +
+  ggplot2::geom_point(
+    data = at_two,
+    ggplot2::aes(x = x, y = value, colour = composition),
+    size = 3
+  ) +
+  ggplot2::geom_text(
+    data = at_two,
+    ggplot2::aes(x = x, y = value, label = value),
+    nudge_x = -0.3,
+    nudge_y = 0.5
+  ) +
+  ggplot2::scale_colour_manual(values = c("#0072B2", "#D55E00")) +
+  ggplot2::labs(x = "Input, x", y = "Output, value", colour = NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(composition_plot) |>
+      plotly::layout(legend = list(orientation = "h", y = -0.2))
+  )
+} else {
+  composition_plot
+}
+```
+
+Figure 11: The [compositions](#def-composition) $f \circ g$ and $g \circ f$ of [Example 22](#exm-composition) are different [functions](#def-function). At $x = 2$ they take the [values](#def-value) $9$ and $5$.
 
 > **NOTE:**
 >
-> *Remark 10* (Decomposing a function). [Composition](#def-composition) also runs backward: to decompose a [function](#def-function) $h$ is to write it as a composition $f \circ g$ of two simpler functions. The function $h : \mathbb{R}\to \mathbb{R}$ with $h(x) = (x + 1)^2$ decomposes as
+> *Remark 15* (Decomposing a function). [Composition](#def-composition) also runs backward: to decompose a [function](#def-function) $h$ is to write it as a composition $f \circ g$ of two simpler functions. The function $h : \mathbb{R}\to \mathbb{R}$ with $h(x) = (x + 1)^2$ decomposes as
 >
-> $$h = f \circ g \tag{6}$$
+> $$h = f \circ g \tag{9}$$
 >
-> with the functions $f$ and $g$ of [Example 17](#exm-composition): the [inner function](#def-inner-function) $g$ adds one, and the [outer function](#def-outer-function) $f$ squares the number that $g$ returns.
+> with the functions $f$ and $g$ of [Example 22](#exm-composition): the [inner function](#def-inner-function) $g$ adds one, and the [outer function](#def-outer-function) $f$ squares the number that $g$ returns.
 >
 > Breaking a program into helper functions, each doing one step that the next one uses, is the same idea.
 
@@ -943,7 +1002,7 @@ flowchart TB
 > &= \frac{5}{9} (t - 32) \\
 > &= c(t).
 > \end{aligned}
-> \tag{7}$$ The [inner function](#def-inner-function) $g$ subtracts $32$, and the [outer function](#def-outer-function) $f$ multiplies by $\frac{5}{9}$.
+> \tag{10}$$ The [inner function](#def-inner-function) $g$ subtracts $32$, and the [outer function](#def-outer-function) $f$ multiplies by $\frac{5}{9}$.
 
 # 4 Operations
 
@@ -951,13 +1010,13 @@ flowchart TB
 >
 > **Definition 22 (Operation)** For a [set](../chapters/sets.llms.md#def-set) $S$ and $k \in {\mathbb{Z}_{> 0}}$, an **[operation](https://en.wiktionary.org/wiki/operation)** $g$ on $S$ with $k$ [inputs](#def-argument) is a [function](#def-function) from the [Cartesian product](../chapters/cartesian-products.llms.md#def-cartesian-product-many) of $k$ copies of $S$ to $S$ [\[25\]](#ref-wikipedia_operation_mathematics):
 >
-> $$g: \underbrace{S \times \cdots \times S}_{k \text{ copies}} \to S \tag{8}$$
+> $$g: \underbrace{S \times \cdots \times S}_{k \text{ copies}} \to S \tag{11}$$
 >
 > So $g$ takes $k$ elements of $S$ and returns an element of $S$.
 
 > **NOTE:**
 >
-> **Example 18 (Operations with one and two inputs)**  
+> **Example 23 (Operations with one and two inputs)**  
 >
 > - Addition of [real numbers](../chapters/sets.llms.md#def-real-numbers) is an [operation](#def-operation) on $\mathbb{R}$ with $2$ [inputs](#def-argument): it takes $x, y \in \mathbb{R}$ and returns $x + y \in \mathbb{R}$.
 > - Changing the sign of a real number is an operation on $\mathbb{R}$ with $1$ input: it takes $x \in \mathbb{R}$ and returns $-x \in \mathbb{R}$.
@@ -965,7 +1024,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> *Remark 11* (One symbol for matching operations on different sets). An [operation](#def-operation) is defined on one set, so addition of pairs of real numbers and addition of triples of real numbers (2-[tuples](../chapters/cartesian-products.llms.md#def-tuple) and 3-tuples) are two different operations. They follow the same rule, entry by entry, so they are written with the same symbol $+$. [Vector addition](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-addition) takes both inputs from one set $\mathbb{R}^n$, so it is a [family](../chapters/subsets.llms.md#def-indexed-family) of operations, one for each $n$, and the family is often written and discussed as if it were one operation.
+> *Remark 16* (One symbol for matching operations on different sets). An [operation](#def-operation) is defined on one set, so addition of pairs of real numbers and addition of triples of real numbers (2-[tuples](../chapters/cartesian-products.llms.md#def-tuple) and 3-tuples) are two different operations. They follow the same rule, entry by entry, so they are written with the same symbol $+$. [Vector addition](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-addition) takes both inputs from one set $\mathbb{R}^n$, so it is a [family](../chapters/subsets.llms.md#def-indexed-family) of operations, one for each $n$, and the family is often written and discussed as if it were one operation.
 
 > **NOTE:**
 >
@@ -985,7 +1044,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 19 (Closed and not closed)**  
+> **Example 24 (Closed and not closed)**  
 >
 > - The [even](../chapters/sets.llms.md#def-even-odd) integers are closed under addition: for example, $2 + 4 = 6$ is even, and $2m + 2n = 2(m + n)$ is even for all integers $m$ and $n$.
 > - The odd integers are not closed under addition: $1$ and $3$ are odd, but $1 + 3 = 4$ is even.
@@ -999,7 +1058,7 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 20 (Values of the logistic function)** The [logistic function](#def-logistic-function) at $\eta= -2$, $\eta= 0$ or $\eta= 2$ has these [values](#def-value):
+> **Example 25 (Values of the logistic function)** The [logistic function](#def-logistic-function) at $\eta= -2$, $\eta= 0$ or $\eta= 2$ has these [values](#def-value):
 >
 > ``` downlit
 > eta <- c(-2, 0, 2)
@@ -1007,71 +1066,71 @@ flowchart TB
 > ```
 >
 > The [value](#def-value) at $\eta= 0$ is $1 / (1 + \text{e}^{-0}) = 1/2$. The values at $\pm 2$ add to 1. Each of them lies in $(0, 1)$. [Figure 12](#fig-logistic-function) plots the logistic function and marks these three values.
->
-> Show code
->
-> ``` downlit
-> # the Greek letter eta, written as a code point to keep this file ASCII
-> eta_symbol <- intToUtf8(0x3b7)
-> eta_grid <- seq(-6, 6, length.out = 241)
-> logistic_curve <- data.frame(eta = eta_grid, sigmoid = plogis(eta_grid))
-> logistic_points <- data.frame(eta = c(-2, 0, 2), sigmoid = plogis(c(-2, 0, 2)))
-> logistic_points$label <- sprintf("%.3f", logistic_points$sigmoid)
->
-> # plotly shows the Unicode letter; the PDF device cannot encode it and warns,
-> # so the other formats write eta as plotmath
-> logistic_axis_labels <- if (knitr::is_html_output()) {
->   ggplot2::labs(
->     x = paste0("Log-odds, ", eta_symbol),
->     y = paste0("Probability, logistic(", eta_symbol, ")")
->   )
-> } else {
->   ggplot2::labs(
->     x = quote("Log-odds, " * eta),
->     y = quote("Probability, logistic(" * eta * ")")
->   )
-> }
->
-> logistic_function_plot <- ggplot2::ggplot() +
->   ggplot2::geom_hline(
->     yintercept = c(0, 1),
->     linetype = "dotted",
->     colour = "grey50"
->   ) +
->   ggplot2::geom_line(
->     data = logistic_curve,
->     ggplot2::aes(x = eta, y = sigmoid),
->     colour = "#0072B2"
->   ) +
->   ggplot2::geom_point(
->     data = logistic_points,
->     ggplot2::aes(x = eta, y = sigmoid),
->     size = 3,
->     colour = "#D55E00"
->   ) +
->   ggplot2::geom_text(
->     data = logistic_points,
->     ggplot2::aes(x = eta, y = sigmoid, label = label),
->     nudge_x = 0.2,
->     nudge_y = -0.06,
->     hjust = 0
->   ) +
->   ggplot2::scale_x_continuous(breaks = seq(-6, 6, 2)) +
->   logistic_axis_labels +
->   ggplot2::theme_minimal()
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(logistic_function_plot)
->   )
-> } else {
->   logistic_function_plot
-> }
-> ```
->
-> Figure 12: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 20](#exm-logistic-function).
+
+Show code
+
+``` downlit
+# the Greek letter eta, written as a code point to keep this file ASCII
+eta_symbol <- intToUtf8(0x3b7)
+eta_grid <- seq(-6, 6, length.out = 241)
+logistic_curve <- data.frame(eta = eta_grid, sigmoid = plogis(eta_grid))
+logistic_points <- data.frame(eta = c(-2, 0, 2), sigmoid = plogis(c(-2, 0, 2)))
+logistic_points$label <- sprintf("%.3f", logistic_points$sigmoid)
+
+# plotly shows the Unicode letter; the PDF device cannot encode it and warns,
+# so the other formats write eta as plotmath
+logistic_axis_labels <- if (knitr::is_html_output()) {
+  ggplot2::labs(
+    x = paste0("Log-odds, ", eta_symbol),
+    y = paste0("Probability, logistic(", eta_symbol, ")")
+  )
+} else {
+  ggplot2::labs(
+    x = quote("Log-odds, " * eta),
+    y = quote("Probability, logistic(" * eta * ")")
+  )
+}
+
+logistic_function_plot <- ggplot2::ggplot() +
+  ggplot2::geom_hline(
+    yintercept = c(0, 1),
+    linetype = "dotted",
+    colour = "grey50"
+  ) +
+  ggplot2::geom_line(
+    data = logistic_curve,
+    ggplot2::aes(x = eta, y = sigmoid),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = logistic_points,
+    ggplot2::aes(x = eta, y = sigmoid),
+    size = 3,
+    colour = "#D55E00"
+  ) +
+  ggplot2::geom_text(
+    data = logistic_points,
+    ggplot2::aes(x = eta, y = sigmoid, label = label),
+    nudge_x = 0.2,
+    nudge_y = -0.06,
+    hjust = 0
+  ) +
+  ggplot2::scale_x_continuous(breaks = seq(-6, 6, 2)) +
+  logistic_axis_labels +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(logistic_function_plot)
+  )
+} else {
+  logistic_function_plot
+}
+```
+
+Figure 12: The [logistic function](#def-logistic-function) for $\eta$ from $-6$ to $6$. Its [values](#def-value) lie strictly between $0$ and $1$, and the marked points are the values at $\eta= -2$, $0$ and $2$ from [Example 25](#exm-logistic-function).
 
 > **NOTE:**
 >
@@ -1108,52 +1167,66 @@ flowchart TB
 
 > **NOTE:**
 >
-> **Example 21 (Sequences)**  
+> **Example 26 (Two infinite sequences)**  
 >
-> - $a_n = \frac{1}{n}$ is the sequence $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \ldots$; its third term is $a_3 = \frac{1}{3}$.
-> - $b_n = (-1)^n$ is the sequence $-1, 1, -1, 1, \ldots$: a sequence can repeat values.
-> - The die rolls $4, 1, 4$ form a finite sequence of length $3$, with $a_1 = 4$, $a_2 = 1$, and $a_3 = 4$. As a set, ${\mathopen{}\left\{4, 1, 4\right\}\mathclose{}} = {\mathopen{}\left\{1, 4\right\}\mathclose{}}$, but as a sequence, the order and the repeats matter.
+> - $a_n = \frac{1}{n}$ is the [sequence](#def-sequence) $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \ldots$; its third [term](#def-sequence-term) is $a_3 = \frac{1}{3}$.
+> - $b_n = (-1)^n$ is the sequence $-1, 1, -1, 1, \ldots$: a sequence can repeat [values](#def-value).
 >
 > [Figure 13](#fig-sequences) plots the first ten terms of $a_n$ and $b_n$: the terms of $a_n$ fall toward $0$, and the terms of $b_n$ alternate between $-1$ and $1$.
->
-> Show code
->
-> ``` downlit
-> n <- 1:10
-> sequence_labels <- c("a_n = 1/n", "b_n = (-1)^n")
-> sequences <- data.frame(
->   n = rep(n, 2),
->   sequence = factor(
->     rep(sequence_labels, each = length(n)),
->     levels = sequence_labels
->   ),
->   term = c(1 / n, (-1)^n)
-> )
->
-> sequences_plot <- ggplot2::ggplot(sequences) +
->   ggplot2::aes(x = n, y = term) +
->   ggplot2::geom_point(size = 2.5, colour = "#0072B2") +
->   ggplot2::facet_wrap(~sequence, scales = "free_y") +
->   ggplot2::scale_x_continuous(breaks = n) +
->   ggplot2::labs(x = "Index, n", y = "Term value") +
->   ggplot2::theme_minimal()
->
-> if (knitr::is_html_output()) {
->   htmltools::div(
->     role = "group",
->     `aria-label` = fig_alt,
->     plotly::ggplotly(sequences_plot)
->   )
-> } else {
->   sequences_plot
-> }
-> ```
->
-> Figure 13: The first ten [terms](#def-sequence-term) of the [sequences](#def-sequence) $a_n = 1/n$ and $b_n = (-1)^n$ of [Example 21](#exm-sequence), plotted against $n$. The terms of $b_n$ take only two [values](#def-value).
+
+Show code
+
+``` downlit
+n <- 1:10
+sequence_labels <- c("a_n = 1/n", "b_n = (-1)^n")
+sequences <- data.frame(
+  n = rep(n, 2),
+  sequence = factor(
+    rep(sequence_labels, each = length(n)),
+    levels = sequence_labels
+  ),
+  term = c(1 / n, (-1)^n)
+)
+
+sequences_plot <- ggplot2::ggplot(sequences) +
+  ggplot2::aes(x = n, y = term) +
+  ggplot2::geom_point(size = 2.5, colour = "#0072B2") +
+  ggplot2::facet_wrap(~sequence, scales = "free_y") +
+  ggplot2::scale_x_continuous(breaks = n) +
+  ggplot2::labs(x = "Index, n", y = "Term value") +
+  ggplot2::theme_minimal()
+
+if (knitr::is_html_output()) {
+  htmltools::div(
+    role = "group",
+    `aria-label` = fig_alt,
+    plotly::ggplotly(sequences_plot)
+  )
+} else {
+  sequences_plot
+}
+```
+
+Figure 13: The first ten [terms](#def-sequence-term) of the [sequences](#def-sequence) $a_n = 1/n$ and $b_n = (-1)^n$ of [Example 26](#exm-sequence), plotted against $n$. The terms of $b_n$ take only two [values](#def-value).
 
 > **NOTE:**
 >
 > **Definition 27 (Finite sequence)** Let $S$ be a [set](../chapters/sets.llms.md#def-set). A **[finite sequence](https://en.wikipedia.org/wiki/Finite_sequence)** of length $n$ is a [function](#def-function) from ${\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ to $S$, written $a_1, \ldots, a_n$.
+
+> **NOTE:**
+>
+> **Example 27 (Three die rolls as a finite sequence)**  
+>
+> Suppose three rolls of a die show 4, then 1, then 4. The rolls form a [finite sequence](#def-finite-sequence) of length 3, with the [terms](#def-sequence-term)
+>
+> $$\begin{aligned}
+> a_1 &= 4, \\
+> a_2 &= 1, \\
+> a_3 &= 4.
+> \end{aligned}
+> \tag{12}$$
+>
+> As a [set](../chapters/sets.llms.md#def-set), ${\mathopen{}\left\{4, 1, 4\right\}\mathclose{}} = {\mathopen{}\left\{1, 4\right\}\mathclose{}}$, but in a [sequence](#def-sequence) the order and the repeats matter.
 
 > **NOTE:**
 >
