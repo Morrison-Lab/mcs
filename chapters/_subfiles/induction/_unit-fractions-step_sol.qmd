@@ -1,27 +1,24 @@
 ::: {#sol-unit-fractions-step}
 
-Suppose $\frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} = \frac{k}{k + 1}$.
-Then
+Suppose the claim of @exr-unit-fractions holds for $k$:
+$\frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} = \frac{k}{k + 1}$.
+Add $\frac{1}{(k + 1)(k + 2)}$ to both sides.
+The left side becomes that of the claim for $k + 1$,
+and the right side becomes
 
 $$
 \ba
-& \frac{1}{1 \cdot 2} + \cdots + \frac{1}{k(k + 1)} + \frac{1}{(k + 1)(k + 2)}
-\\&= \frac{k}{k + 1} + \frac{1}{(k + 1)(k + 2)}
-&& \text{(the supposition)}
+& \frac{k}{k + 1} + \frac{1}{(k + 1)(k + 2)}
 \\&= \frac{k(k + 2) + 1}{(k + 1)(k + 2)}
 && \text{(common denominator)}
-\\&= \frac{k^2 + 2k + 1}{(k + 1)(k + 2)}
 \\&= \frac{(k + 1)^2}{(k + 1)(k + 2)}
-&& \text{(} k^2 + 2k + 1 = (k + 1)^2 \text{)}
+&& \text{(} k(k + 2) + 1 = k^2 + 2k + 1 = (k + 1)^2 \text{)}
 \\&= \frac{k + 1}{k + 2},
 && \text{(cancel } k + 1 \text{)}
 \ea
-$$
+$$ {#eq-unit-fractions-step}
 
-which is the claim for $k + 1$.
+so the claim holds for $k + 1$.
 
-@sol-unit-fractions shows the claim for $n = 1$,
-and this step carries it from each positive integer to the next,
-so it holds for $n = 2, 3, 4, \ldots$ in turn.
-
+<!-- restated-ok: the step belongs to the one sum in the exercise, and no later result uses it -->
 :::

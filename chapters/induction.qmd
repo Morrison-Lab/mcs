@@ -16,24 +16,29 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Induction" and "More Induction!",
+Adapted from Kameron Decker Harris's Fall 2026 lecture notes "Induction" and "More Induction!", <!-- check-term-links: allow: the titles of the lecture notes -->
 which are typed transcriptions of Scott Wehrwein's Spring 2025 handwritten lecture notes.
 These come from those notes:
 
-- the names of the parts of a proof by induction: base case, induction hypothesis and inductive step;
-- the comparison of ordinary and strong induction;
-- the chocolate bar example of strong induction, with its proof;
-- the false claim that all horses are the same color, and where an induction proof of it fails.
+- the names of the parts of a [proof by induction](#def-proof-by-induction): [base case](#def-proof-by-induction), [induction hypothesis](#def-proof-by-induction), and [inductive step](#def-proof-by-induction);
+- the comparison of ordinary and [strong induction](#def-strong-induction);
+- the chocolate bar example of strong induction, with its [proof](#def-proof);
+- the false claim that all horses are the same color, and where an [induction](#def-proof-by-induction) proof of it fails.
 
-The sections follow the order of those notes,
-and the section on [starting at another integer](#sec-induction-start) is new.
+The sections follow the order of those notes.
 These are new:
+the section on [starting at another integer](#sec-induction-start),
+the exercises, the other examples,
+the [fundamental theorem of arithmetic](#thm-fundamental-arithmetic) with its proof,
+and the text of the false proof.
+:::
 
-- the exercises and the other examples;
-- the fundamental theorem of arithmetic and its proof;
-- the text of the false proof.
+{{< slidebreak >}}
 
-The remark on common mistakes follows Stanford CS103's
+::: {.callout-note appearance='simple' collapse=true}
+## Source of the remarks on common mistakes
+
+The four [remarks on common mistakes](#rem-induction-mistakes) follow Stanford CS103's
 [Guide to Induction](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/guide_to_induction)
 and [Induction Proofwriting Checklist](https://web.stanford.edu/class/archive/cs/cs103/cs103.1272/induction_checklist),
 with new examples and wording.
@@ -50,6 +55,10 @@ with new examples and wording.
 {{< slidebreak >}}
 
 {{< include _subfiles/induction/_flag-combinations_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_doubling-step_rem.qmd >}}
 
 # Proof by induction {#sec-induction}
 
@@ -69,6 +78,10 @@ with new examples and wording.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/induction/_unit-fractions-chain_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ../_subfiles/proof-writing/_proof-by-induction_def.qmd >}}
 
 {{< slidebreak >}}
@@ -85,6 +98,18 @@ with new examples and wording.
 
 {{< slidebreak >}}
 
+{{< include ../_subfiles/proof-writing/_induction-sum-base_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_induction-sum-hypothesis_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/proof-writing/_induction-sum-algebra_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/induction/_step-forms_rem.qmd >}}
 
 {{< slidebreak >}}
@@ -93,11 +118,35 @@ with new examples and wording.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/induction/_hypothesis-and-goal_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/induction/_induction-mistakes_rem.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/induction/_backwards-step_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_base-case-mismatch_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_hypothesis-assumes-claim_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/induction/_consecutive-products_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_consecutive-products-goal_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_consecutive-products-step_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -155,6 +204,14 @@ with new examples and wording.
 
 {{< include _subfiles/induction/_natural-number-game_rem.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_natural-number-game-set_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_natural-number-game-saving_rem.qmd >}}
+
 # Starting at another integer {#sec-induction-start}
 
 {{< include _subfiles/induction/_squares-powers_exr.qmd >}}
@@ -166,6 +223,14 @@ with new examples and wording.
 {{< slidebreak >}}
 
 {{< include _subfiles/induction/_squares-powers_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_squares-powers-step_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_squares-powers-start_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -184,6 +249,10 @@ with new examples and wording.
 {{< slidebreak >}}
 
 {{< include ../_subfiles/induction/_strong-induction_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../_subfiles/induction/_strong-induction-base_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -253,13 +322,25 @@ with new examples and wording.
 
 {{< include ../_subfiles/induction/_strong-induction_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ../_subfiles/induction/_strong-induction-step_exm.qmd >}}
+
 # A proof by induction that fails {#sec-induction-fails}
 
 {{< include _subfiles/induction/_all-horses_exm.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/induction/_all-horses-gap_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/induction/_induction_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/induction/_induction-courses_reading.qmd >}}
 
 {{< slidebreak >}}
 
