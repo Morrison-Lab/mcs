@@ -6,7 +6,7 @@ If and only if, existence, and disproof
 
 Published
 
-Last modified: 2027-01-02 00:06:38 (PST)
+Last modified: 2027-01-02 00:35:59 (PST)
 
 > **NOTE:**
 >
@@ -100,7 +100,7 @@ Last modified: 2027-01-02 00:06:38 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The shape of an “if and only if” proof). A proof of “$P$ if and only if $Q$” has two parts:
+> *Remark 1* (The shape of an “if and only if” proof). A [proof](../chapters/direct-proof.llms.md#def-proof) of “$P$ [if and only if](../chapters/propositional-logic.llms.md#def-iff) $Q$” has two parts:
 >
 > > ($\Rightarrow$) Suppose $P$.\
 > > $\vdots$\
@@ -109,8 +109,16 @@ Last modified: 2027-01-02 00:06:38 (PST)
 > > ($\Leftarrow$) Suppose $Q$.\
 > > $\vdots$\
 > > Therefore $P$.
+
+> **NOTE:**
 >
-> Each part is a proof of a conditional, so each can be a direct proof ([Definition: Direct proof](../chapters/direct-proof.llms.md#def-direct-proof)), a proof by contrapositive ([Definition: Proof by contrapositive](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contrapositive)), or a proof by contradiction ([Definition: Proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction)), and the two parts need not use the same method.
+> *Remark 2* (Each part of an “if and only if” proof picks its own method). Each part of the outline in [Remark 1](#rem-iff-template) is a [proof](../chapters/direct-proof.llms.md#def-proof) of a [conditional](../chapters/propositional-logic.llms.md#def-implication). So each can be
+>
+> - a [direct proof](../chapters/direct-proof.llms.md#def-direct-proof),
+> - a [proof by contrapositive](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contrapositive),
+> - or a [proof by contradiction](../chapters/contrapositive-contradiction.llms.md#def-proof-by-contradiction).
+>
+> The two parts need not use the same method.
 
 > **NOTE:**
 >
@@ -129,31 +137,35 @@ Last modified: 2027-01-02 00:06:38 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Three ways to say “odd”)** Let $n$ be an integer, and consider
+> **Example 2 (Three ways to say “odd”)** Let $n$ be an [integer](../chapters/sets.llms.md#def-integers), and consider
 >
-> - $P_1$: $n$ is odd;
-> - $P_2$: $n + 1$ is even;
+> - $P_1$: $n$ is [odd](../chapters/sets.llms.md#def-odd);
+> - $P_2$: $n + 1$ is [even](../chapters/sets.llms.md#def-even-odd);
 > - $P_3$: $n - 1$ is even.
 >
-> By [Theorem 2](#thm-equivalent-cycle), three conditionals show that all three have the same truth value.
->
-> - $P_1 \Rightarrow P_2$: if $n = 2k + 1$ ([Definition: Odd integer](../chapters/sets.llms.md#def-odd)), then $n + 1 = 2k + 2 = 2(k + 1)$.
-> - $P_2 \Rightarrow P_3$: if $n + 1 = 2m$, then $n - 1 = 2m - 2 = 2(m - 1)$.
-> - $P_3 \Rightarrow P_1$: if $n - 1 = 2j$, then $n = 2j + 1$.
->
-> In each step the new multiplier, $k + 1$, $m - 1$ or $j$, is an integer ([Remark: Facts about integers used in proofs](../chapters/divisibility.llms.md#rem-integer-closure)). Proving all six conditionals between pairs would have taken twice as many steps.
+> [A cycle of three conditionals](#thm-equivalent-cycle) shows that all three have the same [truth value](../chapters/propositional-logic.llms.md#def-truth-value): $P_1 \Rightarrow P_2$, $P_2 \Rightarrow P_3$, and $P_3 \Rightarrow P_1$. [Example 3](#exm-three-ways-odd-proof) proves them. Proving each [statement](../chapters/propositional-logic.llms.md#def-proposition) from each of the other two would take six [conditionals](../chapters/propositional-logic.llms.md#def-implication).
 
 > **NOTE:**
 >
-> **Example 3 (Three equivalent statements)**  
+> **Example 3 (The three conditionals of the “odd” cycle)** Let $n$ be an [integer](../chapters/sets.llms.md#def-integers). The cycle in [Example 2](#exm-three-ways-odd) has three [conditionals](../chapters/propositional-logic.llms.md#def-implication):
 >
-> Let $n$ be an [integer](../chapters/sets.llms.md#def-integers), and let:
+> - If $n$ is [odd](../chapters/sets.llms.md#def-odd), then $n = 2k + 1$ for an integer $k$, so $n + 1 = 2(k + 1)$ is [even](../chapters/sets.llms.md#def-even-odd).
+> - If $n + 1$ is even, then $n + 1 = 2m$ for an integer $m$, so $n - 1 = 2(m - 1)$ is even.
+> - If $n - 1$ is even, then $n - 1 = 2j$ for an integer $j$, so $n = 2j + 1$ is odd.
 >
-> - $P_1$ be “$n$ is [even](../chapters/sets.llms.md#def-even-odd)”;
-> - $P_2$ be “$n + 1$ is [odd](../chapters/sets.llms.md#def-odd)”;
-> - $P_3$ be “$n + 2$ is even”.
+> Here $k + 1$ and $m - 1$ are integers.
+
+> **NOTE:**
 >
-> If $n = 2m$, then $n + 1 = 2m + 1$, so $P_1 \Rightarrow P_2$. If $n + 1 = 2m + 1$, then $n + 2 = 2(m + 1)$, so $P_2 \Rightarrow P_3$. If $n + 2 = 2m$, then $n = 2(m - 1)$, so $P_3 \Rightarrow P_1$. By [a cycle of conditionals](#thm-equivalent-cycle), the three [propositions](../chapters/propositional-logic.llms.md#def-proposition) are all true or all false. Three conditionals were enough, where checking each pair both ways would take six.
+> **Example 4 (Three equivalent statements)**  
+>
+> Let $n$ be an [integer](../chapters/sets.llms.md#def-integers), and consider the [propositions](../chapters/propositional-logic.llms.md#def-proposition)
+>
+> - $P_1$: “$n$ is [even](../chapters/sets.llms.md#def-even-odd)”;
+> - $P_2$: “$n + 1$ is [odd](../chapters/sets.llms.md#def-odd)”;
+> - $P_3$: “$n + 2$ is even”.
+>
+> Below, $j$, $k$, and $m$ are integers. If $n = 2j$, then $n + 1 = 2j + 1$, so $P_1 \Rightarrow P_2$. If $n + 1 = 2k + 1$, then $n + 2 = 2(k + 1)$, so $P_2 \Rightarrow P_3$. If $n + 2 = 2m$, then $n = 2(m - 1)$, so $P_3 \Rightarrow P_1$. By [a cycle of conditionals](#thm-equivalent-cycle), $P_1$, $P_2$, and $P_3$ are all true or all false.
 
 # 2 Proving existence
 
@@ -173,31 +185,35 @@ Last modified: 2027-01-02 00:06:38 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Several existential quantifiers). A [proposition](../chapters/propositional-logic.llms.md#def-proposition) can open with several [existential quantifiers](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier). A [constructive proof](#def-constructive-proof) of it names one element for each [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier). For example, a constructive proof of “there are integers $m$ and $n$ with $m + n = 1$” names one value of $m$ and one of $n$.
+> *Remark 3* (Several existential quantifiers). A [proposition](../chapters/propositional-logic.llms.md#def-proposition) can open with several [existential quantifiers](../chapters/predicates-quantifiers.llms.md#def-existential-quantifier). A [constructive proof](#def-constructive-proof) of it names one element for each [quantifier](../chapters/predicates-quantifiers.llms.md#def-quantifier). For example, a constructive proof of “there are integers $m$ and $n$ with $m + n = 1$” names one value of $m$ and one of $n$.
 
 > **NOTE:**
 >
-> **Example 4 (Half of a positive number)** Claim: for every positive real number $x$, there is a positive real number $y$ with $y < x$.
+> **Example 5 (Half of a positive number)** Claim: for every positive [real number](../chapters/sets.llms.md#def-real-numbers) $x$, there is a smaller positive real number $y$.
 >
-> Let $x$ be a positive real number. We give a constructive proof of “there is a positive real number $y$ with $y < x$” for this $x$: take $y = \frac{x}{2}$. Then $y > 0$, because $x > 0$, and
+> [Constructive proof](#def-constructive-proof): for $x > 0$, take $y = x/2$. Then
 >
 > $$\begin{aligned}
 > x - y
 > &= x - \frac{x}{2}
 > && \text{(substitute } y = \tfrac{x}{2} \text{)}
-> \\&= \frac{x}{2}
+> \\&= \frac{x}{2}.
 > && \text{(arithmetic)}
-> \\&> 0,
-> && \text{(} x > 0 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
-> so $y < x$. The element named, $\frac{x}{2}$, depends on $x$, which a “for every $x$, there is a $y$” statement allows.
->
-> The solution to [Exercise 3](#exr-five-three) is also a constructive proof: it names the integers $2$ and $-3$.
+> Because $x/2 > 0$, both $y > 0$ and $y < x$.
 
 > **NOTE:**
 >
-> **Example 5 (A constructive proof)** Claim: there are [integers](../chapters/sets.llms.md#def-integers) $m$ and $n$ with $m + n = 1$.
+> *Remark 4* (The element a constructive proof names).
+>
+> - [Example 5](#exm-half-positive) claims that every positive [real number](../chapters/sets.llms.md#def-real-numbers) $x$ has a smaller positive real number $y$. Its [constructive proof](#def-constructive-proof) names $y = \frac{x}{2}$, which depends on $x$. The claim allows that dependence, because it lets us choose $y$ after $x$ is given.
+> - The solution to [Exercise 3](#exr-five-three) is a constructive proof too: it names the [integers](../chapters/sets.llms.md#def-integers) $2$ and $-3$.
+
+> **NOTE:**
+>
+> **Example 6 (A constructive proof)** Claim: there are [integers](../chapters/sets.llms.md#def-integers) $m$ and $n$ with $m + n = 1$.
 >
 > Proof: take $m = 0$ and $n = 1$. Then $m + n = 0 + 1 = 1$.
 >
@@ -211,32 +227,43 @@ Last modified: 2027-01-02 00:06:38 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (An irrational power of an irrational number)** Claim: there are irrational numbers $x$ and $y$ ([Definition: Irrational numbers](../chapters/contrapositive-contradiction.llms.md#def-irrational-numbers)) for which $x^y$ is rational ([Definition: Rational numbers](../chapters/sets.llms.md#def-rational-numbers)).
+> **Example 7 (An irrational power of an irrational number)** Claim: there are [irrational numbers](../chapters/contrapositive-contradiction.llms.md#def-irrational-numbers) $x$ and $y$ with $x^y$ [rational](../chapters/sets.llms.md#def-rational-numbers).
 >
-> The number $\sqrt{2}$ is irrational ([Theorem:](../chapters/contrapositive-contradiction.llms.md#thm-sqrt-two) $\sqrt{2}$ is irrational). Consider $\sqrt{2}^{\sqrt{2}}$, and take two cases ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)).
+> [The number](../chapters/contrapositive-contradiction.llms.md#thm-sqrt-two) $\sqrt{2}$ is irrational. The [real number](../chapters/sets.llms.md#def-real-numbers) $\sqrt{2}^{\sqrt{2}}$ is either rational or irrational, so there are [two cases](../chapters/direct-proof.llms.md#def-proof-by-cases):
 >
-> **Case 1:** $\sqrt{2}^{\sqrt{2}}$ is rational. Then $x = \sqrt{2}$ and $y = \sqrt{2}$ work.
+> - **Case 1:** $\sqrt{2}^{\sqrt{2}}$ is rational. Take $x = \sqrt{2}$ and $y = \sqrt{2}$.
+> - **Case 2:** $\sqrt{2}^{\sqrt{2}}$ is irrational. Then $x = \sqrt{2}^{\sqrt{2}}$ and $y = \sqrt{2}$ are both irrational, and $x^y = 2$ by the steps in [Example 8](#exm-irrational-power-case-two).
 >
-> **Case 2:** $\sqrt{2}^{\sqrt{2}}$ is irrational. Then take $x = \sqrt{2}^{\sqrt{2}}$ and $y = \sqrt{2}$, both irrational, and
+> So the claim is true in both cases, by a [non-constructive proof](#def-nonconstructive-proof).
+
+> **NOTE:**
+>
+> **Example 8 (The power in Case 2 is rational)** In Case 2 of [Example 7](#exm-irrational-power), $x = \sqrt{2}^{\sqrt{2}}$ and $y = \sqrt{2}$, so
 >
 > $$\begin{aligned}
 > x^y
 > &= \mathopen{}\left(\sqrt{2}^{\sqrt{2}}\right)\mathclose{}^{\sqrt{2}}
 > && \text{(substitute } x \text{ and } y \text{)}
 > \\&= \sqrt{2}^{\sqrt{2} \cdot\sqrt{2}}
-> && \text{(a power of a power multiplies the exponents)}
+> && \text{(multiply the exponents)}
 > \\&= \sqrt{2}^{2}
 > && \text{(} \sqrt{2} \cdot\sqrt{2} = 2 \text{)}
-> \\&= 2,
-> \end{aligned}$$
+> \\&= 2.
+> && \text{(square } \sqrt{2} \text{)}
+> \end{aligned}
+> \tag{2}$$
 >
-> which is rational, since $2 = \frac{2}{1}$.
->
-> Every number is rational or irrational, so one of the cases holds, and the claim is true. The proof does not say which case holds, so it does not name a pair $x, y$ that works.
+> Since $2 = \frac{2}{1}$, the number $x^y$ is [rational](../chapters/sets.llms.md#def-rational-numbers).
 
 > **NOTE:**
 >
-> **Example 7 (A non-constructive proof)** Claim: among any three [integers](../chapters/sets.llms.md#def-integers), there are two that are both [even](../chapters/sets.llms.md#def-even-odd) or both [odd](../chapters/sets.llms.md#def-odd).
+> *Remark 5* (The proof does not name $x$ and $y$).
+>
+> The [proof](../chapters/direct-proof.llms.md#def-proof) in [Example 7](#exm-irrational-power) shows that one of its [two cases](../chapters/direct-proof.llms.md#def-proof-by-cases) holds, but not which one. So it does not name [irrational numbers](../chapters/contrapositive-contradiction.llms.md#def-irrational-numbers) $x$ and $y$ with $x^y$ [rational](../chapters/sets.llms.md#def-rational-numbers), and it is a [nonconstructive proof](#def-nonconstructive-proof).
+
+> **NOTE:**
+>
+> **Example 9 (A non-constructive proof)** Claim: among any three [integers](../chapters/sets.llms.md#def-integers), there are two that are both [even](../chapters/sets.llms.md#def-even-odd) or both [odd](../chapters/sets.llms.md#def-odd).
 >
 > Proof: each [integer](../chapters/sets.llms.md#def-integers) is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.
 >
@@ -258,14 +285,14 @@ Last modified: 2027-01-02 00:06:38 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (No integer squares to two)** Claim to disprove: there is an integer $n$ with $n^2 = 2$.
+> **Example 10 (No integer squares to two)** Claim to disprove: there is an integer $n$ with $n^2 = 2$.
 >
 > By [Theorem: De Morgan’s law for an existential quantifier](../chapters/equivalence-negation.llms.md#thm-negate-existential), its negation is “for every integer $n$, $n^2 \ne 2$”. We prove the negation by cases ([Definition: Proof by cases, proof by exhaustion](../chapters/direct-proof.llms.md#def-proof-by-cases)). Let $n$ be an integer.
 >
 > - If $n$ is $-1$, $0$ or $1$, then $n^2$ is $1$, $0$ or $1$, which is not $2$.
 > - Otherwise $n \le -2$ or $n \ge 2$, so $\mathopen{}\left|n\right|\mathclose{} \ge 2$, and $n^2 = \mathopen{}\left|n\right|\mathclose{}^2 \ge 2^2 = 4$, so $n^2 \ne 2$.
 
-[Figure 1](#fig-integer-squares) shows the two cases of [Example 8](#exm-no-integer-root-two) for the [integers](../chapters/sets.llms.md#def-integers) from $-3$ to $3$.
+[Figure 1](#fig-integer-squares) shows the two cases of [Example 10](#exm-no-integer-root-two) for the [integers](../chapters/sets.llms.md#def-integers) from $-3$ to $3$.
 
 Show code
 
@@ -300,7 +327,7 @@ Figure 1: The squares of the [integers](../chapters/sets.llms.md#def-integers) 
 
 > **NOTE:**
 >
-> **Example 9 (A disproof)** Claim: every [prime](../chapters/divisibility.llms.md#def-prime) is [odd](../chapters/sets.llms.md#def-odd).
+> **Example 11 (A disproof)** Claim: every [prime](../chapters/divisibility.llms.md#def-prime) is [odd](../chapters/sets.llms.md#def-odd).
 >
 > [Disproof](#def-disproof): the [integer](../chapters/sets.llms.md#def-integers) $2$ is prime, and $2$ is not odd, since $2 = 2k + 1$ would need $k = 1/2$, which is not an integer. So there is a prime that is not odd, which is the [negation](../chapters/propositional-logic.llms.md#def-not) of the claim.
 >

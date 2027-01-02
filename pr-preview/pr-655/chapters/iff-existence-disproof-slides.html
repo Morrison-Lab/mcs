@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-02 00:06:38 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 00:35:59 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -421,14 +421,23 @@ x^2
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-iff-template" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The shape of an “if and only if” proof). </span>A proof of “<span class="math inline">\(P\)</span> if and only if <span class="math inline">\(Q\)</span>” has two parts:</p>
+<p><span class="proof-title"><em>Remark 1</em> (The shape of an “if and only if” proof). </span>A <a href="../chapters/direct-proof.html#def-proof">proof</a> of “<span class="math inline">\(P\)</span> <a href="../chapters/propositional-logic.html#def-iff">if and only if</a> <span class="math inline">\(Q\)</span>” has two parts:</p>
 <blockquote>
 <div class="line-block">(<span class="math inline">\(\Rightarrow\)</span>) Suppose <span class="math inline">\(P\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
 Therefore <span class="math inline">\(Q\)</span>.<br><br>
 (<span class="math inline">\(\Leftarrow\)</span>) Suppose <span class="math inline">\(Q\)</span>.<br><span class="math inline">\(\vdots\)</span><br>
 Therefore <span class="math inline">\(P\)</span>.</div>
 </blockquote>
-<p>Each part is a proof of a conditional, so each can be a direct proof (<a href="../chapters/direct-proof.html#def-direct-proof">Definition: Direct proof</a>), a proof by contrapositive (<a href="../chapters/contrapositive-contradiction.html#def-proof-by-contrapositive">Definition: Proof by contrapositive</a>), or a proof by contradiction (<a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">Definition: Proof by contradiction</a>), and the two parts need not use the same method.</p>
+</div>
+</section><section class="slide level2"><div id="rem-iff-methods" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Each part of an “if and only if” proof picks its own method). </span>Each part of the outline in <a href="#/rem-iff-template" class="quarto-xref">Remark&nbsp;1</a> is a <a href="../chapters/direct-proof.html#def-proof">proof</a> of a <a href="../chapters/propositional-logic.html#def-implication">conditional</a>. So each can be</p>
+<ul>
+<li>a <a href="../chapters/direct-proof.html#def-direct-proof">direct proof</a>,</li>
+<li>a <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contrapositive">proof by contrapositive</a>,</li>
+<li>or a <a href="../chapters/contrapositive-contradiction.html#def-proof-by-contradiction">proof by contradiction</a>.</li>
+</ul>
+<p>The two parts need not use the same method.</p>
+<!-- one-point-remark-ok: one point, that the two parts choose their methods independently -->
 </div>
 </section><section class="slide level2"><div id="thm-equivalent-cycle" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A cycle of conditionals)</strong></span> Let <span class="math inline">\(P_1, P_2, \ldots, P_k\)</span> be <a href="../chapters/propositional-logic.html#def-proposition">propositions</a>. If <span class="math inline">\(P_1 \Rightarrow P_2\)</span>, <span class="math inline">\(P_2 \Rightarrow P_3\)</span>, <span class="math inline">\(\ldots\)</span>, <span class="math inline">\(P_{k-1} \Rightarrow P_k\)</span> and <span class="math inline">\(P_k \Rightarrow P_1\)</span> are all true, then <span class="math inline">\(P_1, \ldots, P_k\)</span> all have the same truth value. <!-- check-term-links: allow --></p>
@@ -437,40 +446,41 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <p>Luvreet Sangha proves that several statements are equivalent with a cycle of implications in <a href="https://www.youtube.com/watch?v=I_brNqa98bM">1.8.4 Proving The Following are Equivalent</a> (17 min) <span class="citation" data-cites="sangha2024discrete"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-three-ways-odd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Three ways to say “odd”)</strong></span> Let <span class="math inline">\(n\)</span> be an integer, and consider</p>
+<p><span class="theorem-title"><strong>Example 2 (Three ways to say “odd”)</strong></span> Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and consider</p>
 <ul>
 <li>
-<span class="math inline">\(P_1\)</span>: <span class="math inline">\(n\)</span> is odd;</li>
+<span class="math inline">\(P_1\)</span>: <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>;</li>
 <li>
-<span class="math inline">\(P_2\)</span>: <span class="math inline">\(n + 1\)</span> is even;</li>
+<span class="math inline">\(P_2\)</span>: <span class="math inline">\(n + 1\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>;</li>
 <li>
 <span class="math inline">\(P_3\)</span>: <span class="math inline">\(n - 1\)</span> is even.</li>
 </ul>
-<p>By <a href="#/thm-equivalent-cycle" class="quarto-xref">Theorem&nbsp;2</a>, three conditionals show that all three have the same truth value.</p>
+<p><a href="#/thm-equivalent-cycle">A cycle of three conditionals</a> shows that all three have the same <a href="../chapters/propositional-logic.html#def-truth-value">truth value</a>: <span class="math inline">\(P_1 \Rightarrow P_2\)</span>, <span class="math inline">\(P_2 \Rightarrow P_3\)</span>, and <span class="math inline">\(P_3 \Rightarrow P_1\)</span>. <a href="#/exm-three-ways-odd-proof" class="quarto-xref">Example&nbsp;3</a> proves them. <!-- check-forward-crossrefs: allow: the proofs come right after this example, on their own slide --> Proving each <a href="../chapters/propositional-logic.html#def-proposition">statement</a> from each of the other two would take six <a href="../chapters/propositional-logic.html#def-implication">conditionals</a>.</p>
+<!-- no-figure: a chain of three conditionals; nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="exm-three-ways-odd-proof" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The three conditionals of the “odd” cycle)</strong></span> Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>. The cycle in <a href="#/exm-three-ways-odd" class="quarto-xref">Example&nbsp;2</a> has three <a href="../chapters/propositional-logic.html#def-implication">conditionals</a>:</p>
 <ul>
-<li>
-<span class="math inline">\(P_1 \Rightarrow P_2\)</span>: if <span class="math inline">\(n = 2k + 1\)</span> (<a href="../chapters/sets.html#def-odd">Definition: Odd integer</a>), then <span class="math inline">\(n + 1 = 2k + 2 = 2(k + 1)\)</span>.</li>
-<li>
-<span class="math inline">\(P_2 \Rightarrow P_3\)</span>: if <span class="math inline">\(n + 1 = 2m\)</span>, then <span class="math inline">\(n - 1 = 2m - 2 = 2(m - 1)\)</span>.</li>
-<li>
-<span class="math inline">\(P_3 \Rightarrow P_1\)</span>: if <span class="math inline">\(n - 1 = 2j\)</span>, then <span class="math inline">\(n = 2j + 1\)</span>.</li>
+<li>If <span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>, then <span class="math inline">\(n = 2k + 1\)</span> for an integer <span class="math inline">\(k\)</span>, so <span class="math inline">\(n + 1 = 2(k + 1)\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>.</li>
+<li>If <span class="math inline">\(n + 1\)</span> is even, then <span class="math inline">\(n + 1 = 2m\)</span> for an integer <span class="math inline">\(m\)</span>, so <span class="math inline">\(n - 1 = 2(m - 1)\)</span> is even.</li>
+<li>If <span class="math inline">\(n - 1\)</span> is even, then <span class="math inline">\(n - 1 = 2j\)</span> for an integer <span class="math inline">\(j\)</span>, so <span class="math inline">\(n = 2j + 1\)</span> is odd.</li>
 </ul>
-<p>In each step the new multiplier, <span class="math inline">\(k + 1\)</span>, <span class="math inline">\(m - 1\)</span> or <span class="math inline">\(j\)</span>, is an integer (<a href="../chapters/divisibility.html#rem-integer-closure">Remark: Facts about integers used in proofs</a>). Proving all six conditionals between pairs would have taken twice as many steps.</p>
+<p>Here <a href="../chapters/divisibility.html#rem-integer-closure"><span class="math inline">\(k + 1\)</span> and <span class="math inline">\(m - 1\)</span> are integers</a>.</p>
 <!-- no-figure: a chain of three conditionals; nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-equivalent-cycle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Three equivalent statements)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Three equivalent statements)</strong></span> &nbsp;</p>
 <!-- no-figure: a short chain of implications; nothing to plot -->
-<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and let:</p>
+<p>Let <span class="math inline">\(n\)</span> be an <a href="../chapters/sets.html#def-integers">integer</a>, and consider the <a href="../chapters/propositional-logic.html#def-proposition">propositions</a></p>
 <ul>
 <li>
-<span class="math inline">\(P_1\)</span> be “<span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>”;</li>
+<span class="math inline">\(P_1\)</span>: “<span class="math inline">\(n\)</span> is <a href="../chapters/sets.html#def-even-odd">even</a>”;</li>
 <li>
-<span class="math inline">\(P_2\)</span> be “<span class="math inline">\(n + 1\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>”;</li>
+<span class="math inline">\(P_2\)</span>: “<span class="math inline">\(n + 1\)</span> is <a href="../chapters/sets.html#def-odd">odd</a>”;</li>
 <li>
-<span class="math inline">\(P_3\)</span> be “<span class="math inline">\(n + 2\)</span> is even”.</li>
+<span class="math inline">\(P_3\)</span>: “<span class="math inline">\(n + 2\)</span> is even”.</li>
 </ul>
-<p>If <span class="math inline">\(n = 2m\)</span>, then <span class="math inline">\(n + 1 = 2m + 1\)</span>, so <span class="math inline">\(P_1 \Rightarrow P_2\)</span>. If <span class="math inline">\(n + 1 = 2m + 1\)</span>, then <span class="math inline">\(n + 2 = 2(m + 1)\)</span>, so <span class="math inline">\(P_2 \Rightarrow P_3\)</span>. If <span class="math inline">\(n + 2 = 2m\)</span>, then <span class="math inline">\(n = 2(m - 1)\)</span>, so <span class="math inline">\(P_3 \Rightarrow P_1\)</span>. By <a href="#/thm-equivalent-cycle">a cycle of conditionals</a>, the three <a href="../chapters/propositional-logic.html#def-proposition">propositions</a> are all true or all false. Three conditionals were enough, where checking each pair both ways would take six.</p>
+<p>Below, <span class="math inline">\(j\)</span>, <span class="math inline">\(k\)</span>, and <span class="math inline">\(m\)</span> are integers. If <span class="math inline">\(n = 2j\)</span>, then <span class="math inline">\(n + 1 = 2j + 1\)</span>, so <span class="math inline">\(P_1 \Rightarrow P_2\)</span>. If <span class="math inline">\(n + 1 = 2k + 1\)</span>, then <span class="math inline">\(n + 2 = 2(k + 1)\)</span>, so <span class="math inline">\(P_2 \Rightarrow P_3\)</span>. If <span class="math inline">\(n + 2 = 2m\)</span>, then <span class="math inline">\(n = 2(m - 1)\)</span>, so <span class="math inline">\(P_3 \Rightarrow P_1\)</span>. By <a href="#/thm-equivalent-cycle">a cycle of conditionals</a>, <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span>, and <span class="math inline">\(P_3\)</span> are all true or all false.</p>
 </div>
 </section></section><section><section id="sec-existence-proofs" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Proving existence</h1>
@@ -487,28 +497,33 @@ Therefore <span class="math inline">\(P\)</span>.</div>
 <p>A <strong>constructive proof</strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(\exists x \in S,\ P(x)\)</span> with an <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifier</a> is a <a href="../chapters/direct-proof.html#def-proof">proof</a> that names a particular <a href="../chapters/sets.html#def-element">element</a> of <span class="math inline">\(S\)</span> <!-- check-forward-crossrefs: allow: the everyday words, defined formally on the Sets page --> and shows that <span class="math inline">\(P\)</span> is true of it <span class="citation" data-cites="wikipedia_constructive_proof"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-constructive-proof-several" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Several existential quantifiers). </span>A <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> can open with several <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>. A <a href="#/def-constructive-proof">constructive proof</a> of it names one element for each <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a>. For example, a constructive proof of “there are integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>” names one value of <span class="math inline">\(m\)</span> and one of <span class="math inline">\(n\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Several existential quantifiers). </span>A <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> can open with several <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>. A <a href="#/def-constructive-proof">constructive proof</a> of it names one element for each <a href="../chapters/predicates-quantifiers.html#def-quantifier">quantifier</a>. For example, a constructive proof of “there are integers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>” names one value of <span class="math inline">\(m\)</span> and one of <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-half-positive" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Half of a positive number)</strong></span> Claim: for every positive real number <span class="math inline">\(x\)</span>, there is a positive real number <span class="math inline">\(y\)</span> with <span class="math inline">\(y &lt; x\)</span>.</p>
-<p>Let <span class="math inline">\(x\)</span> be a positive real number. We give a constructive proof of “there is a positive real number <span class="math inline">\(y\)</span> with <span class="math inline">\(y &lt; x\)</span>” for this <span class="math inline">\(x\)</span>: take <span class="math inline">\(y = \frac{x}{2}\)</span>. Then <span class="math inline">\(y &gt; 0\)</span>, because <span class="math inline">\(x &gt; 0\)</span>, and</p>
-<p><span id="eqn-2e072ba3" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 5 (Half of a positive number)</strong></span> Claim: for every positive <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span>, there is a smaller positive real number <span class="math inline">\(y\)</span>.</p>
+<p><a href="#/def-constructive-proof">Constructive proof</a>: for <span class="math inline">\(x &gt; 0\)</span>, take <span class="math inline">\(y = x/2\)</span>. Then</p>
+<p><span id="eq-half-positive"><span class="math display">\[
 \begin{aligned}
 x - y
 &amp;= x - \frac{x}{2}
 &amp;&amp; \text{(substitute } y = \tfrac{x}{2} \text{)}
-\\&amp;= \frac{x}{2}
+\\&amp;= \frac{x}{2}.
 &amp;&amp; \text{(arithmetic)}
-\\&amp;&gt; 0,
-&amp;&amp; \text{(} x &gt; 0 \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(y &lt; x\)</span>. The element named, <span class="math inline">\(\frac{x}{2}\)</span>, depends on <span class="math inline">\(x\)</span>, which a “for every <span class="math inline">\(x\)</span>, there is a <span class="math inline">\(y\)</span>” statement allows.</p>
-<p>The solution to <a href="#/exr-five-three" class="quarto-xref">Exercise&nbsp;3</a> is also a constructive proof: it names the integers <span class="math inline">\(2\)</span> and <span class="math inline">\(-3\)</span>.</p>
+\tag{1}\]</span></span></p>
+<p>Because <span class="math inline">\(x/2 &gt; 0\)</span>, both <span class="math inline">\(y &gt; 0\)</span> and <span class="math inline">\(y &lt; x\)</span>.</p>
 <!-- no-figure: a written proof; nothing to plot -->
 </div>
+</section><section class="slide level2"><div id="rem-named-element" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (The element a constructive proof names). </span></p>
+<ul>
+<li>
+<a href="#/exm-half-positive" class="quarto-xref">Example&nbsp;5</a> claims that every positive <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> has a smaller positive real number <span class="math inline">\(y\)</span>. Its <a href="#/def-constructive-proof">constructive proof</a> names <span class="math inline">\(y = \frac{x}{2}\)</span>, which depends on <span class="math inline">\(x\)</span>. The claim allows that dependence, because it lets us choose <span class="math inline">\(y\)</span> after <span class="math inline">\(x\)</span> is given.</li>
+<li>The solution to <a href="#/exr-five-three" class="quarto-xref">Exercise&nbsp;3</a> is a constructive proof too: it names the <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(2\)</span> and <span class="math inline">\(-3\)</span>.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="exm-constructive-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A constructive proof)</strong></span> Claim: there are <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 6 (A constructive proof)</strong></span> Claim: there are <a href="../chapters/sets.html#def-integers">integers</a> <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> with <span class="math inline">\(m + n = 1\)</span>.</p>
 <p>Proof: take <span class="math inline">\(m = 0\)</span> and <span class="math inline">\(n = 1\)</span>. Then <span class="math inline">\(m + n = 0 + 1 = 1\)</span>.</p>
 <p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#/def-constructive-proof">constructive proof</a>, since it names an <a href="../chapters/sets.html#def-integers">integer</a> for each of the two <a href="../chapters/predicates-quantifiers.html#def-existential-quantifier">existential quantifiers</a>.</p>
 </div>
@@ -518,28 +533,43 @@ x - y
 <p>A <strong>non-constructive proof</strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(\exists x \in S,\ P(x)\)</span> is a <a href="../chapters/direct-proof.html#def-proof">proof</a> that shows it is true without naming any <a href="../chapters/sets.html#def-element">element</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(S\)</span> <!-- check-forward-crossrefs: allow: the everyday words, defined formally on the Sets page --> for which <span class="math inline">\(P(x)\)</span> is true <span class="citation" data-cites="wikipedia_constructive_proof"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. So it is a proof that is not a <a href="#/def-constructive-proof">constructive proof</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-irrational-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (An irrational power of an irrational number)</strong></span> Claim: there are irrational numbers <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> (<a href="../chapters/contrapositive-contradiction.html#def-irrational-numbers">Definition: Irrational numbers</a>) for which <span class="math inline">\(x^y\)</span> is rational (<a href="../chapters/sets.html#def-rational-numbers">Definition: Rational numbers</a>).</p>
-<p>The number <span class="math inline">\(\sqrt{2}\)</span> is irrational (<a href="../chapters/contrapositive-contradiction.html#thm-sqrt-two">Theorem: <span class="math inline">\(\sqrt{2}\)</span> is irrational</a>). Consider <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span>, and take two cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>).</p>
-<p><strong>Case 1: <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is rational.</strong> Then <span class="math inline">\(x = \sqrt{2}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span> work.</p>
-<p><strong>Case 2: <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is irrational.</strong> Then take <span class="math inline">\(x = \sqrt{2}^{\sqrt{2}}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span>, both irrational, and</p>
-<p><span id="eqn-d029ed74" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 7 (An irrational power of an irrational number)</strong></span> Claim: there are <a href="../chapters/contrapositive-contradiction.html#def-irrational-numbers">irrational numbers</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(x^y\)</span> <a href="../chapters/sets.html#def-rational-numbers">rational</a>.</p>
+<p><a href="../chapters/contrapositive-contradiction.html#thm-sqrt-two">The number <span class="math inline">\(\sqrt{2}\)</span> is irrational.</a> The <a href="../chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is either rational or irrational, so there are <a href="../chapters/direct-proof.html#def-proof-by-cases">two cases</a>:</p>
+<ul>
+<li>
+<strong>Case 1:</strong> <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is rational. Take <span class="math inline">\(x = \sqrt{2}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span>.</li>
+<li>
+<strong>Case 2:</strong> <span class="math inline">\(\sqrt{2}^{\sqrt{2}}\)</span> is irrational. Then <span class="math inline">\(x = \sqrt{2}^{\sqrt{2}}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span> are both irrational, and <span class="math inline">\(x^y = 2\)</span> by the steps in <a href="#/exm-irrational-power-case-two" class="quarto-xref">Example&nbsp;8</a>. <!-- check-forward-crossrefs: allow: the calculation comes right after this example, on its own slide -->
+</li>
+</ul>
+<p>So the claim is true in both cases, by a <a href="#/def-nonconstructive-proof">non-constructive proof</a>.</p>
+<!-- no-figure: a written proof by cases; nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="exm-irrational-power-case-two" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The power in Case 2 is rational)</strong></span> In Case 2 of <a href="#/exm-irrational-power" class="quarto-xref">Example&nbsp;7</a>, <span class="math inline">\(x = \sqrt{2}^{\sqrt{2}}\)</span> and <span class="math inline">\(y = \sqrt{2}\)</span>, so</p>
+<p><span id="eq-irrational-power-case-two"><span class="math display">\[
 \begin{aligned}
 x^y
 &amp;= \mathopen{}\left(\sqrt{2}^{\sqrt{2}}\right)\mathclose{}^{\sqrt{2}}
 &amp;&amp; \text{(substitute } x \text{ and } y \text{)}
 \\&amp;= \sqrt{2}^{\sqrt{2} \cdot\sqrt{2}}
-&amp;&amp; \text{(a power of a power multiplies the exponents)}
+&amp;&amp; \text{(multiply the exponents)}
 \\&amp;= \sqrt{2}^{2}
 &amp;&amp; \text{(} \sqrt{2} \cdot\sqrt{2} = 2 \text{)}
-\\&amp;= 2,
+\\&amp;= 2.
+&amp;&amp; \text{(square } \sqrt{2} \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>which is rational, since <span class="math inline">\(2 = \frac{2}{1}\)</span>.</p>
-<p>Every number is rational or irrational, so one of the cases holds, and the claim is true. The proof does not say which case holds, so it does not name a pair <span class="math inline">\(x, y\)</span> that works.</p>
-<!-- no-figure: a written proof by cases; nothing to plot -->
+\tag{2}\]</span></span></p>
+<p>Since <span class="math inline">\(2 = \frac{2}{1}\)</span>, the number <span class="math inline">\(x^y\)</span> is <a href="../chapters/sets.html#def-rational-numbers">rational</a>.</p>
+<!-- no-figure: a calculation with one number; nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="rem-unnamed-pair" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (The proof does not name <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>). </span></p>
+<!-- one-point-remark-ok: one point, that the proof is nonconstructive -->
+<p>The <a href="../chapters/direct-proof.html#def-proof">proof</a> in <a href="#/exm-irrational-power" class="quarto-xref">Example&nbsp;7</a> shows that one of its <a href="../chapters/direct-proof.html#def-proof-by-cases">two cases</a> holds, but not which one. So it does not name <a href="../chapters/contrapositive-contradiction.html#def-irrational-numbers">irrational numbers</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(x^y\)</span> <a href="../chapters/sets.html#def-rational-numbers">rational</a>, and it is a <a href="#/def-nonconstructive-proof">nonconstructive proof</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-nonconstructive-proof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A non-constructive proof)</strong></span> Claim: among any three <a href="../chapters/sets.html#def-integers">integers</a>, there are two that are both <a href="../chapters/sets.html#def-even-odd">even</a> or both <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<p><span class="theorem-title"><strong>Example 9 (A non-constructive proof)</strong></span> Claim: among any three <a href="../chapters/sets.html#def-integers">integers</a>, there are two that are both <a href="../chapters/sets.html#def-even-odd">even</a> or both <a href="../chapters/sets.html#def-odd">odd</a>.</p>
 <p>Proof: each <a href="../chapters/sets.html#def-integers">integer</a> is even or odd. If at most one of the three integers were even, and at most one were odd, there would be at most two integers in all. So at least two of the three are even, or at least two are odd.</p>
 <p>This <a href="../chapters/direct-proof.html#def-proof">proof</a> is a <a href="#/def-nonconstructive-proof">non-constructive proof</a>, since it does not say which two of the integers share their parity.</p>
 </div>
@@ -556,7 +586,7 @@ x^y
 <p><span class="theorem-title"><strong>Definition 3 (Disproof)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/disproof">disproof</a></strong> of a <a href="../chapters/propositional-logic.html#def-proposition">proposition</a> <span class="math inline">\(P\)</span> is a <a href="../chapters/direct-proof.html#def-proof">proof</a> of its <a href="../chapters/propositional-logic.html#def-not">negation</a>, <span class="math inline">\(\neg P\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-no-integer-root-two" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (No integer squares to two)</strong></span> Claim to disprove: there is an integer <span class="math inline">\(n\)</span> with <span class="math inline">\(n^2 = 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 10 (No integer squares to two)</strong></span> Claim to disprove: there is an integer <span class="math inline">\(n\)</span> with <span class="math inline">\(n^2 = 2\)</span>.</p>
 <p>By <a href="../chapters/equivalence-negation.html#thm-negate-existential">Theorem: De Morgan’s law for an existential quantifier</a>, its negation is “for every integer <span class="math inline">\(n\)</span>, <span class="math inline">\(n^2 \ne 2\)</span>”. We prove the negation by cases (<a href="../chapters/direct-proof.html#def-proof-by-cases">Definition: Proof by cases, proof by exhaustion</a>). Let <span class="math inline">\(n\)</span> be an integer.</p>
 <ul>
 <li>If <span class="math inline">\(n\)</span> is <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, then <span class="math inline">\(n^2\)</span> is <span class="math inline">\(1\)</span>, <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, which is not <span class="math inline">\(2\)</span>.</li>
@@ -564,7 +594,7 @@ x^y
 </ul>
 <!-- no-figure: a written proof by cases; nothing to plot -->
 </div>
-</section><section class="slide level2"><p><a href="#/fig-integer-squares" class="quarto-xref">Figure&nbsp;1</a> shows the two cases of <a href="#/exm-no-integer-root-two" class="quarto-xref">Example&nbsp;8</a> for the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(3\)</span>.</p>
+</section><section class="slide level2"><p><a href="#/fig-integer-squares" class="quarto-xref">Figure&nbsp;1</a> shows the two cases of <a href="#/exm-no-integer-root-two" class="quarto-xref">Example&nbsp;10</a> for the <a href="../chapters/sets.html#def-integers">integers</a> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(3\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">n =</span> <span class="sc">-</span><span class="dv">3</span><span class="sc">:</span><span class="dv">3</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>values<span class="sc">$</span>square <span class="ot">&lt;-</span> values<span class="sc">$</span>n<span class="sc">^</span><span class="dv">2</span></span>
 <span id="cb1-3"><a aria-label="3"></a>values<span class="sc">$</span>side <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(values<span class="sc">$</span>square <span class="sc">&lt;</span> <span class="dv">2</span>, <span class="st">"Below 2"</span>, <span class="st">"Above 2"</span>)</span>
@@ -603,7 +633,7 @@ Figure&nbsp;1: The squares of the <a href="../chapters/sets.html#def-integers">i
 </figure>
 </div>
 </section><section class="slide level2"><div id="exm-disproof" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (A disproof)</strong></span> Claim: every <a href="../chapters/divisibility.html#def-prime">prime</a> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
+<p><span class="theorem-title"><strong>Example 11 (A disproof)</strong></span> Claim: every <a href="../chapters/divisibility.html#def-prime">prime</a> is <a href="../chapters/sets.html#def-odd">odd</a>.</p>
 <p><a href="#/def-disproof">Disproof</a>: the <a href="../chapters/sets.html#def-integers">integer</a> <span class="math inline">\(2\)</span> is prime, and <span class="math inline">\(2\)</span> is not odd, since <span class="math inline">\(2 = 2k + 1\)</span> would need <span class="math inline">\(k = 1/2\)</span>, which is not an integer. So there is a prime that is not odd, which is the <a href="../chapters/propositional-logic.html#def-not">negation</a> of the claim.</p>
 <p>This disproof gives a <a href="../chapters/predicates-quantifiers.html#def-counterexample">counterexample</a>, <span class="math inline">\(2\)</span>.</p>
 </div>
@@ -1080,7 +1110,7 @@ Figure&nbsp;1: The squares of the <a href="../chapters/sets.html#def-integers">i
     // and redraws it only on a window resize, so this sends one when the hidden part appears.
     // The event reaches each figure's own copy of plotly.js,
     // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
-    // R's figures need nothing here: htmlwidgets resizes them already.
+    // R's figures need no event, since htmlwidgets listens for the same two; the next script corrects the size it uses.
     (function () {
       var refit = function () {
         var shown = Array.prototype.some.call(
@@ -1096,6 +1126,35 @@ Figure&nbsp;1: The squares of the <a href="../chapters/sets.html#def-integers">i
       // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
+    })();
+
+    // Draw each htmlwidgets figure, such as an R plotly figure, at the size of its box on a scaled slide.
+    // reveal.js scales the whole slide to the screen,
+    // and htmlwidgets measures the box after that scaling (`getBoundingClientRect()`).
+    // The figure is then scaled a second time and runs past the right edge of its slide,
+    // so this divides the scale out of the size that htmlwidgets passes on.
+    (function () {
+      var widgets = (window.HTMLWidgets && window.HTMLWidgets.widgets) || [];
+      // `length` is a size before scaling, and `scaled` is the same size on the screen.
+      var unscale = function (size, length, scaled) {
+        return length > 0 && scaled > 0 ? (size * length) / scaled : size;
+      };
+      widgets.forEach(function (widget) {
+        var resize = widget.resize;
+        if (!resize) {
+          return;
+        }
+        widget.resize = function (el, width, height, instance) {
+          var box = el.getBoundingClientRect();
+          return resize.call(
+            this,
+            el,
+            unscale(width, el.offsetWidth, box.width),
+            unscale(height, el.offsetHeight, box.height),
+            instance
+          );
+        };
+      });
     })();
     </script><script>
     // Shrink a displayed formula that is wider than its slide.
