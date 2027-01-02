@@ -6,7 +6,7 @@ Divisibility, congruence and binary representation
 
 Published
 
-Last modified: 2027-01-01 21:54:38 (PST)
+Last modified: 2027-01-01 22:14:52 (PST)
 
 > **NOTE:**
 >
@@ -70,6 +70,10 @@ Last modified: 2027-01-01 21:54:38 (PST)
 
 > **NOTE:**
 >
+> TrevTutor [disproves](../chapters/iff-existence-disproof.llms.md#def-disproof) one claim about [divides](#def-divides) with a [counterexample](../chapters/predicates-quantifiers.llms.md#def-counterexample) and proves two others directly in [Divisibility Examples](https://www.youtube.com/watch?v=uBI6ZHyFq_Y) (5 min) [\[1\]](#ref-trevtutordiscrete). A later page defines [disproof](../chapters/iff-existence-disproof.llms.md#def-disproof).
+
+> **NOTE:**
+>
 > **Exercise 1 (A fact about divisors)**  
 >
 > Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers) with $a \mid b$.
@@ -97,7 +101,7 @@ Last modified: 2027-01-01 21:54:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Prime number)** An [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/sets.llms.md#def-positive-integer) other than $1$ and $n$ [divides](#def-divides) it [\[1\]](#ref-wikipedia_prime_number).
+> **Definition 3 (Prime number)** An [integer](../chapters/sets.llms.md#def-integers) $n \ge 2$ is **prime** if no [positive integer](../chapters/sets.llms.md#def-positive-integer) other than $1$ and $n$ [divides](#def-divides) it [\[2\]](#ref-wikipedia_prime_number).
 
 > **NOTE:**
 >
@@ -157,11 +161,11 @@ Last modified: 2027-01-01 21:54:38 (PST)
 > r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}
 > \tag{2}$$
 >
-> [\[2\]](#ref-wikipedia_euclidean_division).
+> [\[3\]](#ref-wikipedia_euclidean_division).
 
 > **NOTE:**
 >
-> **Definition 4 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ [\[2\]](#ref-wikipedia_euclidean_division), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 1](#thm-quotient-remainder):
+> **Definition 4 (Remainder,** ${a \bmod n}$) Let $a$ be an [integer](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). The **remainder of** $a$ modulo $n$, written ${a \bmod n}$ [\[3\]](#ref-wikipedia_euclidean_division), is the one integer $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$ with $a = q n + r$ for some integer $q$, which exists and is unique by [Theorem 1](#thm-quotient-remainder):
 >
 > $${a \bmod n} \stackrel{\text{def}}{=}r
 > \tag{3}$$
@@ -199,7 +203,7 @@ Last modified: 2027-01-01 21:54:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Congruence modulo** $n$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). We say that $a$ is **congruent to** $b$ modulo $n$, written $a \equiv b \pmod{n}$, if $a$ and $b$ have the same [remainder](#def-remainder) modulo $n$, that is, if ${a \bmod n} = {b \bmod n}$ [\[3\]](#ref-wikipedia_modular_arithmetic). When $a$ is not congruent to $b$ modulo $n$, we write $a \not\equiv b \pmod{n}$.
+> **Definition 5 (Congruence modulo** $n$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). We say that $a$ is **congruent to** $b$ modulo $n$, written $a \equiv b \pmod{n}$, if $a$ and $b$ have the same [remainder](#def-remainder) modulo $n$, that is, if ${a \bmod n} = {b \bmod n}$ [\[4\]](#ref-wikipedia_modular_arithmetic). When $a$ is not congruent to $b$ modulo $n$, we write $a \not\equiv b \pmod{n}$.
 
 > **NOTE:**
 >
@@ -245,7 +249,7 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 > **NOTE:**
 >
-> **Theorem 2 (Two integers are congruent modulo** $n$ exactly when $n \mid (a - b)$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). Then $a$ is [congruent](#def-congruence) to $b$ modulo $n$ exactly when $n$ [divides](#def-divides) $a - b$ [\[3\]](#ref-wikipedia_modular_arithmetic):
+> **Theorem 2 (Two integers are congruent modulo** $n$ exactly when $n \mid (a - b)$) Let $a$ and $b$ be [integers](../chapters/sets.llms.md#def-integers), and let $n$ be a [positive integer](../chapters/sets.llms.md#def-positive-integer). Then $a$ is [congruent](#def-congruence) to $b$ modulo $n$ exactly when $n$ [divides](#def-divides) $a - b$ [\[4\]](#ref-wikipedia_modular_arithmetic):
 >
 > $$\mathopen{}\left(a \equiv b \pmod{n}\right)\mathclose{}
 > \iff
@@ -285,6 +289,10 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 > \tag{6}$$
 >
 > Since $q - k$ is an integer and $r \in {\mathopen{}\left\{0, 1, \ldots, n - 1\right\}\mathclose{}}$, the pair $q - k$ and $r$ satisfies [Equation 2](#eq-quotient-remainder) for $b$. That pair is unique by [Theorem 1](#thm-quotient-remainder), so $r' = r$, and $a \equiv b \pmod{n}$.
+
+> **NOTE:**
+>
+> TrevTutor states [congruence](#def-congruence) as [divisibility of a difference](#thm-congruence-divides) and groups the [integers](../chapters/sets.llms.md#def-integers) into classes by their [remainders](#def-remainder) in [Modular Arithmetic](https://www.youtube.com/watch?v=d-n92Ml1iu0) (8 min) [\[1\]](#ref-trevtutordiscrete).
 
 > **NOTE:**
 >
@@ -333,7 +341,7 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 >
 > **Definition 6 (Binary representation)**  
 >
-> A **binary representation** of a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$ is a choice of digits from $d_k$ down to $d_0$ such that each digit is 1 or 0, the first digit $d_k$ is 1, and [Equation 8](#eq-binary-representation) holds [\[4\]](#ref-wikipedia_binary_number):
+> A **binary representation** of a [positive integer](../chapters/sets.llms.md#def-positive-integer) $n$ is a choice of digits from $d_k$ down to $d_0$ such that each digit is 1 or 0, the first digit $d_k$ is 1, and [Equation 8](#eq-binary-representation) holds [\[5\]](#ref-wikipedia_binary_number):
 >
 > $$n = d_k 2^k + \cdots + d_1 2 + d_0.
 > \tag{8}$$
@@ -351,7 +359,7 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 >
 > **Definition 7 (Binary digit)**  
 >
-> A **binary digit** is one of the digits 0 and 1 of a [binary representation](#def-binary-representation), whose digits are placed side by side: $d_k d_{k - 1} \cdots d_1 d_0$ [\[5\]](#ref-wiktionary_binary_digit).
+> A **binary digit** is one of the digits 0 and 1 of a [binary representation](#def-binary-representation), whose digits are placed side by side: $d_k d_{k - 1} \cdots d_1 d_0$ [\[6\]](#ref-wiktionary_binary_digit).
 
 > **NOTE:**
 >
@@ -380,21 +388,25 @@ Figure 1: Each of the [integers](../chapters/sets.llms.md#def-integers) from $-
 
 \[1\]
 
-Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
+TrevTutor, “Discrete math (sets, logic, proofs, relations, counting, number theory, functions).” YouTube playlist. Available: <https://www.youtube.com/playlist?list=PLDDGPdw7e6Ag1EIznZ-m-qXu4XX3A0cIz>
 
 \[2\]
 
-Wikipedia contributors, “Euclidean division — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclidean_division>
+Wikipedia contributors, “Prime number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prime_number>
 
 \[3\]
 
-Wikipedia contributors, “Modular arithmetic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Modular_arithmetic>
+Wikipedia contributors, “Euclidean division — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclidean_division>
 
 \[4\]
 
-Wikipedia contributors, “Binary number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_number>
+Wikipedia contributors, “Modular arithmetic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Modular_arithmetic>
 
 \[5\]
+
+Wikipedia contributors, “Binary number — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_number>
+
+\[6\]
 
 Wiktionary contributors, “Binary digit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/binary_digit>
 
